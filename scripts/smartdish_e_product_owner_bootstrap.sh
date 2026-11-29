@@ -123,6 +123,12 @@ if grep -Eiq 'OpenGL renderer string:.*(llvmpipe|softpipe|swrast|software raster
   exit 2
 fi
 grep -q 'OpenGL renderer string:' "$OUT/renderer.log" || { echo E_BOOTSTRAP_RENDERER_UNPROVEN;exit 2; }
+if [[ -n "${SMARTDISH_E_EXPECT_GPU:-}" ]]; then
+  [[ "$SMARTDISH_E_EXPECT_GPU" =~ ^(NVIDIA|Intel|AMD)$ ]] || { echo E_BOOTSTRAP_BAD_EXPECT_GPU;exit 2; }
+  grep -Ei 'OpenGL renderer string:' "$OUT/renderer.log" | grep -Fi "$SMARTDISH_E_EXPECT_GPU" >/dev/null || { echo E_BOOTSTRAP_GPU_SELECTION_MISMATCH;exit 2; }
+  grep -Eq 'Accelerated:[[:space:]]+yes' "$OUT/renderer.log" || { echo E_BOOTSTRAP_GPU_ACCELERATION_UNPROVEN;exit 2; }
+fi
+{ hostname; printf 'expected_gpu=%s\n' "${SMARTDISH_E_EXPECT_GPU:-AUTO}"; printenv | grep -E '^(GALLIUM_DRIVER|MESA_D3D12_DEFAULT_ADAPTER_NAME|LIBGL_ALWAYS_SOFTWARE)=' || true; } > "$OUT/gpu_selection.txt"
 stage=C_RUNTIME
 fetch "$OWNER_PIN" smartdish_e_c_runtime_guard.py
 fetch "$C_PIN" smartdish_c_v1_install_cpu_venv.sh

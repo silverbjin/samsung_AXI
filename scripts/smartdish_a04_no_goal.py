@@ -87,16 +87,21 @@ def make_manager_clients(node,names):
     return {name:(node.create_client(ManageLifecycleNodes,"/"+name+"/manage_nodes"),
                   node.create_client(Trigger,"/"+name+"/is_active")) for name in names}
 
-def manager_response(node,proc,rclpy,client,request,seconds):
+def manager_response(node,proc,rclpy,client,request,seconds,*,spin=None):
     """Bounded real service response; preserve discovery/timeout/exception distinctions."""
     start=time.monotonic()
     deadline=start+seconds
+    tick=spin if spin is not None else lambda:rclpy.spin_once(node,timeout_sec=.05)
     while not client.service_is_ready() and time.monotonic()<deadline and proc.poll() is None:
-        rclpy.spin_once(node,timeout_sec=.05)
+        tick()
     if not client.service_is_ready():return {"status":"SERVICE_NOT_READY","elapsed_s":time.monotonic()-start}
     f=client.call_async(request)
-    while not f.done() and time.monotonic()<deadline and proc.poll() is None:
-        rclpy.spin_once(node,timeout_sec=.05)
+    try:
+        while not f.done() and time.monotonic()<deadline and proc.poll() is None:
+            tick()
+    except BaseException:
+        if not f.done():client.remove_pending_request(f)
+        raise
     row={"status":"TIMEOUT","elapsed_s":time.monotonic()-start}
     if f.done():
         try:
@@ -109,12 +114,18 @@ def manager_response(node,proc,rclpy,client,request,seconds):
         client.remove_pending_request(f)
     return row
 
-def verify_manager_ready(node,proc,rclpy,manager_clients):
+def verify_manager_ready(node,proc,rclpy,manager_clients,*,product_guard=None,result=None):
     from std_srvs.srv import Trigger
-    result={}
+    if result is None:result={}
     for name,(manage,active) in manager_clients.items():
-        row=manager_response(node,proc,rclpy,active,Trigger.Request(),8.)
-        row["manage_service_ready"]=manage.service_is_ready()
+        def probe(seconds):
+            row=manager_response(node,proc,rclpy,active,Trigger.Request(),seconds,spin=product_guard)
+            row["manage_service_ready"]=manage.service_is_ready()
+            return row
+        if product_guard is None:row=probe(8.)
+        else:
+            from smartdish_e_product_manager_gate import retry_manager
+            row=retry_manager(probe,product_guard)
         result[name]=row
     return result
 
@@ -278,8 +289,18 @@ def run(a, *, product_session=None,owner=None):
         else:raise RuntimeError("TIMEOUT_ALL_LIFECYCLES_ACTIVE")
         evidence["lifecycle"]=all_states
         if a.motion:
-            evidence["manager_startup"]=verify_manager_ready(node,proc,rclpy,manager_clients)
-            require(all(v.get("status")=="RESPONSE" and v.get("success") is True and v.get("manage_service_ready") for v in evidence["manager_startup"].values()),"MANAGER_STARTUP_RESPONSE_NOT_READY")
+            evidence["manager_startup"]={}
+            verify_manager_ready(node,proc,rclpy,manager_clients,product_guard=spin if product_session is not None else None,result=evidence["manager_startup"])
+            require(len(evidence["manager_startup"])==len(manager_clients) and all(v.get("status")=="RESPONSE" and v.get("success") is True and v.get("manage_service_ready") for v in evidence["manager_startup"].values()),"MANAGER_STARTUP_RESPONSE_NOT_READY")
+            if product_session is not None:
+                # After a retry, do not rely on stale individual active state receipts.
+                evidence["manager_postcheck_states"]={}
+                for name,client in clients.items():
+                    require(client.service_is_ready(),"E_MANAGER_POSTCHECK_SERVICE_"+name)
+                    result=future(client.call_async(GetState.Request()),5,"E_MANAGER_POSTCHECK_"+name)
+                    evidence["manager_postcheck_states"][name]=result.current_state.label
+                require(all(v=="active" for v in evidence["manager_postcheck_states"].values()),"E_MANAGER_POSTCHECK_INACTIVE")
+                require(phys.stop.verified(time.monotonic()),"E_MANAGER_POSTCHECK_NOT_STOPPED")
         for name in ("global_costmap","local_costmap"):
             client=AsyncParameterClient(node,"/"+name+"/"+name)
             wait(client.services_are_ready,10,"PARAM_"+name)

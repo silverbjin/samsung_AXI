@@ -79,6 +79,16 @@ finish() {
 }
 trap finish EXIT
 trap 'exit 130' INT TERM
+if [[ "$MODE" == --integration-test ]]; then
+  glxinfo -B > "$ROOT/renderer.log" 2>&1 || { echo E_OWNER_RENDERER_UNAVAILABLE;exit 2; }
+  grep -Eq 'Accelerated:[[:space:]]+yes' "$ROOT/renderer.log" || { echo E_OWNER_GPU_ACCELERATION_UNPROVEN;exit 2; }
+  if grep -Eiq 'OpenGL renderer string:.*(llvmpipe|softpipe|swrast|software rasterizer)' "$ROOT/renderer.log"; then echo E_OWNER_SOFTWARE_RENDERER_BLOCKED;exit 2; fi
+  if [[ -n "${SMARTDISH_E_EXPECT_GPU:-}" ]]; then
+    [[ "$SMARTDISH_E_EXPECT_GPU" =~ ^(NVIDIA|Intel|AMD)$ ]] || { echo E_OWNER_BAD_EXPECT_GPU;exit 2; }
+    grep -Ei 'OpenGL renderer string:' "$ROOT/renderer.log" | grep -Fi "$SMARTDISH_E_EXPECT_GPU" >/dev/null || { echo E_OWNER_GPU_SELECTION_MISMATCH;exit 2; }
+  fi
+  hostname > "$ROOT/host.txt"
+fi
 [[ -f /opt/ros/jazzy/setup.bash ]] || { echo E_OWNER_ROS_JAZZY_MISSING;exit 2; }
 # Never inherit another workspace or inject the C site into A/D/UI.
 unset AMENT_PREFIX_PATH COLCON_PREFIX_PATH CMAKE_PREFIX_PATH PYTHONPATH LD_LIBRARY_PATH
