@@ -44,7 +44,8 @@ finish() {
   exit "$rc"
 }
 trap finish EXIT
-trap 'exit 130' INT TERM
+trap 'exit 130' INT
+trap 'exit 143' TERM
 fetch() { curl --fail --silent --show-error --location --retry 2 --connect-timeout 15 --max-time 120 "$RAW/$1/scripts/$2" -o "$TMP/$2"; }
 fetch "$BOOT_PIN" smartdish_e_product_owner_bootstrap.sh
 cmp -s "$(realpath "${BASH_SOURCE[0]}")" "$TMP/smartdish_e_product_owner_bootstrap.sh" || { echo E_BOOTSTRAP_SELF_PIN_MISMATCH;exit 2; }

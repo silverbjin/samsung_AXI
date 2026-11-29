@@ -82,7 +82,8 @@ finish() {
   exit "$rc"
 }
 trap finish EXIT
-trap 'exit 130' INT TERM
+trap 'exit 130' INT
+trap 'exit 143' TERM
 if [[ "$MODE" == --integration-test ]]; then
   glxinfo -B > "$ROOT/renderer.log" 2>&1 || { echo E_OWNER_RENDERER_UNAVAILABLE;exit 2; }
   grep -Eq 'Accelerated:[[:space:]]+yes' "$ROOT/renderer.log" || { echo E_OWNER_GPU_ACCELERATION_UNPROVEN;exit 2; }

@@ -49,3 +49,21 @@ def test_shared_run_host_matched(tmp_path):
     l=w/"terminal.log";l.write_text(f"E_OWNER_EVIDENCE={a}\nE_BOOTSTRAP_EVIDENCE={b}\n")
     r=collect(l,w,PIN,h,1,run_id=run,host=host)
     assert set(r["archives"])=={"bootstrap","owner"} and r["archive_status"]=="PACKAGED"
+
+def test_early_failure_creates_archive_without_downloading(tmp_path):
+    import os,subprocess
+    script=Path(__file__).resolve().parents[1]/"scripts/smartdish_e_product_diagnostic_once.sh"
+    env=dict(os.environ,HOME=str(tmp_path),SMARTDISH_E_DIAGNOSTIC_SHA="not-a-pin")
+    result=subprocess.run(["bash",str(script)],env=env,capture_output=True,text=True,timeout=15)
+    assert result.returncode==2 and "E_UNIFIED_DIAGNOSTICS_INCOMPLETE" in result.stdout
+    path=Path(next(x.split("=",1)[1] for x in result.stdout.splitlines() if x.startswith("E_UNIFIED_DIAGNOSTICS=")))
+    assert hashlib.sha256(path.read_bytes()).hexdigest()==Path(str(path)+".sha256").read_text().split()[0]
+    with tarfile.open(path) as f:
+        assert json.load(f.extractfile("./fallback_manifest.json"))["archive_status"]=="INCOMPLETE"
+        assert b"E_DIAGNOSTIC_PIN_AND_TTY_REQUIRED" in f.extractfile("./terminal.log").read()
+def test_success_requires_actual_synthetic_qa(tmp_path):
+    h,w,l,b,a=inputs(tmp_path)
+    b=archive(b,{"status.txt":f"bootstrap_pin={PIN}\nowner_pin={PIN}\nmode=--integration-test\nexit_code=0\n"})
+    a=archive(a,{"a04_live/runner_receipt.txt":f"source_sha={PIN}\nmode=--integration-test\nexit_code=0\n","a04_live/source_sha.txt":PIN})
+    r=collect(l,w,PIN,h,0)
+    assert "owner:SUCCESS_WITHOUT_SYNTHETIC_QA_PASS" in r["errors"]

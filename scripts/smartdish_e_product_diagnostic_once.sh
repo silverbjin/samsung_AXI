@@ -9,11 +9,14 @@ OUT="$HOME/.local/state/smartdish-e-diagnostics/$RUN"
 mkdir -p "$(dirname "$OUT")";mkdir "$OUT"
 TMP=""
 stage=INIT
+interrupted=0
 : > "$OUT/terminal.log"
 # Fallback does not require a network download. Only this invocation's local logs.
 finish() {
   rc=$?
-  trap - EXIT INT TERM
+  trap - EXIT
+  # Preserve the bounded finalization of an already terminated child.
+  trap '' INT TERM
   set +e
   printf 'run_id=%s\nhost=%s\nsource_pin=%s\nstage=%s\nchild_exit=%s\n' "$RUN" "$HOST" "$PIN" "$stage" "$rc" > "$OUT/wrapper_status.txt"
   bundle_rc=2
@@ -37,8 +40,14 @@ finish() {
 trap finish EXIT
 # Terminal INT/TERM may interrupt a child before its receipt is emitted;
 # package only stable local wrapper logs in that case, never live owner files.
-trap 'stage=INTERRUPTED; exit 130' INT
-trap 'stage=INTERRUPTED; exit 143' TERM
+interruption() {
+  interrupted="$1"
+  if [[ "$stage" != CHILD ]]; then stage=INTERRUPTED;exit "$interrupted";fi
+  # Foreground terminal signals also reach the child. Do not exit before the
+  # foreground pipeline returns and final receipts have been emitted.
+}
+trap 'interruption 130' INT
+trap 'interruption 143' TERM
 [[ "$PIN" =~ ^[0-9a-f]{40}$ && $# == 0 && -t 0 ]] || { echo E_DIAGNOSTIC_PIN_AND_TTY_REQUIRED | tee -a "$OUT/terminal.log";exit 2; }
 [[ -n "${WSL_DISTRO_NAME:-}" && -z "${GITHUB_ACTIONS:-}" && "${CI:-}" != true ]] || { echo E_DIAGNOSTIC_WSL2_REQUIRED | tee -a "$OUT/terminal.log";exit 2; }
 RAW="https://raw.githubusercontent.com/silverbjin/samsung_AXI/$PIN/scripts"
@@ -61,10 +70,13 @@ stage=HOST_PREFLIGHT
 export SMARTDISH_E_DIAGNOSTIC_RUN_ID="$RUN"
 stage=CHILD
 set +e
-SMARTDISH_E_BOOTSTRAP_SHA="$PIN" bash "$TMP/smartdish_e_product_owner_bootstrap.sh" --integration-test 2>&1 | tee -a "$OUT/terminal.log"
+SMARTDISH_E_BOOTSTRAP_SHA="$PIN" bash "$TMP/smartdish_e_product_owner_bootstrap.sh" --integration-test 2>&1 | (trap '' INT TERM;exec tee -a "$OUT/terminal.log")
 status=("${PIPESTATUS[@]}")
 rc="${status[0]}"
 stage=CHILD_FINISHED
 set -e
-[[ "${status[1]}" == 0 ]] || exit 2
+[[ "${status[1]:-1}" == 0 ]] || exit 2
+# If the terminal was interrupted but the child reports a different status,
+# preserve the child status and a separate interruption receipt.
+printf 'signal_exit=%s\nchild_exit=%s\n' "$interrupted" "$rc" > "$OUT/interrupt_receipt.txt"
 exit "$rc"

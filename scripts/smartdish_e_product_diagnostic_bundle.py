@@ -74,6 +74,9 @@ def collect(log,work,pin,home,exit_code,*,run_id=None,host=None):
                     if q.get("source_sha")!=pin or q.get("run_id")!=path.parent.name:
                         raise ValueError("QA_IDENTITY_MISMATCH")
                     shutil.copyfile(qa,dest/qa.name)
+                    info["qa_verdict"]=q.get("verdict")
+                if exit_code==0 and (r.get("exit_code")!="0" or info.get("qa_verdict")!="E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS"):
+                    raise ValueError("SUCCESS_WITHOUT_SYNTHETIC_QA_PASS")
         except (OSError,ValueError,KeyError,IndexError,tarfile.TarError) as exc:
             meta["errors"].append(label+":"+str(exc))
     if "owner" not in meta["archives"] and exit_code==0:
