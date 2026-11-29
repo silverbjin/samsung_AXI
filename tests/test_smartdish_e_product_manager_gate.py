@@ -125,3 +125,30 @@ def test_explicit_start_is_ordered_bounded_and_never_retried(mode,expected_calls
         with pytest.raises(RuntimeError):
             explicit_navigation_start(discovery,inactive,start,guard,receipt,deadline=4.,now=lambda:t[0])
     assert calls.count("start")==expected_calls and receipt["startup_calls"]==expected_calls
+
+
+from smartdish_e_product_nav_recovery import remove_backup,tune
+from xml.etree import ElementTree as ET
+BT_FIXTURE='<root><BehaviorTree><RoundRobin name="RecoveryActions"><Sequence/><Spin spin_dist="1.57"/><Wait wait_duration="5.0"/><BackUp backup_dist="0.30" backup_speed="0.15"/></RoundRobin></BehaviorTree></root>'
+def test_recovery_overlay_only_removes_backward_action():
+    original=ET.fromstring(BT_FIXTURE);p=original.find(".//RoundRobin")
+    p.remove(p.find("BackUp"))
+    assert ET.tostring(original)==ET.tostring(ET.fromstring(remove_backup(BT_FIXTURE)))
+    for text in (BT_FIXTURE.replace('backup_dist="0.30"','backup_dist="0.40"'),BT_FIXTURE.replace('BackUp','Other')):
+        with pytest.raises(RuntimeError):remove_backup(text)
+
+def test_low_speed_mppi_handoff_and_unchanged_goal_safety():
+    c={"plugin":"nav2_mppi_controller::MPPIController","time_steps":56,"model_dt":.05,"vx_max":.2,"vx_min":-.08,
+       "CostCritic":{"consider_footprint":True,"collision_cost":1e6}}
+    for k,v in {"GoalCritic":1.4,"PathFollowCritic":1.4,"GoalAngleCritic":.5,"PathAngleCritic":.5,"PreferForwardCritic":.5}.items():
+        c[k]={"threshold_to_consider":v}
+    cp={"FollowPath":c,"general_goal_checker":{"xy_goal_tolerance":.25,"yaw_goal_tolerance":.25},
+        "progress_checker":{"required_movement_radius":.5,"movement_time_allowance":10.}}
+    config={"controller_server":{"ros__parameters":cp}}
+    out=tune(config)
+    assert out["FollowPath.GoalCritic.threshold_to_consider"]==out["FollowPath.PathFollowCritic.threshold_to_consider"]==.56
+    assert out["FollowPath.GoalAngleCritic.threshold_to_consider"]==.25
+    assert cp["progress_checker"]=={"required_movement_radius":.2,"movement_time_allowance":10.}
+    assert cp["general_goal_checker"]=={"xy_goal_tolerance":.25,"yaw_goal_tolerance":.25}
+    assert c["vx_max"]==.2 and c["vx_min"]==-.08 and c["CostCritic"]=={"consider_footprint":True,"collision_cost":1e6}
+    with pytest.raises(RuntimeError,match="ORIGINAL_PARAM_DRIFT"):tune(config)

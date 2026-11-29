@@ -102,6 +102,27 @@ def capture_review(p,load,cap,ai,c,*,owner=False,fixture=False):
     if owner or fixture:result.update(checkpoint_sha256=c["checkpoint_sha256"],prediction=c["prediction"],general_product_approved=False)
     return result
 
+def review_recovery(p,e):
+    from xml.etree import ElementTree as ET
+    c=e["nav_recovery_policy"];live=e["live_nav_recovery_policy"];static=p/"static"
+    need(c==js(static/"nav_recovery_manifest.json") and c["policy"]=="E_LOW_SPEED_MPPI_NO_TRANSLATIONAL_RECOVERY"
+         and c["backup_removed"] is True,"E_NAV_RECOVERY_SCOPE")
+    original=static/"nav_recovery.original.xml";generated=static/"nav_recovery.safe.xml"
+    need(sha(original)==c["original_sha256"] and sha(generated)==c["generated_sha256"]==live["bt_sha256"]
+         and live["bt_path"]==c["generated_path"],"E_NAV_RECOVERY_HASH")
+    root=ET.parse(original).getroot()
+    hits=[(parent,ch) for parent in root.iter() for ch in parent if ch.tag=="BackUp"]
+    need(len(hits)==1 and hits[0][0].tag=="RoundRobin" and hits[0][0].get("name")=="RecoveryActions","E_BT_ORIGINAL_STRUCTURE")
+    hits[0][0].remove(hits[0][1])
+    need(ET.tostring(root)==ET.tostring(ET.parse(generated).getroot()),"E_BT_UNREVIEWED_CHANGE")
+    expected={"FollowPath.GoalCritic.threshold_to_consider":.56,"FollowPath.PathFollowCritic.threshold_to_consider":.56,
+              "FollowPath.GoalAngleCritic.threshold_to_consider":.25,"FollowPath.PathAngleCritic.threshold_to_consider":.25,
+              "FollowPath.PreferForwardCritic.threshold_to_consider":.25,"progress_checker.required_movement_radius":.20,
+              "progress_checker.movement_time_allowance":10.,"general_goal_checker.xy_goal_tolerance":.25,
+              "general_goal_checker.yaw_goal_tolerance":.25}
+    need(live["controller"]==c["expected_controller_params"]==expected,"E_RECOVERY_CONTROLLER_PARAMS")
+    return dict(policy=c["policy"],bt_sha256=c["generated_sha256"],controller=expected)
+
 def review_startup(p,e,source,run):
     c=e["navigation_startup_control"]
     need(c["source_sha"]==source and c["run_id"]==run and c["policy"]=="E_EXPLICIT_NAV_STARTUP_ONCE"
@@ -166,6 +187,7 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
         need(e["scope"]=="ACTUAL_E_SINGLE_WORLD_CI_C_PREDICTOR_DOUBLE" and e["verdict"]=="E_SINGLE_WORLD_CI_DOUBLE_L2_PASS" and e["first_error"] is None,"E_L2_NOT_GREEN")
     need(e["navigate_to_pose_goals_sent"]==3 and e["velocity_commands_published"]==0 and e["moving"]["nav_quiescent"],"GOAL_COUNT")
     startup=review_startup(p,e,source,run)
+    recovery=review_recovery(p,e)
     # Verify E-only AMCL candidate independently; planning map remains B-pinned.
     if e.get("localization_map_sha256")=="67b40b1cbdb2eba004c8374676bb3f9cfb255d88b9be3809cd5c5f2cb8f7fc21":
         import numpy as np
@@ -245,7 +267,7 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
         need(origin["source_sha"]==source,"OWNER_INSTALLED_SOURCE_PIN")
     shutdown=b.shutdown(p,e)
     return dict(verdict="E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS" if fixture else "E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS" if owner else "E_INDEPENDENT_CI_DOUBLE_PHYSICAL_QA_PASS",source_sha=source,run_id=run,cold_slot=cold_slot,pose_path=pose_path,
-        geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,startup=startup,
+        geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,startup=startup,recovery=recovery,
         model=model,shutdown=shutdown,owner_l3="REVIEW_REQUIRED" if owner else "NOT_RUN",actual_private_model_loaded=owner,synthetic_model_loaded=fixture)
 
 def main():

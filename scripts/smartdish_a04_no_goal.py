@@ -202,7 +202,11 @@ def run(a, *, product_session=None,owner=None):
         bridgefile=static/"live_bridge.yaml";bridgefile.write_text(yaml.safe_dump(bridge,sort_keys=False))
         params=static/"live_nav2.yaml";config=overlay(a.params,params)
         if a.motion:
-            config=moving_params(config);params.write_text(yaml.safe_dump(config,sort_keys=False))
+            config=moving_params(config)
+            if product_session is not None:
+                from smartdish_e_product_nav_recovery import prepare as prepare_recovery
+                evidence["nav_recovery_policy"]=prepare_recovery(config,static)
+            params.write_text(yaml.safe_dump(config,sort_keys=False))
         map_path=a.map.resolve() if a.mode=="original" else static/"candidate.yaml"
         cfg,grid=read_map(map_path)
         amcl_map=localization_map(g,static,surface_only=product_session is not None) if a.motion else map_path
@@ -442,6 +446,19 @@ def run(a, *, product_session=None,owner=None):
             observed={k:(v.integer_value if type(expected[k]) is int else v.double_value) for k,v in zip(keys,values)}
             require(all(abs(observed[k]-expected[k])<1e-9 for k in keys),"AMCL_RUNTIME_PARAMETER_DRIFT")
             evidence["live_amcl_candidate_params"]=observed
+            if product_session is not None:
+                expected_recovery=evidence["nav_recovery_policy"]
+                controller=AsyncParameterClient(node,"/controller_server")
+                wait(controller.services_are_ready,10,"LIVE_E_CONTROLLER_PARAMS")
+                keys=list(expected_recovery["expected_controller_params"])
+                values=future(controller.get_parameters(keys),8,"LIVE_E_CONTROLLER_PARAMS").values
+                live={k:v.double_value for k,v in zip(keys,values)}
+                require(live==expected_recovery["expected_controller_params"],"E_CONTROLLER_PARAM_DRIFT")
+                bt=AsyncParameterClient(node,"/bt_navigator")
+                wait(bt.services_are_ready,10,"LIVE_E_BT_PARAM")
+                path=future(bt.get_parameters(["default_nav_to_pose_bt_xml"]),8,"LIVE_E_BT_PARAM").values[0].string_value
+                require(path==expected_recovery["generated_path"] and sha(path)==expected_recovery["generated_sha256"],"E_BT_RUNTIME_DRIFT")
+                evidence["live_nav_recovery_policy"]=dict(controller=live,bt_path=path,bt_sha256=sha(path))
         tf={}
         for name in ("odom","base_footprint","base_link"):
             t=buffer.lookup_transform("map",name,Time())
