@@ -7,6 +7,8 @@ MODE="${1:---run}"
 BOOT_PIN="${SMARTDISH_E_BOOTSTRAP_SHA:-}"
 OWNER_PIN=103d13be6edd99e6367eec382adc93d95a9b1a39
 C_PIN=ea0de9ce0c5b9ee1c500421b9de0feea5f68cffc
+RUNTIME_PIN="$OWNER_PIN"
+[[ "$MODE" != --integration-test ]] || RUNTIME_PIN="$BOOT_PIN"
 RAW=https://raw.githubusercontent.com/silverbjin/samsung_AXI
 [[ "$BOOT_PIN" =~ ^[0-9a-f]{40}$ ]] || { echo E_BOOTSTRAP_IMMUTABLE_PIN_REQUIRED;exit 2; }
 [[ "$EUID" != 0 && -n "${WSL_DISTRO_NAME:-}" && -z "${GITHUB_ACTIONS:-}" && "${CI:-}" != true && -t 0 ]] || { echo E_BOOTSTRAP_WSL2_USER_TTY_REQUIRED;exit 2; }
@@ -28,7 +30,7 @@ stage=DOWNLOAD
 finish() {
   rc=$?
   trap - EXIT INT TERM
-  printf 'bootstrap_pin=%s\nowner_pin=%s\nc_installer_pin=%s\nmode=%s\nstage=%s\nexit_code=%s\n' "$BOOT_PIN" "$OWNER_PIN" "$C_PIN" "$MODE" "$stage" "$rc" > "$OUT/status.txt"
+  printf 'bootstrap_pin=%s\nowner_pin=%s\nc_installer_pin=%s\nmode=%s\nstage=%s\nexit_code=%s\n' "$BOOT_PIN" "$RUNTIME_PIN" "$C_PIN" "$MODE" "$stage" "$rc" > "$OUT/status.txt"
   rm -rf -- "$TMP"
   if tar -C "$OUT" -czf "$OUT.tar.gz" . && sha256sum "$OUT.tar.gz" > "$OUT.tar.gz.sha256"; then
     echo "E_BOOTSTRAP_EVIDENCE=$OUT.tar.gz"
@@ -72,8 +74,15 @@ missing=()
 for pkg in "${packages[@]}"; do
   if [[ "$(dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null || true)" != "install ok installed" ]]; then missing+=("$pkg"); fi
 done
+VENV="$HOME/.venvs/smartdish-c-v1-py312-cpu"
+# Classify platform presence separately from model and subsequent ABI validity.
+if [[ ! -e /opt/ros/jazzy/setup.bash && ! -e "$VENV" && ! -L "$VENV" ]]; then
+  INITIAL_CLASS=FRESH
+elif (( ${#missing[@]} )) || [[ ! -f /opt/ros/jazzy/setup.bash || ! -d "$VENV" ]]; then
+  INITIAL_CLASS=PARTIAL
+else INITIAL_CLASS=EXISTING_UNVERIFIED; fi
+echo "E_BOOTSTRAP_ENV_INITIAL=$INITIAL_CLASS" | tee "$OUT/environment.log"
 if (( ${#missing[@]} )); then
-  if [[ -f /opt/ros/jazzy/setup.bash ]]; then echo E_BOOTSTRAP_ENV_CLASS=PARTIAL; else echo E_BOOTSTRAP_ENV_CLASS=FRESH_OR_PARTIAL; fi
   printf 'E_BOOTSTRAP_MISSING_APT=%s\n' "${missing[@]}" | tee "$OUT/missing_apt.log"
   read -r -p '누락 시스템 패키지 설치 승인 YES-E-INSTALL-DEPS: ' consent </dev/tty
   [[ "$consent" == YES-E-INSTALL-DEPS ]] || { echo E_BOOTSTRAP_SYSTEM_INSTALL_DECLINED;exit 2; }
@@ -126,13 +135,14 @@ VENV="$HOME/.venvs/smartdish-c-v1-py312-cpu"
 if [[ -e "$VENV" || -L "$VENV" ]]; then
   # Existing incomplete or foreign venv is never repaired/replaced implicitly.
   /usr/bin/python3 "$TMP/smartdish_e_c_runtime_guard.py" --c-venv "$VENV" --ros-python /usr/bin/python3 | tee "$OUT/c_guard.log" ||
-    { echo E_BOOTSTRAP_EXISTING_C_VENV_REVIEW_REQUIRED;exit 2; }
+    { echo E_BOOTSTRAP_ENV_CLASS=DRIFT | tee -a "$OUT/environment.log"; echo E_BOOTSTRAP_EXISTING_C_VENV_REVIEW_REQUIRED;exit 2; }
 else
   echo E_BOOTSTRAP_INSTALL_C_CPU_VENV
   SMARTDISH_C_PIN="$C_PIN" bash "$TMP/smartdish_c_v1_install_cpu_venv.sh" | tee "$OUT/c_install.log"
   /usr/bin/python3 "$TMP/smartdish_e_c_runtime_guard.py" --c-venv "$VENV" --ros-python /usr/bin/python3 | tee "$OUT/c_guard.log"
 fi
 stage=READY
+echo E_BOOTSTRAP_ENV_CLASS=READY | tee -a "$OUT/environment.log"
 if [[ "$model_ready" == 0 ]]; then echo E_BOOTSTRAP_RUNTIME_READY_PRIVATE_MODEL_MISSING;exit 2; fi
 # Recheck destination after provisioning; no download or regeneration of private weights.
 if [[ "$MODE" != --integration-test ]]; then
