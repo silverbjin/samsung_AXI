@@ -188,7 +188,24 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
     need(e["navigate_to_pose_goals_sent"]==3 and e["velocity_commands_published"]==0 and e["moving"]["nav_quiescent"],"GOAL_COUNT")
     startup=review_startup(p,e,source,run)
     recovery=review_recovery(p,e)
+    # Independently verify the exact candidate and real ROS parameter response.
+    import yaml
+    sensor_expected={"laser_model_type":"likelihood_field_prob","sigma_hit":.08,"do_beamskip":False,
+                     "max_beams":120,"z_hit":.90,"z_rand":.10,"laser_max_range":3.5}
+    sensor_baseline=sensor_expected|{"laser_model_type":"likelihood_field","sigma_hit":.045}
+    config=p/"static/live_nav2.yaml"
+    amcl=yaml.safe_load(config.read_text())["amcl"]["ros__parameters"]
+    need(sha(config)==e["params_sha256"] and e["amcl_sensor_policy"]==dict(
+         policy="E_SURFACE_LIKELIHOOD_FIELD_PROB_008_V1",baseline=sensor_baseline,expected=sensor_expected)
+         and e["live_amcl_sensor_model"]==sensor_expected and all(amcl[k]==v for k,v in sensor_expected.items()),
+         "E_AMCL_SENSOR_POLICY")
+    numeric={"alpha1":.015,"alpha2":.015,"alpha3":.015,"alpha4":.015,"alpha5":.015,
+             "update_min_d":.05,"update_min_a":.05,"sigma_hit":.08,"z_hit":.90,"z_rand":.10,
+             "max_beams":120,"laser_min_range":.12,"laser_max_range":3.5,"min_particles":1000,
+             "max_particles":3000,"pf_err":.03}
+    need(e["live_amcl_candidate_params"]==numeric and all(amcl[k]==v for k,v in numeric.items()),"E_AMCL_UNREVIEWED_PARAM")
     # Verify E-only AMCL candidate independently; planning map remains B-pinned.
+    need(e.get("localization_map_sha256")=="67b40b1cbdb2eba004c8374676bb3f9cfb255d88b9be3809cd5c5f2cb8f7fc21","E_AMCL_SURFACE_REQUIRED")
     if e.get("localization_map_sha256")=="67b40b1cbdb2eba004c8374676bb3f9cfb255d88b9be3809cd5c5f2cb8f7fc21":
         import numpy as np
         from scipy.ndimage import binary_erosion
@@ -267,7 +284,7 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
         need(origin["source_sha"]==source,"OWNER_INSTALLED_SOURCE_PIN")
     shutdown=b.shutdown(p,e)
     return dict(verdict="E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS" if fixture else "E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS" if owner else "E_INDEPENDENT_CI_DOUBLE_PHYSICAL_QA_PASS",source_sha=source,run_id=run,cold_slot=cold_slot,pose_path=pose_path,
-        geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,startup=startup,recovery=recovery,
+        geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,startup=startup,recovery=recovery,amcl_sensor_model=sensor_expected,
         model=model,shutdown=shutdown,owner_l3="REVIEW_REQUIRED" if owner else "NOT_RUN",actual_private_model_loaded=owner,synthetic_model_loaded=fixture)
 
 def main():

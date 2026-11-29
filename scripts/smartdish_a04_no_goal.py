@@ -206,6 +206,8 @@ def run(a, *, product_session=None,owner=None):
             if product_session is not None:
                 from smartdish_e_product_nav_recovery import prepare as prepare_recovery
                 evidence["nav_recovery_policy"]=prepare_recovery(config,static)
+                from smartdish_e_product_localization import tune_sensor_model
+                evidence["amcl_sensor_policy"]=tune_sensor_model(config)
             params.write_text(yaml.safe_dump(config,sort_keys=False))
         map_path=a.map.resolve() if a.mode=="original" else static/"candidate.yaml"
         cfg,grid=read_map(map_path)
@@ -447,6 +449,11 @@ def run(a, *, product_session=None,owner=None):
             require(all(abs(observed[k]-expected[k])<1e-9 for k in keys),"AMCL_RUNTIME_PARAMETER_DRIFT")
             evidence["live_amcl_candidate_params"]=observed
             if product_session is not None:
+                sensor=future(amcl_client.get_parameters(["laser_model_type","do_beamskip"]),8,"LIVE_E_AMCL_SENSOR_MODEL").values
+                live_sensor={"laser_model_type":sensor[0].string_value,"do_beamskip":sensor[1].bool_value}
+                live_sensor.update({k:observed[k] for k in ("sigma_hit","max_beams","z_hit","z_rand","laser_max_range")})
+                require(live_sensor==evidence["amcl_sensor_policy"]["expected"],"E_AMCL_SENSOR_RUNTIME_DRIFT")
+                evidence["live_amcl_sensor_model"]=live_sensor
                 expected_recovery=evidence["nav_recovery_policy"]
                 controller=AsyncParameterClient(node,"/controller_server")
                 wait(controller.services_are_ready,10,"LIVE_E_CONTROLLER_PARAMS")

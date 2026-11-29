@@ -17,3 +17,23 @@ def test_transport_summary_real_header_gaps(tmp_path):
     r=transport_summary(p);assert r["robot_rows"]==3 and r["max_pose_header_gaps_ns"]["waffle_pi"]==300_000_000
     with p.open("a") as f:f.write("OVERFLOW\n")
     assert transport_summary(p)["errors"]
+
+
+from smartdish_e_product_localization import tune_sensor_model
+import pytest
+from copy import deepcopy
+
+def test_e_amcl_sensor_candidate_preserves_all_other_params():
+    p={"laser_model_type":"likelihood_field","sigma_hit":.045,"do_beamskip":False,
+       "max_beams":120,"z_hit":.90,"z_rand":.10,"laser_max_range":3.5,
+       "alpha1":.015,"alpha4":.015,"min_particles":1000,"max_particles":3000,
+       "update_min_d":.05,"transform_tolerance":1.,"robot_model_type":"nav2_amcl::DifferentialMotionModel"}
+    config={"amcl":{"ros__parameters":p},"controller_server":{"ros__parameters":{"untouched":True}}}
+    before=deepcopy(config)
+    receipt=tune_sensor_model(config)
+    assert p==before["amcl"]["ros__parameters"]|{"laser_model_type":"likelihood_field_prob","sigma_hit":.08}
+    assert config["controller_server"]==before["controller_server"]
+    assert receipt["policy"]=="E_SURFACE_LIKELIHOOD_FIELD_PROB_008_V1"
+    assert receipt["expected"]["do_beamskip"] is False
+    assert receipt["baseline"]["sigma_hit"]==.045
+    with pytest.raises(RuntimeError,match="BASELINE_DRIFT"):tune_sensor_model(config)

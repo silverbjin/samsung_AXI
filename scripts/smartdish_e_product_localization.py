@@ -12,3 +12,17 @@ def surface_grid(filled):
     interior=occupied&binary_erosion(occupied)
     result=a.copy();result[interior]=205
     return result
+
+
+SENSOR_POLICY="E_SURFACE_LIKELIHOOD_FIELD_PROB_008_V1"
+def tune_sensor_model(config):
+    """Only E's simulation-specific sensor likelihood candidate.
+    No changes to map, motion model, TF, beam rejection, or safety limits.
+    """
+    p=config["amcl"]["ros__parameters"]
+    baseline={"laser_model_type":"likelihood_field","sigma_hit":.045,"do_beamskip":False,
+              "max_beams":120,"z_hit":.90,"z_rand":.10,"laser_max_range":3.5}
+    if any(p.get(k)!=v for k,v in baseline.items()):
+        raise RuntimeError("E_AMCL_SENSOR_BASELINE_DRIFT")
+    p.update(laser_model_type="likelihood_field_prob",sigma_hit=.08)
+    return dict(policy=SENSOR_POLICY,baseline=baseline,expected={k:p[k] for k in baseline})
