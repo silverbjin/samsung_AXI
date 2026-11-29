@@ -2,7 +2,7 @@
 import argparse,hashlib,importlib.util,json,os,sys,time
 from collections import OrderedDict
 from pathlib import Path
-from smartdish_e_product_owner_scope import require_owner,MODEL_VERSION,MODEL_SHA,MODEL_SCOPE,C_VERSIONS,loaded_receipt
+from smartdish_e_product_owner_scope import require_owner,MODEL_VERSION,MODEL_SHA,MODEL_SCOPE,C_VERSIONS,loaded_receipt,fixture_mode,fixture_receipt,FIXTURE_SCOPE,FIXTURE_VERSION
 
 def write_json(path,body):
     with path.open("x") as f:json.dump(body,f,sort_keys=True,allow_nan=False);f.write("\n")
@@ -32,14 +32,21 @@ def main():
         module_hashes[name]=sha(actual.read_bytes())
     meta=dict(scope=MODEL_SCOPE,private_model_loaded=True,checkpoint_sha256=MODEL_SHA,
               model_version=MODEL_VERSION,test4_opened=False,general_product_approved=False)
+    fixture=fixture_mode()
+    version_expected=FIXTURE_VERSION if fixture else MODEL_VERSION
+    digest=os.environ["SMARTDISH_E_FIXTURE_SHA"] if fixture else MODEL_SHA
+    if fixture:meta.update(scope=FIXTURE_SCOPE,private_model_loaded=False,synthetic_model_loaded=True,checkpoint_sha256=digest,model_version=FIXTURE_VERSION,model_performance_pass=False)
     class RealObservedC(ProductStabilityInferenceNode):
         def __init__(self):
             self.raw=OrderedDict();self.real=None
             def load(path,**kwargs):
-                if path!=a.checkpoint or path.is_symlink() or sha(path.read_bytes())!=MODEL_SHA or kwargs!={"owner_gazebo_integration":True}:
+                if path!=a.checkpoint or path.is_symlink() or sha(path.read_bytes())!=digest or kwargs!={"owner_gazebo_integration":True}:
                     raise RuntimeError("E_OWNER_MODEL_PIN")
-                self.real,version=load_predictor(path,**kwargs)
-                if version!=MODEL_VERSION:raise RuntimeError("E_OWNER_VERSION")
+                if fixture:
+                    from smartdish_e_product_fixture_model import load_fixture
+                    self.real,version=load_fixture(path,digest)
+                else:self.real,version=load_predictor(path,**kwargs)
+                if version!=version_expected:raise RuntimeError("E_OWNER_VERSION")
                 import torch,torchvision,numpy,PIL
                 site=Path(os.environ["SMARTDISH_E_C_SITE_PACKAGES"]).resolve()
                 versions=C_VERSIONS
@@ -51,10 +58,10 @@ def main():
                 return self.predict,version
             super().__init__(parameter_overrides=[Parameter("owner_gazebo_integration",value=True),
                  Parameter("model_path",value=str(a.checkpoint))],predictor_loader=load)
-            if self.core.predictor is None or self.core.model_version!=MODEL_VERSION or self.real is None:
+            if self.core.predictor is None or self.core.model_version!=version_expected or self.real is None:
                 raise RuntimeError("E_OWNER_ACTUAL_MODEL_NOT_LOADED")
             receipt=meta|{"versions":self.versions,"bytes":a.checkpoint.stat().st_size,"installed_module_hashes":module_hashes}
-            if not loaded_receipt(receipt):raise RuntimeError("E_OWNER_C_LOADED_RECEIPT")
+            if not (fixture_receipt(receipt,digest,loaded=True) if fixture else loaded_receipt(receipt)):raise RuntimeError("E_OWNER_C_LOADED_RECEIPT")
             tmp=a.out/"owner_c_loaded.tmp";write_json(tmp,receipt)
             os.replace(tmp,a.out/"owner_c_loaded.json")
         def _image(self,msg):

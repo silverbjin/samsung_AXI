@@ -141,9 +141,10 @@ def run(a, *, product_session=None,owner=None):
         require(os.environ.get("CI")=="true" and os.environ.get("GITHUB_ACTIONS")=="true" and
                 os.environ.get("GZ_PARTITION","").startswith("smartdish_a04_") and not os.environ.get("WSL_DISTRO_NAME"),"CI_ONLY")
     else:
-        from smartdish_e_product_owner_scope import require_owner,OWNER_VERDICT,OWNER_SCOPE
+        from smartdish_e_product_owner_scope import require_owner,OWNER_VERDICT,OWNER_SCOPE,FIXTURE_VERDICT,FIXTURE_SESSION
         require(product_session is not None,"E_OWNER_PRODUCT_SESSION_REQUIRED")
         require_owner(owner["pin"],owner["run_id"])
+        if owner.get("fixture"):OWNER_VERDICT,OWNER_SCOPE=FIXTURE_VERDICT,FIXTURE_SESSION
     if product_session is not None:require(a.motion and a.mode=="candidate" and a.mission=="product","E_PRODUCT_SCOPE")
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     evidence={"scope":"ACTUAL_NAV2_COMPUTE_PATH_ONLY_NO_MOTION","mode":a.mode,

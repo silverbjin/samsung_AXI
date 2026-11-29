@@ -1,7 +1,7 @@
 """Actual Owner Tk UI. No automatic start, threshold or staff approval."""
 import json,os,time,sys
 from pathlib import Path
-from smartdish_e_product_owner_scope import require_owner,owner_request
+from smartdish_e_product_owner_scope import require_owner,owner_request,fixture_mode
 def main():
     require_owner(os.environ["SMARTDISH_E_SOURCE_SHA"],os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"])
     import tkinter as tk
@@ -15,7 +15,7 @@ def main():
     from smartdish_service.product_recovery_ui import RecoveryView,read_layout
     from smartdish_service.product_recovery_thresholds import ThresholdTransaction
     from smartdish_service.product_admission import product_ai_on_authorized
-    if not product_ai_on_authorized(True,owner_gazebo_integration=True):raise RuntimeError("E_OWNER_UI_ADMISSION")
+    if not fixture_mode() and not product_ai_on_authorized(True,owner_gazebo_integration=True):raise RuntimeError("E_OWNER_UI_ADMISSION")
     out=Path(sys.argv[1]);rclpy.init();node=Node("smartdish_ui")
     root=tk.Tk();qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)
     pubs={k:node.create_publisher(String,"/collection/"+k,qos) for k in ("request","staff_confirm")}
@@ -36,6 +36,10 @@ def main():
                 return
             super().start()
     view=OwnerView(root,read_layout(Path(get_package_share_directory("smartdish_service"))/"config/ui_layout.yaml"),send,txn.request,True)
+    if fixture_mode():
+        root.title("SmartDish — SYNTHETIC MODEL / 통합 테스트 전용")
+        import tkinter.ttk as ttk
+        ttk.Label(root,text="테스트 모델: 고정 UNSTABLE 출력 · 실제 AI 품질 판단 아님").pack(side="top")
     def status(m):
         d=json.loads(m.data);view.on_status(d)
         if d.get("request_id")==view.request_id:record("status",d)

@@ -14,8 +14,9 @@ def check_identity(env,kernel,tty,pin,run_id):
         raise RuntimeError("E_OWNER_WSL2_TTY_GUI_REQUIRED")
     if (not re.fullmatch("[0-9a-f]{40}",pin) or not re.fullmatch("[0-9]{8}T[0-9]{6}Z-[0-9]+",run_id) or
         env.get("SMARTDISH_E_OWNER_PRODUCT_RUN")!=run_id or env.get("SMARTDISH_E_SOURCE_SHA")!=pin or
-        env.get("GZ_PARTITION")!="smartdish_a04_owner_"+run_id or env.get("SMARTDISH_E_OWNER_CONSENT")!="YES-E-PRODUCT-GO"):
+        env.get("GZ_PARTITION")!="smartdish_a04_owner_"+run_id or env.get("SMARTDISH_E_OWNER_CONSENT")!=("YES-E-INTEGRATION-TEST-GO" if env.get("SMARTDISH_E_MODEL_MODE")=="fixture" else "YES-E-PRODUCT-GO")):
         raise RuntimeError("E_OWNER_SESSION_IDENTITY")
+    if env.get("SMARTDISH_E_MODEL_MODE","private") not in ("private","fixture"):raise RuntimeError("E_OWNER_BAD_MODEL_MODE")
     if not re.fullmatch("[0-9]+",env.get("ROS_DOMAIN_ID","")):
         raise RuntimeError("E_OWNER_DOMAIN_REQUIRED")
 
@@ -47,3 +48,19 @@ def loaded_receipt(d):
             isinstance(d.get("installed_module_hashes"),dict) and
             set(d["installed_module_hashes"])=={"model_runtime","product_stability_inference_node","product_inference"} and
             all(isinstance(x,str) and re.fullmatch("[0-9a-f]{64}",x) for x in d["installed_module_hashes"].values()))
+
+FIXTURE_VERSION="resnet18-local-fixture-v1"
+FIXTURE_SCOPE="WSL2_LOCAL_SYNTHETIC_MODEL_TEST_ONLY"
+FIXTURE_SESSION="ACTUAL_E_SINGLE_WORLD_WSL2_SYNTHETIC_MODEL"
+FIXTURE_VERDICT="E_WSL2_SYNTHETIC_INTEGRATION_CANDIDATE"
+def fixture_mode():
+    return os.environ.get("SMARTDISH_E_MODEL_MODE")=="fixture"
+def fixture_receipt(d,sha=None,loaded=False):
+    digest=d.get("checkpoint_sha256")
+    return (d.get("scope")==FIXTURE_SCOPE and d.get("model_version")==FIXTURE_VERSION and
+            d.get("private_model_loaded") is False and d.get("synthetic_model_loaded") is True and
+            d.get("model_performance_pass") is False and d.get("general_product_approved") is False and
+            d.get("test4_opened") is False and isinstance(digest,str) and re.fullmatch("[0-9a-f]{64}",digest) is not None and
+            digest!=MODEL_SHA and (sha is None or digest==sha) and
+            (not loaded or (d.get("versions")==C_VERSIONS and isinstance(d.get("bytes"),int) and d["bytes"]>0 and
+                set(d.get("installed_module_hashes",{}))=={"model_runtime","product_stability_inference_node","product_inference"})))

@@ -2,19 +2,27 @@
 # Exact-SHA WSL2 Owner product candidate. No CI spoofing, no automatic staff approval, no torch install.
 set -Eeuo pipefail
 MODE="${1:---run}"
-[[ $# -le 1 && "$MODE" =~ ^--(preflight|run)$ ]] || { echo E_OWNER_BAD_MODE; exit 2; }
+[[ $# -le 1 && "$MODE" =~ ^--(preflight|run|integration-test)$ ]] || { echo E_OWNER_BAD_MODE; exit 2; }
 PIN="${SMARTDISH_E_SOURCE_SHA:-}"
 L2_PIN=28dd5150b96ae842bebab1cd2ee1a3ce78cc4a33
 UP_PIN=45633014a14e8f438495b532a723e4ad45cbbd31
 CHECKPOINT="${SMARTDISH_C_V1_CHECKPOINT:-}"
-[[ "$PIN" =~ ^[0-9a-f]{40}$ && "$CHECKPOINT" = /* && -f "$CHECKPOINT" && ! -L "$CHECKPOINT" ]] || { echo E_OWNER_PIN_OR_PRIVATE_CHECKPOINT_REQUIRED; exit 2; }
+[[ "$PIN" =~ ^[0-9a-f]{40}$ ]] || { echo E_OWNER_PIN_REQUIRED; exit 2; }
+export SMARTDISH_E_MODEL_MODE=private
+if [[ "$MODE" == --integration-test ]]; then
+  export SMARTDISH_E_MODEL_MODE=fixture
+else
+  [[ "$CHECKPOINT" = /* && -f "$CHECKPOINT" && ! -L "$CHECKPOINT" ]] || { echo E_OWNER_PRIVATE_CHECKPOINT_REQUIRED;exit 2; }
+fi
 [[ -n "${WSL_DISTRO_NAME:-}" && -z "${GITHUB_ACTIONS:-}" && "${CI:-}" != true && -t 0 && -r /dev/tty && -w /dev/tty && -n "${DISPLAY:-}" ]] || { echo E_OWNER_WSL2_TTY_GUI_REQUIRED; exit 2; }
 grep -qi microsoft /proc/sys/kernel/osrelease || { echo E_OWNER_WSL_KERNEL_REQUIRED; exit 2; }
 . /etc/os-release
 [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]] || { echo E_OWNER_UBUNTU_2404_REQUIRED; exit 2; }
 WORK="$HOME/samsung_AXI_e_product_recovery/$PIN"
 case "$(realpath -m "$WORK")" in /mnt/*) echo E_OWNER_EXT4_REQUIRED;exit 2;; esac
-case "$(realpath "$CHECKPOINT")" in "$(realpath -m "$WORK")"/*) echo E_OWNER_MODEL_MUST_STAY_OUTSIDE_REPO;exit 2;; esac
+if [[ "$MODE" != --integration-test ]]; then
+  case "$(realpath "$CHECKPOINT")" in "$(realpath -m "$WORK")"/*) echo E_OWNER_MODEL_MUST_STAY_OUTSIDE_REPO;exit 2;; esac
+fi
 REPO=https://github.com/silverbjin/samsung_AXI.git
 RUNNER="$(realpath "${BASH_SOURCE[0]}")"
 export GIT_TERMINAL_PROMPT=0
@@ -58,11 +66,13 @@ finish() {
   fi
   echo "E_OWNER_EVIDENCE=$EVD/a04-live.tar.gz"
   cat "$EVD/a04-live.tar.gz.sha256"
-  if [[ "$MODE" == --run && "$rc" == 0 ]]; then
-    /usr/bin/python3 scripts/smartdish_e_product_qa_adapter.py --owner --tar "$EVD/a04-live.tar.gz" \
+  if [[ "$MODE" != --preflight && "$rc" == 0 ]]; then
+    QA_MODE=--owner
+    [[ "$MODE" != --integration-test ]] || QA_MODE=--fixture
+    /usr/bin/python3 scripts/smartdish_e_product_qa_adapter.py "$QA_MODE" --tar "$EVD/a04-live.tar.gz" \
       --sidecar "$EVD/a04-live.tar.gz.sha256" --repo "$WORK" --out "$EVD/qa" --source-sha "$PIN" --run-id "$RUN"
     if [[ $? != 0 ]]; then echo E_OWNER_PHYSICAL_QA_HOLD; exit 3; fi
-    echo E_OWNER_WSL2_PRODUCT_L3_CANDIDATE_REVIEW_REQUIRED
+    if [[ "$MODE" == --integration-test ]]; then echo E_WSL2_SYNTHETIC_INTEGRATION_CANDIDATE_REVIEW_REQUIRED; else echo E_OWNER_WSL2_PRODUCT_L3_CANDIDATE_REVIEW_REQUIRED; fi
     echo "E_OWNER_QA=$EVD/qa/e_independent_qa.json"
   fi
   exit "$rc"
@@ -86,7 +96,13 @@ exec 8>"$HOME/.venvs/.smartdish-c-v1.install.lock"
 flock -n -s 8 || { echo E_OWNER_C_VENV_UPDATE_IN_PROGRESS;exit 2; }
 /usr/bin/python3 scripts/smartdish_e_c_runtime_guard.py --c-venv "$C_VENV" --ros-python /usr/bin/python3 | tee "$ROOT/c_runtime_guard.log"
 export SMARTDISH_E_C_SITE_PACKAGES="$C_VENV/lib/python3.12/site-packages"
-/usr/bin/python3 scripts/smartdish_e_owner_model_preflight.py --checkpoint "$CHECKPOINT" --report "$ROOT/model_preflight.json"
+if [[ "$MODE" == --integration-test ]]; then
+  CHECKPOINT="$EVD/fixture/fixture_resnet18.pt"
+  "$C_VENV/bin/python" scripts/smartdish_e_product_fixture_model.py --out "$CHECKPOINT" --report "$ROOT/model_preflight.json"
+  export SMARTDISH_E_FIXTURE_SHA="$(sha256sum "$CHECKPOINT" | cut -d' ' -f1)"
+else
+  /usr/bin/python3 scripts/smartdish_e_owner_model_preflight.py --checkpoint "$CHECKPOINT" --report "$ROOT/model_preflight.json"
+fi
 UP="$WORK/src/upstream/turtlebot3_simulations"
 if [[ ! -e "$UP" ]]; then
   mkdir -p "$UP";git -C "$UP" init -q
@@ -116,8 +132,13 @@ PARAMS="$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.ya
 echo E_OWNER_PRODUCT_PREFLIGHT_PASS_NO_GOAL
 if [[ "$MODE" == --preflight ]]; then exit 0; fi
 echo '실제 WSL2 Gazebo 단일 세션을 시작합니다. UI에서 임계값 적용, T03 수거 시작, 신규 RGB 확인 및 직원 승인을 직접 수행하십시오.'
-read -r -p 'YES-E-PRODUCT-GO 입력: ' consent </dev/tty
-[[ "$consent" == YES-E-PRODUCT-GO ]] || { echo E_OWNER_CONSENT_DENIED;exit 2; }
+CONSENT=YES-E-PRODUCT-GO
+if [[ "$MODE" == --integration-test ]]; then
+  CONSENT=YES-E-INTEGRATION-TEST-GO
+  echo '합성 모델 통합 검수 전용: 실제 AI 품질/Owner L3 인수 불가.'
+fi
+read -r -p "$CONSENT 입력: " consent </dev/tty
+[[ "$consent" == "$CONSENT" ]] || { echo E_OWNER_CONSENT_DENIED;exit 2; }
 export SMARTDISH_E_OWNER_CONSENT="$consent"
 STARTED=1
 /usr/bin/python3 -u scripts/smartdish_e_product_supervisor.py --owner \

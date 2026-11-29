@@ -93,8 +93,13 @@ def review_waits(trace_root,d_events,request_id):
 def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spin,wait,*,owner=None):
     if owner is None:require_ci()
     else:
-        from smartdish_e_product_owner_scope import require_owner,MODEL_VERSION,MODEL_SHA,MODEL_SCOPE,model_receipt
+        from smartdish_e_product_owner_scope import require_owner,MODEL_VERSION,MODEL_SHA,MODEL_SCOPE,model_receipt,fixture_receipt,FIXTURE_SCOPE,FIXTURE_VERSION
         require_owner(owner["pin"],owner["run_id"])
+    fixture=owner is not None and owner.get("fixture") is True
+    if fixture:
+        fixture_sha=os.environ["SMARTDISH_E_FIXTURE_SHA"]
+        valid_model=lambda d:fixture_receipt(d,fixture_sha)
+    elif owner is not None:valid_model=model_receipt
     gate_paths(e)
     # Only the validated A candidate map (original remains untouched) may be used.
     require(e["map_sha256"]=="b73920d77e7e40577958b672dbf6a6fcc5e3bb1bcaeb4b018663bc5d101ef87a" and
@@ -166,6 +171,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         phase("D_NODE_BEGIN")
         d=make_recovery_node(owner_ai_requested=True,nav_timeout_s=NAV_WALL_TIMEOUT_S)
         if owner is None:d.logic.model_version=MODEL # CI-only explicit separate identity; no product admission mutation.
+        elif fixture:d.logic.model_version=FIXTURE_VERSION # explicit WSL2 test-only identity, not product admission
         else:require(d.logic.model_version==MODEL_VERSION,"E_OWNER_D_MODEL_ADMISSION")
         old_emit=d.logic.emit
         def emit(topic,**kw):
@@ -229,7 +235,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             while not (out/"owner_c_loaded.json").exists() and time.monotonic()<until:
                 require(c_proc.poll() is None,"E_OWNER_C_EXIT_BEFORE_READY")
                 spin()
-            require((out/"owner_c_loaded.json").is_file() and model_receipt(json.loads((out/"owner_c_loaded.json").read_text())),"E_OWNER_C_NOT_READY")
+            require((out/"owner_c_loaded.json").is_file() and valid_model(json.loads((out/"owner_c_loaded.json").read_text())),"E_OWNER_C_NOT_READY")
         phase("EXECUTOR_START_BEGIN")
         for worker in workers:worker.start()
         phase("INIT_COMPLETE",False)
@@ -319,11 +325,12 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         if owner is None:
             e["model_scope"]="CI_DOUBLE_NOT_ACTUAL_MODEL";e["private_model_loaded"]=False
         else:
-            require(model_receipt(c_receipt) and model_receipt(json.loads((out/"owner_c_loaded.json").read_text())),"E_OWNER_MODEL_PROVENANCE")
+            require(valid_model(c_receipt) and valid_model(json.loads((out/"owner_c_loaded.json").read_text())),"E_OWNER_MODEL_PROVENANCE")
             require(c_receipt["prediction"]=={"status":aibody["raw_status"],"confidence":aibody["raw_confidence"]},"E_OWNER_ACTUAL_PREDICTION_MISMATCH")
-            e["model_scope"]=MODEL_SCOPE;e["private_model_loaded"]=True;e["checkpoint_sha256"]=MODEL_SHA
+            e["model_scope"]=FIXTURE_SCOPE if fixture else MODEL_SCOPE;e["private_model_loaded"]=not fixture;e["checkpoint_sha256"]=fixture_sha if fixture else MODEL_SHA
+            if fixture:e["synthetic_model_loaded"]=True;e["model_performance_pass"]=False
             e["owner_l2_baseline"]="28dd5150b96ae842bebab1cd2ee1a3ce78cc4a33"
-            e["owner_acceptance"]="REVIEW_REQUIRED";e["test4_opened"]=False
+            e["owner_acceptance"]="NOT_APPLICABLE_SYNTHETIC" if fixture else "REVIEW_REQUIRED";e["test4_opened"]=False
         save(out/"moving_progress.json",m)
     except BaseException:
         if runtime:

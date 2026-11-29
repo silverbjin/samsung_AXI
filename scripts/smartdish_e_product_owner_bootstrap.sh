@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 umask 077
 MODE="${1:---run}"
-[[ $# -le 1 && "$MODE" =~ ^--(prepare|preflight|run)$ ]] || { echo E_BOOTSTRAP_BAD_MODE; exit 2; }
+[[ $# -le 1 && "$MODE" =~ ^--(prepare|preflight|run|integration-test)$ ]] || { echo E_BOOTSTRAP_BAD_MODE; exit 2; }
 BOOT_PIN="${SMARTDISH_E_BOOTSTRAP_SHA:-}"
 OWNER_PIN=103d13be6edd99e6367eec382adc93d95a9b1a39
 C_PIN=ea0de9ce0c5b9ee1c500421b9de0feea5f68cffc
@@ -43,6 +43,11 @@ fetch "$BOOT_PIN" smartdish_e_product_owner_bootstrap.sh
 cmp -s "$(realpath "${BASH_SOURCE[0]}")" "$TMP/smartdish_e_product_owner_bootstrap.sh" || { echo E_BOOTSTRAP_SELF_PIN_MISMATCH;exit 2; }
 fetch "$BOOT_PIN" smartdish_e_product_owner_model_import.py
 stage=MODEL
+model_ready=0
+if [[ "$MODE" == --integration-test ]]; then
+  echo E_BOOTSTRAP_SYNTHETIC_MODE_PRIVATE_MODEL_NOT_REQUIRED | tee "$OUT/model.log"
+  model_ready=1
+else
 if [[ ! -e "$CHECKPOINT" && ! -L "$CHECKPOINT" && -z "$MODEL_SOURCE" && "$MODE" != --prepare ]]; then
   echo '기존 PC에서 승인된 c_v1_frozen_head.pt 원본을 USB 또는 Windows 로컬 디스크로 이전하십시오.'
   echo '원본의 절대 경로(/mnt/c/... 또는 /mnt/d/...)를 입력하십시오. 빈 입력은 종료합니다.'
@@ -56,6 +61,7 @@ if [[ "$model_ready" == 0 && "$MODE" != --prepare ]]; then
   echo E_BOOTSTRAP_MODEL_TRANSFER_REQUIRED
   exit 2
 fi
+fi
 stage=SYSTEM_DEPS
 # CI's reviewed dependencies, plus local replay/GUI/venv tooling.
 packages=(ca-certificates curl git cmake g++ make util-linux python3.12-venv python3-colcon-common-extensions
@@ -67,6 +73,7 @@ for pkg in "${packages[@]}"; do
   if [[ "$(dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null || true)" != "install ok installed" ]]; then missing+=("$pkg"); fi
 done
 if (( ${#missing[@]} )); then
+  if [[ -f /opt/ros/jazzy/setup.bash ]]; then echo E_BOOTSTRAP_ENV_CLASS=PARTIAL; else echo E_BOOTSTRAP_ENV_CLASS=FRESH_OR_PARTIAL; fi
   printf 'E_BOOTSTRAP_MISSING_APT=%s\n' "${missing[@]}" | tee "$OUT/missing_apt.log"
   read -r -p '누락 시스템 패키지 설치 승인 YES-E-INSTALL-DEPS: ' consent </dev/tty
   [[ "$consent" == YES-E-INSTALL-DEPS ]] || { echo E_BOOTSTRAP_SYSTEM_INSTALL_DECLINED;exit 2; }
@@ -110,11 +117,11 @@ grep -q 'OpenGL renderer string:' "$OUT/renderer.log" || { echo E_BOOTSTRAP_REND
 stage=C_RUNTIME
 fetch "$OWNER_PIN" smartdish_e_c_runtime_guard.py
 fetch "$C_PIN" smartdish_c_v1_install_cpu_venv.sh
-fetch "$OWNER_PIN" smartdish_e_product_owner_once.sh
+if [[ "$MODE" == --integration-test ]]; then fetch "$BOOT_PIN" smartdish_e_product_owner_once.sh; else fetch "$OWNER_PIN" smartdish_e_product_owner_once.sh; fi
 check_blob() { [[ "$(git hash-object --no-filters "$TMP/$1")" == "$2" ]] || { echo "E_BOOTSTRAP_FILE_BLOB_DRIFT=$1";exit 2; }; }
 check_blob smartdish_e_c_runtime_guard.py f0e08373d887c03c7f7cd3692f39cc26e1bdd92b
 check_blob smartdish_c_v1_install_cpu_venv.sh 39f800d5bbe8844d7d4710767433517987e79ee6
-check_blob smartdish_e_product_owner_once.sh 42a6369b0dc91f2fd1d09f1ea951546b185f14df
+if [[ "$MODE" != --integration-test ]]; then check_blob smartdish_e_product_owner_once.sh 42a6369b0dc91f2fd1d09f1ea951546b185f14df; fi
 VENV="$HOME/.venvs/smartdish-c-v1-py312-cpu"
 if [[ -e "$VENV" || -L "$VENV" ]]; then
   # Existing incomplete or foreign venv is never repaired/replaced implicitly.
@@ -128,9 +135,15 @@ fi
 stage=READY
 if [[ "$model_ready" == 0 ]]; then echo E_BOOTSTRAP_RUNTIME_READY_PRIVATE_MODEL_MISSING;exit 2; fi
 # Recheck destination after provisioning; no download or regeneration of private weights.
- /usr/bin/python3 "$TMP/smartdish_e_product_owner_model_import.py" --dest "$CHECKPOINT" | tee "$OUT/model_final.log"
+if [[ "$MODE" != --integration-test ]]; then
+  /usr/bin/python3 "$TMP/smartdish_e_product_owner_model_import.py" --dest "$CHECKPOINT" | tee "$OUT/model_final.log"
+fi
 echo E_BOOTSTRAP_ENVIRONMENT_READY
 if [[ "$MODE" == --prepare ]]; then exit 0; fi
 stage=OWNER
-SMARTDISH_E_SOURCE_SHA="$OWNER_PIN" SMARTDISH_C_V1_CHECKPOINT="$CHECKPOINT" bash "$TMP/smartdish_e_product_owner_once.sh" "$MODE"
+if [[ "$MODE" == --integration-test ]]; then
+  SMARTDISH_E_SOURCE_SHA="$BOOT_PIN" bash "$TMP/smartdish_e_product_owner_once.sh" "$MODE"
+else
+  SMARTDISH_E_SOURCE_SHA="$OWNER_PIN" SMARTDISH_C_V1_CHECKPOINT="$CHECKPOINT" bash "$TMP/smartdish_e_product_owner_once.sh" "$MODE"
+fi
 stage=COMPLETE
