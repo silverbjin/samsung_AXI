@@ -54,7 +54,7 @@ def stop_snapshot(stop,now):
                 verified=stop.verified(now))
 
 
-def wait_postcheck_stop(stop,guard,receipt,*,now=time.monotonic):
+def wait_postcheck_stop(stop,guard,receipt,raw,*,now=time.monotonic):
     """E startup only: prove a new post-manager zero tail before any planning.
     No reset, synthetic sample, re-stamp, changed freshness, or motion authorization.
     Guard must spin the real executor and enforce the existing no-goal invariants.
@@ -67,10 +67,17 @@ def wait_postcheck_stop(stop,guard,receipt,*,now=time.monotonic):
             guard()
             t=now();row=stop_snapshot(stop,t)
             receipt["last"]=row
-            fresh_dwell=0. if stop.start is None or stop.last_at is None else max(
-                0.,stop.last_at-max(stop.start,start))
+            # Clip the monitor's actual continuous zero tail to a real
+            # nonduplicate callback at/after the gate, never to a virtual time.
+            first=None
+            if stop.start is not None and stop.last_at is not None:
+                lower=max(stop.start,start)
+                first=next((v["received_at"] for v in raw if not v["duplicate"]
+                            and lower<=v["received_at"]<=stop.last_at),None)
+            fresh_dwell=0. if first is None else stop.last_at-first
+            receipt["postcheck_first_sample_s"]=first
             receipt["postcheck_dwell_s"]=fresh_dwell
-            if t<=deadline and row["verified"] and fresh_dwell+1e-9>=stop.dwell:
+            if t<=deadline and row["verified"] and first is not None and fresh_dwell+1e-9>=stop.dwell:
                 receipt["outcome"]="VERIFIED";return True
             if stop.invalid:
                 receipt["outcome"]="INVALID";return False

@@ -364,7 +364,7 @@ def run(a, *, product_session=None,owner=None):
                 all_states=manager_then_nodes(evidence["manager_startup"],probe_managers,probe_node,names,spin)
                 evidence["lifecycle_history"].append({"steady_s":time.monotonic(),"states":all_states})
                 evidence["lifecycle"]=all_states
-                require(wait_postcheck_stop(phys.stop,spin,receipt),"E_MANAGER_POSTCHECK_NOT_STOPPED")
+                require(wait_postcheck_stop(phys.stop,spin,receipt,raw),"E_MANAGER_POSTCHECK_NOT_STOPPED")
             finally:
                 phys.odom_witness=previous_witness
                 receipt["odom_trace_count"]=len(raw)

@@ -63,7 +63,7 @@ from smartdish_e_product_manager_gate import wait_postcheck_stop
     ("fresh",True),("gap_then_fresh",True),("stale",False),
     ("moving",False),("repeated_gaps",False)])
 def test_postcheck_requires_new_continuous_actual_stop(mode,expected):
-    t=[10.];n=[0];s=StopMonitor()
+    t=[10.];n=[0];s=StopMonitor();raw=[]
     for i in range(12):s.observe(i+1,8.8+i*.1,0.,0.)
     def guard():
         n[0]+=1;t[0]=10.+n[0]*.1
@@ -71,8 +71,9 @@ def test_postcheck_requires_new_continuous_actual_stop(mode,expected):
         if mode=="gap_then_fresh" and n[0]<=5:return
         if mode=="repeated_gaps" and n[0]%5:return
         s.observe(12+n[0],t[0],.02 if mode=="moving" else 0.,0.)
+        raw.append(dict(received_at=t[0],duplicate=False))
     receipt={}
-    assert wait_postcheck_stop(s,guard,receipt,now=lambda:t[0]) is expected
+    assert wait_postcheck_stop(s,guard,receipt,raw,now=lambda:t[0]) is expected
     assert receipt["outcome"]==("VERIFIED" if expected else "TIMEOUT")
     assert receipt["elapsed_s"]<=3.1
     if expected:assert receipt["postcheck_dwell_s"]>=1.-1e-9
@@ -82,7 +83,7 @@ def test_postcheck_guard_fault_never_authorizes():
     receipt={};s=StopMonitor()
     def guard():raise RuntimeError("NO_GOAL_MOTION_DETECTED")
     with pytest.raises(RuntimeError,match="NO_GOAL_MOTION"):
-        wait_postcheck_stop(s,guard,receipt,now=lambda:10.)
+        wait_postcheck_stop(s,guard,receipt,[],now=lambda:10.)
     assert receipt["outcome"]=="GUARD_FAILED"
 
 
@@ -154,3 +155,22 @@ def test_baseline_mppi_handoff_and_unchanged_goal_safety():
     assert cp["general_goal_checker"]=={"xy_goal_tolerance":.25,"yaw_goal_tolerance":.25}
     assert c["vx_max"]==.2 and c["vx_min"]==-.08 and c["CostCritic"]=={"consider_footprint":True,"collision_cost":1e6}
     with pytest.raises(RuntimeError,match="ORIGINAL_PARAM_DRIFT"):tune(config)
+
+
+def test_postcheck_first_actual_sample_not_virtual_gate_boundary():
+    # Reproduce DBG32's missing pre-gate trace: existing StopMonitor zero tail,
+    # first new real callback later than gate, and a duplicate before it.
+    t=[10.];s=StopMonitor();raw=[]
+    for i in range(12):s.observe(i+1,8.8+i*.1,0.,0.)
+    ts=[10.02,10.12,10.22,10.32,10.42,10.52,10.62,10.72,10.82,10.92,11.01,11.03]
+    def guard():
+        t[0]=ts.pop(0)
+        s.observe(s.last_stamp+1,t[0],0.,0.)
+        raw.append(dict(received_at=t[0],duplicate=False))
+    raw.append(dict(received_at=10.001,duplicate=True))
+    receipt={}
+    assert wait_postcheck_stop(s,guard,receipt,raw,now=lambda:t[0])
+    assert receipt["postcheck_first_sample_s"]==10.02
+    assert receipt["last"]["last_at"]==11.03
+    assert receipt["postcheck_dwell_s"]==pytest.approx(1.01)
+    assert not ts

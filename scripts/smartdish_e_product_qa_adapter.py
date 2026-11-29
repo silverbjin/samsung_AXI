@@ -161,6 +161,7 @@ def review_startup(p,e,source,run):
     need(o["source_sha"]==source and o["run_id"]==run and r==e["manager_postcheck_stop"]
          and r["outcome"]=="VERIFIED" and r["odom_trace_count"]==len(rows),"E_STARTUP_STOP_ID")
     start=last=last_stamp=None
+    accepted=[]
     for row in rows:
         if row["duplicate"]:
             need(last_stamp is None or row["sim_ns"]==last_stamp,"E_STARTUP_DUPLICATE")
@@ -173,9 +174,11 @@ def review_startup(p,e,source,run):
         if math.hypot(*twist[:3])<=.01 and math.hypot(*twist[3:])<=.02:
             if start is None:start=t
         else:start=None
-        last=t;last_stamp=stamp
+        last=t;last_stamp=stamp;accepted.append(t)
     need(start is not None and last is not None,"E_STARTUP_STOP_MISSING")
-    dwell=last-max(start,r["gate_started_s"]);checked=r["last"]["steady_s"]
+    first=next((t for t in accepted if t>=max(start,r["gate_started_s"])),None)
+    need(first is not None and r["postcheck_first_sample_s"]==first,"E_STARTUP_FIRST_SAMPLE")
+    dwell=last-first;checked=r["last"]["steady_s"]
     need(dwell+1e-9>=1. and 0<=checked-last<=.3 and checked<=r["deadline_s"]
          and abs(dwell-r["postcheck_dwell_s"])<=1e-6 and r["last"]["last_at"]==last,
          "E_STARTUP_RAW_STOP_UNPROVEN")
