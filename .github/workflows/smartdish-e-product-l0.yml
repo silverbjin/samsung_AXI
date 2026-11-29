@@ -42,7 +42,19 @@ jobs:
           bash -n scripts/smartdish_e_ci_apt.sh
           bash -n scripts/smartdish_e_ci_runtime.sh
           bash -n scripts/smartdish_e_ci_cold_run.sh
-          python3 -m pytest -q tests/test_smartdish_e_product_boundaries.py tests/test_smartdish_e_product_odom.py tests/test_smartdish_e_product_goal_gate.py tests/test_smartdish_e_product_supervisor.py tests/test_smartdish_e_product_arrival_gate.py tests/test_smartdish_e_product_owner_scope.py tests/test_smartdish_e_product_owner_bootstrap.py tests/test_smartdish_e_product_fixture_scope.py tests/test_smartdish_e_product_manager_gate.py tests/test_smartdish_e_product_diagnostic_bundle.py tests/test_smartdish_e_product_pose_diagnostics.py tests/test_smartdish_e_product_localization.py tests/test_smartdish_e_product_pose_window.py --junitxml=generated/e_product_l0/l0.xml 2>&1 | tee generated/e_product_l0/l0.log
+          # Execute the identical recovery assertion against the immutable old boundary.
+          git fetch --no-tags --depth=1 origin 09132345943ba1fdd4571dcd31fd3e4f19e00f68
+          git show FETCH_HEAD:scripts/smartdish_a04_no_goal.py > generated/e_product_l0/baseline_boundary.py
+          set +e
+          SMARTDISH_E_STOP_BOUNDARY_SOURCE=generated/e_product_l0/baseline_boundary.py python3 -m pytest -q tests/test_smartdish_e_product_final_stop.py::test_post_plan_boundary_recovers_stale --tb=short > generated/e_product_l0/final_stop_baseline_red.log 2>&1
+          red_rc=$?
+          set -e
+          cat generated/e_product_l0/final_stop_baseline_red.log
+          test "$red_rc" = 1
+          grep -q 'RuntimeError: FINAL_STOP_NOT_PROVEN' generated/e_product_l0/final_stop_baseline_red.log
+          grep -q '1 failed' generated/e_product_l0/final_stop_baseline_red.log
+          echo E_FINAL_STOP_BASELINE_RED_REPRODUCED
+          python3 -m pytest -q tests/test_smartdish_e_product_final_stop.py tests/test_smartdish_e_product_boundaries.py tests/test_smartdish_e_product_odom.py tests/test_smartdish_e_product_goal_gate.py tests/test_smartdish_e_product_supervisor.py tests/test_smartdish_e_product_arrival_gate.py tests/test_smartdish_e_product_owner_scope.py tests/test_smartdish_e_product_owner_bootstrap.py tests/test_smartdish_e_product_fixture_scope.py tests/test_smartdish_e_product_manager_gate.py tests/test_smartdish_e_product_diagnostic_bundle.py tests/test_smartdish_e_product_pose_diagnostics.py tests/test_smartdish_e_product_localization.py tests/test_smartdish_e_product_pose_window.py --junitxml=generated/e_product_l0/l0.xml 2>&1 | tee generated/e_product_l0/l0.log
       - name: Preserve evidence digest on RED and GREEN
         if: always()
         shell: bash

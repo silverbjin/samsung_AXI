@@ -210,6 +210,10 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
         need(e["scope"]=="ACTUAL_E_SINGLE_WORLD_CI_C_PREDICTOR_DOUBLE" and e["verdict"]=="E_SINGLE_WORLD_CI_DOUBLE_L2_PASS" and e["first_error"] is None,"E_L2_NOT_GREEN")
     need(e["navigate_to_pose_goals_sent"]==3 and e["velocity_commands_published"]==0 and e["moving"]["nav_quiescent"],"GOAL_COUNT")
     startup=review_startup(p,e,source,run)
+    from smartdish_e_product_final_stop import review_final_stop_record
+    final_stop=review_final_stop_record(js(p/"final_post_plan_odom.json"),e["final_post_plan_stop"],source,run)
+    need(e["stationary"]["stop_verified"] is True and e["stationary"]["cmd_nonzero_count"]==0
+         and e["stationary"]["max_displacement_m"]<=.03,"E_FINAL_NO_GOAL_STATE")
     recovery=review_recovery(p,e)
     ci_runtime=review_ci_runtime(root,source,run) if cold_slot is not None else None
     # Independently verify the exact candidate and real ROS parameter response.
@@ -308,7 +312,7 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
         need(origin["source_sha"]==source,"OWNER_INSTALLED_SOURCE_PIN")
     shutdown=b.shutdown(p,e)
     return dict(verdict="E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS" if fixture else "E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS" if owner else "E_INDEPENDENT_CI_DOUBLE_PHYSICAL_QA_PASS",source_sha=source,run_id=run,cold_slot=cold_slot,pose_path=pose_path,
-        geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,startup=startup,recovery=recovery,amcl_sensor_model=sensor_expected,ci_runtime=ci_runtime,
+        geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,startup=startup,final_post_plan_stop=final_stop,recovery=recovery,amcl_sensor_model=sensor_expected,ci_runtime=ci_runtime,
         model=model,shutdown=shutdown,owner_l3="REVIEW_REQUIRED" if owner else "NOT_RUN",actual_private_model_loaded=owner,synthetic_model_loaded=fixture)
 
 def main():

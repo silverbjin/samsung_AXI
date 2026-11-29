@@ -521,8 +521,21 @@ def run(a, *, product_session=None,owner=None):
             np.save(out/("global_costmap_"+u+".npy"),cgrid)
             row["live_costmap_geometry"]=cc
             save(out/"evidence.progress.json",evidence)
-        evidence["stationary"]={"odom_count":state["odom"],"scan_count":state["scan"],"max_displacement_m":state["odom_max"],
-            "cmd_nonzero_count":state["cmd_nonzero"],"stop_verified":phys.stop.verified(time.monotonic())}
+        # E final no-goal boundary: independent fresh raw proof after synchronous path work.
+        if product_session is not None:
+            from smartdish_e_product_final_stop import capture_final_stop
+            receipt={};raw=[];final_ok=False
+            evidence["final_post_plan_stop"]=receipt
+            try:
+                final_ok=capture_final_stop(phys,spin,receipt,raw,now=time.monotonic)
+            finally:
+                evidence["stationary"]={"odom_count":state["odom"],"scan_count":state["scan"],
+                    "max_displacement_m":state["odom_max"],"cmd_nonzero_count":state["cmd_nonzero"],"stop_verified":final_ok}
+                save(out/"final_post_plan_odom.json",dict(source_sha=evidence["source_sha"],run_id=evidence["run_id"],
+                    receipt=receipt,callbacks=raw))
+        else:
+            evidence["stationary"]={"odom_count":state["odom"],"scan_count":state["scan"],"max_displacement_m":state["odom_max"],
+                "cmd_nonzero_count":state["cmd_nonzero"],"stop_verified":phys.stop.verified(time.monotonic())}
         require(evidence["stationary"]["stop_verified"],"FINAL_STOP_NOT_PROVEN")
         evidence["verdict"]="ACTUAL_NO_GOAL_DIAGNOSTIC_COMPLETE"
         evidence["clearance_gate"]="HOLD" # product approval remains E-owned
