@@ -11,7 +11,9 @@ def token(owner=False):
         return "smartdish-e-owner-"+run
     if os.environ.get("CI")!="true" or os.environ.get("GITHUB_ACTIONS")!="true" or not os.environ.get("GZ_PARTITION","").startswith("smartdish_a04_e_") or os.environ.get("WSL_DISTRO_NAME"):
         raise RuntimeError("E_SUPERVISOR_CI_ONLY")
-    return "smartdish-e-"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ.get("GITHUB_RUN_ATTEMPT","1")
+    slot=os.environ.get("SMARTDISH_E_COLD_SLOT","")
+    if slot and slot not in ("1","2","3"):raise RuntimeError("E_INVALID_COLD_SLOT")
+    return "smartdish-e-"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ.get("GITHUB_RUN_ATTEMPT","1")+("-cold-"+slot if slot else "")
 
 def owned(value):
     needle=(ENV+"="+value).encode()
@@ -61,10 +63,15 @@ def phase_timeout(path,now,budget=45.):
 def supervise(args):
     value=token(args.owner);env=os.environ|{ENV:value}
     if owned(value):raise RuntimeError("E_PRIOR_OWNED_PROCESSES")
-    proc=subprocess.Popen(args.command,env=env,start_new_session=True)
-    begin=time.monotonic();reason=None;stalled=None
+    interrupted=[]
+    def on_signal(sig,frame):
+        if not interrupted:interrupted.append(sig)
+    previous={sig:signal.signal(sig,on_signal) for sig in (signal.SIGINT,signal.SIGTERM)}
+    begin=time.monotonic();reason=None;stalled=None;proc=None
     try:
+        proc=subprocess.Popen(args.command,env=env,start_new_session=True)
         while proc.poll() is None:
+            if interrupted:reason="E_SUPERVISOR_SIGNAL";break
             stalled=phase_timeout(args.phase,time.monotonic())
             if stalled:reason="E_STARTUP_STAGE_TIMEOUT";break
             if time.monotonic()-begin>=950:reason="E_SESSION_WALL_TIMEOUT";break
@@ -73,15 +80,21 @@ def supervise(args):
             print(reason+":"+str(stalled),flush=True)
             try:os.kill(proc.pid,signal.SIGINT)
             except ProcessLookupError:pass
-            try:proc.wait(timeout=10)
+            # User interrupt: allow real cancel/stop/lifecycle cleanup before
+            # escalating to exact-token cleanup. Normal watchdog budget unchanged.
+            try:proc.wait(timeout=60 if interrupted else 10)
             except subprocess.TimeoutExpired:pass
     finally:
+        if interrupted and reason is None:reason="E_SUPERVISOR_SIGNAL"
         result=cleanup(value)
-        try:proc.wait(timeout=3)
-        except subprocess.TimeoutExpired:pass
-        report=dict(reason=reason,stalled_stage=stalled,process_exit=proc.poll(),elapsed_s=time.monotonic()-begin,cleanup=result)
+        if proc is not None:
+            try:proc.wait(timeout=3)
+            except subprocess.TimeoutExpired:pass
+        report=dict(reason=reason,stalled_stage=stalled,process_exit=proc.poll() if proc else None,elapsed_s=time.monotonic()-begin,cleanup=result,signal=interrupted[0] if interrupted else None)
         args.report.write_text(json.dumps(report,indent=2)+"\n")
         print("E_SUPERVISOR_REPORT="+json.dumps(report),flush=True)
+        for sig,handler in previous.items():signal.signal(sig,handler)
+    if interrupted:return 128+interrupted[0]
     # A forced cleanup or any orphan is diagnostic only, even if child's exit was 0.
     return 0 if reason is None and proc.returncode==0 and result["clean"] and not result["remaining"] else 1
 

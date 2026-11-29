@@ -40,6 +40,30 @@ def test_ci_scope(monkeypatch):
     monkeypatch.setenv("GITHUB_RUN_ID","1")
     monkeypatch.setenv("GITHUB_RUN_ATTEMPT","2")
     monkeypatch.delenv("WSL_DISTRO_NAME",raising=False)
+    monkeypatch.delenv("SMARTDISH_E_COLD_SLOT",raising=False)
     assert token()=="smartdish-e-1-2"
+    monkeypatch.setenv("SMARTDISH_E_COLD_SLOT","3")
+    assert token()=="smartdish-e-1-2-cold-3"
     monkeypatch.setenv("WSL_DISTRO_NAME","Ubuntu")
     with pytest.raises(RuntimeError,match="CI_ONLY"):token()
+
+
+@pytest.mark.parametrize("sig",[signal.SIGINT,signal.SIGTERM])
+def test_targeted_supervisor_signal_preserves_child_cleanup(tmp_path,sig):
+    run=uuid.uuid4().hex;phase=tmp_path/"phase.json";report=tmp_path/"report.json";ready=tmp_path/"ready";receipt=tmp_path/"receipt"
+    env=os.environ|{"CI":"true","GITHUB_ACTIONS":"true","GZ_PARTITION":"smartdish_a04_e_test","GITHUB_RUN_ID":run,"GITHUB_RUN_ATTEMPT":"1"}
+    env.pop("WSL_DISTRO_NAME",None);env.pop("SMARTDISH_E_COLD_SLOT",None)
+    child="import signal,time,sys; from pathlib import Path; signal.signal(signal.SIGINT,lambda *_:(Path(sys.argv[2]).write_text('clean'),sys.exit(0))); Path(sys.argv[1]).touch(); time.sleep(60)"
+    p=subprocess.Popen([sys.executable,str(Path(__file__).resolve().parents[1]/"scripts/smartdish_e_product_supervisor.py"),"--phase",str(phase),"--report",str(report),"--",sys.executable,"-c",child,str(ready),str(receipt)],env=env)
+    try:
+        until=time.monotonic()+5
+        while not ready.exists() and time.monotonic()<until:time.sleep(.02)
+        assert ready.exists()
+        p.send_signal(sig)
+        assert p.wait(timeout=10)==128+sig
+        assert receipt.read_text()=="clean"
+        r=json.loads(report.read_text())
+        assert r["reason"]=="E_SUPERVISOR_SIGNAL" and r["signal"]==sig and r["process_exit"]==0 and r["cleanup"]["clean"] and not r["cleanup"]["remaining"]
+    finally:
+        if p.poll() is None:p.kill();p.wait()
+        cleanup("smartdish-e-"+run+"-1")

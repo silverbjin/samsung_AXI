@@ -24,3 +24,20 @@ def test_receive_preserves_order_duplicates_and_actual_gap(tmp_path):
     (None,[0.,0.],False),({"transaction_id":"","values":[0.,0.]},[0.,0.],False)])
 def test_synthetic_threshold_admission(ui,actual,ok):
     assert validate_ui_threshold_receipt(ui,actual)==ok
+
+
+def test_repeated_wait_logging_coalesces_only_same_original(tmp_path):
+    from smartdish_e_product_pose_diagnostics import PoseDiagnostics
+    import json
+    d=PoseDiagnostics(tmp_path,{})
+    c={"phase":"p","robot":{"sim_ns":1},"latest_raw":{"sim_ns":1}}
+    d.decision("TF_WAIT",c)
+    for _ in range(100):d.decision("TF_WAIT",c)
+    d.decision("TF_WAIT",c|{"latest_raw":{"sim_ns":2}})
+    d.decision("SAMPLE_WRITTEN",c)
+    d.fault("TEST_FAULT",c)
+    d.close()
+    rows=[json.loads(x) for x in (tmp_path/"pose_sample_decisions.jsonl").read_text().splitlines()]
+    assert [r["decision"] for r in rows].count("TF_WAIT")>=2
+    assert [r["decision"] for r in rows][-2:]==["SAMPLE_WRITTEN","FAULT"]
+    assert json.loads((tmp_path/"pose_diagnostics_summary.json").read_text())["coalesced_duplicate_wait_polls"]>0

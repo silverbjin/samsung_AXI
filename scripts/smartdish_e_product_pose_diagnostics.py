@@ -26,6 +26,7 @@ class PoseDiagnostics:
         self.raw=(self.out/"pose_dds_received.jsonl").open("x",buffering=65536)
         self.samples=(self.out/"pose_sample_decisions.jsonl").open("x",buffering=65536)
         self.last={};self.counts={};self.closed=False
+        self.wait_key=None;self.wait_at_ns=0;self.coalesced_waits=0
     def write(self,f,row):
         self.seq+=1
         f.write(json.dumps(dict(seq=self.seq,steady_ns=time.monotonic_ns(),**row),allow_nan=False,separators=(",",":"))+"\n")
@@ -36,6 +37,18 @@ class PoseDiagnostics:
         self.write(self.raw,dict(phase=phase,active=active,pose=pose,previous_stamp_ns=prior,source_delta_ns=delta,disposition=status))
         if prior is None or pose["sim_ns"]>prior:self.last[key]=pose["sim_ns"]
     def decision(self,reason,context):
+        # Preserve every raw callback, adopted sample and fault. Only repeated
+        # polling of the same unresolved original is coalesced, never a new pose.
+        if reason.endswith("_WAIT"):
+            robot=context.get("robot") or {}
+            latest=context.get("latest_raw") or {}
+            key=(reason,context.get("phase"),robot.get("sim_ns"),latest.get("sim_ns"))
+            now=time.monotonic_ns()
+            if key==self.wait_key and now-self.wait_at_ns<20_000_000:
+                self.coalesced_waits+=1
+                return
+            self.wait_key=key;self.wait_at_ns=now
+        else:self.wait_key=None
         self.write(self.samples,dict(decision=reason,context=context))
     def fault(self,reason,context):
         # Save the exact fault sample before any cleanup. Buffered observations
@@ -46,7 +59,7 @@ class PoseDiagnostics:
     def close(self):
         if self.closed:return
         self.raw.close();self.samples.close();self.closed=True
-        (self.out/"pose_diagnostics_summary.json").write_text(json.dumps(dict(identity=self.identity,receive_counts=self.counts,events=self.seq,scope="DDS_CALLBACK_NOT_GAZEBO_TRANSPORT"),indent=2)+"\n")
+        (self.out/"pose_diagnostics_summary.json").write_text(json.dumps(dict(identity=self.identity,receive_counts=self.counts,events=self.seq,coalesced_duplicate_wait_polls=self.coalesced_waits,scope="DDS_CALLBACK_NOT_GAZEBO_TRANSPORT"),indent=2)+"\n")
 
 def transport_summary(path):
     """Passive Gazebo transport subscriber, not publisher-send receipt."""

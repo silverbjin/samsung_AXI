@@ -171,8 +171,22 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     refresh_timer=node.create_timer(.2,refresh_amcl,clock=steady_clock)
     def cm_active():
         return active["value"] and time.monotonic()-active["at"]<=2.
+    def graph_snapshot():
+        return dict(cm_active=cm_active(),cm_age_s=time.monotonic()-active["at"],
+                    cmd_vel=endpoints(node,"/cmd_vel"),cmd_vel_smoothed=endpoints(node,"/cmd_vel_smoothed"),clock=endpoints(node,"/clock"))
+    def graph_ok(g):
+        return g["cm_active"] and [p["name"] for p in g["cmd_vel"]]==["collision_monitor"] and [p["name"] for p in g["cmd_vel_smoothed"]]==["velocity_smoother"] and len(g["clock"])==1
     def graph():
-        return cm_active() and [p["name"] for p in endpoints(node,"/cmd_vel")]==["collision_monitor"] and [p["name"] for p in endpoints(node,"/cmd_vel_smoothed")]==["velocity_smoother"] and len(endpoints(node,"/clock"))==1
+        return graph_ok(graph_snapshot())
+    def motion_gate(reason):
+        g=graph_snapshot();now=time.monotonic()
+        scan_age=now-state["times"].get("scan",0);odom_age=now-state["times"].get("odom",0)
+        if not (graph_ok(g) and scan_age<=.8 and odom_age<=.3):
+            first_fault(out,reason,dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"],accepted=m["accepted"],legs=m["legs"],
+                graph=g,graph_ok=graph_ok(g),scan_age_s=scan_age,odom_age_s=odom_age,scan_limit_s=.8,odom_limit_s=.3,
+                sensor_receive_times=dict(state["times"]),runtime_scan_at=runtime.scan_at,runtime_odom_at=runtime.odom_at,
+                clock_ns=clock[-1] if clock else None,phase=witness.phase if witness is not None else None))
+            raise RuntimeError(reason)
     try:
         phase("D_NODE_BEGIN")
         d=make_recovery_node(owner_ai_requested=True,nav_timeout_s=NAV_WALL_TIMEOUT_S,require_ui_threshold_receipt=(owner is None or fixture),threshold_audit_dir=out if owner is None or fixture else None)
@@ -257,7 +271,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         e["ready"]=ready;e["motion_authorized"]=True
         original_start=runtime.nav.start;original_result=runtime.nav.result
         def start(req):
-            require(graph() and time.monotonic()-state["times"].get("odom",0)<=.3 and time.monotonic()-state["times"].get("scan",0)<=.8,"E_BEFORE_GOAL_SENSOR_STALE")
+            motion_gate("E_BEFORE_GOAL_SENSOR_STALE")
             ids=list(runtime.transfer.loaded_ids) if req["leg"]=="TO_RETURN" else None
             row=dict(mission="e-product",request_id=req["request_id"],leg=req["leg"],destination_id=req["destination_id"],
                 loaded_entity_ids=ids,status="STARTED",start_sim_ns=clock[-1])
@@ -291,7 +305,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             if c_proc is not None:require(c_proc.poll() is None,"E_OWNER_C_EXIT_DURING_MISSION")
             runtime.step()
             if witness.active:
-                require(graph() and time.monotonic()-state["times"].get("scan",0)<=.8 and time.monotonic()-state["times"].get("odom",0)<=.3,"E_MOVING_SENSOR_OR_GRAPH")
+                motion_gate("E_MOVING_SENSOR_OR_GRAPH")
                 witness.sample()
             if ui.poll() is not None:
                 require(ui.returncode==0,"E_UI_EXIT:"+str(ui.returncode));break
