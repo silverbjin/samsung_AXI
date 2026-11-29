@@ -3,19 +3,88 @@ import os
 import re
 import signal
 import subprocess
+import time
+from pathlib import Path
 
 POLICY="E_NONINTERACTIVE_LAUNCH_OWNS_CHILD_SIGINT_V1"
 
-def stop_launch(proc):
-    # ros2 launch -n explicitly selects noninteractive LaunchService.
-    # Only launch receives SIGINT; its shutdown event signals the children.
-    # Group SIGKILL is emergency cleanup, never a green result.
-    if proc.poll() is not None:return {"exit":proc.returncode,"forced":False}
+def process_identity(pid,token):
+    try:
+        p=Path("/proc")/str(pid)
+        if p.stat().st_uid!=os.getuid():return None
+        stat=(p/"stat").read_text().rsplit(")",1)[1].split()
+        if stat[0]=="Z":return None
+        if ("SMARTDISH_E_SESSION_TOKEN="+token).encode() not in (p/"environ").read_bytes().split(b"\0"):
+            return None
+        return dict(pid=pid,ppid=int(stat[1]),start_ticks=int(stat[19]))
+    except (OSError,ValueError,IndexError):return None
+
+def owned_identities(token):
+    if not token:raise RuntimeError("E_SHUTDOWN_SESSION_TOKEN_REQUIRED")
+    result={}
+    for p in Path("/proc").iterdir():
+        if not p.name.isdecimal() or int(p.name)==os.getpid():continue
+        row=process_identity(int(p.name),token)
+        if row:result[row["pid"]]=row
+    return result
+
+def gazebo_descendants(rows,launch_pid,launch_log):
+    """Only nested descendants of the exact launch-recorded Gazebo processes.
+    Never signal RSP/bridge/Nav2 directly and never match process names globally.
+    """
+    roots={int(m.group(1)) for m in re.finditer(
+        r"\[INFO\] \[gazebo-\d+\]: process started with pid \[(\d+)\]",launch_log)}
+    roots={pid for pid in roots if pid in rows and rows[pid]["ppid"]==launch_pid}
+    result=[]
+    for pid,row in sorted(rows.items()):
+        if pid in roots or pid==launch_pid:continue
+        parent=row["ppid"];seen={pid}
+        while parent in rows and parent not in seen:
+            if parent in roots:result.append(row);break
+            seen.add(parent);parent=rows[parent]["ppid"]
+    return result
+
+def stop_launch(proc,launch_log,receipt,*,now=time.monotonic,sleep=time.sleep):
+    """Launch owns direct children; separately signal only nested Gazebo writers.
+    Do not parse any evidence until every exact-session process has exited.
+    """
+    token=os.environ.get("SMARTDISH_E_SESSION_TOKEN","")
+    started=now();deadline=started+20.
+    rows=owned_identities(token)
+    nested=gazebo_descendants(rows,proc.pid,launch_log)
+    receipt.update(policy=POLICY,initial_processes=list(rows.values()),nested_gazebo=nested,
+                   nested_signals=[],started_s=started,deadline_s=deadline,all_writers_exited=False)
+    if proc.poll() is not None:
+        receipt["remaining"]=list(owned_identities(token).values())
+        return {"exit":proc.returncode,"forced":False}
     proc.send_signal(signal.SIGINT)
-    try:return {"exit":proc.wait(timeout=20),"forced":False}
+    for row in nested:
+        # Reparenting during shutdown is expected; exact PID/start epoch/token must match.
+        current=process_identity(row["pid"],token)
+        if current is None or current["start_ticks"]!=row["start_ticks"]:continue
+        try:
+            os.kill(row["pid"],signal.SIGINT)
+            receipt["nested_signals"].append(dict(pid=row["pid"],start_ticks=row["start_ticks"],signal="SIGINT"))
+        except ProcessLookupError:pass
+    forced=False
+    try:
+        proc.wait(timeout=max(.001,deadline-now()))
     except subprocess.TimeoutExpired:
-        os.killpg(proc.pid,signal.SIGKILL)
-        return {"exit":proc.wait(timeout=10),"forced":True}
+        forced=True
+        try:os.killpg(proc.pid,signal.SIGKILL)
+        except ProcessLookupError:pass
+        proc.wait(timeout=10)
+    # A ruby wrapper exit is not a writer-exit receipt. No successful parser
+    # path may race the server, even if launch's direct-child audit is green.
+    remaining=owned_identities(token)
+    while remaining and now()<deadline and not forced:
+        sleep(min(.05,max(0.,deadline-now())))
+        remaining=owned_identities(token)
+    receipt["remaining"]=list(remaining.values())
+    receipt["elapsed_s"]=now()-started
+    receipt["all_writers_exited"]=not remaining and not forced and proc.returncode==0
+    # Residual processes are a failure; outer exact-token supervisor performs emergency cleanup.
+    return {"exit":proc.returncode,"forced":forced or bool(remaining)}
 
 def audit_children(text):
     starts={};ends={};signals={};faults=[]

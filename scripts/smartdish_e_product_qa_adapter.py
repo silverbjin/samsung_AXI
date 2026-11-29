@@ -313,12 +313,16 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
     shutdown=b.shutdown(p,e)
     from smartdish_e_product_launch_shutdown import audit_children,POLICY as shutdown_policy
     child_review=audit_children((p/"launch.log").read_text(errors="replace"))
+    writer=js(p/"launch_writer_shutdown.json")
+    need(writer==e["launch_writer_shutdown"] and writer["policy"]==shutdown_policy
+         and writer["all_writers_exited"] is True and writer["remaining"]==[]
+         and 0<=writer["elapsed_s"]<=20.1,"E_LAUNCH_WRITER_EXIT")
     need(e["launch_shutdown_policy"]==shutdown_policy and "--noninteractive" in e["launch_argv"]
          and child_review["pass"] and child_review==e["launch_child_review"]==js(p/"launch_child_review.json"),
          "E_INDEPENDENT_CHILD_EXIT")
     return dict(verdict="E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS" if fixture else "E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS" if owner else "E_INDEPENDENT_CI_DOUBLE_PHYSICAL_QA_PASS",source_sha=source,run_id=run,cold_slot=cold_slot,pose_path=pose_path,
         geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,startup=startup,final_post_plan_stop=final_stop,recovery=recovery,amcl_sensor_model=sensor_expected,ci_runtime=ci_runtime,
-        model=model,shutdown=shutdown,child_exit=child_review,owner_l3="REVIEW_REQUIRED" if owner else "NOT_RUN",actual_private_model_loaded=owner,synthetic_model_loaded=fixture)
+        model=model,shutdown=shutdown,child_exit=child_review,writer_exit=writer,owner_l3="REVIEW_REQUIRED" if owner else "NOT_RUN",actual_private_model_loaded=owner,synthetic_model_loaded=fixture)
 
 def main():
     p=argparse.ArgumentParser()

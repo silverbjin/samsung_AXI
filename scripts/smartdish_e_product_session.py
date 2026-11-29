@@ -136,8 +136,17 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     phase("CM_CLIENTS_BEGIN")
     stacks=(out/"startup_stacks.log").open("w")
     faulthandler.dump_traceback_later(15,repeat=True,file=stacks)
-    cm=node.create_client(GetState,"/collision_monitor/get_state")
-    active={"at":0.,"value":False,"future":None}
+    from smartdish_e_product_cm_lease import CmLease,MAX_AGE
+    import rclpy
+    def cm_write(row):
+        with (out/"cm_lifecycle_trace.jsonl").open("a") as f:f.write(json.dumps(row,allow_nan=False)+"\n")
+    cm_lease=CmLease(cm_write)
+    # Own the read-only lifecycle client on its own node/executor. The A node
+    # remains single-owner and never spins concurrently.
+    cm_node=rclpy.create_node("smartdish_e_cm_lifecycle_witness")
+    cm_worker=ThreadNode(cm_node);workers.append(cm_worker)
+    cm=cm_node.create_client(GetState,"/collision_monitor/get_state")
+    pending={"future":None,"seq":None}
     amcl_update=node.create_client(Empty,"/request_nomotion_update")
     update={"future":None,"last_request":-1.,"last_response":None,"error":None}
     diagnostic={"last":-1.}
@@ -148,7 +157,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         def age(t):return None if t is None else now-t
         row=dict(steady_s=now,odom_age_s=age(runtime.odom_at),scan_age_s=age(runtime.scan_at),amcl_age_s=age(runtime.amcl_at),amcl=runtime.amcl,
             stop=phys.stop.verified(now),stop_start=phys.stop.start,stop_last_at=phys.stop.last_at,clock_samples=len(clock),clock_fault=runtime.clock_fault,
-            callback_error=phys.callback_error,cm_active=cm_active(),cm_age_s=age(active["at"]),cmd_vel=endpoints(node,"/cmd_vel"),clock=endpoints(node,"/clock"),
+            callback_error=phys.callback_error,**cm_lease.snapshot(),cmd_vel=endpoints(node,"/cmd_vel"),clock=endpoints(node,"/clock"),
             amcl_publishers=endpoints(node,"/amcl_pose"),nomotion_service_ready=amcl_update.service_is_ready(),nomotion_last_request=update["last_request"],nomotion_last_response=update["last_response"],nomotion_error=update["error"],
             action_ready=runtime.nav.client.server_is_ready(),witness_ready=witness is not None and witness.raw.get("waffle_pi") is not None,preflight=runtime.preflight())
         with (out/"runtime_ready.jsonl").open("a") as f:f.write(json.dumps(row)+"\n")
@@ -164,17 +173,24 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             update["future"]=amcl_update.call_async(Empty.Request());update["last_request"]=now
         report_ready(now)
     def check_cm():
-        f=active["future"]
+        f=pending["future"]
         if f is not None and f.done():
-            active.update(at=time.monotonic(),value=f.result().current_state.id==3,future=None)
-        if active["future"] is None and cm.service_is_ready():active["future"]=cm.call_async(GetState.Request())
-    timer=node.create_timer(.4,check_cm,clock=steady_clock)
+            try:state_id=int(f.result().current_state.id)
+            except Exception as exc:cm_lease.response(pending["seq"],None,repr(exc))
+            else:cm_lease.response(pending["seq"],state_id)
+            pending.update(future=None,seq=None)
+        if pending["future"] is None and cm.service_is_ready():
+            seq=cm_lease.request()
+            try:pending.update(future=cm.call_async(GetState.Request()),seq=seq)
+            except Exception as exc:cm_lease.response(seq,None,repr(exc))
+    cm_node.create_timer(.4,check_cm,clock=Clock(clock_type=ClockType.STEADY_TIME))
     refresh_timer=node.create_timer(.2,refresh_amcl,clock=steady_clock)
     def cm_active():
-        return active["value"] and time.monotonic()-active["at"]<=2.
+        return cm_worker.error is None and cm_lease.snapshot()["cm_active"]
     def graph_snapshot():
-        return dict(cm_active=cm_active(),cm_age_s=time.monotonic()-active["at"],
-                    cmd_vel=endpoints(node,"/cmd_vel"),cmd_vel_smoothed=endpoints(node,"/cmd_vel_smoothed"),clock=endpoints(node,"/clock"))
+        row=cm_lease.snapshot()
+        row["cm_active"]=row["cm_active"] and cm_worker.error is None
+        return dict(**row,cmd_vel=endpoints(node,"/cmd_vel"),cmd_vel_smoothed=endpoints(node,"/cmd_vel_smoothed"),clock=endpoints(node,"/clock"))
     def graph_ok(g):
         return g["cm_active"] and [p["name"] for p in g["cmd_vel"]]==["collision_monitor"] and [p["name"] for p in g["cmd_vel_smoothed"]]==["velocity_smoother"] and len(g["clock"])==1
     def graph():
@@ -207,7 +223,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             c=make_ci_c(out);require(c.core.predictor is not None and c.core.model_version==MODEL,"C_DOUBLE_NOT_READY")
         phase("A_RUNTIME_BEGIN")
         def goal_gate():
-            return (graph() and time.monotonic()-state["times"].get("odom",0)<=.3 and
+            return (graph() and cm_lease.send_ready() and time.monotonic()-state["times"].get("odom",0)<=.3 and
                     time.monotonic()-state["times"].get("scan",0)<=.8)
         def authorize(req):
             def check():
@@ -273,6 +289,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         original_start=runtime.nav.start;original_result=runtime.nav.result
         def start(req):
             motion_gate("E_BEFORE_GOAL_SENSOR_STALE")
+            require(cm_lease.send_ready(),"E_BEFORE_GOAL_CM_MARGIN")
             ids=list(runtime.transfer.loaded_ids) if req["leg"]=="TO_RETURN" else None
             row=dict(mission="e-product",request_id=req["request_id"],leg=req["leg"],destination_id=req["destination_id"],
                 loaded_entity_ids=ids,status="STARTED",start_sim_ns=clock[-1])
@@ -414,7 +431,6 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         phys.odom_witness=None
         if trace:trace.close()
         node.destroy_timer(refresh_timer)
-        node.destroy_timer(timer)
         save(out/"moving_progress.json",m)
         require(c_clean,"E_OWNER_C_CLEAN_EXIT_FAILED")
 

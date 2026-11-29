@@ -580,9 +580,16 @@ def run(a, *, product_session=None,owner=None):
             except Exception as exc:evidence["quiescence"]={"error":repr(exc)}
             if product_session is not None:
                 from smartdish_e_product_launch_shutdown import stop_launch,audit_children
-                evidence["cleanup"]=stop_launch(proc)
+                receipt={};evidence["launch_writer_shutdown"]=receipt
+                try:
+                    evidence["cleanup"]=stop_launch(proc,(out/"launch.log").read_text(errors="replace"),receipt)
+                finally:
+                    save(out/"launch_writer_shutdown.json",receipt)
                 evidence["launch_child_review"]=audit_children((out/"launch.log").read_text(errors="replace"))
                 save(out/"launch_child_review.json",evidence["launch_child_review"])
+                if not receipt["all_writers_exited"]:
+                    evidence["first_error"]=evidence["first_error"] or "E_LAUNCH_WRITERS_NOT_QUIESCENT"
+                    evidence["verdict"]="FAIL"
             else:
                 evidence["cleanup"]=stop(proc)
             save(out/"evidence.progress.json",evidence)
