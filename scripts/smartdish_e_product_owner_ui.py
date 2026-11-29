@@ -1,5 +1,5 @@
 """Actual Owner Tk UI. No automatic start, threshold or staff approval."""
-import json,os,time,sys
+import json,os,time,sys,uuid
 from pathlib import Path
 from smartdish_e_product_owner_scope import require_owner,owner_request,fixture_mode
 def main():
@@ -23,8 +23,22 @@ def main():
     def record(event,body):
         events.append(dict(event=event,steady_s=time.monotonic(),body=body))
         (out/"ui_events.json").write_text(json.dumps(events,indent=2)+"\n")
+    threshold_receipt=None
+    def request_thresholds(values,done):
+        nonlocal threshold_receipt
+        threshold_receipt=None;txid=uuid.uuid4().hex
+        record("threshold_set_requested",dict(transaction_id=txid,values=list(values)))
+        def complete(ok,actual):
+            nonlocal threshold_receipt
+            record("threshold_set_get_result",dict(transaction_id=txid,requested=list(values),actual=actual,confirmed=ok is True))
+            if ok and actual==values:threshold_receipt=dict(transaction_id=txid,values=list(actual))
+            done(ok,actual)
+        txn.request(values,complete)
     def send(topic,body):
         if topic=="request" and not owner_request(body):raise RuntimeError("E_OWNER_FIXED_SCENARIO")
+        if topic=="request" and fixture_mode():
+            if threshold_receipt is None:raise RuntimeError("E_UI_THRESHOLD_RECEIPT_MISSING")
+            body=body|{"ui_threshold_receipt":threshold_receipt}
         record(topic,body);m=String();m.data=json.dumps(body,allow_nan=False);pubs[topic].publish(m)
     class OwnerView(RecoveryView):
         def refresh(self):
@@ -34,8 +48,10 @@ def main():
             if not self.ai.get() or not self.threshold_confirmed or self.table_wait.get()!="10" or self.dropoff_wait.get()!="5":
                 self.settings.set("Owner 인수: AI ON, C 기준 적용, 적재 10초 / 반납 5초 필요")
                 return
+            if fixture_mode() and (threshold_receipt is None or threshold_receipt["values"]!=[0.,0.]):
+                self.settings.set("통합 검수 전용: C 실제 SET/GET 0.00 / 0.00 필요");return
             super().start()
-    view=OwnerView(root,read_layout(Path(get_package_share_directory("smartdish_service"))/"config/ui_layout.yaml"),send,txn.request,True)
+    view=OwnerView(root,read_layout(Path(get_package_share_directory("smartdish_service"))/"config/ui_layout.yaml"),send,request_thresholds,True)
     if fixture_mode():
         root.title("SmartDish — SYNTHETIC MODEL / 통합 테스트 전용")
         import tkinter.ttk as ttk

@@ -5,10 +5,16 @@ in-process adapter methods; no new public topic or invented readiness.
 This module is not a standalone launcher until that boundary is approved.
 """
 import json
+from pathlib import Path
 from .product_recovery_fsm import RecoveryFSM, LEGS, PROFILE, identifier
 from .product_admission import approved_model_sha256
 
-def make_recovery_node(*, owner_ai_requested=False, nav_timeout_s=120):
+def validate_ui_threshold_receipt(receipt,actual):
+    if not isinstance(receipt,dict) or not identifier(receipt.get("transaction_id")):return False
+    try:return RecoveryFSM.validate_thresholds(receipt.get("values"))==RecoveryFSM.validate_thresholds(actual)==(0.,0.)
+    except ValueError:return False
+
+def make_recovery_node(*, owner_ai_requested=False, nav_timeout_s=120,require_ui_threshold_receipt=False,threshold_audit_dir=None):
     from rclpy.node import Node
     from rclpy.clock import Clock, ClockType
     from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
@@ -131,7 +137,15 @@ def make_recovery_node(*, owner_ai_requested=False, nav_timeout_s=120):
                         values=f.result().values
                         if len(values)!=2 or any(v.type!=3 for v in values):
                             raise ValueError("C_THRESHOLD_TYPE")
-                        self.logic.thresholds=RecoveryFSM.validate_thresholds(tuple(v.double_value for v in values))
+                        actual=RecoveryFSM.validate_thresholds(tuple(v.double_value for v in values))
+                        if require_ui_threshold_receipt:
+                            matched=validate_ui_threshold_receipt(d.get("ui_threshold_receipt"),actual)
+                            if threshold_audit_dir is not None:
+                                with (Path(threshold_audit_dir)/"d_threshold_snapshot.jsonl").open("a") as log:
+                                    log.write(json.dumps(dict(request_id=d.get("request_id"),ui=d.get("ui_threshold_receipt"),actual=actual,matched=matched))+"\n")
+                            if not matched:
+                                self.reject(d,"D_PRODUCT_THRESHOLD_UI_C_MISMATCH_NO_GOAL");return
+                        self.logic.thresholds=actual
                         if not self.logic.handle_request(d):
                             self.reject(d,"D_PRODUCT_INVALID_REQUEST_NO_GOAL")
                     except (ValueError,TypeError,AttributeError,RuntimeError) as exc:

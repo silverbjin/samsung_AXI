@@ -162,6 +162,9 @@ def run(a, *, product_session=None,owner=None):
               "source_sha":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
               "run_id":os.environ["GITHUB_RUN_ID"] if owner is None else owner["run_id"],"navigate_to_pose_goals_sent":0,
               "velocity_commands_published":0,"first_error":None,"motion_authorized":False,"paths":[]}
+    if product_session is not None:
+        evidence["scope"]="ACTUAL_E_SINGLE_WORLD_CI_C_PREDICTOR_DOUBLE" if owner is None else OWNER_SCOPE
+        evidence["private_model_loaded"]=False;evidence["synthetic_model_loaded"]=False
     proc=node=None;log=None;initialized=False;clock=deque(maxlen=4096);manager_clients={}
     import rclpy
     from rclpy.qos import QoSProfile,ReliabilityPolicy,DurabilityPolicy,qos_profile_sensor_data
@@ -432,7 +435,11 @@ def run(a, *, product_session=None,owner=None):
                 evidence["scope"]="ACTUAL_E_SINGLE_WORLD_CI_C_PREDICTOR_DOUBLE" if owner is None else OWNER_SCOPE
                 evidence["verdict"]="ACTUAL_E_MISSION_COMPLETE_PENDING_SHUTDOWN"
     except BaseException as exc:
-        evidence["first_error"]=repr(exc);evidence["verdict"]="FAIL";raise
+        evidence["first_error"]=repr(exc);evidence["verdict"]="FAIL"
+        if product_session is not None:
+            from smartdish_e_product_pose_diagnostics import first_fault
+            first_fault(out,str(exc),dict(source_sha=evidence["source_sha"],run_id=evidence["run_id"],scope=evidence["scope"]))
+        raise
     finally:
         if "state" in locals():
             evidence["observed_at_exit"]={"scan_count":state["scan"],"odom_count":state["odom"],

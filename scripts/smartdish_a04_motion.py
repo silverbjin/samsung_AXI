@@ -176,7 +176,7 @@ def gate_paths(e):
             any(p["name"]=="ros_gz_bridge" for p in e["subscribers"]["/cmd_vel"]),"CHAIN_SUBSCRIBERS")
 
 class Witness:
-    def __init__(self,node,out,phys,geom,sources,buffer,state,clock):
+    def __init__(self,node,out,phys,geom,sources,buffer,state,clock,*,diagnostics=None):
         from rclpy.qos import qos_profile_sensor_data
         from ros_gz_interfaces.msg import Contacts
         from tf2_msgs.msg import TFMessage
@@ -185,7 +185,7 @@ class Witness:
         self.counts=dict.fromkeys(sources,0);self.categories={};self.last=None;self.last_dishes=None
         self.trace=(out/"motion_pose.jsonl").open("w");self.contacts=(out/"contacts.jsonl").open("w")
         self.contact_health={};self.subs=[];self.active=False
-        self.summary={}
+        self.summary={};self.diagnostics=diagnostics
         def pose(m,name):
             for t in m.transforms:
                 if t.child_frame_id.split("::")[-1].split("/")[-1]!=name:continue
@@ -194,6 +194,7 @@ class Witness:
                 p=t.transform.translation;q=t.transform.rotation
                 v={"xyz":[p.x,p.y,p.z],"q":[q.x,q.y,q.z,q.w],"sim_ns":stamp,"steady_s":time.monotonic(),"name":name}
                 if not all(math.isfinite(x) for x in v["xyz"]+v["q"]):self.bad="NONFINITE_RAW_POSE";continue
+                if self.diagnostics:self.diagnostics.receive(v,self.phase,self.active)
                 last=self.raw.get(name)
                 if last and stamp<last["sim_ns"]:self.bad="POSE_EPOCH_REVERSED"
                 if not last or stamp>last["sim_ns"]:self.raw[name]=v
@@ -219,6 +220,20 @@ class Witness:
                              "max_center_m":0.,"max_z_error_m":0.,"max_tilt_rad":0.,"max_dish_gap_ns":0,
                              "max_odom_linear_mps":0.,"max_odom_angular_radps":0.}
     def sample(self):
+        if self.diagnostics is None:return self._sample()
+        from smartdish_e_product_pose_diagnostics import stamp
+        robot=self.raw.get(ROBOT);last=self.last
+        ctx=dict(phase=self.phase,robot=robot,previous=last,clock_ns=self.clock[-1] if self.clock else None,
+                 sim_gap_ns=robot["sim_ns"]-last["sim_ns"] if robot and last else None,
+                 receive_gap_s=robot["steady_s"]-last["steady_s"] if robot and last else None,
+                 odom_stamp_ns=stamp(self.state.get("odom_msg")),scan_stamp_ns=stamp(self.state.get("scan_msg")),
+                 sensor_receive_times=self.state.get("times",{}).copy(),
+                 dishes=[self.raw.get(k) for k in DISH_NAMES] if self.loaded_ids else [])
+        try:return self._sample(ctx)
+        except Exception as exc:
+            self.diagnostics.fault(str(exc),ctx)
+            raise
+    def _sample(self,ctx=None):
         from rclpy.time import Time
         require(self.bad is None,self.bad)
         now=time.monotonic()
@@ -229,9 +244,11 @@ class Witness:
         if dishes:
             require(all(p and now-p["steady_s"]<=.5 for p in dishes),"RAW_DISH_POSE_STALE")
             if max(abs(p["sim_ns"]-robot["sim_ns"]) for p in dishes)>MAX_SKEW_NS:
+                if ctx is not None:self.diagnostics.decision("DISH_SKEW_WAIT",ctx)
                 require(not self.last or robot["sim_ns"]-self.last["sim_ns"]<=MAX_POSE_GAP_NS,"DISH_POSE_SKEW")
                 return
             if self.last_dishes and not all(p["sim_ns"]>q["sim_ns"] for p,q in zip(dishes,self.last_dishes)):
+                if ctx is not None:self.diagnostics.decision("DISH_WAIT",ctx)
                 require(not self.last or robot["sim_ns"]-self.last["sim_ns"]<=MAX_POSE_GAP_NS,"DISH_POSE_GAP")
                 return
         s=self.summary[self.phase]
@@ -244,8 +261,11 @@ class Witness:
             require(dg<=MAX_POSE_GAP_NS,"DISH_POSE_GAP")
         query=Time(nanoseconds=robot["sim_ns"])
         if not self.buffer.can_transform("map","base_footprint",query):
+            if ctx is not None:
+                ctx["tf_exact_available"]=False;self.diagnostics.decision("TF_WAIT",ctx)
             require(not self.last or robot["sim_ns"]-self.last["sim_ns"]<=MAX_POSE_GAP_NS,"POSE_TF_SYNC_GAP")
             return
+        if ctx is not None:ctx["tf_exact_available"]=True
         t=self.buffer.lookup_transform("map","base_footprint",query)
         mapxy=[t.transform.translation.x,t.transform.translation.y]
         odom_tf=self.buffer.lookup_transform("odom","base_footprint",query)
@@ -273,6 +293,7 @@ class Witness:
                          "frame_id":scan.header.frame_id,"angle_min":scan.angle_min,
                          "angle_increment":scan.angle_increment,"range_min":scan.range_min,"range_max":scan.range_max,
                          "ranges":[float(v) if math.isfinite(v) else None for v in scan.ranges]}
+        if ctx is not None:ctx.update(registration_error_m=reg,clearance_m=clear,map_to_base=row["map_to_base"],map_to_odom=row["map_to_odom"],odom_to_base=row["odom_to_base"])
         self.trace.write(json.dumps(row,allow_nan=False)+"\n")
         self.trace.flush()
         s["samples"]+=1;s["min_clearance_m"]=clear if s["min_clearance_m"] is None else min(clear,s["min_clearance_m"])
@@ -282,6 +303,7 @@ class Witness:
             for k,v in (("max_center_m",m["center_m"]),("max_z_error_m",m["z_error_m"]),("max_tilt_rad",m["tilt_rad"])):
                 s[k]=max(s[k],v)
         self.last=robot;self.last_dishes=dishes
+        if ctx is not None:self.diagnostics.decision("SAMPLE_WRITTEN",ctx)
         require(clear>MIN_CLEARANCE,"ACTUAL_MOVING_CLEARANCE")
         require(reg<=REGISTRATION_MARGIN,"ACTUAL_MOVING_REGISTRATION")
         require(rt<=.05,"ACTUAL_ROBOT_TILT")
@@ -297,6 +319,7 @@ class Witness:
         for sub in self.subs:self.node.destroy_subscription(sub)
         self.subs.clear()
         self.trace.close();self.contacts.close()
+        if self.diagnostics:self.diagnostics.close()
         return {"phase_summary":self.summary,"contact_callback_counts":self.counts,"contact_categories":self.categories,
                 "contact_last_header_ns":self.contact_health,
                 "contact_absence_proven":False,"contact_silence_policy":"EVENT_ONLY_NOT_NEGATIVE_EVIDENCE"}

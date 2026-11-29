@@ -119,7 +119,10 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     phys.odom_witness=trace.odom
     # Conservative +0.3s margin so independent first postterminal sample spans >=1s.
     phys.stop.dwell=1.3
-    m=e["moving"]={"legs":[],"accepted":[],"transfers":[],"nav_quiescent":False,"scope":"ACTUAL_E_CI_DOUBLE" if owner is None else "ACTUAL_E_OWNER_PRIVATE_MODEL"}
+    m=e["moving"]={"legs":[],"accepted":[],"transfers":[],"nav_quiescent":False,"scope":"ACTUAL_E_CI_DOUBLE" if owner is None else "ACTUAL_E_WSL2_SYNTHETIC_MODEL" if fixture else "ACTUAL_E_OWNER_PRIVATE_MODEL"}
+    e["model_scope"]="CI_DOUBLE_NOT_ACTUAL_MODEL" if owner is None else FIXTURE_SCOPE if fixture else MODEL_SCOPE
+    e["private_model_loaded"]=False;e["synthetic_model_loaded"]=False;e["model_performance_pass"]=False
+    if fixture:e["owner_acceptance"]="NOT_APPLICABLE_SYNTHETIC";e["test4_opened"]=False
     d_events=[];dds=[];workers=[];mailbox=OwnerMailbox();runtime=None;witness=None;ui=None;ui_log=None;c_proc=None;c_log=None;c=None
     def phase(name,initializing=True):
         row=dict(stage=name,initializing=initializing,steady_s=time.monotonic())
@@ -169,7 +172,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         return cm_active() and [p["name"] for p in endpoints(node,"/cmd_vel")]==["collision_monitor"] and [p["name"] for p in endpoints(node,"/cmd_vel_smoothed")]==["velocity_smoother"] and len(endpoints(node,"/clock"))==1
     try:
         phase("D_NODE_BEGIN")
-        d=make_recovery_node(owner_ai_requested=True,nav_timeout_s=NAV_WALL_TIMEOUT_S)
+        d=make_recovery_node(owner_ai_requested=True,nav_timeout_s=NAV_WALL_TIMEOUT_S,require_ui_threshold_receipt=fixture,threshold_audit_dir=out if fixture else None)
         if owner is None:d.logic.model_version=MODEL # CI-only explicit separate identity; no product admission mutation.
         elif fixture:d.logic.model_version=FIXTURE_VERSION # explicit WSL2 test-only identity, not product admission
         else:require(d.logic.model_version==MODEL_VERSION,"E_OWNER_D_MODEL_ADMISSION")
@@ -207,7 +210,9 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         phase("CAPTURE_NODE_BEGIN")
         cap=TrayCaptureNode(parameter_overrides=[Parameter("enabled",value=True),Parameter("evidence_dir",value=str(runtime.root.resolve()))])
         phase("WITNESS_BEGIN")
-        witness=Witness(node,out,phys,g,sources,buffer,state,clock)
+        from smartdish_e_product_pose_diagnostics import PoseDiagnostics
+        pose_diag=PoseDiagnostics(out,dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"]))
+        witness=Witness(node,out,phys,g,sources,buffer,state,clock,diagnostics=pose_diag)
         phase("DDS_OBSERVER_BEGIN")
         qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)
         def recv(key,msg):
@@ -236,6 +241,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 require(c_proc.poll() is None,"E_OWNER_C_EXIT_BEFORE_READY")
                 spin()
             require((out/"owner_c_loaded.json").is_file() and valid_model(json.loads((out/"owner_c_loaded.json").read_text())),"E_OWNER_C_NOT_READY")
+            e["private_model_loaded"]=not fixture;e["synthetic_model_loaded"]=fixture
         phase("EXECUTOR_START_BEGIN")
         for worker in workers:worker.start()
         phase("INIT_COMPLETE",False)
@@ -332,9 +338,18 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             e["owner_l2_baseline"]="28dd5150b96ae842bebab1cd2ee1a3ce78cc4a33"
             e["owner_acceptance"]="NOT_APPLICABLE_SYNTHETIC" if fixture else "REVIEW_REQUIRED";e["test4_opened"]=False
         save(out/"moving_progress.json",m)
-    except BaseException:
+    except BaseException as exc:
+        from smartdish_e_product_pose_diagnostics import first_fault
+        first_fault(out,str(exc),dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"],accepted=m["accepted"],legs=m["legs"]))
         if runtime:
             runtime.deferred_goal.clear();runtime.transfer.locked=True
+            runtime.nav.locked=True
+            # D must enter its actual fail-closed transition before a cancel
+            # acknowledgement can be consumed. A retains exact-handle cancellation.
+            def fail_d():
+                d.logic.fail(str(exc));d.flush();return d.logic.state
+            try:m["d_failure_state"]=mailbox.call(fail_d)
+            except Exception as err:m["d_failure_state_error"]=repr(err)
         if runtime and runtime.nav.active is not None:
             runtime.nav.abort_pending();deadline=time.monotonic()+15
             while runtime.nav.active is not None and time.monotonic()<deadline:
@@ -347,6 +362,16 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 while time.monotonic()<until and not phys.stop.verified(time.monotonic()):runtime.step()
                 m["nav_quiescent"]=phys.stop.verified(time.monotonic())
             except Exception:pass
+        if runtime and m.get("cancel_drained"):
+            # Allow actual DDS cancellation receipt to reach D/UI before teardown.
+            until=time.monotonic()+2.
+            while time.monotonic()<until:
+                try:
+                    runtime.step()
+                    terminal=mailbox.call(lambda:(d.logic.state,d.logic.reason))
+                    m["d_failure_terminal"]=terminal
+                    if terminal[0] in ("ABORTED","SAFE_HOLD","SAFE_HOLD_UNVERIFIED") and ui is not None and ui.poll() is not None:break
+                except Exception as err:m["d_failure_observation_error"]=repr(err);break
         raise
     finally:
         faulthandler.cancel_dump_traceback_later()
