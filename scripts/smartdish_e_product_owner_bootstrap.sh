@@ -23,7 +23,7 @@ CHECKPOINT="${SMARTDISH_C_V1_CHECKPOINT:-$HOME/smartdish_c_v1_p2_private/c_v1_fr
 MODEL_SOURCE="${SMARTDISH_C_V1_MODEL_SOURCE:-}"
 [[ "$CHECKPOINT" = /* ]] || { echo E_BOOTSTRAP_CHECKPOINT_ABSOLUTE_PATH_REQUIRED;exit 2; }
 case "$(realpath -m "$CHECKPOINT")" in /mnt/*|"$(realpath -m "$HOME/samsung_AXI_e_product_recovery")"/*) echo E_BOOTSTRAP_MODEL_DEST_MUST_BE_PRIVATE_EXT4_OUTSIDE_REPO;exit 2;; esac
-RUN="$(date -u +%Y%m%dT%H%M%SZ)-$"
+RUN="$(date -u +%Y%m%dT%H%M%SZ)-$$"
 if [[ "$MODE" == --integration-test && -n "${SMARTDISH_E_DIAGNOSTIC_RUN_ID:-}" ]]; then
   [[ "$SMARTDISH_E_DIAGNOSTIC_RUN_ID" =~ ^[0-9]{8}T[0-9]{6}Z-[0-9]+$ ]] || { echo E_BOOTSTRAP_BAD_DIAGNOSTIC_RUN_ID;exit 2; }
   RUN="$SMARTDISH_E_DIAGNOSTIC_RUN_ID"
@@ -74,7 +74,7 @@ stage=SYSTEM_DEPS
 # CI's reviewed dependencies, plus local replay/GUI/venv tooling.
 packages=(ca-certificates curl git cmake g++ make util-linux python3.12-venv python3-colcon-common-extensions
   python3-pytest python3-yaml python3-pil python3-numpy python3-scipy python3-pandas python3-matplotlib python3-tk
-  mesa-utils ros-jazzy-ros-base ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor ros-jazzy-ros-gz
+  mesa-utils ros-jazzy-ros-base ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor ros-jazzy-gz-transport-vendor ros-jazzy-gz-msgs-vendor ros-jazzy-ros-gz
   ros-jazzy-nav2-bringup ros-jazzy-navigation2 ros-jazzy-robot-state-publisher ros-jazzy-tf2-ros)
 missing=()
 for pkg in "${packages[@]}"; do

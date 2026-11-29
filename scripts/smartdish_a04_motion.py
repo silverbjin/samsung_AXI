@@ -194,7 +194,7 @@ class Witness:
         self.counts=dict.fromkeys(sources,0);self.categories={};self.last=None;self.last_dishes=None
         self.trace=(out/"motion_pose.jsonl").open("w");self.contacts=(out/"contacts.jsonl").open("w")
         self.contact_health={};self.subs=[];self.active=False
-        self.summary={};self.diagnostics=diagnostics
+        self.summary={};self.diagnostics=diagnostics;self.pending_poses=None;self.pose_windows={}
         def pose(m,name):
             for t in m.transforms:
                 if t.child_frame_id.split("::")[-1].split("/")[-1]!=name:continue
@@ -206,7 +206,11 @@ class Witness:
                 if self.diagnostics:self.diagnostics.receive(v,self.phase,self.active)
                 last=self.raw.get(name)
                 if last and stamp<last["sim_ns"]:self.bad="POSE_EPOCH_REVERSED"
-                if not last or stamp>last["sim_ns"]:self.raw[name]=v
+                if not last or stamp>last["sim_ns"]:
+                    self.raw[name]=v
+                    if self.pending_poses is not None and self.active:
+                        try:self.pending_poses.push(v)
+                        except RuntimeError as exc:self.bad=str(exc)
         def cb(m,topic):
             stamp=m.header.stamp.sec*10**9+m.header.stamp.nanosec
             self.counts[topic]+=1
@@ -225,31 +229,58 @@ class Witness:
             self.subs.append(node.create_subscription(Contacts,topic,lambda m,t=topic:cb(m,t),qos_profile_sensor_data))
     def begin(self,phase,loaded_ids):
         self.phase=phase;self.active=True;self.loaded_ids=loaded_ids;self.last=None;self.last_dishes=None
+        if self.diagnostics is not None:
+            from smartdish_e_product_pose_window import PoseWindow
+            self.pending_poses=PoseWindow(ROBOT,DISH_NAMES if loaded_ids else ())
+            self.pending_poses.seed(self.raw)
         self.summary[phase]={"samples":0,"min_clearance_m":None,"max_registration_error_m":0.,"max_pose_gap_ns":0,
                              "max_center_m":0.,"max_z_error_m":0.,"max_tilt_rad":0.,"max_dish_gap_ns":0,
                              "max_odom_linear_mps":0.,"max_odom_angular_radps":0.}
     def sample(self):
         if self.diagnostics is None:return self._sample()
         from smartdish_e_product_pose_diagnostics import stamp
-        robot=self.raw.get(ROBOT);last=self.last
-        ctx=dict(phase=self.phase,robot=robot,previous=last,clock_ns=self.clock[-1] if self.clock else None,
-                 sim_gap_ns=robot["sim_ns"]-last["sim_ns"] if robot and last else None,
-                 receive_gap_s=robot["steady_s"]-last["steady_s"] if robot and last else None,
-                 odom_stamp_ns=stamp(self.state.get("odom_msg")),scan_stamp_ns=stamp(self.state.get("scan_msg")),
-                 sensor_receive_times=self.state.get("times",{}).copy(),
-                 dishes=[self.raw.get(k) for k in DISH_NAMES] if self.loaded_ids else [])
-        try:return self._sample(ctx)
+        def context(robot,dishes):
+            last=self.last
+            return dict(phase=self.phase,robot=robot,previous=last,clock_ns=self.clock[-1] if self.clock else None,
+                sim_gap_ns=robot["sim_ns"]-last["sim_ns"] if robot and last else None,
+                receive_gap_s=robot["steady_s"]-last["steady_s"] if robot and last else None,
+                odom_stamp_ns=stamp(self.state.get("odom_msg")),scan_stamp_ns=stamp(self.state.get("scan_msg")),
+                sensor_receive_times=self.state.get("times",{}).copy(),dishes=dishes,
+                latest_raw=self.raw.get(ROBOT),queue=self.pending_poses.receipt())
+        ctx=context(self.pending_poses.oldest(),[])
+        try:
+            require(self.bad is None,self.bad)
+            now=time.monotonic()
+            latest=self.raw.get(ROBOT)
+            require(latest and 0<=now-latest["steady_s"]<=.5,"RAW_ROBOT_POSE_STALE")
+            if self.loaded_ids:
+                require(all(self.raw.get(n) and 0<=now-self.raw[n]["steady_s"]<=.5 for n in DISH_NAMES),"RAW_DISH_POSE_STALE")
+            for _ in range(8):
+                self.pending_poses.guard_age(time.monotonic())
+                oldest=self.pending_poses.oldest()
+                if oldest is None:return
+                selection=self.pending_poses.choose()
+                if selection is None:
+                    ctx=context(oldest,[self.raw.get(n) for n in DISH_NAMES] if self.loaded_ids else [])
+                    self.diagnostics.decision("DISH_QUEUE_WAIT",ctx)
+                    self.pending_poses.guard_wait();return
+                robot,dishes=selection;ctx=context(robot,dishes)
+                if not self._sample(ctx,queued=selection):
+                    self.pending_poses.guard_wait();return
+                self.pending_poses.consume(robot,dishes)
+            self.pending_poses.guard_wait()
         except Exception as exc:
+            ctx["queue"]=self.pending_poses.receipt()
             self.diagnostics.fault(str(exc),ctx)
             raise
-    def _sample(self,ctx=None):
+    def _sample(self,ctx=None,*,queued=None):
         from rclpy.time import Time
         require(self.bad is None,self.bad)
         now=time.monotonic()
-        robot=self.raw.get(ROBOT)
+        robot=queued[0] if queued is not None else self.raw.get(ROBOT)
         require(robot and now-robot["steady_s"]<=.5,"RAW_ROBOT_POSE_STALE")
         if self.last and robot["sim_ns"]<=self.last["sim_ns"]:return
-        dishes=[self.raw.get(n) for n in DISH_NAMES] if self.loaded_ids else []
+        dishes=queued[1] if queued is not None else [self.raw.get(n) for n in DISH_NAMES] if self.loaded_ids else []
         if dishes:
             require(all(p and now-p["steady_s"]<=.5 for p in dishes),"RAW_DISH_POSE_STALE")
             if max(abs(p["sim_ns"]-robot["sim_ns"]) for p in dishes)>MAX_SKEW_NS:
@@ -319,8 +350,10 @@ class Witness:
         require(linear<=SPEED+.05 and angular<=ANGULAR+.10,"ACTUAL_VELOCITY_LIMIT")
         require(all(m["center_m"]<=CENTER_LIMIT and m["z_error_m"]<=.02 and m["tilt_rad"]<=TILT_LIMIT and
                     m["edge_bound_m"]<=.27 for m in measures),"DISH_RELATIVE_POSE_LIMIT")
+        return True
     def end(self):
         self.active=False
+        if self.pending_poses is not None:self.pose_windows[self.phase]=self.pending_poses.receipt()
         require(self.summary[self.phase]["samples"]>=5,"MOVING_POSE_COVERAGE")
     def close(self):
         # Single-threaded executor: detach the writer callbacks before files close.
@@ -328,8 +361,10 @@ class Witness:
         for sub in self.subs:self.node.destroy_subscription(sub)
         self.subs.clear()
         self.trace.close();self.contacts.close()
-        if getattr(self,"diagnostics",None):self.diagnostics.close()
-        return {"phase_summary":self.summary,"contact_callback_counts":self.counts,"contact_categories":self.categories,
+        if getattr(self,"diagnostics",None):
+            if self.pending_poses is not None:self.pose_windows[self.phase]=self.pending_poses.receipt()
+            self.diagnostics.close()
+        return {"pose_windows":getattr(self,"pose_windows",{}),"phase_summary":self.summary,"contact_callback_counts":self.counts,"contact_categories":self.categories,
                 "contact_last_header_ns":self.contact_health,
                 "contact_absence_proven":False,"contact_silence_policy":"EVENT_ONLY_NOT_NEGATIVE_EVIDENCE"}
 
