@@ -52,3 +52,35 @@ def test_retry_spacing_consumes_existing_budget():
     def between(seconds):t[0]+=seconds
     out=retry_manager(probe,lambda:None,now=lambda:t[0],between=between)
     assert out["attempt_count"]==3 and 2<=out["total_elapsed_s"]<24
+
+
+# Real pure StopMonitor contract, not a hand-written replacement.
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src/smartdish_robot"))
+from smartdish_robot.product_contract import StopMonitor
+from smartdish_e_product_manager_gate import wait_postcheck_stop
+
+@pytest.mark.parametrize("mode,expected",[
+    ("fresh",True),("gap_then_fresh",True),("stale",False),
+    ("moving",False),("repeated_gaps",False)])
+def test_postcheck_requires_new_continuous_actual_stop(mode,expected):
+    t=[10.];n=[0];s=StopMonitor()
+    for i in range(12):s.observe(i+1,8.8+i*.1,0.,0.)
+    def guard():
+        n[0]+=1;t[0]=10.+n[0]*.1
+        if mode=="stale":return
+        if mode=="gap_then_fresh" and n[0]<=5:return
+        if mode=="repeated_gaps" and n[0]%5:return
+        s.observe(12+n[0],t[0],.02 if mode=="moving" else 0.,0.)
+    receipt={}
+    assert wait_postcheck_stop(s,guard,receipt,now=lambda:t[0]) is expected
+    assert receipt["outcome"]==("VERIFIED" if expected else "TIMEOUT")
+    assert receipt["elapsed_s"]<=3.1
+    if expected:assert receipt["postcheck_dwell_s"]>=1.-1e-9
+    assert s.max_gap==.3 and s.dwell==1.
+
+def test_postcheck_guard_fault_never_authorizes():
+    receipt={};s=StopMonitor()
+    def guard():raise RuntimeError("NO_GOAL_MOTION_DETECTED")
+    with pytest.raises(RuntimeError,match="NO_GOAL_MOTION"):
+        wait_postcheck_stop(s,guard,receipt,now=lambda:10.)
+    assert receipt["outcome"]=="GUARD_FAILED"

@@ -298,10 +298,31 @@ def run(a, *, product_session=None,owner=None):
                 label=result.current_state.label
                 evidence["manager_postcheck_states"][name]=label
                 return label
-            all_states=manager_then_nodes(evidence["manager_startup"],probe_managers,probe_node,names,spin)
-            evidence["lifecycle_history"].append({"steady_s":time.monotonic(),"states":all_states})
-            evidence["lifecycle"]=all_states
-            require(phys.stop.verified(time.monotonic()),"E_MANAGER_POSTCHECK_NOT_STOPPED")
+            # The manager RPCs may leave a discontinuous or stale odom tail even
+            # when the robot never moved. Re-prove stop from fresh real callbacks,
+            # with the same StopMonitor and bounded existing 3 s stop budget.
+            from smartdish_e_product_manager_gate import wait_postcheck_stop,stop_snapshot
+            raw=[];previous_witness=phys.odom_witness
+            def startup_odom(m,received):
+                if previous_witness is not None:previous_witness(m,received)
+                v=m.twist.twist.linear;w=m.twist.twist.angular
+                vals=[v.x,v.y,v.z,w.x,w.y,w.z]
+                raw.append(dict(sim_ns=stamp(m.header.stamp),received_at=received,
+                    duplicate=stamp(m.header.stamp)==phys.last_odom_stamp,
+                    twist=[x if math.isfinite(x) else repr(x) for x in vals]))
+            receipt={"before_managers":stop_snapshot(phys.stop,time.monotonic())}
+            evidence["manager_postcheck_stop"]=receipt
+            phys.odom_witness=startup_odom
+            try:
+                all_states=manager_then_nodes(evidence["manager_startup"],probe_managers,probe_node,names,spin)
+                evidence["lifecycle_history"].append({"steady_s":time.monotonic(),"states":all_states})
+                evidence["lifecycle"]=all_states
+                require(wait_postcheck_stop(phys.stop,spin,receipt),"E_MANAGER_POSTCHECK_NOT_STOPPED")
+            finally:
+                phys.odom_witness=previous_witness
+                receipt["odom_trace_count"]=len(raw)
+                save(out/"manager_postcheck_odom.json",dict(source_sha=evidence["source_sha"],
+                    run_id=evidence["run_id"],receipt=receipt,callbacks=raw))
         else:
             deadline=time.monotonic()+45
             while time.monotonic()<deadline:
