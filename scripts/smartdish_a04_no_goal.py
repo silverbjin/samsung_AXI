@@ -213,7 +213,7 @@ def run(a, *, product_session=None,owner=None):
                         map_sha256=sha(map_path.parent/cfg["image"]),params_sha256=sha(params),
                         map_static_screen=audit["original" if a.mode=="original" else "candidate"])
         log=(out/"launch.log").open("w")
-        launch_file,launch_manifest=prepare_launch_overlay(static/"launch_overlay",map_path if a.motion else None)
+        launch_file,launch_manifest=prepare_launch_overlay(static/"launch_overlay",map_path if a.motion else None,explicit_nav_start=product_session is not None)
         evidence["launch_overlay"]=launch_manifest
         cmd=["ros2","launch",str(launch_file),"gui:=false" if owner is None else "gui:=true",
              "robot_sdf:="+str(robot),"world_file:="+str(static/"world.sdf"),"bridge_config:="+str(bridgefile),
@@ -275,7 +275,48 @@ def run(a, *, product_session=None,owner=None):
                     state["map"] is not None and (not a.motion or state.get("clearance_map") is not None) and len(state["footprints"])==2 and tf_ready() and
                     phys.fresh_pose(ROBOT) and phys.stop.verified(time.monotonic()) and
                     phys.cache.select(0,time.monotonic()) is not None and action.server_is_ready())
-        wait(ready,200,"CLOCK_SCAN_ODOM_AMCL_TF_FOOTPRINT_RGB")
+        if product_session is not None:
+            # Keep the original 200 s aggregate startup budget. Start the
+            # navigation manager only after the base/localization and graph are
+            # observable; do not issue individual lifecycle transitions.
+            from nav2_msgs.srv import ManageLifecycleNodes
+            from std_srvs.srv import Trigger
+            from smartdish_a04_launch_overlay import NAV_MANAGED_NODES
+            from smartdish_e_product_manager_gate import explicit_navigation_start
+            nav_manage,nav_active=manager_clients["lifecycle_manager_navigation"]
+            deadline=time.monotonic()+200.
+            required_services={"/"+n+"/"+verb for n in NAV_MANAGED_NODES for verb in ("change_state","get_state")}
+            def base_flags():
+                return dict(clock=len(clock)>=3,scan=state["scan"]>=3,odom=state["odom"]>=3,
+                    amcl=state["amcl"] is not None,map=state["map"] is not None,
+                    clearance=state.get("clearance_map") is not None,tf=tf_ready(),
+                    pose=bool(phys.fresh_pose(ROBOT)),stop=phys.stop.verified(time.monotonic()),
+                    rgb=phys.cache.select(0,time.monotonic()) is not None)
+            def discovery():
+                service_names={n for n,_ in node.get_service_names_and_types()}
+                flags=base_flags()
+                flags.update({n:n in service_names for n in sorted(required_services)})
+                flags.update(nav_manage=nav_manage.service_is_ready(),nav_active=nav_active.service_is_ready())
+                return flags
+            control={"policy":"E_EXPLICIT_NAV_STARTUP_ONCE","managed_nodes":list(NAV_MANAGED_NODES),
+                     "source_sha":evidence["source_sha"],"run_id":evidence["run_id"]}
+            evidence["navigation_startup_control"]=control
+            def inactive_probe(seconds):
+                return manager_response(node,proc,rclpy,nav_active,Trigger.Request(),seconds,spin=spin)
+            def startup_once(seconds):
+                req=ManageLifecycleNodes.Request();req.command=ManageLifecycleNodes.Request.STARTUP
+                control["command"]=int(req.command)
+                return manager_response(node,proc,rclpy,nav_manage,req,seconds,spin=spin)
+            explicit_navigation_start(discovery,inactive_probe,startup_once,spin,control,deadline=deadline)
+            def reviewed_ready():
+                flags=base_flags()
+                flags.update(local_footprint="local_costmap" in state["footprints"],
+                    global_footprint="global_costmap" in state["footprints"],planner=action.server_is_ready())
+                control["post_start_ready"]=flags
+                return all(flags.values())
+            wait(reviewed_ready,max(0.,deadline-time.monotonic()),"CLOCK_SCAN_ODOM_AMCL_TF_FOOTPRINT_RGB")
+        else:
+            wait(ready,200,"CLOCK_SCAN_ODOM_AMCL_TF_FOOTPRINT_RGB")
         # A planner action endpoint and published footprint may be available
         # before lifecycle_manager activates CM (observed RED 45955271845).
         names=("collision_monitor","planner_server","controller_server","velocity_smoother","amcl",

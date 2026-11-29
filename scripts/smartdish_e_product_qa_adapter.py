@@ -102,6 +102,44 @@ def capture_review(p,load,cap,ai,c,*,owner=False,fixture=False):
     if owner or fixture:result.update(checkpoint_sha256=c["checkpoint_sha256"],prediction=c["prediction"],general_product_approved=False)
     return result
 
+def review_startup(p,e,source,run):
+    c=e["navigation_startup_control"]
+    need(c["source_sha"]==source and c["run_id"]==run and c["policy"]=="E_EXPLICIT_NAV_STARTUP_ONCE"
+         and c["outcome"]=="STARTUP_ACK" and c["startup_calls"]==1
+         and c["before_start"]["status"]=="RESPONSE" and c["before_start"]["success"] is False
+         and c["startup_response"]["status"]=="RESPONSE" and c["startup_response"]["success"] is True
+         and c["discovery_dwell_s"]>=1. and all(c["discovery_last"]["flags"].values())
+         and all(c["post_start_ready"].values()),"E_EXPLICIT_STARTUP_RECEIPT")
+    managed={"controller_server","smoother_server","planner_server","route_server","behavior_server",
+             "velocity_smoother","collision_monitor","bt_navigator","waypoint_follower","docking_server"}
+    flags=c["discovery_last"]["flags"]
+    need(set(c["managed_nodes"])==managed and len(c["managed_nodes"])==len(managed)
+         and all(flags.get("/"+n+"/"+v) is True for n in managed for v in ("get_state","change_state")),
+         "E_STARTUP_SERVICE_GRAPH")
+    o=js(p/"manager_postcheck_odom.json");r=o["receipt"];rows=o["callbacks"]
+    need(o["source_sha"]==source and o["run_id"]==run and r==e["manager_postcheck_stop"]
+         and r["outcome"]=="VERIFIED" and r["odom_trace_count"]==len(rows),"E_STARTUP_STOP_ID")
+    start=last=last_stamp=None
+    for row in rows:
+        if row["duplicate"]:
+            need(last_stamp is None or row["sim_ns"]==last_stamp,"E_STARTUP_DUPLICATE")
+            continue
+        t=row["received_at"];stamp=row["sim_ns"];twist=row["twist"]
+        need(type(stamp) is int and stamp>=0 and math.isfinite(t) and len(twist)==6
+             and all(isinstance(v,(int,float)) and math.isfinite(v) for v in twist)
+             and (last is None or (t>last and stamp>last_stamp)),"E_STARTUP_ODOM_ORDER")
+        if last is not None and t-last>.3:start=None
+        if math.hypot(*twist[:3])<=.01 and math.hypot(*twist[3:])<=.02:
+            if start is None:start=t
+        else:start=None
+        last=t;last_stamp=stamp
+    need(start is not None and last is not None,"E_STARTUP_STOP_MISSING")
+    dwell=last-max(start,r["gate_started_s"]);checked=r["last"]["steady_s"]
+    need(dwell+1e-9>=1. and 0<=checked-last<=.3 and checked<=r["deadline_s"]
+         and abs(dwell-r["postcheck_dwell_s"])<=1e-6 and r["last"]["last_at"]==last,
+         "E_STARTUP_RAW_STOP_UNPROVEN")
+    return dict(startup_calls=1,discovery_dwell_s=c["discovery_dwell_s"],postcheck_dwell_s=dwell,odom_callbacks=len(rows))
+
 def review(root,repo,out,source,run,*,owner=False,fixture=False):
     root=Path(root);p=root/"session";out=Path(out);out.mkdir(parents=True,exist_ok=True)
     e=js(p/"evidence.json");b.require_session(e,source,run)
@@ -127,6 +165,7 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
     else:
         need(e["scope"]=="ACTUAL_E_SINGLE_WORLD_CI_C_PREDICTOR_DOUBLE" and e["verdict"]=="E_SINGLE_WORLD_CI_DOUBLE_L2_PASS" and e["first_error"] is None,"E_L2_NOT_GREEN")
     need(e["navigate_to_pose_goals_sent"]==3 and e["velocity_commands_published"]==0 and e["moving"]["nav_quiescent"],"GOAL_COUNT")
+    startup=review_startup(p,e,source,run)
     # Verify E-only AMCL candidate independently; planning map remains B-pinned.
     if e.get("localization_map_sha256")=="67b40b1cbdb2eba004c8374676bb3f9cfb255d88b9be3809cd5c5f2cb8f7fc21":
         import numpy as np
@@ -206,7 +245,7 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
         need(origin["source_sha"]==source,"OWNER_INSTALLED_SOURCE_PIN")
     shutdown=b.shutdown(p,e)
     return dict(verdict="E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS" if fixture else "E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS" if owner else "E_INDEPENDENT_CI_DOUBLE_PHYSICAL_QA_PASS",source_sha=source,run_id=run,cold_slot=cold_slot,pose_path=pose_path,
-        geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,
+        geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,startup=startup,
         model=model,shutdown=shutdown,owner_l3="REVIEW_REQUIRED" if owner else "NOT_RUN",actual_private_model_loaded=owner,synthetic_model_loaded=fixture)
 
 def main():

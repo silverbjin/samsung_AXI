@@ -84,3 +84,44 @@ def test_postcheck_guard_fault_never_authorizes():
     with pytest.raises(RuntimeError,match="NO_GOAL_MOTION"):
         wait_postcheck_stop(s,guard,receipt,now=lambda:10.)
     assert receipt["outcome"]=="GUARD_FAILED"
+
+
+from smartdish_a04_launch_overlay import patch_navigation_autostart,NAV_MANAGED_NODES
+from smartdish_e_product_manager_gate import explicit_navigation_start
+
+def test_navigation_overlay_only_disables_navigation_manager():
+    src="lifecycle_nodes="+repr(NAV_MANAGED_NODES)+"\n"+(
+        "a=Node(name='lifecycle_manager_navigation',parameters=[{'autostart': autostart},{'node_names': lifecycle_nodes}])\n"
+        "b=ComposableNode(name='lifecycle_manager_navigation',parameters=[{'autostart': autostart,'node_names': lifecycle_nodes}])\n"
+        "c=Node(name='lifecycle_manager_localization',parameters=[{'autostart': autostart}])\n")
+    out=patch_navigation_autostart(src)
+    assert out.count("'autostart': False")==2
+    assert "name='lifecycle_manager_localization',parameters=[{'autostart': autostart}]" in out
+    with pytest.raises(RuntimeError,match="NODE_LIST_DRIFT"):
+        patch_navigation_autostart(src.replace("'controller_server'","'other'"))
+    with pytest.raises(RuntimeError,match="AUTOSTART_DRIFT"):
+        patch_navigation_autostart(src.replace("'autostart': autostart","'autostart': True"))
+
+@pytest.mark.parametrize("mode,expected_calls",[
+    ("green",1),("missing_graph",0),("inactive_unproven",0),("startup_timeout",1),("guard_fault",0)])
+def test_explicit_start_is_ordered_bounded_and_never_retried(mode,expected_calls):
+    t=[0.];calls=[];receipt={}
+    def guard():
+        t[0]+=.25
+        if mode=="guard_fault":raise RuntimeError("NO_GOAL_MOTION_DETECTED")
+    def discovery():
+        return {"base":True,"graph":mode!="missing_graph" and t[0]>=1.}
+    def inactive(budget):
+        assert 0<budget<=8.;calls.append("inactive")
+        return dict(status="RESPONSE",success=mode=="inactive_unproven")
+    def start(budget):
+        assert 0<budget<=90.;calls.append("start")
+        assert receipt["discovery_dwell_s"]>=1. and calls[0]=="inactive"
+        return dict(status="TIMEOUT") if mode=="startup_timeout" else dict(status="RESPONSE",success=True)
+    if mode=="green":
+        assert explicit_navigation_start(discovery,inactive,start,guard,receipt,deadline=4.,now=lambda:t[0])
+        assert receipt["outcome"]=="STARTUP_ACK"
+    else:
+        with pytest.raises(RuntimeError):
+            explicit_navigation_start(discovery,inactive,start,guard,receipt,deadline=4.,now=lambda:t[0])
+    assert calls.count("start")==expected_calls and receipt["startup_calls"]==expected_calls

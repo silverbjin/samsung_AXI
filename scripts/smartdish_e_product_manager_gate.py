@@ -80,3 +80,46 @@ def wait_postcheck_stop(stop,guard,receipt,*,now=time.monotonic):
     finally:
         receipt["elapsed_s"]=now()-start
         receipt["final"]=stop_snapshot(stop,now())
+
+
+def explicit_navigation_start(discovery,probe_inactive,startup,guard,receipt,*,deadline,now=time.monotonic):
+    """Exactly one manager-owned STARTUP after stable graph/base observations.
+    Discovery is evidence of graph visibility, not of remote client matching.
+    Never retry an ambiguous state-changing call.
+    """
+    stable=None;previous=None;receipt["discovery_changes"]=[];receipt["startup_calls"]=0
+    receipt["budget_deadline_s"]=deadline
+    receipt["outcome"]="DISCOVERY_PENDING"
+    while now()<deadline:
+        guard()
+        flags=dict(discovery());t=now()
+        row=dict(steady_s=t,flags=flags)
+        receipt["discovery_last"]=row
+        if flags!=previous:
+            receipt["discovery_changes"].append(row);previous=flags
+        if flags and all(v is True for v in flags.values()):
+            if stable is None:stable=t
+            if t<=deadline and t-stable>=1.:
+                receipt["discovery_dwell_s"]=t-stable;break
+        else:stable=None
+    else:
+        receipt["outcome"]="DISCOVERY_TIMEOUT"
+        raise RuntimeError("E_NAV_STARTUP_DISCOVERY_TIMEOUT")
+    receipt["outcome"]="INACTIVE_PROBE"
+    remaining=deadline-now()
+    if remaining<=0:raise RuntimeError("E_NAV_STARTUP_BUDGET")
+    row=dict(probe_inactive(min(8.,remaining)));receipt["before_start"]=row
+    guard()
+    if row.get("status")!="RESPONSE" or row.get("success") is not False:
+        receipt["outcome"]="INACTIVE_UNPROVEN"
+        raise RuntimeError("E_NAV_STARTUP_INACTIVE_UNPROVEN")
+    remaining=deadline-now()
+    if remaining<=0:raise RuntimeError("E_NAV_STARTUP_BUDGET")
+    receipt["outcome"]="STARTUP_PENDING";receipt["startup_calls"]=1
+    row=dict(startup(min(90.,remaining)));receipt["startup_response"]=row
+    guard()
+    if row.get("status")!="RESPONSE" or row.get("success") is not True or now()>deadline:
+        receipt["outcome"]="STARTUP_UNPROVEN"
+        raise RuntimeError("E_NAV_STARTUP_RESPONSE_UNPROVEN")
+    receipt["outcome"]="STARTUP_ACK"
+    return True
