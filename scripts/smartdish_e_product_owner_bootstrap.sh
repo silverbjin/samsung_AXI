@@ -23,14 +23,19 @@ CHECKPOINT="${SMARTDISH_C_V1_CHECKPOINT:-$HOME/smartdish_c_v1_p2_private/c_v1_fr
 MODEL_SOURCE="${SMARTDISH_C_V1_MODEL_SOURCE:-}"
 [[ "$CHECKPOINT" = /* ]] || { echo E_BOOTSTRAP_CHECKPOINT_ABSOLUTE_PATH_REQUIRED;exit 2; }
 case "$(realpath -m "$CHECKPOINT")" in /mnt/*|"$(realpath -m "$HOME/samsung_AXI_e_product_recovery")"/*) echo E_BOOTSTRAP_MODEL_DEST_MUST_BE_PRIVATE_EXT4_OUTSIDE_REPO;exit 2;; esac
-OUT="$HOME/.local/state/smartdish-e-bootstrap/$(date -u +%Y%m%dT%H%M%SZ)-$$"
-mkdir -p "$OUT"
+RUN="$(date -u +%Y%m%dT%H%M%SZ)-$"
+if [[ "$MODE" == --integration-test && -n "${SMARTDISH_E_DIAGNOSTIC_RUN_ID:-}" ]]; then
+  [[ "$SMARTDISH_E_DIAGNOSTIC_RUN_ID" =~ ^[0-9]{8}T[0-9]{6}Z-[0-9]+$ ]] || { echo E_BOOTSTRAP_BAD_DIAGNOSTIC_RUN_ID;exit 2; }
+  RUN="$SMARTDISH_E_DIAGNOSTIC_RUN_ID"
+fi
+OUT="$HOME/.local/state/smartdish-e-bootstrap/$RUN"
+mkdir -p "$(dirname "$OUT")";mkdir "$OUT"
 TMP="$(mktemp -d)"
 stage=DOWNLOAD
 finish() {
   rc=$?
   trap - EXIT INT TERM
-  printf 'bootstrap_pin=%s\nowner_pin=%s\nc_installer_pin=%s\nmode=%s\nstage=%s\nexit_code=%s\n' "$BOOT_PIN" "$RUNTIME_PIN" "$C_PIN" "$MODE" "$stage" "$rc" > "$OUT/status.txt"
+  printf 'bootstrap_pin=%s\nowner_pin=%s\nc_installer_pin=%s\nmode=%s\nstage=%s\nexit_code=%s\nrun_id=%s\nhost=%s\n' "$BOOT_PIN" "$RUNTIME_PIN" "$C_PIN" "$MODE" "$stage" "$rc" "$RUN" "$(hostname)" > "$OUT/status.txt"
   rm -rf -- "$TMP"
   if tar -C "$OUT" -czf "$OUT.tar.gz" . && sha256sum "$OUT.tar.gz" > "$OUT.tar.gz.sha256"; then
     echo "E_BOOTSTRAP_EVIDENCE=$OUT.tar.gz"

@@ -1,22 +1,56 @@
 #!/usr/bin/env bash
-# Single diagnostic package for explicitly selected WSL2 synthetic integration only.
+# Exact invocation diagnostic package for WSL2 synthetic integration only.
 set -Eeuo pipefail
 umask 077
 PIN="${SMARTDISH_E_DIAGNOSTIC_SHA:-}"
-[[ "$PIN" =~ ^[0-9a-f]{40}$ && $# == 0 && -t 0 ]] || { echo E_DIAGNOSTIC_PIN_AND_TTY_REQUIRED;exit 2; }
-[[ -n "${WSL_DISTRO_NAME:-}" && -z "${GITHUB_ACTIONS:-}" && "${CI:-}" != true ]] || { echo E_DIAGNOSTIC_WSL2_REQUIRED;exit 2; }
+RUN="$(date -u +%Y%m%dT%H%M%SZ)-$$"
+HOST="$(hostname)"
+OUT="$HOME/.local/state/smartdish-e-diagnostics/$RUN"
+mkdir -p "$(dirname "$OUT")";mkdir "$OUT"
+TMP=""
+stage=INIT
+: > "$OUT/terminal.log"
+# Fallback does not require a network download. Only this invocation's local logs.
+finish() {
+  rc=$?
+  trap - EXIT INT TERM
+  set +e
+  printf 'run_id=%s\nhost=%s\nsource_pin=%s\nstage=%s\nchild_exit=%s\n' "$RUN" "$HOST" "$PIN" "$stage" "$rc" > "$OUT/wrapper_status.txt"
+  bundle_rc=2
+  if [[ -n "$TMP" && -f "$TMP/smartdish_e_product_diagnostic_bundle.py" && "$stage" == CHILD_FINISHED ]]; then
+    /usr/bin/python3 "$TMP/smartdish_e_product_diagnostic_bundle.py" --work "$OUT" --pin "$PIN" --exit-code "$rc" --home "$HOME" --run-id "$RUN" --host "$HOST"
+    bundle_rc=$?
+  fi
+  if [[ ! -f "$OUT.tar.gz" || ! -f "$OUT.tar.gz.sha256" ]]; then
+    printf '{"archive_status":"INCOMPLETE","reason":"EARLY_FAILURE_OR_COLLECTOR_UNAVAILABLE","run_id":"%s","child_exit":%s}\n' "$RUN" "$rc" > "$OUT/fallback_manifest.json"
+    (cd "$OUT" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+    if tar -C "$OUT" -czf "$OUT.tar.gz.tmp" . && mv "$OUT.tar.gz.tmp" "$OUT.tar.gz" && sha256sum "$OUT.tar.gz" > "$OUT.tar.gz.sha256"; then
+      echo "E_UNIFIED_DIAGNOSTICS=$OUT.tar.gz"
+      echo "E_UNIFIED_DIAGNOSTICS_SHA256=$OUT.tar.gz.sha256"
+      echo E_UNIFIED_DIAGNOSTICS_INCOMPLETE
+    else echo E_UNIFIED_DIAGNOSTICS_ARCHIVE_FAILED;fi
+  fi
+  [[ -z "$TMP" ]] || rm -rf -- "$TMP"
+  if [[ "$rc" != 0 ]]; then exit "$rc";fi
+  exit "$bundle_rc"
+}
+trap finish EXIT
+# Terminal INT/TERM may interrupt a child before its receipt is emitted;
+# package only stable local wrapper logs in that case, never live owner files.
+trap 'stage=INTERRUPTED; exit 130' INT
+trap 'stage=INTERRUPTED; exit 143' TERM
+[[ "$PIN" =~ ^[0-9a-f]{40}$ && $# == 0 && -t 0 ]] || { echo E_DIAGNOSTIC_PIN_AND_TTY_REQUIRED | tee -a "$OUT/terminal.log";exit 2; }
+[[ -n "${WSL_DISTRO_NAME:-}" && -z "${GITHUB_ACTIONS:-}" && "${CI:-}" != true ]] || { echo E_DIAGNOSTIC_WSL2_REQUIRED | tee -a "$OUT/terminal.log";exit 2; }
 RAW="https://raw.githubusercontent.com/silverbjin/samsung_AXI/$PIN/scripts"
-OUT="$HOME/.local/state/smartdish-e-diagnostics/$(date -u +%Y%m%dT%H%M%SZ)-$$"
-mkdir -p "$OUT"
 TMP="$(mktemp -d)"
-trap 'rm -rf -- "$TMP"' EXIT
+stage=DOWNLOAD
 for name in smartdish_e_product_diagnostic_once.sh smartdish_e_product_diagnostic_bundle.py smartdish_e_product_owner_bootstrap.sh; do
-  curl -fsSL --retry 2 --connect-timeout 15 --max-time 120 "$RAW/$name" -o "$TMP/$name"
+  curl -fsSL --retry 2 --connect-timeout 15 --max-time 120 "$RAW/$name" -o "$TMP/$name" 2>&1 | tee -a "$OUT/terminal.log"
 done
-cmp -s "${BASH_SOURCE[0]}" "$TMP/smartdish_e_product_diagnostic_once.sh" || { echo E_DIAGNOSTIC_SELF_PIN_MISMATCH;exit 2; }
-# Keep real stdin TTY for existing Owner consent. Do not use script/PTY to spoof it.
+cmp -s "${BASH_SOURCE[0]}" "$TMP/smartdish_e_product_diagnostic_once.sh" || { echo E_DIAGNOSTIC_SELF_PIN_MISMATCH | tee -a "$OUT/terminal.log";exit 2; }
+stage=HOST_PREFLIGHT
 {
-  printf 'host=%s\nsource_pin=%s\n' "$(hostname)" "$PIN"
+  printf 'host=%s\nsource_pin=%s\nrun_id=%s\n' "$HOST" "$PIN" "$RUN"
   uname -a
   free -h
   lscpu
@@ -24,12 +58,13 @@ cmp -s "${BASH_SOURCE[0]}" "$TMP/smartdish_e_product_diagnostic_once.sh" || { ec
   glxinfo -B || true
   if command -v nvidia-smi >/dev/null; then nvidia-smi || true; fi
 } > "$OUT/host_preflight.log" 2>&1
+export SMARTDISH_E_DIAGNOSTIC_RUN_ID="$RUN"
+stage=CHILD
 set +e
-SMARTDISH_E_BOOTSTRAP_SHA="$PIN" bash "$TMP/smartdish_e_product_owner_bootstrap.sh" --integration-test 2>&1 | tee "$OUT/terminal.log"
+SMARTDISH_E_BOOTSTRAP_SHA="$PIN" bash "$TMP/smartdish_e_product_owner_bootstrap.sh" --integration-test 2>&1 | tee -a "$OUT/terminal.log"
 status=("${PIPESTATUS[@]}")
 rc="${status[0]}"
-/usr/bin/python3 "$TMP/smartdish_e_product_diagnostic_bundle.py" --work "$OUT" --pin "$PIN" --exit-code "$rc" --home "$HOME"
-bundle_rc=$?
+stage=CHILD_FINISHED
 set -e
-[[ "$bundle_rc" == 0 && "${status[1]}" == 0 ]] || exit 2
+[[ "${status[1]}" == 0 ]] || exit 2
 exit "$rc"

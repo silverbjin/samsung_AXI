@@ -40,10 +40,14 @@ cd "$WORK"
 cmp -s "$RUNNER" scripts/smartdish_e_product_owner_once.sh || { echo E_OWNER_RUNNER_BYTES_MISMATCH;exit 2; }
 echo "E_OWNER_SOURCE_SHA=$PIN"
 echo "E_OWNER_CI_L2_BASELINE=$L2_PIN"
-RUN="$(date -u +%Y%m%dT%H%M%SZ)-$$"
+RUN="$(date -u +%Y%m%dT%H%M%SZ)-$"
+if [[ "$MODE" == --integration-test && -n "${SMARTDISH_E_DIAGNOSTIC_RUN_ID:-}" ]]; then
+  [[ "$SMARTDISH_E_DIAGNOSTIC_RUN_ID" =~ ^[0-9]{8}T[0-9]{6}Z-[0-9]+$ ]] || { echo E_OWNER_BAD_DIAGNOSTIC_RUN_ID;exit 2; }
+  RUN="$SMARTDISH_E_DIAGNOSTIC_RUN_ID"
+fi
 EVD="$HOME/.local/state/smartdish-e-product/$PIN/runs/$RUN"
 ROOT="$EVD/a04_live"
-mkdir -p "$ROOT"
+mkdir -p "$(dirname "$EVD")";mkdir "$EVD";mkdir "$ROOT"
 printf '%s\n' "$PIN" > "$ROOT/source_sha.txt"
 printf '%s\n' "$UP_PIN" > "$ROOT/upstream_sha.txt"
 export SMARTDISH_E_SOURCE_SHA="$PIN" SMARTDISH_E_OWNER_PRODUCT_RUN="$RUN"
@@ -59,7 +63,7 @@ finish() {
     /usr/bin/python3 scripts/smartdish_e_product_supervisor.py --owner --cleanup-only --report "$ROOT/archive_cleanup.json"
     if [[ $? != 0 ]]; then echo E_OWNER_RESIDUAL_PROCESS_ARCHIVE_BLOCKED; exit 2; fi
   fi
-  printf 'source_sha=%s\nmode=%s\nexit_code=%s\n' "$PIN" "$MODE" "$rc" > "$ROOT/runner_receipt.txt"
+  printf 'source_sha=%s\nmode=%s\nexit_code=%s\nrun_id=%s\nhost=%s\n' "$PIN" "$MODE" "$rc" "$RUN" "$(hostname)" > "$ROOT/runner_receipt.txt"
   (cd "$ROOT" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
   if [[ $? != 0 ]] || ! tar -C "$EVD" -czf "$EVD/a04-live.tar.gz" a04_live || ! sha256sum "$EVD/a04-live.tar.gz" > "$EVD/a04-live.tar.gz.sha256"; then
     echo E_OWNER_ARCHIVE_FAILED; exit 2
@@ -70,7 +74,7 @@ finish() {
     QA_MODE=--owner
     [[ "$MODE" != --integration-test ]] || QA_MODE=--fixture
     /usr/bin/python3 scripts/smartdish_e_product_qa_adapter.py "$QA_MODE" --tar "$EVD/a04-live.tar.gz" \
-      --sidecar "$EVD/a04-live.tar.gz.sha256" --repo "$WORK" --out "$EVD/qa" --source-sha "$PIN" --run-id "$RUN"
+      --sidecar "$EVD/a04-live.tar.gz.sha256" --repo "$WORK" --out "$EVD/qa" --source-sha "$PIN" --run-id "$RUN" 2>&1 | tee "$EVD/qa_console.log"
     if [[ $? != 0 ]]; then echo E_OWNER_PHYSICAL_QA_HOLD; exit 3; fi
     if [[ "$MODE" == --integration-test ]]; then echo E_WSL2_SYNTHETIC_INTEGRATION_CANDIDATE_REVIEW_REQUIRED; else echo E_OWNER_WSL2_PRODUCT_L3_CANDIDATE_REVIEW_REQUIRED; fi
     echo "E_OWNER_QA=$EVD/qa/e_independent_qa.json"

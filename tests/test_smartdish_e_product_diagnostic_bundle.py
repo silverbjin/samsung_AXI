@@ -37,3 +37,15 @@ def test_missing_success_is_error(tmp_path):
     l.write_text("no receipts\n")
     r=collect(l,w,PIN,h,0)
     assert r["errors"] and set(r["missing"])=={"owner","bootstrap","c_install"}
+
+def test_shared_run_host_mismatch_rejected(tmp_path):
+    h,w,l,b,a=inputs(tmp_path)
+    r=collect(l,w,PIN,h,1,run_id="20261129T000000Z-1",host="HOST")
+    assert not r["archives"] and len(r["errors"])==2
+def test_shared_run_host_matched(tmp_path):
+    h=tmp_path/"home";w=tmp_path/"out";w.mkdir();run="20261129T000000Z-1";host="HOST"
+    b=archive(h/".local/state/smartdish-e-bootstrap"/(run+".tar.gz"),{"status.txt":f"bootstrap_pin={PIN}\nowner_pin={PIN}\nmode=--integration-test\nexit_code=1\nrun_id={run}\nhost={host}\n"})
+    a=archive(h/".local/state/smartdish-e-product"/PIN/"runs"/run/"a04-live.tar.gz",{"a04_live/runner_receipt.txt":f"source_sha={PIN}\nmode=--integration-test\nexit_code=1\nrun_id={run}\nhost={host}\n","a04_live/source_sha.txt":PIN})
+    l=w/"terminal.log";l.write_text(f"E_OWNER_EVIDENCE={a}\nE_BOOTSTRAP_EVIDENCE={b}\n")
+    r=collect(l,w,PIN,h,1,run_id=run,host=host)
+    assert set(r["archives"])=={"bootstrap","owner"} and r["archive_status"]=="PACKAGED"
