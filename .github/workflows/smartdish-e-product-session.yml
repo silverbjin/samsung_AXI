@@ -6,6 +6,7 @@ on:
       - 'scripts/smartdish_e_product_session.py'
       - 'scripts/smartdish_e_product_pose_window.py'
       - 'scripts/smartdish_e_product_nav_recovery.py'
+      - 'scripts/smartdish_e_ci_apt.sh'
       - 'scripts/smartdish_a04_motion.py'
       - 'scripts/smartdish_a04_no_goal.py'
       - 'scripts/smartdish_e_product_manager_gate.py'
@@ -48,26 +49,7 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git rev-parse HEAD > generated/a04_live/source_sha.txt
           printf '%s\n' "$SMARTDISH_E_COLD_SLOT" > generated/a04_live/cold_slot.txt
-          # Official Ubuntu endpoints only; preserve apt signatures and TLS verification.
-          # A failed index refresh must not fall through into package installation.
-          for source in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
-            if [ -f "$source" ]; then
-              sed -i -e 's|http://archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' \
-                -e 's|http://security.ubuntu.com/ubuntu|https://security.ubuntu.com/ubuntu|g' "$source"
-            fi
-          done
-          test -s /etc/ssl/certs/ca-certificates.crt
-          apt_opts=(-o Acquire::Retries=2 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20)
-          updated=0
-          for attempt in 1 2; do
-            if timeout 240 apt-get "${apt_opts[@]}" -o APT::Update::Error-Mode=any update 2>&1 | tee "generated/a04_live/apt_update_${attempt}.log"; then
-              updated=1
-              break
-            fi
-            if [ "$attempt" -eq 1 ]; then sleep 5; fi
-          done
-          test "$updated" -eq 1 || { echo E_CI_APT_INDEX_REFRESH_FAILED; exit 100; }
-          timeout 600 apt-get "${apt_opts[@]}" install -y --no-install-recommends git cmake g++ make ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor ros-jazzy-gz-transport-vendor ros-jazzy-gz-msgs-vendor python3-colcon-common-extensions python3-pytest python3-yaml python3-pil python3-numpy python3-scipy xvfb xauth mesa-utils ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-navigation2 ros-jazzy-robot-state-publisher ros-jazzy-tf2-ros python3-tk 2>&1 | tee generated/a04_live/apt_install.log
+          SMARTDISH_CI_APT_LOG_DIR=generated/a04_live bash scripts/smartdish_e_ci_apt.sh git cmake g++ make ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor ros-jazzy-gz-transport-vendor ros-jazzy-gz-msgs-vendor python3-colcon-common-extensions python3-pytest python3-yaml python3-pil python3-numpy python3-scipy xvfb xauth mesa-utils ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-navigation2 ros-jazzy-robot-state-publisher ros-jazzy-tf2-ros python3-tk
           mkdir -p src/upstream
           git init -q src/upstream/turtlebot3_simulations
           git -C src/upstream/turtlebot3_simulations remote add origin https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
