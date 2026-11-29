@@ -224,6 +224,10 @@ def run(a, *, product_session=None,owner=None):
         cmd=["ros2","launch",str(launch_file),"gui:=false" if owner is None else "gui:=true",
              "robot_sdf:="+str(robot),"world_file:="+str(static/"world.sdf"),"bridge_config:="+str(bridgefile),
              "map:="+str(amcl_map),"params_file:="+str(params),"s6_stagger_nav_start:=true"]
+        if product_session is not None:
+            from smartdish_e_product_launch_shutdown import POLICY
+            cmd.insert(2,"--noninteractive")
+            evidence["launch_shutdown_policy"]=POLICY
         evidence["launch_argv"]=cmd
         proc=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
         rclpy.init(domain_id=int(os.environ["ROS_DOMAIN_ID"]));initialized=True
@@ -574,7 +578,13 @@ def run(a, *, product_session=None,owner=None):
             # Keep subscriptions alive until Gazebo is quiescent and launch exits.
             try:evidence["quiescence"]=quiesce_world(proc,node,rclpy,clock)
             except Exception as exc:evidence["quiescence"]={"error":repr(exc)}
-            evidence["cleanup"]=stop(proc)
+            if product_session is not None:
+                from smartdish_e_product_launch_shutdown import stop_launch,audit_children
+                evidence["cleanup"]=stop_launch(proc)
+                evidence["launch_child_review"]=audit_children((out/"launch.log").read_text(errors="replace"))
+                save(out/"launch_child_review.json",evidence["launch_child_review"])
+            else:
+                evidence["cleanup"]=stop(proc)
             save(out/"evidence.progress.json",evidence)
             if evidence["cleanup"]["forced"] or evidence["cleanup"]["exit"]!=0:
                 evidence["first_error"]=evidence["first_error"] or "LAUNCH_CLEANUP_FAILED";evidence["verdict"]="FAIL"
@@ -601,6 +611,8 @@ def run(a, *, product_session=None,owner=None):
                             len(evidence.get("lifecycle_shutdown",{}))==3,"LIFECYCLE_SHUTDOWN_NOT_ACKED")
                     launchlog=(out/"launch.log").read_text()
                     require("SIGKILL" not in launchlog and "exit code -9" not in launchlog,"FORCED_CHILD_CLEANUP")
+                    if product_session is not None:
+                        require(evidence["launch_child_review"]["pass"],"E_LAUNCH_CHILD_EXIT_UNPROVEN")
                     require(evidence.get("quiescence",{}).get("paused") and evidence["quiescence"].get("clock_quiescent"),"WORLD_NOT_QUIESCENT")
                     if product_session is not None:
                         from smartdish_e_product_pose_diagnostics import transport_summary

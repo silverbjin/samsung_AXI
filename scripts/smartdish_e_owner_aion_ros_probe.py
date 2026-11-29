@@ -43,74 +43,93 @@ def main():
     checker=Node("smartdish_e_owner_ai_integration_no_nav2_probe")
     status=[]
     goals=[]
-    checker.create_subscription(String,"/collection/status",
+    status_sub=checker.create_subscription(String,"/collection/status",
         lambda m: status.append(json.loads(m.data)),QOS)
-    checker.create_subscription(String,"/collection/nav_goal",
+    goal_sub=checker.create_subscription(String,"/collection/nav_goal",
         lambda m: goals.append(json.loads(m.data)),QOS)
     requests=checker.create_publisher(String,"/collection/request",QOS)
     params=AsyncParameterClient(checker,"/smartdish_stability_inference")
     env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1")
     processes=[]
+    tempdir=tempfile.TemporaryDirectory(prefix="smartdish_e_aion_ci_")
     try:
-        with tempfile.TemporaryDirectory(prefix="smartdish_e_aion_ci_") as temp:
-            cmds=[
-              [sys.executable,"-m","smartdish_ai.stability_inference_node",
-               "--ros-args","-p","owner_gazebo_integration:=true"],
-              [sys.executable,"-m","smartdish_service.manager_node",
-               "--ai-available","true","--owner-gazebo-integration"]
-            ]
-            for idx,cmd in enumerate(cmds):
-                path=os.path.join(temp,f"node{idx}.log")
-                with open(path,"w") as log:
-                    proc=subprocess.Popen(cmd,env=env,stdout=log,
-                        stderr=subprocess.STDOUT,start_new_session=True)
-                processes.append((proc,path))
-            deadline=time.monotonic()+15
-            while time.monotonic()<deadline:
-                wait(checker,0.1,processes)
-                if (params.wait_for_services(timeout_sec=0.0) and
-                        requests.get_subscription_count()>=1):
-                    break
-            else:
-                raise RuntimeError("E_OWNER_AION_DDS_DISCOVERY_TIMEOUT")
-            vals=done(checker,params.get_parameters(
-                ["stable_confidence_min","unstable_confidence_min"]))
-            assert [v.double_value for v in vals.values]==[.80,.80],vals
+        temp=tempdir.name
+        cmds=[
+          [sys.executable,"-m","smartdish_ai.stability_inference_node",
+           "--ros-args","-p","owner_gazebo_integration:=true"],
+          [sys.executable,"-m","smartdish_service.manager_node",
+           "--ai-available","true","--owner-gazebo-integration"]
+        ]
+        for idx,cmd in enumerate(cmds):
+            path=os.path.join(temp,f"node{idx}.log")
+            with open(path,"w") as log:
+                proc=subprocess.Popen(cmd,env=env,stdout=log,
+                    stderr=subprocess.STDOUT,start_new_session=True)
+            processes.append((proc,path))
+        # VOLATILE one-shot request needs BOTH matched directions.
+        # Endpoint names supplement actual local matched counts, not replace them.
+        def graph():
+            return dict(request_matched=requests.get_subscription_count(),
+                status_matched=status_sub.get_publisher_count(),goal_matched=goal_sub.get_publisher_count(),
+                request_nodes=[x.node_name for x in checker.get_subscriptions_info_by_topic("/collection/request")],
+                status_nodes=[x.node_name for x in checker.get_publishers_info_by_topic("/collection/status")],
+                goal_nodes=[x.node_name for x in checker.get_publishers_info_by_topic("/collection/nav_goal")],
+                params=params.wait_for_services(timeout_sec=0.0))
+        def matched(g):
+            return (g["request_matched"]==g["status_matched"]==g["goal_matched"]==1
+                and all(g[k]==["smartdish_mission_manager"] for k in ("request_nodes","status_nodes","goal_nodes"))
+                and g["params"])
+        deadline=time.monotonic()+15;stable=None;last=None
+        while time.monotonic()<deadline:
+            wait(checker,0.1,processes);last=graph();now=time.monotonic()
+            if matched(last):
+                if stable is None:stable=now
+                if now-stable>=1.:break
+            else:stable=None
+        else:
+            raise RuntimeError("E_OWNER_AION_DDS_DISCOVERY_TIMEOUT:"+json.dumps(last))
+        print("E_OWNER_AION_DDS_BIDIRECTIONAL_MATCH="+json.dumps(last),flush=True)
+        vals=done(checker,params.get_parameters(
+            ["stable_confidence_min","unstable_confidence_min"]))
+        assert [v.double_value for v in vals.values]==[.80,.80],vals
 
-            result=done(checker,params.set_parameters_atomically([
-                Parameter("stable_confidence_min",value=.65),
-                Parameter("unstable_confidence_min",value=.90)]))
-            assert result.result.successful,result
-            vals=done(checker,params.get_parameters(
-                ["stable_confidence_min","unstable_confidence_min"]))
-            assert [v.double_value for v in vals.values]==[.65,.90],vals
-            print("E_OWNER_C_RUNTIME_THRESHOLDS_APPLIED stable=.65 unstable=.90",flush=True)
+        result=done(checker,params.set_parameters_atomically([
+            Parameter("stable_confidence_min",value=.65),
+            Parameter("unstable_confidence_min",value=.90)]))
+        assert result.result.successful,result
+        vals=done(checker,params.get_parameters(
+            ["stable_confidence_min","unstable_confidence_min"]))
+        assert [v.double_value for v in vals.values]==[.65,.90],vals
+        print("E_OWNER_C_RUNTIME_THRESHOLDS_APPLIED stable=.65 unstable=.90",flush=True)
 
-            rejected=done(checker,params.set_parameters_atomically([
-                Parameter("stable_confidence_min",value=.49),
-                Parameter("unstable_confidence_min",value=.80)]))
-            assert not rejected.result.successful,rejected
-            vals=done(checker,params.get_parameters(
-                ["stable_confidence_min","unstable_confidence_min"]))
-            assert [v.double_value for v in vals.values]==[.65,.90],vals
-            print("E_OWNER_C_INVALID_THRESHOLD_REJECTED_ATOMIC",flush=True)
+        rejected=done(checker,params.set_parameters_atomically([
+            Parameter("stable_confidence_min",value=.49),
+            Parameter("unstable_confidence_min",value=.80)]))
+        assert not rejected.result.successful,rejected
+        vals=done(checker,params.get_parameters(
+            ["stable_confidence_min","unstable_confidence_min"]))
+        assert [v.double_value for v in vals.values]==[.65,.90],vals
+        print("E_OWNER_C_INVALID_THRESHOLD_REJECTED_ATOMIC",flush=True)
 
-            # Explicit Owner D admission should pass product gate but not
-            # send a Goal when actual A Adapter is absent.
-            msg=String()
-            msg.data=json.dumps(dict(request_id="E-AION-L1-01",table_id="T03",
-                table_wait_s=10,dropoff_wait_s=5,ai_enabled=True))
-            requests.publish(msg)
-            deadline=time.monotonic()+5
-            while time.monotonic()<deadline:
-                wait(checker,0.1,processes)
-                if any(s.get("request_id")=="E-AION-L1-01" for s in status):
-                    break
-            matched=[s for s in status if s.get("request_id")=="E-AION-L1-01"]
-            assert matched, status
-            assert matched[-1].get("reason")=="ADAPTER_NOT_READY_NO_GOAL",matched
-            assert goals==[],goals
-            print("E_OWNER_D_ADMISSION_APPROVED_BUT_A_ABSENT_NO_GOAL",flush=True)
+        # Explicit Owner D admission should pass product gate but not
+        # send a Goal when actual A Adapter is absent.
+        msg=String()
+        msg.data=json.dumps(dict(request_id="E-AION-L1-01",table_id="T03",
+            table_wait_s=10,dropoff_wait_s=5,ai_enabled=True))
+        last=graph()
+        if not matched(last):raise RuntimeError("E_OWNER_AION_DDS_PRE_SEND_MATCH_LOST:"+json.dumps(last))
+        print("E_OWNER_AION_DDS_REQUEST_ONCE="+msg.data,flush=True)
+        requests.publish(msg)
+        deadline=time.monotonic()+5
+        while time.monotonic()<deadline:
+            wait(checker,0.1,processes)
+            if any(s.get("request_id")=="E-AION-L1-01" for s in status):
+                break
+        matched=[s for s in status if s.get("request_id")=="E-AION-L1-01"]
+        if not matched:raise RuntimeError("E_OWNER_AION_DDS_STATUS_MISSING:"+json.dumps(graph())+" status="+json.dumps(status))
+        assert matched[-1].get("reason")=="ADAPTER_NOT_READY_NO_GOAL",matched
+        assert goals==[],goals
+        print("E_OWNER_D_ADMISSION_APPROVED_BUT_A_ABSENT_NO_GOAL",flush=True)
     except Exception:
         for _,path in processes:
             try:
@@ -128,6 +147,7 @@ def main():
                 proc.wait(timeout=2)
         checker.destroy_node()
         if rclpy.ok():rclpy.shutdown()
+        tempdir.cleanup()
 
 if __name__=="__main__":
     main()
