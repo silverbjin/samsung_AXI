@@ -137,7 +137,7 @@ def test_recovery_overlay_only_removes_backward_action():
     for text in (BT_FIXTURE.replace('backup_dist="0.30"','backup_dist="0.40"'),BT_FIXTURE.replace('BackUp','Other')):
         with pytest.raises(RuntimeError):remove_backup(text)
 
-def test_low_speed_mppi_handoff_and_unchanged_goal_safety():
+def test_baseline_mppi_handoff_and_unchanged_goal_safety():
     c={"plugin":"nav2_mppi_controller::MPPIController","time_steps":56,"model_dt":.05,"vx_max":.2,"vx_min":-.08,
        "CostCritic":{"consider_footprint":True,"collision_cost":1e6}}
     for k,v in {"GoalCritic":1.4,"PathFollowCritic":1.4,"GoalAngleCritic":.5,"PathAngleCritic":.5,"PreferForwardCritic":.5}.items():
@@ -145,9 +145,11 @@ def test_low_speed_mppi_handoff_and_unchanged_goal_safety():
     cp={"FollowPath":c,"general_goal_checker":{"xy_goal_tolerance":.25,"yaw_goal_tolerance":.25},
         "progress_checker":{"required_movement_radius":.5,"movement_time_allowance":10.}}
     config={"controller_server":{"ros__parameters":cp}}
+    original={k:dict(c[k]) for k in ("GoalCritic","PathFollowCritic","GoalAngleCritic","PathAngleCritic","PreferForwardCritic")}
     out=tune(config)
-    assert out["FollowPath.GoalCritic.threshold_to_consider"]==out["FollowPath.PathFollowCritic.threshold_to_consider"]==.56
-    assert out["FollowPath.GoalAngleCritic.threshold_to_consider"]==.25
+    assert out["FollowPath.GoalCritic.threshold_to_consider"]==out["FollowPath.PathFollowCritic.threshold_to_consider"]==1.4
+    assert all(out["FollowPath."+k+".threshold_to_consider"]==.5 for k in ("GoalAngleCritic","PathAngleCritic","PreferForwardCritic"))
+    assert all(c[k]==v for k,v in original.items())
     assert cp["progress_checker"]=={"required_movement_radius":.2,"movement_time_allowance":10.}
     assert cp["general_goal_checker"]=={"xy_goal_tolerance":.25,"yaw_goal_tolerance":.25}
     assert c["vx_max"]==.2 and c["vx_min"]==-.08 and c["CostCritic"]=={"consider_footprint":True,"collision_cost":1e6}

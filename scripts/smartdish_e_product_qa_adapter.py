@@ -105,7 +105,7 @@ def capture_review(p,load,cap,ai,c,*,owner=False,fixture=False):
 def review_recovery(p,e):
     from xml.etree import ElementTree as ET
     c=e["nav_recovery_policy"];live=e["live_nav_recovery_policy"];static=p/"static"
-    need(c==js(static/"nav_recovery_manifest.json") and c["policy"]=="E_LOW_SPEED_MPPI_NO_TRANSLATIONAL_RECOVERY"
+    need(c==js(static/"nav_recovery_manifest.json") and c["policy"]=="E_BASELINE_MPPI_NO_BACKUP_PROGRESS_RADIUS"
          and c["backup_removed"] is True,"E_NAV_RECOVERY_SCOPE")
     original=static/"nav_recovery.original.xml";generated=static/"nav_recovery.safe.xml"
     need(sha(original)==c["original_sha256"] and sha(generated)==c["generated_sha256"]==live["bt_sha256"]
@@ -115,9 +115,9 @@ def review_recovery(p,e):
     need(len(hits)==1 and hits[0][0].tag=="RoundRobin" and hits[0][0].get("name")=="RecoveryActions","E_BT_ORIGINAL_STRUCTURE")
     hits[0][0].remove(hits[0][1])
     need(ET.tostring(root)==ET.tostring(ET.parse(generated).getroot()),"E_BT_UNREVIEWED_CHANGE")
-    expected={"FollowPath.GoalCritic.threshold_to_consider":.56,"FollowPath.PathFollowCritic.threshold_to_consider":.56,
-              "FollowPath.GoalAngleCritic.threshold_to_consider":.25,"FollowPath.PathAngleCritic.threshold_to_consider":.25,
-              "FollowPath.PreferForwardCritic.threshold_to_consider":.25,"progress_checker.required_movement_radius":.20,
+    expected={"FollowPath.GoalCritic.threshold_to_consider":1.4,"FollowPath.PathFollowCritic.threshold_to_consider":1.4,
+              "FollowPath.GoalAngleCritic.threshold_to_consider":.5,"FollowPath.PathAngleCritic.threshold_to_consider":.5,
+              "FollowPath.PreferForwardCritic.threshold_to_consider":.5,"progress_checker.required_movement_radius":.20,
               "progress_checker.movement_time_allowance":10.,"general_goal_checker.xy_goal_tolerance":.25,
               "general_goal_checker.yaw_goal_tolerance":.25}
     need(live["controller"]==c["expected_controller_params"]==expected,"E_RECOVERY_CONTROLLER_PARAMS")

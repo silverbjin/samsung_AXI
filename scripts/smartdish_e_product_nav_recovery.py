@@ -1,10 +1,10 @@
-"""E-only low-speed MPPI and safe default NavigateToPose recovery overlay."""
+"""E-only recovery overlay; preserve the pre-DBG25 MPPI critic handoff."""
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import hashlib,json,math
 
 BT_NAME="navigate_to_pose_w_replanning_and_recovery.xml"
-POLICY="E_LOW_SPEED_MPPI_NO_TRANSLATIONAL_RECOVERY"
+POLICY="E_BASELINE_MPPI_NO_BACKUP_PROGRESS_RADIUS"
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def remove_backup(source):
     root=ET.fromstring(source)
@@ -27,11 +27,10 @@ def tune(config):
     expected={"GoalCritic":1.4,"PathFollowCritic":1.4,"GoalAngleCritic":.5,"PathAngleCritic":.5,"PreferForwardCritic":.5}
     if any(f[k]["threshold_to_consider"]!=v for k,v in expected.items()) or c["progress_checker"]["required_movement_radius"]!=.5 or c["progress_checker"]["movement_time_allowance"]!=10.:
         raise RuntimeError("E_LOW_SPEED_ORIGINAL_PARAM_DRIFT")
-    values={"GoalCritic":round(horizon,6),"PathFollowCritic":round(horizon,6),
-            "GoalAngleCritic":.25,"PathAngleCritic":.25,"PreferForwardCritic":.25}
-    for k,v in values.items():f[k]["threshold_to_consider"]=v
+    # DBG25 simultaneous critic changes reproduced HOME registration RED 3/3.
+    # Preserve the actual pre-DBG25 critic baseline; isolate recovery/progress.
     c["progress_checker"]["required_movement_radius"]=.20
-    return {"FollowPath."+k+".threshold_to_consider":v for k,v in values.items()}|{"progress_checker.required_movement_radius":.20,"progress_checker.movement_time_allowance":10.,"general_goal_checker.xy_goal_tolerance":.25,"general_goal_checker.yaw_goal_tolerance":c["general_goal_checker"]["yaw_goal_tolerance"]}
+    return {"FollowPath."+k+".threshold_to_consider":v for k,v in expected.items()}|{"progress_checker.required_movement_radius":.20,"progress_checker.movement_time_allowance":10.,"general_goal_checker.xy_goal_tolerance":.25,"general_goal_checker.yaw_goal_tolerance":c["general_goal_checker"]["yaw_goal_tolerance"]}
 
 def prepare(config,static,*,source=None):
     if source is None:
