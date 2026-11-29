@@ -100,6 +100,9 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         fixture_sha=os.environ["SMARTDISH_E_FIXTURE_SHA"]
         valid_model=lambda d:fixture_receipt(d,fixture_sha)
     elif owner is not None:valid_model=model_receipt
+    if owner is None and os.environ.get("SMARTDISH_E_COLD_SLOT"):
+        slot=os.environ["SMARTDISH_E_COLD_SLOT"];require(slot in ("1","2","3"),"E_BAD_COLD_SLOT");e["cold_slot"]=slot
+    e["pose_window_policy"]="BOUNDED_ORDERED_ORIGINALS_V1"
     gate_paths(e)
     # Only the validated A candidate map (original remains untouched) may be used.
     require(e["map_sha256"]=="b73920d77e7e40577958b672dbf6a6fcc5e3bb1bcaeb4b018663bc5d101ef87a" and

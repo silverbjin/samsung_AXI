@@ -353,7 +353,9 @@ class Witness:
         return True
     def end(self):
         self.active=False
-        if self.pending_poses is not None:self.pose_windows[self.phase]=self.pending_poses.receipt()
+        require(self.bad is None,self.bad)
+        if self.pending_poses is not None:
+            self.pending_poses.guard_wait();self.pose_windows[self.phase]=self.pending_poses.receipt()
         require(self.summary[self.phase]["samples"]>=5,"MOVING_POSE_COVERAGE")
     def close(self):
         # Single-threaded executor: detach the writer callbacks before files close.

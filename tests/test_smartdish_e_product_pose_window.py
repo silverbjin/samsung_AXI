@@ -42,3 +42,18 @@ def test_shell_pid_format():
         line=next(x for x in (ROOT/"scripts"/name).read_text().splitlines() if x.startswith('RUN="$(date'))
         out=subprocess.check_output(["bash","-c",line+'; printf "%s" "$RUN"'],text=True)
         assert re.fullmatch(r"\d{8}T\d{6}Z-\d+",out)
+
+def test_exact_join_rejects_modified_header_and_coordinates(tmp_path):
+    import json
+    from smartdish_e_product_pose_diagnostics import review_pose_path
+    pose=row("waffle_pi",50_000_000)|{"xyz":[0.,0.,0.],"q":[0.,0.,0.,1.]}
+    header="topic_model\tpose_name\tpose_stamp_ns\tvector_stamp_ns\treceive_steady_ns\tx\ty\tz\tqx\tqy\tqz\tqw\n"
+    (tmp_path/"ecm_pose_transport.tsv").write_text(header+"waffle_pi\twaffle_pi\t50000000\t50000000\t1\t0\t0\t0\t0\t0\t0\t1\n")
+    (tmp_path/"pose_dds_received.jsonl").write_text(json.dumps(dict(pose=pose,phase="p",active=True))+"\n")
+    m=tmp_path/"motion_pose.jsonl"
+    def write(p):m.write_text(json.dumps(dict(phase="p",robot_world=p,dish_world=[]))+"\n")
+    write(pose);assert review_pose_path(tmp_path)["phases"]["p"]["waffle_pi"]["exact_adopted_join"]==1
+    write(pose|{"sim_ns":50_000_001})
+    with pytest.raises(ValueError,match="ORIGIN_MISMATCH"):review_pose_path(tmp_path)
+    write(pose|{"xyz":[.001,0,0]})
+    with pytest.raises(ValueError,match="ORIGIN_MISMATCH"):review_pose_path(tmp_path)

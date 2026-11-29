@@ -105,6 +105,10 @@ def capture_review(p,load,cap,ai,c,*,owner=False,fixture=False):
 def review(root,repo,out,source,run,*,owner=False,fixture=False):
     root=Path(root);p=root/"session";out=Path(out);out.mkdir(parents=True,exist_ok=True)
     e=js(p/"evidence.json");b.require_session(e,source,run)
+    cold_slot=None
+    if (root/"cold_slot.txt").exists():
+        cold_slot=(root/"cold_slot.txt").read_text().strip()
+        need(not owner and not fixture and cold_slot in ("1","2","3") and e.get("cold_slot")==cold_slot,"E_COLD_SLOT_IDENTITY")
     need((root/"source_sha.txt").read_text().strip()==source and (root/"upstream_sha.txt").read_text().strip()==b.UPSTREAM,"E_SOURCE_PIN")
     if fixture:
         from smartdish_e_product_owner_scope import FIXTURE_SCOPE,FIXTURE_SESSION,FIXTURE_VERDICT,CI_L2_PIN
@@ -138,6 +142,13 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
         if not owner:
             req=one([r for r in lines(p/"d_threshold_snapshot.jsonl") if r.get("matched") is True],"THRESHOLD_SNAPSHOT_COUNT")
             need(req["actual"]==req["ui"]["values"]==[0.,0.],"THRESHOLD_SNAPSHOT_MISMATCH")
+    pose_path=None
+    if e.get("pose_window_policy")=="BOUNDED_ORDERED_ORIGINALS_V1" or cold_slot is not None:
+        from smartdish_e_product_pose_diagnostics import review_pose_path
+        pose_path=review_pose_path(p)
+        windows=e["moving"]["witness"]["pose_windows"]
+        need(len(windows)==3 and all(v["unresolved_gap_ns"]<=250_000_000 and v["max_depth"]<=v["capacity"] for v in windows.values()),"E_POSE_WINDOW_RECEIPT")
+        need(all(v["consumed_robot"]==pose_path["phases"][k]["waffle_pi"]["adopted"] for k,v in windows.items()),"E_POSE_QUEUE_ADOPTION_COUNT")
     # Original B actual geometric and exact ECM implementation, not runtime summary.
     geom,rc,floor,obs=b.geometry(p/"static",p)
     map_review=b.map_check(p/"static",Path(repo),floor,obs)
@@ -194,7 +205,7 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
             need(any(x.get("package")=="smartdish_ai" and x.get("module")==name and x.get("sha256")==h for x in origin["records"]),"OWNER_C_ORIGIN_RECEIPT")
         need(origin["source_sha"]==source,"OWNER_INSTALLED_SOURCE_PIN")
     shutdown=b.shutdown(p,e)
-    return dict(verdict="E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS" if fixture else "E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS" if owner else "E_INDEPENDENT_CI_DOUBLE_PHYSICAL_QA_PASS",source_sha=source,run_id=run,
+    return dict(verdict="E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS" if fixture else "E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS" if owner else "E_INDEPENDENT_CI_DOUBLE_PHYSICAL_QA_PASS",source_sha=source,run_id=run,cold_slot=cold_slot,pose_path=pose_path,
         geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,
         model=model,shutdown=shutdown,owner_l3="REVIEW_REQUIRED" if owner else "NOT_RUN",actual_private_model_loaded=owner,synthetic_model_loaded=fixture)
 
