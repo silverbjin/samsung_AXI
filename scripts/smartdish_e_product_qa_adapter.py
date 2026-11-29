@@ -102,6 +102,26 @@ def capture_review(p,load,cap,ai,c,*,owner=False,fixture=False):
     if owner or fixture:result.update(checkpoint_sha256=c["checkpoint_sha256"],prediction=c["prediction"],general_product_approved=False)
     return result
 
+def review_ci_runtime(root,source,run):
+    d=root/"ci_runtime"
+    index={}
+    for line in (d/"SHA256SUMS").read_text().splitlines():
+        h,n=line.split("  ",1)
+        need(re.fullmatch("[0-9a-f]{64}",h) and n not in index,"E_CI_RUNTIME_INDEX")
+        index[n]=h
+    need(set(index)=={"runtime.tar.gz","image_id.txt","base_ref.txt","packages.tsv","source_sha.txt","run_id.txt"},"E_CI_RUNTIME_INDEX_SET")
+    for n,h in index.items():
+        if n!="runtime.tar.gz":need(sha(d/n)==h,"E_CI_RUNTIME_METADATA_HASH")
+    image=(d/"image_id.txt").read_text().strip()
+    base=(d/"base_ref.txt").read_text().strip()
+    need(re.fullmatch("sha256:[0-9a-f]{64}",image) and base=="ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6"
+         and (d/"source_sha.txt").read_text().strip()==source and (d/"run_id.txt").read_text().strip()==str(run)
+         and (d/"packages.tsv").stat().st_size>0,"E_CI_RUNTIME_ID")
+    # Runtime archive is checked and loaded by each real cold runner; metadata
+    # is joined against the independent preparation artifact by the QA workflow.
+    return dict(image_id=image,base_ref=base,archive_sha256=index["runtime.tar.gz"],
+                packages_sha256=index["packages.tsv"],manifest_sha256=sha(d/"SHA256SUMS"))
+
 def review_recovery(p,e):
     from xml.etree import ElementTree as ET
     c=e["nav_recovery_policy"];live=e["live_nav_recovery_policy"];static=p/"static"
@@ -188,6 +208,7 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
     need(e["navigate_to_pose_goals_sent"]==3 and e["velocity_commands_published"]==0 and e["moving"]["nav_quiescent"],"GOAL_COUNT")
     startup=review_startup(p,e,source,run)
     recovery=review_recovery(p,e)
+    ci_runtime=review_ci_runtime(root,source,run) if cold_slot is not None else None
     # Independently verify the exact candidate and real ROS parameter response.
     import yaml
     sensor_expected={"laser_model_type":"likelihood_field_prob","sigma_hit":.08,"do_beamskip":False,
@@ -284,7 +305,7 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
         need(origin["source_sha"]==source,"OWNER_INSTALLED_SOURCE_PIN")
     shutdown=b.shutdown(p,e)
     return dict(verdict="E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS" if fixture else "E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS" if owner else "E_INDEPENDENT_CI_DOUBLE_PHYSICAL_QA_PASS",source_sha=source,run_id=run,cold_slot=cold_slot,pose_path=pose_path,
-        geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,startup=startup,recovery=recovery,amcl_sensor_model=sensor_expected,
+        geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,startup=startup,recovery=recovery,amcl_sensor_model=sensor_expected,ci_runtime=ci_runtime,
         model=model,shutdown=shutdown,owner_l3="REVIEW_REQUIRED" if owner else "NOT_RUN",actual_private_model_loaded=owner,synthetic_model_loaded=fixture)
 
 def main():

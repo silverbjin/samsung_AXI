@@ -7,6 +7,9 @@ on:
       - 'scripts/smartdish_e_product_pose_window.py'
       - 'scripts/smartdish_e_product_nav_recovery.py'
       - 'scripts/smartdish_e_ci_apt.sh'
+      - 'scripts/smartdish_e_ci_runtime.sh'
+      - 'scripts/smartdish_e_ci_cold_run.sh'
+      - 'scripts/smartdish_e_product_localization.py'
       - 'scripts/smartdish_a04_motion.py'
       - 'scripts/smartdish_a04_no_goal.py'
       - 'scripts/smartdish_e_product_manager_gate.py'
@@ -19,72 +22,58 @@ on:
 permissions:
   contents: read
 jobs:
+  prepare-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build one dependency image from pinned official ROS image
+        shell: bash
+        run: bash scripts/smartdish_e_ci_runtime.sh prepare
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: e-product-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: generated/e_ci_runtime_bundle/
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-product-runtime-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: generated/e_ci_runtime_evidence/
+          if-no-files-found: warn
+
   single-world:
+    needs: prepare-runtime
     strategy:
       fail-fast: false
       matrix:
         cold_slot: [1, 2, 3]
     runs-on: ubuntu-24.04
-    container:
-      image: ros:jazzy-ros-base-noble
     timeout-minutes: 40
     env:
-      CI: 'true'
-      ROS_DOMAIN_ID: '197'
-      GZ_PARTITION: smartdish_a04_e_${{ github.run_id }}_cold_${{ matrix.cold_slot }}_motion
       SMARTDISH_E_COLD_SLOT: '${{ matrix.cold_slot }}'
-      LIBGL_ALWAYS_SOFTWARE: '1'
-      GALLIUM_DRIVER: llvmpipe
-      QT_QPA_PLATFORM: xcb
-      RESTAURANT_ROOT: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - name: Build reviewed official stack
+          name: e-product-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: received_runtime
+      - name: Actual cold mission in verified dependency image
         shell: bash
         run: |
           set -Eeuo pipefail
           mkdir -p generated/a04_live
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git rev-parse HEAD > generated/a04_live/source_sha.txt
-          printf '%s\n' "$SMARTDISH_E_COLD_SLOT" > generated/a04_live/cold_slot.txt
-          SMARTDISH_CI_APT_LOG_DIR=generated/a04_live bash scripts/smartdish_e_ci_apt.sh git cmake g++ make ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor ros-jazzy-gz-transport-vendor ros-jazzy-gz-msgs-vendor python3-colcon-common-extensions python3-pytest python3-yaml python3-pil python3-numpy python3-scipy xvfb xauth mesa-utils ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-navigation2 ros-jazzy-robot-state-publisher ros-jazzy-tf2-ros python3-tk
-          mkdir -p src/upstream
-          git init -q src/upstream/turtlebot3_simulations
-          git -C src/upstream/turtlebot3_simulations remote add origin https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
-          PIN=45633014a14e8f438495b532a723e4ad45cbbd31
-          git -C src/upstream/turtlebot3_simulations fetch -q --depth=1 origin "$PIN"
-          git -C src/upstream/turtlebot3_simulations checkout -q --detach FETCH_HEAD
-          test "$(git -C src/upstream/turtlebot3_simulations rev-parse HEAD)" = "$PIN"
-          echo "$PIN" > generated/a04_live/upstream_sha.txt
-          set +u
-          source /opt/ros/jazzy/setup.bash
-          set -u
-          PYTHONPATH=scripts python3 -m pytest -q tests/test_smartdish_a04_launch_overlay.py tests/test_smartdish_a04_motion.py tests/test_smartdish_a04_ecm.py tests/test_smartdish_a04_shutdown.py | tee generated/a04_live/launch_overlay_l0.txt
-          cmake -S scripts/smartdish_a04_observer -B /tmp/a04-observer 2>&1 | tee generated/a04_live/ecm_configure.log
-          cmake --build /tmp/a04-observer -j2 2>&1 | tee generated/a04_live/ecm_build.log
-          sha256sum /tmp/a04-observer/libsmartdish_a04_observer.so > generated/a04_live/ecm_binary.sha256
-          dpkg-query -W ros-jazzy-gz-sim-vendor >> generated/a04_live/ecm_binary.sha256
-          colcon build --packages-up-to restaurant_world restaurant_bringup smartdish_robot smartdish_ai smartdish_service
-      - name: Actual E single world with real A/D and CI-only C predictor double
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          set +u
-          source /opt/ros/jazzy/setup.bash
-          source install/setup.bash
-          set -u
-          ROBOT="$(ros2 pkg prefix turtlebot3_gazebo)/share/turtlebot3_gazebo/models/turtlebot3_waffle_pi/model.sdf"
-          PARAMS="$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml"
-          xvfb-run -a -s '-screen 0 1280x720x24' python3 -u scripts/smartdish_e_product_supervisor.py --phase generated/a04_live/session/startup_phase.json --report generated/a04_live/supervisor.json -- python3 -u scripts/smartdish_e_product_session.py --observer-plugin /tmp/a04-observer/libsmartdish_a04_observer.so --out generated/a04_live/session --robot-source "$ROBOT" --bridge-source src/restaurant_bringup/config/bridge.yaml --world-source src/restaurant_world/worlds/restaurant.sdf --map maps/restaurant_map.yaml --poses src/smartdish_robot/config/table_poses.yaml --params "$PARAMS"
+          bash scripts/smartdish_e_ci_runtime.sh cold 2>&1 | tee generated/a04_live/cold_console.log
       - name: Archive normal or first failure evidence
         if: always()
         shell: bash
         run: |
           set -Eeuo pipefail
           mkdir -p generated/a04_live
-          python3 scripts/smartdish_e_product_supervisor.py --cleanup-only --report generated/a04_live/archive_cleanup.json
+          sudo chown -R "$(id -u):$(id -g)" generated/a04_live
           (cd generated/a04_live && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
           tar -C generated -czf generated/a04-live.tar.gz a04_live
           sha256sum generated/a04-live.tar.gz > generated/a04-live.tar.gz.sha256
@@ -98,7 +87,7 @@ jobs:
 
   independent-qa:
     needs: single-world
-    if: always()
+    if: ${{ always() && needs.single-world.result != 'skipped' && needs.single-world.result != 'cancelled' }}
     strategy:
       fail-fast: false
       matrix:
@@ -111,12 +100,16 @@ jobs:
         with:
           name: e-product-session-${{ github.run_id }}-cold-${{ matrix.cold_slot }}
           path: received
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-product-runtime-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: runtime_proof
       - name: Independent exact artifact replay
         run: |
           set -euo pipefail
           python -m pip install numpy scipy pandas matplotlib Pillow PyYAML
           python scripts/smartdish_e_product_qa_adapter.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --out qa --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
-          python -c 'import json,sys; from pathlib import Path; p=Path("qa/e_independent_qa.json"); d=json.loads(p.read_text()); assert str(d["cold_slot"])==sys.argv[1]' '${{ matrix.cold_slot }}'
+          python -c 'import hashlib,json,sys; from pathlib import Path; d=json.loads(Path("qa/e_independent_qa.json").read_text()); p=Path("runtime_proof"); c=d["ci_runtime"]; assert str(d["cold_slot"])==sys.argv[1]; assert c["image_id"]==(p/"image_id.txt").read_text().strip(); assert c["manifest_sha256"]==hashlib.sha256((p/"SHA256SUMS").read_bytes()).hexdigest(); assert c["packages_sha256"]==hashlib.sha256((p/"packages.tsv").read_bytes()).hexdigest()' '${{ matrix.cold_slot }}'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -145,5 +138,7 @@ jobs:
           uuids=[l["goal_uuid"] for r in rows for l in r["raw_stop"]["legs"]]
           assert len(uuids)==len(set(uuids))==9
           assert all(r["pose_path"] and len(r["pose_path"]["phases"])==3 for r in rows)
+          assert all(r["ci_runtime"]==rows[0]["ci_runtime"] for r in rows)
+          print("E_SAME_CI_RUNTIME_IMAGE",rows[0]["ci_runtime"]["image_id"])
           print("E_SAME_SHA_THREE_COLD_RUNS_PASS",os.environ["GITHUB_SHA"])
           PY
