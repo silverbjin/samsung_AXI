@@ -125,7 +125,12 @@ def verify_manager_ready(node,proc,rclpy,manager_clients,*,product_guard=None,re
         if product_guard is None:row=probe(8.)
         else:
             from smartdish_e_product_manager_gate import retry_manager
-            row=retry_manager(probe,product_guard)
+            def between(seconds):
+                until=time.monotonic()+seconds
+                while time.monotonic()<until:
+                    product_guard()
+                    time.sleep(min(.05,max(0.,until-time.monotonic())))
+            row=retry_manager(probe,product_guard,between=between)
         result[name]=row
     return result
 
@@ -278,32 +283,43 @@ def run(a, *, product_session=None,owner=None):
         if a.motion:names=names+("a04_clearance_map_server",)
         clients={n:node.create_client(GetState,"/"+n+"/get_state") for n in names}
         evidence["lifecycle_history"]=[]
-        deadline=time.monotonic()+45
-        while time.monotonic()<deadline:
-            all_states={}
-            for name,client in clients.items():
-                if not client.service_is_ready():
-                    all_states[name]="SERVICE_NOT_READY";continue
-                result=future(client.call_async(GetState.Request()),5,"LIFECYCLE_"+name)
-                all_states[name]=result.current_state.label
-            evidence["lifecycle_history"].append({"steady_s":time.monotonic(),"states":all_states})
-            if all(all_states.get(n)=="active" for n in names):break
-            spin()
-        else:raise RuntimeError("TIMEOUT_ALL_LIFECYCLES_ACTIVE")
-        evidence["lifecycle"]=all_states
-        if a.motion:
+        if product_session is not None:
+            from smartdish_e_product_manager_gate import manager_then_nodes
             evidence["manager_startup"]={}
-            verify_manager_ready(node,proc,rclpy,manager_clients,product_guard=spin if product_session is not None else None,result=evidence["manager_startup"])
-            require(len(evidence["manager_startup"])==len(manager_clients) and all(v.get("status")=="RESPONSE" and v.get("success") is True and v.get("manage_service_ready") for v in evidence["manager_startup"].values()),"MANAGER_STARTUP_RESPONSE_NOT_READY")
-            if product_session is not None:
-                # After a retry, do not rely on stale individual active state receipts.
-                evidence["manager_postcheck_states"]={}
+            evidence["manager_postcheck_states"]={}
+            evidence["manager_startup_policy"]="MANAGER_ACTIVE_THEN_SINGLE_NODE_SNAPSHOT"
+            def probe_managers():
+                verify_manager_ready(node,proc,rclpy,manager_clients,product_guard=spin,result=evidence["manager_startup"])
+                require(len(evidence["manager_startup"])==len(manager_clients),"MANAGER_STARTUP_RESPONSE_NOT_READY")
+            def probe_node(name):
+                client=clients[name]
+                require(client.service_is_ready(),"E_MANAGER_POSTCHECK_SERVICE_"+name)
+                result=future(client.call_async(GetState.Request()),5,"E_MANAGER_POSTCHECK_"+name)
+                label=result.current_state.label
+                evidence["manager_postcheck_states"][name]=label
+                return label
+            all_states=manager_then_nodes(evidence["manager_startup"],probe_managers,probe_node,names,spin)
+            evidence["lifecycle_history"].append({"steady_s":time.monotonic(),"states":all_states})
+            evidence["lifecycle"]=all_states
+            require(phys.stop.verified(time.monotonic()),"E_MANAGER_POSTCHECK_NOT_STOPPED")
+        else:
+            deadline=time.monotonic()+45
+            while time.monotonic()<deadline:
+                all_states={}
                 for name,client in clients.items():
-                    require(client.service_is_ready(),"E_MANAGER_POSTCHECK_SERVICE_"+name)
-                    result=future(client.call_async(GetState.Request()),5,"E_MANAGER_POSTCHECK_"+name)
-                    evidence["manager_postcheck_states"][name]=result.current_state.label
-                require(all(v=="active" for v in evidence["manager_postcheck_states"].values()),"E_MANAGER_POSTCHECK_INACTIVE")
-                require(phys.stop.verified(time.monotonic()),"E_MANAGER_POSTCHECK_NOT_STOPPED")
+                    if not client.service_is_ready():
+                        all_states[name]="SERVICE_NOT_READY";continue
+                    result=future(client.call_async(GetState.Request()),5,"LIFECYCLE_"+name)
+                    all_states[name]=result.current_state.label
+                evidence["lifecycle_history"].append({"steady_s":time.monotonic(),"states":all_states})
+                if all(all_states.get(n)=="active" for n in names):break
+                spin()
+            else:raise RuntimeError("TIMEOUT_ALL_LIFECYCLES_ACTIVE")
+            evidence["lifecycle"]=all_states
+            if a.motion:
+                evidence["manager_startup"]={}
+                verify_manager_ready(node,proc,rclpy,manager_clients,product_guard=spin if product_session is not None else None,result=evidence["manager_startup"])
+                require(len(evidence["manager_startup"])==len(manager_clients) and all(v.get("status")=="RESPONSE" and v.get("success") is True and v.get("manage_service_ready") for v in evidence["manager_startup"].values()),"MANAGER_STARTUP_RESPONSE_NOT_READY")
         for name in ("global_costmap","local_costmap"):
             client=AsyncParameterClient(node,"/"+name+"/"+name)
             wait(client.services_are_ready,10,"PARAM_"+name)
