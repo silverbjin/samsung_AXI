@@ -5,7 +5,7 @@ import argparse,faulthandler,hashlib,json,math,os,signal,subprocess,sys,threadin
 from collections import OrderedDict
 from pathlib import Path
 from smartdish_a04_clearance import save,sha,require
-from smartdish_a04_motion import gate_paths,Witness
+from smartdish_a04_motion import gate_paths,Witness # optional E diagnostic close regression reviewed
 from smartdish_a04_no_goal import run,endpoints
 from smartdish_e_product_boundary import OwnerMailbox,accepted_hook,verify_ready
 from smartdish_e_product_odom import RawOdomTrace,audit,ns

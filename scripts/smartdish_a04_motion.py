@@ -319,7 +319,7 @@ class Witness:
         for sub in self.subs:self.node.destroy_subscription(sub)
         self.subs.clear()
         self.trace.close();self.contacts.close()
-        if self.diagnostics:self.diagnostics.close()
+        if getattr(self,"diagnostics",None):self.diagnostics.close()
         return {"phase_summary":self.summary,"contact_callback_counts":self.counts,"contact_categories":self.categories,
                 "contact_last_header_ns":self.contact_health,
                 "contact_absence_proven":False,"contact_silence_policy":"EVENT_ONLY_NOT_NEGATIVE_EVIDENCE"}
