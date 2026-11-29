@@ -9,6 +9,7 @@ from smartdish_a04_motion import gate_paths,Witness # optional E diagnostic clos
 from smartdish_a04_no_goal import run,endpoints
 from smartdish_e_product_boundary import OwnerMailbox,accepted_hook,verify_ready
 from smartdish_e_product_odom import RawOdomTrace,audit,ns
+from smartdish_e_product_pose_diagnostics import first_fault
 
 MODEL="CI_DOUBLE_PRODUCT_E"
 # A04 actual qualified configuration; wall-time budget, not a relaxed physical gate.
@@ -357,7 +358,6 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             e["owner_acceptance"]="NOT_APPLICABLE_SYNTHETIC" if fixture else "REVIEW_REQUIRED";e["test4_opened"]=False
         save(out/"moving_progress.json",m)
     except BaseException as exc:
-        from smartdish_e_product_pose_diagnostics import first_fault
         first_fault(out,str(exc),dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"],accepted=m["accepted"],legs=m["legs"]))
         if runtime:
             runtime.deferred_goal.clear();runtime.transfer.locked=True
