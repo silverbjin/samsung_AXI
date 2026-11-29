@@ -40,7 +40,9 @@ if [[ "$MODE" == prepare ]]; then
   test -s "$BUNDLE/packages.tsv"
   docker save "$TAG" | gzip -1 > "$BUNDLE/runtime.tar.gz"
   (cd "$BUNDLE" && sha256sum runtime.tar.gz image_id.txt base_ref.txt packages.tsv source_sha.txt run_id.txt > SHA256SUMS)
-  cp "$BUNDLE"/{SHA256SUMS,image_id.txt,base_ref.txt,packages.tsv,source_sha.txt,run_id.txt} "$EVD/"
+  # packages.tsv was written by container root; cmp above already proves identical bytes.
+  cp "$BUNDLE"/{SHA256SUMS,image_id.txt,base_ref.txt,source_sha.txt,run_id.txt} "$EVD/"
+  (cd "$EVD" && grep -v "  runtime.tar.gz$" SHA256SUMS | sha256sum --strict -c -)
   echo E_CI_RUNTIME_PREPARED="$(cat "$BUNDLE/image_id.txt")"
 elif [[ "$MODE" == cold ]]; then
   [[ "${SMARTDISH_E_COLD_SLOT:-}" =~ ^[123]$ ]] || { echo E_CI_RUNTIME_SLOT; exit 2; }
