@@ -123,6 +123,21 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
     else:
         need(e["scope"]=="ACTUAL_E_SINGLE_WORLD_CI_C_PREDICTOR_DOUBLE" and e["verdict"]=="E_SINGLE_WORLD_CI_DOUBLE_L2_PASS" and e["first_error"] is None,"E_L2_NOT_GREEN")
     need(e["navigate_to_pose_goals_sent"]==3 and e["velocity_commands_published"]==0 and e["moving"]["nav_quiescent"],"GOAL_COUNT")
+    # Verify E-only AMCL candidate independently; planning map remains B-pinned.
+    if e.get("localization_map_sha256")=="67b40b1cbdb2eba004c8374676bb3f9cfb255d88b9be3809cd5c5f2cb8f7fc21":
+        import numpy as np
+        from scipy.ndimage import binary_erosion
+        filled=p/"static/localization_filled_reference.pgm";surface=p/"static/localization.pgm"
+        need(sha(filled)=="f796cd4571f032c493c750b8ccff1f13ddb480210b8cfec963ef5c50c041e15b" and sha(surface)==e["localization_map_sha256"],"E_AMCL_MAP_SHA")
+        old=np.asarray(Image.open(filled));new=np.asarray(Image.open(surface));interior=(old==0)&binary_erosion(old==0)
+        expected=old.copy();expected[interior]=205
+        need(np.array_equal(expected,new) and np.array_equal(old==254,new==254),"E_AMCL_MAP_FREE_OR_BOUNDARY_DRIFT")
+        from smartdish_e_product_pose_diagnostics import transport_summary
+        tr=transport_summary(p/"ecm_pose_transport.tsv")
+        need(tr["robot_rows"]>0 and not tr["errors"] and tr==e["pose_transport_review"],"E_TRANSPORT_DIAGNOSTICS")
+        if not owner:
+            req=one([r for r in lines(p/"d_threshold_snapshot.jsonl") if r.get("matched") is True],"THRESHOLD_SNAPSHOT_COUNT")
+            need(req["actual"]==req["ui"]["values"]==[0.,0.],"THRESHOLD_SNAPSHOT_MISMATCH")
     # Original B actual geometric and exact ECM implementation, not runtime summary.
     geom,rc,floor,obs=b.geometry(p/"static",p)
     map_review=b.map_check(p/"static",Path(repo),floor,obs)

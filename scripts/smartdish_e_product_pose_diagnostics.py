@@ -47,3 +47,26 @@ class PoseDiagnostics:
         if self.closed:return
         self.raw.close();self.samples.close();self.closed=True
         (self.out/"pose_diagnostics_summary.json").write_text(json.dumps(dict(identity=self.identity,receive_counts=self.counts,events=self.seq,scope="DDS_CALLBACK_NOT_GAZEBO_TRANSPORT"),indent=2)+"\n")
+
+def transport_summary(path):
+    """Passive Gazebo transport subscriber, not publisher-send receipt."""
+    import csv
+    counts={};errors=[];previous={};max_gaps={}
+    with Path(path).open() as f:
+        rows=csv.DictReader(f,delimiter="\t")
+        if rows.fieldnames!=["topic_model","pose_name","pose_stamp_ns","vector_stamp_ns","receive_steady_ns","x","y","z","qx","qy","qz","qw"]:
+            raise ValueError("TRANSPORT_HEADER")
+        for row in rows:
+            if None in row or None in row.values():
+                errors.append(str(row.get("topic_model")));continue
+            name=row["topic_model"]
+            if row["pose_name"].split("::")[-1].split("/")[-1]!=name:continue
+            stamp=int(row["pose_stamp_ns"])
+            counts[name]=counts.get(name,0)+1
+            if stamp<=0:errors.append("INVALID_POSE_STAMP");continue
+            if name in previous:
+                delta=stamp-previous[name]
+                if delta<0:errors.append("TRANSPORT_REORDER:"+name)
+                max_gaps[name]=max(max_gaps.get(name,0),delta)
+            previous[name]=stamp
+    return dict(scope="PASSIVE_GAZEBO_TRANSPORT_RECEIVE_NOT_SOURCE_SEND",counts=counts,robot_rows=counts.get("waffle_pi",0),max_pose_header_gaps_ns=max_gaps,errors=errors[:100])

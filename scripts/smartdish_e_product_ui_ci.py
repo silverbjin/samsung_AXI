@@ -1,5 +1,5 @@
 """Actual D Tk widgets and DDS, test operator only; never an Owner approval path."""
-import json,os,time,sys
+import json,os,time,sys,uuid
 from pathlib import Path
 def main():
     if os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("WSL_DISTRO_NAME") or not os.environ.get("GZ_PARTITION","").startswith("smartdish_a04_e_"):
@@ -22,9 +22,23 @@ def main():
     def record(event,body):
         events.append(dict(event=event,steady_s=time.monotonic(),body=body))
         (out/"ui_events.json").write_text(json.dumps(events,indent=2)+"\n")
+    threshold_receipt=None
+    def request_thresholds(values,done):
+        nonlocal threshold_receipt
+        threshold_receipt=None;txid=uuid.uuid4().hex
+        record("threshold_set_requested",dict(transaction_id=txid,values=list(values)))
+        def complete(ok,actual):
+            nonlocal threshold_receipt
+            record("threshold_set_get_result",dict(transaction_id=txid,requested=list(values),actual=actual,confirmed=ok is True))
+            if ok and actual==values:threshold_receipt=dict(transaction_id=txid,values=list(actual))
+            done(ok,actual)
+        txn.request(values,complete)
     def send(topic,body):
+        if topic=="request":
+            if threshold_receipt is None:raise RuntimeError("CI_UI_THRESHOLD_RECEIPT_MISSING")
+            body=body|{"ui_threshold_receipt":threshold_receipt}
         record(topic,body);m=String();m.data=json.dumps(body);pubs[topic].publish(m)
-    view=RecoveryView(root,read_layout(Path(get_package_share_directory("smartdish_service"))/"config/ui_layout.yaml"),send,txn.request,True)
+    view=RecoveryView(root,read_layout(Path(get_package_share_directory("smartdish_service"))/"config/ui_layout.yaml"),send,request_thresholds,True)
     def status(m):
         d=json.loads(m.data);view.on_status(d)
         if d.get("request_id")==view.request_id:record("status",d)

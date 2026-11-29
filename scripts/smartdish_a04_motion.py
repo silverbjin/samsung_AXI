@@ -26,7 +26,7 @@ CENTER_LIMIT=.015
 TILT_LIMIT=.035
 LEGS=(("TO_TABLE","T03"),("TO_RETURN","DISH_RETURN"),("TO_HOME","HOME"))
 
-def localization_map(g,out):
+def localization_map(g,out,*,surface_only=False):
     """Separate exact scan-plane SDF map for AMCL, not inflated safety map.
     The S7 collision world is unchanged. Cell centers approximate scan surfaces
     within half a cell, not a 100mm buffer or elevated projection.
@@ -48,10 +48,18 @@ def localization_map(g,out):
         else:mask=(x>=lo[0])&(x<=hi[0])&(y>=lo[1])&(y<=hi[1])
         a[mask]=0
     pgm=out/"localization.pgm";path=out/"localization.yaml"
+    filled_reference=None
+    if surface_only:
+        from smartdish_e_product_localization import surface_grid,FILLED_SHA,SURFACE_SHA
+        filled=out/"localization_filled_reference.pgm";Image.fromarray(a[::-1]).save(filled)
+        require(sha(filled)==FILLED_SHA,"E_FILLED_LOCALIZATION_REFERENCE_DRIFT")
+        filled_reference=sha(filled);a=surface_grid(a)
     Image.fromarray(a[::-1]).save(pgm)
+    if surface_only:require(sha(pgm)==SURFACE_SHA,"E_SURFACE_LOCALIZATION_PIN_DRIFT")
     path.write_text(yaml.safe_dump(dict(image=pgm.name,mode="trinary",resolution=res,origin=[ox,oy,0],
                                         negate=0,occupied_thresh=.65,free_thresh=.196),sort_keys=False))
     save(out/"localization_manifest.json",dict(scope="SDF_SCAN_PLANE_AMCL_ONLY",scan_z_m=z,
+        surface_only=surface_only,filled_reference_sha256=filled_reference,
         world_sha256=g["world_sha256"],pgm_sha256=sha(pgm),yaml_sha256=sha(path),
         resolution=res,origin=[ox,oy,0],dimensions=[w,h],registration_buffer_m=0,rasterization="CENTER_ONLY_NO_SAFETY_DILATION",
         classes={str(k):int(np.sum(a==k)) for k in (0,205,254)},planning_map_separate=True))
@@ -79,7 +87,7 @@ def moving_params(p):
     behavior.update(max_rotational_vel=ANGULAR,min_rotational_vel=.15,rotational_acc_lim=ANGULAR_ACCEL)
     return p
 
-def instrument(world_path,robot_path,bridge,scene,observer_plugin):
+def instrument(world_path,robot_path,bridge,scene,observer_plugin,*,pose_transport_diagnostics=False):
     """Add observation sensors only; retain originals and generated diff provenance."""
     roots=[ET.parse(world_path),ET.parse(robot_path)]
     world=roots[0].getroot().find("world")
@@ -87,6 +95,7 @@ def instrument(world_path,robot_path,bridge,scene,observer_plugin):
     require(observer_plugin is not None and Path(observer_plugin).is_file(),"ECM_OBSERVER_PLUGIN_MISSING")
     observer=ET.SubElement(world,"plugin",filename=str(Path(observer_plugin).resolve()),name="smartdish::A04Observer")
     ET.SubElement(observer,"output").text=str((world_path.parent.parent/"ecm").resolve())
+    if pose_transport_diagnostics:ET.SubElement(observer,"pose_transport_diagnostics").text="true"
     sources={}
     for root,models in ((roots[0],world.findall("model")),(roots[1],roots[1].getroot().findall("model"))):
         for model in models:

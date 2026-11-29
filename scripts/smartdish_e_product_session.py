@@ -103,7 +103,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     gate_paths(e)
     # Only the validated A candidate map (original remains untouched) may be used.
     require(e["map_sha256"]=="b73920d77e7e40577958b672dbf6a6fcc5e3bb1bcaeb4b018663bc5d101ef87a" and
-            e["localization_map_sha256"]=="f796cd4571f032c493c750b8ccff1f13ddb480210b8cfec963ef5c50c041e15b","E_A_MAP_PIN_DRIFT")
+            e["localization_map_sha256"]=="67b40b1cbdb2eba004c8374676bb3f9cfb255d88b9be3809cd5c5f2cb8f7fc21","E_A_MAP_PIN_DRIFT")
     from smartdish_robot.product_runtime import ProductRuntime
     from smartdish_robot.product_capture_node import TrayCaptureNode
     from smartdish_service.product_recovery_transport import make_recovery_node
@@ -172,7 +172,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         return cm_active() and [p["name"] for p in endpoints(node,"/cmd_vel")]==["collision_monitor"] and [p["name"] for p in endpoints(node,"/cmd_vel_smoothed")]==["velocity_smoother"] and len(endpoints(node,"/clock"))==1
     try:
         phase("D_NODE_BEGIN")
-        d=make_recovery_node(owner_ai_requested=True,nav_timeout_s=NAV_WALL_TIMEOUT_S,require_ui_threshold_receipt=fixture,threshold_audit_dir=out if fixture else None)
+        d=make_recovery_node(owner_ai_requested=True,nav_timeout_s=NAV_WALL_TIMEOUT_S,require_ui_threshold_receipt=(owner is None or fixture),threshold_audit_dir=out if owner is None or fixture else None)
         if owner is None:d.logic.model_version=MODEL # CI-only explicit separate identity; no product admission mutation.
         elif fixture:d.logic.model_version=FIXTURE_VERSION # explicit WSL2 test-only identity, not product admission
         else:require(d.logic.model_version==MODEL_VERSION,"E_OWNER_D_MODEL_ADMISSION")
@@ -260,10 +260,11 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 loaded_entity_ids=ids,status="STARTED",start_sim_ns=clock[-1])
             # Record a moving phase only after the real ActionClient send call succeeds.
             original_start(req);e["navigate_to_pose_goals_sent"]+=1
-            m["legs"].append(row);witness.begin("e-product_"+req["leg"],ids)
+            m["legs"].append(row);pose_diag.identity.update(request_id=req["request_id"],leg=req["leg"],goal_uuid=None);witness.begin("e-product_"+req["leg"],ids)
         def nav_event(kind,body,at,extra):
             trace.nav(kind,body,at,extra)
-            if kind=="accepted":m["accepted"].append(dict(body,steady_s=at))
+            if kind=="accepted":
+                m["accepted"].append(dict(body,steady_s=at));pose_diag.identity["goal_uuid"]=body["goal_uuid"]
             if kind=="terminal":m["legs"][-1]["terminal_steady_s"]=at
             if kind=="stop_verified":
                 m["legs"][-1]["post_terminal_stop_dwell_s"]=phys.stop.last_at-max(phys.stop.start,m["legs"][-1]["terminal_steady_s"])

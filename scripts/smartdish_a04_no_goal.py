@@ -192,7 +192,7 @@ def run(a, *, product_session=None,owner=None):
         if a.motion:
             from smartdish_a04_motion import instrument,moving_params,localization_map
             require(a.mode=="candidate","MOTION_REQUIRES_CANDIDATE")
-            sources=instrument(static/"world.sdf",robot,bridge,scene,a.observer_plugin)
+            sources=instrument(static/"world.sdf",robot,bridge,scene,a.observer_plugin,pose_transport_diagnostics=product_session is not None)
             evidence["observer_plugin_sha256"]=sha(a.observer_plugin)
         bridgefile=static/"live_bridge.yaml";bridgefile.write_text(yaml.safe_dump(bridge,sort_keys=False))
         params=static/"live_nav2.yaml";config=overlay(a.params,params)
@@ -200,7 +200,7 @@ def run(a, *, product_session=None,owner=None):
             config=moving_params(config);params.write_text(yaml.safe_dump(config,sort_keys=False))
         map_path=a.map.resolve() if a.mode=="original" else static/"candidate.yaml"
         cfg,grid=read_map(map_path)
-        amcl_map=localization_map(g,static) if a.motion else map_path
+        amcl_map=localization_map(g,static,surface_only=product_session is not None) if a.motion else map_path
         loc_cfg,loc_grid=read_map(amcl_map)
         evidence["localization_map_sha256"]=sha(amcl_map.parent/loc_cfg["image"])
         evidence["separate_localization_map"]=bool(a.motion)
@@ -466,7 +466,13 @@ def run(a, *, product_session=None,owner=None):
         if node:node.destroy_node()
         if initialized and rclpy.ok():rclpy.shutdown()
         if log:log.close()
-        if a.motion and "moving" in evidence:
+        if product_session is not None and "moving" in evidence and evidence["verdict"]=="FAIL":
+            # RED raw evidence is more valuable than spending the session budget
+            # replaying a mission already known to be incomplete. Never claim PASS.
+            evidence["moving"]["ecm_review"]={"pass":False,"scope":"RED_RAW_ECM_RETAINED_OFFLINE_REVIEW_REQUIRED",
+                "completed_leg_count":sum(x.get("status")=="SUCCEEDED" for x in evidence["moving"]["legs"])}
+            save(out/"ecm_review.json",evidence["moving"]["ecm_review"])
+        elif a.motion and "moving" in evidence:
             from smartdish_a04_ecm import verify_ticks,dynamics
             from smartdish_a04_motion import contact_category
             try:
@@ -482,6 +488,9 @@ def run(a, *, product_session=None,owner=None):
                     require("SIGKILL" not in launchlog and "exit code -9" not in launchlog,"FORCED_CHILD_CLEANUP")
                     require(evidence.get("quiescence",{}).get("paused") and evidence["quiescence"].get("clock_quiescent"),"WORLD_NOT_QUIESCENT")
                     if product_session is not None:
+                        from smartdish_e_product_pose_diagnostics import transport_summary
+                        evidence["pose_transport_review"]=transport_summary(out/"ecm_pose_transport.tsv")
+                        require(evidence["pose_transport_review"]["robot_rows"]>0 and not evidence["pose_transport_review"]["errors"],"E_TRANSPORT_DIAGNOSTICS_INCOMPLETE")
                         evidence["verdict"]="E_SINGLE_WORLD_CI_DOUBLE_L2_PASS" if owner is None else OWNER_VERDICT
                         evidence["moving"]["verdict"]=evidence["verdict"]
                         evidence["clearance_gate"]="E_ACTUAL_CI_CANDIDATE_MAP_CLEARANCE_PASS" if owner is None else "E_ACTUAL_OWNER_CANDIDATE_MAP_CLEARANCE_PASS"
