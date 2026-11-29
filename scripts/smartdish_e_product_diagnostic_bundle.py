@@ -1,12 +1,18 @@
 """Collect only exact current invocation receipts, not newest-files globbing."""
 import argparse, hashlib, json, os, re, shutil, stat, tarfile
-from pathlib import Path
+from pathlib import Path,PurePosixPath
 
 def digest(path):
     with path.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 
 def read_receipt(text):
-    return dict(line.split("=",1) for line in text.splitlines() if "=" in line)
+    result={}
+    for line in text.splitlines():
+        if "=" not in line:continue
+        key,value=line.split("=",1)
+        if key in result:raise ValueError("DUPLICATE_RECEIPT_KEY")
+        result[key]=value
+    return result
 
 def unique_path(text,pattern):
     found=set(re.findall(pattern,text,re.M))
@@ -26,6 +32,45 @@ def check_archive(path,root):
     actual=digest(path)
     if side.read_text().split()[0]!=actual:raise ValueError("ARCHIVE_SHA_MISMATCH")
     return path,side,actual
+
+def verify_nested(path,label):
+    """Inspect originals without extracting; stream all indexed regular members."""
+    prefix="a04_live/" if label=="owner" else ""
+    indexed={};members={};seen=set();total=0
+    with tarfile.open(path,"r:gz") as tf:
+        for m in tf:
+            name=m.name.removeprefix("./")
+            if name in ("",".","a04_live") and m.isdir():continue
+            if (name.startswith("/") or "\\\\" in name or any(x in ("",".","..") for x in name.split("/")) or
+                    name in seen or not (m.isfile() or m.isdir()) or m.issparse()):
+                raise ValueError("NESTED_UNSAFE_MEMBER")
+            seen.add(name)
+            if label=="owner" and not name.startswith(prefix):raise ValueError("OWNER_ARCHIVE_ROOT")
+            parts=PurePosixPath(name).parts;leaf=parts[-1].lower()
+            if (PurePosixPath(leaf).suffix in (".pt",".pth",".ckpt",".safetensors",".onnx") or
+                    leaf in (".env","credentials","credentials.json","token","token.json","id_rsa","id_ed25519") or
+                    any(x.lower() in ("test4","dataset","datasets","weights") for x in parts)):
+                raise ValueError("NESTED_PRIVATE_MEMBER_FORBIDDEN")
+            if not m.isfile():continue
+            total+=m.size
+            if len(seen)>3000 or m.size>400_000_000 or total>1_000_000_000:raise ValueError("NESTED_ARCHIVE_LIMIT")
+            rel=name.removeprefix(prefix)
+            with tf.extractfile(m) as f:
+                if rel=="SHA256SUMS":
+                    if m.size>1024*1024:raise ValueError("NESTED_INDEX_LIMIT")
+                    for line in f.read().decode().splitlines():
+                        h,k=line.split("  ",1);k=k.removeprefix("./")
+                        if not re.fullmatch("[0-9a-f]{64}",h) or k in indexed:raise ValueError("NESTED_INDEX_INVALID")
+                        indexed[k]=h
+                else:members[rel]=hashlib.file_digest(f,"sha256").hexdigest()
+    if label in ("bootstrap","owner"):
+        if not indexed or indexed!=members:raise ValueError("NESTED_INTERNAL_SHA_MISMATCH")
+        return dict(internal_index="VERIFIED",files=len(members),uncompressed_bytes=total)
+    # Original C installer is immutable, with outer digest and source receipt only.
+    receipt=read_receipt(tar_text(path,"status.txt"))
+    if receipt.get("C_V1_INSTALL_PIN")!="ea0de9ce0c5b9ee1c500421b9de0feea5f68cffc" or receipt.get("C_V1_INSTALL_EXIT_CODE") not in ("0","1","2","3","4","130","143"):
+        raise ValueError("C_INSTALL_RECEIPT_INVALID")
+    return dict(internal_index="NOT_EMITTED_BY_PINNED_C_INSTALLER",files=len(members),uncompressed_bytes=total)
 
 def tar_text(path,name):
     with tarfile.open(path,"r:gz") as tf:
@@ -48,7 +93,7 @@ def collect(log,work,pin,home,exit_code,*,run_id=None,host=None):
             if path is None:
                 meta["missing"].append(label);meta["missing_reasons"][label]="NO_CURRENT_INVOCATION_RECEIPT (may be not run, reused, or interrupted)";continue
             path,side,h=check_archive(path,root)
-            info={"sha256":h,"basename":path.name}
+            info={"sha256":h,"basename":path.name,**verify_nested(path,label)}
             if label=="bootstrap":
                 r=read_receipt(tar_text(path,"status.txt"))
                 if r.get("bootstrap_pin")!=pin or r.get("owner_pin")!=pin or r.get("mode")!="--integration-test":

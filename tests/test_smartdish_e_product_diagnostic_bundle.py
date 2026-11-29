@@ -4,8 +4,12 @@ import pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from smartdish_e_product_diagnostic_bundle import collect
 PIN="a"*40
-def archive(path,files):
+def archive(path,files,*,index=True):
     path.parent.mkdir(parents=True,exist_ok=True)
+    files=dict(files)
+    if index:
+        prefix="a04_live/" if any(n.startswith("a04_live/") for n in files) else ""
+        files[prefix+"SHA256SUMS"]="".join(hashlib.sha256(v.encode()).hexdigest()+"  ./"+n.removeprefix(prefix).removeprefix("./")+"\n" for n,v in sorted(files.items()))
     with tarfile.open(path,"w:gz") as t:
         for name,text in files.items():
             data=text.encode();info=tarfile.TarInfo(name);info.size=len(data);t.addfile(info,io.BytesIO(data))
@@ -67,3 +71,20 @@ def test_success_requires_actual_synthetic_qa(tmp_path):
     a=archive(a,{"a04_live/runner_receipt.txt":f"source_sha={PIN}\nmode=--integration-test\nexit_code=0\n","a04_live/source_sha.txt":PIN})
     r=collect(l,w,PIN,h,0)
     assert "owner:SUCCESS_WITHOUT_SYNTHETIC_QA_PASS" in r["errors"]
+
+def test_valid_outer_digest_cannot_hide_wrong_internal_hash(tmp_path):
+    h,w,l,b,a=inputs(tmp_path)
+    a=archive(a,{"a04_live/runner_receipt.txt":f"source_sha={PIN}\nmode=--integration-test\nexit_code=1\n","a04_live/source_sha.txt":PIN,
+        "a04_live/SHA256SUMS":"0"*64+"  ./source_sha.txt\n"},index=False)
+    r=collect(l,w,PIN,h,1)
+    assert "owner:NESTED_INTERNAL_SHA_MISMATCH" in r["errors"] and "owner" not in r["archives"]
+def test_private_payload_is_not_bundled(tmp_path):
+    h,w,l,b,a=inputs(tmp_path)
+    a=archive(a,{"a04_live/source_sha.txt":PIN,"a04_live/fixture.pt":"dummy"})
+    r=collect(l,w,PIN,h,1)
+    assert "owner:NESTED_PRIVATE_MEMBER_FORBIDDEN" in r["errors"] and "owner" not in r["archives"]
+def test_traversal_member_not_bundled(tmp_path):
+    h,w,l,b,a=inputs(tmp_path)
+    a=archive(a,{"a04_live/../escape":"dummy"})
+    r=collect(l,w,PIN,h,1)
+    assert "owner:NESTED_UNSAFE_MEMBER" in r["errors"] and "owner" not in r["archives"]

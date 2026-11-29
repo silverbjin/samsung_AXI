@@ -65,7 +65,7 @@ finish() {
   fi
   printf 'source_sha=%s\nmode=%s\nexit_code=%s\nrun_id=%s\nhost=%s\n' "$PIN" "$MODE" "$rc" "$RUN" "$(hostname)" > "$ROOT/runner_receipt.txt"
   (cd "$ROOT" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
-  if [[ $? != 0 ]] || ! tar -C "$EVD" -czf "$EVD/a04-live.tar.gz" a04_live || ! sha256sum "$EVD/a04-live.tar.gz" > "$EVD/a04-live.tar.gz.sha256"; then
+  if [[ $? != 0 ]] || ! tar -C "$EVD" -czf "$EVD/a04-live.tar.gz.tmp" a04_live || ! mv "$EVD/a04-live.tar.gz.tmp" "$EVD/a04-live.tar.gz" || ! sha256sum "$EVD/a04-live.tar.gz" > "$EVD/a04-live.tar.gz.sha256.tmp" || ! mv "$EVD/a04-live.tar.gz.sha256.tmp" "$EVD/a04-live.tar.gz.sha256"; then
     echo E_OWNER_ARCHIVE_FAILED; exit 2
   fi
   echo "E_OWNER_EVIDENCE=$EVD/a04-live.tar.gz"

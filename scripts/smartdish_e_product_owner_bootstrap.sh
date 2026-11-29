@@ -37,7 +37,9 @@ finish() {
   trap - EXIT INT TERM
   printf 'bootstrap_pin=%s\nowner_pin=%s\nc_installer_pin=%s\nmode=%s\nstage=%s\nexit_code=%s\nrun_id=%s\nhost=%s\n' "$BOOT_PIN" "$RUNTIME_PIN" "$C_PIN" "$MODE" "$stage" "$rc" "$RUN" "$(hostname)" > "$OUT/status.txt"
   rm -rf -- "$TMP"
-  if tar -C "$OUT" -czf "$OUT.tar.gz" . && sha256sum "$OUT.tar.gz" > "$OUT.tar.gz.sha256"; then
+  if (cd "$OUT" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS) &&
+     tar -C "$OUT" -czf "$OUT.tar.gz.tmp" . && mv "$OUT.tar.gz.tmp" "$OUT.tar.gz" &&
+     sha256sum "$OUT.tar.gz" > "$OUT.tar.gz.sha256.tmp" && mv "$OUT.tar.gz.sha256.tmp" "$OUT.tar.gz.sha256"; then
     echo "E_BOOTSTRAP_EVIDENCE=$OUT.tar.gz"
     cat "$OUT.tar.gz.sha256"
   else echo E_BOOTSTRAP_EVIDENCE_FAILED; exit 2; fi
