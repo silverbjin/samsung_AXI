@@ -4,12 +4,12 @@
   "branch": "integration/smartdish-product-recovery",
   "pr": 66,
   "current_dbg": 38,
-  "phase": "R4_CORRECTED_PATCH_DISCOVER_CI",
+  "phase": "R4_L0_FIXTURE_CORRECTED_DISCOVER_CI",
   "last_successful_feature_sha": "7bea92f7edeed6395e18cc91ee55c0f093985711",
-  "current_feature_sha": null,
+  "current_feature_sha": "e2afd5200e4addf3517e349394570dfd2964b2c3",
   "product_runtime_unchanged_from": "050b820f9a9dee19a90287ab47832de62858a711",
-  "latest_remote_head_at_audit": "bd936c70338f483a96ba5132deea78383d53b146",
-  "head_note": "Resolve new feature SHA from branch HEAD; commit cannot self-reference.",
+  "latest_remote_head_at_audit": "e2afd5200e4addf3517e349394570dfd2964b2c3",
+  "head_note": "Test/workflow/report only HEAD differs from physical feature PIN e2afd52; check exact diff.",
   "required_ci": [],
   "processed_events": [
     {
@@ -96,18 +96,26 @@
         15341312308
       ],
       "first_fault": null
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:e2afd5200e4addf3517e349394570dfd2964b2c3:46341019147:1:38",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15341892900
+      ],
+      "first_fault": "AttributeError fixture missing deferred_goal; 23 pass 1 fail; SHA verified 2/2"
     }
   ],
   "first_failure_code": "E_MOVING_SENSOR_OR_GRAPH / RESTAURANT_SCENE_NOT_OBSERVED",
   "root_cause": "R3 actual Odom/clock gaps recur; cause unresolved. Cold3 scene/info exit0 empty stdout exact stderr timeout after third remove ACK.",
   "debug_cycle": 4,
   "patch": "R4 guarded read-only scene retry within unchanged deadline; CI-only llvmpipe two threads, passive resource witness.; corrected resource JSONL serializer and added round-trip L0",
-  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_38_R4_RESOURCE_JSONL_EDU_KO.md",
-  "next_action": "Resolve current HEAD, review new corrected R4 L0 and physical cold/stress terminal events. bd936c7 runs 46340937627/46340937590 have known resource JSONL format flaw; never use as acceptance.",
+  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_38_R4_L0_FIXTURE_RED_GREEN_EDU_KO.md",
+  "next_action": "Discover L0 on new test-only HEAD; process physical cold 46341019152 and stress 46341019123 on e2afd52. If any actual gate fails, analyze raw and repeat. No advance DBG39 until full pass.",
   "user_intervention_required": false,
   "execution_limit": "No connected persistent host; no verified CI completion event-to-agent binding. Chat API checks only; no 1h automation.",
   "release_status": "HOLD",
-  "last_updated_at": "2026-11-30T02:27:37.412Z",
+  "last_updated_at": "2026-11-30T02:29:05.020Z",
   "last_updated_at_note": "Resolve actual commit and run timestamps at next remote audit.",
   "previous_feature_sha": "bd936c70338f483a96ba5132deea78383d53b146"
 }

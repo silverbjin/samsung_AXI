@@ -86,9 +86,16 @@ def test_pre_uuid_terminal_reordering_blocks_new_goal():
     runtime=ProductRuntime.__new__(ProductRuntime)
     runtime.closed_requests=set()
     runtime.current_request_id=None
+    from smartdish_robot.product_goal_gate import DeferredGoal
+    runtime.deferred_goal=DeferredGoal(5.)
+    runtime.deferred_goal.submit(dict(request_id="fixture",leg="TO_TABLE",destination_id="T03"),0.)
+    events=[]
+    runtime.event=lambda name,body:events.append((name,dict(body)))
     runtime.on_status(dict(schema_version=2,profile=PROFILE,request_id="fixture",
                            state="SAFE_HOLD_UNVERIFIED"))
     assert "fixture" in runtime.closed_requests
+    assert runtime.deferred_goal.request is None
+    assert len(events)==1 and events[0][0]=="GOAL_PENDING_CLOSED"
     with pytest.raises(ContractError,match="PRODUCT_LEG_NOT_AUTHORIZED"):
         runtime.on_goal(dict(schema_version=2,profile=PROFILE,request_id="fixture",
                              leg="TO_TABLE",destination_id="T03"))

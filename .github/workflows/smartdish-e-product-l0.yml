@@ -8,6 +8,9 @@ on:
       - 'scripts/smartdish_e_product_owner_bootstrap.sh'
       - 'scripts/smartdish_e_product_diagnostic_once.sh'
       - 'tests/test_smartdish_e_product_*.py'
+      - 'tests/test_smartdish_product_gazebo_backend.py'
+      - 'tests/test_smartdish_product_transfer_controller.py'
+      - 'tests/test_smartdish_e_ci_resource_witness.py'
       - '.github/workflows/smartdish-e-product-l0.yml'
   pull_request:
     branches: [main, integration/smartdish-product-recovery]
@@ -17,6 +20,9 @@ on:
       - 'scripts/smartdish_e_product_owner_bootstrap.sh'
       - 'scripts/smartdish_e_product_diagnostic_once.sh'
       - 'tests/test_smartdish_e_product_*.py'
+      - 'tests/test_smartdish_product_gazebo_backend.py'
+      - 'tests/test_smartdish_product_transfer_controller.py'
+      - 'tests/test_smartdish_e_ci_resource_witness.py'
       - '.github/workflows/smartdish-e-product-l0.yml'
 permissions:
   contents: read
