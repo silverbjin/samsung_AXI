@@ -3,6 +3,7 @@ import argparse,hashlib,json,os,signal,socket,time
 from pathlib import Path
 from smartdish_e_arch_identity_channel import IdentityInbox,MAX_PACKET,send
 from smartdish_e_arch_safety_writer import SafetyWriter
+from smartdish_e_arch_fault_latch import FaultLatch,heartbeat_due
 
 def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
@@ -29,7 +30,7 @@ def main():
     node=rclpy.create_node("smartdish_e_arch_safety_shadow")
     observer=LiveSafetyInputs(node,geom,sources,source,run)
     inbox=IdentityInbox(source,run,observer.bind,observer.close_goal)
-    sent=0;lost=0;last=0.;last_beat=0.;last_id=None
+    sent=0;lost=0;last=0.;last_beat=0.;last_id=None;latch=FaultLatch();immediate_fault_beats=0
     def drain():
         for _ in range(16):
             try:b=sock.recv(MAX_PACKET+1)
@@ -55,11 +56,15 @@ def main():
             if inbox.fault:faults.append("ARCH_SAFETY_IDENTITY_CHANNEL")
             if r and r["status"] not in ("EXACT_CURRENT","RECENT_ORIGINAL_TF_PENDING"):faults.append("ARCH_REGISTRATION_CANDIDATE_UNPROVEN")
             row["candidate_faults"]=faults
+            new_fault=latch.observe(row)
+            row.update(latch.fields())
             row["candidate_scope"]="SHADOW_COMPARISON_ONLY_NOT_MOTION_AUTHORIZATION"
             writer.offer(row)
-            if row["identity"] is not None and (now-last_beat>=.1 or row["identity"]!=last_id):
+            if heartbeat_due(now,last_beat,row["identity"],last_id,new_fault):
+                if new_fault:immediate_fault_beats+=1
                 h=dict(source_sha=source,run_id=run,identity=row["identity"],health_seq=row["health_seq"],
-                    steady_ns=round(row["steady_s"]*1e9),candidate_faults=faults,
+                    steady_ns=round(row["steady_s"]*1e9),candidate_faults=latch.heartbeat_faults(faults),
+                    instant_candidate_faults=faults,**latch.fields(),
                     registration_status=r["status"] if r else None,writer_dropped=writer.dropped,
                     writer_error=writer.error,motion_authorization="NONE")
                 try:send(sock,h);sent+=1
@@ -70,7 +75,7 @@ def main():
         r=writer.close()
         (a.safety_out/"identity_events.json").write_text(json.dumps(inbox.receipt(),indent=2)+"\n")
         (a.safety_out/"heartbeat_sent.json").write_text(json.dumps(dict(source_sha=source,run_id=run,
-            sent=sent,lost=lost,motion_authorization="NONE"),indent=2)+"\n")
+            sent=sent,lost=lost,immediate_fault_beats=immediate_fault_beats,**latch.fields(),motion_authorization="NONE"),indent=2)+"\n")
         (a.safety_out/"cm_lease.json").write_text(json.dumps(list(observer.cm_rows),indent=2)+"\n")
         node.destroy_node();rclpy.shutdown();sock.close()
     return 0 if r["complete"] and not inbox.fault and inbox.active is None and lost==0 else 1

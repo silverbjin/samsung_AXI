@@ -7,6 +7,7 @@ live equivalence, negative physics, pre-accept and actual cancel proof.
 import argparse,collections,gzip,hashlib,json,tempfile
 from pathlib import Path
 from smartdish_e_arch_identity_channel import identity,heartbeat_state,HEARTBEAT_MAX_AGE_S
+from smartdish_e_arch_fault_latch import FaultLatch
 MAX_AGE_NS=round(HEARTBEAT_MAX_AGE_S*1e9)
 def need(ok,code):
     if not ok:raise ValueError(code)
@@ -84,7 +85,7 @@ def audit(root,source,run,bqa):
             need(seq==pending and x["sent_s"]==requests[seq]["sent_s"] and x["received_s"]>=x["sent_s"],"ARCH_SAFETY_CM_RESPONSE_ORDER")
             responses[seq]={k:v for k,v in x.items() if k!="event"};pending=None
         else:raise ValueError("ARCH_SAFETY_CM_EVENT_KIND")
-    seen_hb=set();h=hashlib.sha256();last=0.;count=0;logical_bytes=0
+    seen_hb=set();h=hashlib.sha256();last=0.;count=0;logical_bytes=0;latch=FaultLatch();latched_schema=None;new_fault_seqs=set()
     with gzip.open(s/"history.jsonl.gz","rb") as f:
         for raw in f:
             h.update(raw);logical_bytes+=len(raw);need(logical_bytes<=400_000_000 and len(raw)<=2_000_000,"ARCH_SAFETY_HISTORY_LIMIT")
@@ -93,13 +94,23 @@ def audit(root,source,run,bqa):
             need(row["pose_tf"]["now_steady_s"]==now,"ARCH_SAFETY_SAMPLE_TIME")
             last=now
             ident=row["identity"]
-            if ident is None:continue
+            present="latched_safety_faults" in row
+            if latched_schema is None:latched_schema=present
+            need(latched_schema==present,"ARCH_SAFETY_LATCH_SCHEMA_DRIFT")
+            if ident is None:
+                if present:need(all(row.get(k)==v for k,v in latch.fields().items()),"ARCH_SAFETY_INACTIVE_LATCH")
+                continue
             uid=ident["goal_uuid"];w=windows[uid];d=metrics[uid]
             need(ident==w["identity"] and w["received_start"]<=at<=w["received_stop"] and row["inputs"]["loaded_ids"]==w["ids"],"ARCH_SAFETY_ACTIVE_SAMPLE_ID")
             faults=candidate_faults(row);need(faults==row["candidate_faults"],"ARCH_SAFETY_CANDIDATE_RECEIPT")
             r=row["registration_candidate"];need(r["identity"]==ident and r["motion_authorization"]=="NONE","ARCH_SAFETY_REGISTRATION_ID")
-            d["samples"]+=1;d["registration"][r["status"]]+=1;d["faults"].update(faults)
-            if faults and d["first_fault"] is None:d["first_fault"]=dict(health_seq=count,steady_s=now,faults=faults,checks=row["verdict"]["checks"],registration=r)
+            if latched_schema:
+                if latch.observe(row):new_fault_seqs.add(count)
+                need(all(row.get(k)==v for k,v in latch.fields().items()),"ARCH_SAFETY_LATCH_RECOMPUTE")
+                effective=latch.heartbeat_faults(faults)
+            else:effective=faults
+            d["samples"]+=1;d["registration"][r["status"]]+=1;d["faults"].update(effective)
+            if effective and d["first_fault"] is None:d["first_fault"]=dict(health_seq=count,steady_s=now,faults=effective,checks=row["verdict"]["checks"],registration=r)
             for k,field in (("scan_at","max_scan_age_s"),("odom_at","max_odom_age_s")):
                 if row["inputs"][k] is not None:d[field]=max(d[field],now-row["inputs"][k])
             if r["pair_age_s"] is not None:d["max_pair_age_s"]=max(d["max_pair_age_s"],r["pair_age_s"])
@@ -111,9 +122,12 @@ def audit(root,source,run,bqa):
                 need(resp is not None and resp["state"]==3 and resp["error"] is None and 0<=lease["cm_age_s"]<=2. and 0<=resp["rtt_s"]<=2.,"ARCH_SAFETY_CM_LEASE")
             if count in by_seq:
                 v=by_seq[count]["row"]
-                need(v["identity"]==ident and v["steady_ns"]==at and v["candidate_faults"]==faults and v["registration_status"]==r["status"],"ARCH_SAFETY_HEARTBEAT_SAMPLE_JOIN")
+                need(v["identity"]==ident and v["steady_ns"]==at and v["candidate_faults"]==effective and v["registration_status"]==r["status"],"ARCH_SAFETY_HEARTBEAT_SAMPLE_JOIN")
+                if latched_schema:need(v["instant_candidate_faults"]==faults and all(v.get(k)==x for k,x in latch.fields().items()),"ARCH_SAFETY_LATCH_HEARTBEAT_JOIN")
                 seen_hb.add(count)
     need(h.hexdigest()==writer["logical_sha256"] and count==writer["written"] and seen_hb==set(by_seq),"ARCH_SAFETY_HISTORY_HASH_OR_HEARTBEAT_JOIN")
+    if latched_schema:
+        need(new_fault_seqs<=seen_hb and sent["immediate_fault_beats"]==len(new_fault_seqs) and all(sent.get(k)==v for k,v in latch.fields().items()),"ARCH_SAFETY_IMMEDIATE_FAULT_BEAT")
     b_ok=bool(bqa and bqa.get("verdict")=="E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS" and bqa.get("source_sha")==source and str(bqa.get("run_id"))==run)
     passed=b_ok and all(d["samples"]>0 and not d["faults"] and d["health"]["pass_"] for d in metrics.values())
     return dict(scope="ACTUAL_PRODUCT_NOMINAL_ACCEPTED_TO_STOP_SHADOW_COMPARISON",

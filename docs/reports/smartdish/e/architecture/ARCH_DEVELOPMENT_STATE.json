@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect actual DBG02 run 46380538535. Strict B/observation/safety and new exact request provenance, raw timing/recompute after sealed archive. No G03 before full G02 safety equivalence.",
+  "next": "Inspect actual DBG02 nominal 46380538535 on old immutable pin, and actual DDS Action fixture 46381304853; focused fault-latch CI on new source. Critical actual RED fault snapshot absent from periodic heartbeat; no live authority until immediate sticky delivery and actual negative proof.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -446,6 +446,34 @@
       "run_id": 46380538535,
       "status": "IN_PROGRESS",
       "scope": "ACTUAL_DBG02_NAMED_REQUIRED_ENDPOINTS"
+    },
+    {
+      "source_sha": "c4a04b7dd4436fc3728146d47a9753ebe6c3eaf1",
+      "run_id": 46380784825,
+      "status": "PASS",
+      "scope": "ACTUAL_HISTORICAL_REQUEST_ORIGIN_AND_MISSING_REPLAY",
+      "artifact": {
+        "id": 15358707321,
+        "digest": "c8c3d2886c52d95bd85c175eaedcafefedcf60a158461b7fd5acab0ded6d33f2"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "d9ec581abeb982d57aaad0ad828a5e8f53a79da4",
+      "run_id": 46381033340,
+      "status": "PASS",
+      "l0": "6_HEALTH_7_IPC",
+      "artifact": {
+        "id": 15358218396,
+        "digest": "c0dbe8586511489a2a8349ee15f3e0c3c457c3db3b6e0a69d90981b07599cacb"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "a55759e2cf1c4f038fb3dd025ad1a165b8031716",
+      "run_id": 46381304853,
+      "status": "IN_PROGRESS",
+      "scope": "ACTUAL_DDS_ACTION_FIXTURE_NO_PHYSICAL"
     }
   ],
   "historical_config_diff": {
