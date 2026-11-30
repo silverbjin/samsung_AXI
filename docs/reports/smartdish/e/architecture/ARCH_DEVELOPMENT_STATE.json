@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_06_FOCUSED_PASS_G02_07_COMMON_MODE_L0_PASS_OFF_DDS_REQUESTED",
+  "ARCH_G02": "G02_07_ON_REPLAY_PASS_OFF_DDS_TEST_CLOSURE_RED_FIX_REQUESTED",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Verify actual OFF DDS fixture Run46425187127 and historical ON strict QA original archive replay. No new Gazebo mission. Both results needed for G02-07 mode boundary; retain old guard and separate remaining actual runtime config/physical qualification in G03/G04.",
+  "next": "Inspect corrected OFF DDS fixture CI. Prior 46425187127 failed only after UI completed at fixture post-exit wait; original RED retained. ON historical replay PASS 46425586088. G02-07 candidate functional SHA e9920196be72ed4f078a1ad270be051c0ee9d65a unchanged. After GREEN close impact cards and prepare G03 targeted common OFF actual L2 with strict B, no live authority switch.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1702,6 +1702,41 @@
           "digest": "385a0173bf18d158fefa8ca26fe918005f37a1ad0ac8f019a0ffdd17ef10342b"
         }
       ]
+    },
+    {
+      "source_sha": "5d31a294235a9268b5e77eebcc00ac94bedf3a4e",
+      "run_id": 46425187127,
+      "job_id": 141870211665,
+      "status": "FAIL",
+      "scope": "L1_OFF_DDS_TK_RECORDER_FIXTURE",
+      "first_fault": "UI_EARLY_EXIT_AFTER_VERIFIED_NORMAL_EXIT",
+      "artifacts": [
+        {
+          "id": 15381251288,
+          "digest": "bcce63c207f7b2f8dd2f7fc7dc9214542ea7aeb022d6f1dd98b111d98ca1f699",
+          "zip_verified": true
+        }
+      ],
+      "raw_rows": 22,
+      "raw_sha256": "3437ba490b2b9a83dda9682542f3a4a6660fefe4ebddeccf6d12284d8359dce3"
+    },
+    {
+      "source_sha": "240847a4e323a6c42ca4c09c674caa0371c20710",
+      "run_id": 46425586088,
+      "job_id": 141871572553,
+      "status": "PASS",
+      "scope": "HISTORICAL_ON_STRICT_QA_REPLAY_AND_OFF_SCOPE_REJECTION",
+      "artifacts": [
+        {
+          "id": 15381206316,
+          "digest": "112db91a568843a38cd2448f27f7e5d03dbcd6a6f701e5bc24571035253391ca",
+          "zip_verified": true
+        }
+      ],
+      "original_run": 46348091315,
+      "original_source": "d2ec6f8b89f7bc423724bec13de9b3aa6a536cea",
+      "tar_sha256": "1eddc303526b9e420effcca8473fa1b589fe64874bab45fdf559eb741d5d80d7",
+      "internal_files": 119
     }
   ],
   "historical_config_diff": {

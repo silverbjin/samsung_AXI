@@ -84,7 +84,7 @@ def main():
             assert [x["leg"] for x in goals]==["TO_TABLE","TO_RETURN","TO_HOME"]
             assert [x["operation"] for x in transfers]==["LOAD","UNLOAD"]
             # Drain actual DDS without extending the product contract.
-            until(lambda:a.count_publishers("/collection/stability")==0 and a.count_publishers("/collection/capture_result")==0)
+            until(lambda:a.count_publishers("/collection/stability")==0 and a.count_publishers("/collection/capture_result")==0,allow_ui_exit=True)
             t=time.monotonic()+.3
             while time.monotonic()<t:ex.spin_once(timeout_sec=.02)
             rec.send_signal(signal.SIGINT);assert rec.wait(timeout=10)==0
