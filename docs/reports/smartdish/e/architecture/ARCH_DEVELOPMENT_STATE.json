@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect actual nominal preaccept retry with narrow initial no-send TF readiness; require strict B, raw DDS, accepted safety and independent preaccept audit. On RED identify first new fault; no deadline extension.",
+  "next": "Check actual Run46411760481 at immutable 6414ba1d11b0cd1689b0fe44da1cab7216f9aeac. Preserve previous RED and both focused GREEN. No repeated run without new evidence. After nominal GREEN continue physical hazard equivalence and failure closure, then G02-06/07 before G03.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1203,7 +1203,17 @@
       ],
       "tar_sha256": "1d1fb8e84ac11867507d459b99633c2b986946956286ef0fe66afd0356b6eb7e",
       "internal_files": 144,
-      "archive_verified": true
+      "archive_verified": true,
+      "actual_goal_count": 2,
+      "velocity_commands_published": 0,
+      "nav_quiescent": true,
+      "d_failure_state": "SAFE_HOLD_UNVERIFIED",
+      "lifecycle_ack": 3,
+      "cleanup_clean": true,
+      "safety_child_exit": 1,
+      "child_phase": "PREPARED",
+      "raw_writer_drop": 0,
+      "heartbeat_lost": 0
     },
     {
       "source_sha": "3b0021beb57babb3fc08594f9bb29aff2d1e3a67",
@@ -1343,6 +1353,20 @@
         "first_fault": null,
         "child_exit": 0
       }
+    },
+    {
+      "source_sha": "6414ba1d11b0cd1689b0fe44da1cab7216f9aeac",
+      "run_id": 46411760481,
+      "job_id": 141824186155,
+      "status": "IN_PROGRESS",
+      "scope": "ACTUAL_GAZEBO_PREACCEPT_RETRY_INITIAL_TF_READINESS",
+      "required_reviews": [
+        "actual_three_leg_mission",
+        "B_physical_QA",
+        "raw_DDS_integrity",
+        "accepted_safety",
+        "preaccept_original_receipt_recompute"
+      ]
     }
   ],
   "historical_config_diff": {
