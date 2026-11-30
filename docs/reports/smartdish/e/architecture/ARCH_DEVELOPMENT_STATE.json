@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_02_INDEPENDENT_DDS_SAFETY_INPUT_IMPLEMENTED_CI_PENDING",
+  "ARCH_G02": "G02_05_02_ACTUAL_DDS_15_PASS_LIVE_SAFETY_SHADOW_BINDING_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect G02-05-02 actual DDS safety-input CI results; debug first failure and regress prior checks. Then actual process binding, explicit heartbeat/identity and physical safety equivalence. Existing guard unchanged. No G03.",
+  "next": "G02-05-03 integrate existing TF shadow process with independent sensor/CM inputs, nonblocking actual accepted/terminal/stop identity, explicit process heartbeat/health and real Gazebo shadow comparison. Keep existing live guards.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -202,6 +202,22 @@
       "tf_pending_recent_original": 128,
       "maximum_pair_age_s": 0.3822218350001094,
       "maximum_pair_sim_lag_ns": 150000000,
+      "safety_equivalence": "NOT_PROVEN"
+    },
+    {
+      "source_sha": "a7d7339cd47b39cef16086ee3985de860fe47670",
+      "run_id": 46373305201,
+      "job_id": 141694922626,
+      "status": "PASS",
+      "l1": "15_REAL_DDS_SENSOR_AND_CM_FIXTURE_CASES",
+      "artifact": {
+        "id": 15354963912,
+        "digest": "ee64a956a5ca3a76639880d4ae3121b923e1b2c0ff07e00a05c78785ff7309eb"
+      },
+      "archive_verified": true,
+      "internal_files": 50,
+      "velocity_messages_published": 0,
+      "actual_nav2": false,
       "safety_equivalence": "NOT_PROVEN"
     }
   ],
