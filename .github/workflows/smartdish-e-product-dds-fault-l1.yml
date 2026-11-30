@@ -30,8 +30,9 @@ jobs:
         run: |
           set -Eeuo pipefail
           mkdir -p generated/e_dds_fault_l1
-          git rev-parse HEAD | tee generated/e_dds_fault_l1/source_sha.txt
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          # Checkout uses a temporary HOME; trust only this Actions workspace for this command.
+          git -c "safe.directory=$GITHUB_WORKSPACE" rev-parse HEAD | tee generated/e_dds_fault_l1/source_sha.txt
+          test "$(cat generated/e_dds_fault_l1/source_sha.txt)" = "$GITHUB_SHA"
           SMARTDISH_CI_APT_LOG_DIR=generated/e_dds_fault_l1/apt bash scripts/smartdish_e_ci_apt.sh python3-colcon-common-extensions ros-jazzy-nav-msgs ros-jazzy-sensor-msgs ros-jazzy-tf2-msgs python3-pil
       - name: Build A package and execute isolated DDS fault cases
         shell: bash
