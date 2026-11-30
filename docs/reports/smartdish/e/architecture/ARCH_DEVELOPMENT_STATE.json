@@ -8,11 +8,11 @@
   "ARCH_G01": "DESIGN_CANDIDATE",
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
   "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
-  "ARCH_G04": "ACTUAL_SYNTHETIC_ON_IN_PROGRESS",
+  "ARCH_G04": "INFRA_RED_EXIT124_FOCUSED_POLICY_AND_GATED_RETRY_REQUESTED",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Read active G04 Run46442758191 actual-on, independent-on-qa, completion and conditional Copilot repair receipts. G03 scoped PASS (original actual OFF/B + replay + actual changed-boundary DDS, not fresh candidate OFF). Fresh G04 actual synthetic ON + exact common runtime/config comparison mandatory. On RED analyze exact archive before rerun; no blind OFF/ON repeat. If PASS close G04 and aggregate G05. No Owner/main.",
+  "next": "Check new apt-policy 10-case job and inherited gate. Actual G04 only after both PASS. Original ON RED preserved, no prior mission executed. Copilot log acquisition failed before inference; future pre-session RED bypasses AI to conserve quota; actual product failure log collection remains to be hardened. No main/Owner.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1961,6 +1961,35 @@
           "gate_json_sha256": "3f94c292099840cefb21d51a0a891dff18f3cb89eb8a600f311fb5b199a12e03"
         }
       ]
+    },
+    {
+      "source_sha": "9234b90efc2dddfcb24f8323bb907070b652ed0c",
+      "run_id": 46442758191,
+      "attempt": 1,
+      "status": "INFRA_FAILURE",
+      "scope": "G04_ON_APT_DOWNLOAD_BEFORE_SESSION",
+      "first_fault": "APT_DOWNLOAD_ONLY_TIMEOUT_EXIT_124_MISCLASSIFIED_NONNETWORK",
+      "job_id": 141932394260,
+      "qa_job_id": 141940520576,
+      "actual_mission": "NOT_RUN",
+      "ai_inference": "NOT_RUN",
+      "b_qa": "NOT_RUN_NO_SESSION",
+      "agent_job_id": 141941032417,
+      "agent_status": "FAILED_JOB_LOG_ACQUISITION_BEFORE_COPILOT",
+      "tar_sha256": "52e0413e0ecce787e9c21f466e2bb2d64243ea8312353eaa8b7d73c63ca1e0e5",
+      "internal_files": 5,
+      "artifacts": [
+        {
+          "id": 15391282582,
+          "digest": "aef64999d371d603b26c4eefdd18c87b4f6ebf2a56e2075b5131b87666035d6e",
+          "zip_verified": true
+        },
+        {
+          "id": 15391552254,
+          "digest": "f70bfc2eb11f39366e5e5433739e4ac453539da3e0272d60278ddc0017de0daf",
+          "zip_verified": false
+        }
+      ]
     }
   ],
   "historical_config_diff": {
@@ -2141,16 +2170,5 @@
     "next_exact_seq": 5931,
     "original_actual_mission": "PASS",
     "original_b": "PASS"
-  },
-  "active_run": {
-    "source_sha": "9234b90efc2dddfcb24f8323bb907070b652ed0c",
-    "run_id": 46442758191,
-    "attempt": 1,
-    "status": "in_progress",
-    "scope": "G04_ACTUAL_CI_SYNTHETIC_ON_AFTER_INHERITED_G03",
-    "g03_gate_job": 141931916979,
-    "actual_on_job": 141932394260,
-    "actual_on_status": "in_progress",
-    "release": "HOLD"
   }
 }

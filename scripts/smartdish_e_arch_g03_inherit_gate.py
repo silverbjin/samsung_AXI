@@ -15,6 +15,9 @@ QA_HASHES={"e_independent_qa.json":"207b9be00b2db14a9d351be478de3dc6f127dce74530
 CHANGED_RUNTIME={"scripts/smartdish_e_arch_nominal_registration.py","scripts/smartdish_e_arch_safety_process.py","scripts/smartdish_e_arch_session_shadow.py"}
 OFFLINE={"scripts/smartdish_e_arch_safety_live_review.py","scripts/smartdish_e_arch_g03_registration_replay.py","scripts/smartdish_e_arch_mode_pair_gate.py","scripts/smartdish_e_arch_g03_inherit_gate.py","scripts/smartdish_ci_agent_patch.py"}
 FIXTURE={"tests/fixtures/smartdish_ci_agent_probe.py","tests/test_smartdish_ci_agent_patch.py","tests/test_smartdish_e_arch_nominal_registration.py","tests/smartdish_e_arch_nominal_transition_dds.py"}
+# Narrow infrastructure-only change, proven by the mandatory apt-policy
+# prerequisite; exact installed package manifest comparison is unchanged.
+INFRA={"scripts/smartdish_e_ci_apt_policy.sh","tests/test_smartdish_e_ci_apt_policy.sh"}
 def git(repo,*args):return subprocess.check_output(["git","-C",str(repo),*args],text=True,timeout=60).strip()
 def metadata(p):return p.startswith(("docs/reports/smartdish/e/architecture/",".github/workflows/",".github/ci-agent/"))
 def delta(repo,base,head):return set(git(repo,"diff","--name-only",base,head).splitlines())
@@ -23,11 +26,11 @@ def common_diff(repo,candidate,dds_pin):
     for pin in (SOURCE,REPLAY_PIN,dds_pin):
         subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",pin,candidate],check=True,timeout=30)
     changes=delta(repo,SOURCE,candidate)
-    need(CHANGED_RUNTIME<=changes and all(metadata(p) or p in CHANGED_RUNTIME|OFFLINE|FIXTURE for p in changes),"INHERIT_UNEXPECTED_COMMON_CHANGE:"+str(sorted(changes-CHANGED_RUNTIME-OFFLINE-FIXTURE)))
+    need(CHANGED_RUNTIME<=changes and all(metadata(p) or p in CHANGED_RUNTIME|OFFLINE|FIXTURE|INFRA for p in changes),"INHERIT_UNEXPECTED_COMMON_CHANGE:"+str(sorted(changes-CHANGED_RUNTIME-OFFLINE-FIXTURE-INFRA)))
     # The live observer path must be identical at both the replay and actual
     # focused DDS pins and the new G04 candidate. Only fixture or QA changes.
     for pin in (REPLAY_PIN,dds_pin):
-        need(all(metadata(p) or p in FIXTURE or p in OFFLINE-{"scripts/smartdish_e_arch_safety_live_review.py"} for p in delta(repo,pin,candidate)),"INHERIT_OBSERVER_PROOF_DRIFT")
+        need(all(metadata(p) or p in FIXTURE|INFRA or p in OFFLINE-{"scripts/smartdish_e_arch_safety_live_review.py"} for p in delta(repo,pin,candidate)),"INHERIT_OBSERVER_PROOF_DRIFT")
     return sorted(changes)
 def static_receipt(root,run):
     p=root/"session/static"

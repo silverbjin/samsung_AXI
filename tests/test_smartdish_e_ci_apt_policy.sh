@@ -16,6 +16,9 @@ timeout(){
   case "$scenario:$current:$phase" in
     download_fail:first:download|third:first:download|third:second:download)
       echo 'E: Failed to fetch https://mirror/example.deb connection timed out'; return 100;;
+    download_timeout:first:download) printf '%s\n' 'Get:962 https://mirror/example.deb' 'Ign:963 https://mirror/pil.deb'; return 124;;
+    timeout_unknown:first:download) echo 'Reading package lists...'; return 124;;
+    timeout_hash:first:download) printf '%s\n' 'Get:1 https://mirror/example.deb' 'Ign:2 https://mirror/pil.deb' 'Hash Sum mismatch'; return 124;;
     update_fail:first:update) echo 'E: Failed to fetch InRelease'; return 100;;
     trust:first:update) echo 'E: The repository is not signed'; return 100;;
     bad_hash:first:download) echo 'E: Failed to fetch example.deb Hash Sum mismatch'; return 100;;
@@ -40,3 +43,7 @@ run_case bad_hash 100 first:update,first:download
 run_case dependency 100 first:update,first:download
 run_case dpkg 100 first:update,first:download,first:install
 echo SMARTDISH_APT_POLICY_7_CASES_PASS
+run_case download_timeout 0 first:update,first:download,second:update,second:download,second:install
+run_case timeout_unknown 124 first:update,first:download
+run_case timeout_hash 124 first:update,first:download
+echo SMARTDISH_APT_POLICY_10_CASES_PASS

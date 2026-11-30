@@ -9,7 +9,17 @@ permissions:
   actions: read
   copilot-requests: write
 jobs:
+  apt-policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bounded acquisition failover regression including exit124
+        run: |
+          bash -n scripts/smartdish_e_ci_apt_policy.sh
+          bash tests/test_smartdish_e_ci_apt_policy.sh
   g03-inheritance:
+    needs: apt-policy
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
@@ -64,6 +74,8 @@ jobs:
           path: gate/
   actual-on:
     needs: g03-inheritance
+    outputs:
+      session_started: ${{ steps.classify.outputs.session_started }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     container:
@@ -101,6 +113,14 @@ jobs:
           PY
           mkdir -p generated/a04_live
           bash scripts/smartdish_e_ci_synthetic_l2.sh 2>&1 | tee generated/a04_live/console.log
+      - name: Classify actual session boundary without weakening QA
+        if: always()
+        id: classify
+        shell: bash
+        run: |
+          started=false
+          if test -d generated/a04_live/session; then started=true; fi
+          echo "session_started=$started" >> "$GITHUB_OUTPUT"
       - name: Archive actual evidence even on RED
         if: always()
         shell: bash
@@ -158,7 +178,7 @@ jobs:
           name: e-arch-g04-on-qa-${{ github.run_id }}
           path: qa/
   completion:
-    needs: [g03-inheritance, actual-on, independent-on-qa]
+    needs: [apt-policy, g03-inheritance, actual-on, independent-on-qa]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     outputs:
@@ -167,6 +187,8 @@ jobs:
       - name: Save exact continuation
         id: state
         env:
+          APT_POLICY: ${{ needs.apt-policy.result }}
+          SESSION_STARTED: ${{ needs.actual-on.outputs.session_started }}
           OFF_INHERIT: ${{ needs.g03-inheritance.result }}
           ON_RUN: ${{ needs.actual-on.result }}
           ON_QA: ${{ needs.independent-on-qa.result }}
@@ -175,9 +197,9 @@ jobs:
           python - <<'PY'
           import json,os
           from pathlib import Path
-          r={k:os.environ[k] for k in ("OFF_INHERIT","ON_RUN","ON_QA")}
-          stage="NONE" if all(x=="success" for x in r.values()) else "G03_INHERIT" if r["OFF_INHERIT"]!="success" else "G04"
-          next_step={"NONE":"REVIEW_G03_G04_ARTIFACTS_FOR_G05","G03_INHERIT":"ANALYZE_INHERITANCE_RED_NO_ON_MISSION","G04":"ANALYZE_G04_ORIGINAL_RED_ARTIFACT"}[stage]
+          r={k:os.environ[k] for k in ("APT_POLICY","OFF_INHERIT","ON_RUN","ON_QA")}
+          stage="NONE" if all(x=="success" for x in r.values()) else "APT_POLICY" if r["APT_POLICY"]!="success" else "G03_INHERIT" if r["OFF_INHERIT"]!="success" else "G04_PRE_SESSION" if os.environ["SESSION_STARTED"]!="true" else "G04"
+          next_step={"NONE":"REVIEW_G03_G04_ARTIFACTS_FOR_G05","APT_POLICY":"ANALYZE_APT_POLICY_RED","G03_INHERIT":"ANALYZE_INHERITANCE_RED_NO_ON_MISSION","G04_PRE_SESSION":"ANALYZE_PRE_SESSION_ORIGINAL_RED_NO_AI_CALL","G04":"ANALYZE_G04_ORIGINAL_RED_ARTIFACT"}[stage]
           Path("continuation/next.json").write_text(json.dumps(dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],jobs=r,next=next_step,release="HOLD_NO_MAIN_MERGE"),indent=2)+"\n")
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("failed_stage="+stage+"\n")
           print(next_step)
