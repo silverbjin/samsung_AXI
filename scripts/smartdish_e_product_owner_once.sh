@@ -8,6 +8,7 @@ L2_PIN=28dd5150b96ae842bebab1cd2ee1a3ce78cc4a33
 UP_PIN=45633014a14e8f438495b532a723e4ad45cbbd31
 CHECKPOINT="${SMARTDISH_C_V1_CHECKPOINT:-}"
 [[ "$PIN" =~ ^[0-9a-f]{40}$ ]] || { echo E_OWNER_PIN_REQUIRED; exit 2; }
+[[ "${SMARTDISH_E_OWNER_RELEASE_SHA:-}" == "$PIN" ]] || { echo E_OWNER_EXPLICIT_RELEASE_PIN_REQUIRED;exit 2; }
 export SMARTDISH_E_MODEL_MODE=private
 if [[ "$MODE" == --off-test ]]; then
   [[ "${SMARTDISH_E_OWNER_RELEASE_SHA:-}" == "$PIN" ]] || { echo E_OWNER_OFF_EXPLICIT_RELEASE_PIN_REQUIRED;exit 2; }
@@ -56,7 +57,7 @@ mkdir -p "$(dirname "$EVD")";mkdir "$EVD";mkdir "$ROOT"
 printf '%s\n' "$PIN" > "$ROOT/source_sha.txt"
 printf '%s\n' "$UP_PIN" > "$ROOT/upstream_sha.txt"
 export SMARTDISH_E_SOURCE_SHA="$PIN" SMARTDISH_E_OWNER_PRODUCT_RUN="$RUN"
-export ROS_DOMAIN_ID="$((80+$$%100))" GZ_PARTITION="smartdish_a04_owner_$RUN"
+export ROS_DOMAIN_ID="$((80+$%100))" GZ_PARTITION="smartdish_a04_owner_$RUN" ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 export RESTAURANT_ROOT="$WORK" TURTLEBOT3_MODEL=waffle_pi PYTHONNOUSERSITE=1
 unset PYTHONOPTIMIZE
 STARTED=0
@@ -76,12 +77,15 @@ finish() {
   echo "E_OWNER_EVIDENCE=$EVD/a04-live.tar.gz"
   cat "$EVD/a04-live.tar.gz.sha256"
   if [[ "$MODE" != --preflight && "$rc" == 0 ]]; then
-    QA_MODE=--owner
-    [[ "$MODE" != --integration-test ]] || QA_MODE=--fixture
-    [[ "$MODE" != --off-test ]] || QA_MODE=--owner-off
-    /usr/bin/python3 scripts/smartdish_e_product_qa_adapter.py "$QA_MODE" --tar "$EVD/a04-live.tar.gz" \
+    /usr/bin/python3 scripts/smartdish_e_arch_owner_review.py --mode "$SMARTDISH_E_MODEL_MODE" --tar "$EVD/a04-live.tar.gz" \
       --sidecar "$EVD/a04-live.tar.gz.sha256" --repo "$WORK" --out "$EVD/qa" --source-sha "$PIN" --run-id "$RUN" 2>&1 | tee "$EVD/qa_console.log"
-    if [[ $? != 0 ]]; then echo E_OWNER_PHYSICAL_QA_HOLD; exit 3; fi
+    qrc=${PIPESTATUS[0]}
+    cp "$EVD/qa_console.log" "$EVD/qa/qa_console.log"
+    if ! (cd "$EVD/qa" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS) ||
+       ! tar -C "$EVD" -czf "$EVD/qa.tar.gz.tmp" qa || ! mv "$EVD/qa.tar.gz.tmp" "$EVD/qa.tar.gz" ||
+       ! sha256sum "$EVD/qa.tar.gz" > "$EVD/qa.tar.gz.sha256"; then echo E_OWNER_QA_ARCHIVE_FAILED;exit 3;fi
+    echo "E_OWNER_QA_ARCHIVE=$EVD/qa.tar.gz"
+    if [[ "$qrc" != 0 ]]; then echo E_OWNER_INDEPENDENT_QA_HOLD; exit 3; fi
     if [[ "$MODE" == --off-test ]]; then echo E_OWNER_WSL2_AI_OFF_CANDIDATE_REVIEW_REQUIRED; elif [[ "$MODE" == --integration-test ]]; then echo E_WSL2_SYNTHETIC_INTEGRATION_CANDIDATE_REVIEW_REQUIRED; else echo E_OWNER_WSL2_PRODUCT_L3_CANDIDATE_REVIEW_REQUIRED; fi
     echo "E_OWNER_QA=$EVD/qa/e_independent_qa.json"
   fi
@@ -90,7 +94,7 @@ finish() {
 trap finish EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-if [[ "$MODE" == --integration-test || "$MODE" == --off-test ]]; then
+if [[ "$MODE" != --preflight ]]; then
   glxinfo -B > "$ROOT/renderer.log" 2>&1 || { echo E_OWNER_RENDERER_UNAVAILABLE;exit 2; }
   grep -Eq 'Accelerated:[[:space:]]+yes' "$ROOT/renderer.log" || { echo E_OWNER_GPU_ACCELERATION_UNPROVEN;exit 2; }
   if grep -Eiq 'OpenGL renderer string:.*(llvmpipe|softpipe|swrast|software rasterizer)' "$ROOT/renderer.log"; then echo E_OWNER_SOFTWARE_RENDERER_BLOCKED;exit 2; fi
@@ -154,6 +158,10 @@ set -u
 ROBOT="$(ros2 pkg prefix turtlebot3_gazebo)/share/turtlebot3_gazebo/models/turtlebot3_waffle_pi/model.sdf"
 PARAMS="$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml"
 [[ -f "$ROBOT" && -f "$PARAMS" && -f "$PLUGIN" ]] || { echo E_OWNER_RUNTIME_FILES_MISSING;exit 2; }
+LC_ALL=C dpkg-query -W -f='${Package}\t${Version}\n' | LC_ALL=C sort > "$ROOT/owner_packages.tsv"
+cp "$ROBOT" "$ROOT/owner_robot_source.sdf"
+cp "$PARAMS" "$ROOT/owner_nav2_source.yaml"
+/usr/bin/python3 scripts/smartdish_e_arch_owner_manifest.py --root "$ROOT" --repo "$WORK" --source-sha "$PIN" --run-id "$RUN" --mode "$SMARTDISH_E_MODEL_MODE" --observer "$PLUGIN"
 echo E_OWNER_PRODUCT_PREFLIGHT_PASS_NO_GOAL
 if [[ "$MODE" == --preflight ]]; then exit 0; fi
 CONSENT=YES-E-PRODUCT-GO
@@ -172,6 +180,7 @@ fi
 read -r -p "$CONSENT 입력: " consent </dev/tty
 [[ "$consent" == "$CONSENT" ]] || { echo E_OWNER_CONSENT_DENIED;exit 2; }
 export SMARTDISH_E_OWNER_CONSENT="$consent"
+export SMARTDISH_E_ARCH_OWNER_OBSERVATION=1 SMARTDISH_E_ARCH_LIVE_SHADOW=1 SMARTDISH_E_ARCH_SAFETY_SHADOW=1 SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW=1
 STARTED=1
 /usr/bin/python3 -u scripts/smartdish_e_product_supervisor.py --owner \
   --phase "$ROOT/session/startup_phase.json" --report "$ROOT/supervisor.json" -- \

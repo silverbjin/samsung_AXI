@@ -44,12 +44,13 @@ def manifest(sources,ai_enabled=True):
     return rows
 
 class SessionShadow:
-    def __init__(self,root,source,run,sources,*,geometry=None,safety=False,negative_case=None,preaccept=False,ai_enabled=True):
+    def __init__(self,root,source,run,sources,*,geometry=None,safety=False,negative_case=None,preaccept=False,ai_enabled=True,owner_observation=None):
         self.root=Path(root).resolve()
         self.source=source;self.run=run;self.sources=sources
         self.children={};self.errors=[];self.started_ns=None
         self.geometry=geometry;self.safety=safety;self.socket=None;self.health=None;self.nav_events=[];self.resource=None
-        self.negative_case=negative_case;self.ai_enabled=ai_enabled
+        self.negative_case=negative_case;self.ai_enabled=ai_enabled;self.owner_observation=owner_observation
+        if owner_observation is not None and (not safety or negative_case is not None or preaccept):raise ValueError("ARCH_OWNER_SHADOW_SCOPE")
         self.nominal_transition=os.environ.get("SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW")=="1"
         if self.nominal_transition and (not safety or preaccept or negative_case is not None):raise ValueError("ARCH_NOMINAL_TRANSITION_SCOPE_CONFLICT")
         self.online=OnlineHealth(source,run) if negative_case=="child_loss" or preaccept else None
@@ -76,9 +77,11 @@ class SessionShadow:
                 if json.loads(gp.read_text())!=self.geometry or json.loads(cp.read_text())!=self.sources:
                     raise ValueError("ARCH_SAFETY_STATIC_SOURCE_DRIFT")
                 cfg=self.root/"safety_config.json"
-                cfg.write_text(json.dumps(dict(source_sha=self.source,run_id=self.run,
+                config_data=dict(source_sha=self.source,run_id=self.run,
                     geometry_path=str(gp),geometry_sha256=hashlib.sha256(gp.read_bytes()).hexdigest(),
-                    contact_sources_path=str(cp),contact_sources_sha256=hashlib.sha256(cp.read_bytes()).hexdigest()),indent=2)+"\n")
+                    contact_sources_path=str(cp),contact_sources_sha256=hashlib.sha256(cp.read_bytes()).hexdigest())
+                if self.owner_observation is not None:config_data["owner_observation"]=self.owner_observation
+                cfg.write_text(json.dumps(config_data,indent=2)+"\n")
                 self.socket,child=pair()
                 try:
                     spawn("tf","smartdish_e_arch_safety_process.py",["--tf-out",str(self.root/"tf"),

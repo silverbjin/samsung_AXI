@@ -9,10 +9,10 @@
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
   "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
   "ARCH_G04": "PASS_ACTUAL_SYNTHETIC_ON_STRICT_B_RAW_SHADOW_COMMON_MODE",
-  "ARCH_G05": "CORE_AGGREGATE_LEGACY_SMOKE_OWNER_OFF_L0_HISTORICAL_QA_REPLAY_PASS_OWNER_OBSERVATION_RELEASE_HOLD",
+  "ARCH_G05": "OWNER_OBSERVATION_AND_LOCAL_QA_CANDIDATE_FOCUSED_CI_REQUESTED",
   "ARCH_G06": "NOT_RUN_G05_RELEASE_HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "G05 remaining: explicit WSL2 Owner read-only nominal shadow admission with exact source/run/mode/consent and no CI impersonation; local common input manifest and sealed raw/B/shadow QA; focused admission/dispatcher/UI tests, changed-boundary evidence, R1-R10 and immutable release PIN. No repeated CI physical product mission without changed-impact need. Then G06 Owner OFF -> synthetic -> private with separate consent, local visual checks and actual artifact review. No main merge or Owner execution yet.",
+  "next": "Check Owner nominal admission L0, original G04 raw/shadow exact replay and unchanged production shadow DDS child fixture. No actual Owner or new product mission. After GREEN, audit release provenance and freeze immutable candidate. Owner local actual behavior remains G06.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",

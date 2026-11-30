@@ -34,10 +34,14 @@ def heartbeat_window(rows,start,stop):
         0<=age<=MAX_AGE_NS and all(0<=g<=MAX_AGE_NS for g in gaps+source_gaps))
     return dict(count=len(rows),pass_=ok,first_receive_delay_ns=first,last_sample_to_stop_ns=last,
         max_receive_age_ns=age,max_receive_gap_ns=max(gaps,default=0),max_source_gap_ns=max(source_gaps,default=0))
-def audit(root,source,run,bqa):
+def audit(root,source,run,bqa,*,owner_mode=None):
     root=Path(root);p=root/"session";a=p/"architecture_shadow";s=a/"safety"
     proc=js(a/"processes.json");cfg=js(a/"safety_config.json")
     need(proc["source_sha"]==cfg["source_sha"]==source and proc["run_id"]==cfg["run_id"]==run,"ARCH_SAFETY_SOURCE")
+    if owner_mode is not None:
+        from smartdish_e_arch_owner_observation import expected_receipt
+        need(cfg.get("owner_observation")==js(s/"owner_admission.json")==expected_receipt(source,run,owner_mode),"ARCH_OWNER_ADMISSION_RECEIPT")
+    else:need("owner_observation" not in cfg and not (s/"owner_admission.json").exists(),"ARCH_CI_OWNER_SCOPE")
     need(cfg["geometry_sha256"]==sha(p/"static/geometry.json") and cfg["contact_sources_sha256"]==sha(p/"static/contact_sources.json"),"ARCH_SAFETY_STATIC_HASH")
     need(not proc["errors"] and set(proc["children"])=={"recorder","tf"} and all(x["early_exit"] is None and not x["forced"] and x["exit"]==0 for x in proc["children"].values()),"ARCH_SAFETY_CHILD_EXIT")
     writer=js(s/"writer_receipt.json");sent=js(s/"heartbeat_sent.json");received=js(a/"health_receipt.json")
@@ -150,10 +154,17 @@ def audit(root,source,run,bqa):
     need(h.hexdigest()==writer["logical_sha256"] and count==writer["written"] and seen_hb==set(by_seq),"ARCH_SAFETY_HISTORY_HASH_OR_HEARTBEAT_JOIN")
     if latched_schema:
         need(new_fault_seqs<=seen_hb and sent["immediate_fault_beats"]==len(new_fault_seqs) and all(sent.get(k)==v for k,v in latch.fields().items()),"ARCH_SAFETY_IMMEDIATE_FAULT_BEAT")
-    from smartdish_e_product_mode import OFF_QA, audit_mode
+    from smartdish_e_product_mode import OFF_QA, OWNER_OFF_QA, audit_mode
     e=js(p/"evidence.json");off=e.get("ai_enabled",True) is False
-    audit_mode(e,off)
-    expected_b=OFF_QA if off else "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS"
+    audit_mode(e,off,owner_off=owner_mode=="off")
+    if owner_mode is None:
+        expected_b=OFF_QA if off else "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS"
+    else:
+        from smartdish_e_product_owner_scope import OWNER_SCOPE,OWNER_VERDICT,FIXTURE_SESSION,FIXTURE_VERDICT
+        need(off is (owner_mode=="off"),"ARCH_OWNER_MODE")
+        if owner_mode=="fixture":need(e["scope"]==FIXTURE_SESSION and e["verdict"]==FIXTURE_VERDICT,"ARCH_OWNER_FIXTURE_SCOPE")
+        if owner_mode=="private":need(e["scope"]==OWNER_SCOPE and e["verdict"]==OWNER_VERDICT,"ARCH_OWNER_PRIVATE_SCOPE")
+        expected_b={"off":OWNER_OFF_QA,"fixture":"E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS","private":"E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS"}[owner_mode]
     b_ok=bool(bqa and bqa.get("verdict")==expected_b and bqa.get("source_sha")==source and str(bqa.get("run_id"))==run)
     passed=b_ok and all(d["samples"]>0 and not d["faults"] and d["health"]["pass_"] for d in metrics.values())
     return dict(scope="ACTUAL_PRODUCT_NOMINAL_ACCEPTED_TO_STOP_SHADOW_COMPARISON",

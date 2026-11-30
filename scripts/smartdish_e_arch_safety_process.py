@@ -1,4 +1,4 @@
-"""Actual Product Session read-only safety shadow process (CI opt-in only)."""
+"""Actual Product Session read-only safety shadow process (CI or admitted Owner nominal only)."""
 import argparse,hashlib,json,os,signal,socket,time
 from pathlib import Path
 from smartdish_e_arch_identity_channel import IdentityInbox,MAX_PACKET,send
@@ -10,17 +10,25 @@ def main():
     p=argparse.ArgumentParser()
     for k in ("tf-out","safety-out","config"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--identity-fd",type=int,required=True);p.add_argument("--preaccept-shadow",action="store_true");p.add_argument("--nominal-transition-shadow",action="store_true");a=p.parse_args()
-    if os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("CI")!="true" or os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")!="1" or os.environ.get("WSL_DISTRO_NAME"):
+    owner=os.environ.get("SMARTDISH_E_ARCH_OWNER_OBSERVATION")=="1"
+    if not owner and (os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("CI")!="true" or os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")!="1" or os.environ.get("WSL_DISTRO_NAME")):
         raise RuntimeError("ARCH_LIVE_SAFETY_CI_SCOPE")
     if a.preaccept_shadow and (not Path("/.dockerenv").is_file() or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST" or not (
         (os.environ.get("SMARTDISH_E_ARCH_PREACCEPT_CHILD_FIXTURE")=="1" and os.environ.get("ROS_DOMAIN_ID") in ("210","211","212","213"))
         or (os.environ.get("SMARTDISH_E_ARCH_PREACCEPT_L2")=="1" and os.environ.get("ROS_DOMAIN_ID")==("196" if os.environ.get("SMARTDISH_E_ARCH_PRESEND_CM_NEGATIVE")=="1" else "195")))):
         raise RuntimeError("ARCH_PREACCEPT_CHILD_CI_SCOPE")
-    if a.nominal_transition_shadow and (a.preaccept_shadow or not Path("/.dockerenv").is_file() or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST" or os.environ.get("SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW")!="1" or os.environ.get("ROS_DOMAIN_ID") not in ("198","199","214")):
+    if not owner and a.nominal_transition_shadow and (a.preaccept_shadow or not Path("/.dockerenv").is_file() or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST" or os.environ.get("SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW")!="1" or os.environ.get("ROS_DOMAIN_ID") not in ("198","199","214")):
         raise RuntimeError("ARCH_NOMINAL_TRANSITION_CI_SCOPE")
     from smartdish_e_arch_nominal_registration import seed_idle_transition
     c=json.loads(a.config.read_text());source=c["source_sha"];run=c["run_id"]
-    if source!=os.environ["GITHUB_SHA"] or run!=os.environ["GITHUB_RUN_ID"] or digest(c["geometry_path"])!=c["geometry_sha256"] or digest(c["contact_sources_path"])!=c["contact_sources_sha256"]:
+    receipt=None
+    if owner:
+        from smartdish_e_arch_owner_observation import require_observation
+        receipt=require_observation(source,run,preaccept=a.preaccept_shadow,nominal=a.nominal_transition_shadow)
+        if c.get("owner_observation")!=receipt:raise RuntimeError("ARCH_OWNER_CONFIG_SCOPE")
+    elif c.get("owner_observation") is not None or source!=os.environ["GITHUB_SHA"] or run!=os.environ["GITHUB_RUN_ID"]:
+        raise RuntimeError("ARCH_SAFETY_CONFIG_ID")
+    if digest(c["geometry_path"])!=c["geometry_sha256"] or digest(c["contact_sources_path"])!=c["contact_sources_sha256"]:
         raise RuntimeError("ARCH_SAFETY_CONFIG_ID")
     geom=json.loads(Path(c["geometry_path"]).read_text());sources=json.loads(Path(c["contact_sources_path"]).read_text())
     import rclpy
@@ -33,6 +41,7 @@ def main():
         stop=True
     signal.signal(signal.SIGINT,on_signal);signal.signal(signal.SIGTERM,on_signal)
     writer=SafetyWriter(a.tf_out,a.safety_out)
+    if receipt is not None:(a.safety_out/"owner_admission.json").write_text(json.dumps(receipt,indent=2)+"\n")
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     node=rclpy.create_node("smartdish_e_arch_safety_shadow")
     observer=LiveSafetyInputs(node,geom,sources,source,run)

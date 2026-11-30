@@ -268,11 +268,16 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 req=ChangeState.Request();req.transition.id=Transition.TRANSITION_DEACTIVATE
                 return change.call_async(req)
             cm_probe=PreSendCmProbe(deactivate_cm,lambda row:save(out/"presend_cm_negative.json",row))
+        owner_observation=None
+        if owner is not None:
+            from smartdish_e_arch_owner_observation import require_observation
+            owner_observation=require_observation(e["source_sha"],str(e["run_id"]),preaccept=preaccept)
+            require(negative_case is None and physical_negative is None and not cm_negative,"ARCH_OWNER_NEGATIVE_SCOPE")
         if os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1":
-            require(owner is None and (ci_fixture is not None or ai_off),"ARCH_SHADOW_CI_SCOPE")
+            require(owner_observation is not None or (owner is None and (ci_fixture is not None or ai_off)),"ARCH_SHADOW_CI_SCOPE")
             from smartdish_e_arch_session_shadow import SessionShadow
             arch_shadow=SessionShadow(out/"architecture_shadow",e["source_sha"],str(e["run_id"]),sources,
-                geometry=g,safety=os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",negative_case=negative_case,preaccept=preaccept,ai_enabled=not ai_off)
+                geometry=g,safety=os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",negative_case=negative_case,preaccept=preaccept,ai_enabled=not ai_off,owner_observation=owner_observation)
             arch_shadow.start()
         phase("D_NODE_BEGIN")
         d=make_recovery_node(owner_ai_requested=not ai_off,nav_timeout_s=NAV_WALL_TIMEOUT_S,require_ui_threshold_receipt=(not ai_off and (owner is None or fixture)),threshold_audit_dir=out if not ai_off and (owner is None or fixture) else None)

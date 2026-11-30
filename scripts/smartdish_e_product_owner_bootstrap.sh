@@ -12,7 +12,7 @@ C_PIN=ea0de9ce0c5b9ee1c500421b9de0feea5f68cffc
 RUNTIME_PIN="$BOOT_PIN"
 RAW=https://raw.githubusercontent.com/silverbjin/samsung_AXI
 [[ "$BOOT_PIN" =~ ^[0-9a-f]{40}$ ]] || { echo E_BOOTSTRAP_IMMUTABLE_PIN_REQUIRED;exit 2; }
-if [[ "$MODE" == --run || "$MODE" == --preflight || "$MODE" == --off-test ]]; then
+if [[ "$MODE" != --prepare ]]; then
   [[ "${SMARTDISH_E_OWNER_RELEASE_SHA:-}" == "$BOOT_PIN" ]] || { echo E_BOOTSTRAP_EXPLICIT_OWNER_RELEASE_PIN_REQUIRED;exit 2; }
 fi
 [[ "$EUID" != 0 && -n "${WSL_DISTRO_NAME:-}" && -z "${GITHUB_ACTIONS:-}" && "${CI:-}" != true && -t 0 ]] || { echo E_BOOTSTRAP_WSL2_USER_TTY_REQUIRED;exit 2; }
