@@ -1,0 +1,14 @@
+{
+  "scope": "CI_ACTUAL_STATIONARY_CM_LIFECYCLE_NEGATIVE_NO_SEND",
+  "focused_source": "3602f4c4f42326c344fa766e4e4b4ccaa6a1f595",
+  "focused_runs": [
+    46415461838,
+    46415461785,
+    46415461796,
+    46415473180
+  ],
+  "expected_nominal_mission": "FAIL",
+  "existing_live_guard": "UNCHANGED",
+  "motion_authorization": "NONE",
+  "no_safety_limit_or_timeout_change": true
+}
