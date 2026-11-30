@@ -21,9 +21,11 @@ def review(root,source,run):
     need(manifest==expected_manifest(sources),"ARCH_LIVE_MANIFEST_SOURCE_DRIFT")
     need(js(p/"raw/ready.json")["topics"]==sorted(topics),"ARCH_LIVE_SUBSCRIPTION_COVERAGE")
     need(rec.get("raw_file")=="raw_dds.jsonl.gz" and rec.get("raw_compression")=="gzip","ARCH_LIVE_RAW_FORMAT")
-    counts=Counter();h=hashlib.sha256();last=0
+    counts=Counter();h=hashlib.sha256();last=0;logical_bytes=0
     with gzip.open(p/"raw/raw_dds.jsonl.gz","rb") as f:
         for i,line in enumerate(f,1):
+            logical_bytes+=len(line)
+            need(logical_bytes<=2_000_000_000 and len(line)<=16_000_000,"ARCH_LIVE_LOGICAL_LIMIT")
             h.update(line);row=json.loads(line);topic=row["topic"]
             need(row["seq"]==i and row["receive_steady_ns"]>=last and topic in topics and row["ros_type"]==topics[topic]["type"],"ARCH_LIVE_RAW_SEQUENCE")
             need(hashlib.sha256(base64.b64decode(row["cdr_base64"],validate=True)).hexdigest()==row["cdr_sha256"],"ARCH_LIVE_CDR_HASH")
@@ -33,8 +35,12 @@ def review(root,source,run):
     need(not missing,"ARCH_LIVE_REQUIRED_TOPICS:"+str(missing))
     # Event-only contacts may legitimately be silent. Positive existing witness
     # observations still require independent capture; B remains the physical oracle.
-    witness=js(root/"session/moving_progress.json")["witness"]
-    positive=[k for k,v in witness["contact_counts"].items() if v>0]
+    progress=js(root/"session/moving_progress.json")
+    need(len(progress["accepted"])==len(progress["legs"])==3 and all(x["result"]=="SUCCEEDED" for x in progress["legs"]),"ARCH_LIVE_MISSION_INCOMPLETE")
+    witness=progress["witness"]
+    need(set(witness["contact_callback_counts"])==set(sources),"ARCH_LIVE_WITNESS_CONTACT_CONFIG")
+    need(witness["contact_silence_policy"]=="EVENT_ONLY_NOT_NEGATIVE_EVIDENCE","ARCH_LIVE_CONTACT_SCOPE")
+    positive=[k for k,v in witness["contact_callback_counts"].items() if v>0]
     need(set(positive)<=set(sources) and all(counts[k]>0 for k in positive),"ARCH_LIVE_POSITIVE_CONTACT_MISSING")
     samples=0;exact=0;pose_counts=Counter();missing_edges=Counter()
     with (p/"tf/history.jsonl").open() as f:
