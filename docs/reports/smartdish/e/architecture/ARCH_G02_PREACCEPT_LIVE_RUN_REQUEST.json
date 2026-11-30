@@ -1,0 +1,15 @@
+{
+  "scope": "CI_SYNTHETIC_ACTUAL_GAZEBO_PREACCEPT_ADDITIVE_NOMINAL",
+  "focused_source": "61db28f83022f6afb36b3deadd086aa186a4b16b",
+  "focused_run": 46393250200,
+  "regression_runs": [
+    46393259600,
+    46393259472,
+    46393259450,
+    46393259390,
+    46393259500
+  ],
+  "existing_live_guard": "UNCHANGED",
+  "motion_authorization": "NONE",
+  "no_safety_limit_or_timeout_change": true
+}

@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_PARENT_FOCUSED_GREEN_ACCEPT_BOUNDARY_RACE_FIX_PENDING",
+  "ARCH_G02": "G02_05_05_PARENT_ACCEPTANCE_FOCUSED_GREEN_ACTUAL_NOMINAL_REQUESTED",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Verify additional parent acceptance original receipt race and actual A regression, then scoped actual nominal preaccept marker; independent preaccept review added. No physical run yet.",
+  "next": "Inspect actual scoped nominal preaccept Gazebo run and all four independent reviews; on RED isolate first fault and original evidence before retry. No safety authority switch.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -976,8 +976,74 @@
     {
       "source_sha": "7f3a653d6ba12b2b6f0e95be900d4b3ee45fe109",
       "run_id": 46392579141,
-      "status": "IN_PROGRESS",
-      "scope": "A_NAVIGATION_EXISTING_L0_L1"
+      "status": "PASS",
+      "scope": "A_NAVIGATION_EXISTING_L0_L1",
+      "jobs": [
+        141758445130,
+        141758598162
+      ]
+    },
+    {
+      "source_sha": "61db28f83022f6afb36b3deadd086aa186a4b16b",
+      "run_id": 46393250200,
+      "job_id": 141760698047,
+      "status": "PASS",
+      "scope": "PARENT_7_L0_SOCKET_AND_REGRESSION",
+      "artifact": {
+        "id": 15365582185,
+        "digest": "50a7ab768997875625091821883b8415b5e0c157e239bbeca849b31106f727a7"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "61db28f83022f6afb36b3deadd086aa186a4b16b",
+      "run_id": 46393259600,
+      "status": "PASS",
+      "scope": "A_NAV_L0_L1_NO_GOAL",
+      "jobs": [
+        141760729653,
+        141761026720
+      ]
+    },
+    {
+      "source_sha": "61db28f83022f6afb36b3deadd086aa186a4b16b",
+      "run_id": 46393259472,
+      "status": "PASS",
+      "scope": "PRODUCT_RECOVERY_L0",
+      "artifact": {
+        "id": 15364117949,
+        "digest": "3acbe4a15596efa4efd27f31a92f4206584a49d5d5fc8f881845181643c72a2d"
+      }
+    },
+    {
+      "source_sha": "61db28f83022f6afb36b3deadd086aa186a4b16b",
+      "run_id": 46393259450,
+      "status": "PASS",
+      "scope": "A_D_L0_L1_NO_GAZEBO",
+      "jobs": [
+        141760728988,
+        141761097087
+      ]
+    },
+    {
+      "source_sha": "61db28f83022f6afb36b3deadd086aa186a4b16b",
+      "run_id": 46393259390,
+      "status": "PASS",
+      "scope": "MODEL_FREE_A_C_D_L0_L1",
+      "jobs": [
+        141760729033,
+        141761120447
+      ]
+    },
+    {
+      "source_sha": "61db28f83022f6afb36b3deadd086aa186a4b16b",
+      "run_id": 46393259500,
+      "status": "PASS",
+      "scope": "LEGACY_NO_GOAL_SMOKE_NOT_FULL_MISSION",
+      "jobs": [
+        141760775973,
+        141760974404
+      ]
     }
   ],
   "historical_config_diff": {
