@@ -1,0 +1,47 @@
+name: SmartDish E ARCH G02-05 actual RED replay and lossless optimization
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'scripts/smartdish_e_arch_failure_review.py'
+      - 'scripts/smartdish_e_arch_lossless_benchmark.py'
+      - 'tests/test_smartdish_e_arch_lossless_optimization.py'
+      - '.github/workflows/smartdish-e-architecture-red-replay.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-red-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Focused lossless optimization and regression
+        run: |
+          set -euo pipefail
+          mkdir -p arch-red
+          git rev-parse HEAD > arch-red/source_sha.txt
+          test "$(cat arch-red/source_sha.txt)" = "$GITHUB_SHA"
+          python -m pip install numpy==1.26.4 scipy==1.12.0 pillow==10.2.0 pyyaml==6.0.2 pandas==2.2.3 matplotlib==3.9.2
+          python tests/test_smartdish_e_arch_lossless_optimization.py -v 2>&1 | tee arch-red/optimization.log
+          python tests/test_smartdish_e_arch_shadow.py -v 2>&1 | tee arch-red/recorder.log
+          python tests/test_smartdish_e_arch_safety_shadow.py -v 2>&1 | tee arch-red/safety.log
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-safety-live-46375197222
+          run-id: 46375197222
+          github-token: ${{ github.token }}
+          path: original
+      - name: Verify and review actual RED archive, never nominal PASS
+        run: |
+          set -euo pipefail
+          python scripts/smartdish_e_arch_failure_review.py --tar original/a04-live.tar.gz --sidecar original/a04-live.tar.gz.sha256 --source-sha 5d30e4fd7646ee8deb9d3e041dec17eda6b84955 --run-id 46375197222 --out arch-red/red_review.json
+          python scripts/smartdish_e_arch_lossless_benchmark.py --tar original/a04-live.tar.gz --sidecar original/a04-live.tar.gz.sha256 --out arch-red/lossless_benchmark.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-red-replay-${{ github.run_id }}
+          path: arch-red/

@@ -6,6 +6,7 @@ Owner launcher or a live motion permission API.
 """
 from collections import Counter,deque
 from copy import deepcopy
+from functools import lru_cache
 import math,time
 from smartdish_a04_motion import contact_category
 from smartdish_robot.product_physics import ROBOT
@@ -32,6 +33,12 @@ class SafetyInputState:
         self.contact_counts=Counter()
         self.contact_categories=Counter()
         self.active=False
+        # A04 contact_category is pure for a fixed source config; use exact
+        # original names and topic, never merge reverse pairs or drop hits.
+        self._category = lru_cache(maxsize=256)(self._classify)
+        self._contact_sources = {}
+    def _classify(self,topic,a,b):
+        return contact_category(self._contact_sources[topic],a,b)
     def fault(self,code):
         self.faults[code]=self.faults.get(code,0)+1
     def observe(self,name,s,at,body):
@@ -69,13 +76,19 @@ class SafetyInputState:
         self.observe("odom",stamp(m.header.stamp),at,dict(linear=v,angular=w,position=p,orientation=q))
     def on_contact(self,m,topic,source,at):
         self.contact_counts[topic]+=1
+        if topic not in self._contact_sources:
+            self._contact_sources[topic]=deepcopy(source)
+        elif self._contact_sources[topic]!=source:
+            self._category.cache_clear()
+            self._contact_sources[topic]=deepcopy(source)
+            self.contact_fault=self.contact_fault or "ARCH_CONTACT_SOURCE_DRIFT"
         s=stamp(m.header.stamp)
         if self.active and s<=0:
             self.contact_fault=self.contact_fault or "ARCH_CONTACT_HEADER_INVALID"
         if s>0:
             self.contact_seen=True;self.contact_at=at
         for hit in m.contacts:
-            cat=contact_category(source,str(hit.collision1.name),str(hit.collision2.name))
+            cat=self._category(topic,str(hit.collision1.name),str(hit.collision2.name))
             self.contact_categories[cat]+=1
             if self.active and cat in ("UNEXPECTED","UNIDENTIFIED"):
                 self.contact_fault=self.contact_fault or "CONTACT_"+cat

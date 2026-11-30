@@ -64,19 +64,34 @@ class RawRecorder:
         try:
             with (self.out / self.raw_file).open("xb") as f:
                 stream = gzip.GzipFile(fileobj=f, mode="wb", compresslevel=1, mtime=0) if self.compressed else f
+                pending = bytearray()
+                pending_rows = 0
+                def flush_batch():
+                    nonlocal pending_rows
+                    if pending:
+                        stream.write(pending)
+                        self.digest.update(pending)
+                        self.written += pending_rows
+                        pending.clear()
+                        pending_rows = 0
                 try:
                     while not self.done.is_set() or not self.buffer.queue.empty():
                         try:
                             seq, topic, typ, payload, received = self.buffer.queue.get(timeout=.05)
                         except Empty:
+                            flush_batch()
                             continue
                         row = dict(seq=seq, topic=topic, ros_type=typ, receive_steady_ns=received,
                                    cdr_base64=base64.b64encode(payload).decode("ascii"),
                                    cdr_sha256=hashlib.sha256(payload).hexdigest())
                         raw = (json.dumps(row, sort_keys=True, allow_nan=False) + "\n").encode()
-                        stream.write(raw)
-                        self.digest.update(raw)
-                        self.written += 1
+                        # Bound memory by 64 KiB plus at most one complete original row.
+                        # Do not alter JSONL bytes, record order, queue admission or CDR hash.
+                        pending.extend(raw)
+                        pending_rows += 1
+                        if len(pending) >= 65536:
+                            flush_batch()
+                    flush_batch()
                 finally:
                     if self.compressed:
                         stream.close()
