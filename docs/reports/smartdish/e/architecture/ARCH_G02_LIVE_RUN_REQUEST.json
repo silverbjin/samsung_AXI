@@ -1,0 +1,10 @@
+{
+  "purpose": "DBG01 actual shadow retest after focused green",
+  "focused_source": "a443797d37c2704ebcefe9a263f78c118a44c679",
+  "focused_run": 46369740801,
+  "review_source": "9d00337891c40f8acfd099ef15547ee683f7377f",
+  "original_red_run": 46367038402,
+  "scope": "G02_ONLY_CI_SYNTHETIC_BASELINE_NOT_G04",
+  "hypothesis": "intended DDS admission evidence and lossless writer eliminate independently reproduced failure modes",
+  "no_safety_change": true
+}

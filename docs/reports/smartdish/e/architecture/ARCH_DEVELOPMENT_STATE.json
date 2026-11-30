@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_04_RED_FIX_FOCUSED_CI_PENDING",
+  "ARCH_G02": "G02_04_FOCUSED_GREEN_LIVE_RETEST_REQUIRED",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Verify actual focused DDS intended-D discovery and gzip recorder L0/L1. Then one new physical diagnostic using explicit run marker. Never claim request discovery was root cause without new evidence. G02-05 pending.",
+  "next": "Check explicit live rerun on new marker commit; validate actual 3 UUID, D request receipt, zero recorder drops, B QA + independent observation QA; if RED analyze new first fault. G02-05 safety equivalence not proven.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -135,6 +135,27 @@
         "id": 15352643264,
         "digest": "966ad9c5d83591b98eaadd8020c1e4112f0b02df2d3a626b7438c0d7ff77bf24"
       }
+    },
+    {
+      "source_sha": "a443797d37c2704ebcefe9a263f78c118a44c679",
+      "run_id": 46369740801,
+      "l0": "PASS_7",
+      "l1": "PASS_ACTUAL_DDS_INTENDED_D_DISCOVERY_AND_GZIP_CDR",
+      "jobs": [
+        141683560027,
+        141683559630
+      ],
+      "artifacts": [
+        {
+          "id": 15354395298,
+          "digest": "2b5c355a3d025005cf1da1cd81e8e3d4a42f4fd6641dad42c8beee8281d3ea69"
+        },
+        {
+          "id": 15353563540,
+          "digest": "51c2f66d8f6ff24efae5b023f8cc4121043afc1da8e8d358f081e53ebfca0368"
+        }
+      ],
+      "archive_verified": true
     }
   ],
   "historical_config_diff": {
