@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_04_ACTUAL_CHILD_DDS_FIXTURE_IMPLEMENTED_CI_PENDING",
+  "ARCH_G02": "G02_05_04_ACTUAL_CHILD_DDS_PASS_ADDITIVE_CI_CONTROL_FOCUSED_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check actual child DDS and real socket 3 cases; analyze first failure before physical additive cancellation. No authority switch.",
+  "next": "Verify additive CI-only online gate L0, existing health and real DDS regressions. Prepare strict negative-only archive reviewer; then one actual Gazebo child-loss exact UUID cancellation. Existing guards remain enabled.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -532,6 +532,23 @@
         "digest": "cd404d4825a64264ecc6fcbd71a47be91b992a3d0cf771eee7af7dc0dd02986a"
       },
       "archive_verified": true
+    },
+    {
+      "source_sha": "70f38c85c5ca585148130bf840445003efbe074c",
+      "run_id": 46383162688,
+      "job_id": 141726869805,
+      "status": "PASS",
+      "scope": "ACTUAL_SAFETY_CHILD_DDS_IPC_NOT_GAZEBO",
+      "cases": 3,
+      "artifact": {
+        "id": 15358873301,
+        "digest": "5153daa09b371a717d58c0922c2cde625ea88df6ae27634fe4cb33adfbd50897"
+      },
+      "archive_verified": true,
+      "odom_delivery_ns": 2558839,
+      "contact_delivery_ns": 2310417,
+      "sticky_beats_each": 7,
+      "child_loss": "HEARTBEAT_EXPIRED"
     }
   ],
   "historical_config_diff": {

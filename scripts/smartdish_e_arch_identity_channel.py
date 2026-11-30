@@ -88,8 +88,8 @@ def heartbeat_state(row,source,run,expected,now_ns,previous_seq=0):
 
 class HeartbeatReceiver:
     """Independent reader/writer thread; never blocks the A executor."""
-    def __init__(self,sock,root,source,run):
-        self.sock=sock;self.root=Path(root);self.source=source;self.run=run
+    def __init__(self,sock,root,source,run,*,offer=None):
+        self.sock=sock;self.root=Path(root);self.source=source;self.run=run;self.offer=offer
         self.done=threading.Event();self.error=None;self.count=0;self.last_seq=0
         self.thread=threading.Thread(target=self.work,daemon=True)
         self.thread.start()
@@ -111,7 +111,9 @@ class HeartbeatReceiver:
                     row=json.loads(b);ident=identity(row["identity"])
                     status=heartbeat_state(row,self.source,self.run,ident,received,self.last_seq)
                     self.last_seq=row["health_seq"];self.count+=1
-                    f.write(json.dumps(dict(row=row,received_ns=received,status=status),allow_nan=False,separators=(",",":"))+"\n")
+                    receipt=dict(row=row,received_ns=received,status=status)
+                    if self.offer is not None:self.offer(receipt)
+                    f.write(json.dumps(receipt,allow_nan=False,separators=(",",":"))+"\n")
         except Exception as exc:self.error=type(exc).__name__+":"+str(exc)
     def close(self):
         self.done.set();self.thread.join(3.)

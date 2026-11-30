@@ -28,23 +28,32 @@ class HealthGate:
         if event.get("kind")!="accepted" or type(t) is not int or not 0<=t<=now or now-t>LIMIT_NS:
             return self.fail("ARCH_HEALTH_BIND_EVENT_TIME",now)
         self.active=i;self.accepted_ns=t;self.last=None;self.terminal=None;return True
-    def observe(self,row,received_ns):
-        if not self.time(received_ns) or self.fault:return False
+    def observe(self,row,received_ns,*,evaluation_ns=None):
+        # Preserve actual receiver clock; executor may consume the receipt later.
+        now=received_ns if evaluation_ns is None else evaluation_ns
+        if not self.time(now) or self.fault:return False
+        if type(received_ns) is not int or not 0<=received_ns<=now:
+            return self.fail("ARCH_HEALTH_RECEIPT_TIME",now)
+        if self.last is not None and received_ns<self.last["received_ns"]:
+            return self.fail("ARCH_HEALTH_RECEIPT_REVERSE",now)
+        if now-received_ns>LIMIT_NS:
+            return self.fail("ARCH_HEALTH_RECEIPT_EXPIRED_IN_QUEUE",now)
         if self.active is None:return self.fail("ARCH_HEALTH_UNBOUND",received_ns)
         result=heartbeat_state(row,self.source,self.run,self.active,received_ns,self.last_seq)
-        if result!="FRESH_SHADOW":return self.fail("ARCH_HEALTH_"+result,received_ns)
-        if row["steady_ns"]<self.accepted_ns:return self.fail("ARCH_HEALTH_BEFORE_ACCEPT",received_ns)
+        if result!="FRESH_SHADOW":return self.fail("ARCH_HEALTH_"+result,now)
+        if now-row["steady_ns"]>LIMIT_NS:return self.fail("ARCH_HEALTH_SAMPLE_EXPIRED_IN_QUEUE",now)
+        if row["steady_ns"]<self.accepted_ns:return self.fail("ARCH_HEALTH_BEFORE_ACCEPT",now)
         faults=row.get("candidate_faults")
         if not isinstance(faults,list) or any(not isinstance(x,str) or not x for x in faults):
-            return self.fail("ARCH_HEALTH_FAULT_CONTRACT",received_ns)
+            return self.fail("ARCH_HEALTH_FAULT_CONTRACT",now)
         if type(row.get("writer_dropped")) is not int or row["writer_dropped"]<0 or (row.get("writer_error") is not None and not isinstance(row["writer_error"],str)):
-            return self.fail("ARCH_HEALTH_WRITER_CONTRACT",received_ns)
+            return self.fail("ARCH_HEALTH_WRITER_CONTRACT",now)
         self.last_seq=row["health_seq"];self.last=dict(row=deepcopy(row),received_ns=received_ns)
         if row["writer_dropped"] or row.get("writer_error"):
             self.evidence_fault=self.evidence_fault or dict(reason="ARCH_DERIVED_EVIDENCE_INCOMPLETE",steady_ns=received_ns)
-        if faults:return self.fail("ARCH_HEALTH_CANDIDATE_FAULT:"+",".join(faults),received_ns)
+        if faults:return self.fail("ARCH_HEALTH_CANDIDATE_FAULT:"+",".join(faults),now)
         if row.get("registration_status") not in ("EXACT_CURRENT","RECENT_ORIGINAL_TF_PENDING"):
-            return self.fail("ARCH_HEALTH_REGISTRATION_UNPROVEN",received_ns)
+            return self.fail("ARCH_HEALTH_REGISTRATION_UNPROVEN",now)
         return True
     def event(self,event,now):
         if not self.time(now):return False

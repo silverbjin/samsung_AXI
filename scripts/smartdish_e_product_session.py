@@ -217,12 +217,20 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 recent_executor_timing=list(loop_timing),current_executor_stage=dict(loop_current)))
             raise RuntimeError(reason)
     arch_shadow=None
+    negative_case=os.environ.get("SMARTDISH_E_ARCH_NEGATIVE_L2")
+    if negative_case is not None:
+        require(negative_case=="child_loss" and owner is None and ci_fixture is not None
+            and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("CI")=="true" and Path("/.dockerenv").is_file()
+            and not os.environ.get("WSL_DISTRO_NAME") and os.environ.get("ROS_DOMAIN_ID")=="194"
+            and os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST"
+            and os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1" and os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",
+            "ARCH_ADDITIVE_NEGATIVE_CI_SCOPE")
     try:
         if os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1":
             require(owner is None and ci_fixture is not None,"ARCH_SHADOW_CI_SCOPE")
             from smartdish_e_arch_session_shadow import SessionShadow
             arch_shadow=SessionShadow(out/"architecture_shadow",e["source_sha"],str(e["run_id"]),sources,
-                geometry=g,safety=os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1")
+                geometry=g,safety=os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",negative_case=negative_case)
             arch_shadow.start()
         phase("D_NODE_BEGIN")
         d=make_recovery_node(owner_ai_requested=True,nav_timeout_s=NAV_WALL_TIMEOUT_S,require_ui_threshold_receipt=(owner is None or fixture),threshold_audit_dir=out if owner is None or fixture else None)
@@ -346,6 +354,17 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             if witness.active:
                 timed("motion_gate",lambda:motion_gate("E_MOVING_SENSOR_OR_GRAPH"))
                 timed("witness_sample",witness.sample)
+                if negative_case is not None:
+                    now=time.monotonic();old=dict(graph=graph_snapshot(),graph_ok=graph(),
+                        scan_age_s=now-state["times"].get("scan",0),odom_age_s=now-state["times"].get("odom",0),
+                        existing_motion_gate_and_witness_returned=True)
+                    decision=arch_shadow.additive_tick(runtime.nav.active,runtime.motion["max_m"] if runtime.motion else 0.,old)
+                    if decision is not None and decision["fault"] is not None:
+                        reason="ARCH_ADDITIVE_REQUIRED_SAFETY_OBSERVER_FAULT"
+                        first_fault(out,reason,dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"],
+                            accepted=m["accepted"],legs=m["legs"],old_guard=old,online_decision=decision,
+                            injection=arch_shadow.online.injection))
+                        raise RuntimeError(reason)
             if ui.poll() is not None:
                 require(ui.returncode==0,"E_UI_EXIT:"+str(ui.returncode));break
         else:raise RuntimeError("E_PRODUCT_SESSION_TIMEOUT")
