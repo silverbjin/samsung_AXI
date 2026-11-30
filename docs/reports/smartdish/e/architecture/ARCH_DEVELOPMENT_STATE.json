@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "RECORDER_L0_L1_AND_LATEST_SAFETY_L0_PASS_TF_INPUT_DDS_PENDING",
+  "ARCH_G02": "TF_INPUT_DDS_RED_OLD_RAW_RECEPTION_FIXTURE_REPAIR_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Actual DDS latest raw pose/TF edge acquisition and historical/current separation; no live safety bypass",
+  "next": "Bounded periodic fixture with callback receipts; same 5s test and 0.5s freshness; no live guard change",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -73,6 +73,16 @@
         "id": 15351108288,
         "digest": "888d87a0bcb4d2fc892f7c7813be6833e5f50d05b974defa8b525f68bfdabb5e"
       }
+    },
+    {
+      "source_sha": "8386482c96b3d11a7f5d9fcbd40bb0737ef6d831",
+      "run_id": 46364188649,
+      "l1": "FAIL_OLD_RAW",
+      "artifact": {
+        "id": 15351701410,
+        "digest": "8f83f54ebe85aacbca114a03438823b472ca7b555b4adc26826cd070bdb8cc68"
+      },
+      "archive_verified": true
     }
   ]
 }

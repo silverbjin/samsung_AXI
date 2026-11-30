@@ -36,6 +36,8 @@ class LatestPoseTf:
         self.previous={}
         self.raw_tf={}
         self.fault_counts={}
+        self.pose_callbacks={}
+        self.unmatched_pose_headers={}
         self.buffer=Buffer()
         self.listener=TransformListener(self.buffer,node,spin_thread=False)
         self.subs=[]
@@ -54,8 +56,10 @@ class LatestPoseTf:
 
     def on_pose(self,name,msg):
         now=time.monotonic()
+        self.pose_callbacks[name]=self.pose_callbacks.get(name,0)+1
         for t in msg.transforms:
             if t.child_frame_id.split("::")[-1].split("/")[-1] != name:
+                self.unmatched_pose_headers[name]=self.unmatched_pose_headers.get(name,0)+1
                 continue
             v=transform(t)
             q=v["q"]
@@ -110,6 +114,7 @@ class LatestPoseTf:
         return dict(scope="READ_ONLY_TF_INPUT_SHADOW_NO_MOTION_AUTHORIZATION",
             now_steady_s=time.monotonic(),latest=dict(self.latest),previous_pose_stamps=dict(self.previous),
             raw_tf=dict(self.raw_tf),fault_counts=dict(self.fault_counts),
+            pose_callbacks=dict(self.pose_callbacks),unmatched_pose_headers=dict(self.unmatched_pose_headers),
             current=self.probe(latest["sim_ns"]) if latest else None,
             historical={str(s):self.probe(s) for s in historical},
             motion_authorization="NONE",existing_live_guard="UNCHANGED")
