@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_04_LIVE_RETEST_IN_PROGRESS",
+  "ARCH_G02": "G02_04_ACTUAL_PRODUCT_OBSERVATION_PASS_G02_05_SAFETY_EQUIVALENCE_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect actual run 46369996646 completion and artifacts. Read-only idle TF baseline from previous RED is not motion qualification. Do not proceed G02-05 until live observation QA successful; if RED new first fault and minimal focused cycle.",
+  "next": "G02-05: independent shadow safety runtime inputs and actual archive replay, exact event/UUID provenance, explicit missing/latest TF and physical hazard tests. Existing live safety remains authoritative; no G03 before G02 complete.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -162,8 +162,27 @@
       "run_id": 46369996646,
       "job_id": 141684371275,
       "scope": "G02_04_ACTUAL_RETEST_AFTER_FOCUSED_GREEN",
-      "status": "IN_PROGRESS_AT_CHECKPOINT",
-      "independent_qa": "PENDING"
+      "status": "PASS",
+      "independent_qa": "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS",
+      "observation_qa": "OBSERVATION_INTEGRITY_PASS",
+      "qa_job_id": 141688772991,
+      "artifacts": [
+        {
+          "id": 15354387829,
+          "digest": "b5b569b6dd216e92aaa3d2445767dfe96a915447cc5308ca931eb7c28a3b64e5"
+        },
+        {
+          "id": 15354203202,
+          "digest": "3815e005b55ef3bb84333607a3c68e1febdcdbea8a2f669d8bc2d11795b3fd6f"
+        }
+      ],
+      "tar_sha256": "221300c943274c95a549a3809615ee5eee5955322591576c86e627811bc693b8",
+      "internal_files": 129,
+      "goal_count": 3,
+      "raw_cdr_rows": 506093,
+      "raw_local_dropped": 0,
+      "raw_sha256": "a0c740bbbddfcc902f095b8bf1a17e1a0990a291ba52449aef98648524cde6d9",
+      "archive_verified": true
     }
   ],
   "historical_config_diff": {
@@ -172,5 +191,16 @@
     "raw_archives_verified": true,
     "observed": "Workspace paths, run/stack IDs, dependent content hashes; generated launch source text changes only workspace paths",
     "new_product_mode_comparison": "NOT_RUN"
+  },
+  "g02_04_result": {
+    "source_sha": "50bed6be70f91d415d18b497f854d18f27488aef",
+    "run_id": 46369996646,
+    "complete": true,
+    "scope": "CI_ACTUAL_PRODUCT_SHADOW_NOT_G04",
+    "safety_equivalence": "NOT_PROVEN",
+    "original_dds_control_events_match": true,
+    "shadow_pose_raw_missing_pre_mission": 10,
+    "shadow_pose_raw_missing_active_motion": 0,
+    "all_control_guards_unchanged": true
   }
 }
