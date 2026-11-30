@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_03_DBG02_REQUEST_GATE_FOCUSED_GREEN_ACTUAL_RECHECK_REQUESTED",
+  "ARCH_G02": "G02_05_03_ACTUAL_NOMINAL_PASS_G02_05_04_STICKY_DELIVERY_FOCUSED_PASS_ACTUAL_NEGATIVE_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect actual DBG02 nominal 46380538535 on old immutable pin, and actual DDS Action fixture 46381304853; focused fault-latch CI on new source. Critical actual RED fault snapshot absent from periodic heartbeat; no live authority until immediate sticky delivery and actual negative proof.",
+  "next": "G02-05-04: exercise updated actual safety child with real isolated DDS input and immediate sticky heartbeat over real socket; then prove additive cancel on actual Gazebo without disabling existing guard. Add pre-accept safety and recorder isolation proof before any authority switch. Reuse sealed DBG02 archive for offline provenance; no blind nominal rerun.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -444,8 +444,33 @@
     {
       "source_sha": "66ef7a8ac476c2e5edad86d7403ec99f7432b95d",
       "run_id": 46380538535,
-      "status": "IN_PROGRESS",
-      "scope": "ACTUAL_DBG02_NAMED_REQUIRED_ENDPOINTS"
+      "status": "PASS",
+      "scope": "ACTUAL_DBG02_NAMED_REQUIRED_ENDPOINTS",
+      "job_id": 141718309169,
+      "qa_job_id": 141723358616,
+      "actual_mission": "PASS",
+      "independent_b_qa": "PASS",
+      "nominal_shadow_comparison": "PASS",
+      "raw_integrity": "PASS",
+      "raw_request_count": 1,
+      "actual_shadow_samples": 7401,
+      "actual_shadow_faults": 0,
+      "heartbeat_count": 3701,
+      "raw_rows": 483621,
+      "internal_files": 140,
+      "tar_sha256": "00e3f67dad223acde1a12dc309950224b8a8ac4bb73d5c5ba8540b02e6f9cd27",
+      "artifacts": [
+        {
+          "id": 15359310763,
+          "digest": "738f4ed69a176a8830aa56bf847b8500cac6d1f972840d2020c59d7a45f9c6e4"
+        },
+        {
+          "id": 15359001857,
+          "digest": "50ca92fa2cc81a780ba5f699f0609b8e91a6a3871b6522986a3e9c4f0cc6b738"
+        }
+      ],
+      "archive_verified": true,
+      "safety_equivalence": "NOMINAL_ACCEPTED_TO_STOP_PASS_NOT_FULL_EQUIVALENCE"
     },
     {
       "source_sha": "c4a04b7dd4436fc3728146d47a9753ebe6c3eaf1",
@@ -472,8 +497,41 @@
     {
       "source_sha": "a55759e2cf1c4f038fb3dd025ad1a165b8031716",
       "run_id": 46381304853,
-      "status": "IN_PROGRESS",
-      "scope": "ACTUAL_DDS_ACTION_FIXTURE_NO_PHYSICAL"
+      "status": "PASS",
+      "scope": "ACTUAL_DDS_ACTION_FIXTURE_NO_PHYSICAL",
+      "job_id": 141720803356,
+      "cases": 4,
+      "velocity_publishers": 0,
+      "artifact": {
+        "id": 15358029319,
+        "digest": "c1b3866a1baff877b0e8d7c54e885a03975b9199dc2c51f7408945f8e89daba5"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "92d9b2f0908aa94257b026c7052e6dc8d396c054",
+      "run_id": 46381764890,
+      "status": "PASS",
+      "scope": "HISTORICAL_TRANSIENT_FAULT_DELIVERY_FIX_REPLAY_NOT_LIVE",
+      "missed_old_seq": 6961,
+      "immediate": true,
+      "subsequent_latched_beats": 19,
+      "artifact": {
+        "id": 15359145467,
+        "digest": "261b59d85075adb07db411fac5ad9c293e02ffe9ee315d06396dc14aa5c76afb"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "92d9b2f0908aa94257b026c7052e6dc8d396c054",
+      "run_id": 46381764724,
+      "status": "PASS",
+      "scope": "IPC_REVIEW_RECORDER_RESOURCE_REGRESSION",
+      "artifact": {
+        "id": 15358139648,
+        "digest": "cd404d4825a64264ecc6fcbd71a47be91b992a3d0cf771eee7af7dc0dd02986a"
+      },
+      "archive_verified": true
     }
   ],
   "historical_config_diff": {
