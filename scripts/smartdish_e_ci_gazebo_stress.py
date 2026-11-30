@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """DBG38 CI-only actual Gazebo stress. No sensor publishers or modified product safety limits."""
-import hashlib,json,math,os,subprocess,sys,tarfile,time
+import hashlib,json,math,os,subprocess,sys,tarfile,threading,time
 from pathlib import Path
 from smartdish_e_ci_worker_group import WorkerGroup
 from smartdish_e_product_shutdown_recovery import review_blocked_gate
@@ -37,6 +37,27 @@ def clock(root):
     from sensor_msgs.msg import LaserScan
     from rclpy.qos import qos_profile_sensor_data
     rclpy.init();node=rclpy.create_node("e_ci_stress_clock_witness")
+    # Low-rate passive Linux scheduler evidence, independent of DDS callback work.
+    stop_resource=threading.Event()
+    resource_errors=[]
+    def sample_resource():
+        try:
+            with (root/"resource.jsonl").open("x",buffering=1) as out:
+                while not stop_resource.is_set():
+                    def read(path):
+                        p=Path(path)
+                        return p.read_text().strip() if p.is_file() else None
+                    row=dict(steady_ns=time.monotonic_ns(),affinity=sorted(os.sched_getaffinity(0)),
+                             lp_num_threads=os.environ.get("LP_NUM_THREADS"),
+                             cpu_pressure=read("/proc/pressure/cpu"),
+                             cgroup_cpu=read("/sys/fs/cgroup/cpu.stat"),
+                             cgroup_cpu_max=read("/sys/fs/cgroup/cpu.max"),
+                             cpu_stat=Path("/proc/stat").read_text().splitlines()[0])
+                    out.write(json.dumps(row,separators=(",",":"))+"\\n")
+                    stop_resource.wait(1.)
+        except Exception as exc:resource_errors.append(repr(exc))
+    resource=threading.Thread(target=sample_resource,name="e-ci-resource-witness")
+    resource.start()
     with (root/"clock.jsonl").open("x",buffering=65536) as f, (root/"sensor_dds.jsonl").open("x",buffering=65536) as sensor:
         def cb(m):
             f.write(json.dumps(dict(steady_s=time.monotonic(),sim_ns=m.clock.sec*1000000000+m.clock.nanosec,
@@ -53,8 +74,10 @@ def clock(root):
             while not (root/"stop").exists() and time.monotonic()-start<940:rclpy.spin_once(node,timeout_sec=.1)
             need((root/"stop").exists(),"E_STRESS_CLOCK_WATCHDOG")
         finally:
+            stop_resource.set();resource.join(3.)
             node.destroy_node()
             if rclpy.ok():rclpy.shutdown()
+            need(not resource.is_alive() and not resource_errors,"E_STRESS_RESOURCE_WITNESS:"+str(resource_errors))
 
 def run():
     scope()
@@ -122,6 +145,9 @@ def review(tar_path,sidecar,profile,source,run_id,attempt):
         need(r["gate_calls"]==1 and r["children"]=={"clock":0,"load":0},"E_STRESS_WORKERS")
         join=r["worker_join"];writer=e["launch_writer_shutdown"]
         need(join["boundary"]=="BEFORE_LAUNCH_SHUTDOWN" and join["children"]==r["children"] and not join["forced"] and join["started_s"]<=join["ended_s"]<=writer["started_s"] and not set(join["pids"].values()) & {x["pid"] for x in writer["initial_processes"]},"E_STRESS_WORKER_JOIN")
+        resource=rows(read("stress/resource.jsonl"))
+        need(len(resource)>=3 and all(x["lp_num_threads"]=="2" and x["affinity"] for x in resource)
+             and all(b["steady_ns"]>a["steady_ns"] for a,b in zip(resource,resource[1:])),"E_STRESS_RESOURCE_WITNESS")
         sensor=rows(read("stress/sensor_dds.jsonl"))
         need({x["topic"] for x in sensor}=={"odom","scan"} and all(b["steady_ns"]>=a["steady_ns"] for a,b in zip(sensor,sensor[1:])),"E_STRESS_INDEPENDENT_DDS")
         need(delay and all(x["end_s"]-x["start_s"]>=x["requested_s"] for x in delay),"E_STRESS_DELAY")

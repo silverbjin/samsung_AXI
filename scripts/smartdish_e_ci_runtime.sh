@@ -77,7 +77,7 @@ elif [[ "$MODE" == cold ]]; then
     -e GITHUB_ACTIONS=true -e CI=true -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_SHA \
     -e GITHUB_WORKSPACE=/work -e RESTAURANT_ROOT=/work -e SMARTDISH_E_COLD_SLOT -e SMARTDISH_E_STRESS_PROFILE \
     -e ROS_DOMAIN_ID=197 -e GZ_PARTITION="smartdish_a04_e_${GITHUB_RUN_ID}_cold_${SMARTDISH_E_COLD_SLOT}_motion" \
-    -e LIBGL_ALWAYS_SOFTWARE=1 -e GALLIUM_DRIVER=llvmpipe -e QT_QPA_PLATFORM=xcb \
+    -e LIBGL_ALWAYS_SOFTWARE=1 -e GALLIUM_DRIVER=llvmpipe -e LP_NUM_THREADS=2 -e QT_QPA_PLATFORM=xcb \
     "$TAG" scripts/smartdish_e_ci_cold_run.sh
 else
   echo E_CI_RUNTIME_MODE_REQUIRED; exit 2

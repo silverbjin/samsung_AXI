@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 import re
 import subprocess
+import time
 from xml.etree import ElementTree as ET
 from .product_contract import ContractError, require
 
@@ -103,33 +104,60 @@ def parse_scene_models(text):
     return out
 
 class GazeboEntityServices:
-    def __init__(self,evidence_dir,timeout_s=5.):
+    def __init__(self,evidence_dir,timeout_s=5.,*,deadline=None,clock=time.monotonic,guard=None):
         self.root=Path(evidence_dir)
         self.root.mkdir(parents=True,exist_ok=True)
         require(0<timeout_s<=5.,"SERVICE_TIMEOUT_INVALID")
         self.timeout=timeout_s
         self.calls=[]
+        self.deadline=deadline
+        self.clock=clock
+        self.guard=guard or (lambda:None)
 
     def _call(self,suffix,reqtype,reptype,request):
+        self.guard()
+        started=self.clock()
+        process_budget=self.timeout+2
+        service_budget=self.timeout
+        if self.deadline is not None:
+            remaining=self.deadline-started
+            require(remaining>.05,"TRANSFER_DEADLINE")
+            process_budget=min(process_budget,remaining)
+            service_budget=min(service_budget,max(.001,remaining-.05))
         command=["gz","service","-s","/world/restaurant/"+suffix,
                  "--reqtype",reqtype,"--reptype",reptype,
-                 "--timeout",str(int(self.timeout*1000)),"--req",request]
+                 "--timeout",str(max(1,int(service_budget*1000))),"--req",request]
         try:
-            result=subprocess.run(command,capture_output=True,text=True,timeout=self.timeout+2)
+            result=subprocess.run(command,capture_output=True,text=True,timeout=process_budget)
             row={"service":suffix,"request":request,"exit":result.returncode,
                  "stdout":result.stdout,"stderr":result.stderr}
         except subprocess.TimeoutExpired:
             row={"service":suffix,"request":request,"exit":None,"error":"TIMEOUT"}
+        row.update(started_steady_s=started,ended_steady_s=self.clock(),
+                   service_timeout_s=service_budget,process_timeout_s=process_budget)
         self.calls.append(row)
         with (self.root/"gazebo_service_calls.jsonl").open("a",encoding="utf-8") as f:
             f.write(json.dumps(row,sort_keys=True)+"\n")
+        self.guard()
+        require(self.deadline is None or self.clock()<self.deadline,"TRANSFER_DEADLINE")
         require(row["exit"]==0,"GAZEBO_SERVICE_FAILED_"+suffix)
         return row["stdout"]
 
     def scene(self):
-        models=parse_scene_models(self._call("scene/info","gz.msgs.Empty","gz.msgs.Scene",""))
-        require("table_3" in models and "floor" in models,"RESTAURANT_SCENE_NOT_OBSERVED")
-        return models
+        # The gz CLI may exit 0 even when a read-only request timed out.
+        # Only this exact observed transient permits one new observation.
+        # Never repeat create/remove or accept malformed/missing scene IDs.
+        for attempt in range(2):
+            out=self._call("scene/info","gz.msgs.Empty","gz.msgs.Scene","")
+            transient=(not out.strip() and self.calls[-1].get("stderr","").strip()=="Service call timed out")
+            if transient and attempt==0 and self.deadline is not None:
+                self.guard()
+                require(self.deadline-self.clock()>.05,"TRANSFER_DEADLINE")
+                continue
+            models=parse_scene_models(out)
+            require("table_3" in models and "floor" in models,"RESTAURANT_SCENE_NOT_OBSERVED")
+            return models
+        raise ContractError("RESTAURANT_SCENE_NOT_OBSERVED")
 
     def create(self,path,name):
         path=Path(path).resolve()

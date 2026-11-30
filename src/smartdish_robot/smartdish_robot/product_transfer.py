@@ -98,7 +98,8 @@ class ProductTransferController:
             self.physics.wait_stop()
             check()
             # Hash the external ID for a path; never interpolate it as a path.
-            services=GazeboEntityServices(self.root/"physical"/digest(req["transfer_id"].encode()),timeout_s=2.)
+            services=GazeboEntityServices(self.root/"physical"/digest(req["transfer_id"].encode()),timeout_s=2.,
+                                          deadline=deadline,clock=self.clock,guard=check)
             if req["operation"]=="LOAD":
                 require(self.stage in ("TABLE","EMPTY"),"LOAD_STAGE")
                 require(self.initial is not None and self.initial["table_count"]==3,"EMPTY_TABLE")

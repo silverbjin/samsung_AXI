@@ -8,6 +8,8 @@ on:
       - 'scripts/smartdish_e_product_nav_recovery.py'
       - 'scripts/smartdish_e_ci_apt.sh'
       - 'scripts/smartdish_e_ci_runtime.sh'
+      - 'src/smartdish_robot/smartdish_robot/product_gazebo_backend.py'
+      - 'src/smartdish_robot/smartdish_robot/product_transfer.py'
       - 'scripts/smartdish_e_ci_cold_run.sh'
       - 'scripts/smartdish_e_ci_gazebo_stress.py'
       - 'scripts/smartdish_e_ci_worker_group.py'
