@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_04_ADDITIVE_ACTUAL_RED_PREINJECTION_ODOM_COMMON_GAP_DUPLICATE_GRAPH_FIX_PENDING",
+  "ARCH_G02": "G02_05_04_ADDITIVE_DBG01_SINGLE_GRAPH_FOCUSED_GREEN_RETRY_REQUESTED",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Verify focused no-redundant-graph-query L0 plus raw DDS regressions. One targeted child-loss actual retry only after focused GREEN. Keep thresholds, old guard, existing success evidence.",
+  "next": "Check single targeted actual child-loss retry after removal of redundant graph queries. If RED, new evidence and no blind re-run. Existing guard unchanged.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -693,6 +693,18 @@
       "recompute_mismatch": 0,
       "value_mismatch": 0,
       "missing_cross_receiver_clock": 4
+    },
+    {
+      "source_sha": "445e8e26d31bc74860e3a9d3909324c2ba8510d1",
+      "run_id": 46385423966,
+      "job_id": 141734417667,
+      "status": "PASS",
+      "scope": "SINGLE_GRAPH_QUERY_AND_UNCHANGED_AGE_BOUND_FOCUSED_REGRESSION",
+      "artifact": {
+        "id": 15359724776,
+        "digest": "b159c2f16bd84fd7243cae397d9e95207614c8668370ee813dee3f29aa33fdb8"
+      },
+      "archive_verified": true
     }
   ],
   "historical_config_diff": {

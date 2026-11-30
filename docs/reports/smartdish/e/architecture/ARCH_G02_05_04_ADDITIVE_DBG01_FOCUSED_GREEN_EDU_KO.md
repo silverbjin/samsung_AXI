@@ -1,0 +1,2 @@
+# G02-05-04 additive DBG01 focused GREEN
+Source 445e8e26d31bc74860e3a9d3909324c2ba8510d1, CI46385423966 Job141734417667 PASS, ZIP15359724776 SHA b159c2f16bd84fd7243cae397d9e95207614c8668370ee813dee3f29aa33fdb8 verified. Two new review tests: original guard no waiver incl elapsed original observation age, source AST one graph snapshot and no redundant active graph read. Existing online/health/IPC/recorder/resource/review regression all PASS. New physical retry based on concrete duplicate query correction; not proven sole root cause. No timeout increase, no old guard removal.
