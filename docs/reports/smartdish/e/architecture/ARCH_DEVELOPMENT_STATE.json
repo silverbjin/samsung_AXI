@@ -10,9 +10,9 @@
   "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
   "ARCH_G04": "PASS_ACTUAL_SYNTHETIC_ON_STRICT_B_RAW_SHADOW_COMMON_MODE",
   "ARCH_G05": "PASS_RELEASE_CANDIDATE_READY_FOR_OWNER_L3",
-  "ARCH_G06": "READY_FOR_OWNER_OFF_NOT_RUN",
+  "ARCH_G06": "G06_01_OWNER_OFF_READY_AWAITING_ACTUAL_LOCAL_EXECUTION",
   "release": "G05_TEST_CANDIDATE_FROZEN_MAIN_HOLD",
-  "next": "G06 Owner OFF first, immutable release PIN 46face8766d32bbdb25edde067cc7fded7b5a790. Run only on actual Owner WSL2 with manual consent and GUI; inspect original a04-live.tar.gz plus SHA, qa.tar.gz plus SHA, bootstrap evidence. Do not advance to synthetic ON without actual OFF evidence reviewed; then private separately. No main merge until explicit Owner approval.",
+  "next": "G06-01 actual local WSL2 OFF execution at immutable G05 release PIN. User manually consents YES-E-OFF-TEST-GO and operates GUI. Inspect actual sealed archives and independent strict B/raw/shadow/manifest, plus explicit visual review, before synthetic. SentinelX read-only host listing returned no connected host; no remote launch or OS change. Preserve G05 release. No main merge.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2618,6 +2618,26 @@
       "AMCL fallback actual trigger not exercised",
       "Owner WSL2, private checkpoint and model quality unverified",
       "Product Copilot job-log collection issue remains separate"
+    ]
+  },
+  "g06": {
+    "functional_pin": "46face8766d32bbdb25edde067cc7fded7b5a790",
+    "release_validation_run": 46532843109,
+    "stage": "G06-01",
+    "actual_owner": "NOT_RUN",
+    "remote_access": "SENTINELX_NO_CONNECTED_HOST",
+    "owner_visual": "NOT_RUN",
+    "off": "AWAITING_LOCAL_EXECUTION",
+    "synthetic": "NOT_RUN_BLOCKED_OFF_REVIEW",
+    "private": "NOT_RUN_BLOCKED_SYNTHETIC_REVIEW",
+    "main": "HOLD",
+    "expected_artifacts": [
+      "a04-live.tar.gz",
+      "a04-live.tar.gz.sha256",
+      "qa.tar.gz",
+      "qa.tar.gz.sha256",
+      "bootstrap run archive",
+      "bootstrap run archive sidecar"
     ]
   }
 }
