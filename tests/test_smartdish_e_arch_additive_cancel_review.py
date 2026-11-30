@@ -10,4 +10,16 @@ class T(unittest.TestCase):
         self.assertFalse(good_old(a|{"odom_age_s":.301}))
         self.assertFalse(good_old(a|{"existing_motion_gate_and_witness_returned":False}))
         self.assertFalse(good_old(a|{"graph":a["graph"]|{"cm_active":False}}))
+        self.assertTrue(good_old(a|{"observed_ns":1_000_000_000},1_100_000_000))
+        self.assertFalse(good_old(a|{"observed_ns":1_000_000_000},1_201_000_000))
+        self.assertFalse(good_old(a|{"observed_ns":1_000_000_000},999_999_999))
+    def test_product_session_reuses_one_graph_snapshot(self):
+        import ast
+        root=Path(__file__).resolve().parents[1]
+        code=ast.parse((root/"scripts/smartdish_e_product_session.py").read_text())
+        fn=next(x for x in ast.walk(code) if isinstance(x,ast.FunctionDef) and x.name=="session")
+        gate=next(x for x in ast.walk(fn) if isinstance(x,ast.FunctionDef) and x.name=="motion_gate")
+        self.assertEqual(sum(isinstance(x,ast.Call) and isinstance(x.func,ast.Name) and x.func.id=="graph_snapshot" for x in ast.walk(gate)),1)
+        branch=next(x for x in ast.walk(fn) if isinstance(x,ast.If) and ast.unparse(x.test)=="witness.active")
+        self.assertFalse(any(isinstance(x,ast.Call) and isinstance(x.func,ast.Name) and x.func.id in ("graph_snapshot","graph") for x in ast.walk(branch)))
 if __name__=="__main__":unittest.main()

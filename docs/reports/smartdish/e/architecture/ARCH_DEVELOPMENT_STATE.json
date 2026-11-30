@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_04_ADDITIVE_CI_FOCUSED_GREEN_ACTUAL_NEGATIVE_REQUESTED",
+  "ARCH_G02": "G02_05_04_ADDITIVE_ACTUAL_RED_PREINJECTION_ODOM_COMMON_GAP_DUPLICATE_GRAPH_FIX_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check offline exact verdict correction and ongoing actual 46384414498. No new physical mission.",
+  "next": "Verify focused no-redundant-graph-query L0 plus raw DDS regressions. One targeted child-loss actual retry only after focused GREEN. Keep thresholds, old guard, existing success evidence.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -632,8 +632,33 @@
       "source_sha": "78975dccfc2fa3e5599922f55bb58a7964fa1d71",
       "run_id": 46384414498,
       "job_id": 141731041051,
-      "status": "IN_PROGRESS",
-      "scope": "ACTUAL_GAZEBO_CHILD_LOSS_ADDITIVE_CANCEL_ONLY"
+      "status": "FAIL",
+      "scope": "ACTUAL_GAZEBO_CHILD_LOSS_ADDITIVE_CANCEL_ONLY",
+      "first_fault": "E_MOVING_SENSOR_OR_GRAPH",
+      "first_predicate": "ODOM_FRESHNESS",
+      "intended_injection": "NOT_RUN",
+      "qa_job_id": 141732904405,
+      "artifact": {
+        "id": 15360292833,
+        "digest": "ad87b7e79639c6d9a87757961378f789b29521d8100fddd9bc6d08c79b5c3a45"
+      },
+      "qa_artifact": {
+        "id": 15360845039,
+        "digest": "789413868cad46b3828407bc54c1c82ed66cca82cac0310e3942e9d4d99dc044"
+      },
+      "tar_sha256": "96c1af8300a4114ae18e5a0b19deb8bc635eb03b3b2577c05ae3db8c58652f1d",
+      "internal_files": 126,
+      "archive_verified": true,
+      "actual_old_odom_age_s": 0.310783545,
+      "shadow_odom_age_s": 0.348947,
+      "raw_odom_gap_s": 0.3604,
+      "actual_terminal": "CANCELED",
+      "shadow_first_fault_seq": 184,
+      "shadow_immediate_fault_beats": 1,
+      "shadow_sticky_heartbeat_count": 17,
+      "raw_rows": 9624,
+      "shadow_history_rows": 215,
+      "old_guard_unchanged": true
     },
     {
       "source_sha": "9ae6db0c91706d0206ea50a464066d726c1d659c",
@@ -649,6 +674,25 @@
         "digest": "fc01d2af58019afb9cb0f175610ae7991c62ed5594fe8cc025fe74056819ba9e"
       },
       "archive_verified": true
+    },
+    {
+      "source_sha": "4b96c9dca2bf64f9e43f82f81ec3cff9f5b6ed80",
+      "run_id": 46384993631,
+      "job_id": 141732982663,
+      "status": "PASS",
+      "scope": "DBG02_SEALED_ORIGINAL_PROVENANCE_NOT_PREACCEPT_PASS",
+      "artifact": {
+        "id": 15360278007,
+        "digest": "c8aaf98061d6690319ac84e41c339e01829e6ecc3cd9cdbb285ef6029dbe544e"
+      },
+      "archive_verified": true,
+      "request_origin": "PASS",
+      "timing": "PASS",
+      "recompute": "PASS",
+      "active_samples": 7401,
+      "recompute_mismatch": 0,
+      "value_mismatch": 0,
+      "missing_cross_receiver_clock": 4
     }
   ],
   "historical_config_diff": {

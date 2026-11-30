@@ -10,11 +10,12 @@ def need(ok,code):
     if not ok:raise ValueError(code)
 def js(p):return json.loads(p.read_text())
 def lines(p):return [json.loads(x) for x in p.open()]
-def good_old(row):
-    return (row["existing_motion_gate_and_witness_returned"] is True and row["graph_ok"] is True
+def good_old(row,at=None):
+    age=(at-row["observed_ns"])/1e9 if at is not None else 0.
+    return (0<=age<=.3 and row["existing_motion_gate_and_witness_returned"] is True and row["graph_ok"] is True
         and row["graph"]["cm_active"] is True and [x["name"] for x in row["graph"]["cmd_vel"]]==["collision_monitor"]
         and [x["name"] for x in row["graph"]["cmd_vel_smoothed"]]==["velocity_smoother"]
-        and len(row["graph"]["clock"])==1 and 0<=row["scan_age_s"]<=.8 and 0<=row["odom_age_s"]<=.3)
+        and len(row["graph"]["clock"])==1 and 0<=row["scan_age_s"] and row["scan_age_s"]+age<=.8 and 0<=row["odom_age_s"] and row["odom_age_s"]+age<=.3)
 def one(rows,code):
     need(len(rows)==1,code);return rows[0]
 def audit(root,source,run):
@@ -23,7 +24,7 @@ def audit(root,source,run):
     need(e["source_sha"]==source and str(e["run_id"])==run and e["verdict"]=="FAIL" and f["reason"]==REASON and REASON in e["first_error"] and ctx["source_sha"]==source and str(ctx["run_id"])==run,"ADDITIVE_FIRST_FAULT")
     need(e["navigate_to_pose_goals_sent"]==1 and e["velocity_commands_published"]==0 and m["cancel_drained"] and m["nav_quiescent"] and m["d_failure_terminal"]==["ABORTED",REASON],"ADDITIVE_FAIL_CLOSED")
     inj=online["injection"];fault=online["decision"]["fault"]
-    need(inj==ctx["injection"] and fault==ctx["online_decision"]["fault"] and inj["kind"]=="SIGTERM_SAFETY_CHILD_ONLY" and fault["reason"]=="ARCH_HEALTH_HEARTBEAT_EXPIRED" and inj["displacement_m"]>.25 and good_old(inj["old_guard"]) and good_old(ctx["old_guard"]),"ADDITIVE_INJECTION_OR_OLD_GUARD")
+    need(inj==ctx["injection"] and fault==ctx["online_decision"]["fault"] and inj["kind"]=="SIGTERM_SAFETY_CHILD_ONLY" and fault["reason"]=="ARCH_HEALTH_HEARTBEAT_EXPIRED" and inj["displacement_m"]>.25 and good_old(inj["old_guard"],inj["steady_ns"]) and good_old(ctx["old_guard"],fault["steady_ns"]),"ADDITIVE_INJECTION_OR_OLD_GUARD")
     need(inj["pre_fault_health"]["status"]=="FRESH_SHADOW_ONLY" and inj["pre_fault_health"]["fault"] is None and online["overflow"] is False,"ADDITIVE_PRE_FAULT_HEALTH")
     nav=lines(p/"raw_stop/nav_events.jsonl")
     need(len(nav)==3 and [x["kind"] for x in nav]==["accepted","terminal","stop_verified"],"ADDITIVE_NAV_EVENTS")

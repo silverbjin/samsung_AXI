@@ -216,6 +216,9 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 clock_ns=clock[-1] if clock else None,phase=witness.phase if witness is not None else None,
                 recent_executor_timing=list(loop_timing),current_executor_stage=dict(loop_current)))
             raise RuntimeError(reason)
+        # Original verified observation. Reuse for additive diagnostic only;
+        # no second graph query or fabricated later receipt.
+        return dict(graph=g,graph_ok=True,scan_age_s=scan_age,odom_age_s=odom_age,observed_ns=round(now*1e9))
     arch_shadow=None
     negative_case=os.environ.get("SMARTDISH_E_ARCH_NEGATIVE_L2")
     if negative_case is not None:
@@ -352,13 +355,11 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             if c_proc is not None:require(c_proc.poll() is None,"E_OWNER_C_EXIT_DURING_MISSION")
             timed("runtime_step",runtime.step)
             if witness.active:
-                timed("motion_gate",lambda:motion_gate("E_MOVING_SENSOR_OR_GRAPH"))
+                old=timed("motion_gate",lambda:motion_gate("E_MOVING_SENSOR_OR_GRAPH"))
                 timed("witness_sample",witness.sample)
                 if negative_case is not None:
-                    now=time.monotonic();old=dict(graph=graph_snapshot(),graph_ok=graph(),
-                        scan_age_s=now-state["times"].get("scan",0),odom_age_s=now-state["times"].get("odom",0),
-                        existing_motion_gate_and_witness_returned=True)
-                    decision=arch_shadow.additive_tick(runtime.nav.active,runtime.motion["max_m"] if runtime.motion else 0.,old)
+                    old["existing_motion_gate_and_witness_returned"]=True
+                    decision=timed("arch_additive_tick",lambda:arch_shadow.additive_tick(runtime.nav.active,runtime.motion["max_m"] if runtime.motion else 0.,old))
                     if decision is not None and decision["fault"] is not None:
                         reason="ARCH_ADDITIVE_REQUIRED_SAFETY_OBSERVER_FAULT"
                         first_fault(out,reason,dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"],
