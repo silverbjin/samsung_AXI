@@ -1944,7 +1944,7 @@
     "release": "HOLD"
   },
   "ci_agent_bridge": {
-    "status": "CANDIDATE_PROBE_REQUESTED",
+    "status": "EVENT_ROUTE_AND_STATIC_PATCH_GATE_PASS_PROVIDER_CREDENTIAL_HOLD",
     "original_connector": "404_ACTION_NOT_FOUND_BEFORE_INVOCATION",
     "provider": "OPENAI_CODEX_GITHUB_ACTION",
     "provider_pin": "306c6a196a99dcc6582530c396a19d2672d5e9ec",
@@ -1953,6 +1953,22 @@
     "enable_variable": "SMARTDISH_CI_AGENT_ENABLED",
     "write_scope": "ISOLATED_CHECKOUT_STATIC_CANDIDATE_ARTIFACT_ONLY",
     "main": "HOLD",
-    "active_physical_run_unchanged": 46430062898
+    "active_physical_run_unchanged": 46430062898,
+    "probe": {
+      "source_sha": "9dd91a1891d48bdfe803885c560830227807e80d",
+      "run_id": 46431486572,
+      "attempt": 1,
+      "gate_job": 141892139950,
+      "admission_job": 141892225357,
+      "gate_tests": 7,
+      "expected_red": true,
+      "admission": "BLOCKED_SECRET_NOT_CONFIGURED",
+      "agent": "SKIPPED",
+      "validate": "SKIPPED",
+      "artifact_id": 15382664989,
+      "zip_sha256": "b47fe6b90b7caaee86b9c01f1d9c9ed43e7293c4dc9d6aefd737730f6f7e9b0d",
+      "zip_verified": true
+    },
+    "next": "One-time repository secret SMARTDISH_CODEX_API_KEY and variable SMARTDISH_CI_AGENT_ENABLED=1, then rerun all jobs of probe Run46431486572. Confirm actual Codex structured patch and fresh checkout PROBE_PATCH_PASS. Candidate static artifacts only; no automatic publish or repeat full mission."
   }
 }
