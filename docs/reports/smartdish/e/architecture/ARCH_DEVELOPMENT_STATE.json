@@ -7,12 +7,12 @@
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
-  "ARCH_G03": "APT_POLICY_7_PASS_ACTUAL_OFF_IN_PROGRESS",
-  "ARCH_G04": "CONDITIONAL_AFTER_G03_STRICT_QA",
+  "ARCH_G03": "ACTUAL_OFF_B_QA_PASS_SHADOW_REGISTRATION_RED_HOLD",
+  "ARCH_G04": "SKIPPED_G03_SHADOW_RED",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Read Run46430062898 actual-off and independent-qa terminal results, then conditional G04 and completion receipt. If RED, download exact artifacts and diagnose first fault; do not rerun a successful physical mission. Apt policy 7/7 PASS and downstream actual started on completion. Original G03 infra RED preserved. External AI event connector unavailable; no polling schedule. Main/Owner HOLD.",
+  "next": "Verify Copilot free probe exact run and actual response before enabling broader repair workflow. Analyze original G03 shadow registration RED offline before rerunning any physical mission. No paid API, no main or Owner.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1867,6 +1867,35 @@
         "dependency",
         "dpkg"
       ]
+    },
+    {
+      "source_sha": "447e5995046f7d9c8de25cee938aadd58861f7aa",
+      "run_id": 46430062898,
+      "actual_job": 141887191578,
+      "qa_job": 141894136566,
+      "status": "FAIL",
+      "scope": "G03_ACTUAL_OFF_SUCCESS_B_PHYSICAL_QA_PASS_SHADOW_REGISTRATION_FAIL",
+      "first_fault": "ARCH_REGISTRATION_NO_ORIGINAL_PAIR",
+      "leg": "TO_HOME",
+      "actual_mission": "PASS",
+      "b_independent": "PASS",
+      "raw_observation": "PASS",
+      "shadow": "FAIL",
+      "g04": "SKIPPED",
+      "tar_sha256": "0bf0e7435eac7899e6d09ebfa802722c2cb0d341c0573d4e9e3c3f31e5138d01",
+      "internal_files": 126,
+      "artifacts": [
+        {
+          "id": 15385685346,
+          "digest": "603eeb4e088dffa3cb4ef4d2ec9edfc2a4d1b2414722afb632c661fe35ff5d5b",
+          "zip_verified": false
+        },
+        {
+          "id": 15385745420,
+          "digest": "9b8eaaefdc13570c19785f0478df3f6ce48a3c1c6775d8bc4d67e20b9b07b1ae",
+          "zip_verified": true
+        }
+      ]
     }
   ],
   "historical_config_diff": {
@@ -1932,21 +1961,10 @@
       "G06 Owner"
     ]
   },
-  "active_run": {
-    "run_id": 46430062898,
-    "source_sha": "447e5995046f7d9c8de25cee938aadd58861f7aa",
-    "attempt": 1,
-    "status": "in_progress",
-    "scope": "G03_OFF_THEN_G04_SYNTHETIC_ON_CONDITIONAL",
-    "off_job": 141887191578,
-    "apt_policy_job": 141887130038,
-    "automatic_downstream": "G04_IF_G03_ACTUAL_AND_QA_SUCCESS",
-    "release": "HOLD"
-  },
   "ci_agent_bridge": {
-    "status": "EVENT_ROUTE_AND_STATIC_PATCH_GATE_PASS_PROVIDER_CREDENTIAL_HOLD",
+    "status": "COPILOT_FREE_PROBE_REQUESTED",
     "original_connector": "404_ACTION_NOT_FOUND_BEFORE_INVOCATION",
-    "provider": "OPENAI_CODEX_GITHUB_ACTION",
+    "provider": "GITHUB_COPILOT_CLI_FREE",
     "provider_pin": "306c6a196a99dcc6582530c396a19d2672d5e9ec",
     "trigger": "TRUSTED_FEATURE_BRANCH_JOB_COMPLETION",
     "admission_secret": "SMARTDISH_CODEX_API_KEY",
@@ -1969,6 +1987,27 @@
       "zip_sha256": "b47fe6b90b7caaee86b9c01f1d9c9ed43e7293c4dc9d6aefd737730f6f7e9b0d",
       "zip_verified": true
     },
-    "next": "One-time repository secret SMARTDISH_CODEX_API_KEY and variable SMARTDISH_CI_AGENT_ENABLED=1, then rerun all jobs of probe Run46431486572. Confirm actual Codex structured patch and fresh checkout PROBE_PATCH_PASS. Candidate static artifacts only; no automatic publish or repeat full mission."
+    "next": "One-time repository secret SMARTDISH_CODEX_API_KEY and variable SMARTDISH_CI_AGENT_ENABLED=1, then rerun all jobs of probe Run46431486572. Confirm actual Codex structured patch and fresh checkout PROBE_PATCH_PASS. Candidate static artifacts only; no automatic publish or repeat full mission.",
+    "owner_confirmed_free_and_no_paid_overage": true,
+    "paid_provider_enabled": false,
+    "credential": "ephemeral_GITHUB_TOKEN",
+    "credit_limit_kind": "SOFT_30_ACCOUNT_PAID_OVERAGE_DISABLED",
+    "max_invocations_per_attempt": 1,
+    "actual_retry_admission": "FIRST_ATTEMPT_ONLY",
+    "previous_codex_probe": {
+      "source_sha": "9dd91a1891d48bdfe803885c560830227807e80d",
+      "run_id": 46431486572,
+      "attempt": 1,
+      "gate_job": 141892139950,
+      "admission_job": 141892225357,
+      "gate_tests": 7,
+      "expected_red": true,
+      "admission": "BLOCKED_SECRET_NOT_CONFIGURED",
+      "agent": "SKIPPED",
+      "validate": "SKIPPED",
+      "artifact_id": 15382664989,
+      "zip_sha256": "b47fe6b90b7caaee86b9c01f1d9c9ed43e7293c4dc9d6aefd737730f6f7e9b0d",
+      "zip_verified": true
+    }
   }
 }

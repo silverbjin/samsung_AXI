@@ -7,6 +7,7 @@ on:
 permissions:
   contents: read
   actions: read
+  copilot-requests: write
 jobs:
   gate-test:
     runs-on: ubuntu-24.04
@@ -32,5 +33,3 @@ jobs:
     with:
       mode: probe
       failed_stage: PROBE
-    secrets:
-      SMARTDISH_CODEX_API_KEY: ${{ secrets.SMARTDISH_CODEX_API_KEY }}

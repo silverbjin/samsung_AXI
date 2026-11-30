@@ -1,5 +1,7 @@
 {
-  "scope": "EVENT_BRIDGE_PROBE_ONLY_NO_GAZEBO",
+  "scope": "EVENT_BRIDGE_FREE_PROVIDER_PROBE_ONLY_NO_GAZEBO",
   "requested": "2026-11-30",
-  "source_base": "8240a25015f6888ff3eb09108b3ba217d44d51ad"
+  "source_base": "0ed1ffa28f34a7f79588576471ce7d6057119e32",
+  "provider": "GITHUB_COPILOT_CLI_FREE",
+  "owner_confirmed_no_paid_overage": true
 }

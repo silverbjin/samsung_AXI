@@ -6,6 +6,8 @@ on:
       - 'docs/reports/smartdish/e/architecture/ARCH_G03_OFF_RUN_REQUEST.json'
 permissions:
   contents: read
+  actions: read
+  copilot-requests: write
 jobs:
   apt-policy:
     runs-on: ubuntu-24.04
@@ -235,5 +237,3 @@ jobs:
     with:
       mode: actual
       failed_stage: ${{ needs.completion.outputs.failed_stage }}
-    secrets:
-      SMARTDISH_CODEX_API_KEY: ${{ secrets.SMARTDISH_CODEX_API_KEY }}
