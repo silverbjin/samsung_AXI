@@ -8,11 +8,11 @@
   "ARCH_G01": "DESIGN_CANDIDATE",
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
   "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
-  "ARCH_G04": "AMCL_L0_DDS_GREEN_G03_INHERIT_GREEN_ACTUAL_ON_RETRY_IN_PROGRESS",
-  "ARCH_G05": "NOT_RUN",
+  "ARCH_G04": "PASS_ACTUAL_SYNTHETIC_ON_STRICT_B_RAW_SHADOW_COMMON_MODE",
+  "ARCH_G05": "EVIDENCE_AGGREGATION_AND_LEGACY_SMOKE_REQUESTED_OWNER_OFF_ENTRY_HOLD",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect active Run46450821263 actual-on terminal and original archive; inspect actual AMCL startup receipt, unchanged READY requirements, actual inference/mission, strict B/raw/shadow/mode parity. No duplicate dispatch. G03 inherited OFF PASS, original shadow RED retained. If actual RED, diagnose first fault before rerun. No paid API or main/Owner.",
+  "next": "G05: aggregate original OFF and ON archives/QA source provenance; legacy 99 tracked input files unchanged from PR44, but latest broad legacy run cancelled and APT acquisition changed, so run targeted original no-goal smoke only. Owner release runner currently has no explicit OFF mode; implement separate owner-only OFF admission and strict QA before G05 release freeze. No Owner execution command or main merge yet. AMCL no-motion fallback not exercised in G04 actual GREEN; preserve prior actual RED and L1 transport proof.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2095,6 +2095,38 @@
           "gate_json_sha256": "0d30487a2305126ff50ebe465d5d27c1d28fcc2fbfc729a31b6a6f0f25f2dffa"
         }
       ]
+    },
+    {
+      "source_sha": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+      "run_id": 46450821263,
+      "attempt": 1,
+      "job_id": 141961252902,
+      "qa_job_id": 141976889707,
+      "status": "PASS",
+      "scope": "G04_ACTUAL_CI_SYNTHETIC_ON_STRICT_B_RAW_SHADOW_AND_COMMON_MODE",
+      "artifacts": [
+        {
+          "id": 15395662556,
+          "zip_sha256": "47413b6cc36ea9be1f59ad71686cb06e86a6a36551cd3617f478e0c8df7d0f23",
+          "tar_sha256": "f5af6809deeacf7df81333bd632df1d006ecbfdc2abe60ceef4a3870978ad30f",
+          "internal_files": 144,
+          "verified": true
+        },
+        {
+          "id": 15395024580,
+          "zip_sha256": "c3afbea4685dfb9ed986a99f1271c906f6a408957d17ef2dc0a59c5d788b94d3",
+          "verified": true,
+          "mode_gate_sha256": "4bded7ebe9838eecf57427a41b4a9fc3ab15249ffd658550fe55e3947afee370",
+          "b_sha256": "46ab7d294bc0efb492af64a7fd7873e0000f41a813de21763c347eabe2d8f8d5",
+          "raw_sha256": "e77f113c2e7379d96fcbf22027b30608f6fd0b52c696d4dbc58220222275f969",
+          "shadow_sha256": "bc0f642869a8337c0e3e3f86177fa87eb0742031c77c47a5c471635dc356b141"
+        },
+        {
+          "id": 15396681637,
+          "zip_sha256": "5ea3be12f1deeba51661c09c55701ee7f2caaf4a0623262feb21bc949c3bc0a2",
+          "verified": true
+        }
+      ]
     }
   ],
   "historical_config_diff": {
@@ -2102,7 +2134,7 @@
     "files": 5,
     "raw_archives_verified": true,
     "observed": "Workspace paths, run/stack IDs, dependent content hashes; generated launch source text changes only workspace paths",
-    "new_product_mode_comparison": "NOT_RUN"
+    "new_product_mode_comparison": "G03_G04_COMMON_MODE_REGRESSION_PASS"
   },
   "g02_04_result": {
     "source_sha": "50bed6be70f91d415d18b497f854d18f27488aef",
@@ -2276,17 +2308,77 @@
     "original_actual_mission": "PASS",
     "original_b": "PASS"
   },
-  "active_run": {
+  "g04_final": {
     "source_sha": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
     "run_id": 46450821263,
     "attempt": 1,
-    "status": "in_progress",
-    "scope": "G04_ACTUAL_SYNTHETIC_ON_AFTER_AMCL_STARTUP_FIX",
-    "apt_policy_job": 141960555294,
-    "startup_amcl_job": 141960555790,
-    "g03_gate_job": 141960871482,
-    "actual_on_job": 141961252902,
-    "actual_on_status": "in_progress",
-    "release": "HOLD"
+    "actual_job": 141961252902,
+    "qa_job": 141976889707,
+    "completion_job": 141977600277,
+    "verdict": "E_SINGLE_WORLD_CI_SYNTHETIC_L2_PASS",
+    "b_verdict": "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS",
+    "raw_verdict": "OBSERVATION_INTEGRITY_PASS",
+    "shadow_verdict": "NOMINAL_SHADOW_COMPARISON_PASS",
+    "pair_verdict": "G03_G04_COMMON_MODE_REGRESSION_PASS",
+    "actual_artifact": {
+      "id": 15395662556,
+      "zip_sha256": "47413b6cc36ea9be1f59ad71686cb06e86a6a36551cd3617f478e0c8df7d0f23",
+      "tar_sha256": "f5af6809deeacf7df81333bd632df1d006ecbfdc2abe60ceef4a3870978ad30f",
+      "internal_files": 144,
+      "verified": true
+    },
+    "qa_artifact": {
+      "id": 15395024580,
+      "zip_sha256": "c3afbea4685dfb9ed986a99f1271c906f6a408957d17ef2dc0a59c5d788b94d3",
+      "verified": true,
+      "mode_gate_sha256": "4bded7ebe9838eecf57427a41b4a9fc3ab15249ffd658550fe55e3947afee370",
+      "b_sha256": "46ab7d294bc0efb492af64a7fd7873e0000f41a813de21763c347eabe2d8f8d5",
+      "raw_sha256": "e77f113c2e7379d96fcbf22027b30608f6fd0b52c696d4dbc58220222275f969",
+      "shadow_sha256": "bc0f642869a8337c0e3e3f86177fa87eb0742031c77c47a5c471635dc356b141"
+    },
+    "continuation_artifact": {
+      "id": 15396681637,
+      "zip_sha256": "5ea3be12f1deeba51661c09c55701ee7f2caaf4a0623262feb21bc949c3bc0a2",
+      "verified": true
+    },
+    "raw_dds_rows": 488818,
+    "safety_history_rows": 8466,
+    "heartbeat_count": 3721,
+    "goals": 3,
+    "raw_stop_s": [
+      1.31670783,
+      1.313590021,
+      1.310522927
+    ],
+    "transfer_ids": [
+      159,
+      164,
+      169
+    ],
+    "transfer_s": [
+      13.82412222,
+      10.168203432
+    ],
+    "clearance_m": [
+      0.29712541119835145,
+      0.39290196592815513,
+      0.36587180227082605
+    ],
+    "model_scope": "CI_ACTUAL_SYNTHETIC_MODEL_L2_ONLY",
+    "private_model_loaded": false,
+    "checkpoint_sha256": "8d9b0eb4933a6c7f186c192e0612a02974dce3f7aeca7b90e33821151e5cbd79",
+    "rgb_sha256": "903ad35861e82e45c8ae63ba42ad4242f8566266f3f9cdb59a062f75cc633c92",
+    "inference_count": 1,
+    "staff_test_approval_count": 1,
+    "nominal_handoff_legs": [
+      "TO_RETURN",
+      "TO_HOME"
+    ],
+    "amcl_update_calls": 0,
+    "amcl_recovery_actual_trigger": "NOT_EXERCISED",
+    "lifecycle_ack": 3,
+    "clean_exit": true,
+    "safety_equivalence": "NOT_PROVEN",
+    "owner": "NOT_RUN"
   }
 }

@@ -1,0 +1,8 @@
+{
+  "scope": "G05_CORE_AGGREGATE_AND_LEGACY_NO_GOAL_ONLY",
+  "functional_pin": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+  "off_run": 46430062898,
+  "on_run": 46450821263,
+  "legacy_baseline": "cc66b66a16ffc8020498d973ebe31a5c4ca439e0",
+  "owner": false
+}
