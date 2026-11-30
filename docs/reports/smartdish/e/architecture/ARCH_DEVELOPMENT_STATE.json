@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_06_UNDISPATCHED_FAILURE_CLOSURE_IMPLEMENTED_FOCUSED_PENDING",
+  "ARCH_G02": "G02_05_06_UNDISPATCHED_FAILURE_CLOSURE_L0_DDS_PASS_ACTUAL_NEGATIVE_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check explicit undispatched failure closure L0 and actual child DDS contact-before-dispatch withdrawal (plus legacy child regressions). Then actual scoped Gazebo negative/failure closure, full physical hazard equivalence before G02-06.",
+  "next": "Actual scoped Gazebo pre-send failure closure and remaining actual physical hazard equivalence; preserve original A guard and exact UUID/stop proofs. No G03 until G02 complete.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1422,6 +1422,58 @@
       "cleanup_exit": 0,
       "velocity_commands_published": 0,
       "safety_equivalence": "NOT_PROVEN"
+    },
+    {
+      "source_sha": "5093c59928f6d7ed28e16ed88ea3e7e9c4797d37",
+      "run_id": 46414478137,
+      "job_id": 141833548619,
+      "status": "PASS",
+      "scope": "PARENT_11_L0_AND_IPC_REGRESSION",
+      "artifact": {
+        "id": 15374649753,
+        "digest": "2e9bad523b954772ba9cd3a5bb37cf73b514aa0f66dcce32896ae37d45c98c81"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "5093c59928f6d7ed28e16ed88ea3e7e9c4797d37",
+      "run_id": 46414478200,
+      "job_id": 141833548731,
+      "status": "PASS",
+      "scope": "ACTUAL_PREACCEPT_CHILD_DDS_4_CASES_NOT_GAZEBO",
+      "artifact": {
+        "id": 15375453988,
+        "digest": "29662f25387c9356b01e2f30d7484fc99ee9766407e038e5618a7cbefd4a9cd7"
+      },
+      "archive_verified": true,
+      "internal_files": 71,
+      "undispatched_contact_withdrawal": {
+        "first_child_fault": "CONTACT_OBSERVATION",
+        "health_seq": 48,
+        "first_child_fault_ns": 765069483885,
+        "first_parent_fault_ns": 765071887940,
+        "withdraw_ns": 765272982984,
+        "prepared_receipts": 13,
+        "accepted_heartbeats": 0,
+        "dispatches": 0,
+        "child_exit": 0,
+        "parent_phase": "IDLE",
+        "child_phase": "IDLE",
+        "first_fault_preserved": true
+      }
+    },
+    {
+      "source_sha": "5093c59928f6d7ed28e16ed88ea3e7e9c4797d37",
+      "run_id": 46414478231,
+      "job_id": 141833549139,
+      "status": "PASS",
+      "scope": "LEGACY_ACTUAL_CHILD_DDS_3_CASES",
+      "artifact": {
+        "id": 15375319236,
+        "digest": "0664f68299f139f53deb9a4a0975de23a21f463f851b8a6092d52c9553ef5176"
+      },
+      "archive_verified": true,
+      "internal_files": 50
     }
   ],
   "historical_config_diff": {
