@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_02_ACTUAL_DDS_15_PASS_LIVE_SAFETY_SHADOW_BINDING_PENDING",
+  "ARCH_G02": "G02_05_03_PROCESS_IDENTITY_SHADOW_IMPLEMENTED_FOCUSED_CI_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "G02-05-03 integrate existing TF shadow process with independent sensor/CM inputs, nonblocking actual accepted/terminal/stop identity, explicit process heartbeat/health and real Gazebo shadow comparison. Keep existing live guards.",
+  "next": "Check actual focused IPC L0 and recorder regression; add independent live safety receipt review and explicit actual Gazebo run only after focused green. Existing guard unchanged; no G03.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",

@@ -3,12 +3,14 @@ The existing live guard stays in charge. Any shadow fault invalidates only this
 diagnostic evidence; independent review checks it separately.
 """
 import json
+import hashlib
 import os
 from pathlib import Path
 import signal
 import subprocess
 import sys
 import time
+from smartdish_e_arch_identity_channel import pair,send,HeartbeatReceiver,MAX_EVENTS
 
 COLLECTION=("request","status","nav_goal","nav_result","dish_transfer_request",
     "dish_transfer_result","capture_request","capture_result","ai_check_request",
@@ -37,30 +39,56 @@ def manifest(sources):
     return rows
 
 class SessionShadow:
-    def __init__(self,root,source,run,sources):
+    def __init__(self,root,source,run,sources,*,geometry=None,safety=False):
         self.root=Path(root).resolve()
         self.source=source;self.run=run;self.sources=sources
         self.children={};self.errors=[];self.started_ns=None
+        self.geometry=geometry;self.safety=safety;self.socket=None;self.health=None;self.nav_events=[]
     def start(self):
         self.started_ns=time.monotonic_ns()
         try:
             self.root.mkdir(parents=True,exist_ok=False)
             config=self.root/"manifest.json"
             config.write_text(json.dumps(manifest(self.sources),indent=2)+"\n")
-            def spawn(name,script,args):
+            def spawn(name,script,args,pass_fds=()):
                 log=(self.root/(name+".log")).open("x")
                 try:
                     p=subprocess.Popen([sys.executable,"-u",str(Path(__file__).with_name(script)),*args],
-                        stdout=log,stderr=subprocess.STDOUT)
+                        stdout=log,stderr=subprocess.STDOUT,pass_fds=pass_fds)
                 except BaseException:
                     log.close()
                     raise
                 self.children[name]=(p,log)
             spawn("recorder","smartdish_e_arch_recorder_node.py",["--manifest",str(config),
                 "--out",str(self.root/"raw"),"--source-sha",self.source,"--run-id",self.run,"--gzip"])
-            spawn("tf","smartdish_e_arch_tf_probe_node.py",["--out",str(self.root/"tf"),"--history",
-                *[v for name in DISHES for v in ("--dish",name)]])
+            if self.safety:
+                gp=self.root.parent/"static/geometry.json";cp=self.root.parent/"static/contact_sources.json"
+                if json.loads(gp.read_text())!=self.geometry or json.loads(cp.read_text())!=self.sources:
+                    raise ValueError("ARCH_SAFETY_STATIC_SOURCE_DRIFT")
+                cfg=self.root/"safety_config.json"
+                cfg.write_text(json.dumps(dict(source_sha=self.source,run_id=self.run,
+                    geometry_path=str(gp),geometry_sha256=hashlib.sha256(gp.read_bytes()).hexdigest(),
+                    contact_sources_path=str(cp),contact_sources_sha256=hashlib.sha256(cp.read_bytes()).hexdigest()),indent=2)+"\n")
+                self.socket,child=pair()
+                try:
+                    spawn("tf","smartdish_e_arch_safety_process.py",["--tf-out",str(self.root/"tf"),
+                        "--safety-out",str(self.root/"safety"),"--config",str(cfg),"--identity-fd",str(child.fileno())],(child.fileno(),))
+                finally:child.close()
+                self.health=HeartbeatReceiver(self.socket,self.root,self.source,self.run)
+            else:
+                spawn("tf","smartdish_e_arch_tf_probe_node.py",["--out",str(self.root/"tf"),"--history",
+                    *[v for name in DISHES for v in ("--dish",name)]])
         except Exception as exc:self.errors.append("START:"+repr(exc))
+    def nav_event(self,kind,body,at,extra,ids=None):
+        if not self.safety:return
+        try:
+            if self.socket is None or len(self.nav_events)>=MAX_EVENTS:raise RuntimeError("ARCH_CHANNEL_NOT_READY_OR_CAPACITY")
+            row=dict(source_sha=self.source,run_id=self.run,seq=len(self.nav_events)+1,kind=kind,
+                steady_ns=round(at*1e9),request_id=body["request_id"],leg=body["leg"],goal_uuid=body["goal_uuid"],**extra)
+            if kind=="accepted":row["loaded_ids"]=list(ids or [])
+            self.nav_events.append(row)
+            send(self.socket,row)
+        except Exception as exc:self.errors.append("NAV_EVENT:"+repr(exc))
     def close(self):
         rows={}
         for name,(p,log) in self.children.items():
@@ -78,6 +106,15 @@ class SessionShadow:
                 row["exit"]=p.returncode
             except Exception as exc:self.errors.append(name+":WAIT:"+repr(exc))
             finally:log.close()
+        if self.health is not None:
+            try:
+                h=self.health.close()
+                if not h["stopped"] or h["error"]:self.errors.append("HEALTH_READER:"+str(h))
+            except Exception as exc:self.errors.append("HEALTH_CLOSE:"+repr(exc))
+        if self.socket is not None:self.socket.close()
+        if self.safety:
+            try:(self.root/"identity_sent.json").write_text(json.dumps(self.nav_events,indent=2)+"\n")
+            except Exception as exc:self.errors.append("IDENTITY_RECEIPT:"+repr(exc))
         receipt=dict(scope="REAL_PRODUCT_SHADOW_ONLY_EXISTING_GUARD_UNCHANGED",
             source_sha=self.source,run_id=self.run,started_ns=self.started_ns,
             closed_ns=time.monotonic_ns(),children=rows,errors=self.errors,

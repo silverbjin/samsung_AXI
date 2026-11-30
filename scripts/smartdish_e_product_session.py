@@ -221,7 +221,8 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         if os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1":
             require(owner is None and ci_fixture is not None,"ARCH_SHADOW_CI_SCOPE")
             from smartdish_e_arch_session_shadow import SessionShadow
-            arch_shadow=SessionShadow(out/"architecture_shadow",e["source_sha"],str(e["run_id"]),sources)
+            arch_shadow=SessionShadow(out/"architecture_shadow",e["source_sha"],str(e["run_id"]),sources,
+                geometry=g,safety=os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1")
             arch_shadow.start()
         phase("D_NODE_BEGIN")
         d=make_recovery_node(owner_ai_requested=True,nav_timeout_s=NAV_WALL_TIMEOUT_S,require_ui_threshold_receipt=(owner is None or fixture),threshold_audit_dir=out if owner is None or fixture else None)
@@ -316,6 +317,8 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             m["legs"].append(row);pose_diag.identity.update(request_id=req["request_id"],leg=req["leg"],goal_uuid=None);witness.begin("e-product_"+req["leg"],ids)
         def nav_event(kind,body,at,extra):
             trace.nav(kind,body,at,extra)
+            if arch_shadow is not None:
+                arch_shadow.nav_event(kind,body,at,extra,m["legs"][-1].get("loaded_entity_ids"))
             if kind=="accepted":
                 m["accepted"].append(dict(body,steady_s=at));pose_diag.identity["goal_uuid"]=body["goal_uuid"]
             if kind=="terminal":m["legs"][-1]["terminal_steady_s"]=at

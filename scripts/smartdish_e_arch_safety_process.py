@@ -1,0 +1,77 @@
+"""Actual Product Session read-only safety shadow process (CI opt-in only)."""
+import argparse,hashlib,json,os,signal,socket,time
+from pathlib import Path
+from smartdish_e_arch_identity_channel import IdentityInbox,MAX_PACKET,send
+from smartdish_e_arch_safety_writer import SafetyWriter
+
+def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def main():
+    p=argparse.ArgumentParser()
+    for k in ("tf-out","safety-out","config"):p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--identity-fd",type=int,required=True);a=p.parse_args()
+    if os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("CI")!="true" or os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")!="1" or os.environ.get("WSL_DISTRO_NAME"):
+        raise RuntimeError("ARCH_LIVE_SAFETY_CI_SCOPE")
+    c=json.loads(a.config.read_text());source=c["source_sha"];run=c["run_id"]
+    if source!=os.environ["GITHUB_SHA"] or run!=os.environ["GITHUB_RUN_ID"] or digest(c["geometry_path"])!=c["geometry_sha256"] or digest(c["contact_sources_path"])!=c["contact_sources_sha256"]:
+        raise RuntimeError("ARCH_SAFETY_CONFIG_ID")
+    geom=json.loads(Path(c["geometry_path"]).read_text());sources=json.loads(Path(c["contact_sources_path"]).read_text())
+    import rclpy
+    from rclpy.signals import SignalHandlerOptions
+    from smartdish_e_arch_safety_inputs import LiveSafetyInputs
+    sock=socket.socket(fileno=a.identity_fd);sock.setblocking(False)
+    stop=False
+    def on_signal(*_):
+        nonlocal stop
+        stop=True
+    signal.signal(signal.SIGINT,on_signal);signal.signal(signal.SIGTERM,on_signal)
+    writer=SafetyWriter(a.tf_out,a.safety_out)
+    rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
+    node=rclpy.create_node("smartdish_e_arch_safety_shadow")
+    observer=LiveSafetyInputs(node,geom,sources,source,run)
+    inbox=IdentityInbox(source,run,observer.bind,observer.close_goal)
+    sent=0;lost=0;last=0.;last_beat=0.;last_id=None
+    def drain():
+        for _ in range(16):
+            try:b=sock.recv(MAX_PACKET+1)
+            except BlockingIOError:break
+            if not b or len(b)>MAX_PACKET:
+                inbox.fault=inbox.fault or "ARCH_CHANNEL_PACKET_SIZE";continue
+            try:row=json.loads(b)
+            except (ValueError,UnicodeError):
+                inbox.fault=inbox.fault or "ARCH_CHANNEL_JSON";continue
+            inbox.receive(row,time.monotonic_ns())
+    try:
+        (a.tf_out/"ready.json").write_text(json.dumps(dict(scope="SHADOW",robot="waffle_pi",safety_inputs=True)))
+        while not stop:
+            drain()
+            rclpy.spin_once(node,timeout_sec=.02)
+            now=time.monotonic()
+            if now-last<.05:continue
+            row=observer.snapshot();last=now
+            row["identity_channel_fault"]=inbox.fault
+            r=row["registration_candidate"];faults=list(row["verdict"]["faults_or_missing"])
+            if r and r["status"]=="RECENT_ORIGINAL_TF_PENDING" and row["verdict"]["checks"]["ACTUAL_MOVING_REGISTRATION"]["status"]=="MISSING":
+                faults=[x for x in faults if x!="ACTUAL_MOVING_REGISTRATION"]
+            if inbox.fault:faults.append("ARCH_SAFETY_IDENTITY_CHANNEL")
+            if r and r["status"] not in ("EXACT_CURRENT","RECENT_ORIGINAL_TF_PENDING"):faults.append("ARCH_REGISTRATION_CANDIDATE_UNPROVEN")
+            row["candidate_faults"]=faults
+            row["candidate_scope"]="SHADOW_COMPARISON_ONLY_NOT_MOTION_AUTHORIZATION"
+            writer.offer(row)
+            if row["identity"] is not None and (now-last_beat>=.1 or row["identity"]!=last_id):
+                h=dict(source_sha=source,run_id=run,identity=row["identity"],health_seq=row["health_seq"],
+                    steady_ns=round(row["steady_s"]*1e9),candidate_faults=faults,
+                    registration_status=r["status"] if r else None,writer_dropped=writer.dropped,
+                    writer_error=writer.error,motion_authorization="NONE")
+                try:send(sock,h);sent+=1
+                except (OSError,ValueError,RuntimeError):lost+=1
+                last_beat=now;last_id=row["identity"]
+        drain()
+    finally:
+        r=writer.close()
+        (a.safety_out/"identity_events.json").write_text(json.dumps(inbox.receipt(),indent=2)+"\n")
+        (a.safety_out/"heartbeat_sent.json").write_text(json.dumps(dict(source_sha=source,run_id=run,
+            sent=sent,lost=lost,motion_authorization="NONE"),indent=2)+"\n")
+        (a.safety_out/"cm_lease.json").write_text(json.dumps(list(observer.cm_rows),indent=2)+"\n")
+        node.destroy_node();rclpy.shutdown();sock.close()
+    return 0 if r["complete"] and not inbox.fault and inbox.active is None and lost==0 else 1
+if __name__=="__main__":raise SystemExit(main())
