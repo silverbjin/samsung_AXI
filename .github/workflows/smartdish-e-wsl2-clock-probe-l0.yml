@@ -1,0 +1,21 @@
+name: SmartDish E read-only WSL2 clock probe L0
+on:
+  push:
+    branches: [integration/smartdish-product-recovery]
+    paths:
+      - 'scripts/smartdish_e_wsl2_clock_probe.py'
+      - '.github/workflows/smartdish-e-wsl2-clock-probe-l0.yml'
+permissions:
+  contents: read
+jobs:
+  clock-probe-l0:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and test actual read-only Linux kernel query
+        run: |
+          set -Eeuo pipefail
+          sha256sum scripts/smartdish_e_wsl2_clock_probe.py
+          python3 -m py_compile scripts/smartdish_e_wsl2_clock_probe.py
+          python3 scripts/smartdish_e_wsl2_clock_probe.py --self-test
