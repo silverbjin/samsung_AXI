@@ -1,0 +1,94 @@
+"""CI additive request observation boundary. A executor owns all state.
+The reader only enqueues immutable original receipts. No ROS control API.
+"""
+from copy import deepcopy
+from queue import Queue,Empty,Full
+import time
+from smartdish_e_arch_preaccept import PreparedGate,request_key
+from smartdish_e_arch_preaccept_channel import CHANNEL
+from smartdish_e_arch_identity_channel import MAX_EVENTS
+class PreacceptParent:
+    def __init__(self,source,run,send,*,clock=time.monotonic_ns,capacity=64):
+        self.source=source;self.run=run;self.send=send;self.clock=clock
+        self.gate=PreparedGate(source,run);self.queue=Queue(maxsize=capacity)
+        self.overflow=False;self.events=[];self.dispatches=[];self.handoffs=[]
+        self.closed={};self.received=0;self.trailing=0;self.last_received_seq=0
+    def offer(self,receipt):
+        try:self.queue.put_nowait(receipt)
+        except Full:self.overflow=True
+    def emit(self,kind,now,**extra):
+        if len(self.events)>=MAX_EVENTS:return self.gate.fail("PREPARE_PARENT_EVENT_CAPACITY",now)
+        v=dict(channel=CHANNEL,seq=len(self.events)+1,kind=kind,steady_ns=now,
+            request=deepcopy(self.gate.request),loaded_ids=deepcopy(self.gate.ids),**extra)
+        self.events.append(v)
+        try:self.send(v)
+        except (OSError,ValueError,RuntimeError):return self.gate.fail("PREPARE_PARENT_SEND_LOST",now)
+        return True
+    def begin(self,request,ids):
+        now=self.clock()
+        q=dict(source_sha=self.source,run_id=self.run,request_id=request["request_id"],leg=request["leg"],loaded_ids=list(ids))
+        if self.gate.phase=="PREPARED":
+            if request_key(q)!=self.gate.request or q["loaded_ids"]!=self.gate.ids:return self.gate.fail("PREPARE_PARENT_REQUEST_CHANGED",now)
+            return self.gate.fault is None
+        return self.gate.prepare(q,now) and self.emit("prepare",now)
+    def poll(self):
+        if self.overflow:self.gate.fail("PREPARE_PARENT_QUEUE_OVERFLOW",self.clock())
+        for _ in range(self.queue.maxsize):
+            try:r=self.queue.get_nowait()
+            except Empty:break
+            now=self.clock();self.received+=1
+            try:
+                h=r["row"];at=r["received_ns"];seq=h["health_seq"];t=h["steady_ns"]
+                if (h["channel"]!=CHANNEL or type(seq) is not int or seq<=self.last_received_seq
+                    or type(t) is not int or type(at) is not int or not 0<=t<=at<=now
+                    or h["motion_authorization"]!="NONE" or h["existing_live_guard"]!="UNCHANGED"):
+                    raise ValueError("PREPARE_PARENT_PACKET")
+                self.last_received_seq=seq
+                k=request_key(h["request"]);key=(k["request_id"],k["leg"])
+                if (k["source_sha"],k["run_id"])!=(self.source,self.run):raise ValueError("PREPARE_PARENT_SOURCE")
+                if self.gate.phase in ("PREPARED","DISPATCHED") and k==self.gate.request:
+                    self.gate.observe(h,at,now)
+                elif self.gate.phase=="ACCEPTED" and k==self.gate.request and h["loaded_ids"]==self.gate.ids:
+                    # A packet emitted before the child sees accepted may
+                    # arrive after parent acceptance. Never renew admission.
+                    self.trailing+=1
+                    if h["faults"]!=[]:self.gate.fail("PREPARE_PARENT_TRAILING_FAULT",now)
+                elif key in self.closed and k==self.closed[key]["request"] and h["loaded_ids"]==self.closed[key]["loaded_ids"] and t<=self.closed[key]["steady_ns"]:
+                    self.trailing+=1
+                    if h["faults"]!=[]:self.gate.fail("PREPARE_PARENT_CLOSED_FAULT",now)
+                else:raise ValueError("PREPARE_PARENT_UNEXPECTED_RECEIPT")
+            except (KeyError,TypeError,ValueError):self.gate.fail("PREPARE_PARENT_PACKET",now)
+        return self.gate.decision(self.clock())
+    def dispatch(self):
+        self.poll();now=self.clock()
+        if not self.gate.dispatched(now):return False
+        chosen=deepcopy(self.gate.last)
+        self.dispatches.append(dict(request=deepcopy(self.gate.request),selected=chosen,dispatch_ns=now,send_return_ns=None))
+        return self.emit("dispatched",now,receipt_health_seq=chosen["health_seq"])
+    def sent(self):
+        now=self.clock();row=self.dispatches[-1];row["send_return_ns"]=now
+        if now>row["selected"]["valid_until_ns"]:return self.gate.fail("PREPARE_PARENT_SEND_RETURN_EXPIRED",now)
+        return True
+    def nav_event(self,row):
+        self.poll();now=self.clock();kind=row["kind"]
+        if kind=="accepted":
+            ok=self.gate.accepted(row,now)
+            self.handoffs.append(dict(event=deepcopy(row),processed_ns=now,ok=ok,decision=self.gate.decision(now)))
+            return ok
+        if kind=="stop_verified":
+            if self.gate.request is not None:
+                key=(self.gate.request["request_id"],self.gate.request["leg"])
+                self.closed[key]=dict(request=deepcopy(self.gate.request),loaded_ids=deepcopy(self.gate.ids),steady_ns=now)
+            return self.gate.close(row,now)
+        return True
+    def withdraw(self):
+        if self.gate.phase!="PREPARED":return False
+        now=self.clock();key=(self.gate.request["request_id"],self.gate.request["leg"])
+        self.closed[key]=dict(request=deepcopy(self.gate.request),loaded_ids=deepcopy(self.gate.ids),steady_ns=now)
+        ok=self.emit("withdraw",now)
+        self.gate.used.add(key);self.gate.phase="IDLE";self.gate.request=None;self.gate.ids=None;self.gate.last=None
+        return ok
+    def receipt(self):
+        return dict(scope="CI_ADDITIVE_PREACCEPT_NOT_MOTION_AUTHORITY",decision=self.poll(),events=self.events,
+            dispatches=self.dispatches,handoffs=self.handoffs,received=self.received,trailing=self.trailing,
+            overflow=self.overflow,motion_authorization="NONE",existing_live_guard="UNCHANGED")

@@ -12,7 +12,9 @@ def main():
     p.add_argument("--identity-fd",type=int,required=True);p.add_argument("--preaccept-shadow",action="store_true");a=p.parse_args()
     if os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("CI")!="true" or os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")!="1" or os.environ.get("WSL_DISTRO_NAME"):
         raise RuntimeError("ARCH_LIVE_SAFETY_CI_SCOPE")
-    if a.preaccept_shadow and (os.environ.get("SMARTDISH_E_ARCH_PREACCEPT_CHILD_FIXTURE")!="1" or not Path("/.dockerenv").is_file() or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST" or os.environ.get("ROS_DOMAIN_ID") not in ("210","211")):
+    if a.preaccept_shadow and (not Path("/.dockerenv").is_file() or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST" or not (
+        (os.environ.get("SMARTDISH_E_ARCH_PREACCEPT_CHILD_FIXTURE")=="1" and os.environ.get("ROS_DOMAIN_ID") in ("210","211"))
+        or (os.environ.get("SMARTDISH_E_ARCH_PREACCEPT_L2")=="1" and os.environ.get("ROS_DOMAIN_ID")=="195"))):
         raise RuntimeError("ARCH_PREACCEPT_CHILD_CI_SCOPE")
     c=json.loads(a.config.read_text());source=c["source_sha"];run=c["run_id"]
     if source!=os.environ["GITHUB_SHA"] or run!=os.environ["GITHUB_RUN_ID"] or digest(c["geometry_path"])!=c["geometry_sha256"] or digest(c["contact_sources_path"])!=c["contact_sources_sha256"]:

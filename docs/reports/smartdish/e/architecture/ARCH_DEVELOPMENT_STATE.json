@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_DDS_ACTION_AND_CHILD_PREACCEPT_EXACT_RECEIPT_PASS_PRODUCT_PARENT_WIRING_PENDING",
+  "ARCH_G02": "G02_05_05_PRODUCT_PARENT_ADDITIVE_CI_WIRING_IMPLEMENTED_FOCUSED_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "G02-05-05 actual Product Session parent boundary: demultiplex prepared receipts and UUID heartbeat in receiver, bounded queue, request prepare/dispatch/withdraw with exact selected receipt seq, actual UUID handoff, old guard retained. Verify isolated fixture then actual Gazebo preaccept scope. Physical hazard equivalence and G02-06 evidence isolation remain. No G03 or Owner until gates complete.",
+  "next": "Check parent bounded queue, actual socket demux, existing A regression, child DDS regression. Then actual scoped Gazebo preaccept proof; no main or Owner.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",

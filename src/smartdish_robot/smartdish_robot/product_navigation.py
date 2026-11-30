@@ -59,6 +59,7 @@ class NavigationBoundary:
         self.active=None;self.locked=False;self.last_receipt=None
         self.used=set();self.used_uuids=set()
         self.evidence_hook=None
+        self.before_send=None # optional E additive admission, default unchanged
 
     def evidence(self,kind,a,at,**extra):
         if self.evidence_hook is not None:
@@ -71,7 +72,9 @@ class NavigationBoundary:
         require(self.preflight() is True and self.client.server_is_ready(),"NAV_NOT_READY")
         self.used.add(key);self.last_receipt=None
         try:
-            future=self.client.send_goal_async(self.build_goal(d["destination_id"]))
+            goal=self.build_goal(d["destination_id"])
+            if self.before_send is not None:require(self.before_send(d) is True,"NAV_ADDITIVE_PRE_SEND_REJECTED")
+            future=self.client.send_goal_async(goal)
         except Exception:
             self.locked=True;raise
         self.active=Active(d,future,self.clock()+self.timeout)

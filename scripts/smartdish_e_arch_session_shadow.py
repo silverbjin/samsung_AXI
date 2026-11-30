@@ -13,6 +13,7 @@ import time
 from smartdish_e_arch_identity_channel import pair,send,HeartbeatReceiver,MAX_EVENTS
 from smartdish_e_arch_resource_probe import ResourceProbe
 from smartdish_e_arch_online_health import OnlineHealth
+from smartdish_e_arch_preaccept_parent import PreacceptParent
 
 COLLECTION=("request","status","nav_goal","nav_result","dish_transfer_request",
     "dish_transfer_result","capture_request","capture_result","ai_check_request",
@@ -41,13 +42,14 @@ def manifest(sources):
     return rows
 
 class SessionShadow:
-    def __init__(self,root,source,run,sources,*,geometry=None,safety=False,negative_case=None):
+    def __init__(self,root,source,run,sources,*,geometry=None,safety=False,negative_case=None,preaccept=False):
         self.root=Path(root).resolve()
         self.source=source;self.run=run;self.sources=sources
         self.children={};self.errors=[];self.started_ns=None
         self.geometry=geometry;self.safety=safety;self.socket=None;self.health=None;self.nav_events=[];self.resource=None
         self.negative_case=negative_case
-        self.online=OnlineHealth(source,run) if negative_case=="child_loss" else None
+        self.online=OnlineHealth(source,run) if negative_case=="child_loss" or preaccept else None
+        self.preaccept=PreacceptParent(source,run,lambda row:send(self.socket,row)) if preaccept else None
     def start(self):
         self.started_ns=time.monotonic_ns()
         try:
@@ -76,9 +78,9 @@ class SessionShadow:
                 self.socket,child=pair()
                 try:
                     spawn("tf","smartdish_e_arch_safety_process.py",["--tf-out",str(self.root/"tf"),
-                        "--safety-out",str(self.root/"safety"),"--config",str(cfg),"--identity-fd",str(child.fileno())],(child.fileno(),))
+                        "--safety-out",str(self.root/"safety"),"--config",str(cfg),"--identity-fd",str(child.fileno())]+(["--preaccept-shadow"] if self.preaccept else []),(child.fileno(),))
                 finally:child.close()
-                self.health=HeartbeatReceiver(self.socket,self.root,self.source,self.run,offer=self.online.offer if self.online else None)
+                self.health=HeartbeatReceiver(self.socket,self.root,self.source,self.run,offer=self.online.offer if self.online else None,prepare_offer=self.preaccept.offer if self.preaccept else None)
                 self.resource=ResourceProbe(self.root,self.source,self.run)
             else:
                 spawn("tf","smartdish_e_arch_tf_probe_node.py",["--out",str(self.root/"tf"),"--history",
@@ -92,6 +94,7 @@ class SessionShadow:
                 steady_ns=round(at*1e9),request_id=body["request_id"],leg=body["leg"],goal_uuid=body["goal_uuid"],**extra)
             if kind=="accepted":row["loaded_ids"]=list(ids or [])
             self.nav_events.append(row)
+            if self.preaccept is not None:self.preaccept.nav_event(row)
             if self.online is not None:self.online.event(row)
             send(self.socket,row)
         except Exception as exc:
@@ -137,6 +140,9 @@ class SessionShadow:
                 h=self.health.close()
                 if not h["stopped"] or h["error"]:self.errors.append("HEALTH_READER:"+str(h))
             except Exception as exc:self.errors.append("HEALTH_CLOSE:"+repr(exc))
+        if self.preaccept is not None:
+            try:(self.root/"preaccept_parent.json").write_text(json.dumps(self.preaccept.receipt(),indent=2)+"\n")
+            except Exception as exc:self.errors.append("PREACCEPT_CLOSE:"+repr(exc))
         if self.socket is not None:self.socket.close()
         if self.online is not None:
             try:(self.root/"online_health.json").write_text(json.dumps(self.online.receipt(),indent=2)+"\n")

@@ -88,14 +88,17 @@ def heartbeat_state(row,source,run,expected,now_ns,previous_seq=0):
 
 class HeartbeatReceiver:
     """Independent reader/writer thread; never blocks the A executor."""
-    def __init__(self,sock,root,source,run,*,offer=None):
-        self.sock=sock;self.root=Path(root);self.source=source;self.run=run;self.offer=offer
+    def __init__(self,sock,root,source,run,*,offer=None,prepare_offer=None):
+        self.sock=sock;self.root=Path(root);self.source=source;self.run=run;self.offer=offer;self.prepare_offer=prepare_offer;self.prepare_count=0
         self.done=threading.Event();self.error=None;self.count=0;self.last_seq=0
         self.thread=threading.Thread(target=self.work,daemon=True)
         self.thread.start()
     def work(self):
         try:
-            with (self.root/"health_received.jsonl").open("x",buffering=65536) as f:
+            from contextlib import ExitStack
+            with ExitStack() as stack:
+                f=stack.enter_context((self.root/"health_received.jsonl").open("x",buffering=65536))
+                pf=stack.enter_context((self.root/"prepare_received.jsonl").open("x",buffering=65536)) if self.prepare_offer is not None else None
                 while True:
                     ready,_,_=select.select([self.sock],[],[],.05)
                     if not ready:
@@ -108,7 +111,13 @@ class HeartbeatReceiver:
                         raise RuntimeError("ARCH_HEALTH_EMPTY_PACKET")
                     received=time.monotonic_ns()
                     if len(b)>MAX_PACKET:raise ValueError("ARCH_HEALTH_PACKET_SIZE")
-                    row=json.loads(b);ident=identity(row["identity"])
+                    row=json.loads(b)
+                    if pf is not None and row.get("channel")=="ARCH_PREACCEPT_V1":
+                        receipt=dict(row=row,received_ns=received)
+                        self.prepare_offer(receipt);self.prepare_count+=1
+                        pf.write(json.dumps(receipt,allow_nan=False,separators=(",",":"))+"\n")
+                        continue
+                    ident=identity(row["identity"])
                     status=heartbeat_state(row,self.source,self.run,ident,received,self.last_seq)
                     self.last_seq=row["health_seq"];self.count+=1
                     receipt=dict(row=row,received_ns=received,status=status)
@@ -118,7 +127,7 @@ class HeartbeatReceiver:
     def close(self):
         self.done.set();self.thread.join(3.)
         r=dict(scope="SHADOW_HEALTH_RECEIPTS",source_sha=self.source,run_id=self.run,
-            count=self.count,last_seq=self.last_seq,error=self.error,
+            count=self.count,last_seq=self.last_seq,error=self.error,prepare_count=self.prepare_count,
             stopped=not self.thread.is_alive(),motion_authorization="NONE")
         (self.root/"health_receipt.json").write_text(json.dumps(r,indent=2)+"\n")
         return r

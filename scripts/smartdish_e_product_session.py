@@ -221,6 +221,14 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         return dict(graph=g,graph_ok=True,scan_age_s=scan_age,odom_age_s=odom_age,observed_ns=round(now*1e9))
     arch_shadow=None
     negative_case=os.environ.get("SMARTDISH_E_ARCH_NEGATIVE_L2")
+    preaccept=os.environ.get("SMARTDISH_E_ARCH_PREACCEPT_L2")=="1"
+    if preaccept:
+        require(negative_case is None and owner is None and ci_fixture is not None
+            and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("CI")=="true" and Path("/.dockerenv").is_file()
+            and not os.environ.get("WSL_DISTRO_NAME") and os.environ.get("ROS_DOMAIN_ID")=="195"
+            and os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST"
+            and os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1" and os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",
+            "ARCH_PREACCEPT_L2_CI_SCOPE")
     if negative_case is not None:
         require(negative_case=="child_loss" and owner is None and ci_fixture is not None
             and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("CI")=="true" and Path("/.dockerenv").is_file()
@@ -233,7 +241,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             require(owner is None and ci_fixture is not None,"ARCH_SHADOW_CI_SCOPE")
             from smartdish_e_arch_session_shadow import SessionShadow
             arch_shadow=SessionShadow(out/"architecture_shadow",e["source_sha"],str(e["run_id"]),sources,
-                geometry=g,safety=os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",negative_case=negative_case)
+                geometry=g,safety=os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",negative_case=negative_case,preaccept=preaccept)
             arch_shadow.start()
         phase("D_NODE_BEGIN")
         d=make_recovery_node(owner_ai_requested=True,nav_timeout_s=NAV_WALL_TIMEOUT_S,require_ui_threshold_receipt=(owner is None or fixture),threshold_audit_dir=out if owner is None or fixture else None)
@@ -253,8 +261,14 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             c=make_ci_c(out);require(c.core.predictor is not None and c.core.model_version==MODEL,"C_DOUBLE_NOT_READY")
         phase("A_RUNTIME_BEGIN")
         def goal_gate():
-            return (graph() and cm_lease.send_ready() and time.monotonic()-state["times"].get("odom",0)<=.3 and
+            old=(graph() and cm_lease.send_ready() and time.monotonic()-state["times"].get("odom",0)<=.3 and
                     time.monotonic()-state["times"].get("scan",0)<=.8)
+            if not old or not preaccept:return old
+            p=arch_shadow.preaccept;req=runtime.deferred_goal.request
+            if req is not None:
+                ids=list(runtime.transfer.loaded_ids) if req["leg"]=="TO_RETURN" else []
+                if not p.begin(req,ids):return False
+            return p.poll()["ready_shadow"]
         def authorize(req):
             def check():
                 logic=d.logic
@@ -266,6 +280,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             cm_active=cm_active,physical=phys,shared_clock=clock,
             goal_ready_wait_s=GOAL_READY_WAIT_S,goal_gate=goal_gate,goal_authorize=authorize)
         e["goal_ready_wait_s"]=GOAL_READY_WAIT_S
+        if preaccept:runtime.nav.before_send=lambda req:arch_shadow.preaccept.dispatch()
         runtime.nav.timeout=float(NAV_WALL_TIMEOUT_S)
         runtime.nav.wait_arrival_within_stop_deadline=True
         e["nav_wall_timeout_s"]={"A":runtime.nav.timeout,"D":d.logic.nav_timeout_s}
@@ -326,6 +341,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             # Record a moving phase only after the real ActionClient send call succeeds.
             original_start(req);e["navigate_to_pose_goals_sent"]+=1
             m["legs"].append(row);pose_diag.identity.update(request_id=req["request_id"],leg=req["leg"],goal_uuid=None);witness.begin("e-product_"+req["leg"],ids)
+            if preaccept:arch_shadow.preaccept.sent()
         def nav_event(kind,body,at,extra):
             trace.nav(kind,body,at,extra)
             if arch_shadow is not None:
@@ -353,6 +369,13 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         while time.monotonic()<deadline:
             require(all(w.error is None for w in workers),"E_CHILD_EXECUTOR_ERROR:"+str([w.error for w in workers]))
             if c_proc is not None:require(c_proc.poll() is None,"E_OWNER_C_EXIT_DURING_MISSION")
+            if preaccept:
+                p=arch_shadow.preaccept;dpre=p.poll();dh=arch_shadow.online.poll()
+                if p.gate.phase=="PREPARED" and runtime.deferred_goal.request is None:p.withdraw()
+                if dpre["fault"] or dh["fault"] or arch_shadow.health.error:
+                    reason="ARCH_PREACCEPT_ADDITIVE_OBSERVATION_FAULT"
+                    first_fault(out,reason,dict(source_sha=e["source_sha"],run_id=e["run_id"],preaccept=dpre,health=dh))
+                    raise RuntimeError(reason)
             timed("runtime_step",runtime.step)
             if witness.active:
                 old=timed("motion_gate",lambda:motion_gate("E_MOVING_SENSOR_OR_GRAPH"))
