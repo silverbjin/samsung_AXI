@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "RECORDER_L0_L1_PASS_SAFETY_SHADOW_L0_PASS_TF_INPUT_SYNTHETIC_DDS_L1_PASS_LIVE_INTEGRATION_NOT_RUN",
+  "ARCH_G02": "G02_04_LIVE_SHADOW_CONNECTION_IMPLEMENTED_CI_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Integrate read-only shadow into current product session; demonstrate actual latest pose and required TF/safety equivalence under physical mission, record fault isolation before moving historical joins out of control; no guard bypass. Then product AI OFF L2 before ON.",
+  "next": "Check actual ARCH G02 live shadow workflow and independent QA artifacts; debug first failure, then G02-05 safety equivalence. Existing guard remains unchanged; no G03 yet.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",

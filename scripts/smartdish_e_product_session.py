@@ -216,7 +216,13 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 clock_ns=clock[-1] if clock else None,phase=witness.phase if witness is not None else None,
                 recent_executor_timing=list(loop_timing),current_executor_stage=dict(loop_current)))
             raise RuntimeError(reason)
+    arch_shadow=None
     try:
+        if os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1":
+            require(owner is None and ci_fixture is not None,"ARCH_SHADOW_CI_SCOPE")
+            from smartdish_e_arch_session_shadow import SessionShadow
+            arch_shadow=SessionShadow(out/"architecture_shadow",e["source_sha"],str(e["run_id"]),sources)
+            arch_shadow.start()
         phase("D_NODE_BEGIN")
         d=make_recovery_node(owner_ai_requested=True,nav_timeout_s=NAV_WALL_TIMEOUT_S,require_ui_threshold_receipt=(owner is None or fixture),threshold_audit_dir=out if owner is None or fixture else None)
         if fixture:d.logic.model_version=FIXTURE_VERSION # explicit test-only identity, not product admission
@@ -421,6 +427,9 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 except Exception as err:m["d_failure_observation_error"]=repr(err);break
         raise
     finally:
+        # Shadow receipts never grant motion or replace the existing first fault.
+        if arch_shadow is not None:
+            m["architecture_shadow"]=arch_shadow.close()
         faulthandler.cancel_dump_traceback_later()
         if not stacks.closed:stacks.close()
         if ui and ui.poll() is None:

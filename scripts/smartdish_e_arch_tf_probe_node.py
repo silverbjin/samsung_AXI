@@ -14,6 +14,8 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--out",required=True)
     p.add_argument("--robot",default="waffle_pi")
+    p.add_argument("--dish",action="append",default=[])
+    p.add_argument("--history",action="store_true")
     p.add_argument("--probe-ns",type=int,action="append",default=[])
     a=p.parse_args()
     out=Path(a.out)
@@ -27,7 +29,9 @@ def main():
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     node=rclpy.create_node("smartdish_e_arch_tf_input_shadow")
     try:
-        collector=LatestPoseTf(node,[a.robot])
+        collector=LatestPoseTf(node,[a.robot,*a.dish])
+        history=(out/"history.jsonl").open("x") if a.history else None
+        last_history=0.
         (out/"ready.json").write_text(json.dumps(dict(scope="SHADOW",robot=a.robot)))
         last=0.
         while not stop:
@@ -39,7 +43,11 @@ def main():
                 tmp.write_text(json.dumps(row,sort_keys=True,allow_nan=False))
                 os.replace(tmp,out/"snapshot.json")
                 last=now
+                if history is not None and now-last_history>=.1:
+                    history.write(json.dumps(row,sort_keys=True,allow_nan=False)+"\n")
+                    last_history=now
     finally:
+        if "history" in locals() and history is not None:history.close()
         node.destroy_node()
         rclpy.shutdown()
     return 0
