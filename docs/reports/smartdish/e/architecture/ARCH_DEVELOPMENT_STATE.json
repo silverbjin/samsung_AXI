@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_04_PASS_G02_05_01_REGISTRATION_CANDIDATE_IMPLEMENTED_CI_PENDING",
+  "ARCH_G02": "G02_04_PASS_G02_05_01_ACTUAL_ARCHIVE_SHADOW_PASS_LIVE_INPUTS_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check G02-05-01 registration focused L0 and actual archive replay CI. Analyze any first failure without weakening age/gap. Then independent DDS scan/odom/clock/contact and CM lease input shadow plus health/identity and negative tests. Existing live guard unchanged.",
+  "next": "G02-05-02 implement independent actual DDS safety sensor acquisition, sticky input errors, read-only CM lifecycle lease and graph, explicit identity and actual DDS negative fixtures. G02-05 live physical equivalence remains NOT_PROVEN.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -183,6 +183,26 @@
       "raw_local_dropped": 0,
       "raw_sha256": "a0c740bbbddfcc902f095b8bf1a17e1a0990a291ba52449aef98648524cde6d9",
       "archive_verified": true
+    },
+    {
+      "source_sha": "0e09569effa55ec4181f5861ac98d87cdb4b4b20",
+      "run_id": 46372689100,
+      "job_id": 141692969028,
+      "status": "PASS",
+      "l0": "8_REGISTRATION_PLUS_8_EXISTING_SAFETY",
+      "archive_replay": "ACTUAL_ARCHIVE_GEOMETRY_REGISTRATION_SHADOW_PASS",
+      "artifact": {
+        "id": 15354888038,
+        "digest": "a48242ae928ded5de11e75ca09d4bd7d8887566bbedc535cb328ec67d2d5c2b2"
+      },
+      "archive_verified": true,
+      "original_physical_run": 46369996646,
+      "actual_sample_count": 3055,
+      "exact_current": 2927,
+      "tf_pending_recent_original": 128,
+      "maximum_pair_age_s": 0.3822218350001094,
+      "maximum_pair_sim_lag_ns": 150000000,
+      "safety_equivalence": "NOT_PROVEN"
     }
   ],
   "historical_config_diff": {
