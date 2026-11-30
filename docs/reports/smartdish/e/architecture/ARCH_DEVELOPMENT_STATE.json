@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check actual OFF DDS/Tk/recorder fixture. G02-07 focused L0 5 and existing D FSM 23 passed at e9920196. Shadow L0/L1 passed. No Gazebo/full mission. Complete targeted DDS mode boundary and impact, then G03 actual common OFF candidate after G02 exit.",
+  "next": "Verify actual OFF DDS fixture Run46425187127 and historical ON strict QA original archive replay. No new Gazebo mission. Both results needed for G02-07 mode boundary; retain old guard and separate remaining actual runtime config/physical qualification in G03/G04.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
