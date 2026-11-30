@@ -5,6 +5,7 @@ owns these subscriptions. Failure is sticky; no claim of safety equivalence.
 """
 import base64
 import hashlib
+import gzip
 import json
 import os
 from pathlib import Path
@@ -37,7 +38,7 @@ class RawBuffer:
 
 
 class RawRecorder:
-    def __init__(self, out, source_sha, run_id, capacity=4096):
+    def __init__(self, out, source_sha, run_id, capacity=4096, *, compressed=False):
         if len(source_sha) != 40 or any(c not in "0123456789abcdef" for c in source_sha):
             raise ValueError("ARCH_SOURCE_PIN")
         if not run_id:
@@ -46,6 +47,8 @@ class RawRecorder:
         self.out.mkdir(parents=True, exist_ok=False)
         self.source_sha, self.run_id = source_sha, run_id
         self.buffer = RawBuffer(capacity)
+        self.raw_file = 'raw_dds.jsonl.gz' if compressed else 'raw_dds.jsonl'
+        self.compressed = compressed
         self.done = threading.Event()
         self.writer_error = None
         self.written = 0
@@ -59,19 +62,24 @@ class RawRecorder:
 
     def _write(self):
         try:
-            with (self.out / "raw_dds.jsonl").open("xb") as f:
-                while not self.done.is_set() or not self.buffer.queue.empty():
-                    try:
-                        seq, topic, typ, payload, received = self.buffer.queue.get(timeout=.05)
-                    except Empty:
-                        continue
-                    row = dict(seq=seq, topic=topic, ros_type=typ, receive_steady_ns=received,
-                               cdr_base64=base64.b64encode(payload).decode("ascii"),
-                               cdr_sha256=hashlib.sha256(payload).hexdigest())
-                    raw = (json.dumps(row, sort_keys=True, allow_nan=False) + "\n").encode()
-                    f.write(raw)
-                    self.digest.update(raw)
-                    self.written += 1
+            with (self.out / self.raw_file).open("xb") as f:
+                stream = gzip.GzipFile(fileobj=f, mode="wb", compresslevel=1, mtime=0) if self.compressed else f
+                try:
+                    while not self.done.is_set() or not self.buffer.queue.empty():
+                        try:
+                            seq, topic, typ, payload, received = self.buffer.queue.get(timeout=.05)
+                        except Empty:
+                            continue
+                        row = dict(seq=seq, topic=topic, ros_type=typ, receive_steady_ns=received,
+                                   cdr_base64=base64.b64encode(payload).decode("ascii"),
+                                   cdr_sha256=hashlib.sha256(payload).hexdigest())
+                        raw = (json.dumps(row, sort_keys=True, allow_nan=False) + "\n").encode()
+                        stream.write(raw)
+                        self.digest.update(raw)
+                        self.written += 1
+                finally:
+                    if self.compressed:
+                        stream.close()
                 f.flush()
                 os.fsync(f.fileno())
         except Exception as exc:
@@ -92,6 +100,7 @@ class RawRecorder:
                        capacity=self.buffer.capacity, writer_stopped=stopped,
                        writer_error=self.writer_error if stopped else "ARCH_WRITER_TIMEOUT",
                        raw_sha256=self.digest.hexdigest() if stopped else None,
+                       raw_file=self.raw_file, raw_compression='gzip' if self.compressed else 'none',
                        recorder_integrity="COMPLETE" if complete else "INCOMPLETE",
                        release_status="HOLD_INDEPENDENT_QA_REQUIRED")
         tmp = self.out / "receipt.tmp"

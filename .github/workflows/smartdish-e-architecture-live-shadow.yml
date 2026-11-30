@@ -3,9 +3,7 @@ on:
   push:
     branches: [feat/smartdish-e-architecture-refactor]
     paths:
-      - 'scripts/smartdish_e_arch_*.py'
-      - 'scripts/smartdish_e_product_session.py'
-      - '.github/workflows/smartdish-e-architecture-live-shadow.yml'
+      - 'docs/reports/smartdish/e/architecture/ARCH_G02_LIVE_RUN_REQUEST.json'
   workflow_dispatch:
 permissions:
   contents: read

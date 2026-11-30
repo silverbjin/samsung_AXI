@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_04_LIVE_SHADOW_CONNECTION_IMPLEMENTED_CI_PENDING",
+  "ARCH_G02": "G02_04_RED_FIX_FOCUSED_CI_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Await run 46367038402 actual and independent QA. Known review predicate concern: event-only contact subscriptions can legitimately have zero callbacks (historical c000/c025 only), do not equate silence with clearance. Use same archive for focused QA correction if confirmed. Then G02-05 only after successful observation boundary.",
+  "next": "Verify actual focused DDS intended-D discovery and gzip recorder L0/L1. Then one new physical diagnostic using explicit run marker. Never claim request discovery was root cause without new evidence. G02-05 pending.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -106,8 +106,15 @@
       "run_id": 46367038402,
       "job_id": 141675013537,
       "scope": "G02_04_ACTUAL_PRODUCT_SHADOW_DIAGNOSTIC",
-      "status": "IN_PROGRESS_AT_CHECKPOINT",
-      "independent_qa": "PENDING"
+      "status": "FAIL",
+      "independent_qa": "FAIL_E_TAR_LIMIT",
+      "first_fault": "E_PRODUCT_SESSION_TIMEOUT_NO_REQUEST_DELIVERED",
+      "artifact": {
+        "id": 15353462071,
+        "digest": "39b669f60e4677b73a43216eb86d757dfdc44bcdf0720a39bcb5e69ddb3ce6a9"
+      },
+      "archive_verified": true,
+      "goal_count": 0
     },
     {
       "source_sha": "e6ef3e746b09c38207e12fb59ffce4588958e18e",

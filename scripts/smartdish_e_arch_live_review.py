@@ -1,8 +1,8 @@
 """Independent shadow evidence review after existing B QA; no ROS control imports."""
-import argparse,base64,hashlib,json,tempfile
+import argparse,base64,gzip,hashlib,json,tempfile
 from collections import Counter
 from pathlib import Path
-from smartdish_e_product_qa_adapter import intake
+from smartdish_e_arch_session_shadow import manifest as expected_manifest
 
 def need(ok,reason):
     if not ok:raise ValueError(reason)
@@ -17,8 +17,12 @@ def review(root,source,run):
     need(rec["recorder_integrity"]=="COMPLETE" and rec["dropped"]==0,"ARCH_LIVE_RECORDER_LOSS")
     topics={x["topic"]:x for x in manifest}
     need(len(topics)==len(manifest),"ARCH_LIVE_MANIFEST")
+    sources=js(root/"session/static/contact_sources.json")
+    need(manifest==expected_manifest(sources),"ARCH_LIVE_MANIFEST_SOURCE_DRIFT")
+    need(js(p/"raw/ready.json")["topics"]==sorted(topics),"ARCH_LIVE_SUBSCRIPTION_COVERAGE")
+    need(rec.get("raw_file")=="raw_dds.jsonl.gz" and rec.get("raw_compression")=="gzip","ARCH_LIVE_RAW_FORMAT")
     counts=Counter();h=hashlib.sha256();last=0
-    with (p/"raw/raw_dds.jsonl").open("rb") as f:
+    with gzip.open(p/"raw/raw_dds.jsonl.gz","rb") as f:
         for i,line in enumerate(f,1):
             h.update(line);row=json.loads(line);topic=row["topic"]
             need(row["seq"]==i and row["receive_steady_ns"]>=last and topic in topics and row["ros_type"]==topics[topic]["type"],"ARCH_LIVE_RAW_SEQUENCE")
@@ -27,6 +31,11 @@ def review(root,source,run):
     need(h.hexdigest()==rec["raw_sha256"] and sum(counts.values())==rec["received"]==rec["written"],"ARCH_LIVE_RAW_HASH")
     missing=sorted(k for k,v in topics.items() if v["required"] and not counts[k])
     need(not missing,"ARCH_LIVE_REQUIRED_TOPICS:"+str(missing))
+    # Event-only contacts may legitimately be silent. Positive existing witness
+    # observations still require independent capture; B remains the physical oracle.
+    witness=js(root/"session/moving_progress.json")["witness"]
+    positive=[k for k,v in witness["contact_counts"].items() if v>0]
+    need(set(positive)<=set(sources) and all(counts[k]>0 for k in positive),"ARCH_LIVE_POSITIVE_CONTACT_MISSING")
     samples=0;exact=0;pose_counts=Counter();missing_edges=Counter()
     with (p/"tf/history.jsonl").open() as f:
         for line in f:
@@ -44,6 +53,7 @@ def review(root,source,run):
         missing_edges=dict(missing_edges),pose_counts=dict(pose_counts),motion_authorization="NONE",
         existing_live_guard="UNCHANGED",safety_equivalence="NOT_PROVEN",result="OBSERVATION_INTEGRITY_PASS")
 def main():
+    from smartdish_e_product_qa_adapter import intake
     a=argparse.ArgumentParser()
     for k in ("tar","sidecar","out","source-sha","run-id"):a.add_argument("--"+k,required=True)
     p=a.parse_args()

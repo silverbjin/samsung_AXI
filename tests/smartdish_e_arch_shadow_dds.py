@@ -1,6 +1,7 @@
 """L1 actual Jazzy DDS, separate process, exact TF edge stamp and CDR audit."""
 import base64
 import hashlib
+import gzip
 import json
 import os
 from pathlib import Path
@@ -20,9 +21,10 @@ out.mkdir(parents=True, exist_ok=False)
 manifest = out / "manifest.json"
 manifest.write_text(json.dumps([dict(topic="/tf", type="tf2_msgs/msg/TFMessage", qos="reliable")]))
 run = out / "recorder"
+compressed = "--gzip" in sys.argv[2:]
 pin = os.environ["GITHUB_SHA"]
 proc = subprocess.Popen([sys.executable, str(root/"scripts/smartdish_e_arch_recorder_node.py"),
-    "--manifest", str(manifest), "--out", str(run), "--source-sha", pin, "--run-id", "arch-dds-fixture"])
+    "--manifest", str(manifest), "--out", str(run), "--source-sha", pin, "--run-id", "arch-dds-fixture", *(["--gzip"] if compressed else [])])
 rclpy.init()
 node = rclpy.create_node("arch_fixture_tf_publisher")
 pub = node.create_publisher(TFMessage, "/tf", QoSProfile(depth=10, reliability=ReliabilityPolicy.RELIABLE))
@@ -65,7 +67,7 @@ finally:
         raise
 assert rc == 0, ("ARCH_RECORDER_EXIT", rc)
 receipt = json.loads((run/"receipt.json").read_text())
-raw = (run/"raw_dds.jsonl").read_bytes()
+raw = gzip.decompress((run/"raw_dds.jsonl.gz").read_bytes()) if compressed else (run/"raw_dds.jsonl").read_bytes()
 assert receipt["raw_sha256"] == hashlib.sha256(raw).hexdigest()
 assert receipt["source_sha"] == pin and receipt["run_id"] == "arch-dds-fixture"
 assert receipt["recorder_integrity"] == "COMPLETE" and receipt["dropped"] == 0

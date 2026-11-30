@@ -20,7 +20,7 @@ OPTIONAL={"/collection/nav_cancel_request","/collection/nav_cancel_result"}
 def manifest(sources):
     rows=[]
     def add(topic,typ,qos):
-        rows.append(dict(topic=topic,type=typ,qos=qos,required=topic not in OPTIONAL))
+        rows.append(dict(topic=topic,type=typ,qos=qos,required=topic not in OPTIONAL and topic not in sources))
     for topic,typ,qos in (
         ("/scan","sensor_msgs/msg/LaserScan","sensor"),
         ("/odom","nav_msgs/msg/Odometry","sensor"),
@@ -57,7 +57,7 @@ class SessionShadow:
                     raise
                 self.children[name]=(p,log)
             spawn("recorder","smartdish_e_arch_recorder_node.py",["--manifest",str(config),
-                "--out",str(self.root/"raw"),"--source-sha",self.source,"--run-id",self.run])
+                "--out",str(self.root/"raw"),"--source-sha",self.source,"--run-id",self.run,"--gzip"])
             spawn("tf","smartdish_e_arch_tf_probe_node.py",["--out",str(self.root/"tf"),"--history",
                 *[v for name in DISHES for v in ("--dish",name)]])
         except Exception as exc:self.errors.append("START:"+repr(exc))

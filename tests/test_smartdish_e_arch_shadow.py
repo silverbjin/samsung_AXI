@@ -1,6 +1,7 @@
 """L0 focused boundary checks; no ROS / Gazebo required."""
 import base64
 import hashlib
+import gzip
 import json
 from pathlib import Path
 import sys
@@ -58,6 +59,27 @@ class TestShadow(unittest.TestCase):
             self.assertEqual(row["receive_steady_ns"], 123)
             self.assertEqual(row["cdr_sha256"], hashlib.sha256(payload).hexdigest())
             self.assertEqual(receipt["raw_sha256"], hashlib.sha256(raw).hexdigest())
+
+    def test_gzip_preserves_logical_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)/"run"
+            rec=RawRecorder(out,"a"*40,"gzip",16,compressed=True)
+            for i in range(5):
+                self.assertTrue(rec.offer("/tf","tf2_msgs/msg/TFMessage",bytes(range(256)),i))
+            receipt=rec.close()
+            raw=gzip.decompress((out/"raw_dds.jsonl.gz").read_bytes())
+            self.assertEqual(receipt["recorder_integrity"],"COMPLETE")
+            self.assertEqual(receipt["raw_sha256"],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(receipt["raw_compression"],"gzip")
+            self.assertEqual([base64.b64decode(json.loads(l)["cdr_base64"]) for l in raw.splitlines()],[bytes(range(256))]*5)
+
+    def test_event_only_contact_manifest(self):
+        from smartdish_e_arch_session_shadow import manifest
+        rows={r["topic"]:r for r in manifest({"/contact/c000":{},"/contact/c025":{}})}
+        self.assertFalse(rows["/contact/c000"]["required"])
+        self.assertFalse(rows["/contact/c025"]["required"])
+        self.assertTrue(rows["/collection/request"]["required"])
+        self.assertTrue(rows["/scan"]["required"])
 
     def test_empty_is_incomplete(self):
         with tempfile.TemporaryDirectory() as tmp:

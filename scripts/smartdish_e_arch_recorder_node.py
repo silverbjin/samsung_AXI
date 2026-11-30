@@ -15,6 +15,7 @@ def main():
     p.add_argument("--source-sha", required=True)
     p.add_argument("--run-id", required=True)
     p.add_argument("--capacity", type=int, default=4096)
+    p.add_argument("--gzip", action="store_true")
     a = p.parse_args()
     from rclpy import init, shutdown, create_node, spin_once
     from rclpy.signals import SignalHandlerOptions
@@ -30,7 +31,7 @@ def main():
         names.add(item["topic"])
         if item["qos"] not in ("sensor", "reliable", "transient"):
             raise ValueError("ARCH_QOS")
-    recorder = RawRecorder(a.out, a.source_sha, a.run_id, a.capacity)
+    recorder = RawRecorder(a.out, a.source_sha, a.run_id, a.capacity, compressed=a.gzip)
     stop = False
     def on_signal(*_):
         nonlocal stop
