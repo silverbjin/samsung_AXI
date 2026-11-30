@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect actual scoped nominal preaccept Gazebo run and all four independent reviews; on RED isolate first fault and original evidence before retry. No safety authority switch.",
+  "next": "Inspect actual run 46403826494 on fixed c29c5867060e691ddf4c0da427327066d01c3dc6 and independent QA when completed. No duplicate physical request or safety changes. If RED, download exact original archive and identify first failure.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1039,10 +1039,24 @@
       "source_sha": "61db28f83022f6afb36b3deadd086aa186a4b16b",
       "run_id": 46393259500,
       "status": "PASS",
-      "scope": "LEGACY_NO_GOAL_SMOKE_NOT_FULL_MISSION",
+      "scope": "LEGACY_RESTAURANT_S2_MAP02_FULL_COVERAGE_NOT_PRODUCT_MISSION",
       "jobs": [
         141760775973,
         141760974404
+      ],
+      "actual_marker": "RESTAURANT_S2_MAP02_L2_FULL_COVERAGE_PASS"
+    },
+    {
+      "source_sha": "c29c5867060e691ddf4c0da427327066d01c3dc6",
+      "run_id": 46403826494,
+      "job_id": 141796861172,
+      "status": "IN_PROGRESS",
+      "scope": "ACTUAL_GAZEBO_PREACCEPT_NOMINAL_ADDITIVE_ONLY",
+      "required_reviews": [
+        "existing_B_QA",
+        "raw_DDS_integrity",
+        "accepted_safety_comparison",
+        "preaccept_original_receipt_join"
       ]
     }
   ],
