@@ -1,0 +1,57 @@
+name: SmartDish G03 nominal transition actual DDS IPC
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'tests/smartdish_e_arch_nominal_transition_dds.py'
+      - '.github/workflows/smartdish-e-architecture-g03-nominal-dds.yml'
+permissions:
+  contents: read
+jobs:
+  actual-dds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      ROS_DOMAIN_ID: '214'
+      PYTHONNOUSERSITE: '1'
+      SMARTDISH_E_ARCH_SAFETY_SHADOW: '1'
+      SMARTDISH_E_ARCH_PROCESS_FIXTURE: '1'
+      SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW: '1'
+      SMARTDISH_CI_APT_MIRROR_ORDER: us_first
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Jazzy isolated actual DDS dependencies
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p nominal
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          SMARTDISH_CI_APT_LOG_DIR=nominal/apt bash scripts/smartdish_e_ci_apt.sh python3-numpy python3-scipy python3-pil python3-yaml ros-jazzy-ros-gz-interfaces ros-jazzy-nav-msgs ros-jazzy-sensor-msgs ros-jazzy-tf2-ros ros-jazzy-tf2-msgs ros-jazzy-lifecycle-msgs
+      - name: Execute real child DDS and IPC transition
+        shell: bash
+        run: |
+          set -Eeo pipefail
+          source /opt/ros/jazzy/setup.bash
+          python3 -m py_compile tests/smartdish_e_arch_nominal_transition_dds.py
+          timeout --signal=TERM --kill-after=3s 30s python3 -u tests/smartdish_e_arch_nominal_transition_dds.py nominal_transition nominal/result 2>&1 | tee nominal/console.log
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads(Path("nominal/result/result.json").read_text())
+          assert r["result"]=="G03_NOMINAL_TRANSITION_ACTUAL_DDS_IPC_PASS" and r["source_sha"]==os.environ["GITHUB_SHA"] and r["run_id"]==os.environ["GITHUB_RUN_ID"]
+          print(r["result"])
+          PY
+      - name: Seal original evidence
+        if: always()
+        run: |
+          mkdir -p nominal
+          cd nominal
+          find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g03-nominal-dds-${{ github.run_id }}
+          path: nominal/

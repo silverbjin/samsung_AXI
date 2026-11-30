@@ -7,12 +7,12 @@
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
-  "ARCH_G03": "ACTUAL_OFF_B_QA_PASS_NOMINAL_SHADOW_HANDOFF_REPLAY_REQUESTED",
+  "ARCH_G03": "ORIGINAL_OFF_REPLAY_GREEN_ACTUAL_DDS_BOUNDARY_REQUESTED",
   "ARCH_G04": "SKIPPED_G03_SHADOW_RED",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Review focused G03 registration replay CI. Original actual OFF full archive direct ZIP/TAR and 126 internal files verified; original shadow FAIL retained. Nominal post-stop observer handoff candidate only, explicit opt-in; no new authority or physical rerun. If replay green, focused actual DDS/IPC boundary then G03 impact closure and G04.",
+  "next": "Check focused actual DDS/IPC nominal transition fixture. Original G03 full offline replay GREEN, old original FAIL retained, old guard unchanged. On DDS green, close G03 change-impact and manifest gate; G04 actual synthetic ON with same common core, no full OFF rerun absent new required gap.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1894,6 +1894,25 @@
           "id": 15385745420,
           "digest": "9b8eaaefdc13570c19785f0478df3f6ce48a3c1c6775d8bc4d67e20b9b07b1ae",
           "zip_verified": true
+        }
+      ]
+    },
+    {
+      "source_sha": "6e4726927aaf0410ed07ba14cb029d84b9d66881",
+      "run_id": 46441170721,
+      "job_id": 141926275594,
+      "status": "PASS",
+      "scope": "G03_ORIGINAL_RED_NOMINAL_TRANSITION_REPLAY_NOT_LIVE_GREEN",
+      "original_run": 46430062898,
+      "history_rows": 8489,
+      "candidate_faults": 0,
+      "original_shadow": "FAIL",
+      "tests": 17,
+      "artifacts": [
+        {
+          "id": 15387884388,
+          "digest": "694cab620b9bc59befad8548e11950a75097b92ca27fcb174a525f8362bad469",
+          "zip_verified": false
         }
       ]
     }
