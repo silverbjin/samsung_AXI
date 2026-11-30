@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "SHADOW_RECORDER_L0_L1_PASS_LATEST_SAFETY_SHADOW_L0_PENDING",
+  "ARCH_G02": "RECORDER_L0_L1_AND_LATEST_SAFETY_L0_PASS_TF_INPUT_DDS_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Latest safety shadow L0 and inventory detail review; then actual DDS acquisition and equivalence; old guard remains active",
+  "next": "Actual DDS latest raw pose/TF edge acquisition and historical/current separation; no live safety bypass",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -61,6 +61,17 @@
       "artifact": {
         "id": 15350773832,
         "digest": "d541fb931b59da1f8e672bead9075706c6ea7c781eebcf42c69d3a4d57938a4c"
+      }
+    },
+    {
+      "source_sha": "a7a8d4757c1714d9ccfaffbd5998be11feb6feaf",
+      "run_id": 46363749544,
+      "l0": "PASS_8",
+      "scope": "LATEST_SAFETY_SHADOW_FIXTURE_NOT_LIVE",
+      "inventory_detail": "PASS",
+      "artifact": {
+        "id": 15351108288,
+        "digest": "888d87a0bcb4d2fc892f7c7813be6833e5f50d05b974defa8b525f68bfdabb5e"
       }
     }
   ]

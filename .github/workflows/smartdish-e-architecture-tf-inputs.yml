@@ -1,0 +1,34 @@
+name: SmartDish E architecture actual DDS TF input shadow
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'scripts/smartdish_e_arch_tf_inputs.py'
+      - 'scripts/smartdish_e_arch_tf_probe_node.py'
+      - 'tests/smartdish_e_arch_tf_inputs_dds.py'
+      - '.github/workflows/smartdish-e-architecture-tf-inputs.yml'
+permissions:
+  contents: read
+jobs:
+  tf-input-dds:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Actual DDS current and historical TF separation
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p arch-tf
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git rev-parse HEAD > arch-tf/source_sha.txt
+          test "$(cat arch-tf/source_sha.txt)" = "$GITHUB_SHA"
+          source /opt/ros/jazzy/setup.bash
+          export ROS_DOMAIN_ID=88
+          python3 tests/smartdish_e_arch_tf_inputs_dds.py arch-tf/dds 2>&1 | tee arch-tf/test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-tf-input-dds-${{ github.run_id }}
+          path: arch-tf/
