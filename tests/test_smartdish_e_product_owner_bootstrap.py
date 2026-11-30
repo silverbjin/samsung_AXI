@@ -40,7 +40,21 @@ def test_same_length_wrong_digest_rejected(tmp_path,sample):
 
 def test_runner_reuses_exact_pins_and_does_not_train():
     script=(Path(__file__).resolve().parents[1]/"scripts/smartdish_e_product_owner_bootstrap.sh").read_text()
-    assert "OWNER_PIN=103d13be6edd99e6367eec382adc93d95a9b1a39" in script
+    assert 'OWNER_PIN="$BOOT_PIN"' in script and 'RUNTIME_PIN="$BOOT_PIN"' in script
+    assert "103d13be6edd99e6367eec382adc93d95a9b1a39" not in script
+    assert 'fetch "$BOOT_PIN" smartdish_e_product_owner_once.sh' in script
+    assert 'E_BOOTSTRAP_EXPLICIT_OWNER_RELEASE_PIN_REQUIRED' in script
     assert "C_PIN=ea0de9ce0c5b9ee1c500421b9de0feea5f68cffc" in script
     assert "--with-weights" not in script and "p2_frozen_owner" not in script
     assert "YES-E-INSTALL-DEPS" in script and "E_BOOTSTRAP_SOFTWARE_RENDERER_BLOCKED" in script
+
+@pytest.mark.parametrize("mode", ["--run","--preflight"])
+@pytest.mark.parametrize("release", ["", "b"*40])
+def test_private_pin_mismatch_rejected_before_platform(mode,release):
+    import os,subprocess
+    script=Path(__file__).resolve().parents[1]/"scripts/smartdish_e_product_owner_bootstrap.sh"
+    result=subprocess.run(["bash",str(script),mode],env={**os.environ,
+        "SMARTDISH_E_BOOTSTRAP_SHA":"a"*40,"SMARTDISH_E_OWNER_RELEASE_SHA":release},
+        capture_output=True,text=True)
+    assert result.returncode==2
+    assert "E_BOOTSTRAP_EXPLICIT_OWNER_RELEASE_PIN_REQUIRED" in result.stdout

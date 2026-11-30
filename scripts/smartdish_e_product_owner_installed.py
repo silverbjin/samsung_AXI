@@ -16,6 +16,8 @@ def main():
             spec=importlib.util.find_spec(pkg+"."+mod)
             if not spec or not spec.origin:raise RuntimeError("E_OWNER_PRODUCT_MODULE_MISSING:"+pkg+"."+mod)
             path=Path(spec.origin);source=a.root/"src"/pkg/pkg/(mod+".py")
+            if not path.resolve().is_relative_to((a.install_base/pkg).resolve()):
+                raise RuntimeError("E_OWNER_PRODUCT_MODULE_ORIGIN_DRIFT:"+pkg+"."+mod)
             result["records"].append(dict(package=pkg,module=mod,installed_path=str(path),
                 sha256=same_bytes(path,source),source_path=str(source)))
     with a.out.open("x") as f:json.dump(result,f,indent=2);f.write("\n")

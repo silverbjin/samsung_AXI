@@ -5,12 +5,16 @@ umask 077
 MODE="${1:---run}"
 [[ $# -le 1 && "$MODE" =~ ^--(prepare|preflight|run|integration-test)$ ]] || { echo E_BOOTSTRAP_BAD_MODE; exit 2; }
 BOOT_PIN="${SMARTDISH_E_BOOTSTRAP_SHA:-}"
-OWNER_PIN=103d13be6edd99e6367eec382adc93d95a9b1a39
+# A release command must explicitly authorize the exact private execution PIN.
+# Never silently dispatch a historical runner from a newer bootstrap.
+OWNER_PIN="$BOOT_PIN"
 C_PIN=ea0de9ce0c5b9ee1c500421b9de0feea5f68cffc
-RUNTIME_PIN="$OWNER_PIN"
-[[ "$MODE" != --integration-test ]] || RUNTIME_PIN="$BOOT_PIN"
+RUNTIME_PIN="$BOOT_PIN"
 RAW=https://raw.githubusercontent.com/silverbjin/samsung_AXI
 [[ "$BOOT_PIN" =~ ^[0-9a-f]{40}$ ]] || { echo E_BOOTSTRAP_IMMUTABLE_PIN_REQUIRED;exit 2; }
+if [[ "$MODE" == --run || "$MODE" == --preflight ]]; then
+  [[ "${SMARTDISH_E_OWNER_RELEASE_SHA:-}" == "$BOOT_PIN" ]] || { echo E_BOOTSTRAP_EXPLICIT_OWNER_RELEASE_PIN_REQUIRED;exit 2; }
+fi
 [[ "$EUID" != 0 && -n "${WSL_DISTRO_NAME:-}" && -z "${GITHUB_ACTIONS:-}" && "${CI:-}" != true && -t 0 ]] || { echo E_BOOTSTRAP_WSL2_USER_TTY_REQUIRED;exit 2; }
 grep -qi microsoft /proc/sys/kernel/osrelease || { echo E_BOOTSTRAP_WSL_KERNEL_REQUIRED;exit 2; }
 . /etc/os-release
@@ -140,11 +144,11 @@ fi
 stage=C_RUNTIME
 fetch "$OWNER_PIN" smartdish_e_c_runtime_guard.py
 fetch "$C_PIN" smartdish_c_v1_install_cpu_venv.sh
-if [[ "$MODE" == --integration-test ]]; then fetch "$BOOT_PIN" smartdish_e_product_owner_once.sh; else fetch "$OWNER_PIN" smartdish_e_product_owner_once.sh; fi
+fetch "$BOOT_PIN" smartdish_e_product_owner_once.sh
 check_blob() { [[ "$(git hash-object --no-filters "$TMP/$1")" == "$2" ]] || { echo "E_BOOTSTRAP_FILE_BLOB_DRIFT=$1";exit 2; }; }
 check_blob smartdish_e_c_runtime_guard.py f0e08373d887c03c7f7cd3692f39cc26e1bdd92b
 check_blob smartdish_c_v1_install_cpu_venv.sh 39f800d5bbe8844d7d4710767433517987e79ee6
-if [[ "$MODE" != --integration-test ]]; then check_blob smartdish_e_product_owner_once.sh 42a6369b0dc91f2fd1d09f1ea951546b185f14df; fi
+# Owner runner independently compares its bytes with the exact detached checkout before building.
 VENV="$HOME/.venvs/smartdish-c-v1-py312-cpu"
 if [[ -e "$VENV" || -L "$VENV" ]]; then
   # Existing incomplete or foreign venv is never repaired/replaced implicitly.
