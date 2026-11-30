@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_04_ADDITIVE_NEGATIVE_REVIEW_IMPLEMENTED_FOCUSED_PENDING",
+  "ARCH_G02": "G02_05_04_ADDITIVE_CI_FOCUSED_GREEN_ACTUAL_NEGATIVE_REQUESTED",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check online health L0/DDS regressions and negative reviewer L0. Then request one actual isolated Gazebo child-loss mission on marker; strict independent negative-only receipt required.",
+  "next": "Inspect actual isolated Gazebo child loss negative run and independent exact UUID cancellation, stop, old guard and shutdown review. No nominal pass or authority switch; subsequent pre-accept and physical hazard tests pending.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -549,6 +549,84 @@
       "contact_delivery_ns": 2310417,
       "sticky_beats_each": 7,
       "child_loss": "HEARTBEAT_EXPIRED"
+    },
+    {
+      "source_sha": "ef217043d116f8a1498a6086cb497b0c40c924aa",
+      "run_id": 46383787138,
+      "status": "PASS",
+      "scope": "ONLINE_HEALTH_5_IPC_HEALTH_RECORDER_REGRESSION",
+      "artifact": {
+        "id": 15359053271,
+        "digest": "8a0fa2b0e41575fbf56a79d85aa03afb36dfd469d22c5016e8222f02c337ef48"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "ef217043d116f8a1498a6086cb497b0c40c924aa",
+      "run_id": 46383787069,
+      "status": "PASS",
+      "scope": "ACTUAL_DDS_ACTION_FIXTURE_4_CASES",
+      "artifact": {
+        "id": 15359317760,
+        "digest": "ede48b6f34a756c94f80c679484676e38314100141099841e24cafda291842f8"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "ef217043d116f8a1498a6086cb497b0c40c924aa",
+      "run_id": 46383787059,
+      "status": "PASS",
+      "scope": "RAW_DDS_REGRESSION",
+      "artifacts": [
+        {
+          "id": 15360011701,
+          "digest": "bc72dfaabd2cb1f3c72347c286fc3cf362dbdebeea8c5b2277c8ee629dcd02fb"
+        },
+        {
+          "id": 15359642899,
+          "digest": "1377394d7504d308f726c206ec5b5d15051e98babb1c539e9d76922057e805f0"
+        }
+      ],
+      "archive_verified": true
+    },
+    {
+      "source_sha": "c83e607745d89be0aa050d3197ab31e0adb5f933",
+      "run_id": 46384096585,
+      "status": "PASS",
+      "scope": "ADDITIVE_REVIEW_AND_ONLINE_HEALTH_REGRESSION",
+      "artifact": {
+        "id": 15359158528,
+        "digest": "fa1035ebb5c38f1cf30ee91012c4b77ae9d415777bde91c6c90b86be05092db5"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "c83e607745d89be0aa050d3197ab31e0adb5f933",
+      "run_id": 46384096785,
+      "status": "PASS",
+      "scope": "RAW_DDS_L0_L1_REGRESSION",
+      "artifacts": [
+        {
+          "id": 15359273346,
+          "digest": "bc667e16598b8014bfa8a03059329f95b706ac8c4638d1fb3a1dc186df869627"
+        },
+        {
+          "id": 15359781988,
+          "digest": "3bf290afe4556049cbe8438fa585c792f5768aa01bc6162f9b3939a18f3480f3"
+        }
+      ],
+      "archive_verified": true
+    },
+    {
+      "source_sha": "c83e607745d89be0aa050d3197ab31e0adb5f933",
+      "run_id": 46384106536,
+      "status": "PASS",
+      "scope": "PRODUCT_RECOVERY_L0",
+      "artifact": {
+        "id": 15359947466,
+        "digest": "0e6633880f386ab2f0d536e4109d2c14c6eeb29717fdafd1393e121196f590fc"
+      },
+      "archive_verified": true
     }
   ],
   "historical_config_diff": {

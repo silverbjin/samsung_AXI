@@ -1,0 +1,11 @@
+{
+  "scope": "CI_GAZEBO_ONLY_ADDITIVE_OBSERVER_LOSS_NEGATIVE",
+  "case": "child_loss",
+  "focused_source": "c83e607745d89be0aa050d3197ab31e0adb5f933",
+  "focused_run": 46384096585,
+  "dds_regression": 46384096785,
+  "existing_live_guard": "UNCHANGED",
+  "motion_authorization": "NONE",
+  "expected_product_mission": "FAIL",
+  "no_safety_limit_or_timeout_change": true
+}
