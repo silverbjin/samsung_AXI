@@ -1,0 +1,34 @@
+{
+  "result": "ACTUAL_CONTACT_FIRST_OLD_CANCEL_AND_SHADOW_DETECTION_PASS",
+  "source_sha": "e56715ba08077737344f69ba1e1e09f18da6d1d3",
+  "run_id": "46418573879",
+  "scope": "CONTACT_NEGATIVE_ONLY_SHADOW_NOT_AUTHORITY",
+  "original_dish_gate": "FAIL",
+  "nominal_mission": "FAIL_EXPECTED",
+  "release_status": "HOLD",
+  "goal_uuid": "3233e8767b3f4121adbaa91b33881a7e",
+  "first_contact_sim_ns": 95123000000,
+  "contact_rows": 46,
+  "first_raw_cdr_seq": 191096,
+  "shadow_contact": {
+    "seq": 3294,
+    "steady_ns": 380718514554
+  },
+  "postterminal_dish_observation": {
+    "seq": 3295,
+    "steady_ns": 380768614175,
+    "metric": {
+      "center_m": 0.010657795094365381,
+      "z_error_m": 0.14556769058246466,
+      "tilt_rad": 0.0004589238097742356,
+      "edge_bound_m": 0.25566628518454815
+    }
+  },
+  "raw_stop": {
+    "dwell_s": 1.323921061,
+    "samples": 27
+  },
+  "fault_to_terminal_ms": 40.93528,
+  "raw_rows": 193908,
+  "history_rows": 3334
+}

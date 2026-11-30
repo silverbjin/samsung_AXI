@@ -2,6 +2,7 @@
 import argparse,gzip,hashlib,json,math,tempfile
 from pathlib import Path
 from smartdish_e_arch_identity_channel import identity
+from smartdish_e_arch_contact_first_review import load_ids_match
 from smartdish_e_arch_failure_review import zero_dwell
 from smartdish_e_arch_safety_shadow import evaluate
 from smartdish_a04_motion import dish_measure
@@ -25,7 +26,7 @@ def audit(root,source,run):
     need(ac["steady_ns"]<inj["requested_ns"]<=f["steady_ns"]<tr["steady_ns"]<st["steady_ns"] and inj["displacement_m"]>.35,"DISH_NEGATIVE_TIMELINE")
     dds=lines(p/"collection_dds.jsonl")
     load=[x["body"] for x in dds if x["topic"]=="dish_transfer_result"]
-    need(len(load)==1 and load[0]["status"]=="ACK" and load[0]["entity_ids"]==inj["loaded_ids"],"DISH_NEGATIVE_LOAD_ID")
+    need(len(load)==1 and load[0]["status"]=="ACK" and load_ids_match(load[0]["entity_ids"],inj["loaded_ids"]),"DISH_NEGATIVE_LOAD_ID")
     for topic in ("nav_cancel_request","nav_cancel_result"):
         q=[x["body"] for x in dds if x["topic"]==topic]
         need(len(q)==1 and all(q[0][k]==ident[k] for k in ("request_id","leg","goal_uuid")),"DISH_NEGATIVE_DDS_CANCEL")

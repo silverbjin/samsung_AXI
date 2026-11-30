@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_07_DISH_ACTUAL_NEGATIVE_FOCUSED_PASS_ACTUAL_REQUESTED",
+  "ARCH_G02": "G02_05_07_DISH_RED_CONTACT_FIRST_OFFLINE_SCOPED_PASS_IMPACT_AUDIT_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Read actual loaded dish Run46418573879 and independent QA when terminal; register impact cards for G02 predicates and reuse eligible prior evidence; verify only changed/unproven required boundaries. G02-06 recorder isolation and G02-07 common mode wiring remain. G03/G04 targeted common-session regression; no G03 before G02 gate.",
+  "next": "Use v2 Impact Cards per predicate. Original Run46418573879 dish gate FAIL (contact first); scoped offline contact detection and old exact cancellation PASS. No blind actual rerun. Focused QA ID/first-fault regression; assess changed authority/dependencies before further negative tests. G02-06 and 07 pending; preserve old guard.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1592,6 +1592,63 @@
       ],
       "artifact_bytes_independently_verified": false,
       "job_log_verified": true
+    },
+    {
+      "source_sha": "e56715ba08077737344f69ba1e1e09f18da6d1d3",
+      "run_id": 46418573879,
+      "job_id": 141847503459,
+      "qa_job_id": 141850859512,
+      "status": "FAIL",
+      "scope": "ACTUAL_LOADED_DISH_NEGATIVE_ORIGINAL",
+      "first_fault": "CONTACT_UNEXPECTED",
+      "qa_failure": "DISH_NEGATIVE_FIRST_FAULT",
+      "artifacts": [
+        {
+          "id": 15377214635,
+          "digest": "59ecb05a53e7188219fa0edacc982cd76ff7e4c9be3a3852473b2e1c5cafa58d"
+        },
+        {
+          "id": 15376969905,
+          "digest": "98108020e30aa185d31bc76105e35c458f18eb8834b43ebb68c7ac66701668cb"
+        }
+      ],
+      "tar_sha256": "4f1808f1dad826fd3a76d91c96460ea506885a4a96e45bbbb7b4958bbe8a4767",
+      "internal_files": 141,
+      "archive_verified": true,
+      "offline_contact_replay": {
+        "result": "ACTUAL_CONTACT_FIRST_OLD_CANCEL_AND_SHADOW_DETECTION_PASS",
+        "source_sha": "e56715ba08077737344f69ba1e1e09f18da6d1d3",
+        "run_id": "46418573879",
+        "scope": "CONTACT_NEGATIVE_ONLY_SHADOW_NOT_AUTHORITY",
+        "original_dish_gate": "FAIL",
+        "nominal_mission": "FAIL_EXPECTED",
+        "release_status": "HOLD",
+        "goal_uuid": "3233e8767b3f4121adbaa91b33881a7e",
+        "first_contact_sim_ns": 95123000000,
+        "contact_rows": 46,
+        "first_raw_cdr_seq": 191096,
+        "shadow_contact": {
+          "seq": 3294,
+          "steady_ns": 380718514554
+        },
+        "postterminal_dish_observation": {
+          "seq": 3295,
+          "steady_ns": 380768614175,
+          "metric": {
+            "center_m": 0.010657795094365381,
+            "z_error_m": 0.14556769058246466,
+            "tilt_rad": 0.0004589238097742356,
+            "edge_bound_m": 0.25566628518454815
+          }
+        },
+        "raw_stop": {
+          "dwell_s": 1.323921061,
+          "samples": 27
+        },
+        "fault_to_terminal_ms": 40.93528,
+        "raw_rows": 193908,
+        "history_rows": 3334
+      }
     }
   ],
   "historical_config_diff": {
