@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_EXACT_DISPATCH_RECEIPT_CI_INFRA_RED_MIRROR_ORDER_RETRY",
+  "ARCH_G02": "G02_05_05_DDS_ACTION_AND_CHILD_PREACCEPT_EXACT_RECEIPT_PASS_PRODUCT_PARENT_WIRING_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check exact receipt L0 and actual preaccept child DDS on alternate already-allowed mirror. No product code changes; actual tests skipped on previous RED. If infrastructure fails again preserve block, no blind retry.",
+  "next": "G02-05-05 actual Product Session parent boundary: demultiplex prepared receipts and UUID heartbeat in receiver, bounded queue, request prepare/dispatch/withdraw with exact selected receipt seq, actual UUID handoff, old guard retained. Verify isolated fixture then actual Gazebo preaccept scope. Physical hazard equivalence and G02-06 evidence isolation remain. No G03 or Owner until gates complete.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -888,6 +888,35 @@
         "digest": "5e57ddc6338e614ae4943c9bb05798f608e74a0f681d76f729071c656b401067"
       },
       "archive_verified": true
+    },
+    {
+      "source_sha": "8459b12d38a9ac793292e877b1314e56a3ed1cbf",
+      "run_id": 46390960790,
+      "job_id": 141752999847,
+      "status": "PASS",
+      "scope": "EXACT_DISPATCH_RECEIPT_L0_4_AND_ACTUAL_CHILD_DDS_2_NOT_GAZEBO",
+      "artifact": {
+        "id": 15362767382,
+        "digest": "ec4278d69d721767ae17dc248f988ef17ac94b5189858843b5e7c51233a596b9"
+      },
+      "archive_verified": true,
+      "internal_files": 38,
+      "apt_mirror": "https://us.archive.ubuntu.com/ubuntu",
+      "l0_cases": 4,
+      "actual_dds_cases": 2,
+      "normal_prepare": {
+        "prepared_receipts": 7,
+        "accepted_heartbeats": 4,
+        "dispatch_receipt_health_seq": 47
+      },
+      "contact_before_accept": {
+        "prepared_receipts": 13,
+        "accepted_heartbeats": 4,
+        "first_fault": "CONTACT_OBSERVATION",
+        "health_seq": 49,
+        "dispatch_receipt_health_seq": 47
+      },
+      "velocity_messages_published": 0
     }
   ],
   "historical_config_diff": {
