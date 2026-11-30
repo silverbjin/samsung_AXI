@@ -1,0 +1,62 @@
+name: SmartDish E ARCH real DDS action health fixture
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'tests/smartdish_e_arch_health_action_dds.py'
+      - 'scripts/smartdish_e_arch_health_gate.py'
+      - '.github/workflows/smartdish-e-architecture-health-action-dds.yml'
+permissions:
+  contents: read
+jobs:
+  real-action:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      SMARTDISH_E_ARCH_ACTION_FIXTURE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare real action message dependencies
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p action-fixture
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git rev-parse HEAD > action-fixture/source_sha.txt
+          test "$(cat action-fixture/source_sha.txt)" = "$GITHUB_SHA"
+          SMARTDISH_CI_APT_LOG_DIR=action-fixture/apt bash scripts/smartdish_e_ci_apt.sh ros-jazzy-nav2-msgs ros-jazzy-nav-msgs
+      - name: Actual isolated ActionClient and ActionServer cases
+        shell: bash
+        run: |
+          set -Eeo pipefail
+          source /opt/ros/jazzy/setup.bash
+          cases=(normal heartbeat_expired candidate_fault wrong_uuid)
+          failed=0
+          for i in "${!cases[@]}"; do
+            export ROS_DOMAIN_ID=$((160+i))
+            c="${cases[$i]}"
+            if ! timeout --signal=TERM --kill-after=3s 30s python3 -u tests/smartdish_e_arch_health_action_dds.py "$c" "action-fixture/$c" 2>&1 | tee "action-fixture/$c.log"; then failed=1; fi
+          done
+          test "$failed" = 0
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          p=Path("action-fixture");r=[json.loads(x.read_text()) for x in p.glob("*/result.json")]
+          assert len(r)==4 and all(x["verdict"]=="ARCH_HEALTH_ACTUAL_ACTION_CASE_PASS" and x["source_sha"]==os.environ["GITHUB_SHA"] and x["run_id"]==os.environ["GITHUB_RUN_ID"] and x["velocity_publishers"]==0 for x in r)
+          (p/"aggregate.json").write_text(json.dumps(r,indent=2)+"\n")
+          PY
+      - name: Preserve raw fixture evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p action-fixture
+          cd action-fixture
+          find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-health-action-${{ github.run_id }}
+          path: action-fixture/
