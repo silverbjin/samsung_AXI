@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_03_IPC_GREEN_LIVE_REVIEW_IMPLEMENTED_FOCUSED_CI_PENDING",
+  "ARCH_G02": "G02_05_03_IPC_AND_REVIEW_L0_GREEN_ACTUAL_NOMINAL_REQUESTED",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Verify new independent safety live-review L0 and IPC regression. Then one explicit G02-05 real Gazebo safety shadow nominal comparison with existing B QA. No live authority; negative physical and pre-accept/cancel remain pending.",
+  "next": "Inspect actual safety shadow nominal L2, compare actual A and B and independent safety receipts. No authority switch. Negative physics/observer failure and actual cancel/terminal/stop remain.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -248,6 +248,18 @@
           "digest": "01fcef1f817a76878bf2336c6d3396b319cd322f564003421e4cf684258da528"
         }
       ],
+      "archive_verified": true
+    },
+    {
+      "source_sha": "ab861a9d4b7b72c08aac7997962e3e791abdd8d3",
+      "run_id": 46374731147,
+      "job_id": 141699483882,
+      "status": "PASS",
+      "l0": "7_IPC_4_REVIEW_7_RECORDER",
+      "artifact": {
+        "id": 15356096078,
+        "digest": "25c102631bb0055404ed5c38ad8e31b1ff2fb0afed86ea0d49b0b4d823e6a1ec"
+      },
       "archive_verified": true
     }
   ],

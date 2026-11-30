@@ -1,0 +1,9 @@
+{
+  "purpose": "G02-05 actual nominal accepted-to-stop independent Safety Shadow comparison",
+  "focused_source": "ab861a9d4b7b72c08aac7997962e3e791abdd8d3",
+  "focused_run": 46374731147,
+  "scope": "G02_ONLY_NOT_G04",
+  "existing_live_guard": "UNCHANGED",
+  "motion_authorization": "NONE",
+  "no_timeout_or_threshold_change": true
+}
