@@ -1,0 +1,5 @@
+# ARCH-G02~G06 개발 명세 개정 보고서 — 2026-11-30
+WHAT: 사용자 지시에 따라 기존 성공 자산 계승 및 변경 영향 검수로 개발 명세 v2 전환. WHY: Product AI OFF 재개발/중복 실제 미션 대신 E ON 고정 composition 및 B mode adapter의 변경 경계를 해결. 기존 안전·물리 요구 유지.
+HOW: 개발 명세, Impact Card 계약, R1~R10, ADR, TO-BE, component/fault policy, handover, ledger의 정책/next를 일관되게 개정. G02-05 기존 evidence scope 판정, G02-06 기록 격리, G02-07 common wiring, G03/04 실제 모드 회귀, G05 집계, G06 Owner 별도.
+TEST: 문서 개정 전 PR #72 HEAD e56715ba08077737344f69ba1e1e09f18da6d1d3, original G00 report, original E-PROD-07/08, B handoff, 07_E_ACCEPTANCE_SCOPE_KO.md, 현재 ADR/계약/원장, Run46418573879 metadata를 조회. 원장 G02=G02_05_07_DISH_ACTUAL_NEGATIVE_FOCUSED_PASS_ACTUAL_REQUESTED, G03~G05 NOT_RUN, G06 HOLD, release HOLD 유지. 진행 중 run 취소/재실행하지 않음. 원 artifact bytes 재검증 및 전체 OFF evidence 동일성 감사 미실행; 신규 기능 코드나 workflow, safety threshold 변경 없음.
+RESULT: 정책 개정만. 새로운 기능 PASS 없음. 실제 G02 완료는 별도 증거 필요. LIMITATION: 기존 Product OFF 실제 통합 source/run/manifest 근거는 다음 impact card에서 정확한 범위로 보완해야 함. 기존 S7 Owner/standalone A/D와 혼용 금지. main/Owner/private 승인 변화 없음.

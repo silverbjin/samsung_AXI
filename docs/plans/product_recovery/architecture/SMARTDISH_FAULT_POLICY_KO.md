@@ -17,3 +17,7 @@
 | LOAD/UNLOAD/CAPTURE/AI hard fail, staff timeout | IDs / receipts / actual status | product function | D/A lock, no approval bypass |
 | GUI/server exit failure | actual child status | release fail | E process audit |
 Unknown/unclassified, expired safety heartbeat, identity mismatch -> fail closed. Even evidence-only failure never PASS. No blanket exception suppression. No deadline/threshold relaxation; contact completeness per-session strict. Existing repeated research scope unchanged. Source Witness.sample/_sample/end/callback and Product Session, common contract §4.
+
+
+## v2 검수 범위 (계약 수치 변경 없음)
+위 predicate는 모두 유지하며 세부 근거를 Impact Card로 추적한다. 변경되지 않고 기존 live guard가 그대로 책임지는 predicate는 dependency/config/실행 경계 동일성과 원 증거 범위가 확인될 때 계승할 수 있다. 새 safety path에 판단/권한이 이전되는 predicate는 이전의 실제 증거만으로 신규 path를 승인하지 않는다. 영향별 필요한 독립 최신 입력/물리 negative/정지 인과를 증명하고 별도 승인 받는다. 계승 여부 미확정 또는 required safety loss는 fail-closed/HOLD. 전체 위험 목록을 이유로 동일 가설의 actual mission을 무한 반복하지 않는다. 추가 물리 연구를 제품 요구 미충족 면제에 사용하지 않는다.

@@ -28,3 +28,8 @@ HEAD a7d3aa25f... E recovery L0 Run46417326603 PASS. E AI Run46417326614 및 A N
 ## 7. 인계 작성 중 발견한 선행 변경과 실제 재개
 인계 커밋 8191fd153a5368ba3c43e33b36fb565bfa25d65e의 직전 부모는 f3d1cd8d777437f58cde3f00aa550653664c4a3b이다. 초기 원격 조회 a7d3aa25f 이후 실제 loaded-dish negative 후보가 추가되었음을 ancestry 및 diff로 확인했다. 중복 구현하지 않는다. [G02-05-07 보고서](https://github.com/silverbjin/samsung_AXI/blob/f3d1cd8d777437f58cde3f00aa550653664c4a3b/docs/reports/smartdish/e/architecture/ARCH_G02_05_07_DISH_NEGATIVE_EDU_KO.md).
 Focused Run [46417969408](https://github.com/silverbjin/samsung_AXI/actions/runs/46417969408), job141845430576 SUCCESS. 실제 job log에서 dish probe 3/3 (exact entity/service, owner denied, invalid rejected) 및 기존 IPC 회귀 성공 확인. Artifact15378101985 GitHub digest c87fbf2621ad1d0ef9d24c6b5f425e9dcf9b856f41cca3df61b6c3e431083995 (이번에 bytes 독립 검증하지 않음). 기존 failed L1 run 46417326614/46417326586 동일 SHA failed job 재실행 요청 수락. 동일 위험 검수 중복 방지를 위해 기존 dish 후보의 단일 actual CI를 먼저 요청한다. 실제 source hash/run/ZIP/TAR와 물리 pose, old/new predicate 및 exact cancel/dwell, 종료를 확인하기 전 PASS 금지. Moving CM 후보 별도 구현은 중단했고 변경을 커밋하지 않았다. 다음 위험은 이 검수 결과에 따라 선정한다.
+
+
+## 8. 사용자 승인 개발 정책 개정 (2026-11-30)
+이전 인계의 순차 hazard actual 반복 지침은 v2 개발 명세와 Impact Card에 따른 변경 영향 중심 검수로 개정한다. 기존 제품 AI OFF 및 A/B/C/D 성공 자산을 재개발하지 않는다. 현재 dish actual Run46418573879의 종료 결과를 먼저 확보하고 필수 변경 영향에만 검수 범위를 적용한다. G02-06/07 완료 후 G03/G04는 common session OFF/ON의 필요한 실제 회귀, G05는 동등 증거 집계, G06은 별도 Owner 인수. 기존 안전 guard/threshold/strict B/Owner 승인/main HOLD 불변. 새 기능 PASS 없음.
+개정 문서: [개발 명세](../../../../plans/product_recovery/architecture/SMARTDISH_ARCHITECTURE_DEVELOPMENT_SPEC_KO.md), [영향 검수 계약](../../../../plans/product_recovery/architecture/SMARTDISH_CHANGE_IMPACT_VERIFICATION_KO.md).

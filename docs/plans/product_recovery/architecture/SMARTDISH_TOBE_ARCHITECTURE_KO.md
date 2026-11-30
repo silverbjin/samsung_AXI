@@ -88,3 +88,7 @@ sequenceDiagram
  B-->>E: FAIL/HOLD, never release on missing evidence
 ```
 No observer fault bypass in current runtime. Shutdown requires actual child exit and archive sealing separately. No WSL time/physics research changes.
+
+
+## v2 구현·검수 경계
+위 구조의 Product Core는 기존 A/D 자산을 계승한다. G02-07에서 common session/mode boundary만 연결하고 G03/G04는 기존 OFF/ON 기능의 변경 영향 회귀이며 신규 제품 재구현이 아니다. Safety authority 전환은 별도 동등성 증거 및 승인 없이는 적용하지 않는다. 기존 guard 유지 경로를 baseline으로 명시한다. 실제 OFF/ON per-session strict B 및 G06 Owner 계약은 유지하며 동일 후보 증거는 G05에 계승한다. 개발·검수 우선순위는 개발 명세 v2를 따른다.
