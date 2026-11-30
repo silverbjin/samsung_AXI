@@ -4,11 +4,11 @@
   "branch": "integration/smartdish-product-recovery",
   "pr": 66,
   "current_dbg": 43,
-  "phase": "DBG43_PINNED_SUPPORT_SCOPE_FORENSIC_PENDING",
+  "phase": "DBG43_PRODUCT_SCOPE_FORENSIC_COMPLETE_STRICT_GATE_HOLD",
   "last_successful_feature_sha": "e2afd5200e4addf3517e349394570dfd2964b2c3",
   "current_feature_sha": "d2ec6f8b89f7bc423724bec13de9b3aa6a536cea",
   "product_runtime_unchanged_from": "050b820f9a9dee19a90287ab47832de62858a711",
-  "latest_remote_head_at_audit": "49b6e802504217d9f998dfcf3f898fe04c1f7c07",
+  "latest_remote_head_at_audit": "3bbc501da096974107cfa3f70f135a9a5a0a8ede",
   "head_note": "Only A product postmission evidence verifier/test/replay/docs changed from actual synthetic L2 PASS d2ec6f8; historical original cold3 remains RED. No physical runtime changes.",
   "required_ci": [],
   "processed_events": [
@@ -168,6 +168,13 @@
       "artifact_id": 15346257944,
       "artifact_integrity": "ZIP d8387b43cea02a08181f3562810d5346a5d7288c38f73437dbd63af422fa7cd2; 15/15 internal hashes",
       "scope": "8/8 targeted tests, actual archived RED reproduced old A PASS/new A FAIL/B FAIL, original synthetic GREEN A/B PASS. Not a new physical qualification."
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:3bbc501da096974107cfa3f70f135a9a5a0a8ede:46355474960:1:43",
+      "conclusion": "success",
+      "artifact_id": 15348546258,
+      "artifact_integrity": "ZIP d03670c3cd66db9283be0458736601dd559eb7959c539e042c8ea48a2447a5c9; exact 11/11 internal hashes",
+      "scope": "forensic historical cold3 exact strict POSITIVE_SUPPORT RED reproduced, remaining original assertions completed; diagnostic HOLD only, no acceptance"
     }
   ],
   "first_failure_code": "DBG43_COLD3_POSITIVE_SUPPORT",
@@ -175,11 +182,11 @@
   "debug_cycle": 4,
   "patch": "R4 guarded read-only scene retry within unchanged deadline; CI-only llvmpipe two threads, passive resource witness.; corrected resource JSONL serializer and added round-trip L0",
   "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_43_PRODUCT_CONTRACT_SCOPE_AUDIT_KO.md",
-  "next_action": "Review exact pinned forensic result, distinguish product contract and stricter contact evidence. No gate waiver or physical rerun without causal basis; Owner L3 HOLD.",
-  "user_intervention_required": false,
+  "next_action": "Explicit scope disposition of additional strict three-cold aggregate vs minimum product acceptance. Recommend preserve strict failed archive and unchanged per-session gate, then bounded Owner synthetic candidate review using immutable pin. If retained strict aggregate, isolate contact evidence research; no blind full reruns. Owner L3/main HOLD.",
+  "user_intervention_required": true,
   "execution_limit": "No connected persistent host; no verified CI completion event-to-agent binding. Chat API checks only; no 1h automation.",
   "release_status": "HOLD",
-  "last_updated_at": "2026-11-30T04:14:36Z",
+  "last_updated_at": "2026-11-30T04:48:05Z",
   "last_updated_at_note": "Resolve actual commit and run timestamps at next remote audit.",
   "previous_feature_sha": "bd936c70338f483a96ba5132deea78383d53b146",
   "scope_policy": {
@@ -197,6 +204,6 @@
     "40": "ACTUAL_CI_SYNTHETIC_L2_AND_INDEPENDENT_QA_PASS_OWNER_PENDING",
     "41": "CI_GUI_3_OF_3_AND_63_CHILD_AUDITS_PASS_OWNER_GUI_PENDING",
     "42": "ARCHIVE_MODE_JOIN_L0_PASS_OWNER_PENDING",
-    "43": "VERIFIER_RED_GREEN_PASS_STRICT_COLD_AGGREGATE_HOLD"
+    "43": "STRICT_SUPPORT_RED_PRESERVED_ALL_OTHER_HISTORICAL_CHECKS_COMPLETED"
   }
 }
