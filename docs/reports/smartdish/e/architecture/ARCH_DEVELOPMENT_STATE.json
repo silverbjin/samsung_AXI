@@ -369,6 +369,18 @@
       "job_id": 141710159195,
       "status": "IN_PROGRESS",
       "scope": "ACTUAL_NOMINAL_SAFETY_SHADOW_DBG01_RESOURCE_DIAGNOSTIC"
+    },
+    {
+      "source_sha": "12aeed349ec0c38da993a0cd998cb35bbff0f74a",
+      "run_id": 46378554899,
+      "status": "PASS",
+      "l0": "3_TIMING",
+      "artifact": {
+        "id": 15356814801,
+        "digest": "09eb1d945876f5f61cdbc0418362a2c802d069fd648a3716261b20c1fcffdbfc"
+      },
+      "archive_verified": true,
+      "scope": "ORIGINAL_RAW_TIMING_DIAGNOSTIC"
     }
   ],
   "historical_config_diff": {
