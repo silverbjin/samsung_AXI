@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_03_ACTUAL_NOMINAL_PASS_G02_05_04_STICKY_DELIVERY_FOCUSED_PASS_ACTUAL_NEGATIVE_PENDING",
+  "ARCH_G02": "G02_05_04_ACTUAL_CHILD_DDS_FIXTURE_IMPLEMENTED_CI_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "G02-05-04: exercise updated actual safety child with real isolated DDS input and immediate sticky heartbeat over real socket; then prove additive cancel on actual Gazebo without disabling existing guard. Add pre-accept safety and recorder isolation proof before any authority switch. Reuse sealed DBG02 archive for offline provenance; no blind nominal rerun.",
+  "next": "Check actual child DDS and real socket 3 cases; analyze first failure before physical additive cancellation. No authority switch.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
