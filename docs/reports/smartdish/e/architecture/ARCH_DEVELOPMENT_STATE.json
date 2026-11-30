@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "base_sha": "ce5c5b2b9cd7f17a8bb5601bce4a531c829b0b8b",
+  "branch": "feat/smartdish-e-architecture-refactor",
+  "main_at_start": "1d7bbf244143aeb8a9b6c71f9c2605d53ac38b4b",
+  "parent_pr": 66,
+  "ARCH_G00": "PARTIAL_SOURCE_AUDIT",
+  "ARCH_G01": "DESIGN_CANDIDATE",
+  "ARCH_G02": "NOT_RUN",
+  "ARCH_G03": "NOT_RUN",
+  "ARCH_G04": "NOT_RUN",
+  "ARCH_G05": "NOT_RUN",
+  "ARCH_G06": "HOLD",
+  "release": "HOLD_NO_MAIN_MERGE",
+  "next": "G02 additive shadow contract and focused CI; no live safety bypass; raw/config audit outstanding"
+}
