@@ -3,6 +3,7 @@
 import hashlib,json,math,os,subprocess,sys,tarfile,time
 from pathlib import Path
 from smartdish_e_ci_worker_group import WorkerGroup
+from smartdish_e_product_shutdown_recovery import review_blocked_gate
 
 PROFILES=("recover","block")
 EXEC_PROFILES=("baseline",*PROFILES)
@@ -143,9 +144,10 @@ def review(tar_path,sidecar,profile,source,run_id,attempt):
             need(len(delay)==1 and delay[0]["requested_s"]==.55 and "STALE_ODOM" in d["initial_reasons"] and d["outcome"]=="VERIFIED","E_STRESS_RECOVERY_NOT_OBSERVED")
             need(sup["process_exit"]==0 and e["verdict"]=="E_SINGLE_WORLD_CI_DOUBLE_L2_PASS" and len(e["moving"]["legs"])==3 and all(x["status"]=="SUCCEEDED" for x in e["moving"]["legs"]),"E_STRESS_MISSION")
         else:
-            need(len(delay)>=3 and all(x["requested_s"]==.45 for x in delay) and sum(x>.3 for x in gaps)>=1 and d["outcome"]=="TIMEOUT" and d["postcheck_dwell_s"]<1,"E_STRESS_BLOCK_NOT_OBSERVED")
+            blocked=review_blocked_gate(g,sensor,delay)
+            gaps=blocked["product_gaps_s"]
             need(sup["process_exit"]==1 and e["verdict"]=="FAIL" and "FINAL_STOP_NOT_PROVEN" in e["first_error"] and not e.get("motion_authorized") and e["navigate_to_pose_goals_sent"]==0 and e["stationary"]["cmd_nonzero_count"]==0,"E_STRESS_FAIL_CLOSED")
-        return dict(verdict="E_ACTUAL_GAZEBO_STRESS_CASE_PASS",profile=profile,source_sha=source,run_id=str(run_id),attempt=str(attempt),files=len(idx),rtf=rtf,clock_samples=len(clocks),delay_count=len(delay),max_gate_gap_s=max(gaps,default=0),gate_outcome=d["outcome"],cpu_s=within[-1]["cpu_s"]-within[0]["cpu_s"],bytes_written=within[-1]["bytes_written"]-within[0]["bytes_written"],mission=e["verdict"])
+        return dict(verdict="E_ACTUAL_GAZEBO_STRESS_CASE_PASS",profile=profile,source_sha=source,run_id=str(run_id),attempt=str(attempt),files=len(idx),rtf=rtf,clock_samples=len(clocks),delay_count=len(delay),max_gate_gap_s=max(gaps,default=0),gate_outcome=d["outcome"],cpu_s=within[-1]["cpu_s"]-within[0]["cpu_s"],bytes_written=within[-1]["bytes_written"]-within[0]["bytes_written"],mission=e["verdict"],blocked_gate=blocked if profile=="block" else None)
 
 if __name__=="__main__":
     if sys.argv[1:2]==["--worker"]:

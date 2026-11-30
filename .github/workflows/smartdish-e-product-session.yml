@@ -17,6 +17,7 @@ on:
       - 'scripts/smartdish_e_product_manager_gate.py'
       - 'scripts/smartdish_e_product_final_stop.py'
       - 'scripts/smartdish_e_product_launch_shutdown.py'
+      - 'scripts/smartdish_e_product_shutdown_recovery.py'
       - 'scripts/smartdish_e_product_cm_lease.py'
       - 'src/smartdish_robot/smartdish_robot/product_runtime.py'
       - 'scripts/smartdish_e_product_pose_diagnostics.py'

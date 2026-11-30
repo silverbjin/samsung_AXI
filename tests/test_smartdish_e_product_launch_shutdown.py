@@ -54,3 +54,19 @@ def test_timeout_remains_forced(monkeypatch):
     assert stop_launch(p,GZ,receipt)=={"exit":-9,"forced":True}
     group.assert_called_once_with(123,signal.SIGKILL)
     assert not receipt["all_writers_exited"]
+
+def test_wait_bridge_exit_observes_exact_identity(monkeypatch):
+    import smartdish_e_product_launch_shutdown as h
+    row={"pid":90,"ppid":80,"start_ticks":1}
+    monkeypatch.setattr(h,"process_identity",Mock(side_effect=[row,None]))
+    times=iter([1.,1.01,1.06])
+    result=h.wait_bridge_exit(row,"token",20.,now=lambda:next(times),sleep=lambda _:None)
+    assert result["observed_exit"] and result["pid"]==90
+
+def test_wait_bridge_exit_is_bounded(monkeypatch):
+    import smartdish_e_product_launch_shutdown as h
+    row={"pid":90,"ppid":80,"start_ticks":1}
+    monkeypatch.setattr(h,"process_identity",lambda *args:row)
+    times=iter([1.,3.])
+    result=h.wait_bridge_exit(row,"token",20.,now=lambda:next(times),sleep=lambda _:None)
+    assert not result["observed_exit"]

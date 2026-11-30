@@ -8,7 +8,7 @@
   "last_successful_feature_sha": "7bea92f7edeed6395e18cc91ee55c0f093985711",
   "current_feature_sha": null,
   "product_runtime_unchanged_from": "050b820f9a9dee19a90287ab47832de62858a711",
-  "latest_remote_head_at_audit": "d0d83ee4b852c9b0836d4419f8267208ba5c1360",
+  "latest_remote_head_at_audit": "47dc213a903cf7df515dae5ca5a7561150d733d1",
   "head_note": "This document-only ledger commit is distinct from the tested feature/harness SHA; resolve live ref on resume.",
   "required_ci": [],
   "processed_events": [
@@ -42,18 +42,35 @@
         15338149176
       ],
       "first_fault": "E_MOVING_SENSOR_OR_GRAPH"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:47dc213a903cf7df515dae5ca5a7561150d733d1:46336688412:1:38",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15340966446,
+        15340029234
+      ],
+      "first_fault": "WORLD_NOT_QUIESCENT; E_STRESS_BLOCK_NOT_OBSERVED"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:47dc213a903cf7df515dae5ca5a7561150d733d1:46336688389:1:38",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15340224675
+      ],
+      "first_fault": "E_LAUNCH_CHILD_EXIT_UNPROVEN"
     }
   ],
-  "first_failure_code": "E_MOVING_SENSOR_OR_GRAPH / E_STRESS_SHUTDOWN",
-  "root_cause": "Odom callback age exceeded .3s on recover and baseline; exact causal source unresolved. Stress worker lifetime extends past launch writer audit, confirmed two residual sibling processes. R2 joins them before unchanged audit; adds independent DDS and bounded main-thread timing diagnostics.",
-  "debug_cycle": 1,
-  "patch": "Join stress worker group before launch writer audit, verify exits; read-only Odom/Scan/Clock witness for baseline and stress; main thread timing tail. No safety limit change.",
-  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_38_R2_ODOM_FRESHNESS_AND_WORKER_LIFETIME_EDU_KO.md",
-  "next_action": "Resolve R2 function commit SHA from current HEAD; discover stress/baseline/L0/regressions; analyze first fault and independently hash artifacts. No post-commit doc-only push while CI in progress.",
+  "first_failure_code": "WORLD_NOT_QUIESCENT / E_STRESS_BLOCK_NOT_OBSERVED / E_LAUNCH_CHILD_EXIT_UNPROVEN",
+  "root_cause": "Actual pause request returned no ACK; QA pairwise-only gap misses starvation with one callback; bridge exited -11, exact cause unresolved (additional nested Gazebo SIGINT race hypothesis).",
+  "debug_cycle": 2,
+  "patch": "Bounded idempotent pause retry; exact bridge exit observation before extra nested signal; raw independent DDS starvation QA with gate boundaries. No contract relaxation.",
+  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_38_R3_SHUTDOWN_STARVATION_EDU_KO.md",
+  "next_action": "Discover R3 exact SHA runs; review stress both outcomes, cold 3/3 and regressions; if failure analyze actual evidence, no doc-only push during active CI.",
   "user_intervention_required": false,
   "execution_limit": "No connected persistent host; no verified CI completion event-to-agent binding. Chat API checks only; no 1h automation.",
   "release_status": "HOLD",
   "last_updated_at": "2026-11-30T01:40:00Z",
-  "last_updated_at_note": "Audit timestamp rounded to minute; read actual run metadata.",
-  "previous_feature_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65"
+  "last_updated_at_note": "Resolve actual commit and run timestamps at next remote audit.",
+  "previous_feature_sha": "47dc213a903cf7df515dae5ca5a7561150d733d1"
 }

@@ -576,7 +576,11 @@ def run(a, *, product_session=None,owner=None):
                     evidence["lifecycle_shutdown"]=shutdown_managers(node,proc,rclpy,manager_clients,evidence["lifecycle_shutdown_detail"])
                 except Exception as exc:evidence["lifecycle_shutdown"]={"error":repr(exc)}
             # Keep subscriptions alive until Gazebo is quiescent and launch exits.
-            try:evidence["quiescence"]=quiesce_world(proc,node,rclpy,clock)
+            try:
+                if product_session is not None:
+                    from smartdish_e_product_shutdown_recovery import verified_pause
+                    evidence["quiescence"]=verified_pause(lambda:quiesce_world(proc,node,rclpy,clock),lambda:proc.poll() is None)
+                else:evidence["quiescence"]=quiesce_world(proc,node,rclpy,clock)
             except Exception as exc:evidence["quiescence"]={"error":repr(exc)}
             if product_session is not None:
                 from smartdish_e_product_launch_shutdown import stop_launch,audit_children

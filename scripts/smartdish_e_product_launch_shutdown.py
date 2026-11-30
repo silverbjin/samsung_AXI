@@ -44,6 +44,24 @@ def gazebo_descendants(rows,launch_pid,launch_log):
             seen.add(parent);parent=rows[parent]["ppid"]
     return result
 
+def bridge_identity(rows,launch_pid,launch_log):
+    """Find the exact launch-owned bridge, not arbitrary host processes."""
+    matches=re.findall(r"\[INFO\] \[parameter_bridge-\d+\]: process started with pid \[(\d+)\]",launch_log)
+    if len(matches)!=1:return None
+    row=rows.get(int(matches[0]))
+    return row if row is not None and row["ppid"]==launch_pid else None
+
+def wait_bridge_exit(row,token,deadline,*,now=time.monotonic,sleep=time.sleep):
+    """Bounded observation only. Launch, not this function, signals the bridge."""
+    start=now();until=min(deadline,start+2.)
+    while True:
+        current=process_identity(row["pid"],token)
+        if current is None or current["start_ticks"]!=row["start_ticks"]:
+            return dict(pid=row["pid"],start_ticks=row["start_ticks"],observed_exit=True,started_s=start,ended_s=now())
+        t=now()
+        if t>=until:return dict(pid=row["pid"],start_ticks=row["start_ticks"],observed_exit=False,started_s=start,ended_s=t)
+        sleep(min(.05,until-t))
+
 def stop_launch(proc,launch_log,receipt,*,now=time.monotonic,sleep=time.sleep):
     """Launch owns direct children; separately signal only nested Gazebo writers.
     Do not parse any evidence until every exact-session process has exited.
@@ -57,7 +75,14 @@ def stop_launch(proc,launch_log,receipt,*,now=time.monotonic,sleep=time.sleep):
     if proc.poll() is not None:
         receipt["remaining"]=list(owned_identities(token).values())
         return {"exit":proc.returncode,"forced":False}
+    bridge=bridge_identity(rows,proc.pid,launch_log)
     proc.send_signal(signal.SIGINT)
+    # Hypothesis under test: avoid our additional nested server SIGINT racing
+    # ros_gz_bridge teardown. Direct children remain launch-owned; if the bridge
+    # is slow, retain the original overall 20s budget and fail on any crash.
+    if bridge is not None:
+        receipt["bridge_before_nested"]=wait_bridge_exit(bridge,token,deadline,now=now,sleep=sleep)
+    else:receipt["bridge_before_nested"]=None
     for row in nested:
         # Reparenting during shutdown is expected; exact PID/start epoch/token must match.
         current=process_identity(row["pid"],token)
