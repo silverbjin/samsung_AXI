@@ -4,13 +4,144 @@
   "branch": "integration/smartdish-product-recovery",
   "pr": 66,
   "current_dbg": 38,
-  "phase": "DISCOVER_CI_RUNS",
+  "phase": "WAIT_FOR_CI_COMPLETION",
   "last_successful_feature_sha": "7bea92f7edeed6395e18cc91ee55c0f093985711",
-  "current_feature_sha": null,
+  "current_feature_sha": "38da496345c08a6acd39ab1738a9ca75afca3327",
   "product_runtime_unchanged_from": "050b820f9a9dee19a90287ab47832de62858a711",
-  "latest_remote_head_at_audit": "47dc213a903cf7df515dae5ca5a7561150d733d1",
+  "latest_remote_head_at_audit": "38da496345c08a6acd39ab1738a9ca75afca3327",
   "head_note": "This document-only ledger commit is distinct from the tested feature/harness SHA; resolve live ref on resume.",
-  "required_ci": [],
+  "required_ci": [
+    {
+      "name": "SmartDish B dataset contract CI",
+      "run_id": 46338958284,
+      "run_attempt": 1,
+      "head_sha": "38da496345c08a6acd39ab1738a9ca75afca3327",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338958284:1:38"
+    },
+    {
+      "name": "SmartDish A Navigation Adapter L0 and L1",
+      "run_id": 46338958259,
+      "run_attempt": 1,
+      "head_sha": "38da496345c08a6acd39ab1738a9ca75afca3327",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "pull_request",
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338958259:1:38"
+    },
+    {
+      "name": "SmartDish C / contract-only L0",
+      "run_id": 46338958304,
+      "run_attempt": 1,
+      "head_sha": "38da496345c08a6acd39ab1738a9ca75afca3327",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338958304:1:38"
+    },
+    {
+      "name": "SmartDish E A+D integration contract (NO_GAZEBO)",
+      "run_id": 46338958381,
+      "run_attempt": 1,
+      "head_sha": "38da496345c08a6acd39ab1738a9ca75afca3327",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "pull_request",
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338958381:1:38"
+    },
+    {
+      "name": "SmartDish C17 product-model admission / AI OFF regression (L0)",
+      "run_id": 46338958627,
+      "run_attempt": 1,
+      "head_sha": "38da496345c08a6acd39ab1738a9ca75afca3327",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338958627:1:38"
+    },
+    {
+      "name": "SmartDish D service contract and ROS package smoke (no real Gazebo)",
+      "run_id": 46338958327,
+      "run_attempt": 1,
+      "head_sha": "38da496345c08a6acd39ab1738a9ca75afca3327",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338958327:1:38"
+    },
+    {
+      "name": "SmartDish E Owner v1 AI integration (model-free CI, NO_NAV2)",
+      "run_id": 46338958365,
+      "run_attempt": 1,
+      "head_sha": "38da496345c08a6acd39ab1738a9ca75afca3327",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338958365:1:38"
+    },
+    {
+      "name": "SmartDish D AI ON contract-only L0 L1 (NO_GOAL, no model)",
+      "run_id": 46338958257,
+      "run_attempt": 1,
+      "head_sha": "38da496345c08a6acd39ab1738a9ca75afca3327",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338958257:1:38"
+    },
+    {
+      "name": "SmartDish E product recovery L0",
+      "run_id": 46338958274,
+      "run_attempt": 1,
+      "head_sha": "38da496345c08a6acd39ab1738a9ca75afca3327",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "pull_request",
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338958274:1:38"
+    },
+    {
+      "name": "Restaurant Robot MVP CI",
+      "run_id": 46338958265,
+      "run_attempt": 1,
+      "head_sha": "38da496345c08a6acd39ab1738a9ca75afca3327",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "pull_request",
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338958265:1:38"
+    },
+    {
+      "name": "SmartDish E product recovery L0",
+      "run_id": 46338953362,
+      "run_attempt": 1,
+      "head_sha": "38da496345c08a6acd39ab1738a9ca75afca3327",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338953362:1:38"
+    },
+    {
+      "name": "SmartDish E actual single-world product CI double",
+      "run_id": 46338953108,
+      "run_attempt": 1,
+      "head_sha": "38da496345c08a6acd39ab1738a9ca75afca3327",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "push",
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338953108:1:38"
+    },
+    {
+      "name": "SmartDish E actual Gazebo stress DBG38",
+      "run_id": 46338953111,
+      "run_attempt": 1,
+      "head_sha": "38da496345c08a6acd39ab1738a9ca75afca3327",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "push",
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338953111:1:38"
+    }
+  ],
   "processed_events": [
     {
       "event_key": "silverbjin/samsung_AXI:050b820f9a9dee19a90287ab47832de62858a711:46319616702:1:37",
@@ -59,18 +190,28 @@
         15340224675
       ],
       "first_fault": "E_LAUNCH_CHILD_EXIT_UNPROVEN"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338953362:1:38",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15341375464
+      ],
+      "artifact_integrity": "ZIP SHA256 79b2de83dea03e488cb6f3375f523bd7801db2523726906c03f25350be4a30c4, 2/2 internal hashes",
+      "first_fault": "R3 L0 synthetic observation end 13.15 < final delay end 13.156001",
+      "actual_R2_block_raw_replay": "PASS new QA, 73 independent/1 product, max gap 1.813878717 s, 7 intervals"
     }
   ],
   "first_failure_code": "WORLD_NOT_QUIESCENT / E_STRESS_BLOCK_NOT_OBSERVED / E_LAUNCH_CHILD_EXIT_UNPROVEN",
   "root_cause": "Actual pause request returned no ACK; QA pairwise-only gap misses starvation with one callback; bridge exited -11, exact cause unresolved (additional nested Gazebo SIGINT race hypothesis).",
   "debug_cycle": 2,
-  "patch": "Bounded idempotent pause retry; exact bridge exit observation before extra nested signal; raw independent DDS starvation QA with gate boundaries. No contract relaxation.",
-  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_38_R3_SHUTDOWN_STARVATION_EDU_KO.md",
-  "next_action": "Discover R3 exact SHA runs; review stress both outcomes, cold 3/3 and regressions; if failure analyze actual evidence, no doc-only push during active CI.",
+  "patch": "Bounded idempotent pause retry; exact bridge exit observation before extra nested signal; raw independent DDS starvation QA with gate boundaries. No contract relaxation.; test-only correction end=13.17 (no production or actual harness byte changes).",
+  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_38_R3_TEST_FIXTURE_RED_GREEN_EDU_KO.md",
+  "next_action": "Discover L0 test-only correction HEAD and regression runs; keep R3 physical runs 46338953111 and 46338953108 on immutable feature PIN 38da4963. Compare exact diff: only test fixture and docs. Reuse actual R3 physical results only within that verified impact scope; final DBG43 all same SHA. On failures analyze raw artifacts before DBG39.",
   "user_intervention_required": false,
   "execution_limit": "No connected persistent host; no verified CI completion event-to-agent binding. Chat API checks only; no 1h automation.",
   "release_status": "HOLD",
-  "last_updated_at": "2026-11-30T01:40:00Z",
+  "last_updated_at": "2026-11-30T02:09:25Z",
   "last_updated_at_note": "Resolve actual commit and run timestamps at next remote audit.",
   "previous_feature_sha": "47dc213a903cf7df515dae5ca5a7561150d733d1"
 }

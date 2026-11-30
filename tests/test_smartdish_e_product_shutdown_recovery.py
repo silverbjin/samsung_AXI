@@ -18,7 +18,7 @@ def test_no_retry_after_process_exit():
     assert not r["paused"] and len(r["attempts"])==1
 
 def blocked():
-    begin=10.;end=13.15
+    begin=10.;end=13.17
     rec={"receipt":{"gate_started_s":begin,"deadline_s":13.,"outcome":"TIMEOUT","postcheck_dwell_s":0.,
         "initial":{"last_at":9.8},"final":{"steady_s":end,"last_at":11.0,"age_s":end-11.,"verified":False}},
         "callbacks":[{"duplicate":False,"received_at":11.,"sim_ns":20}]}
