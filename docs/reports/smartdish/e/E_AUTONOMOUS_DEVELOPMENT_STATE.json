@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "repository": "silverbjin/samsung_AXI",
+  "branch": "integration/smartdish-product-recovery",
+  "pr": 66,
+  "current_dbg": 37,
+  "phase": "WAIT_FOR_CI_COMPLETION",
+  "last_successful_feature_sha": "757e69d739f9ae49ff03def54628066952d930ec",
+  "current_feature_sha": "7bea92f7edeed6395e18cc91ee55c0f093985711",
+  "product_runtime_unchanged_from": "050b820f9a9dee19a90287ab47832de62858a711",
+  "latest_remote_head_at_audit": "7bea92f7edeed6395e18cc91ee55c0f093985711",
+  "head_note": "This document-only ledger commit is distinct from the tested feature/harness SHA; resolve live ref on resume.",
+  "required_ci": [
+    {
+      "name": "actual DDS L1",
+      "run_id": 46327228620,
+      "run_attempt": 1,
+      "head_sha": "7bea92f7edeed6395e18cc91ee55c0f093985711",
+      "status": "in_progress",
+      "conclusion": null,
+      "artifact_ids": [],
+      "event_key": "silverbjin/samsung_AXI:7bea92f7edeed6395e18cc91ee55c0f093985711:46327228620:1:37"
+    },
+    {
+      "name": "L0",
+      "run_id": 46319616646,
+      "run_attempt": 1,
+      "head_sha": "050b820f9a9dee19a90287ab47832de62858a711",
+      "status": "completed",
+      "conclusion": "success",
+      "artifact_ids": [
+        15333308385
+      ],
+      "artifact_integrity": "ZIP digest and exact 5/5 index verified; JUnit 134 passed, zero failures/errors/skips",
+      "reuse_scope": "workflow-only ownership correction; product and L0 test bytes unchanged; DBG43 rerun required"
+    }
+  ],
+  "processed_events": [
+    {
+      "event_key": "silverbjin/samsung_AXI:050b820f9a9dee19a90287ab47832de62858a711:46319616702:1:37",
+      "conclusion": "failure",
+      "artifact_id": 15332793307,
+      "artifact_integrity": "ZIP SHA256 and internal 1/1 index verified; source_sha.txt empty; no DDS execution",
+      "first_fault": "GIT_DUBIOUS_OWNERSHIP_EXIT_128"
+    }
+  ],
+  "first_failure_code": "GIT_DUBIOUS_OWNERSHIP_EXIT_128",
+  "root_cause": "Container checkout registered safe.directory under temporary HOME; later git rev-parse failed ownership protection before dependency installation. Local mismatched UID RED 128; command-scoped exact-path GREEN 0.",
+  "debug_cycle": 1,
+  "patch": "Only DDS workflow: git -c safe.directory=$GITHUB_WORKSPACE rev-parse HEAD; compare recorded SHA to GITHUB_SHA. No wildcard trust or product changes.",
+  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_37_R1_CI_GIT_OWNERSHIP_EDU_KO.md",
+  "next_action": "Observe current DDS Run 46327228620 attempt 1 to completion, inspect required job and download/hash all evidence; verify actual 13 cases (6 positive/7 negative); on failure debug first fault, otherwise assess remaining DDS delay/time discontinuity scope before DBG38.",
+  "user_intervention_required": false,
+  "execution_limit": "No connected persistent host; no verified CI completion event-to-agent binding. Chat API checks only; no 1h automation.",
+  "release_status": "HOLD",
+  "last_updated_at": "2026-11-30T00:09:52Z",
+  "last_updated_at_note": "GitHub run updated_at observed during this audit; not a scheduler trigger."
+}
