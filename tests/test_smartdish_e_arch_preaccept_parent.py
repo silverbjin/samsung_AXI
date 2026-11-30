@@ -44,6 +44,31 @@ class TParent(unittest.TestCase):
         self.assertEqual(p.handoffs[0]["selected_at_accept"]["row"]["health_seq"],1)
         self.assertEqual(p.gate.fault["reason"],"PREPARE_PENDING_ACCEPT_OBSERVATION_EXPIRED")
         self.assertEqual(p.gate.actual["goal_uuid"],e["goal_uuid"])
+    def failure(self,p,**kw):
+        return p.withdraw_failed("CONTACT_OBSERVATION",**(dict(nav_active=False,nav_locked=True,transfer_locked=True,
+            deferred_pending=False,nav_quiescent=True,goal_count=2)|kw))
+    def test_failed_undispatched_withdraw_preserves_first_fault(self):
+        p,t,events=self.setup();self.offer(p,t,self.row(faults=["CONTACT_OBSERVATION"]))
+        first=p.poll()["fault"];self.assertTrue(self.failure(p))
+        self.assertEqual(p.gate.phase,"IDLE");self.assertEqual(p.gate.fault,first);self.assertIsNone(p.gate.actual)
+        self.assertEqual(events[-1]["kind"],"withdraw");self.assertNotIn("goal_uuid",events[-1])
+        self.assertEqual(events[-1]["failure_closure"]["first_parent_fault"],first)
+        self.assertTrue(p.withdrawals[-1]["transport_sent"]);self.assertFalse(p.begin(REQ,[]))
+    def test_failed_withdraw_requires_no_send_and_locks(self):
+        for change in (dict(nav_active=True),dict(nav_locked=False),dict(transfer_locked=False),dict(deferred_pending=True)):
+            p,t,events=self.setup();self.assertFalse(self.failure(p,**change));self.assertEqual(len(events),1)
+            self.assertEqual(p.gate.phase,"PREPARED")
+        p,t,events=self.setup();self.offer(p,t);self.assertTrue(p.dispatch())
+        self.assertFalse(self.failure(p));self.assertEqual(p.gate.phase,"DISPATCHED");self.assertEqual(len(events),2)
+    def test_withdraw_transport_failure_stays_open(self):
+        p,t,events=self.setup()
+        def fail(_):raise OSError("fixture send loss")
+        p.send=fail;self.assertFalse(self.failure(p));self.assertEqual(p.gate.phase,"PREPARED")
+        self.assertFalse(p.withdrawals[-1]["transport_sent"]);self.assertFalse(p.closed)
+    def test_unverified_stop_not_fabricated(self):
+        p,t,events=self.setup();self.assertTrue(self.failure(p,nav_quiescent=False))
+        self.assertFalse(events[-1]["failure_closure"]["nav_quiescent"])
+        self.assertEqual(events[-1]["failure_closure"]["scope"],"ABORTED_UNDISPATCHED_REQUEST_NOT_STOP_ACK")
     def test_receiver_demux_actual_socket(self):
         with tempfile.TemporaryDirectory() as d:
             a,b=pair();pre=[];health=[];r=HeartbeatReceiver(a,d,SRC,RUN,offer=health.append,prepare_offer=pre.append)

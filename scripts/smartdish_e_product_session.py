@@ -462,6 +462,15 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 while time.monotonic()<until and not phys.stop.verified(time.monotonic()):runtime.step()
                 m["nav_quiescent"]=phys.stop.verified(time.monotonic())
             except Exception:pass
+        if runtime and preaccept and arch_shadow is not None and arch_shadow.preaccept.gate.phase=="PREPARED":
+            # A has locked/cleared the request. Only a provably undispatched
+            # request may close without a Goal UUID; keep the first failure.
+            try:
+                m["preaccept_failure_withdraw_sent"]=arch_shadow.preaccept.withdraw_failed(str(exc),
+                    nav_active=runtime.nav.active is not None,nav_locked=runtime.nav.locked,
+                    transfer_locked=runtime.transfer.locked,deferred_pending=runtime.deferred_goal.request is not None,
+                    nav_quiescent=m.get("nav_quiescent") is True,goal_count=e["navigate_to_pose_goals_sent"])
+            except Exception as err:m["preaccept_failure_withdraw_error"]=repr(err)
         if runtime and m.get("cancel_drained"):
             # Allow actual DDS cancellation receipt to reach D/UI before teardown.
             until=time.monotonic()+2.

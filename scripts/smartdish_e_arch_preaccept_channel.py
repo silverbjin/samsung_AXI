@@ -11,7 +11,7 @@ class RequestObservation:
         self.source=source;self.run=run;self.geom=geom;self.set_active=set_active
         self.phase="IDLE";self.seq=0;self.last_event_ns=0;self.request=None;self.ids=None
         self.last=None;self.first_fault=None;self.faults=[];self.events=[];self.used=set()
-        self.sent=0;self.lost=0;self.sent_receipts=OrderedDict();self.sent_origins={};self.dispatch_receipt=None;self.registration_handoffs=[]
+        self.sent=0;self.lost=0;self.sent_receipts=OrderedDict();self.sent_origins={};self.dispatch_receipt=None;self.registration_handoffs=[];self.withdrawals=[]
     def fail(self,code,now,health_seq=None):
         if code not in self.faults:self.faults.append(code)
         if self.first_fault is None:
@@ -42,6 +42,18 @@ class RequestObservation:
                 else:self.dispatch_receipt=deepcopy(chosen)
             elif kind=="withdraw":
                 if self.phase!="PREPARED" or key!=self.request or ids!=self.ids:raise ValueError("PREACCEPT_CHANNEL_WITHDRAW")
+                proof=event.get("failure_closure")
+                if proof is not None:
+                    if (proof["scope"]!="ABORTED_UNDISPATCHED_REQUEST_NOT_STOP_ACK" or not isinstance(proof["reason"],str)
+                        or not proof["reason"] or len(proof["reason"])>256 or proof["nav_active"] is not False
+                        or proof["nav_locked"] is not True or proof["transfer_locked"] is not True
+                        or proof["deferred_pending"] is not False or type(proof["nav_quiescent"]) is not bool
+                        or type(proof["goal_count"]) is not int or proof["goal_count"]<0
+                        or not isinstance(proof["first_parent_fault"],dict)
+                        or self.dispatch_receipt is not None):
+                        raise ValueError("PREACCEPT_CHANNEL_WITHDRAW_PROOF")
+                self.withdrawals.append(dict(event=deepcopy(event),received_ns=now,first_child_fault=deepcopy(self.first_fault),
+                    scope="CHILD_REQUEST_CLOSED_NOT_STOP_ACK"))
                 self.used.add((key["request_id"],key["leg"]));self.phase="IDLE";self.request=None;self.ids=None;self.last=None;self.set_active(False)
             else:raise ValueError("PREACCEPT_CHANNEL_KIND")
             self.seq=event["seq"];self.last_event_ns=event["steady_ns"];ok=True
@@ -95,4 +107,4 @@ class RequestObservation:
     def receipt(self):
         return dict(channel=CHANNEL,source_sha=self.source,run_id=self.run,phase=self.phase,
             request=self.request,events=self.events,first_fault=self.first_fault,faults=self.faults,
-            sent=self.sent,lost=self.lost,dispatch_receipt=self.dispatch_receipt,registration_handoffs=self.registration_handoffs,motion_authorization="NONE")
+            sent=self.sent,lost=self.lost,dispatch_receipt=self.dispatch_receipt,registration_handoffs=self.registration_handoffs,withdrawals=self.withdrawals,motion_authorization="NONE")

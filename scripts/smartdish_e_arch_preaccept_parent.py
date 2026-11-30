@@ -12,7 +12,7 @@ class PreacceptParent:
         self.source=source;self.run=run;self.send=send;self.clock=clock
         self.gate=PreparedGate(source,run);self.queue=Queue(maxsize=capacity)
         self.overflow=False;self.events=[];self.dispatches=[];self.handoffs=[]
-        self.closed={};self.received=0;self.trailing=0;self.last_received_seq=0;self.last_used=None
+        self.closed={};self.withdrawals=[];self.received=0;self.trailing=0;self.last_received_seq=0;self.last_used=None
     def offer(self,receipt):
         try:self.queue.put_nowait(receipt)
         except Full:self.overflow=True
@@ -90,14 +90,34 @@ class PreacceptParent:
                 self.closed[key]=dict(request=deepcopy(self.gate.request),loaded_ids=deepcopy(self.gate.ids),steady_ns=now)
             return self.gate.close(row,now)
         return True
-    def withdraw(self):
+    def withdraw(self,*,failure=None):
         if self.gate.phase!="PREPARED":return False
-        now=self.clock();key=(self.gate.request["request_id"],self.gate.request["leg"])
-        self.closed[key]=dict(request=deepcopy(self.gate.request),loaded_ids=deepcopy(self.gate.ids),steady_ns=now)
-        ok=self.emit("withdraw",now)
+        now=self.clock();req=deepcopy(self.gate.request);key=(req["request_id"],req["leg"])
+        # PREPARED alone is not a receipt that no action was sent.
+        # Refuse to erase any request with dispatch/accept evidence.
+        if self.gate.actual is not None or any(x["request"]==req for x in self.dispatches) or any(request_key(x["event"])==req for x in self.handoffs):
+            return self.gate.fail("PREPARE_PARENT_WITHDRAW_DISPATCH_EVIDENCE",now)
+        extra={} if failure is None else {"failure_closure":deepcopy(failure)}
+        record=dict(request=req,loaded_ids=deepcopy(self.gate.ids),steady_ns=now,first_parent_fault=deepcopy(self.gate.fault),failure_closure=deepcopy(failure),transport_sent=False)
+        ok=self.emit("withdraw",now,**extra)
+        record["transport_sent"]=ok;self.withdrawals.append(record)
+        if not ok:return False # do not claim request closure on failed transport
+        self.closed[key]=dict(request=req,loaded_ids=deepcopy(self.gate.ids),steady_ns=now)
         self.gate.used.add(key);self.gate.phase="IDLE";self.gate.request=None;self.gate.ids=None;self.gate.last=None
-        return ok
+        return True
+    def withdraw_failed(self,reason,*,nav_active,nav_locked,transfer_locked,deferred_pending,nav_quiescent,goal_count):
+        if self.gate.phase!="PREPARED":return False
+        now=self.clock()
+        if (not isinstance(reason,str) or not reason or nav_active is not False or nav_locked is not True
+            or transfer_locked is not True or deferred_pending is not False or type(nav_quiescent) is not bool
+            or type(goal_count) is not int or goal_count<0):
+            return self.gate.fail("PREPARE_PARENT_WITHDRAW_UNPROVEN_NO_SEND",now)
+        self.gate.fail("PREPARE_PARENT_ABORTED_BEFORE_SEND",now)
+        proof=dict(scope="ABORTED_UNDISPATCHED_REQUEST_NOT_STOP_ACK",reason=reason[:256],nav_active=False,
+            nav_locked=True,transfer_locked=True,deferred_pending=False,nav_quiescent=nav_quiescent,goal_count=goal_count,
+            first_parent_fault=deepcopy(self.gate.fault))
+        return self.withdraw(failure=proof)
     def receipt(self):
         return dict(scope="CI_ADDITIVE_PREACCEPT_NOT_MOTION_AUTHORITY",decision=self.poll(),events=self.events,
-            dispatches=self.dispatches,handoffs=self.handoffs,received=self.received,trailing=self.trailing,
+            dispatches=self.dispatches,handoffs=self.handoffs,withdrawals=self.withdrawals,received=self.received,trailing=self.trailing,
             overflow=self.overflow,motion_authorization="NONE",existing_live_guard="UNCHANGED")

@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_ACTUAL_NOMINAL_PREACCEPT_ADDITIVE_PASS_NEGATIVE_EQUIVALENCE_AND_CLOSURE_PENDING",
+  "ARCH_G02": "G02_05_06_UNDISPATCHED_FAILURE_CLOSURE_IMPLEMENTED_FOCUSED_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "G02-05-06: actual physical hazard negative equivalence and preaccept undispatched closure. Preserve nominal preaccept PIN6414ba1d; existing guards remain authoritative. Start focused closure and actual negative admission/review contract; no G03 until G02-06/07 complete.",
+  "next": "Check explicit undispatched failure closure L0 and actual child DDS contact-before-dispatch withdrawal (plus legacy child regressions). Then actual scoped Gazebo negative/failure closure, full physical hazard equivalence before G02-06.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",

@@ -10,9 +10,10 @@ from smartdish_e_arch_health_gate import HealthGate
 from smartdish_a04_clearance import NOMINAL
 from smartdish_e_arch_tf_inputs import POSE_PREFIX
 from smartdish_robot.product_physics import ROBOT
-CASES=("normal_prepare","contact_before_accept","initial_tf_pending")
+CASES=("normal_prepare","contact_before_accept","initial_tf_pending","contact_before_dispatch_withdraw")
 from smartdish_e_arch_preaccept import PreparedGate
 from smartdish_e_arch_preaccept_channel import CHANNEL
+from smartdish_e_arch_preaccept_parent import PreacceptParent
 def need(ok,code):
     if not ok:raise RuntimeError(code)
 def save(p,v):p.write_text(json.dumps(v,indent=2,allow_nan=False)+"\n")
@@ -42,6 +43,8 @@ def main(case,out):
     ident=dict(source_sha=source,run_id=run,request_id="fixture-"+case,leg="TO_TABLE",goal_uuid="a"*32)
     gate=HealthGate(source,run);prepared=PreparedGate(source,run);a,b=pair();rclpy.init();nodes=[]
     pre_rows=[];pre_events=[];request={k:v for k,v in ident.items() if k!="goal_uuid"};request["loaded_ids"]=[]
+    parent=PreacceptParent(source,run,lambda v:send(a,v)) if case=="contact_before_dispatch_withdraw" else None
+    if parent is not None:prepared=parent.gate;pre_events=parent.events
     def node(name):
         n=rclpy.create_node(name);nodes.append(n);return n
     src=node("arch_process_fixture_source");cm=node("collision_monitor");smooth=node("velocity_smoother")
@@ -89,7 +92,10 @@ def main(case,out):
             except BlockingIOError:break
             t=time.monotonic_ns();h=json.loads(payload)
             if h.get("channel")==CHANNEL:
-                pre_rows.append(dict(received_ns=t,row=h));prepared.observe(h,t,t);continue
+                q=dict(received_ns=t,row=h);pre_rows.append(q)
+                if parent is not None:parent.offer(q);parent.poll()
+                else:prepared.observe(h,t,t)
+                continue
             need(heartbeat_state(h,source,run,ident,t,last_hb_seq)=="FRESH_SHADOW","ARCH_PROCESS_HEARTBEAT")
             last_hb_seq=h["health_seq"];rows.append(dict(received_ns=t,row=h))
             if gate.active is not None:gate.observe(h,t)
@@ -132,8 +138,10 @@ def main(case,out):
         need(snap["current"]["complete"] and ROBOT in snap["previous_pose_stamps"],"ARCH_PROCESS_WARMUP_TF")
         if case=="initial_tf_pending":
             spin_for(.2,tf_gap=True)
-        need(prepared.prepare(request,time.monotonic_ns()),"PREPARE_PARENT")
-        pre_event("prepare")
+        if parent is not None:need(parent.begin(request,[]),"PREPARE_PARENT")
+        else:
+            need(prepared.prepare(request,time.monotonic_ns()),"PREPARE_PARENT")
+            pre_event("prepare")
         if case=="initial_tf_pending":
             spin_for(.15,tf_gap=True)
             need(len(pre_rows)>=2 and all(x["row"]["readiness_pending"] and not x["row"]["faults"] for x in pre_rows)
@@ -146,6 +154,29 @@ def main(case,out):
         need(len(pre_rows)>=2 and prepared.decision(time.monotonic_ns())["ready_shadow"],"PREPARE_CHILD_BASELINE:"+str(prepared.fault))
         spin_for(.2)
         need(len(pre_rows)>=4 and not prepared.fault and pre_rows[-1]["row"]["valid_until_ns"]>pre_rows[0]["row"]["valid_until_ns"],"PREPARE_REFRESH")
+        if parent is not None:
+            spin_for(.15,contact_bad=True);spin_for(.15)
+            d=parent.poll();need(d["fault"] is not None and d["phase"]=="PREPARED" and d["actual_uuid"] is None and not d["ready_shadow"],"PREPARE_WITHDRAW_CONTACT")
+            first=d["fault"]
+            need(parent.withdraw_failed("CONTACT_OBSERVATION",nav_active=False,nav_locked=True,transfer_locked=True,
+                deferred_pending=False,nav_quiescent=True,goal_count=0),"PREPARE_WITHDRAW_SEND")
+            spin_for(.15);proc.send_signal(signal.SIGTERM);proc.wait(timeout=5);drain()
+            rc=json.loads((out/"safety/preaccept_events.json").read_text());inbox=json.loads((out/"safety/identity_events.json").read_text())
+            w=json.loads((out/"safety/writer_receipt.json").read_text());pr=parent.receipt()
+            need(proc.returncode==0 and w["complete"] and rc["phase"]=="IDLE" and pr["decision"]["phase"]=="IDLE" and pr["decision"]["fault"]==first,"PREPARE_WITHDRAW_CLOSED")
+            need(rc["first_fault"]["code"]=="CONTACT_OBSERVATION" and rc["withdrawals"][0]["first_child_fault"]==rc["first_fault"] and rc["withdrawals"][0]["event"]==pre_events[-1],"PREPARE_WITHDRAW_STICKY_ORIGIN")
+            need(not rows and not events and not parent.dispatches and not parent.handoffs and inbox["event_count"]==0 and inbox["active"] is None and [x["kind"] for x in pre_events]==["prepare","withdraw"],"PREPARE_WITHDRAW_NO_ACTION")
+            need(rc["sent"]==len(pre_rows)==pr["received"] and rc["lost"]==0,"PREPARE_WITHDRAW_RECEIPTS")
+            with gzip.open(out/"safety/history.jsonl.gz","rb") as fp:raw=fp.read()
+            need(hashlib.sha256(raw).hexdigest()==w["logical_sha256"],"PREPARE_WITHDRAW_HISTORY")
+            history={x["health_seq"]:x for x in map(json.loads,raw.splitlines())}
+            need(all(history[x["row"]["health_seq"]]["preaccept_receipt"]==x["row"] for x in pre_rows),"PREPARE_WITHDRAW_ORIGIN_JOIN")
+            save(out/"withdraw_parent.json",pr)
+            save(out/"result.json",dict(case=case,source_sha=source,run_id=run,prepared_receipts=len(pre_rows),
+                accepted_heartbeats=0,initial_pending_receipts=0,first_fault=rc["first_fault"],faults=rc["faults"],child_exit=proc.returncode,
+                history_rows=len(history),velocity_messages_published=0,motion_authorization="NONE",
+                result="ARCH_PREACCEPT_CHILD_PASS",scope="ACTUAL_CHILD_DDS_FIXTURE_NOT_GAZEBO_OR_ACTION",withdrawal_closed=True))
+            return
         need(prepared.dispatched(time.monotonic_ns()),"PREPARE_DISPATCH")
         pre_event("dispatched")
         if case=="contact_before_accept":
