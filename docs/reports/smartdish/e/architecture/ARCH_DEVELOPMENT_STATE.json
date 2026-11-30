@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_03_IPC_AND_REVIEW_L0_GREEN_ACTUAL_NOMINAL_REQUESTED",
+  "ARCH_G02": "G02_05_03_ACTUAL_NOMINAL_RED_ODOM_COMMON_GAP_ACTUAL_CANCEL_PROVEN",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Run 46375197222 actual mission + B/observation/safety independent QA. Inspect first failure if RED; never relax old guard. Actual negative fault, pre-accept and exact cancellation proof remain.",
+  "next": "G02-05-03 DBG01: reproduce actual RED forensic using original archive; targeted lossless observer CPU reduction and process telemetry, focused regression before one new physical comparison. Keep old guard and all thresholds.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -266,8 +266,34 @@
       "source_sha": "5d30e4fd7646ee8deb9d3e041dec17eda6b84955",
       "run_id": 46375197222,
       "job_id": 141700973016,
-      "status": "IN_PROGRESS",
-      "scope": "ACTUAL_NOMINAL_SAFETY_SHADOW_NO_AUTHORITY"
+      "status": "FAIL",
+      "scope": "ACTUAL_NOMINAL_SAFETY_SHADOW_NO_AUTHORITY",
+      "first_fault": "E_MOVING_SENSOR_OR_GRAPH",
+      "first_predicate": "ODOM_FRESHNESS",
+      "qa_job_id": 141705294503,
+      "artifacts": [
+        {
+          "id": 15356851694,
+          "digest": "4fb254789a78181f88bf2eb539b56ee17aefd565709cd3fb1f3e3d91ada7f021"
+        },
+        {
+          "id": 15356921600,
+          "digest": "4cbd6d3b2afcebdb1ec4ad482265a64611ee6bb1f5b150c14fcfa4bb3d4265ff"
+        }
+      ],
+      "tar_sha256": "39f0d2fa2cfc6ea8112d52e690f288990f0cd6089255ab404a2355bfe5dac302",
+      "internal_files": 136,
+      "archive_verified": true,
+      "old_odom_age_s": 0.301013543,
+      "new_odom_age_s": 0.303065282,
+      "raw_odom_gap_s": 0.299957558,
+      "actual_terminal": "CANCELED",
+      "actual_raw_stop_dwell_s": 1.363472567,
+      "shadow_heartbeat_count": 3136,
+      "raw_rows": 340090,
+      "shadow_rows": 7011,
+      "recorder_drop": 0,
+      "safety_equivalence": "PARTIAL_ACTUAL_ODOM_FAULT_AGREEMENT_NOT_COMPLETE"
     }
   ],
   "historical_config_diff": {
