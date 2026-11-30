@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_03_DBG02_NOMINAL_B_AND_SAFETY_PASS_RAW_REQUEST_INTEGRITY_RED_FOCUSED_FIX_PENDING",
+  "ARCH_G02": "G02_05_03_DBG02_REQUEST_GATE_FOCUSED_GREEN_ACTUAL_RECHECK_REQUESTED",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check focused named D+A+raw recorder request gate L0 and actual DDS L1. Then a single actual nominal recheck only after focused GREEN. Preserve prior B and safety success but overall FAIL. Do not alter old guard or waive raw request.",
+  "next": "Check single actual nominal recheck after named D+A+raw recorder discovery fix. Strict B/observation/safety review, then original timing/recompute. No G03 until full G02 equivalence and fault isolation.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -422,6 +422,24 @@
       "recompute_mismatch": 0,
       "observed_value_mismatch": 0,
       "missing_cross_receiver_clock": 5
+    },
+    {
+      "source_sha": "65f64fa89b5ba65a478fe50251f35b3be21306c2",
+      "run_id": 46380283269,
+      "status": "PASS",
+      "l0": "8",
+      "l1": "ACTUAL_DDS_D_A_ONLY_RED_TO_ALL_3_REQUIRED_GREEN_RAW_EXACTLY_ONE",
+      "artifacts": [
+        {
+          "id": 15357898307,
+          "digest": "e4f74a317812bd081905dcb79995ad7c571ec3f2a6ccfb6caeb34aab44f1d39f"
+        },
+        {
+          "id": 15357898428,
+          "digest": "7e2d2c8f88310714d1ff7e8f0f26918563cc2be24cc63b39728e0d17804263ad"
+        }
+      ],
+      "archive_verified": true
     }
   ],
   "historical_config_diff": {
