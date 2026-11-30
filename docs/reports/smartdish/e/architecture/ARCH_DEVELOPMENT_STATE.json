@@ -7,12 +7,12 @@
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
-  "ARCH_G03": "ORIGINAL_OFF_REPLAY_GREEN_ACTUAL_DDS_BOUNDARY_REQUESTED",
-  "ARCH_G04": "SKIPPED_G03_SHADOW_RED",
+  "ARCH_G03": "PHYSICAL_OFF_PASS_SHADOW_REPLAY_L1_PASS_INHERITANCE_GATE_REQUESTED",
+  "ARCH_G04": "CONDITIONAL_AFTER_G03_INHERITANCE_GATE",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check G03 actual DDS Run46441674146 terminal first. G04 inherited gate and workflow prepared, request marker absent. If focused DDS PASS, verify result/internal index then create exact request; G04 actual ON only after offline inheritance gate success. Original OFF actual/B PASS and original Shadow FAIL retained; no new authority.",
+  "next": "Review G04 chain G03 inheritance gate actual terminal first; G04 actual ON auto starts only on gate PASS. Original OFF full physical/B/observation PASS, original shadow RED retained; replay and actual DDS changed-boundary PASS. No new OFF Gazebo run. On actual G04 RED analyze original artifacts, free Copilot optional candidate only. Owner/main HOLD.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1913,6 +1913,28 @@
           "id": 15387884388,
           "digest": "694cab620b9bc59befad8548e11950a75097b92ca27fcb174a525f8362bad469",
           "zip_verified": true
+        }
+      ]
+    },
+    {
+      "source_sha": "a8580810da8660ecbe427a582b054ad5fb2e56c8",
+      "run_id": 46441674146,
+      "job_id": 141928085374,
+      "status": "PASS",
+      "scope": "G03_NOMINAL_TRANSITION_ACTUAL_CHILD_DDS_IPC_FIXTURE_NOT_GAZEBO",
+      "history_rows": 71,
+      "heartbeats": 11,
+      "pending": 2,
+      "child_exit": 0,
+      "velocity_messages_published": 0,
+      "motion_authorization": "NONE",
+      "artifacts": [
+        {
+          "id": 15389771983,
+          "digest": "b52e988336ad58dda72b52d12754b6a6a7ede2aa56d9ea8483fa982a19205571",
+          "zip_verified": true,
+          "internal_files": 19,
+          "result_sha256": "e2abab26db3f4b59860e0b31e418de4217b93d61c6c021aa5f75fe8fe6306873"
         }
       ]
     }

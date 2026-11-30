@@ -1,0 +1,10 @@
+{
+  "scope": "G04_SYNTHETIC_ON_AFTER_G03_INHERITANCE",
+  "original_off_run": 46430062898,
+  "replay_run_id": 46441170721,
+  "dds_run_id": 46441674146,
+  "dds_source_sha": "a8580810da8660ecbe427a582b054ad5fb2e56c8",
+  "dds_result_sha256": "e2abab26db3f4b59860e0b31e418de4217b93d61c6c021aa5f75fe8fe6306873",
+  "owner": false,
+  "private_model": false
+}
