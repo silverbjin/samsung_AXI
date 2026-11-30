@@ -7,7 +7,17 @@ on:
 permissions:
   contents: read
 jobs:
+  apt-policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Focused mirror failover policy and shell syntax
+        run: |
+          bash -n scripts/smartdish_e_ci_apt.sh scripts/smartdish_e_ci_apt_policy.sh tests/test_smartdish_e_ci_apt_policy.sh
+          bash tests/test_smartdish_e_ci_apt_policy.sh
   actual-off:
+    needs: apt-policy
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     container:
@@ -186,12 +196,13 @@ jobs:
           name: e-arch-g04-on-qa-${{ github.run_id }}
           path: qa/
   completion:
-    needs: [actual-off, independent-qa, actual-on, independent-on-qa]
+    needs: [apt-policy, actual-off, independent-qa, actual-on, independent-on-qa]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     steps:
       - name: Save machine-readable continuation state
         env:
+          APT_POLICY: ${{ needs.apt-policy.result }}
           OFF_RUN: ${{ needs.actual-off.result }}
           OFF_QA: ${{ needs.independent-qa.result }}
           ON_RUN: ${{ needs.actual-on.result }}
@@ -201,8 +212,9 @@ jobs:
           python - <<'PY'
           import json,os
           from pathlib import Path
-          r={k:os.environ[k] for k in ("OFF_RUN","OFF_QA","ON_RUN","ON_QA")}
+          r={k:os.environ[k] for k in ("APT_POLICY","OFF_RUN","OFF_QA","ON_RUN","ON_QA")}
           next_step=("REVIEW_G03_G04_ARTIFACTS_FOR_G05" if all(x=="success" for x in r.values()) else
+              "ANALYZE_APT_POLICY_RED" if r["APT_POLICY"]!="success" else
               "ANALYZE_G03_ORIGINAL_RED_ARTIFACT" if r["OFF_RUN"]!="success" or r["OFF_QA"]!="success" else "ANALYZE_G04_ORIGINAL_RED_ARTIFACT")
           Path("continuation/next.json").write_text(json.dumps(dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],jobs=r,next=next_step,release="HOLD_NO_MAIN_MERGE"),indent=2)+"\n")
           print(next_step)

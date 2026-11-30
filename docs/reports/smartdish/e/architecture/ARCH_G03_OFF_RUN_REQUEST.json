@@ -4,5 +4,8 @@
   "policy": "v2",
   "chain": "G03_OFF_STRICT_GATE_THEN_G04_SYNTHETIC_ON",
   "owner": false,
-  "private_model": false
+  "private_model": false,
+  "retry_of": 46429281810,
+  "reason": "APT_DOWNLOAD_FAILOVER_AFTER_UPDATE_PASS",
+  "policy_test": "7_CASES_BEFORE_ACTUAL"
 }

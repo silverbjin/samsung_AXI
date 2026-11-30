@@ -7,12 +7,12 @@
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
-  "ARCH_G03": "ACTUAL_COMMON_OFF_L2_REQUESTED",
+  "ARCH_G03": "INFRA_RED_APT_DOWNLOAD_FAILOVER_CANDIDATE_REQUESTED",
   "ARCH_G04": "CONDITIONAL_AFTER_G03_STRICT_QA",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect active Run46429281810 job outcomes and sealed artifacts. G04 is automatic on G03 actual+QA+gate PASS. If RED, use completion/next.json and original artifacts, first-fault analysis before any rerun. Review G03/G04 full raw evidence and common mode gate before G05. No external AI event connector available.",
+  "next": "Check new G03 chain apt-policy focused job. Only PASS starts G03 actual; G04 only after G03 independent strict QA. Original 46429281810 failed before mission, event chain correctly skipped ON and recorded next.json. No code changes to robot/safety or deadline.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1818,6 +1818,38 @@
         46426864169,
         46426864398
       ]
+    },
+    {
+      "source_sha": "c438b57888795244fb12d362cf983938b49fad89",
+      "run_id": 46429281810,
+      "attempt": 1,
+      "status": "INFRA_FAILURE",
+      "scope": "G03_OFF_BEFORE_BUILD_OR_GAZEBO",
+      "first_fault": "APT_INSTALL_FETCH_FAILURE_EXIT_100",
+      "actual_job": 141884387920,
+      "qa_job": 141885134330,
+      "completion_job": 141885436950,
+      "g04": "SKIPPED",
+      "artifacts": [
+        {
+          "id": 15383926941,
+          "digest": "688fd37ce7801599936232cc93a5afc6c53374a2e25b00758655fe44b320faf4",
+          "zip_verified": true
+        },
+        {
+          "id": 15384351852,
+          "digest": "a51c144ce5cd7d485233fafe1dc193d78791c98b6f9b23faaa233ddde0f8c574",
+          "zip_verified": true
+        },
+        {
+          "id": 15382967849,
+          "digest": "9a60558f99145524b4119f1bd6740d8e0053b83c38892943df1952b301d00075",
+          "zip_verified": true
+        }
+      ],
+      "tar_sha256": "2385f2b3fb4800485499db8ba2aad5a366ffb697e14ce9bdb02622a2d13292ac",
+      "internal_files": 7,
+      "completion_next": "ANALYZE_G03_ORIGINAL_RED_ARTIFACT"
     }
   ],
   "historical_config_diff": {
@@ -1882,15 +1914,5 @@
       "G05 release evidence",
       "G06 Owner"
     ]
-  },
-  "active_run": {
-    "run_id": 46429281810,
-    "source_sha": "c438b57888795244fb12d362cf983938b49fad89",
-    "attempt": 1,
-    "status": "in_progress",
-    "scope": "G03_OFF_THEN_G04_SYNTHETIC_ON_CONDITIONAL",
-    "off_job": 141884387920,
-    "automatic_downstream": "G04_IF_G03_ACTUAL_AND_QA_SUCCESS",
-    "release": "HOLD"
   }
 }

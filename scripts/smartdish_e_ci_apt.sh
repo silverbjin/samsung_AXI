@@ -26,18 +26,18 @@ case "${SMARTDISH_CI_APT_MIRROR_ORDER:-default}" in
   us_first) mirrors=(https://us.archive.ubuntu.com/ubuntu https://mirrors.edge.kernel.org/ubuntu) ;;
   *) echo E_CI_APT_MIRROR_ORDER_INVALID >&2; exit 2 ;;
 esac
-selected=""
-for i in "${!mirrors[@]}"; do
-  mirror="${mirrors[i]}"
-  printf 'E_CI_APT_MIRROR_ATTEMPT=%s\n' "$mirror"
+# Fall back to the original signed Ubuntu hosts over HTTPS only. Preserve suites,
+# components, Signed-By and original archive/security distinction.
+mirrors+=(original_https)
+prepare_mirror() {
+  local mirror="$1" j
   for j in "${!sources[@]}"; do
-    sed -E "s@https?://(archive|security)\\.ubuntu\\.com/ubuntu([/[:space:]]|$)@${mirror}\\2@g" "$backup/$((j+1))" > "${sources[j]}"
+    if [[ "$mirror" == original_https ]]; then
+      sed -E 's@http://(archive|security)\.ubuntu\.com/ubuntu([/[:space:]]|$)@https://\1.ubuntu.com/ubuntu\2@g' "$backup/$((j+1))" > "${sources[j]}"
+    else
+      sed -E "s@https?://(archive|security)\\.ubuntu\\.com/ubuntu([/[:space:]]|$)@${mirror}\\2@g" "$backup/$((j+1))" > "${sources[j]}"
+    fi
   done
-  if timeout 240 apt-get "${opts[@]}" -o APT::Update::Error-Mode=any update 2>&1 | tee "$logdir/apt_update_$((i+1)).log"; then
-    selected="$mirror"; break
-  fi
-done
-if [[ -z "$selected" ]]; then echo E_CI_APT_ALL_MIRRORS_FAILED >&2; exit 100; fi
-printf '%s\n' "$selected" | tee "$logdir/apt_selected_mirror.txt"
-timeout 600 apt-get "${opts[@]}" install -y --no-install-recommends "$@" 2>&1 | tee "$logdir/apt_install.log"
-printf 'E_CI_APT_INSTALL_PASS=%s\n' "$selected"
+}
+source "$(dirname "${BASH_SOURCE[0]}")/smartdish_e_ci_apt_policy.sh"
+smartdish_apt_acquire "$@"
