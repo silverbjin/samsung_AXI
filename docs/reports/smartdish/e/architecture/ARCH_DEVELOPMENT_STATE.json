@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_07_ON_REPLAY_PASS_OFF_DDS_TEST_CLOSURE_RED_FIX_REQUESTED",
+  "ARCH_G02": "G02_07_OFF_DDS_CORRECTED_RETRY_INFRA_ATTEMPT2_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check corrected OFF DDS Run46426852003 and new offline common runner syntax + historical nominal safety review. Original source/QA verified, no G03 request until required L1 and replay complete.",
+  "next": "Read OFF DDS Run46426852003 attempt2 terminal result and Job141878385463 logs/artifact before any G03 dispatch. If INFRA, solve installation boundary only; if test RED, inspect original evidence. Common runner syntax and prior actual nominal safety review PASS 46427495409. Close v2 G02 only with old guard retained, required DDS proof and remaining impact card review; then request G03 actual common OFF L2. No G03 marker yet.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1737,6 +1737,44 @@
       "original_source": "d2ec6f8b89f7bc423724bec13de9b3aa6a536cea",
       "tar_sha256": "1eddc303526b9e420effcca8473fa1b589fe64874bab45fdf559eb741d5d80d7",
       "internal_files": 119
+    },
+    {
+      "source_sha": "4af98ce8cc1bf5139cfb0edd8e011bff4dce6fec",
+      "run_id": 46426852003,
+      "attempt": 1,
+      "job_id": 141875912049,
+      "status": "INFRA_FAILURE",
+      "scope": "OFF_DDS_APT_BEFORE_PRODUCT_TEST",
+      "first_fault": "E_CI_APT_ALL_MIRRORS_FAILED",
+      "exit": 100,
+      "artifacts": [
+        {
+          "id": 15382756109,
+          "digest": "f5cc14f0bb7d6e2bd4ab0b973e233d37a2f0697efaaf5c993a52cf751943ed62",
+          "zip_verified": true
+        }
+      ],
+      "retry_attempt": 2
+    },
+    {
+      "source_sha": "3adfa0844c9466995e00bf353d96e28145f7bf8d",
+      "run_id": 46427495409,
+      "job_id": 141878141945,
+      "status": "PASS",
+      "scope": "COMMON_RUNNER_SYNTAX_AND_HISTORICAL_NOMINAL_SAFETY_REPLAY",
+      "original_run": 46380538535,
+      "original_source": "66ef7a8ac476c2e5edad86d7403ec99f7432b95d",
+      "history_rows": 8369,
+      "heartbeat_count": 3701,
+      "safety_equivalence": "NOT_PROVEN",
+      "tar_sha256": "00e3f67dad223acde1a12dc309950224b8a8ac4bb73d5c5ba8540b02e6f9cd27",
+      "internal_files": 140,
+      "artifacts": [
+        {
+          "id": 15381622878,
+          "digest": "59a53166175b3b5172ccbda928a241568ab0e21ce7b718ca99c7fa2ae0b367be"
+        }
+      ]
     }
   ],
   "historical_config_diff": {
