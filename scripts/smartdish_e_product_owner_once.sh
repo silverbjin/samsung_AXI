@@ -36,14 +36,15 @@ if [[ ! -e "$WORK" ]]; then
   mkdir -p "$WORK"
   git -C "$WORK" init -q
   git -C "$WORK" remote add origin "$REPO"
-  git -C "$WORK" fetch -q --depth 64 origin "$PIN"
+  git -C "$WORK" fetch -q --no-tags origin "$PIN"
   git -C "$WORK" checkout -q --detach FETCH_HEAD
 fi
 [[ -d "$WORK/.git" && "$(git -C "$WORK" remote get-url origin)" == "$REPO" ]] || { echo E_OWNER_REPO_ORIGIN;exit 2; }
 [[ "$(git -C "$WORK" rev-parse HEAD)" == "$PIN" && -z "$(git -C "$WORK" status --porcelain --untracked-files=no)" ]] || { echo E_OWNER_PIN_DRIFT_NO_RESET;exit 2; }
-git -C "$WORK" merge-base --is-ancestor "$L2_PIN" "$PIN" || { echo E_OWNER_L2_PIN_NOT_ANCESTOR;exit 2; }
 cd "$WORK"
 cmp -s "$RUNNER" scripts/smartdish_e_product_owner_once.sh || { echo E_OWNER_RUNNER_BYTES_MISMATCH;exit 2; }
+source scripts/smartdish_e_owner_pin_history.sh
+smartdish_owner_history "$WORK" "$PIN" "$L2_PIN"
 echo "E_OWNER_SOURCE_SHA=$PIN"
 echo "E_OWNER_CI_L2_BASELINE=$L2_PIN"
 RUN="$(date -u +%Y%m%dT%H%M%SZ)-$$"
@@ -57,7 +58,7 @@ mkdir -p "$(dirname "$EVD")";mkdir "$EVD";mkdir "$ROOT"
 printf '%s\n' "$PIN" > "$ROOT/source_sha.txt"
 printf '%s\n' "$UP_PIN" > "$ROOT/upstream_sha.txt"
 export SMARTDISH_E_SOURCE_SHA="$PIN" SMARTDISH_E_OWNER_PRODUCT_RUN="$RUN"
-export ROS_DOMAIN_ID="$((80+$%100))" GZ_PARTITION="smartdish_a04_owner_$RUN" ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+export ROS_DOMAIN_ID="$((80+$$%100))" GZ_PARTITION="smartdish_a04_owner_$RUN" ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 export RESTAURANT_ROOT="$WORK" TURTLEBOT3_MODEL=waffle_pi PYTHONNOUSERSITE=1
 unset PYTHONOPTIMIZE
 STARTED=0
@@ -80,7 +81,8 @@ finish() {
     /usr/bin/python3 scripts/smartdish_e_arch_owner_review.py --mode "$SMARTDISH_E_MODEL_MODE" --tar "$EVD/a04-live.tar.gz" \
       --sidecar "$EVD/a04-live.tar.gz.sha256" --repo "$WORK" --out "$EVD/qa" --source-sha "$PIN" --run-id "$RUN" 2>&1 | tee "$EVD/qa_console.log"
     qrc=${PIPESTATUS[0]}
-    cp "$EVD/qa_console.log" "$EVD/qa/qa_console.log"
+    mkdir -p "$EVD/qa"
+    cp "$EVD/qa_console.log" "$EVD/qa/qa_console.log" || { echo E_OWNER_QA_LOG_COPY_FAILED;exit 3; }
     if ! (cd "$EVD/qa" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS) ||
        ! tar -C "$EVD" -czf "$EVD/qa.tar.gz.tmp" qa || ! mv "$EVD/qa.tar.gz.tmp" "$EVD/qa.tar.gz" ||
        ! sha256sum "$EVD/qa.tar.gz" > "$EVD/qa.tar.gz.sha256"; then echo E_OWNER_QA_ARCHIVE_FAILED;exit 3;fi

@@ -1,0 +1,30 @@
+name: SmartDish G05 Owner release runner focused proof
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'docs/reports/smartdish/e/architecture/ARCH_G05_OWNER_RUNNER_REQUEST.json'
+permissions:
+  contents: read
+jobs:
+  runner-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Actual Git fixture, shell expansion, sealed manifest and existing contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p proof
+          python -m pip install pytest
+          for script in scripts/smartdish_e_product_owner_once.sh scripts/smartdish_e_product_owner_bootstrap.sh scripts/smartdish_e_owner_pin_history.sh; do bash -n "$script"; done
+          python -m py_compile scripts/smartdish_e_product_owner.py scripts/smartdish_e_arch_owner_manifest.py scripts/smartdish_e_arch_owner_review.py
+          python tests/test_smartdish_e_arch_owner_runner.py -v 2>&1 | tee proof/runner.log
+          python -m pytest -q tests/test_smartdish_e_arch_owner_observation.py tests/test_smartdish_e_product_owner_scope.py tests/test_smartdish_e_product_owner_bootstrap.py tests/test_smartdish_e_product_owner_off.py tests/test_smartdish_e_product_mode.py 2>&1 | tee proof/contracts.log
+          (cd proof && sha256sum runner.log contracts.log > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g05-owner-runner-proof-${{ github.run_id }}
+          path: proof/

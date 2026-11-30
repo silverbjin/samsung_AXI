@@ -9,10 +9,10 @@
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
   "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
   "ARCH_G04": "PASS_ACTUAL_SYNTHETIC_ON_STRICT_B_RAW_SHADOW_COMMON_MODE",
-  "ARCH_G05": "OWNER_OBSERVATION_AND_LOCAL_QA_CANDIDATE_FOCUSED_CI_REQUESTED",
+  "ARCH_G05": "OWNER_OBSERVATION_FOCUSED_REPLAY_DDS_PASS_RUNNER_PROOF_REQUESTED",
   "ARCH_G06": "NOT_RUN_G05_RELEASE_HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check Owner nominal admission L0, original G04 raw/shadow exact replay and unchanged production shadow DDS child fixture. No actual Owner or new product mission. After GREEN, audit release provenance and freeze immutable candidate. Owner local actual behavior remains G06.",
+  "next": "Check runner proof: actual Git 71-commit shallow64 RED→GREEN, shell domain runtime, exact local manifest 19 modules and tamper refusal. Then freeze candidate with per-R impact and immutable release manifest. Original G03/G04 physical evidence retained; new actual Owner only G06. No paid API or main.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2225,6 +2225,57 @@
       ],
       "original_infra_red_run": 46528999434,
       "full_legacy_mission": "NOT_RERUN"
+    },
+    {
+      "source_sha": "abf69a6d5a54d461b7fd22793e5c43c37b5750c2",
+      "run_id": 46531886160,
+      "attempt": 1,
+      "status": "PASS",
+      "scope": "G05_OWNER_OBSERVATION_ADMISSION_L0_ORIGINAL_ON_EXACT_REPLAY_CI_DDS_IPC",
+      "jobs": {
+        "focused": 142247661985,
+        "replay": 142247661601,
+        "dds": 142247662363
+      },
+      "l0_tests": 7,
+      "existing_tests": 26,
+      "existing_subtests": 6,
+      "artifacts": [
+        {
+          "id": 15433255925,
+          "digest": "cf16673dcc0388f29e2683f49c02f84e5f3c5aeda67df377361996a74609dd9d",
+          "zip_verified": true,
+          "internal_files": 19,
+          "result_sha256": "2866c548d628df75991f35068f1c3f8c690693d12ad5c892a2b37999a864295f"
+        },
+        {
+          "id": 15433161054,
+          "digest": "36882663daf29f5e94a05e40bef16a7c6c3bd7cb65453a76a8d40db85b95f7fa",
+          "zip_verified": true,
+          "original_qa_bytes_match": true,
+          "ci_as_owner": "HOLD"
+        },
+        {
+          "id": 15432342150,
+          "digest": "a37ab83436eda76c8e8c1200068cf6d620b2ddc05eecaa4413e1fe107d0f566c",
+          "zip_verified": true
+        }
+      ],
+      "owner_actual": "NOT_RUN"
+    },
+    {
+      "source_sha": "abf69a6d5a54d461b7fd22793e5c43c37b5750c2",
+      "run_id": 46531886228,
+      "job_id": 142247662246,
+      "status": "PASS",
+      "scope": "EXISTING_SAFETY_IPC_L0_REGRESSION"
+    },
+    {
+      "source_sha": "abf69a6d5a54d461b7fd22793e5c43c37b5750c2",
+      "run_id": 46531886087,
+      "job_id": 142247660717,
+      "status": "PASS",
+      "scope": "EXISTING_PREACCEPT_DDS_CHILD_FIXTURE_REGRESSION"
     }
   ],
   "historical_config_diff": {

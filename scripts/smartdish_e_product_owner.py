@@ -9,6 +9,8 @@ def main():
     p.add_argument("--checkpoint",type=Path);p.add_argument("--ai-off",action="store_true")
     p.add_argument("--pin",required=True);p.add_argument("--run-id",required=True);a=p.parse_args()
     require_owner(a.pin,a.run_id)
+    from smartdish_e_arch_owner_observation import require_observation
+    require_observation(a.pin,a.run_id)
     if off_mode() is not a.ai_off or (a.checkpoint is None) is not a.ai_off:raise RuntimeError("E_OWNER_MODEL_ARG_SCOPE")
     from smartdish_a04_no_goal import run
     from smartdish_e_product_session import session

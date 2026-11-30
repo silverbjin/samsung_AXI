@@ -6,15 +6,16 @@ from pathlib import Path
 def save(p,d):
     with p.open("x") as f:json.dump(d,f,indent=2,sort_keys=True,allow_nan=False);f.write("\n")
 def run(a):
-    from smartdish_e_product_qa_adapter import intake,review
-    from smartdish_e_arch_live_review import review as raw_review
-    from smartdish_e_arch_safety_live_review import audit
-    from smartdish_e_arch_owner_manifest import verify
     a.out.mkdir(parents=True,exist_ok=False)
     result=dict(scope="OWNER_NOMINAL_ARCHIVE_REVIEW_ONLY",source_sha=a.source_sha,run_id=a.run_id,mode=a.mode,
         motion_authorization="NONE",owner_acceptance="REVIEW_REQUIRED",safety_equivalence="NOT_PROVEN",result="HOLD",stages={})
-    stage="INTAKE"
+    stage="IMPORT"
     try:
+        from smartdish_e_product_qa_adapter import intake,review
+        from smartdish_e_arch_live_review import review as raw_review
+        from smartdish_e_arch_safety_live_review import audit
+        from smartdish_e_arch_owner_manifest import verify
+        stage="INTAKE"
         with tempfile.TemporaryDirectory() as d:
             root,identity=intake(a.tar,a.sidecar,d);result["archive"]=identity;result["stages"][stage]="PASS"
             stage="MANIFEST";m=verify(root,a.repo,a.source_sha,a.run_id,a.mode);save(a.out/"owner_manifest_review.json",m);result["stages"][stage]="PASS"
