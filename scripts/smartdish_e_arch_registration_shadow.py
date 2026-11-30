@@ -53,6 +53,30 @@ class RegistrationWindow:
         self.pair=None
         self.fault=None
         self.last_now=None
+    def seed_prepared(self,accepted,receipt,origin,received_ns):
+        """Carry only the original request-bound observation into its real UUID."""
+        try:
+            key=identity_key(accepted)
+            req={k:accepted[k] for k in KEYS if k!="goal_uuid"}
+            t=receipt["steady_ns"];at=accepted["steady_ns"];end=receipt["valid_until_ns"]
+            if (key!=self.identity or self.pair is not None or self.latest is not None or self.fault
+                or accepted["kind"]!="accepted" or receipt["request"]!=req or receipt["loaded_ids"]!=accepted["loaded_ids"]
+                or receipt["faults"]!=[] or receipt["instant_faults"]!=[] or receipt["first_fault"] is not None
+                or receipt["motion_authorization"]!="NONE" or receipt["existing_live_guard"]!="UNCHANGED"
+                or origin["identity"] is not None or origin["source_sha"]!=req["source_sha"] or origin["run_id"]!=req["run_id"]
+                or origin["health_seq"]!=receipt["health_seq"] or origin["preaccept_receipt"]!=receipt
+                or any(type(v) is not int for v in (t,at,end,received_ns))
+                or not 0<=t<=at<=received_ns<=end or round(origin["steady_s"]*1e9)!=t):
+                return False
+            snap=origin["pose_tf"];robot=snap["latest"][ROBOT]
+            if snap["now_steady_s"]!=origin["steady_s"] or snap["fault_counts"] or not valid_pose(robot,ROBOT,received_ns/1e9):
+                return False
+            pair=exact_pair(robot,snap["current"])
+            if pair["distance_m"]>REGISTRATION_MARGIN:return False
+        except (KeyError,TypeError,ValueError,ArithmeticError):return False
+        self.latest=deepcopy(robot);self.pair=pair;self.last_now=origin["steady_s"]
+        return True
+
     def observe(self,identity,snapshot,now):
         def result(status,reason=None):
             p=self.pair

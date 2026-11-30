@@ -69,7 +69,8 @@ def audit(root,source,run):
     ids={x["goal_uuid"]:identity(x) for x in nav if x["kind"]=="accepted"}
     trackers={uid:RegistrationWindow(i) for uid,i in ids.items()}
     joins=collections.defaultdict(lambda:collections.defaultdict(collections.Counter))
-    faults=collections.Counter();mismatches=[];active=collections.Counter();h=hashlib.sha256();n=0
+    faults=collections.Counter();mismatches=[];active=collections.Counter();h=hashlib.sha256();n=0;prepared={};handoffs={}
+    inbox=js(s/"identity_events.json");accepted={x["event"]["goal_uuid"]:x for x in inbox["rows"] if x["event"]["kind"]=="accepted"}
     def compare(leg,key,st,body):
         origin=tables[key].get(st)
         status="missing_in_independent_receiver" if origin is None else "exact" if origin==body else "value_mismatch"
@@ -79,7 +80,9 @@ def audit(root,source,run):
             h.update(b);n+=1;r=json.loads(b)
             need(r["health_seq"]==n and r["source_sha"]==source and r["run_id"]==run and r["motion_authorization"]=="NONE","ORIGIN_HISTORY_ID")
             ident=r["identity"]
-            if ident is None:continue
+            if ident is None:
+                if r.get("preaccept_receipt") is not None:prepared[n]=r
+                continue
             uid=ident["goal_uuid"];leg=ident["leg"];active[leg]+=1
             need(ids[uid]==ident,"ORIGIN_GOAL_ID")
             inp=r["inputs"];p=r["pose_tf"];now=r["steady_s"]
@@ -92,6 +95,17 @@ def audit(root,source,run):
             expected_contact="PASS" if all(v==1 for v in inp["graph"]["contact_publishers"].values()) else "MISSING"
             for key,status in (("ARCH_REQUIRED_SENSOR_INPUT_HEALTH",expected_health),("ARCH_SAFETY_IDENTITY","PASS"),("ARCH_CONTACT_GRAPH",expected_contact)):
                 if actual["checks"][key]["status"]!=status:mismatches.append(dict(seq=n,key=key,predicted=status,actual=actual["checks"][key]["status"]))
+            proof=r.get("registration_handoff")
+            if uid not in handoffs:
+                handoffs[uid]=proof
+                if proof is not None:
+                    event=accepted[uid]
+                    need(proof["accepted"]==event["event"] and proof["received_ns"]==event["received_ns"],"ORIGIN_HANDOFF_ACCEPTED")
+                    if proof["seeded"]:
+                        origin=prepared[proof["seed_health_seq"]]
+                        need(trackers[uid].seed_prepared(event["event"],origin["preaccept_receipt"],origin,event["received_ns"]),"ORIGIN_HANDOFF_SEED")
+                    else:need(proof["seed_health_seq"] is None,"ORIGIN_HANDOFF_EMPTY")
+            need(proof==handoffs[uid],"ORIGIN_HANDOFF_DRIFT")
             reg=trackers[uid].observe(ident,p,now)
             if not equal(reg,r["registration_candidate"]):mismatches.append(dict(seq=n,key="REGISTRATION_RECOMPUTE"))
             if candidate_faults(r)!=r["candidate_faults"]:mismatches.append(dict(seq=n,key="CANDIDATE_FAULTS_RECOMPUTE"))

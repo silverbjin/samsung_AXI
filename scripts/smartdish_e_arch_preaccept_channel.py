@@ -11,7 +11,7 @@ class RequestObservation:
         self.source=source;self.run=run;self.geom=geom;self.set_active=set_active
         self.phase="IDLE";self.seq=0;self.last_event_ns=0;self.request=None;self.ids=None
         self.last=None;self.first_fault=None;self.faults=[];self.events=[];self.used=set()
-        self.sent=0;self.lost=0;self.sent_receipts=OrderedDict();self.dispatch_receipt=None
+        self.sent=0;self.lost=0;self.sent_receipts=OrderedDict();self.sent_origins={};self.dispatch_receipt=None;self.registration_handoffs=[]
     def fail(self,code,now,health_seq=None):
         if code not in self.faults:self.faults.append(code)
         if self.first_fault is None:
@@ -29,7 +29,7 @@ class RequestObservation:
             kind=event["kind"]
             if kind=="prepare":
                 if self.phase!="IDLE" or self.faults or (key["request_id"],key["leg"]) in self.used:raise ValueError("PREACCEPT_CHANNEL_PREPARE")
-                self.phase="PREPARED";self.request=key;self.ids=ids;self.last=None;self.sent_receipts.clear();self.dispatch_receipt=None;self.set_active(True)
+                self.phase="PREPARED";self.request=key;self.ids=ids;self.last=None;self.sent_receipts.clear();self.sent_origins.clear();self.dispatch_receipt=None;self.set_active(True)
             elif kind=="dispatched":
                 if self.phase!="PREPARED" or key!=self.request or ids!=self.ids:raise ValueError("PREACCEPT_CHANNEL_DISPATCH")
                 # Record real dispatch even if shadow evidence is not ready.
@@ -58,11 +58,22 @@ class RequestObservation:
         r["first_fault"]=deepcopy(self.first_fault);r["channel"]=CHANNEL
         self.last=deepcopy(r)
         return r
-    def note_sent(self,r):
+    def note_sent(self,r,origin=None):
         # Track only datagrams actually sent; bounded storage, never renew timestamps.
         self.sent+=1
         self.sent_receipts[r["health_seq"]]=deepcopy(r)
-        while len(self.sent_receipts)>64:self.sent_receipts.popitem(last=False)
+        if origin is not None:
+            self.sent_origins[r["health_seq"]]=deepcopy({k:origin[k] for k in ("identity","source_sha","run_id","health_seq","steady_s","pose_tf","preaccept_receipt")})
+        while len(self.sent_receipts)>64:
+            seq,_=self.sent_receipts.popitem(last=False);self.sent_origins.pop(seq,None)
+    def handoff_registration(self,event,now,window):
+        r=self.dispatch_receipt;origin=self.sent_origins.get(r["health_seq"]) if r else None
+        ok=bool(self.phase=="ACCEPTED" and not self.faults and r is not None and origin is not None
+                and window.seed_prepared(event,r,origin,now))
+        proof=dict(accepted=deepcopy(event),received_ns=now,seed_health_seq=r["health_seq"] if ok else None,
+                   seeded=ok,scope="ORIGINAL_REQUEST_TO_REAL_UUID_NO_RESTAMP")
+        self.registration_handoffs.append(proof)
+        return proof
     def accepted(self,event,now):
         # Preserve real accepted identity even if the earlier readiness failed.
         try:
@@ -80,4 +91,4 @@ class RequestObservation:
     def receipt(self):
         return dict(channel=CHANNEL,source_sha=self.source,run_id=self.run,phase=self.phase,
             request=self.request,events=self.events,first_fault=self.first_fault,faults=self.faults,
-            sent=self.sent,lost=self.lost,dispatch_receipt=self.dispatch_receipt,motion_authorization="NONE")
+            sent=self.sent,lost=self.lost,dispatch_receipt=self.dispatch_receipt,registration_handoffs=self.registration_handoffs,motion_authorization="NONE")

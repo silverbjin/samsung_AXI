@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_PARENT_ACCEPTANCE_FOCUSED_GREEN_ACTUAL_NOMINAL_REQUESTED",
+  "ARCH_G02": "G02_05_05_ACTUAL_PREACCEPT_RED_REGISTRATION_HANDOFF_FIX_FOCUSED_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect actual run 46403826494 on fixed c29c5867060e691ddf4c0da427327066d01c3dc6 and independent QA when completed. No duplicate physical request or safety changes. If RED, download exact original archive and identify first failure.",
+  "next": "Inspect original RED handoff replay and real child DDS regression. If focused GREEN, single targeted actual preaccept retry. No authority switch or threshold change.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1050,14 +1050,35 @@
       "source_sha": "c29c5867060e691ddf4c0da427327066d01c3dc6",
       "run_id": 46403826494,
       "job_id": 141796861172,
-      "status": "IN_PROGRESS",
+      "status": "FAIL",
       "scope": "ACTUAL_GAZEBO_PREACCEPT_NOMINAL_ADDITIVE_ONLY",
       "required_reviews": [
         "existing_B_QA",
         "raw_DDS_integrity",
         "accepted_safety_comparison",
         "preaccept_original_receipt_join"
-      ]
+      ],
+      "qa_job_id": 141801280993,
+      "first_fault": "ARCH_PREACCEPT_ADDITIVE_OBSERVATION_FAULT",
+      "root_predicate": "ARCH_REGISTRATION_NO_ORIGINAL_PAIR",
+      "actual_goals": [
+        "SUCCEEDED",
+        "SUCCEEDED",
+        "CANCELED"
+      ],
+      "artifacts": [
+        {
+          "id": 15371987568,
+          "digest": "b21b149114e80019d3e8423d673598e4bae3147d06cc6562f1dd479fded0afb9"
+        },
+        {
+          "id": 15371997926,
+          "digest": "de597bc06de9b5960b989166d0314552f5825953106de9f38cf249c1a8f8d3d9"
+        }
+      ],
+      "tar_sha256": "2b6ac9893ef2cb4940e3783fe8382a79eb936755a92a8d7ac968ab83918adf92",
+      "internal_files": 144,
+      "archive_verified": true
     }
   ],
   "historical_config_diff": {

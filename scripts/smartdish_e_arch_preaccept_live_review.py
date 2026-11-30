@@ -3,6 +3,7 @@ import argparse,gzip,hashlib,json,tempfile
 from pathlib import Path
 from smartdish_e_arch_preaccept import prepared_receipt,request_key
 from smartdish_e_arch_identity_channel import identity
+from smartdish_e_arch_registration_shadow import RegistrationWindow
 from smartdish_e_arch_preaccept_channel import CHANNEL
 def need(ok,code):
     if not ok:raise ValueError(code)
@@ -29,16 +30,29 @@ def audit(root,source,run,bqa,shadow,safety):
         need(x["channel"]==CHANNEL and n>prev and x["faults"]==x["instant_faults"]==[] and x["first_fault"] is None and x["motion_authorization"]=="NONE" and x["request"]["source_sha"]==source and x["request"]["run_id"]==run,"PREACCEPT_LIVE_RECEIPT_ID")
         need(0<=q["received_ns"]-x["steady_ns"]<=300_000_000,"PREACCEPT_LIVE_RECEIPT_AGE")
         byseq[n]=q;prev=n
-    geom=js(p/"static/geometry.json");h=hashlib.sha256();seen=set();count=0
+    geom=js(p/"static/geometry.json");h=hashlib.sha256();seen=set();count=0;origins={};trackers={};proofs={}
+    inbox=js(s/"identity_events.json");accepted_events={x["event"]["goal_uuid"]:x for x in inbox["rows"] if x["event"]["kind"]=="accepted"}
     with gzip.open(s/"history.jsonl.gz","rb") as f:
         for b in f:
             h.update(b);count+=1;x=json.loads(b);r=x.get("preaccept_receipt")
+            ident=x["identity"]
+            if ident is not None:
+                uid=ident["goal_uuid"];proof=x["registration_handoff"];ev=accepted_events[uid]
+                need(proof["accepted"]==ev["event"] and proof["received_ns"]==ev["received_ns"],"PREACCEPT_HANDOFF_EVENT")
+                if uid not in trackers:
+                    trackers[uid]=RegistrationWindow(ident);proofs[uid]=proof
+                    if proof["seeded"]:
+                        origin=origins[proof["seed_health_seq"]]
+                        need(trackers[uid].seed_prepared(ev["event"],origin["preaccept_receipt"],origin,ev["received_ns"]),"PREACCEPT_HANDOFF_ORIGINAL")
+                    else:need(proof["seed_health_seq"] is None,"PREACCEPT_HANDOFF_EMPTY")
+                need(proof==proofs[uid] and trackers[uid].observe(ident,x["pose_tf"],x["steady_s"])==x["registration_candidate"],"PREACCEPT_HANDOFF_RECOMPUTE")
             if r is None:continue
             need(count==x["health_seq"]==r["health_seq"] and count in byseq and byseq[count]["row"]==r,"PREACCEPT_LIVE_ORIGINAL_SAMPLE")
             recompute=prepared_receipt(r["request"]|{"loaded_ids":r["loaded_ids"]},x,geom)
             need(all(r[k]==v for k,v in recompute.items()),"PREACCEPT_LIVE_RECOMPUTE")
-            seen.add(count)
+            seen.add(count);origins[count]=x
     need(seen==set(byseq) and h.hexdigest()==writer["logical_sha256"] and count==writer["written"],"PREACCEPT_LIVE_HISTORY_HASH")
+    need(len(proofs)==3 and list(proofs.values())==child["registration_handoffs"],"PREACCEPT_HANDOFF_COVERAGE")
     nav=lines(p/"raw_stop/nav_events.jsonl");accepted=[x for x in nav if x["kind"]=="accepted"];progress=js(p/"moving_progress.json")
     arows=lines(p/"product_receipts/a_runtime_events.jsonl");metrics=[]
     need(len(accepted)==len(progress["legs"])==3,"PREACCEPT_LIVE_NAV_COUNT")
@@ -52,7 +66,9 @@ def audit(root,source,run,bqa,shadow,safety):
         need(len(pending)==len(dispatched)==1,"PREACCEPT_LIVE_A_EVENTS")
         need(round(pending[0]["steady_s"]*1e9)<=prep["steady_ns"]<=selected["steady_ns"]<=d["selected_received_ns"]<=d["dispatch_ns"]==send["steady_ns"]<=d["send_return_ns"]<=selected["valid_until_ns"],"PREACCEPT_LIVE_SEND_BOUND")
         need(d["send_return_ns"]<=round(dispatched[0]["steady_s"]*1e9)<=n["steady_ns"] and prior["row"]["steady_ns"]<=prior["received_ns"]<=n["steady_ns"]<=prior["row"]["valid_until_ns"] and hf["processed_ns"]>=n["steady_ns"],"PREACCEPT_LIVE_ACCEPT_BOUND")
-        metrics.append(dict(leg=k["leg"],goal_uuid=n["goal_uuid"],loaded_ids=prep["loaded_ids"],selected_seq=selected["health_seq"],
+        proof=proofs[n["goal_uuid"]]
+        need(not proof["seeded"] or proof["seed_health_seq"]==selected["health_seq"],"PREACCEPT_HANDOFF_SELECTED_ORIGIN")
+        metrics.append(dict(registration_seed_seq=proof["seed_health_seq"],leg=k["leg"],goal_uuid=n["goal_uuid"],loaded_ids=prep["loaded_ids"],selected_seq=selected["health_seq"],
             prepare_to_dispatch_ms=(d["dispatch_ns"]-prep["steady_ns"])/1e6,send_margin_ms=(selected["valid_until_ns"]-d["send_return_ns"])/1e6,
             acceptance_margin_ms=(prior["row"]["valid_until_ns"]-n["steady_ns"])/1e6))
     return dict(result="ACTUAL_GAZEBO_PREACCEPT_NOMINAL_ADDITIVE_PASS",source_sha=source,run_id=run,legs=metrics,

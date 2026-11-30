@@ -38,8 +38,9 @@ def main():
     if a.preaccept_shadow:
         from smartdish_e_arch_preaccept_channel import RequestObservation,CHANNEL
         pre=RequestObservation(source,run,geom,lambda active:setattr(observer.state,"active",active))
-    sent=0;lost=0;last=0.;last_beat=0.;last_id=None;latch=FaultLatch();immediate_fault_beats=0
+    sent=0;lost=0;last=0.;last_beat=0.;last_id=None;latch=FaultLatch();immediate_fault_beats=0;seed=None
     def drain():
+        nonlocal seed
         for _ in range(16):
             try:b=sock.recv(MAX_PACKET+1)
             except BlockingIOError:break
@@ -53,8 +54,9 @@ def main():
                 pre.receive(row,t);continue
             ok=inbox.receive(row,t)
             if pre is not None and ok:
-                if row["kind"]=="accepted":pre.accepted(row,t)
-                elif row["kind"]=="stop_verified":pre.close(row,t)
+                if row["kind"]=="accepted":
+                    if pre.accepted(row,t):seed=pre.handoff_registration(row,t,observer.registration)
+                elif row["kind"]=="stop_verified":pre.close(row,t);seed=None
     try:
         (a.tf_out/"ready.json").write_text(json.dumps(dict(scope="SHADOW",robot="waffle_pi",safety_inputs=True)))
         while not stop:
@@ -72,9 +74,10 @@ def main():
             if pre is not None:
                 prepared=pre.sample(row)
                 row["preaccept_receipt"]=prepared
+                row["registration_handoff"]=seed
                 if row["identity"] is not None:faults.extend(x for x in pre.faults if x not in faults)
                 if prepared is not None:
-                    try:send(sock,prepared);pre.note_sent(prepared)
+                    try:send(sock,prepared);pre.note_sent(prepared,row)
                     except (OSError,ValueError,RuntimeError):pre.lost+=1;pre.fail("PREACCEPT_CHANNEL_SEND_LOST",time.monotonic_ns(),row["health_seq"])
             row["candidate_faults"]=faults
             new_fault=latch.observe(row)
