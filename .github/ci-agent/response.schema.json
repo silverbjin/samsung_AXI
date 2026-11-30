@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "PATCH",
+        "HOLD"
+      ]
+    },
+    "first_fault": {
+      "type": "string"
+    },
+    "hypothesis": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "string"
+    },
+    "impact": {
+      "type": "string"
+    },
+    "verification": {
+      "type": "string"
+    },
+    "patch": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "first_fault",
+    "hypothesis",
+    "evidence",
+    "impact",
+    "verification",
+    "patch"
+  ],
+  "additionalProperties": false
+}

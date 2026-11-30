@@ -1942,5 +1942,17 @@
     "apt_policy_job": 141887130038,
     "automatic_downstream": "G04_IF_G03_ACTUAL_AND_QA_SUCCESS",
     "release": "HOLD"
+  },
+  "ci_agent_bridge": {
+    "status": "CANDIDATE_PROBE_REQUESTED",
+    "original_connector": "404_ACTION_NOT_FOUND_BEFORE_INVOCATION",
+    "provider": "OPENAI_CODEX_GITHUB_ACTION",
+    "provider_pin": "306c6a196a99dcc6582530c396a19d2672d5e9ec",
+    "trigger": "TRUSTED_FEATURE_BRANCH_JOB_COMPLETION",
+    "admission_secret": "SMARTDISH_CODEX_API_KEY",
+    "enable_variable": "SMARTDISH_CI_AGENT_ENABLED",
+    "write_scope": "ISOLATED_CHECKOUT_STATIC_CANDIDATE_ARTIFACT_ONLY",
+    "main": "HOLD",
+    "active_physical_run_unchanged": 46430062898
   }
 }

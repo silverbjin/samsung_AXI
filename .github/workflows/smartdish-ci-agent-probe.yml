@@ -1,0 +1,36 @@
+name: SmartDish CI agent event bridge probe
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'docs/reports/smartdish/e/architecture/ARCH_CI_AGENT_PROBE_REQUEST.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gate-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test patch admission on synthetic fixture
+        run: |
+          python tests/test_smartdish_ci_agent_patch.py -v
+      - name: Expected synthetic RED (never run Gazebo)
+        id: expected
+        continue-on-error: true
+        run: |
+          PYTHONPATH=tests/fixtures python -c 'from smartdish_ci_agent_probe import add; assert add(2,3)==5'
+      - name: Require exact expected RED
+        env:
+          OUTCOME: ${{ steps.expected.outcome }}
+        run: test "$OUTCOME" = failure
+  agent-event:
+    needs: gate-test
+    if: ${{ needs.gate-test.result == 'success' }}
+    uses: ./.github/workflows/smartdish-ci-agent-repair.yml
+    with:
+      mode: probe
+      failed_stage: PROBE
+    secrets:
+      SMARTDISH_CODEX_API_KEY: ${{ secrets.SMARTDISH_CODEX_API_KEY }}

@@ -196,11 +196,14 @@ jobs:
           name: e-arch-g04-on-qa-${{ github.run_id }}
           path: qa/
   completion:
+    outputs:
+      failed_stage: ${{ steps.continuation.outputs.failed_stage }}
     needs: [apt-policy, actual-off, independent-qa, actual-on, independent-on-qa]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     steps:
       - name: Save machine-readable continuation state
+        id: continuation
         env:
           APT_POLICY: ${{ needs.apt-policy.result }}
           OFF_RUN: ${{ needs.actual-off.result }}
@@ -218,8 +221,19 @@ jobs:
               "ANALYZE_G03_ORIGINAL_RED_ARTIFACT" if r["OFF_RUN"]!="success" or r["OFF_QA"]!="success" else "ANALYZE_G04_ORIGINAL_RED_ARTIFACT")
           Path("continuation/next.json").write_text(json.dumps(dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],jobs=r,next=next_step,release="HOLD_NO_MAIN_MERGE"),indent=2)+"\n")
           print(next_step)
+          stage={"ANALYZE_APT_POLICY_RED":"APT_POLICY","ANALYZE_G03_ORIGINAL_RED_ARTIFACT":"G03","ANALYZE_G04_ORIGINAL_RED_ARTIFACT":"G04"}.get(next_step,"NONE")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("failed_stage="+stage+"\n")
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: e-arch-event-continuation-${{ github.run_id }}
           path: continuation/
+  ai-repair:
+    needs: completion
+    if: ${{ always() && needs.completion.result == 'success' && (needs.completion.outputs.failed_stage == 'APT_POLICY' || needs.completion.outputs.failed_stage == 'G03' || needs.completion.outputs.failed_stage == 'G04') }}
+    uses: ./.github/workflows/smartdish-ci-agent-repair.yml
+    with:
+      mode: actual
+      failed_stage: ${{ needs.completion.outputs.failed_stage }}
+    secrets:
+      SMARTDISH_CODEX_API_KEY: ${{ secrets.SMARTDISH_CODEX_API_KEY }}
