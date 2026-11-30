@@ -4,15 +4,15 @@
   "branch": "feat/smartdish-e-architecture-refactor",
   "main_at_start": "1d7bbf244143aeb8a9b6c71f9c2605d53ac38b4b",
   "parent_pr": 66,
-  "ARCH_G00": "PARTIAL_SOURCE_AUDIT",
+  "ARCH_G00": "PARTIAL_SOURCE_AUDIT_HISTORICAL_ARCHIVE_CI_PENDING",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "SHADOW_L0_PASS_L1_INFRA_RED_FIX_PENDING",
+  "ARCH_G02": "SHADOW_L0_L1_PASS_LIVE_SAFETY_EQUIVALENCE_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check actual shadow L0/L1 CI; direct raw/config audit; establish independent live safety equivalence before wiring observation into mission; then common product OFF",
+  "next": "Historical archive CI audit; independent latest safety shadow evaluator and coverage; no mission rerun until safe separation",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -28,6 +28,22 @@
         {
           "id": 15350264069,
           "digest": "fcf8d9386456d416aced2281f0b3a0ba98f885d412c649cece55ce9f889a8fae"
+        }
+      ]
+    },
+    {
+      "source_sha": "64531cc42ded7169dec61f7675093747893ec6e7",
+      "run_id": 46363052887,
+      "l0": "PASS_5",
+      "l1": "PASS_ACTUAL_DDS_SHADOW",
+      "artifacts": [
+        {
+          "id": 15350863766,
+          "digest": "96b8d229968e0036ac6844d8cb90f2145b2cf79e7f8b633a241607fe0d4be19a"
+        },
+        {
+          "id": 15350847961,
+          "digest": "4322468024b23aa7c82531161afe891a5b6540f45213b18cff31c674e18f15e6"
         }
       ]
     }
