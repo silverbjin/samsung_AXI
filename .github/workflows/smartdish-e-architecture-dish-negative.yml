@@ -1,0 +1,83 @@
+name: SmartDish E ARCH G02-05 actual loaded dish negative
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'docs/reports/smartdish/e/architecture/ARCH_G02_DISH_NEGATIVE_RUN_REQUEST.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      SMARTDISH_E_CI_SYNTHETIC_L2: '1'
+      SMARTDISH_E_ARCH_LIVE_SHADOW: '1'
+      SMARTDISH_E_ARCH_SAFETY_SHADOW: '1'
+      SMARTDISH_E_ARCH_PHYSICAL_NEGATIVE: 'dish_offset'
+      SMARTDISH_CI_APT_MIRROR_ORDER: us_first
+      ROS_DOMAIN_ID: '197'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      GZ_PARTITION: smartdish_a04_e_${{ github.run_id }}_synthetic
+      PYTHONNOUSERSITE: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      QT_QPA_PLATFORM: xcb
+    steps:
+      - uses: actions/checkout@v4
+      - name: Actual Gazebo expected negative loaded dish perturbation
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/a04_live
+          set +e
+          bash scripts/smartdish_e_ci_synthetic_l2.sh 2>&1 | tee generated/a04_live/console.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > generated/a04_live/expected_negative_exit.txt
+          test "$rc" != 0
+          # This job is not a nominal PASS. Independent negative review must
+          # verify exact first fault, actual movement, cancellation and stop.
+          test -f generated/a04_live/session/first-fault.json
+      - name: Archive actual evidence even on RED
+        if: always()
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/a04_live
+          (cd generated/a04_live && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          tar -C generated -czf generated/a04-live.tar.gz a04_live
+          sha256sum generated/a04-live.tar.gz > generated/a04-live.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-arch-dish-negative-${{ github.run_id }}
+          path: |
+            generated/a04-live.tar.gz
+            generated/a04-live.tar.gz.sha256
+          if-no-files-found: error
+  independent-qa:
+    needs: actual-synthetic
+    if: ${{ always() && needs.actual-synthetic.result != 'skipped' && needs.actual-synthetic.result != 'cancelled' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-dish-negative-${{ github.run_id }}
+          path: received
+      - name: Independent actual dish metric and UUID cancel review
+        run: |
+          mkdir -p qa
+          python -m pip install numpy scipy pandas matplotlib Pillow PyYAML
+          python scripts/smartdish_e_arch_dish_negative_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/dish_negative_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-arch-dish-negative-qa-${{ github.run_id }}
+          path: qa/

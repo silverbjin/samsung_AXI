@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_06_ACTUAL_STATIONARY_CM_NEGATIVE_AND_CLOSURE_PASS_MOVING_HAZARDS_PENDING",
+  "ARCH_G02": "G02_05_07_DISH_ACTUAL_NEGATIVE_CANDIDATE_FOCUSED_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "G02-05 remaining moving hazard equivalence, then G02-06 evidence isolation and G02-07 common Core. Legacy smoke cancelled on latest source, preserve earlier successful smoke and rerun affected regression before release.",
+  "next": "Focused admission/command L0 and affected regressions, then single actual loaded dish negative. Require original physical pose measured violation and both old+shadow detection plus exact cancel, no fake sensor. Other hazards remain open.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",

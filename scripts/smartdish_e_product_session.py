@@ -224,6 +224,12 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     preaccept=os.environ.get("SMARTDISH_E_ARCH_PREACCEPT_L2")=="1"
     cm_negative=os.environ.get("SMARTDISH_E_ARCH_PRESEND_CM_NEGATIVE")=="1"
     cm_probe=None
+    physical_negative=os.environ.get("SMARTDISH_E_ARCH_PHYSICAL_NEGATIVE")
+    dish_probe=None
+    if physical_negative is not None:
+        from smartdish_e_arch_dish_negative_probe import admit
+        require(physical_negative=="dish_offset" and admit() and owner is None and ci_fixture is not None and not preaccept and negative_case is None and not cm_negative
+            and os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1" and os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1","ARCH_PHYSICAL_NEGATIVE_SCOPE")
     if cm_negative:require(preaccept,"ARCH_CM_NEGATIVE_PREACCEPT_REQUIRED")
     if preaccept:
         require(negative_case is None and owner is None and ci_fixture is not None
@@ -240,6 +246,9 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             and os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1" and os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",
             "ARCH_ADDITIVE_NEGATIVE_CI_SCOPE")
     try:
+        if physical_negative is not None:
+            from smartdish_e_arch_dish_negative_probe import DishNegativeProbe
+            dish_probe=DishNegativeProbe(out)
         if cm_negative:
             from lifecycle_msgs.srv import ChangeState
             from lifecycle_msgs.msg import Transition
@@ -388,6 +397,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             require(all(w.error is None for w in workers),"E_CHILD_EXECUTOR_ERROR:"+str([w.error for w in workers]))
             if c_proc is not None:require(c_proc.poll() is None,"E_OWNER_C_EXIT_DURING_MISSION")
             if cm_probe is not None:cm_probe.poll()
+            if dish_probe is not None:dish_probe.poll()
             if preaccept:
                 p=arch_shadow.preaccept;dpre=p.poll();dh=arch_shadow.online.poll()
                 if p.gate.phase=="PREPARED" and runtime.deferred_goal.request is None:p.withdraw()
@@ -399,6 +409,14 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             if witness.active:
                 old=timed("motion_gate",lambda:motion_gate("E_MOVING_SENSOR_OR_GRAPH"))
                 timed("witness_sample",witness.sample)
+                if dish_probe is not None:
+                    active=runtime.nav.active
+                    if active is not None and active.uuid is not None and active.terminal is None and active.request["leg"]=="TO_RETURN":
+                        from smartdish_e_arch_dish_negative_probe import NAME
+                        old["existing_motion_gate_and_witness_returned"]=True
+                        ident=dict(source_sha=e["source_sha"],run_id=str(e["run_id"]),request_id=active.request["request_id"],leg=active.request["leg"],goal_uuid=active.uuid)
+                        dish_probe.tick(ident,list(runtime.transfer.loaded_ids),witness.raw[NAME],
+                            runtime.motion["max_m"] if runtime.motion else 0.,old,samples=witness.summary[witness.phase]["samples"])
                 if negative_case is not None:
                     old["existing_motion_gate_and_witness_returned"]=True
                     decision=timed("arch_additive_tick",lambda:arch_shadow.additive_tick(runtime.nav.active,runtime.motion["max_m"] if runtime.motion else 0.,old))
@@ -501,6 +519,10 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 except Exception as err:m["d_failure_observation_error"]=repr(err);break
         raise
     finally:
+        # Negative fixture cleanup never replaces original safety failure.
+        if dish_probe is not None:
+            try:dish_probe.close()
+            except Exception as err:m["dish_negative_cleanup_error"]=repr(err)
         # Shadow receipts never grant motion or replace the existing first fault.
         if arch_shadow is not None:
             m["architecture_shadow"]=arch_shadow.close()
