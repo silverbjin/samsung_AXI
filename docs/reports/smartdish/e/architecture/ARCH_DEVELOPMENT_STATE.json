@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Verify Copilot free probe exact run and actual response before enabling broader repair workflow. Analyze original G03 shadow registration RED offline before rerunning any physical mission. No paid API, no main or Owner.",
+  "next": "Verify isolated Copilot probe candidate publish and GREEN workflow. Original G03 actual OFF and B physical QA PASS, shadow registration RED; investigate original archive offline before any physical rerun. No paid API, no Owner/main.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1962,7 +1962,7 @@
     ]
   },
   "ci_agent_bridge": {
-    "status": "COPILOT_FREE_PROBE_REQUESTED",
+    "status": "COPILOT_FREE_TOKEN_AND_PROBE_PATCH_PASS_AUTO_PUBLISH_PROBE_REQUESTED",
     "original_connector": "404_ACTION_NOT_FOUND_BEFORE_INVOCATION",
     "provider": "GITHUB_COPILOT_CLI_FREE",
     "provider_pin": "306c6a196a99dcc6582530c396a19d2672d5e9ec",
@@ -1987,7 +1987,7 @@
       "zip_sha256": "b47fe6b90b7caaee86b9c01f1d9c9ed43e7293c4dc9d6aefd737730f6f7e9b0d",
       "zip_verified": true
     },
-    "next": "One-time repository secret SMARTDISH_CODEX_API_KEY and variable SMARTDISH_CI_AGENT_ENABLED=1, then rerun all jobs of probe Run46431486572. Confirm actual Codex structured patch and fresh checkout PROBE_PATCH_PASS. Candidate static artifacts only; no automatic publish or repeat full mission.",
+    "next": "Verify isolated probe auto-publish and independent remote GREEN by original artifact replay without extra inference; actual product auto-publication NOT ENABLED.",
     "owner_confirmed_free_and_no_paid_overage": true,
     "paid_provider_enabled": false,
     "credential": "ephemeral_GITHUB_TOKEN",
@@ -2008,6 +2008,34 @@
       "artifact_id": 15382664989,
       "zip_sha256": "b47fe6b90b7caaee86b9c01f1d9c9ed43e7293c4dc9d6aefd737730f6f7e9b0d",
       "zip_verified": true
+    },
+    "copilot_probe": {
+      "source_sha": "a00800a1988e570b5c08fdfa244c88bde6023434",
+      "run_id": 46438138263,
+      "attempt": 1,
+      "cli_version": "1.0.117",
+      "gate_job": 141915572856,
+      "admission_job": 141915665868,
+      "agent_job": 141915766323,
+      "validate_job": 141916214836,
+      "status": "PASS",
+      "model_invocations": 1,
+      "auth": "GITHUB_TOKEN",
+      "response": "PATCH",
+      "patch_status": "PROBE_PATCH_PASS",
+      "patch_sha256": "eb148732863e861c6dcbee1ebb3855cea96fb893920337d3ec616bbf4cac8f27",
+      "artifacts": [
+        {
+          "id": 15388076937,
+          "digest": "78327aa0eafc72d19ec4cbc9620c5a154790d337b9913ee24155826c4e900ae5",
+          "zip_verified": true
+        },
+        {
+          "id": 15388856534,
+          "digest": "112b9ef8295af638eb17d49e816adbbe9900e31b89f638539b31fcfb290b67cc",
+          "zip_verified": true
+        }
+      ]
     }
   }
 }

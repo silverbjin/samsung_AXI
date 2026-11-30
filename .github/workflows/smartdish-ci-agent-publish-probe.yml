@@ -1,0 +1,135 @@
+name: SmartDish Copilot verified probe candidate publication
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'docs/reports/smartdish/e/architecture/ARCH_CI_AGENT_PUBLISH_PROBE_REQUEST.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish-fixture-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      candidate: ${{ steps.publish.outputs.candidate }}
+      branch: ${{ steps.publish.outputs.branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Admit exact verified historical probe only
+        id: request
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path("docs/reports/smartdish/e/architecture/ARCH_CI_AGENT_PUBLISH_PROBE_REQUEST.json")
+          d=json.loads(p.read_text())
+          assert os.environ["GITHUB_REPOSITORY"]=="silverbjin/samsung_AXI"
+          assert os.environ["GITHUB_REF"]=="refs/heads/feat/smartdish-e-architecture-refactor"
+          assert d==dict(mode="PROBE_ONLY",run_id=46438138263,attempt=1,source_sha="a00800a1988e570b5c08fdfa244c88bde6023434",artifact_id=15388856534,patch_sha256="eb148732863e861c6dcbee1ebb3855cea96fb893920337d3ec616bbf4cac8f27")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write("source="+d["source_sha"]+"\n")
+          PY
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.request.outputs.source }}
+          path: original
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-agent-patch-46438138263-1
+          run-id: '46438138263'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/original-patch
+      - name: Verify exact artifact and apply the trusted fixture admission
+        env:
+          SOURCE: ${{ steps.request.outputs.source }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"original-patch"
+          r=json.loads((p/"result.json").read_text());a=json.loads((p/"response.json").read_text())
+          h=hashlib.sha256((p/"candidate.patch").read_bytes()).hexdigest()
+          assert r==dict(status="PROBE_PATCH_PASS",source_sha=os.environ["SOURCE"],files=["tests/fixtures/smartdish_ci_agent_probe.py"],patch_sha256=h)
+          assert h=="eb148732863e861c6dcbee1ebb3855cea96fb893920337d3ec616bbf4cac8f27"
+          assert a["patch"].encode()==(p/"candidate.patch").read_bytes()
+          PY
+          python scripts/smartdish_ci_agent_patch.py --root original --response "$RUNNER_TEMP/original-patch/response.json" --out "$RUNNER_TEMP/proof" --mode probe --source-sha "$SOURCE"
+          test "$(git -C original diff --cached --name-only)" = tests/fixtures/smartdish_ci_agent_probe.py
+      - name: Publish isolated candidate, never main or integration
+        id: publish
+        env:
+          SOURCE: ${{ steps.request.outputs.source }}
+        run: |
+          set -euo pipefail
+          branch=ci/agent-probe-46438138263
+          test "$(git -C original rev-parse HEAD)" = "$SOURCE"
+          git -C original -c user.name='smartdish-ci[bot]' -c user.email='smartdish-ci[bot]@users.noreply.github.com' commit -m 'test: apply independently verified Copilot probe patch'
+          pin="$(git -C original rev-parse HEAD)"
+          test "$(git -C original rev-parse HEAD^)" = "$SOURCE"
+          if git -C original ls-remote --exit-code --heads origin "refs/heads/$branch" > "$RUNNER_TEMP/remote-probe"; then
+            old="$(cut -f1 "$RUNNER_TEMP/remote-probe")"
+            git -C original fetch --depth=2 origin "$old"
+            test "$(git -C original rev-parse "$old^")" = "$SOURCE"
+            test "$(git -C original rev-parse "$old^{tree}")" = "$(git -C original rev-parse HEAD^{tree})"
+            pin="$old"
+          else
+            rc=$?
+            test "$rc" = 2
+            git -C original push origin "$pin:refs/heads/$branch"
+          fi
+          test "$(git -C original ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$pin"
+          printf 'candidate=%s\nbranch=%s\n' "$pin" "$branch" >> "$GITHUB_OUTPUT"
+          python - "$pin" "$branch" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"proof/publish.json"
+          p.write_text(json.dumps(dict(candidate_sha=sys.argv[1],branch=sys.argv[2],source_sha=os.environ["SOURCE"],scope="PROBE_ONLY_NOT_PRODUCT"),indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-agent-publish-proof-${{ github.run_id }}
+          path: ${{ runner.temp }}/proof/
+  verify-candidate:
+    needs: publish-fixture-only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish-fixture-only.outputs.candidate }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify remote candidate and exact RED to GREEN fixture
+        env:
+          PIN: ${{ needs.publish-fixture-only.outputs.candidate }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          test "$(git rev-parse HEAD^)" = a00800a1988e570b5c08fdfa244c88bde6023434
+          test "$(git diff --name-only HEAD^ HEAD)" = tests/fixtures/smartdish_ci_agent_probe.py
+          python -I - <<'PY'
+          import ast,runpy,os,json
+          from pathlib import Path
+          p=Path("tests/fixtures/smartdish_ci_agent_probe.py")
+          assert ast.dump(ast.parse(p.read_text()))==ast.dump(ast.parse("def add(a,b):\n    return a+b\n"))
+          assert runpy.run_path(str(p))["add"](2,3)==5
+          Path("proof").mkdir()
+          Path("proof/green.json").write_text(json.dumps(dict(status="COPILOT_PROBE_AUTO_COMMIT_AND_GREEN_PASS",source_sha=os.environ["PIN"],scope="PROBE_ONLY_NOT_PRODUCT",result=5),indent=2)+"\n")
+          print("COPILOT_PROBE_AUTO_COMMIT_AND_GREEN_PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-agent-candidate-green-${{ github.run_id }}
+          path: proof/
