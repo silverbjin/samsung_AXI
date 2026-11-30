@@ -71,7 +71,9 @@ def main(case,out):
             o.pose.pose.orientation.w=1.;pubs["/odom"].publish(o)
         # TF is sent ahead of the pose header, reducing unrelated first-pair
         # races. Freeze only briefly while binding; never restamp old input.
-        pubs["/tf"].publish(TFMessage(transforms=[tf("map","odom",sim,[0.,0.,0.])]+([] if tf_gap else [tf("odom","base_footprint",sim,[0.,0.,0.])]))
+        transforms=[tf("map","odom",sim,[0.,0.,0.])]
+        if not tf_gap:transforms.append(tf("odom","base_footprint",sim,[0.,0.,0.]))
+        pubs["/tf"].publish(TFMessage(transforms=transforms))
         if last_pose is not None and not freeze_pose:
             pubs[POSE_PREFIX+ROBOT].publish(TFMessage(transforms=[tf("world",ROBOT,last_pose,[*NOMINAL[:2],0.])]))
         last_pose=sim

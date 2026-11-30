@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Verify actual initial TF gap/no-send/recovery separate child DDS fixture with legacy 2 cases. Then one targeted actual nominal preaccept retry. No timeout changes.",
+  "next": "Check isolated DDS child fixture after explicit TF list syntax correction. No full physical mission until actual focused GREEN.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1278,6 +1278,21 @@
       },
       "archive_verified": true,
       "internal_files": 38
+    },
+    {
+      "source_sha": "f1daca5f1e225aafda423af983953e477c927518",
+      "run_id": 46411168865,
+      "job_id": 141822156243,
+      "status": "FAIL",
+      "scope": "TEST_SOURCE_SYNTAX_BEFORE_DDS",
+      "first_fault": "SyntaxError unclosed parenthesis line74",
+      "tests": "NOT_RUN",
+      "artifact": {
+        "id": 15374306047,
+        "digest": "892efccd4aa2eae50cd5224ee67eca9624836bb730492f8e6815b99e41a7374d"
+      },
+      "archive_verified": true,
+      "internal_files": 4
     }
   ],
   "historical_config_diff": {
