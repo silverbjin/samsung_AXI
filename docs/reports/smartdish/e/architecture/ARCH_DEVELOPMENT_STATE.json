@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_PRODUCT_PARENT_ADDITIVE_CI_WIRING_IMPLEMENTED_FOCUSED_PENDING",
+  "ARCH_G02": "G02_05_05_PARENT_FOCUSED_GREEN_ACCEPT_BOUNDARY_RACE_FIX_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check parent bounded queue, actual socket demux, existing A regression, child DDS regression. Then actual scoped Gazebo preaccept proof; no main or Owner.",
+  "next": "Verify additional parent acceptance original receipt race and actual A regression, then scoped actual nominal preaccept marker; independent preaccept review added. No physical run yet.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -917,6 +917,67 @@
         "dispatch_receipt_health_seq": 47
       },
       "velocity_messages_published": 0
+    },
+    {
+      "source_sha": "7f3a653d6ba12b2b6f0e95be900d4b3ee45fe109",
+      "run_id": 46392568588,
+      "job_id": 141758411301,
+      "status": "PASS",
+      "scope": "PARENT_5_L0_AND_SOCKET_DEMUX_REGRESSION",
+      "artifact": {
+        "id": 15364956621,
+        "digest": "45c52387088b280fb8230431624247dc1994371ccf59c92a7983b9397ab81299"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "7f3a653d6ba12b2b6f0e95be900d4b3ee45fe109",
+      "run_id": 46392568608,
+      "job_id": 141758411224,
+      "status": "PASS",
+      "scope": "ACTUAL_PREACCEPT_CHILD_DDS_2_CASES",
+      "artifact": {
+        "id": 15364326874,
+        "digest": "3cbeef671a7295f912a8478d24241eda95e4594c0f0c440319ce0ca761b90c9e"
+      },
+      "internal_files": 38,
+      "archive_verified": true
+    },
+    {
+      "source_sha": "7f3a653d6ba12b2b6f0e95be900d4b3ee45fe109",
+      "run_id": 46392568554,
+      "job_id": 141758411267,
+      "status": "PASS",
+      "scope": "LEGACY_ACTUAL_CHILD_DDS_3_CASES",
+      "artifact": {
+        "id": 15364776911,
+        "digest": "ba8aacf2e44f25809fafbd2219b19b13031fde7cb49fa8880f1e8371f1e40ca3"
+      },
+      "internal_files": 50,
+      "archive_verified": true
+    },
+    {
+      "source_sha": "7f3a653d6ba12b2b6f0e95be900d4b3ee45fe109",
+      "run_id": 46392568551,
+      "status": "PASS",
+      "scope": "RAW_RECORDER_L0_L1",
+      "artifacts": [
+        {
+          "id": 15364391775,
+          "digest": "a5cf9810aa5aae3e5ca19c22e33cd5682f8820f905ed9d4f9c2e542d0bf4f6ea"
+        },
+        {
+          "id": 15365706362,
+          "digest": "7a67dbf57ee9029c7ec235605ef78dffd927469410da191b6f6fea6ac315ade3"
+        }
+      ],
+      "archive_verified": true
+    },
+    {
+      "source_sha": "7f3a653d6ba12b2b6f0e95be900d4b3ee45fe109",
+      "run_id": 46392579141,
+      "status": "IN_PROGRESS",
+      "scope": "A_NAVIGATION_EXISTING_L0_L1"
     }
   ],
   "historical_config_diff": {

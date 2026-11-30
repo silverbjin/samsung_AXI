@@ -12,7 +12,7 @@ class PreacceptParent:
         self.source=source;self.run=run;self.send=send;self.clock=clock
         self.gate=PreparedGate(source,run);self.queue=Queue(maxsize=capacity)
         self.overflow=False;self.events=[];self.dispatches=[];self.handoffs=[]
-        self.closed={};self.received=0;self.trailing=0;self.last_received_seq=0
+        self.closed={};self.received=0;self.trailing=0;self.last_received_seq=0;self.last_used=None
     def offer(self,receipt):
         try:self.queue.put_nowait(receipt)
         except Full:self.overflow=True
@@ -30,6 +30,7 @@ class PreacceptParent:
         if self.gate.phase=="PREPARED":
             if request_key(q)!=self.gate.request or q["loaded_ids"]!=self.gate.ids:return self.gate.fail("PREPARE_PARENT_REQUEST_CHANGED",now)
             return self.gate.fault is None
+        self.last_used=None
         return self.gate.prepare(q,now) and self.emit("prepare",now)
     def poll(self):
         if self.overflow:self.gate.fail("PREPARE_PARENT_QUEUE_OVERFLOW",self.clock())
@@ -47,7 +48,7 @@ class PreacceptParent:
                 k=request_key(h["request"]);key=(k["request_id"],k["leg"])
                 if (k["source_sha"],k["run_id"])!=(self.source,self.run):raise ValueError("PREPARE_PARENT_SOURCE")
                 if self.gate.phase in ("PREPARED","DISPATCHED") and k==self.gate.request:
-                    self.gate.observe(h,at,now)
+                    if self.gate.observe(h,at,now):self.last_used=deepcopy(r)
                 elif self.gate.phase=="ACCEPTED" and k==self.gate.request and h["loaded_ids"]==self.gate.ids:
                     # A packet emitted before the child sees accepted may
                     # arrive after parent acceptance. Never renew admission.
@@ -59,23 +60,31 @@ class PreacceptParent:
                 else:raise ValueError("PREPARE_PARENT_UNEXPECTED_RECEIPT")
             except (KeyError,TypeError,ValueError):self.gate.fail("PREPARE_PARENT_PACKET",now)
         return self.gate.decision(self.clock())
-    def dispatch(self):
+    def dispatch(self,request=None,ids=None):
         self.poll();now=self.clock()
+        if request is not None and (self.gate.request is None or any(request[k]!=self.gate.request[k] for k in ("request_id","leg")) or list(ids)!=self.gate.ids):
+            return self.gate.fail("PREPARE_PARENT_DISPATCH_ID",now)
         if not self.gate.dispatched(now):return False
         chosen=deepcopy(self.gate.last)
-        self.dispatches.append(dict(request=deepcopy(self.gate.request),selected=chosen,dispatch_ns=now,send_return_ns=None))
+        self.dispatches.append(dict(request=deepcopy(self.gate.request),selected=chosen,selected_received_ns=self.last_used["received_ns"],dispatch_ns=now,send_return_ns=None))
         return self.emit("dispatched",now,receipt_health_seq=chosen["health_seq"])
     def sent(self):
         now=self.clock();row=self.dispatches[-1];row["send_return_ns"]=now
         if now>row["selected"]["valid_until_ns"]:return self.gate.fail("PREPARE_PARENT_SEND_RETURN_EXPIRED",now)
         return True
     def nav_event(self,row):
-        self.poll();now=self.clock();kind=row["kind"]
+        now=self.clock();kind=row["kind"]
         if kind=="accepted":
+            # Only evidence consumed before the actual acceptance can prove
+            # this boundary. Later queued samples are trailing, not renewal.
+            prior=deepcopy(self.last_used)
+            if prior is not None and prior["received_ns"]>row["steady_ns"]:
+                self.gate.fail("PREPARE_PARENT_ACCEPT_RECEIPT_FUTURE",now)
             ok=self.gate.accepted(row,now)
-            self.handoffs.append(dict(event=deepcopy(row),processed_ns=now,ok=ok,decision=self.gate.decision(now)))
+            self.handoffs.append(dict(event=deepcopy(row),processed_ns=now,ok=ok,selected_at_accept=prior,decision=self.gate.decision(now)))
             return ok
         if kind=="stop_verified":
+            self.poll();now=self.clock()
             if self.gate.request is not None:
                 key=(self.gate.request["request_id"],self.gate.request["leg"])
                 self.closed[key]=dict(request=deepcopy(self.gate.request),loaded_ids=deepcopy(self.gate.ids),steady_ns=now)

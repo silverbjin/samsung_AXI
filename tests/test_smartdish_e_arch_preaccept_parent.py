@@ -31,6 +31,19 @@ class TParent(unittest.TestCase):
         e=dict(source_sha=SRC,run_id=RUN,**REQ,goal_uuid="b"*32,kind="accepted",loaded_ids=[],steady_ns=t[0])
         self.assertTrue(p.nav_event(e));self.offer(p,t,self.row(2,T+10,faults=["CONTACT_OBSERVATION"]))
         self.assertEqual(p.poll()["fault"]["reason"],"PREPARE_PARENT_TRAILING_FAULT")
+    def test_actual_dispatch_identity_checked(self):
+        p,t,_=self.setup();self.offer(p,t)
+        self.assertFalse(p.dispatch(REQ|{"request_id":"other"},[]))
+        self.assertEqual(p.gate.fault["reason"],"PREPARE_PARENT_DISPATCH_ID")
+    def test_post_accept_queued_receipt_never_renews_expired_original(self):
+        p,t,_=self.setup();self.offer(p,t);self.assertTrue(p.dispatch(REQ,[]))
+        t[0]=T+250_000_000
+        self.offer(p,t,self.row(2,T+240_000_000))
+        e=dict(source_sha=SRC,run_id=RUN,**REQ,goal_uuid="b"*32,kind="accepted",loaded_ids=[],steady_ns=t[0])
+        self.assertFalse(p.nav_event(e))
+        self.assertEqual(p.handoffs[0]["selected_at_accept"]["row"]["health_seq"],1)
+        self.assertEqual(p.gate.fault["reason"],"PREPARE_PENDING_ACCEPT_OBSERVATION_EXPIRED")
+        self.assertEqual(p.gate.actual["goal_uuid"],e["goal_uuid"])
     def test_receiver_demux_actual_socket(self):
         with tempfile.TemporaryDirectory() as d:
             a,b=pair();pre=[];health=[];r=HeartbeatReceiver(a,d,SRC,RUN,offer=health.append,prepare_offer=pre.append)

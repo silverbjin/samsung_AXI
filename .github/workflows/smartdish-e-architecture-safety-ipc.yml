@@ -6,6 +6,7 @@ on:
       - 'scripts/smartdish_e_arch_identity_channel.py'
       - 'scripts/smartdish_e_arch_online_health.py'
       - 'scripts/smartdish_e_arch_preaccept_parent.py'
+      - 'scripts/smartdish_e_arch_preaccept_live_review.py'
       - 'tests/test_smartdish_e_arch_preaccept_parent.py'
       - 'scripts/smartdish_e_arch_additive_cancel_review.py'
       - 'tests/test_smartdish_e_arch_additive_cancel_review.py'
@@ -34,7 +35,7 @@ jobs:
           mkdir -p arch-ipc
           git rev-parse HEAD > arch-ipc/source_sha.txt
           test "$(cat arch-ipc/source_sha.txt)" = "$GITHUB_SHA"
-          python3 -m py_compile scripts/smartdish_e_arch_identity_channel.py scripts/smartdish_e_arch_safety_writer.py scripts/smartdish_e_arch_safety_process.py scripts/smartdish_e_arch_session_shadow.py scripts/smartdish_e_product_session.py
+          python3 -m py_compile scripts/smartdish_e_arch_identity_channel.py scripts/smartdish_e_arch_safety_writer.py scripts/smartdish_e_arch_safety_process.py scripts/smartdish_e_arch_session_shadow.py scripts/smartdish_e_product_session.py scripts/smartdish_e_arch_preaccept_live_review.py
           python3 tests/test_smartdish_e_arch_identity_channel.py -v 2>&1 | tee arch-ipc/test.log
           python3 tests/test_smartdish_e_arch_online_health.py -v 2>&1 | tee arch-ipc/online_test.log
           python3 tests/test_smartdish_e_arch_preaccept_parent.py -v 2>&1 | tee arch-ipc/preaccept_parent.log

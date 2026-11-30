@@ -280,7 +280,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             cm_active=cm_active,physical=phys,shared_clock=clock,
             goal_ready_wait_s=GOAL_READY_WAIT_S,goal_gate=goal_gate,goal_authorize=authorize)
         e["goal_ready_wait_s"]=GOAL_READY_WAIT_S
-        if preaccept:runtime.nav.before_send=lambda req:arch_shadow.preaccept.dispatch()
+        if preaccept:runtime.nav.before_send=lambda req:arch_shadow.preaccept.dispatch(req,list(runtime.transfer.loaded_ids) if req["leg"]=="TO_RETURN" else [])
         runtime.nav.timeout=float(NAV_WALL_TIMEOUT_S)
         runtime.nav.wait_arrival_within_stop_deadline=True
         e["nav_wall_timeout_s"]={"A":runtime.nav.timeout,"D":d.logic.nav_timeout_s}
@@ -339,9 +339,10 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             row=dict(mission="e-product",request_id=req["request_id"],leg=req["leg"],destination_id=req["destination_id"],
                 loaded_entity_ids=ids,status="STARTED",start_sim_ns=clock[-1])
             # Record a moving phase only after the real ActionClient send call succeeds.
-            original_start(req);e["navigate_to_pose_goals_sent"]+=1
-            m["legs"].append(row);pose_diag.identity.update(request_id=req["request_id"],leg=req["leg"],goal_uuid=None);witness.begin("e-product_"+req["leg"],ids)
+            original_start(req)
             if preaccept:arch_shadow.preaccept.sent()
+            e["navigate_to_pose_goals_sent"]+=1
+            m["legs"].append(row);pose_diag.identity.update(request_id=req["request_id"],leg=req["leg"],goal_uuid=None);witness.begin("e-product_"+req["leg"],ids)
         def nav_event(kind,body,at,extra):
             trace.nav(kind,body,at,extra)
             if arch_shadow is not None:
