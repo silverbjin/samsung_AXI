@@ -222,10 +222,13 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     arch_shadow=None
     negative_case=os.environ.get("SMARTDISH_E_ARCH_NEGATIVE_L2")
     preaccept=os.environ.get("SMARTDISH_E_ARCH_PREACCEPT_L2")=="1"
+    cm_negative=os.environ.get("SMARTDISH_E_ARCH_PRESEND_CM_NEGATIVE")=="1"
+    cm_probe=None
+    if cm_negative:require(preaccept,"ARCH_CM_NEGATIVE_PREACCEPT_REQUIRED")
     if preaccept:
         require(negative_case is None and owner is None and ci_fixture is not None
             and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("CI")=="true" and Path("/.dockerenv").is_file()
-            and not os.environ.get("WSL_DISTRO_NAME") and os.environ.get("ROS_DOMAIN_ID")=="195"
+            and not os.environ.get("WSL_DISTRO_NAME") and os.environ.get("ROS_DOMAIN_ID")==("196" if cm_negative else "195")
             and os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST"
             and os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1" and os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",
             "ARCH_PREACCEPT_L2_CI_SCOPE")
@@ -237,6 +240,16 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             and os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1" and os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",
             "ARCH_ADDITIVE_NEGATIVE_CI_SCOPE")
     try:
+        if cm_negative:
+            from lifecycle_msgs.srv import ChangeState
+            from lifecycle_msgs.msg import Transition
+            from smartdish_e_arch_presend_cm_probe import PreSendCmProbe
+            change=cm_node.create_client(ChangeState,"/collision_monitor/change_state")
+            def deactivate_cm():
+                require(change.service_is_ready(),"ARCH_CM_NEGATIVE_SERVICE_NOT_READY")
+                req=ChangeState.Request();req.transition.id=Transition.TRANSITION_DEACTIVATE
+                return change.call_async(req)
+            cm_probe=PreSendCmProbe(deactivate_cm,lambda row:save(out/"presend_cm_negative.json",row))
         if os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1":
             require(owner is None and ci_fixture is not None,"ARCH_SHADOW_CI_SCOPE")
             from smartdish_e_arch_session_shadow import SessionShadow
@@ -268,7 +281,11 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             if req is not None:
                 ids=list(runtime.transfer.loaded_ids) if req["leg"]=="TO_RETURN" else []
                 if not p.begin(req,ids):return False
-            return p.poll()["ready_shadow"]
+            decision=p.poll()
+            if cm_probe is not None:
+                return cm_probe.tick(decision,dict(nav_active=runtime.nav.active is not None,
+                    goal_count=e["navigate_to_pose_goals_sent"],stationary=phys.stop.verified(time.monotonic())),graph_snapshot())
+            return decision["ready_shadow"]
         def authorize(req):
             def check():
                 logic=d.logic
@@ -370,6 +387,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         while time.monotonic()<deadline:
             require(all(w.error is None for w in workers),"E_CHILD_EXECUTOR_ERROR:"+str([w.error for w in workers]))
             if c_proc is not None:require(c_proc.poll() is None,"E_OWNER_C_EXIT_DURING_MISSION")
+            if cm_probe is not None:cm_probe.poll()
             if preaccept:
                 p=arch_shadow.preaccept;dpre=p.poll();dh=arch_shadow.online.poll()
                 if p.gate.phase=="PREPARED" and runtime.deferred_goal.request is None:p.withdraw()
