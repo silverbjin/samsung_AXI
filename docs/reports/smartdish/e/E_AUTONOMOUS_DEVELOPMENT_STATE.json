@@ -4,12 +4,12 @@
   "branch": "integration/smartdish-product-recovery",
   "pr": 66,
   "current_dbg": 43,
-  "phase": "SUPPORT_EVIDENCE_CONTRACT_OFFLINE_REPLAY_PENDING",
+  "phase": "DBG43_SUPPORT_VERIFIER_FIXED_PHYSICAL_GATE_HOLD",
   "last_successful_feature_sha": "e2afd5200e4addf3517e349394570dfd2964b2c3",
   "current_feature_sha": "d2ec6f8b89f7bc423724bec13de9b3aa6a536cea",
   "product_runtime_unchanged_from": "050b820f9a9dee19a90287ab47832de62858a711",
-  "latest_remote_head_at_audit": "d2ec6f8b89f7bc423724bec13de9b3aa6a536cea",
-  "head_note": "Physical session PIN d2ec6f8 passed actual synthetic L2 and 2/3 independent ordinary QA. New HEAD is product-only postmission evidence validator correction + offline tests/reports; no physical change.",
+  "latest_remote_head_at_audit": "4a32ac019406a2b496efc5b386e9e79c3a76aa65",
+  "head_note": "Only A product postmission evidence verifier/test/replay/docs changed from actual synthetic L2 PASS d2ec6f8; historical original cold3 remains RED. No physical runtime changes.",
   "required_ci": [],
   "processed_events": [
     {
@@ -161,6 +161,13 @@
         15346176874
       ],
       "scope": "actual 3/3, independent 2/3; slot3 POSITIVE_SUPPORT, 7 missing loaded tray pairs of 67262, 360/360 inner hashes"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:4a32ac019406a2b496efc5b386e9e79c3a76aa65:46351861557:1:43",
+      "conclusion": "success",
+      "artifact_id": 15346257944,
+      "artifact_integrity": "ZIP d8387b43cea02a08181f3562810d5346a5d7288c38f73437dbd63af422fa7cd2; 15/15 internal hashes",
+      "scope": "8/8 targeted tests, actual archived RED reproduced old A PASS/new A FAIL/B FAIL, original synthetic GREEN A/B PASS. Not a new physical qualification."
     }
   ],
   "first_failure_code": "DBG43_COLD3_POSITIVE_SUPPORT",
@@ -168,11 +175,11 @@
   "debug_cycle": 4,
   "patch": "R4 guarded read-only scene retry within unchanged deadline; CI-only llvmpipe two threads, passive resource witness.; corrected resource JSONL serializer and added round-trip L0",
   "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_43_SUPPORT_CONTRACT_RED_GREEN_EDU_KO.md",
-  "next_action": "Read targeted offline support replay outcome. Preserve B gate and original RED; no whole-matrix rerun, environment changes or private model release. Assess physical evidence and explicit product acceptance boundary.",
+  "next_action": "Keep strict independent B gate and existing cold3 RED. Assess per-step contact evidence requirement vs original product goal; if retained, bounded physics/contact observation diagnosis from actual evidence before any changes. No blind repeat; no WSL2 environment repair, private run or main merge.",
   "user_intervention_required": false,
   "execution_limit": "No connected persistent host; no verified CI completion event-to-agent binding. Chat API checks only; no 1h automation.",
   "release_status": "HOLD",
-  "last_updated_at": "2026-11-30T02:29:05.020Z",
+  "last_updated_at": "2026-11-30T04:14:36Z",
   "last_updated_at_note": "Resolve actual commit and run timestamps at next remote audit.",
   "previous_feature_sha": "bd936c70338f483a96ba5132deea78383d53b146",
   "scope_policy": {
@@ -190,6 +197,6 @@
     "40": "ACTUAL_CI_SYNTHETIC_L2_AND_INDEPENDENT_QA_PASS_OWNER_PENDING",
     "41": "CI_GUI_3_OF_3_AND_63_CHILD_AUDITS_PASS_OWNER_GUI_PENDING",
     "42": "ARCHIVE_MODE_JOIN_L0_PASS_OWNER_PENDING",
-    "43": "HOLD_ORDINARY_COLD3_SUPPORT_QA_RED"
+    "43": "VERIFIER_RED_GREEN_PASS_STRICT_COLD_AGGREGATE_HOLD"
   }
 }
