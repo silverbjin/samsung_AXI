@@ -56,3 +56,6 @@ CI 실행 중/취소는 PASS 아님. CI에서 가능한 개발/검수 모두 끝
 기존 R1/R2, R3a/b/c, independent station R4 PASS 보존. 신규 single-world physical workflow NOT_RUN. Owner product L3 HOLD. Product AI ON admission DENIED (C17). 문서 PR 성공 ≠ 구현 승인. 최종 합병은 owner 검수 결과와 권한 검토 후 별도 결정.
 
 B-QA-06 raw dwell gate: A 기존 full-rate 원본 존재 시 재출고, 없으면 E 동일 실제 단일세션에서 수집. 기존 A 전체 주행과 집중 종료는 별개 scope; 재실행 기본 금지. CI double과 실제 Owner checkpoint를 분리한다.
+
+## 7. 2026-11-30 사용자 승인 인수 범위 분리
+[제품 인수 범위 결정](07_E_ACCEPTANCE_SCOPE_KO.md)이 추가 반복 물리 연구와 제품 통합 인수의 구분에 대해 우선 적용된다. 개별 실제 A/B QA 및 G5 최종 인수 조건은 불변이다. 기존 cold/stress 실패 보존. 환경 안정화는 E 범위 외 기록만. Owner synthetic 후보는 별도 명시적 mode이며 실제 private L3가 아니다.
