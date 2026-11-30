@@ -30,4 +30,10 @@ source install/setup.bash
 set -u
 ROBOT="$(ros2 pkg prefix turtlebot3_gazebo)/share/turtlebot3_gazebo/models/turtlebot3_waffle_pi/model.sdf"
 PARAMS="$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml"
-xvfb-run -a -s '-screen 0 1280x720x24' python3 -u scripts/smartdish_e_product_supervisor.py --phase "$EVD/session/startup_phase.json" --report "$EVD/supervisor.json" -- python3 -u scripts/smartdish_e_product_session.py --observer-plugin /tmp/a04-observer/libsmartdish_a04_observer.so --out "$EVD/session" --robot-source "$ROBOT" --bridge-source src/restaurant_bringup/config/bridge.yaml --world-source src/restaurant_world/worlds/restaurant.sdf --map maps/restaurant_map.yaml --poses src/smartdish_robot/config/table_poses.yaml --params "$PARAMS"
+entry=scripts/smartdish_e_product_session.py
+case "${SMARTDISH_E_STRESS_PROFILE:-}" in
+  "") ;;
+  recover|block) entry=scripts/smartdish_e_ci_gazebo_stress.py ;;
+  *) echo E_STRESS_PROFILE_INVALID >&2; exit 2 ;;
+esac
+xvfb-run -a -s '-screen 0 1280x720x24' python3 -u scripts/smartdish_e_product_supervisor.py --phase "$EVD/session/startup_phase.json" --report "$EVD/supervisor.json" -- python3 -u "$entry" --observer-plugin /tmp/a04-observer/libsmartdish_a04_observer.so --out "$EVD/session" --robot-source "$ROBOT" --bridge-source src/restaurant_bringup/config/bridge.yaml --world-source src/restaurant_world/worlds/restaurant.sdf --map maps/restaurant_map.yaml --poses src/smartdish_robot/config/table_poses.yaml --params "$PARAMS"
