@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_04_ACTUAL_CHILD_LOSS_ADDITIVE_CANCEL_PASS_PREACCEPT_AND_ACTUAL_PHYSICAL_HAZARDS_PENDING",
+  "ARCH_G02": "G02_05_05_PREACCEPT_REQUEST_CONTRACT_IMPLEMENTED_L0_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "G02-05-05 request-bound pre-accept observation readiness, actual UUID transition and late accepted cancel. Preserve accepted-bound child loss GREEN. Existing guard stays enabled; actual physical hazards and evidence-only failure isolation remain before G02-07/G03.",
+  "next": "Check preaccept L0 actual CI. Then integrate request-bound prepare/receipt and actual UUID transition in isolated DDS, prove late accepted cancellation; no live authority switch.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
