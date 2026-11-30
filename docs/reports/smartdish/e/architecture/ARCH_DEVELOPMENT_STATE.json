@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect actual run 46378040439 and strict B, shadow and safety QA. Timing reviewer (separate read-only CI) preserves original RTF/gaps and resource counters, not causal proof.",
+  "next": "Check actual DBG01 run 46378040439; independent B, shadow and safety QA; use timing/resource and safety recomputation on the new sealed archive. No authority switch or G03.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -381,6 +381,22 @@
       },
       "archive_verified": true,
       "scope": "ORIGINAL_RAW_TIMING_DIAGNOSTIC"
+    },
+    {
+      "source_sha": "9d345cb7f8158231d1cdf04aa520060e794213b4",
+      "run_id": 46378956552,
+      "job_id": 141713151557,
+      "status": "PASS",
+      "scope": "ORIGINAL_RED_SAFETY_RECOMPUTATION_NOT_EQUIVALENCE",
+      "artifact": {
+        "id": 15357961509,
+        "digest": "c39796f161641546cc0891e5abd95567c21771fc439fb6a1fd2021e2e4ca1fad"
+      },
+      "archive_verified": true,
+      "active_samples": 6270,
+      "recompute_mismatch": 0,
+      "observed_value_mismatch": 0,
+      "missing_cross_receiver_clock": 5
     }
   ],
   "historical_config_diff": {
