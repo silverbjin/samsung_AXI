@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Read G03→G04 workflow run terminal and per-job conclusions. G04 starts automatically only after G03 actual+strict QA+sealed gate success, same pinned SHA. On RED analyze original artifact; no blind reruns. Review mode-pair gate and exact source provenance before G05. No AI agent webhook available, no Owner or main approval.",
+  "next": "Inspect active Run46429281810 job outcomes and sealed artifacts. G04 is automatic on G03 actual+QA+gate PASS. If RED, use completion/next.json and original artifacts, first-fault analysis before any rerun. Review G03/G04 full raw evidence and common mode gate before G05. No external AI event connector available.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1882,5 +1882,15 @@
       "G05 release evidence",
       "G06 Owner"
     ]
+  },
+  "active_run": {
+    "run_id": 46429281810,
+    "source_sha": "c438b57888795244fb12d362cf983938b49fad89",
+    "attempt": 1,
+    "status": "in_progress",
+    "scope": "G03_OFF_THEN_G04_SYNTHETIC_ON_CONDITIONAL",
+    "off_job": 141884387920,
+    "automatic_downstream": "G04_IF_G03_ACTUAL_AND_QA_SUCCESS",
+    "release": "HOLD"
   }
 }
