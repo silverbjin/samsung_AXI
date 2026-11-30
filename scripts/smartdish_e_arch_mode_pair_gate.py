@@ -23,8 +23,10 @@ def compare(off,on):
         need(off["common"][k]==on["common"][k],"PAIR_COMMON_DRIFT:"+k)
     return dict(result="G03_G04_COMMON_MODE_REGRESSION_PASS",source_sha=on["source_sha"],run_id=on["run_id"],off_tar_sha256=off["tar_sha256"],on_tar_sha256=on["tar_sha256"],motion_authorization="NONE",safety_equivalence="NOT_PROVEN",owner_l3="NOT_RUN",release="HOLD")
 
-def gate(root,repo,qa,source,run,mode,archive):
+def gate(root,repo,qa,source,run,mode,archive,*,original_shadow_red=False):
     p=root/"session";e=js(p/"evidence.json");off=mode=="OFF";audit_mode(e,off)
+    if original_shadow_red:
+        need(off and source=="447e5995046f7d9c8de25cee938aadd58861f7aa" and run=="46430062898" and archive==dict(tar_sha256="0bf0e7435eac7899e6d09ebfa802722c2cb0d341c0573d4e9e3c3f31e5138d01",internal_files=126),"MODE_HISTORICAL_RED_SCOPE")
     m=js(root/"common_input_manifest.json");origin=js(root/"installed_origin.json")
     need(e["source_sha"]==m["source_sha"]==origin["source_sha"]==source and str(e["run_id"])==str(m["run_id"])==run and m["mode"]==mode and m["base_ref"]==BASE,"MODE_SOURCE")
     need(set(m["inputs"])==INPUTS and all(hexhash(v) for v in m["inputs"].values()) and m["packages_sha256"]==sha(root/"ci_fixture_packages.tsv"),"MODE_INPUT_MANIFEST")
@@ -47,7 +49,7 @@ def gate(root,repo,qa,source,run,mode,archive):
     need(sup["process_exit"]==0 and sup["cleanup"]["clean"] and not sup["cleanup"]["remaining"] and cleanup["clean"] and not cleanup["remaining"],"MODE_SUPERVISOR_CLEANUP")
     files={"e_independent_qa.json":("verdict",OFF_QA if off else "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS"),
            "arch_shadow_review.json":("result","OBSERVATION_INTEGRITY_PASS"),
-           "arch_safety_live_review.json":("result","NOMINAL_SHADOW_COMPARISON_PASS")}
+           "arch_safety_live_review.json":("result","NOMINAL_SHADOW_COMPARISON_FAIL" if original_shadow_red else "NOMINAL_SHADOW_COMPARISON_PASS")}
     hashes={}
     for name,(key,result) in files.items():
         q=js(qa/name)
@@ -62,7 +64,7 @@ def gate(root,repo,qa,source,run,mode,archive):
     # Exact bytes/paths are deliberately compared on the same isolated CI run.
     common={k:m[k] for k in ("base_ref","inputs","installed_common_modules","packages_sha256")}
     common.update(resolved_runtime={k:e[k] for k in RUNTIME},nav_recovery=e["nav_recovery_policy"],amcl_policy=e["amcl_sensor_policy"],launch_policy=e["launch_shutdown_policy"],launch_argv=e["launch_argv"])
-    return dict(gate="G03_OFF_PASS" if off else "G04_ON_PASS",mode=mode,source_sha=source,run_id=run,qa_sha256=hashes,common=common,**archive)
+    return dict(gate="G03_ORIGINAL_OFF_PHYSICAL_PASS_SHADOW_RED" if original_shadow_red else "G03_OFF_PASS" if off else "G04_ON_PASS",mode=mode,source_sha=source,run_id=run,qa_sha256=hashes,common=common,**archive)
 
 def main():
     p=argparse.ArgumentParser()

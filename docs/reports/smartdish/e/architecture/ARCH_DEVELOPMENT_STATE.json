@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check focused actual DDS/IPC nominal transition fixture. Original G03 full offline replay GREEN, old original FAIL retained, old guard unchanged. On DDS green, close G03 change-impact and manifest gate; G04 actual synthetic ON with same common core, no full OFF rerun absent new required gap.",
+  "next": "Check G03 actual DDS Run46441674146 terminal first. G04 inherited gate and workflow prepared, request marker absent. If focused DDS PASS, verify result/internal index then create exact request; G04 actual ON only after offline inheritance gate success. Original OFF actual/B PASS and original Shadow FAIL retained; no new authority.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1912,7 +1912,7 @@
         {
           "id": 15387884388,
           "digest": "694cab620b9bc59befad8548e11950a75097b92ca27fcb174a525f8362bad469",
-          "zip_verified": false
+          "zip_verified": true
         }
       ]
     }
