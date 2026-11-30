@@ -9,10 +9,10 @@
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
   "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
   "ARCH_G04": "PASS_ACTUAL_SYNTHETIC_ON_STRICT_B_RAW_SHADOW_COMMON_MODE",
-  "ARCH_G05": "CORE_AGGREGATE_PASS_LEGACY_SMOKE_ACTIVE_OWNER_OFF_CANDIDATE",
-  "ARCH_G06": "HOLD",
+  "ARCH_G05": "CORE_AGGREGATE_LEGACY_SMOKE_OWNER_OFF_L0_HISTORICAL_QA_REPLAY_PASS_OWNER_OBSERVATION_RELEASE_HOLD",
+  "ARCH_G06": "NOT_RUN_G05_RELEASE_HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check existing Run46529707504 historical strict OFF/ON QA replay and new targeted legacy sealed smoke. Original aggregate PASS. Broad legacy workflow CANCELLED despite actual smoke step success, artifact missing; targeted smoke retry justified by release evidence gap. Original targeted INFRA RED preserved. Owner WSL2 OFF candidate L0 PASS, actual owner NOT_RUN. No release until remaining gates.",
+  "next": "G05 remaining: explicit WSL2 Owner read-only nominal shadow admission with exact source/run/mode/consent and no CI impersonation; local common input manifest and sealed raw/B/shadow QA; focused admission/dispatcher/UI tests, changed-boundary evidence, R1-R10 and immutable release PIN. No repeated CI physical product mission without changed-impact need. Then G06 Owner OFF -> synthetic -> private with separate consent, local visual checks and actual artifact review. No main merge or Owner execution yet.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2183,6 +2183,48 @@
       "new_tests": 6,
       "existing_tests": 20,
       "existing_subtests": 6
+    },
+    {
+      "source_sha": "1faff52c8ca31851c7579f5756d64df116b61aca",
+      "run_id": 46529707504,
+      "job_id": 142240073145,
+      "status": "PASS",
+      "scope": "HISTORICAL_STRICT_B_OFF_ON_REPLAY_AND_CI_AS_OWNER_REJECT",
+      "verdict": "G05_HISTORICAL_OFF_ON_STRICT_QA_REPLAY_MATCH",
+      "artifacts": [
+        {
+          "id": 15431605581,
+          "digest": "23686b5a8b4ca00d3510f969e108632ee9a90522ef7513ecdb7563a15380cfed",
+          "zip_verified": true
+        },
+        {
+          "id": 15429884140,
+          "digest": "544fa659a8f10d08c530a0d221915618e27c33ae9a0ba284291bcb86f18bd872",
+          "zip_verified": true,
+          "off_qa_sha256": "2383c8afa419476327d0df6fb9878cdd7bf462b932d86c94063a1edc1c01bfed",
+          "on_qa_sha256": "3452ca734856901094375431d5b7f0fba7268c5faeb6e30522c87ddb8d2c25e9",
+          "reject": "E_OFF_VERDICT_SCOPE"
+        }
+      ]
+    },
+    {
+      "source_sha": "7dd4a5bd34ceeefdb031cb7ea1fd96cca8eb5ae6",
+      "functional_pin": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+      "run_id": 46530022907,
+      "job_id": 142241178490,
+      "status": "PASS",
+      "scope": "LEGACY_REAL_GAZEBO_NO_GOAL_SMOKE_ONLY",
+      "verdict": "LEGACY_NO_GOAL_SMOKE_PASS",
+      "artifacts": [
+        {
+          "id": 15430804193,
+          "digest": "e81ebd601ec6e5b1735ba3a2d060df006d9305c3c12e51fb940f71932cf216a3",
+          "zip_verified": true,
+          "internal_files": 12
+        }
+      ],
+      "original_infra_red_run": 46528999434,
+      "full_legacy_mission": "NOT_RERUN"
     }
   ],
   "historical_config_diff": {
