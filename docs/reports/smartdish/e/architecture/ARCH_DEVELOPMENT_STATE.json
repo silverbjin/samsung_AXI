@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_04_FOCUSED_GREEN_LIVE_RETEST_REQUIRED",
+  "ARCH_G02": "G02_04_LIVE_RETEST_IN_PROGRESS",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check explicit live rerun on new marker commit; validate actual 3 UUID, D request receipt, zero recorder drops, B QA + independent observation QA; if RED analyze new first fault. G02-05 safety equivalence not proven.",
+  "next": "Inspect actual run 46369996646 completion and artifacts. Read-only idle TF baseline from previous RED is not motion qualification. Do not proceed G02-05 until live observation QA successful; if RED new first fault and minimal focused cycle.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -156,6 +156,14 @@
         }
       ],
       "archive_verified": true
+    },
+    {
+      "source_sha": "50bed6be70f91d415d18b497f854d18f27488aef",
+      "run_id": 46369996646,
+      "job_id": 141684371275,
+      "scope": "G02_04_ACTUAL_RETEST_AFTER_FOCUSED_GREEN",
+      "status": "IN_PROGRESS_AT_CHECKPOINT",
+      "independent_qa": "PENDING"
     }
   ],
   "historical_config_diff": {
