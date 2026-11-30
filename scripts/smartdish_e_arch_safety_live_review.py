@@ -128,7 +128,11 @@ def audit(root,source,run,bqa):
     need(h.hexdigest()==writer["logical_sha256"] and count==writer["written"] and seen_hb==set(by_seq),"ARCH_SAFETY_HISTORY_HASH_OR_HEARTBEAT_JOIN")
     if latched_schema:
         need(new_fault_seqs<=seen_hb and sent["immediate_fault_beats"]==len(new_fault_seqs) and all(sent.get(k)==v for k,v in latch.fields().items()),"ARCH_SAFETY_IMMEDIATE_FAULT_BEAT")
-    b_ok=bool(bqa and bqa.get("verdict")=="E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS" and bqa.get("source_sha")==source and str(bqa.get("run_id"))==run)
+    from smartdish_e_product_mode import OFF_QA, audit_mode
+    e=js(p/"evidence.json");off=e.get("ai_enabled",True) is False
+    audit_mode(e,off)
+    expected_b=OFF_QA if off else "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS"
+    b_ok=bool(bqa and bqa.get("verdict")==expected_b and bqa.get("source_sha")==source and str(bqa.get("run_id"))==run)
     passed=b_ok and all(d["samples"]>0 and not d["faults"] and d["health"]["pass_"] for d in metrics.values())
     return dict(scope="ACTUAL_PRODUCT_NOMINAL_ACCEPTED_TO_STOP_SHADOW_COMPARISON",
         source_sha=source,run_id=run,history_sha256=h.hexdigest(),history_rows=count,

@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 # One targeted real Gazebo + isolated actual synthetic C process. No private model.
 set -Eeuo pipefail
-[[ "${GITHUB_ACTIONS:-}" == true && "${CI:-}" == true && -f /.dockerenv && -z "${WSL_DISTRO_NAME:-}" && "${SMARTDISH_E_CI_SYNTHETIC_L2:-}" == 1 ]] || exit 2
+[[ "${GITHUB_ACTIONS:-}" == true && "${CI:-}" == true && -f /.dockerenv && -z "${WSL_DISTRO_NAME:-}" ]] || exit 2
+MODE=ON
+if [[ "${SMARTDISH_E_CI_PRODUCT_OFF:-}" == 1 ]]; then
+  PYTHONPATH=scripts /usr/bin/python3 -c 'import os; from smartdish_e_product_mode import off_ci; off_ci(os.environ,container=True)'
+  MODE=OFF
+else
+  [[ "${SMARTDISH_E_CI_SYNTHETIC_L2:-}" == 1 ]] || exit 2
+fi
 EVD=generated/a04_live
 mkdir -p "$EVD"
 git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -29,6 +36,8 @@ set +u
 source install/setup.bash
 set -u
 /usr/bin/python3 scripts/smartdish_e_product_owner_installed.py --root "$GITHUB_WORKSPACE" --pin "$GITHUB_SHA" --install-base "$GITHUB_WORKSPACE/install" --out "$EVD/installed_origin.json"
+MODE_ARGS=(--ai-off)
+if [[ "$MODE" == ON ]]; then
 /usr/bin/python3 -m venv /tmp/e-ci-torch
 /tmp/e-ci-torch/bin/python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu torchvision==0.20.1+cpu 2>&1 | tee "$EVD/torch_install.log"
 /tmp/e-ci-torch/bin/python -m pip install --disable-pip-version-check numpy==1.26.4 Pillow==10.2.0 2>&1 | tee "$EVD/pin_install.log"
@@ -45,9 +54,21 @@ m.write_text(json.dumps(d,indent=2)+"\n")
 h=lambda f:hashlib.sha256((p/f).read_bytes()).hexdigest()
 (p/"ci_fixture_runtime.json").write_text(json.dumps(dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],base_ref="ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6",packages_sha256=h("ci_fixture_packages.tsv"),pip_sha256=h("ci_fixture_pip.txt")),indent=2)+"\n")
 PY
+MODE_ARGS=(--ci-fixture-checkpoint /tmp/e-ci-fixture.pt)
+fi
 ROBOT="$(ros2 pkg prefix turtlebot3_gazebo)/share/turtlebot3_gazebo/models/turtlebot3_waffle_pi/model.sdf"
 PARAMS="$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml"
 export RESTAURANT_ROOT="$GITHUB_WORKSPACE"
+# Source/installed/runtime inputs shared by both modes; no generated checkpoint in OFF.
+MODE="$MODE" ROBOT="$ROBOT" PARAMS="$PARAMS" PYTHONPATH=scripts /usr/bin/python3 - <<'PY'
+import os,json,hashlib
+from pathlib import Path
+p=Path("generated/a04_live"); h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+inputs={k:h(v) for k,v in {"robot_source":os.environ["ROBOT"],"nav2_source":os.environ["PARAMS"],"bridge_source":"src/restaurant_bringup/config/bridge.yaml","world_source":"src/restaurant_world/worlds/restaurant.sdf","map_yaml":"maps/restaurant_map.yaml","poses":"src/smartdish_robot/config/table_poses.yaml","observer_binary":"/tmp/a04-observer/libsmartdish_a04_observer.so"}.items()}
+origin=json.loads((p/"installed_origin.json").read_text())
+mods={r["package"]+"."+r["module"]:r["sha256"] for r in origin["records"] if "module" in r and r["package"] in ("smartdish_robot","smartdish_service")}
+(p/"common_input_manifest.json").write_text(json.dumps(dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],mode=os.environ["MODE"],inputs=inputs,installed_common_modules=mods,packages_sha256=h(p/"ci_fixture_packages.tsv"),base_ref="ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6"),indent=2,sort_keys=True)+"\n")
+PY
 cleanup() {
   rc=$?;trap - EXIT;set +e
   /usr/bin/python3 scripts/smartdish_e_product_supervisor.py --cleanup-only --report "$EVD/archive_cleanup.json"
@@ -55,4 +76,4 @@ cleanup() {
   exit "$rc"
 }
 trap cleanup EXIT
-xvfb-run -a -s '-screen 0 1280x720x24' /usr/bin/python3 -u scripts/smartdish_e_product_supervisor.py --phase "$EVD/session/startup_phase.json" --report "$EVD/supervisor.json" -- /usr/bin/python3 -u scripts/smartdish_e_product_session.py --ci-fixture-checkpoint /tmp/e-ci-fixture.pt --observer-plugin /tmp/a04-observer/libsmartdish_a04_observer.so --out "$EVD/session" --robot-source "$ROBOT" --bridge-source src/restaurant_bringup/config/bridge.yaml --world-source src/restaurant_world/worlds/restaurant.sdf --map maps/restaurant_map.yaml --poses src/smartdish_robot/config/table_poses.yaml --params "$PARAMS"
+xvfb-run -a -s '-screen 0 1280x720x24' /usr/bin/python3 -u scripts/smartdish_e_product_supervisor.py --phase "$EVD/session/startup_phase.json" --report "$EVD/supervisor.json" -- /usr/bin/python3 -u scripts/smartdish_e_product_session.py "${MODE_ARGS[@]}" --observer-plugin /tmp/a04-observer/libsmartdish_a04_observer.so --out "$EVD/session" --robot-source "$ROBOT" --bridge-source src/restaurant_bringup/config/bridge.yaml --world-source src/restaurant_world/worlds/restaurant.sdf --map maps/restaurant_map.yaml --poses src/smartdish_robot/config/table_poses.yaml --params "$PARAMS"

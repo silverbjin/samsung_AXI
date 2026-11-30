@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect corrected OFF DDS fixture CI. Prior 46425187127 failed only after UI completed at fixture post-exit wait; original RED retained. ON historical replay PASS 46425586088. G02-07 candidate functional SHA e9920196be72ed4f078a1ad270be051c0ee9d65a unchanged. After GREEN close impact cards and prepare G03 targeted common OFF actual L2 with strict B, no live authority switch.",
+  "next": "Await corrected OFF DDS Run46426852003. G03 common runner/workflow prepared but gate request not created. Validate L1 and mode-aware safety QA before G02 close; same existing authority, original dish isolated-negative RED retained.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
