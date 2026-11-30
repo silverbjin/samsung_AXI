@@ -11,6 +11,7 @@ import subprocess
 import sys
 import time
 from smartdish_e_arch_identity_channel import pair,send,HeartbeatReceiver,MAX_EVENTS
+from smartdish_e_arch_resource_probe import ResourceProbe
 
 COLLECTION=("request","status","nav_goal","nav_result","dish_transfer_request",
     "dish_transfer_result","capture_request","capture_result","ai_check_request",
@@ -43,7 +44,7 @@ class SessionShadow:
         self.root=Path(root).resolve()
         self.source=source;self.run=run;self.sources=sources
         self.children={};self.errors=[];self.started_ns=None
-        self.geometry=geometry;self.safety=safety;self.socket=None;self.health=None;self.nav_events=[]
+        self.geometry=geometry;self.safety=safety;self.socket=None;self.health=None;self.nav_events=[];self.resource=None
     def start(self):
         self.started_ns=time.monotonic_ns()
         try:
@@ -75,6 +76,7 @@ class SessionShadow:
                         "--safety-out",str(self.root/"safety"),"--config",str(cfg),"--identity-fd",str(child.fileno())],(child.fileno(),))
                 finally:child.close()
                 self.health=HeartbeatReceiver(self.socket,self.root,self.source,self.run)
+                self.resource=ResourceProbe(self.root,self.source,self.run)
             else:
                 spawn("tf","smartdish_e_arch_tf_probe_node.py",["--out",str(self.root/"tf"),"--history",
                     *[v for name in DISHES for v in ("--dish",name)]])
@@ -112,6 +114,11 @@ class SessionShadow:
                 if not h["stopped"] or h["error"]:self.errors.append("HEALTH_READER:"+str(h))
             except Exception as exc:self.errors.append("HEALTH_CLOSE:"+repr(exc))
         if self.socket is not None:self.socket.close()
+        if self.resource is not None:
+            try:
+                r=self.resource.close()
+                if not r["stopped"] or r["error"] or not r["samples"]:self.errors.append("RESOURCE_PROBE:"+str(r))
+            except Exception as exc:self.errors.append("RESOURCE_CLOSE:"+repr(exc))
         if self.safety:
             try:(self.root/"identity_sent.json").write_text(json.dumps(self.nav_events,indent=2)+"\n")
             except Exception as exc:self.errors.append("IDENTITY_RECEIPT:"+repr(exc))
