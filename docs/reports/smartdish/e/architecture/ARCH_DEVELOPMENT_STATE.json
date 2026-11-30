@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_ACTUAL_PREACCEPT_RED_REGISTRATION_HANDOFF_FIX_FOCUSED_PENDING",
+  "ARCH_G02": "G02_05_05_REGISTRATION_HANDOFF_FOCUSED_GREEN_ACTUAL_RETRY_REQUESTED",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect original RED handoff replay and real child DDS regression. If focused GREEN, single targeted actual preaccept retry. No authority switch or threshold change.",
+  "next": "Inspect single actual nominal preaccept retry after exact original registration handoff. Require actual mission, strict B, raw, safety and preaccept original handoff recompute. No G03 until remaining G02 complete.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1078,6 +1078,85 @@
       ],
       "tar_sha256": "2b6ac9893ef2cb4940e3783fe8382a79eb936755a92a8d7ac968ab83918adf92",
       "internal_files": 144,
+      "archive_verified": true
+    },
+    {
+      "source_sha": "5079f4e4d96cc6b4073f2f330029b4d99c64c7cb",
+      "run_id": 46406301968,
+      "job_id": 141805420183,
+      "status": "PASS",
+      "scope": "ORIGINAL_RED_REGISTRATION_HANDOFF_REPLAY_NOT_LIVE",
+      "artifact": {
+        "id": 15371239892,
+        "digest": "97b33174a3dc09a3588ddc3aeca38be653d2e995c7871b7d9efd1c53c0ebbaa3"
+      },
+      "archive_verified": true,
+      "tests": 4,
+      "source_health_seq": 6277,
+      "actual_failure_seq": 6279,
+      "pair_age_s": 0.1243867109999428,
+      "pair_sim_lag_ns": 100000000,
+      "registration_m": 0.02098033112741353
+    },
+    {
+      "source_sha": "5079f4e4d96cc6b4073f2f330029b4d99c64c7cb",
+      "run_id": 46406301955,
+      "job_id": 141805420159,
+      "status": "PASS",
+      "scope": "ACTUAL_PREACCEPT_CHILD_DDS_2_CASES",
+      "artifact": {
+        "id": 15373420150,
+        "digest": "5358d42aa0404b2374c3394440979e6931b9c5a650c094b5a02e4887bac43161"
+      },
+      "archive_verified": true,
+      "internal_files": 38,
+      "normal_seed_seq": 46,
+      "contact_seeded": false
+    },
+    {
+      "source_sha": "5079f4e4d96cc6b4073f2f330029b4d99c64c7cb",
+      "run_id": 46406302046,
+      "job_id": 141805420247,
+      "status": "PASS",
+      "scope": "LEGACY_ACTUAL_CHILD_DDS_3_CASES",
+      "artifact": {
+        "id": 15373115431,
+        "digest": "f61f3ba114f1c1b02110407c3ede72244508d596233c49719f26b8804353e44e"
+      },
+      "archive_verified": true,
+      "internal_files": 50
+    },
+    {
+      "source_sha": "5079f4e4d96cc6b4073f2f330029b4d99c64c7cb",
+      "run_id": 46406301962,
+      "status": "PASS",
+      "scope": "HISTORICAL_RECOMPUTE_REGRESSION",
+      "artifact": {
+        "id": 15372935609,
+        "digest": "f03289d4efca92d83415480048c3e2aa3c3d78c821ca01ee6fe78c30b784a0c0"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "5079f4e4d96cc6b4073f2f330029b4d99c64c7cb",
+      "run_id": 46406302019,
+      "status": "PASS",
+      "scope": "HISTORICAL_REGISTRATION_REPLAY",
+      "artifact": {
+        "id": 15371549660,
+        "digest": "a745c778ea7f13efbe99ca212499f32e3427facdcec692263e052ab8fcbbfde4"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "5079f4e4d96cc6b4073f2f330029b4d99c64c7cb",
+      "run_id": 46406301980,
+      "status": "PASS",
+      "scope": "IPC_FOCUSED_REGRESSION",
+      "artifact": {
+        "id": 15371714624,
+        "digest": "ba92739fc21185c2b25d0678f7c118853a08ecc6ece52a8f430fbd3f9f4cddce"
+      },
       "archive_verified": true
     }
   ],

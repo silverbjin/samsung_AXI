@@ -1,14 +1,16 @@
 {
   "scope": "CI_SYNTHETIC_ACTUAL_GAZEBO_PREACCEPT_ADDITIVE_NOMINAL",
-  "focused_source": "61db28f83022f6afb36b3deadd086aa186a4b16b",
-  "focused_run": 46393250200,
+  "prior_red_run": 46403826494,
+  "focused_source": "5079f4e4d96cc6b4073f2f330029b4d99c64c7cb",
+  "focused_run": 46406301968,
   "regression_runs": [
-    46393259600,
-    46393259472,
-    46393259450,
-    46393259390,
-    46393259500
+    46406301955,
+    46406302046,
+    46406301962,
+    46406302019,
+    46406301980
   ],
+  "hypothesis": "Preserve exact original request-bound selected registration pair into accepted real UUID, no restamp",
   "existing_live_guard": "UNCHANGED",
   "motion_authorization": "NONE",
   "no_safety_limit_or_timeout_change": true
