@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check actual ARCH G02 live shadow workflow and independent QA artifacts; debug first failure, then G02-05 safety equivalence. Existing guard remains unchanged; no G03 yet.",
+  "next": "Await run 46367038402 actual and independent QA. Known review predicate concern: event-only contact subscriptions can legitimately have zero callbacks (historical c000/c025 only), do not equate silence with clearance. Use same archive for focused QA correction if confirmed. Then G02-05 only after successful observation boundary.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -100,6 +100,41 @@
       "historical_exact": false,
       "missing_edge_detected": true,
       "zero_stamp_rejected": true
+    },
+    {
+      "source_sha": "e6ef3e746b09c38207e12fb59ffce4588958e18e",
+      "run_id": 46367038402,
+      "job_id": 141675013537,
+      "scope": "G02_04_ACTUAL_PRODUCT_SHADOW_DIAGNOSTIC",
+      "status": "IN_PROGRESS_AT_CHECKPOINT",
+      "independent_qa": "PENDING"
+    },
+    {
+      "source_sha": "e6ef3e746b09c38207e12fb59ffce4588958e18e",
+      "run_id": 46367038314,
+      "job_id": 141675014518,
+      "l1": "PASS_SYNTHETIC_DDS_REGRESSION",
+      "artifact": {
+        "id": 15352976935,
+        "digest": "18bd0a9007dbf5184153d50b6fb06847dcb43461b47aa7577f31cc412f2914fd"
+      }
+    },
+    {
+      "source_sha": "e6ef3e746b09c38207e12fb59ffce4588958e18e",
+      "run_id": 46367043991,
+      "job_id": 141675031002,
+      "l0": "PASS_PRODUCT_RECOVERY_REGRESSION",
+      "artifact": {
+        "id": 15352643264,
+        "digest": "966ad9c5d83591b98eaadd8020c1e4112f0b02df2d3a626b7438c0d7ff77bf24"
+      }
     }
-  ]
+  ],
+  "historical_config_diff": {
+    "scope": "HISTORICAL_CI_SYNTHETIC_VS_COLD_DOUBLE_NOT_AI_OFF_ON",
+    "files": 5,
+    "raw_archives_verified": true,
+    "observed": "Workspace paths, run/stack IDs, dependent content hashes; generated launch source text changes only workspace paths",
+    "new_product_mode_comparison": "NOT_RUN"
+  }
 }
