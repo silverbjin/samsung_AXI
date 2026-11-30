@@ -1,0 +1,3 @@
+# R4 — resource witness serialization correction
+
+Pre-CI source review of bd936c70338f483a96ba5132deea78383d53b146 found the resource writer used a literal backslash-n rather than a line terminator. This would cause JSONL independent QA to fail. Fixed using a dedicated resource_jsonl serializer and added two-record round-trip unit test (including embedded newline within a string). No safety contract or product transfer change. Supersede bd936c7 physical runs for acceptance; keep their evidence for diagnostics only. New SHA must pass L0 and actual stress/cold suites. Do not equate source review with executed test results.

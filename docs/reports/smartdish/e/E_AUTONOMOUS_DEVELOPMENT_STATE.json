@@ -4,11 +4,11 @@
   "branch": "integration/smartdish-product-recovery",
   "pr": 66,
   "current_dbg": 38,
-  "phase": "R4_PATCH_SUBMITTED_DISCOVER_CI",
+  "phase": "R4_CORRECTED_PATCH_DISCOVER_CI",
   "last_successful_feature_sha": "7bea92f7edeed6395e18cc91ee55c0f093985711",
   "current_feature_sha": null,
   "product_runtime_unchanged_from": "050b820f9a9dee19a90287ab47832de62858a711",
-  "latest_remote_head_at_audit": "75ca7e651f2570268cd7d1a0b3b14bc0c59d9328",
+  "latest_remote_head_at_audit": "bd936c70338f483a96ba5132deea78383d53b146",
   "head_note": "Resolve new feature SHA from branch HEAD; commit cannot self-reference.",
   "required_ci": [],
   "processed_events": [
@@ -101,13 +101,13 @@
   "first_failure_code": "E_MOVING_SENSOR_OR_GRAPH / RESTAURANT_SCENE_NOT_OBSERVED",
   "root_cause": "R3 actual Odom/clock gaps recur; cause unresolved. Cold3 scene/info exit0 empty stdout exact stderr timeout after third remove ACK.",
   "debug_cycle": 4,
-  "patch": "R4 guarded read-only scene retry within unchanged deadline; CI-only llvmpipe two threads, passive resource witness.",
-  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_38_R4_READ_ONLY_SCENE_CPU_EDU_KO.md",
-  "next_action": "Discover R4 cold/stress/L0 CI from actual HEAD; consume terminal events once, verify hashes, continue debug on failure; do not advance DBG39 until full pass.",
+  "patch": "R4 guarded read-only scene retry within unchanged deadline; CI-only llvmpipe two threads, passive resource witness.; corrected resource JSONL serializer and added round-trip L0",
+  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_38_R4_RESOURCE_JSONL_EDU_KO.md",
+  "next_action": "Resolve current HEAD, review new corrected R4 L0 and physical cold/stress terminal events. bd936c7 runs 46340937627/46340937590 have known resource JSONL format flaw; never use as acceptance.",
   "user_intervention_required": false,
   "execution_limit": "No connected persistent host; no verified CI completion event-to-agent binding. Chat API checks only; no 1h automation.",
   "release_status": "HOLD",
-  "last_updated_at": "2026-11-30T02:26:49.541Z",
+  "last_updated_at": "2026-11-30T02:27:37.412Z",
   "last_updated_at_note": "Resolve actual commit and run timestamps at next remote audit.",
-  "previous_feature_sha": "38da496345c08a6acd39ab1738a9ca75afca3327"
+  "previous_feature_sha": "bd936c70338f483a96ba5132deea78383d53b146"
 }

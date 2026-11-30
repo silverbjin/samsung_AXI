@@ -11,6 +11,7 @@ def need(ok,code):
     if not ok:raise RuntimeError(code)
 def save(p,d):p.write_text(json.dumps(d,indent=2,allow_nan=False)+"\n")
 def rows(s):return [json.loads(x) for x in s.splitlines() if x]
+def resource_jsonl(row):return json.dumps(row,separators=(",",":"),allow_nan=False)+"\n"
 def scope():
     need(os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("CI")=="true"
          and Path("/.dockerenv").is_file() and not os.environ.get("WSL_DISTRO_NAME")
@@ -53,7 +54,7 @@ def clock(root):
                              cgroup_cpu=read("/sys/fs/cgroup/cpu.stat"),
                              cgroup_cpu_max=read("/sys/fs/cgroup/cpu.max"),
                              cpu_stat=Path("/proc/stat").read_text().splitlines()[0])
-                    out.write(json.dumps(row,separators=(",",":"))+"\\n")
+                    out.write(resource_jsonl(row))
                     stop_resource.wait(1.)
         except Exception as exc:resource_errors.append(repr(exc))
     resource=threading.Thread(target=sample_resource,name="e-ci-resource-witness")
