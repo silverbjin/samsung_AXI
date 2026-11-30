@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_PREACCEPT_REQUEST_CONTRACT_L0_PASS_DDS_PENDING",
+  "ARCH_G02": "G02_05_05_PREACCEPT_DDS_ACTION_FIXTURE_IMPLEMENTED_CI_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "G02-05-05 isolated real DDS request prepare/receipt, original freshness and actual Nav2 UUID transition incl late accepted cancel; then real physical negative hazards and evidence isolation. Existing guard retained; no G03 until G02 complete.",
+  "next": "Inspect actual isolated DDS request/receipt and action 6 cases; fix first RED if any. No real Gazebo preaccept wiring yet.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
