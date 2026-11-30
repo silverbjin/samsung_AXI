@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_04_ACTUAL_PRODUCT_OBSERVATION_PASS_G02_05_SAFETY_EQUIVALENCE_PENDING",
+  "ARCH_G02": "G02_04_PASS_G02_05_01_REGISTRATION_CANDIDATE_IMPLEMENTED_CI_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "G02-05: independent shadow safety runtime inputs and actual archive replay, exact event/UUID provenance, explicit missing/latest TF and physical hazard tests. Existing live safety remains authoritative; no G03 before G02 complete.",
+  "next": "Check G02-05-01 registration focused L0 and actual archive replay CI. Analyze any first failure without weakening age/gap. Then independent DDS scan/odom/clock/contact and CM lease input shadow plus health/identity and negative tests. Existing live guard unchanged.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
