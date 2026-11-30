@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "TF_INPUT_DDS_RED_OLD_RAW_RECEPTION_FIXTURE_REPAIR_PENDING",
+  "ARCH_G02": "RECORDER_L0_L1_PASS_SAFETY_SHADOW_L0_PASS_TF_INPUT_SYNTHETIC_DDS_L1_PASS_LIVE_INTEGRATION_NOT_RUN",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Bounded periodic fixture with callback receipts; same 5s test and 0.5s freshness; no live guard change",
+  "next": "Integrate read-only shadow into current product session; demonstrate actual latest pose and required TF/safety equivalence under physical mission, record fault isolation before moving historical joins out of control; no guard bypass. Then product AI OFF L2 before ON.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -83,6 +83,23 @@
         "digest": "8f83f54ebe85aacbca114a03438823b472ca7b555b4adc26826cd070bdb8cc68"
       },
       "archive_verified": true
+    },
+    {
+      "source_sha": "b068625d097e605f0d4515c82b10540108f92aef",
+      "run_id": 46364587542,
+      "job_id": 141667203936,
+      "l1": "PASS_SYNTHETIC_DDS_CURRENT_AND_HISTORICAL_TF_SEPARATION",
+      "artifact": {
+        "id": 15351926347,
+        "digest": "9c21bfd645048c564c28c37924d31a5a901ba6816827c04fac92b2fd2661c23d"
+      },
+      "archive_verified": true,
+      "old_age_s": 0.647369776,
+      "new_age_s": 0.080964757,
+      "current_exact": true,
+      "historical_exact": false,
+      "missing_edge_detected": true,
+      "zero_stamp_rejected": true
     }
   ]
 }
