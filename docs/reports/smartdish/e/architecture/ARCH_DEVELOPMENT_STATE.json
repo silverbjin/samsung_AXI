@@ -12,7 +12,7 @@
   "ARCH_G05": "CORE_AGGREGATE_PASS_LEGACY_SMOKE_ACTIVE_OWNER_OFF_CANDIDATE",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect legacy-no-goal active Run46528999434 and new Owner OFF L0+historical strict B replay. Owner OFF explicit local-only admission, no C model/runtime, shared core, manual UI, independent Owner OFF verdict; actual Owner NOT_RUN. Existing CI and ON scopes retain defaults. WSL2 shadow admission remains CI-only pending impact decision and proof, no release command/main.",
+  "next": "Check existing Run46529707504 historical strict OFF/ON QA replay and new targeted legacy sealed smoke. Original aggregate PASS. Broad legacy workflow CANCELLED despite actual smoke step success, artifact missing; targeted smoke retry justified by release evidence gap. Original targeted INFRA RED preserved. Owner WSL2 OFF candidate L0 PASS, actual owner NOT_RUN. No release until remaining gates.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2143,6 +2143,46 @@
         }
       ],
       "legacy_identical_blobs": 99
+    },
+    {
+      "source_sha": "c8391ab5a9ead2bba46dc17e0652c4792163cabc",
+      "functional_pin": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+      "run_id": 46528999434,
+      "job_id": 142237575847,
+      "status": "INFRA_FAILURE",
+      "scope": "G05_LEGACY_BEFORE_BUILD",
+      "first_fault": "GIT_DUBIOUS_OWNERSHIP_EXIT128",
+      "apt": "PASS",
+      "smoke": "NOT_RUN",
+      "artifacts": [
+        {
+          "id": 15431280598,
+          "digest": "73e33dfce5476d1a2b21ac6177c6dcd921fe94411261c41791638ab2ed5c5987",
+          "zip_verified": true,
+          "internal_files": 6
+        }
+      ]
+    },
+    {
+      "source_sha": "c8391ab5a9ead2bba46dc17e0652c4792163cabc",
+      "run_id": 46529008045,
+      "job_id": 142237757884,
+      "status": "CANCELLED",
+      "scope": "BROAD_LEGACY_WORKFLOW_NOT_PASS",
+      "observed_completed_smoke_step": "SUCCESS",
+      "actual_smoke_log": "RESTAURANT_CI_L2_GAZEBO_SENSORS_PASS_NO_GOAL",
+      "artifacts": [],
+      "sealed_evidence": "MISSING_AFTER_CANCEL"
+    },
+    {
+      "source_sha": "1faff52c8ca31851c7579f5756d64df116b61aca",
+      "run_id": 46529707504,
+      "job_id": 142240072782,
+      "status": "PASS",
+      "scope": "OWNER_OFF_AND_EXISTING_MODE_L0",
+      "new_tests": 6,
+      "existing_tests": 20,
+      "existing_subtests": 6
     }
   ],
   "historical_config_diff": {
