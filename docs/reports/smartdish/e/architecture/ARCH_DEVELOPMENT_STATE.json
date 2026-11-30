@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check single targeted actual child-loss retry after removal of redundant graph queries. If RED, new evidence and no blind re-run. Existing guard unchanged.",
+  "next": "Inspect actual targeted retry 46385551217 and independent review; keep expected-negative and nominal status separate. No G03.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -655,10 +655,15 @@
       "actual_terminal": "CANCELED",
       "shadow_first_fault_seq": 184,
       "shadow_immediate_fault_beats": 1,
-      "shadow_sticky_heartbeat_count": 17,
+      "shadow_sticky_heartbeat_count": 14,
       "raw_rows": 9624,
       "shadow_history_rows": 215,
-      "old_guard_unchanged": true
+      "old_guard_unchanged": true,
+      "shadow_total_heartbeats": 17,
+      "shadow_recovered_instant_sticky_beats": 13,
+      "shadow_delivery_ns": 8021352,
+      "actual_raw_stop_dwell_s": 1.319383697,
+      "actual_raw_stop_samples": 41
     },
     {
       "source_sha": "9ae6db0c91706d0206ea50a464066d726c1d659c",
@@ -705,6 +710,13 @@
         "digest": "b159c2f16bd84fd7243cae397d9e95207614c8668370ee813dee3f29aa33fdb8"
       },
       "archive_verified": true
+    },
+    {
+      "source_sha": "f4945c094e022f9db5995ce48cccb3a9942915b6",
+      "run_id": 46385551217,
+      "job_id": 141734853140,
+      "status": "IN_PROGRESS",
+      "scope": "ACTUAL_GAZEBO_CHILD_LOSS_RETRY_AFTER_SINGLE_GRAPH"
     }
   ],
   "historical_config_diff": {
