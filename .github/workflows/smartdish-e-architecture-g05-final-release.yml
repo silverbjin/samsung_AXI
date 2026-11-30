@@ -1,0 +1,96 @@
+name: SmartDish G05 final release candidate gate
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'docs/reports/smartdish/e/architecture/ARCH_G05_RELEASE_REQUEST.json'
+permissions:
+  contents: read
+  actions: read
+env:
+  G05_FUNCTIONAL_PIN: 46face8766d32bbdb25edde067cc7fded7b5a790
+jobs:
+  gui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.G05_FUNCTIONAL_PIN }}
+          path: functional
+          persist-credentials: false
+      - name: Actual Tk widgets with fixture send (no Owner or robot)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-tk python3-yaml xvfb xauth
+          mkdir -p proof
+          xvfb-run -a /usr/bin/python3 tests/smartdish_e_arch_g05_owner_off_tk.py functional proof/gui.json | tee proof/gui.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g05-release-gui-${{ github.run_id }}
+          path: proof/
+  release:
+    needs: gui
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.G05_FUNCTIONAL_PIN }}
+          fetch-depth: 0
+          path: functional
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: g05-core-aggregate-46528999434
+          run-id: '46528999434'
+          github-token: ${{ github.token }}
+          path: prior/aggregate
+      - uses: actions/download-artifact@v4
+        with:
+          name: g05-legacy-smoke-46530022907
+          run-id: '46530022907'
+          github-token: ${{ github.token }}
+          path: prior/legacy
+      - uses: actions/download-artifact@v4
+        with:
+          name: g05-owner-off-replay-46529707504
+          run-id: '46529707504'
+          github-token: ${{ github.token }}
+          path: prior/off-on
+      - uses: actions/download-artifact@v4
+        with:
+          name: g05-owner-observation-replay-46531886160
+          run-id: '46531886160'
+          github-token: ${{ github.token }}
+          path: prior/observation
+      - uses: actions/download-artifact@v4
+        with:
+          name: g05-owner-observation-dds-46531886160
+          run-id: '46531886160'
+          github-token: ${{ github.token }}
+          path: prior/dds
+      - uses: actions/download-artifact@v4
+        with:
+          name: g05-owner-runner-proof-46532372638
+          run-id: '46532372638'
+          github-token: ${{ github.token }}
+          path: prior/runner
+      - uses: actions/download-artifact@v4
+        with:
+          name: g05-release-gui-${{ github.run_id }}
+          path: gui
+      - name: Immutable candidate and original evidence final gate
+        run: |
+          set -euo pipefail
+          python3 scripts/smartdish_e_arch_g05_final_release.py --repo functional --proof prior --gui gui/gui.json --out proof/release_manifest.json
+          (cd proof && sha256sum release_manifest.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g05-release-manifest-${{ github.run_id }}
+          path: proof/

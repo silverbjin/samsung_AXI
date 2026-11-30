@@ -9,10 +9,10 @@
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
   "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
   "ARCH_G04": "PASS_ACTUAL_SYNTHETIC_ON_STRICT_B_RAW_SHADOW_COMMON_MODE",
-  "ARCH_G05": "OWNER_OBSERVATION_FOCUSED_REPLAY_DDS_PASS_RUNNER_PROOF_REQUESTED",
+  "ARCH_G05": "FINAL_RELEASE_GATE_REQUESTED_RUNNER_PROOF_PASS",
   "ARCH_G06": "NOT_RUN_G05_RELEASE_HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check runner proof: actual Git 71-commit shallow64 RED→GREEN, shell domain runtime, exact local manifest 19 modules and tamper refusal. Then freeze candidate with per-R impact and immutable release manifest. Original G03/G04 physical evidence retained; new actual Owner only G06. No paid API or main.",
+  "next": "Check final G05 GUI and immutable release manifest gate. Only after actual success freeze functional PIN 46face8766d32bbdb25edde067cc7fded7b5a790 with G06 local OFF first. No main/Owner until explicit acceptance.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2276,6 +2276,24 @@
       "job_id": 142247660717,
       "status": "PASS",
       "scope": "EXISTING_PREACCEPT_DDS_CHILD_FIXTURE_REGRESSION"
+    },
+    {
+      "source_sha": "46face8766d32bbdb25edde067cc7fded7b5a790",
+      "run_id": 46532372638,
+      "job_id": 142249380889,
+      "status": "PASS",
+      "scope": "G05_ACTUAL_GIT_SHALLOW_HISTORY_SHELL_DOMAIN_MANIFEST_FIXTURE",
+      "focused_tests": 3,
+      "contract_tests": 33,
+      "subtests": 42,
+      "artifacts": [
+        {
+          "id": 15432502864,
+          "digest": "36fa769f5183c25a7480fc3742e51f494c99cb8276acce8cfbea3877f441f570",
+          "zip_verified": true,
+          "internal_files": 2
+        }
+      ]
     }
   ],
   "historical_config_diff": {
