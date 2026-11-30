@@ -9,13 +9,16 @@ def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
     p=argparse.ArgumentParser()
     for k in ("tf-out","safety-out","config"):p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--identity-fd",type=int,required=True);p.add_argument("--preaccept-shadow",action="store_true");a=p.parse_args()
+    p.add_argument("--identity-fd",type=int,required=True);p.add_argument("--preaccept-shadow",action="store_true");p.add_argument("--nominal-transition-shadow",action="store_true");a=p.parse_args()
     if os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("CI")!="true" or os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")!="1" or os.environ.get("WSL_DISTRO_NAME"):
         raise RuntimeError("ARCH_LIVE_SAFETY_CI_SCOPE")
     if a.preaccept_shadow and (not Path("/.dockerenv").is_file() or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST" or not (
         (os.environ.get("SMARTDISH_E_ARCH_PREACCEPT_CHILD_FIXTURE")=="1" and os.environ.get("ROS_DOMAIN_ID") in ("210","211","212","213"))
         or (os.environ.get("SMARTDISH_E_ARCH_PREACCEPT_L2")=="1" and os.environ.get("ROS_DOMAIN_ID")==("196" if os.environ.get("SMARTDISH_E_ARCH_PRESEND_CM_NEGATIVE")=="1" else "195")))):
         raise RuntimeError("ARCH_PREACCEPT_CHILD_CI_SCOPE")
+    if a.nominal_transition_shadow and (a.preaccept_shadow or not Path("/.dockerenv").is_file() or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST" or os.environ.get("SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW")!="1" or os.environ.get("ROS_DOMAIN_ID") not in ("198","199","214")):
+        raise RuntimeError("ARCH_NOMINAL_TRANSITION_CI_SCOPE")
+    from smartdish_e_arch_nominal_registration import seed_idle_transition
     c=json.loads(a.config.read_text());source=c["source_sha"];run=c["run_id"]
     if source!=os.environ["GITHUB_SHA"] or run!=os.environ["GITHUB_RUN_ID"] or digest(c["geometry_path"])!=c["geometry_sha256"] or digest(c["contact_sources_path"])!=c["contact_sources_sha256"]:
         raise RuntimeError("ARCH_SAFETY_CONFIG_ID")
@@ -39,8 +42,9 @@ def main():
         from smartdish_e_arch_preaccept_channel import RequestObservation,CHANNEL
         pre=RequestObservation(source,run,geom,lambda active:setattr(observer.state,"active",active))
     sent=0;lost=0;last=0.;last_beat=0.;last_id=None;latch=FaultLatch();immediate_fault_beats=0;seed=None
+    last_idle=None;previous_stop=None;nominal_seed=None
     def drain():
-        nonlocal seed
+        nonlocal seed,last_idle,previous_stop,nominal_seed
         for _ in range(16):
             try:b=sock.recv(MAX_PACKET+1)
             except BlockingIOError:break
@@ -53,6 +57,12 @@ def main():
             if pre is not None and isinstance(row,dict) and row.get("channel")==CHANNEL:
                 pre.receive(row,t);continue
             ok=inbox.receive(row,t)
+            if a.nominal_transition_shadow and ok:
+                if row["kind"]=="accepted":
+                    nominal_seed=seed_idle_transition(observer.registration,row,t,previous_stop,last_idle)
+                    last_idle=None;previous_stop=None
+                elif row["kind"]=="stop_verified":
+                    previous_stop=inbox.rows[-1];last_idle=None;nominal_seed=None
             if pre is not None and ok:
                 if row["kind"]=="accepted":
                     if pre.accepted(row,t):seed=pre.handoff_registration(row,t,observer.registration)
@@ -83,6 +93,9 @@ def main():
             new_fault=latch.observe(row)
             row.update(latch.fields())
             row["candidate_scope"]="SHADOW_COMPARISON_ONLY_NOT_MOTION_AUTHORIZATION"
+            if a.nominal_transition_shadow:
+                row["nominal_registration_handoff"]=nominal_seed
+                if row["identity"] is None:last_idle=row
             writer.offer(row)
             if heartbeat_due(now,last_beat,row["identity"],last_id,new_fault):
                 if new_fault:immediate_fault_beats+=1

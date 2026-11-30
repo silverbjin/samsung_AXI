@@ -86,6 +86,11 @@ def audit(root,source,run,bqa):
             responses[seq]={k:v for k,v in x.items() if k!="event"};pending=None
         else:raise ValueError("ARCH_SAFETY_CM_EVENT_KIND")
     seen_hb=set();h=hashlib.sha256();last=0.;count=0;logical_bytes=0;latch=FaultLatch();latched_schema=None;new_fault_seqs=set()
+    # Historical archives are unchanged. New nominal receipts must be
+    # recomputable from the original preceding idle sample and actual IPC ACK.
+    nominal_schema=None;prior_row=None;nominal_window=None;nominal_seed=None
+    accepted_rows={x["event"]["goal_uuid"]:x for x in inbox["rows"] if x["event"]["kind"]=="accepted"}
+    stop_by_seq={x["event"]["seq"]:x for x in inbox["rows"] if x["event"]["kind"]=="stop_verified"}
     with gzip.open(s/"history.jsonl.gz","rb") as f:
         for raw in f:
             h.update(raw);logical_bytes+=len(raw);need(logical_bytes<=400_000_000 and len(raw)<=2_000_000,"ARCH_SAFETY_HISTORY_LIMIT")
@@ -94,6 +99,23 @@ def audit(root,source,run,bqa):
             need(row["pose_tf"]["now_steady_s"]==now,"ARCH_SAFETY_SAMPLE_TIME")
             last=now
             ident=row["identity"]
+            nominal_present="nominal_registration_handoff" in row
+            if nominal_schema is None:nominal_schema=nominal_present
+            need(nominal_schema==nominal_present,"ARCH_NOMINAL_HANDOFF_SCHEMA_DRIFT")
+            if nominal_present:
+                from smartdish_e_arch_nominal_registration import seed_idle_transition
+                from smartdish_e_arch_registration_shadow import RegistrationWindow
+                if ident is None:
+                    need(row["nominal_registration_handoff"] is None,"ARCH_NOMINAL_INACTIVE_HANDOFF")
+                    nominal_window=None;nominal_seed=None
+                else:
+                    if nominal_window is None:
+                        ev=accepted_rows[ident["goal_uuid"]]
+                        nominal_window=RegistrationWindow(ident)
+                        nominal_seed=seed_idle_transition(nominal_window,ev["event"],ev["received_ns"],stop_by_seq.get(ev["event"]["seq"]-1),prior_row)
+                    need(row["nominal_registration_handoff"]==nominal_seed,"ARCH_NOMINAL_HANDOFF_ORIGINAL_JOIN")
+                    need(nominal_window.observe(ident,row["pose_tf"],now)==row["registration_candidate"],"ARCH_NOMINAL_REGISTRATION_RECOMPUTE")
+                prior_row=row
             present="latched_safety_faults" in row
             if latched_schema is None:latched_schema=present
             need(latched_schema==present,"ARCH_SAFETY_LATCH_SCHEMA_DRIFT")

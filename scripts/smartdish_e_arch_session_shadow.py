@@ -50,6 +50,8 @@ class SessionShadow:
         self.children={};self.errors=[];self.started_ns=None
         self.geometry=geometry;self.safety=safety;self.socket=None;self.health=None;self.nav_events=[];self.resource=None
         self.negative_case=negative_case;self.ai_enabled=ai_enabled
+        self.nominal_transition=os.environ.get("SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW")=="1"
+        if self.nominal_transition and (not safety or preaccept or negative_case is not None):raise ValueError("ARCH_NOMINAL_TRANSITION_SCOPE_CONFLICT")
         self.online=OnlineHealth(source,run) if negative_case=="child_loss" or preaccept else None
         self.preaccept=PreacceptParent(source,run,lambda row:send(self.socket,row)) if preaccept else None
     def start(self):
@@ -80,7 +82,7 @@ class SessionShadow:
                 self.socket,child=pair()
                 try:
                     spawn("tf","smartdish_e_arch_safety_process.py",["--tf-out",str(self.root/"tf"),
-                        "--safety-out",str(self.root/"safety"),"--config",str(cfg),"--identity-fd",str(child.fileno())]+(["--preaccept-shadow"] if self.preaccept else []),(child.fileno(),))
+                        "--safety-out",str(self.root/"safety"),"--config",str(cfg),"--identity-fd",str(child.fileno())]+(["--preaccept-shadow"] if self.preaccept else [])+(["--nominal-transition-shadow"] if self.nominal_transition else []),(child.fileno(),))
                 finally:child.close()
                 self.health=HeartbeatReceiver(self.socket,self.root,self.source,self.run,offer=self.online.offer if self.online else None,prepare_offer=self.preaccept.offer if self.preaccept else None)
                 self.resource=ResourceProbe(self.root,self.source,self.run)

@@ -7,12 +7,12 @@
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
-  "ARCH_G03": "ACTUAL_OFF_B_QA_PASS_SHADOW_REGISTRATION_RED_HOLD",
+  "ARCH_G03": "ACTUAL_OFF_B_QA_PASS_NOMINAL_SHADOW_HANDOFF_REPLAY_REQUESTED",
   "ARCH_G04": "SKIPPED_G03_SHADOW_RED",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "G03 original actual archive Run46430062898 shadow registration RED: download and verify original TAR and original pairs/TO_HOME boundary offline. Prior physical mission and B QA PASS; do not repeat mission by default. Copilot Free probe end-to-end PASS including isolated candidate auto-commit; product auto-publish and repeated AI repair loop not proven. No main/Owner.",
+  "next": "Review focused G03 registration replay CI. Original actual OFF full archive direct ZIP/TAR and 126 internal files verified; original shadow FAIL retained. Nominal post-stop observer handoff candidate only, explicit opt-in; no new authority or physical rerun. If replay green, focused actual DDS/IPC boundary then G03 impact closure and G04.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2061,5 +2061,20 @@
         }
       ]
     }
+  },
+  "g03_original": {
+    "run_id": 46430062898,
+    "source_sha": "447e5995046f7d9c8de25cee938aadd58861f7aa",
+    "actual_artifact_id": 15385685346,
+    "zip_sha256": "603eeb4e088dffa3cb4ef4d2ec9edfc2a4d1b2414722afb632c661fe35ff5d5b",
+    "tar_sha256": "0bf0e7435eac7899e6d09ebfa802722c2cb0d341c0573d4e9e3c3f31e5138d01",
+    "internal_files": 126,
+    "verified": true,
+    "original_shadow": "FAIL",
+    "first_fault_seq": 5930,
+    "prior_idle_seq": 5929,
+    "next_exact_seq": 5931,
+    "original_actual_mission": "PASS",
+    "original_b": "PASS"
   }
 }
