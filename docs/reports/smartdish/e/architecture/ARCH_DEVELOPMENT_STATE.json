@@ -1386,5 +1386,21 @@
     "shadow_pose_raw_missing_pre_mission": 10,
     "shadow_pose_raw_missing_active_motion": 0,
     "all_control_guards_unchanged": true
+  },
+  "safety_evidence_scope_reaudit": {
+    "scope": "READ_ONLY_DURING_ACTIVE_FIXED_CI",
+    "active_run": 46411760481,
+    "dds_input_cases": 15,
+    "dds_input_internal_files": 50,
+    "action_fixture_cases": 4,
+    "nominal_accepted_samples": 7401,
+    "nominal_exact": 6744,
+    "nominal_bounded_original_pairs": 657,
+    "nominal_internal_files": 140,
+    "negative_observer_loss_internal_files": 126,
+    "negative_observer_loss_stop_dwell_s": 1.454490642,
+    "preaccept_child_cases": 3,
+    "safety_equivalence": "NOT_PROVEN",
+    "report": "docs/reports/smartdish/e/architecture/ARCH_G02_05_SAFETY_EVIDENCE_SCOPE_REAUDIT_EDU_KO.md"
   }
 }
