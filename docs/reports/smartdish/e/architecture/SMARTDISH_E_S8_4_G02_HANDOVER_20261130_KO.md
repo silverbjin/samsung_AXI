@@ -24,3 +24,7 @@ HEAD a7d3aa25f... E recovery L0 Run46417326603 PASS. E AI Run46417326614 및 A N
 5. 기록 격리 및 공통 Core 완료와 기존 회귀 성공을 모두 확인할 때만 G02 PASS. 사용자 WSL2 인수/Private 모델/ main merge는 별도 승인 경계. G03~G06은 후속 단계.
 ## 6. 이번 인계의 검증 경계
 이 문서는 현재 원격 PR, 최신 commit diff, 실제 두 failed job 로그, 기존 ledger/보고서를 대조했다. 이전 artifact의 재다운로드는 이번 인계에서 수행하지 않았으며 기존 검증 기록을 인용했다. 본 문서 자체는 기능 PASS를 추가하지 않는다.
+
+## 7. 인계 작성 중 발견한 선행 변경과 실제 재개
+인계 커밋 8191fd153a5368ba3c43e33b36fb565bfa25d65e의 직전 부모는 f3d1cd8d777437f58cde3f00aa550653664c4a3b이다. 초기 원격 조회 a7d3aa25f 이후 실제 loaded-dish negative 후보가 추가되었음을 ancestry 및 diff로 확인했다. 중복 구현하지 않는다. [G02-05-07 보고서](https://github.com/silverbjin/samsung_AXI/blob/f3d1cd8d777437f58cde3f00aa550653664c4a3b/docs/reports/smartdish/e/architecture/ARCH_G02_05_07_DISH_NEGATIVE_EDU_KO.md).
+Focused Run [46417969408](https://github.com/silverbjin/samsung_AXI/actions/runs/46417969408), job141845430576 SUCCESS. 실제 job log에서 dish probe 3/3 (exact entity/service, owner denied, invalid rejected) 및 기존 IPC 회귀 성공 확인. Artifact15378101985 GitHub digest c87fbf2621ad1d0ef9d24c6b5f425e9dcf9b856f41cca3df61b6c3e431083995 (이번에 bytes 독립 검증하지 않음). 기존 failed L1 run 46417326614/46417326586 동일 SHA failed job 재실행 요청 수락. 동일 위험 검수 중복 방지를 위해 기존 dish 후보의 단일 actual CI를 먼저 요청한다. 실제 source hash/run/ZIP/TAR와 물리 pose, old/new predicate 및 exact cancel/dwell, 종료를 확인하기 전 PASS 금지. Moving CM 후보 별도 구현은 중단했고 변경을 커밋하지 않았다. 다음 위험은 이 검수 결과에 따라 선정한다.

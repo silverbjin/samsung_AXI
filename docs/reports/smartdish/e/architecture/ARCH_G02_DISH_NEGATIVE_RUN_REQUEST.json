@@ -1,0 +1,11 @@
+{
+  "scope": "G02_05_07_ACTUAL_LOADED_DISH_NEGATIVE",
+  "focused_source_sha": "f3d1cd8d777437f58cde3f00aa550653664c4a3b",
+  "focused_run_id": 46417969408,
+  "focused_job_id": 141845430576,
+  "prior_head": "8191fd153a5368ba3c43e33b36fb565bfa25d65e",
+  "reason": "Actual physical loaded dish pose perturbation after focused GREEN; independent old/new safety metric and exact cancel/stop evidence",
+  "nominal_pass": false,
+  "owner": false,
+  "main_merge": false
+}

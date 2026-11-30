@@ -1,0 +1,2 @@
+# G02-05-07 focused GREEN and actual run request
+Source f3d1cd8d777437f58cde3f00aa550653664c4a3b, Run46417969408 Job141845430576 SUCCESS. Actual logs: dish negative probe 3/3, existing IPC/parent/CM/health/recorder tests also OK. Artifact15378101985 GitHub digest c87fbf2621ad1d0ef9d24c6b5f425e9dcf9b856f41cca3df61b6c3e431083995 (bytes not independently downloaded in this turn). Request one actual synthetic Gazebo dish offset negative with existing guard unchanged and independent QA. No nominal PASS, no timeout increase, no main, no Owner. G02 remains HOLD.

@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_07_DISH_ACTUAL_NEGATIVE_CANDIDATE_FOCUSED_PENDING",
+  "ARCH_G02": "G02_05_07_DISH_ACTUAL_NEGATIVE_FOCUSED_PASS_ACTUAL_REQUESTED",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Focused admission/command L0 and affected regressions, then single actual loaded dish negative. Require original physical pose measured violation and both old+shadow detection plus exact cancel, no fake sensor. Other hazards remain open.",
+  "next": "Inspect single actual loaded dish negative run and independent QA before next hazard; retain all existing guards and first fault. G02-06 recording isolation and G02-07 common Core remain pending. No G03.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1577,6 +1577,21 @@
       "stationary_samples": 33,
       "first_fault": "E_MOVING_SENSOR_OR_GRAPH",
       "withdrawal_closed": true
+    },
+    {
+      "source_sha": "f3d1cd8d777437f58cde3f00aa550653664c4a3b",
+      "run_id": 46417969408,
+      "job_id": 141845430576,
+      "status": "PASS",
+      "scope": "FOCUSED_IPC_AND_DISH_NEGATIVE_PROBE_L0",
+      "artifacts": [
+        {
+          "id": 15378101985,
+          "digest": "c87fbf2621ad1d0ef9d24c6b5f425e9dcf9b856f41cca3df61b6c3e431083995"
+        }
+      ],
+      "artifact_bytes_independently_verified": false,
+      "job_log_verified": true
     }
   ],
   "historical_config_diff": {
