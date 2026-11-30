@@ -1,0 +1,8 @@
+{
+  "scope": "G03_COMMON_OFF_ACTUAL_L2",
+  "g02_evidence_sha": "4b757ed22772b5ac148aaf714434c581b5662a67",
+  "policy": "v2",
+  "chain": "G03_OFF_STRICT_GATE_THEN_G04_SYNTHETIC_ON",
+  "owner": false,
+  "private_model": false
+}

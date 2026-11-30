@@ -1,4 +1,4 @@
-name: SmartDish E ARCH G03 actual common OFF regression
+name: SmartDish E ARCH G03 to G04 event-gated common regression
 on:
   push:
     branches: [feat/smartdish-e-architecture-refactor]
@@ -84,8 +84,130 @@ jobs:
         run: |
           mkdir -p qa
           python scripts/smartdish_e_arch_safety_live_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --b-qa qa/e_independent_qa.json --out qa/arch_safety_live_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Seal G03 completion gate for automatic G04
+        run: |
+          python scripts/smartdish_e_arch_mode_pair_gate.py --mode OFF --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --qa qa --out qa/mode_gate.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: e-arch-g03-off-qa-${{ github.run_id }}
           path: qa/
+  actual-on:
+    needs: [actual-off, independent-qa]
+    if: ${{ needs.actual-off.result == 'success' && needs.independent-qa.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      SMARTDISH_E_CI_SYNTHETIC_L2: '1'
+      SMARTDISH_E_ARCH_LIVE_SHADOW: '1'
+      SMARTDISH_E_ARCH_SAFETY_SHADOW: '1'
+      SMARTDISH_CI_APT_MIRROR_ORDER: us_first
+      ROS_DOMAIN_ID: '199'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      GZ_PARTITION: smartdish_a04_e_${{ github.run_id }}_on
+      PYTHONNOUSERSITE: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      QT_QPA_PLATFORM: xcb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g03-off-qa-${{ github.run_id }}
+          path: off-gate
+      - name: Resume G04 only after verified G03 completion
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          g=json.loads(Path("off-gate/mode_gate.json").read_text())
+          assert g["gate"]=="G03_OFF_PASS" and g["mode"]=="OFF"
+          assert g["source_sha"]==os.environ["GITHUB_SHA"] and g["run_id"]==os.environ["GITHUB_RUN_ID"]
+          PY
+          mkdir -p generated/a04_live
+          bash scripts/smartdish_e_ci_synthetic_l2.sh 2>&1 | tee generated/a04_live/console.log
+      - name: Archive actual evidence even on RED
+        if: always()
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/a04_live
+          (cd generated/a04_live && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          tar -C generated -czf generated/a04-live.tar.gz a04_live
+          sha256sum generated/a04-live.tar.gz > generated/a04-live.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-arch-g04-on-${{ github.run_id }}
+          path: |
+            generated/a04-live.tar.gz
+            generated/a04-live.tar.gz.sha256
+          if-no-files-found: error
+  independent-on-qa:
+    needs: actual-on
+    if: ${{ always() && needs.actual-on.result != 'skipped' && needs.actual-on.result != 'cancelled' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g04-on-${{ github.run_id }}
+          path: received
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g03-off-qa-${{ github.run_id }}
+          path: off-gate
+      - name: Strict B physical QA and synthetic ON scope
+        run: |
+          python -m pip install numpy scipy pandas matplotlib Pillow PyYAML
+          python scripts/smartdish_e_product_qa_adapter.py --ci-fixture --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --out qa --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent raw recorder integrity
+        if: always()
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_live_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/arch_shadow_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent safety shadow comparison
+        if: always()
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_safety_live_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --b-qa qa/e_independent_qa.json --out qa/arch_safety_live_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Verify paired OFF/ON common configuration and G04 completion
+        run: |
+          python scripts/smartdish_e_arch_mode_pair_gate.py --mode ON --off-gate off-gate/mode_gate.json --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --qa qa --out qa/mode_gate.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-arch-g04-on-qa-${{ github.run_id }}
+          path: qa/
+  completion:
+    needs: [actual-off, independent-qa, actual-on, independent-on-qa]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Save machine-readable continuation state
+        env:
+          OFF_RUN: ${{ needs.actual-off.result }}
+          OFF_QA: ${{ needs.independent-qa.result }}
+          ON_RUN: ${{ needs.actual-on.result }}
+          ON_QA: ${{ needs.independent-on-qa.result }}
+        run: |
+          mkdir -p continuation
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          r={k:os.environ[k] for k in ("OFF_RUN","OFF_QA","ON_RUN","ON_QA")}
+          next_step=("REVIEW_G03_G04_ARTIFACTS_FOR_G05" if all(x=="success" for x in r.values()) else
+              "ANALYZE_G03_ORIGINAL_RED_ARTIFACT" if r["OFF_RUN"]!="success" or r["OFF_QA"]!="success" else "ANALYZE_G04_ORIGINAL_RED_ARTIFACT")
+          Path("continuation/next.json").write_text(json.dumps(dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],jobs=r,next=next_step,release="HOLD_NO_MAIN_MERGE"),indent=2)+"\n")
+          print(next_step)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e-arch-event-continuation-${{ github.run_id }}
+          path: continuation/

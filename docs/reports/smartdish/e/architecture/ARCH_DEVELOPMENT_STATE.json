@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_07_OFF_DDS_CORRECTED_RETRY_INFRA_ATTEMPT2_PENDING",
-  "ARCH_G03": "NOT_RUN",
-  "ARCH_G04": "NOT_RUN",
+  "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
+  "ARCH_G03": "ACTUAL_COMMON_OFF_L2_REQUESTED",
+  "ARCH_G04": "CONDITIONAL_AFTER_G03_STRICT_QA",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Read OFF DDS Run46426852003 attempt2 terminal result and Job141878385463 logs/artifact before any G03 dispatch. If INFRA, solve installation boundary only; if test RED, inspect original evidence. Common runner syntax and prior actual nominal safety review PASS 46427495409. Close v2 G02 only with old guard retained, required DDS proof and remaining impact card review; then request G03 actual common OFF L2. No G03 marker yet.",
+  "next": "Read G03→G04 workflow run terminal and per-job conclusions. G04 starts automatically only after G03 actual+strict QA+sealed gate success, same pinned SHA. On RED analyze original artifact; no blind reruns. Review mode-pair gate and exact source provenance before G05. No AI agent webhook available, no Owner or main approval.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1775,6 +1775,49 @@
           "digest": "59a53166175b3b5172ccbda928a241568ab0e21ce7b718ca99c7fa2ae0b367be"
         }
       ]
+    },
+    {
+      "source_sha": "4af98ce8cc1bf5139cfb0edd8e011bff4dce6fec",
+      "run_id": 46426852003,
+      "attempt": 2,
+      "job_id": 141878385463,
+      "status": "PASS",
+      "scope": "L1_OFF_DDS_TK_RECORDER_FIXTURE",
+      "raw_rows": 38,
+      "raw_sha256": "9825e95b963f90f84c81cbea04d7a036d3840c7041f0712cb3c253e4a334daf0",
+      "ai_events": 0,
+      "artifacts": [
+        {
+          "id": 15382941594,
+          "digest": "770429d1dd30fe6064616e9839ed85822908e20c7257a1e3f167e001ac11322d",
+          "zip_verified": true,
+          "cdr_hashes_verified": 38
+        }
+      ]
+    },
+    {
+      "source_sha": "bb540568c610a84a296e615c1f745bb5d7afec97",
+      "run_id": 46427162592,
+      "job_id": 141877359577,
+      "status": "INFRA_FAILURE",
+      "scope": "UNCHANGED_CORE_REGRESSION_APT_BEFORE_TEST",
+      "first_fault": "APT_NETWORK_EXIT_100",
+      "prior_equivalent_scope_pass": [
+        46426864169,
+        46426864398
+      ]
+    },
+    {
+      "source_sha": "bb540568c610a84a296e615c1f745bb5d7afec97",
+      "run_id": 46427162415,
+      "job_id": 141877177295,
+      "status": "INFRA_FAILURE",
+      "scope": "UNCHANGED_CORE_REGRESSION_APT_BEFORE_TEST",
+      "first_fault": "APT_NETWORK_EXIT_100",
+      "prior_equivalent_scope_pass": [
+        46426864169,
+        46426864398
+      ]
     }
   ],
   "historical_config_diff": {
@@ -1821,5 +1864,23 @@
     "scope": "ARCH_G02_TO_G06",
     "safety_contract_changed": false,
     "release_approval_changed": false
+  },
+  "g02_exit": {
+    "scope": "V2_COMMON_CORE_AND_OBSERVATION_ONLY_NOT_AUTHORITY",
+    "source_sha": "4b757ed22772b5ac148aaf714434c581b5662a67",
+    "old_guard_retained": true,
+    "safety_equivalence": "NOT_PROVEN",
+    "not_adopted": [
+      "independent_live_safety_authority",
+      "historical_join_waiver",
+      "additive_preaccept_or_online_fault_authority_in_product"
+    ],
+    "original_dish_negative": "FAIL_CONTACT_FIRST_NOT_DISH_ONLY",
+    "required_followup": [
+      "G03/G04 actual physics strict B plus recorder and nominal comparison",
+      "same source/config manifests",
+      "G05 release evidence",
+      "G06 Owner"
+    ]
   }
 }
