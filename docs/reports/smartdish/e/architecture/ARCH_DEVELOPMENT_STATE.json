@@ -7,12 +7,12 @@
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
-  "ARCH_G03": "INFRA_RED_APT_DOWNLOAD_FAILOVER_CANDIDATE_REQUESTED",
+  "ARCH_G03": "APT_POLICY_7_PASS_ACTUAL_OFF_IN_PROGRESS",
   "ARCH_G04": "CONDITIONAL_AFTER_G03_STRICT_QA",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check new G03 chain apt-policy focused job. Only PASS starts G03 actual; G04 only after G03 independent strict QA. Original 46429281810 failed before mission, event chain correctly skipped ON and recorded next.json. No code changes to robot/safety or deadline.",
+  "next": "Read Run46430062898 actual-off and independent-qa terminal results, then conditional G04 and completion receipt. If RED, download exact artifacts and diagnose first fault; do not rerun a successful physical mission. Apt policy 7/7 PASS and downstream actual started on completion. Original G03 infra RED preserved. External AI event connector unavailable; no polling schedule. Main/Owner HOLD.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1850,6 +1850,23 @@
       "tar_sha256": "2385f2b3fb4800485499db8ba2aad5a366ffb697e14ce9bdb02622a2d13292ac",
       "internal_files": 7,
       "completion_next": "ANALYZE_G03_ORIGINAL_RED_ARTIFACT"
+    },
+    {
+      "source_sha": "447e5995046f7d9c8de25cee938aadd58861f7aa",
+      "run_id": 46430062898,
+      "attempt": 1,
+      "job_id": 141887130038,
+      "status": "PASS",
+      "scope": "APT_POLICY_FOCUSED_7_CASES_BEFORE_ACTUAL",
+      "cases": [
+        "download_fail",
+        "update_fail",
+        "third",
+        "trust",
+        "bad_hash",
+        "dependency",
+        "dpkg"
+      ]
     }
   ],
   "historical_config_diff": {
@@ -1914,5 +1931,16 @@
       "G05 release evidence",
       "G06 Owner"
     ]
+  },
+  "active_run": {
+    "run_id": 46430062898,
+    "source_sha": "447e5995046f7d9c8de25cee938aadd58861f7aa",
+    "attempt": 1,
+    "status": "in_progress",
+    "scope": "G03_OFF_THEN_G04_SYNTHETIC_ON_CONDITIONAL",
+    "off_job": 141887191578,
+    "apt_policy_job": 141887130038,
+    "automatic_downstream": "G04_IF_G03_ACTUAL_AND_QA_SUCCESS",
+    "release": "HOLD"
   }
 }
