@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_06_FOCUSED_ISOLATION_PASS_G02_07_COMMON_MODE_CANDIDATE_L0_REQUESTED",
+  "ARCH_G02": "G02_06_FOCUSED_PASS_G02_07_COMMON_MODE_L0_PASS_OFF_DDS_REQUESTED",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Verify G02-07 focused mode CI and existing D FSM tests. G02-06 focused isolation and original RED replay pass (46423643831). Existing live guard retained; no new safety authority. Complete remaining impact/manifest/DDS boundary and actual shared wiring readiness before G02 exit. G03 remains NOT_RUN.",
+  "next": "Check actual OFF DDS/Tk/recorder fixture. G02-07 focused L0 5 and existing D FSM 23 passed at e9920196. Shadow L0/L1 passed. No Gazebo/full mission. Complete targeted DDS mode boundary and impact, then G03 actual common OFF candidate after G02 exit.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1663,6 +1663,43 @@
         {
           "id": 15379169336,
           "digest": "d78b16d165ecdb2c79170cb79e7ade609600ecfe36503bfc6a09ed3d03838478"
+        }
+      ]
+    },
+    {
+      "source_sha": "e9920196be72ed4f078a1ad270be051c0ee9d65a",
+      "run_id": 46424816460,
+      "job_id": 141868954033,
+      "status": "PASS",
+      "scope": "G02_07_MODE_FOCUSED_L0_AND_EXISTING_D_FSM",
+      "new_tests": 5,
+      "existing_d_fsm_tests": 23
+    },
+    {
+      "source_sha": "e9920196be72ed4f078a1ad270be051c0ee9d65a",
+      "run_id": 46424816208,
+      "status": "PASS",
+      "scope": "EXISTING_ARCH_SHADOW_L0_L1_REGRESSION",
+      "jobs": [
+        {
+          "id": 141868953156,
+          "name": "shadow-l1",
+          "conclusion": "success"
+        },
+        {
+          "id": 141868953567,
+          "name": "shadow-l0",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15380696261,
+          "digest": "ab0af21ae81a34c33c5b20e8f987485593e3eba50c8549bbb1097d7e25912de6"
+        },
+        {
+          "id": 15379454705,
+          "digest": "385a0173bf18d158fefa8ca26fe918005f37a1ad0ac8f019a0ffdd17ef10342b"
         }
       ]
     }
