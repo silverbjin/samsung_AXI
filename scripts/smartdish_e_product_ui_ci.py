@@ -5,6 +5,7 @@ def main():
     if os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("WSL_DISTRO_NAME") or not os.environ.get("GZ_PARTITION","").startswith("smartdish_a04_e_"):
         raise RuntimeError("CI_UI_ONLY")
     from smartdish_e_arch_request_transport import snapshot
+    require_shadow=os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1"
     import tkinter as tk
     import rclpy
     from rclpy.node import Node
@@ -37,7 +38,7 @@ def main():
     def send(topic,body):
         if topic=="request":
             if threshold_receipt is None:raise RuntimeError("CI_UI_THRESHOLD_RECEIPT_MISSING")
-            gate=snapshot(node,pubs["request"]);record("request_transport_at_publish",gate)
+            gate=snapshot(node,pubs["request"],require_shadow=require_shadow);record("request_transport_at_publish",gate)
             if not gate["ready"]:raise RuntimeError("CI_UI_D_REQUEST_TRANSPORT_NOT_READY")
             body=body|{"ui_threshold_receipt":threshold_receipt}
         record(topic,body);m=String();m.data=json.dumps(body);pubs[topic].publish(m)
@@ -60,7 +61,7 @@ def main():
             if view.ready and not threshold and client.services_are_ready():
                 view.select();view.threshold_button.invoke();threshold=True
             if view.threshold_confirmed and not started and str(view.start_button.cget("state"))=="normal":
-                gate=snapshot(node,pubs["request"])
+                gate=snapshot(node,pubs["request"],require_shadow=require_shadow)
                 if gate["ready"]:
                     record("request_transport_before_click",gate)
                     record("threshold_set_get",dict(confirmed=True));view.start_button.invoke();started=True

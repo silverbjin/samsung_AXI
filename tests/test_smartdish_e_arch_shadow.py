@@ -81,6 +81,19 @@ class TestShadow(unittest.TestCase):
         self.assertTrue(rows["/collection/request"]["required"])
         self.assertTrue(rows["/scan"]["required"])
 
+    def test_request_gate_requires_named_raw_recorder_in_shadow(self):
+        from smartdish_e_arch_request_transport import evaluate_endpoints,D,A,RECORDER
+        def ep(n,**kw):return dict(name=n,namespace="/",type="std_msgs/msg/String",reliable=True,volatile=True)|kw
+        d,a,r=[ep(n) for n in (D,A,RECORDER)]
+        self.assertTrue(evaluate_endpoints([d,a],2)["ready"])
+        self.assertFalse(evaluate_endpoints([d,a],2,require_shadow=True)["ready"])
+        self.assertFalse(evaluate_endpoints([d,r],2,require_shadow=True)["ready"])
+        self.assertFalse(evaluate_endpoints([d,a,r],2,require_shadow=True)["ready"])
+        self.assertFalse(evaluate_endpoints([d,a,r,r],4,require_shadow=True)["ready"])
+        self.assertFalse(evaluate_endpoints([d,a,ep(RECORDER,namespace="/wrong")],3,require_shadow=True)["ready"])
+        self.assertFalse(evaluate_endpoints([d,a,ep(RECORDER,reliable=False)],3,require_shadow=True)["ready"])
+        self.assertTrue(evaluate_endpoints([d,a,r],3,require_shadow=True)["ready"])
+
     def test_empty_is_incomplete(self):
         with tempfile.TemporaryDirectory() as tmp:
             recorder = RawRecorder(Path(tmp)/"run", "a"*40, "empty")
