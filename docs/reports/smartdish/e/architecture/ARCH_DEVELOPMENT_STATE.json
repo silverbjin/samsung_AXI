@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect actual safety shadow nominal L2, compare actual A and B and independent safety receipts. No authority switch. Negative physics/observer failure and actual cancel/terminal/stop remain.",
+  "next": "Run 46375197222 actual mission + B/observation/safety independent QA. Inspect first failure if RED; never relax old guard. Actual negative fault, pre-accept and exact cancellation proof remain.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -261,6 +261,13 @@
         "digest": "25c102631bb0055404ed5c38ad8e31b1ff2fb0afed86ea0d49b0b4d823e6a1ec"
       },
       "archive_verified": true
+    },
+    {
+      "source_sha": "5d30e4fd7646ee8deb9d3e041dec17eda6b84955",
+      "run_id": 46375197222,
+      "job_id": 141700973016,
+      "status": "IN_PROGRESS",
+      "scope": "ACTUAL_NOMINAL_SAFETY_SHADOW_NO_AUTHORITY"
     }
   ],
   "historical_config_diff": {
