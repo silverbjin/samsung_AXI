@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_INITIAL_TF_ACTUAL_CHILD_GREEN_NOMINAL_RETRY_REQUESTED",
+  "ARCH_G02": "G02_05_05_ACTUAL_NOMINAL_PREACCEPT_ADDITIVE_PASS_NEGATIVE_EQUIVALENCE_AND_CLOSURE_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check actual Run46411760481 at immutable 6414ba1d11b0cd1689b0fe44da1cab7216f9aeac. Preserve previous RED and both focused GREEN. No repeated run without new evidence. After nominal GREEN continue physical hazard equivalence and failure closure, then G02-06/07 before G03.",
+  "next": "G02-05-06: actual physical hazard negative equivalence and preaccept undispatched closure. Preserve nominal preaccept PIN6414ba1d; existing guards remain authoritative. Start focused closure and actual negative admission/review contract; no G03 until G02-06/07 complete.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1358,7 +1358,7 @@
       "source_sha": "6414ba1d11b0cd1689b0fe44da1cab7216f9aeac",
       "run_id": 46411760481,
       "job_id": 141824186155,
-      "status": "IN_PROGRESS",
+      "status": "PASS",
       "scope": "ACTUAL_GAZEBO_PREACCEPT_RETRY_INITIAL_TF_READINESS",
       "required_reviews": [
         "actual_three_leg_mission",
@@ -1366,7 +1366,62 @@
         "raw_DDS_integrity",
         "accepted_safety",
         "preaccept_original_receipt_recompute"
-      ]
+      ],
+      "qa_job_id": 141829734267,
+      "actual_verdict": "E_SINGLE_WORLD_CI_SYNTHETIC_L2_PASS",
+      "independent_preaccept": "ACTUAL_GAZEBO_PREACCEPT_NOMINAL_ADDITIVE_PASS",
+      "independent_b": "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS",
+      "raw_integrity": "OBSERVATION_INTEGRITY_PASS",
+      "accepted_safety": "NOMINAL_SHADOW_COMPARISON_PASS",
+      "artifacts": [
+        {
+          "id": 15376086891,
+          "digest": "452f053744330bccd3ccc28d7ccf1e2f7279392c0974e583da5b5b85c0b73ce4"
+        },
+        {
+          "id": 15374273964,
+          "digest": "71d9f6b2c364c657d26846fd1c3e626e4dff930053b8f750825bea052111aca4"
+        }
+      ],
+      "tar_sha256": "98ac2fb88e461a40ec895b1283211fe36491f100adb34b56202f5e02f0cb79c1",
+      "internal_files": 144,
+      "archive_verified": true,
+      "actual_goals": [
+        "SUCCEEDED",
+        "SUCCEEDED",
+        "SUCCEEDED"
+      ],
+      "registration_handoff_seeds": [
+        191,
+        2398,
+        6238
+      ],
+      "initial_pending_receipts": 0,
+      "prepared_receipts": 4,
+      "active_samples": 7784,
+      "exact_current": 7129,
+      "bounded_original": 655,
+      "heartbeats": 3892,
+      "history_rows": 8760,
+      "load_ids": [
+        159,
+        164,
+        169
+      ],
+      "load_elapsed_s": 13.662860547,
+      "unload_elapsed_s": 9.772944521,
+      "c_invocations": 1,
+      "model_scope": "CI_ACTUAL_SYNTHETIC_MODEL_L2_ONLY",
+      "model_performance_pass": false,
+      "actual_stop_dwell_s": [
+        1.388213571,
+        1.316296713,
+        1.324073748
+      ],
+      "lifecycle_ack": 3,
+      "cleanup_exit": 0,
+      "velocity_commands_published": 0,
+      "safety_equivalence": "NOT_PROVEN"
     }
   ],
   "historical_config_diff": {
