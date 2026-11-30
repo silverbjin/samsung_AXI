@@ -1,0 +1,23 @@
+name: SmartDish E ARCH G02-07 common mode focused
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - '.github/workflows/smartdish-e-architecture-common-mode.yml'
+      - 'scripts/smartdish_e_product_mode.py'
+      - 'tests/test_smartdish_e_product_mode.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-mode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax and existing D FSM regression
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_session.py scripts/smartdish_e_product_ui_ci.py scripts/smartdish_e_product_qa_adapter.py scripts/smartdish_e_arch_session_shadow.py scripts/smartdish_e_arch_live_review.py scripts/smartdish_e_product_mode.py
+          python tests/test_smartdish_e_product_mode.py -v
+          PYTHONPATH=src/smartdish_service python -m unittest discover -s src/smartdish_service/test -p test_product_recovery_fsm.py -v

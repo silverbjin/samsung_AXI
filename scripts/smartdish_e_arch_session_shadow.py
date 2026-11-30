@@ -14,6 +14,7 @@ from smartdish_e_arch_identity_channel import pair,send,HeartbeatReceiver,MAX_EV
 from smartdish_e_arch_resource_probe import ResourceProbe
 from smartdish_e_arch_online_health import OnlineHealth
 from smartdish_e_arch_preaccept_parent import PreacceptParent
+from smartdish_e_product_mode import AI_TOPICS
 
 COLLECTION=("request","status","nav_goal","nav_result","dish_transfer_request",
     "dish_transfer_result","capture_request","capture_result","ai_check_request",
@@ -22,10 +23,11 @@ DISHES=tuple("smartdish_product_dish_%02d"%i for i in range(3))
 POSES=("waffle_pi",*DISHES)
 OPTIONAL={"/collection/nav_cancel_request","/collection/nav_cancel_result"}
 
-def manifest(sources):
+def manifest(sources,ai_enabled=True):
+    if type(ai_enabled) is not bool:raise ValueError("ARCH_MANIFEST_MODE")
     rows=[]
     def add(topic,typ,qos):
-        rows.append(dict(topic=topic,type=typ,qos=qos,required=topic not in OPTIONAL and topic not in sources))
+        rows.append(dict(topic=topic,type=typ,qos=qos,required=topic not in OPTIONAL and topic not in sources and (ai_enabled or topic not in {"/collection/"+k for k in AI_TOPICS})))
     for topic,typ,qos in (
         ("/scan","sensor_msgs/msg/LaserScan","sensor"),
         ("/odom","nav_msgs/msg/Odometry","sensor"),
@@ -42,12 +44,12 @@ def manifest(sources):
     return rows
 
 class SessionShadow:
-    def __init__(self,root,source,run,sources,*,geometry=None,safety=False,negative_case=None,preaccept=False):
+    def __init__(self,root,source,run,sources,*,geometry=None,safety=False,negative_case=None,preaccept=False,ai_enabled=True):
         self.root=Path(root).resolve()
         self.source=source;self.run=run;self.sources=sources
         self.children={};self.errors=[];self.started_ns=None
         self.geometry=geometry;self.safety=safety;self.socket=None;self.health=None;self.nav_events=[];self.resource=None
-        self.negative_case=negative_case
+        self.negative_case=negative_case;self.ai_enabled=ai_enabled
         self.online=OnlineHealth(source,run) if negative_case=="child_loss" or preaccept else None
         self.preaccept=PreacceptParent(source,run,lambda row:send(self.socket,row)) if preaccept else None
     def start(self):
@@ -55,7 +57,7 @@ class SessionShadow:
         try:
             self.root.mkdir(parents=True,exist_ok=False)
             config=self.root/"manifest.json"
-            config.write_text(json.dumps(manifest(self.sources),indent=2)+"\n")
+            config.write_text(json.dumps(manifest(self.sources,self.ai_enabled),indent=2)+"\n")
             def spawn(name,script,args,pass_fds=()):
                 log=(self.root/(name+".log")).open("x")
                 try:

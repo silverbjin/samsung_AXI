@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_CONTACT_FIRST_SCOPED_PASS_G02_06_FOCUSED_ISOLATION_REQUESTED",
+  "ARCH_G02": "G02_06_FOCUSED_ISOLATION_PASS_G02_07_COMMON_MODE_CANDIDATE_L0_REQUESTED",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check offline isolation and original RED replay CI. Finish G02-05 impact cards and G02-06 required changed boundaries with existing live guard retained. No new physical mission absent specific unresolved changed predicate. Then G02-07 common mode wiring; G03 remains NOT_RUN.",
+  "next": "Verify G02-07 focused mode CI and existing D FSM tests. G02-06 focused isolation and original RED replay pass (46423643831). Existing live guard retained; no new safety authority. Complete remaining impact/manifest/DDS boundary and actual shared wiring readiness before G02 exit. G03 remains NOT_RUN.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1649,6 +1649,22 @@
         "raw_rows": 193908,
         "history_rows": 3334
       }
+    },
+    {
+      "source_sha": "0b47ee80009ca900c4ede7d74f6a461d3f2f71af",
+      "run_id": 46423643831,
+      "job_id": 141864920869,
+      "status": "PASS",
+      "scope": "G02_06_FOCUSED_WRITER_IPC_AND_ORIGINAL_RED_OFFLINE_REPLAY",
+      "focused_tests": 5,
+      "original_dish_gate": "FAIL",
+      "original_replay": "ACTUAL_CONTACT_FIRST_OLD_CANCEL_AND_SHADOW_DETECTION_PASS",
+      "artifacts": [
+        {
+          "id": 15379169336,
+          "digest": "d78b16d165ecdb2c79170cb79e7ade609600ecfe36503bfc6a09ed3d03838478"
+        }
+      ]
     }
   ],
   "historical_config_diff": {

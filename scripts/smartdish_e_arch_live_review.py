@@ -3,6 +3,7 @@ import argparse,base64,gzip,hashlib,json,tempfile
 from collections import Counter
 from pathlib import Path
 from smartdish_e_arch_session_shadow import manifest as expected_manifest
+from smartdish_e_product_mode import AI_TOPICS
 
 def need(ok,reason):
     if not ok:raise ValueError(reason)
@@ -18,7 +19,8 @@ def review(root,source,run):
     topics={x["topic"]:x for x in manifest}
     need(len(topics)==len(manifest),"ARCH_LIVE_MANIFEST")
     sources=js(root/"session/static/contact_sources.json")
-    need(manifest==expected_manifest(sources),"ARCH_LIVE_MANIFEST_SOURCE_DRIFT")
+    e=js(root/"session/evidence.json");ai_enabled=e.get("ai_enabled",True)
+    need(manifest==expected_manifest(sources,ai_enabled),"ARCH_LIVE_MANIFEST_SOURCE_DRIFT")
     need(js(p/"raw/ready.json")["topics"]==sorted(topics),"ARCH_LIVE_SUBSCRIPTION_COVERAGE")
     need(rec.get("raw_file")=="raw_dds.jsonl.gz" and rec.get("raw_compression")=="gzip","ARCH_LIVE_RAW_FORMAT")
     counts=Counter();h=hashlib.sha256();last=0;logical_bytes=0
@@ -33,6 +35,7 @@ def review(root,source,run):
     need(h.hexdigest()==rec["raw_sha256"] and sum(counts.values())==rec["received"]==rec["written"],"ARCH_LIVE_RAW_HASH")
     missing=sorted(k for k,v in topics.items() if v["required"] and not counts[k])
     need(not missing,"ARCH_LIVE_REQUIRED_TOPICS:"+str(missing))
+    if not ai_enabled:need(not any(counts["/collection/"+k] for k in AI_TOPICS),"ARCH_LIVE_OFF_AI_DDS")
     # Event-only contacts may legitimately be silent. Positive existing witness
     # observations still require independent capture; B remains the physical oracle.
     progress=js(root/"session/moving_progress.json")
