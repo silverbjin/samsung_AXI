@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_PREACCEPT_DDS_ACTION_FIXTURE_IMPLEMENTED_CI_PENDING",
+  "ARCH_G02": "G02_05_05_REAL_DDS_REQUEST_ACTION_FIXTURE_PASS_PRODUCT_CHILD_BOUNDARY_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect actual isolated DDS request/receipt and action 6 cases; fix first RED if any. No real Gazebo preaccept wiring yet.",
+  "next": "G02-05-05 product safety child request-bound prepare/refresh and actual UUID handoff; preserve old accepted-only wire protocol compatibility, actual pending fault cancellation; then physical hazard and evidence isolation. No G03 until G02 complete.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -760,6 +760,44 @@
         "digest": "ef41f8d60a45e1a092963d93217895df5a93c2c38a1f097f53abd5a291aa955b"
       },
       "archive_verified": true
+    },
+    {
+      "source_sha": "4ad198ec51d1f88a84adec4858bcbbd2ce5547f2",
+      "run_id": 46389245888,
+      "job_id": 141747260371,
+      "status": "PASS",
+      "scope": "ACTUAL_DDS_REQUEST_RECEIPT_ACTION_FIXTURE_NOT_GAZEBO",
+      "cases": 6,
+      "artifact": {
+        "id": 15363140443,
+        "digest": "8b832fb5cb00c7ccc12d10de968a94e239b80d6faab1c937346b955cc09120b9"
+      },
+      "archive_verified": true,
+      "internal_files": 29,
+      "normal_empty": {
+        "uuid": "302785ab70bc450386df0f992e17674f",
+        "terminal": "SUCCEEDED",
+        "stop_dwell_s": 1.301987635,
+        "samples": 33
+      },
+      "normal_loaded": {
+        "uuid": "32eb93004f3747c3bbd660d5e55b9142",
+        "terminal": "SUCCEEDED",
+        "stop_dwell_s": 1.308354236,
+        "samples": 33
+      },
+      "no_send_cases": 3,
+      "late_accept": {
+        "uuid": "28b87c2d1224474499a310011202215f",
+        "send_ns": 151517373012,
+        "fault_ns": 151760312957,
+        "accepted_ns": 151801466954,
+        "terminal_ns": 151842784777,
+        "terminal": "CANCELED",
+        "stop_dwell_s": 1.336285988,
+        "samples": 34
+      },
+      "velocity_messages_published": 0
     }
   ],
   "historical_config_diff": {
