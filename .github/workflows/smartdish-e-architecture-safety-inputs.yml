@@ -1,0 +1,68 @@
+name: SmartDish E ARCH G02-05 actual DDS safety input shadow
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'scripts/smartdish_e_arch_safety_inputs.py'
+      - 'tests/smartdish_e_arch_safety_inputs_dds.py'
+      - '.github/workflows/smartdish-e-architecture-safety-inputs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-dds-inputs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare actual Jazzy dependencies
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p arch-safety-input
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git rev-parse HEAD > arch-safety-input/source_sha.txt
+          test "$(cat arch-safety-input/source_sha.txt)" = "$GITHUB_SHA"
+          SMARTDISH_CI_APT_LOG_DIR=arch-safety-input/apt bash scripts/smartdish_e_ci_apt.sh python3-numpy python3-scipy python3-pil python3-yaml ros-jazzy-ros-gz-interfaces ros-jazzy-nav-msgs ros-jazzy-sensor-msgs ros-jazzy-tf2-ros ros-jazzy-tf2-msgs ros-jazzy-lifecycle-msgs
+      - name: Actual isolated DDS sensor and CM service cases
+        shell: bash
+        run: |
+          set -Eeo pipefail
+          source /opt/ros/jazzy/setup.bash
+          python3 -m py_compile scripts/smartdish_e_arch_safety_inputs.py tests/smartdish_e_arch_safety_inputs_dds.py
+          cases=(normal cm_inactive scan_stale odom_stale clock_reverse contact_unexpected contact_unidentified tilt clearance speed dish_offset tf_loss registration odom_invalid pose_invalid)
+          failed=0
+          for i in "${!cases[@]}"; do
+            export ROS_DOMAIN_ID=$((100+i))
+            c="${cases[$i]}"
+            if ! timeout --signal=TERM --kill-after=3s 30s python3 -u tests/smartdish_e_arch_safety_inputs_dds.py "$c" "arch-safety-input/$c" 2>&1 | tee "arch-safety-input/$c.log"; then failed=1; fi
+          done
+          test "$failed" = 0
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          root=Path("arch-safety-input")
+          rows=[json.loads(p.read_text()) for p in root.glob("*/result.json")]
+          assert len(rows)==15
+          assert all(r["result"]=="ARCH_SAFETY_INPUT_DDS_CASE_PASS" and r["source_sha"]==os.environ["GITHUB_SHA"] and r["run_id"]==os.environ["GITHUB_RUN_ID"] and r["velocity_messages_published"]==0 for r in rows)
+          (root/"aggregate.json").write_text(json.dumps(rows,indent=2)+"\n")
+          print("ARCH_SAFETY_INPUT_DDS_15_PASS")
+          PY
+      - name: Preserve exact evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p arch-safety-input
+          cd arch-safety-input
+          find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-safety-input-dds-${{ github.run_id }}
+          path: arch-safety-input/
+          if-no-files-found: error
