@@ -23,6 +23,7 @@ jobs:
       PYTHONNOUSERSITE: '1'
       SMARTDISH_E_ARCH_SAFETY_SHADOW: '1'
       SMARTDISH_E_ARCH_PREACCEPT_CHILD_FIXTURE: '1'
+      SMARTDISH_CI_APT_MIRROR_ORDER: us_first
     steps:
       - uses: actions/checkout@v4
       - name: Prepare actual Jazzy dependencies

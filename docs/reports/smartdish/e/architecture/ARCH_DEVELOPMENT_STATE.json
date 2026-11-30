@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_CHILD_DDS_PASS_EXACT_DISPATCH_RECEIPT_FIX_PENDING",
+  "ARCH_G02": "G02_05_05_EXACT_DISPATCH_RECEIPT_CI_INFRA_RED_MIRROR_ORDER_RETRY",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Verify exact selected original receipt sequence race regression and actual child DDS; then Product Session parent request boundary, no authority switch.",
+  "next": "Check exact receipt L0 and actual preaccept child DDS on alternate already-allowed mirror. No product code changes; actual tests skipped on previous RED. If infrastructure fails again preserve block, no blind retry.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -847,6 +847,45 @@
       "artifact": {
         "id": 15362027346,
         "digest": "acd2be8f0aaf2f1a5602a4068e0c01005892a47160fbb191476d6a7b1013936c"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "e0fd77a073fef3cfe51dc5b8f404115c59851a34",
+      "run_id": 46390447132,
+      "job_id": 141751276972,
+      "status": "FAIL",
+      "scope": "CI_DEPENDENCY_FETCH_BEFORE_TESTS",
+      "first_fault": "APT_KERNEL_MIRROR_HTTPS_CONNECTION_TIMEOUT_EXIT_100",
+      "tests": "SKIPPED",
+      "artifact": {
+        "id": 15363230568,
+        "digest": "cb6fd955aaa4917c119a211ad28670f3d2aa5f87112c8f999ce4c21f74af1fdb"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "e0fd77a073fef3cfe51dc5b8f404115c59851a34",
+      "run_id": 46390447006,
+      "job_id": 141751276525,
+      "status": "PASS",
+      "scope": "LEGACY_CHILD_DDS_3_CASES",
+      "artifact": {
+        "id": 15363236635,
+        "digest": "b9b07193ae151b48ffc63594ea4e7c69bd28206f3628f67c11425229baff9702"
+      },
+      "archive_verified": true,
+      "internal_files": 50
+    },
+    {
+      "source_sha": "e0fd77a073fef3cfe51dc5b8f404115c59851a34",
+      "run_id": 46390447093,
+      "job_id": 141751276258,
+      "status": "PASS",
+      "scope": "IPC_L0_REGRESSION",
+      "artifact": {
+        "id": 15362177531,
+        "digest": "5e57ddc6338e614ae4943c9bb05798f608e74a0f681d76f729071c656b401067"
       },
       "archive_verified": true
     }
