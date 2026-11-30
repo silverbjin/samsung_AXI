@@ -7,6 +7,7 @@ on:
       - 'scripts/smartdish_e_arch_preaccept_channel.py'
       - 'scripts/smartdish_e_arch_preaccept.py'
       - 'tests/smartdish_e_arch_preaccept_child_dds.py'
+      - 'tests/test_smartdish_e_arch_preaccept_channel.py'
       - '.github/workflows/smartdish-e-architecture-preaccept-child.yml'
   workflow_dispatch:
 permissions:
@@ -39,6 +40,7 @@ jobs:
           set -Eeo pipefail
           source /opt/ros/jazzy/setup.bash
           python3 -m py_compile scripts/smartdish_e_arch_safety_process.py tests/smartdish_e_arch_preaccept_child_dds.py
+          python3 tests/test_smartdish_e_arch_preaccept_channel.py -v 2>&1 | tee arch-preaccept-child/channel_l0.log
           cases=(normal_prepare contact_before_accept)
           failed=0
           for i in "${!cases[@]}"; do

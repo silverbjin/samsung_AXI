@@ -109,6 +109,7 @@ def main(case,out):
         send(a,v);events.append(v);return v
     def pre_event(kind):
         t=time.monotonic_ns();v=dict(channel=CHANNEL,seq=len(pre_events)+1,kind=kind,steady_ns=t,request={k:x for k,x in request.items() if k!="loaded_ids"},loaded_ids=[])
+        if kind=="dispatched":v["receipt_health_seq"]=prepared.last["health_seq"]
         send(a,v);pre_events.append(v);return t
     log=(out/"child.log").open("w")
     try:
@@ -157,6 +158,8 @@ def main(case,out):
         need(hashlib.sha256(raw).hexdigest()==w["logical_sha256"],"PREPARE_HISTORY_SHA")
         history={x["health_seq"]:x for x in map(json.loads,raw.splitlines())}
         need(all(history[x["row"]["health_seq"]]["preaccept_receipt"]==x["row"] for x in pre_rows),"PREPARE_ORIGIN_JOIN")
+        chosen=[x["row"] for x in pre_rows if x["row"]["health_seq"]==pre_events[1]["receipt_health_seq"]]
+        need(len(chosen)==1 and rc["dispatch_receipt"]==chosen[0] and chosen[0]["steady_ns"]<=pre_events[1]["steady_ns"]<=chosen[0]["valid_until_ns"],"PREPARE_DISPATCH_ORIGIN")
         save(out/"result.json",dict(case=case,source_sha=source,run_id=run,prepared_receipts=len(pre_rows),
             accepted_heartbeats=len(rows),first_fault=rc["first_fault"],faults=rc["faults"],child_exit=proc.returncode,
             history_rows=len(history),velocity_messages_published=0,motion_authorization="NONE",

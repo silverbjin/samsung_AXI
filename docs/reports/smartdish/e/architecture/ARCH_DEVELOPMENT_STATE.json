@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_PREACCEPT_CHILD_SHADOW_PROTOCOL_IMPLEMENTED_CI_PENDING",
+  "ARCH_G02": "G02_05_05_CHILD_DDS_PASS_EXACT_DISPATCH_RECEIPT_FIX_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check actual child request refresh/contact-before-accept fixture and legacy child DDS regressions. Product Session parent wiring not yet enabled.",
+  "next": "Verify exact selected original receipt sequence race regression and actual child DDS; then Product Session parent request boundary, no authority switch.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -798,6 +798,57 @@
         "samples": 34
       },
       "velocity_messages_published": 0
+    },
+    {
+      "source_sha": "7bd0ac5af0ad548f91f3e32feb744811f03aa972",
+      "run_id": 46389914313,
+      "job_id": 141749486290,
+      "status": "PASS",
+      "scope": "ACTUAL_CHILD_DDS_REQUEST_IPC_FIXTURE_NOT_ACTION_OR_GAZEBO",
+      "cases": 2,
+      "artifact": {
+        "id": 15361494503,
+        "digest": "e0cce82872e7bc329fe32344265cbc676559858745719309ee19b32cd9e75907"
+      },
+      "archive_verified": true,
+      "internal_files": 37,
+      "normal_prepare": {
+        "prepared_receipts": 6,
+        "accepted_heartbeats": 4,
+        "child_exit": 0
+      },
+      "contact_before_accept": {
+        "prepared_receipts": 13,
+        "accepted_heartbeats": 4,
+        "first_fault": "CONTACT_OBSERVATION",
+        "health_seq": 50,
+        "child_exit": 0
+      }
+    },
+    {
+      "source_sha": "7bd0ac5af0ad548f91f3e32feb744811f03aa972",
+      "run_id": 46389914238,
+      "job_id": 141749486191,
+      "status": "PASS",
+      "scope": "LEGACY_ACTUAL_CHILD_DDS_REGRESSION_3_CASES",
+      "artifact": {
+        "id": 15361324020,
+        "digest": "85e7ac9fbffc6ee71354c41b6b36c29e39fc82d04fb0664cf4516f99398a66b8"
+      },
+      "archive_verified": true,
+      "internal_files": 50
+    },
+    {
+      "source_sha": "7bd0ac5af0ad548f91f3e32feb744811f03aa972",
+      "run_id": 46389914251,
+      "job_id": 141749485867,
+      "status": "PASS",
+      "scope": "IPC_L0_REGRESSION",
+      "artifact": {
+        "id": 15362027346,
+        "digest": "acd2be8f0aaf2f1a5602a4068e0c01005892a47160fbb191476d6a7b1013936c"
+      },
+      "archive_verified": true
     }
   ],
   "historical_config_diff": {

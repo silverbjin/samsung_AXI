@@ -72,7 +72,7 @@ def main():
                 row["preaccept_receipt"]=prepared
                 if row["identity"] is not None:faults.extend(x for x in pre.faults if x not in faults)
                 if prepared is not None:
-                    try:send(sock,prepared);pre.sent+=1
+                    try:send(sock,prepared);pre.note_sent(prepared)
                     except (OSError,ValueError,RuntimeError):pre.lost+=1;pre.fail("PREACCEPT_CHANNEL_SEND_LOST",time.monotonic_ns(),row["health_seq"])
             row["candidate_faults"]=faults
             new_fault=latch.observe(row)

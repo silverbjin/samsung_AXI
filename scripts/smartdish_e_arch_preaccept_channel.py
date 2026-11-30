@@ -2,6 +2,7 @@
 Opt-in shadow scope, no action calls or motion authorization.
 """
 from copy import deepcopy
+from collections import OrderedDict
 from smartdish_e_arch_preaccept import request_key,loaded_ids,prepared_receipt
 from smartdish_e_arch_identity_channel import identity,MAX_EVENTS
 CHANNEL="ARCH_PREACCEPT_V1"
@@ -10,7 +11,7 @@ class RequestObservation:
         self.source=source;self.run=run;self.geom=geom;self.set_active=set_active
         self.phase="IDLE";self.seq=0;self.last_event_ns=0;self.request=None;self.ids=None
         self.last=None;self.first_fault=None;self.faults=[];self.events=[];self.used=set()
-        self.sent=0;self.lost=0
+        self.sent=0;self.lost=0;self.sent_receipts=OrderedDict();self.dispatch_receipt=None
     def fail(self,code,now,health_seq=None):
         if code not in self.faults:self.faults.append(code)
         if self.first_fault is None:
@@ -28,13 +29,17 @@ class RequestObservation:
             kind=event["kind"]
             if kind=="prepare":
                 if self.phase!="IDLE" or self.faults or (key["request_id"],key["leg"]) in self.used:raise ValueError("PREACCEPT_CHANNEL_PREPARE")
-                self.phase="PREPARED";self.request=key;self.ids=ids;self.last=None;self.set_active(True)
+                self.phase="PREPARED";self.request=key;self.ids=ids;self.last=None;self.sent_receipts.clear();self.dispatch_receipt=None;self.set_active(True)
             elif kind=="dispatched":
                 if self.phase!="PREPARED" or key!=self.request or ids!=self.ids:raise ValueError("PREACCEPT_CHANNEL_DISPATCH")
                 # Record real dispatch even if shadow evidence is not ready.
                 self.phase="DISPATCHED"
-                if self.last is None or self.last["faults"] or not self.last["steady_ns"]<=event["steady_ns"]<=self.last["valid_until_ns"]:
+                n=event.get("receipt_health_seq")
+                chosen=self.sent_receipts.get(n) if type(n) is int else None
+                if (chosen is None or chosen["faults"] or chosen["request"]!=key or chosen["loaded_ids"]!=ids
+                    or not chosen["steady_ns"]<=event["steady_ns"]<=chosen["valid_until_ns"]):
                     self.fail("PREACCEPT_CHANNEL_DISPATCH_UNPROVEN",now)
+                else:self.dispatch_receipt=deepcopy(chosen)
             elif kind=="withdraw":
                 if self.phase!="PREPARED" or key!=self.request or ids!=self.ids:raise ValueError("PREACCEPT_CHANNEL_WITHDRAW")
                 self.used.add((key["request_id"],key["leg"]));self.phase="IDLE";self.request=None;self.ids=None;self.last=None;self.set_active(False)
@@ -53,6 +58,11 @@ class RequestObservation:
         r["first_fault"]=deepcopy(self.first_fault);r["channel"]=CHANNEL
         self.last=deepcopy(r)
         return r
+    def note_sent(self,r):
+        # Track only datagrams actually sent; bounded storage, never renew timestamps.
+        self.sent+=1
+        self.sent_receipts[r["health_seq"]]=deepcopy(r)
+        while len(self.sent_receipts)>64:self.sent_receipts.popitem(last=False)
     def accepted(self,event,now):
         # Preserve real accepted identity even if the earlier readiness failed.
         try:
@@ -70,4 +80,4 @@ class RequestObservation:
     def receipt(self):
         return dict(channel=CHANNEL,source_sha=self.source,run_id=self.run,phase=self.phase,
             request=self.request,events=self.events,first_fault=self.first_fault,faults=self.faults,
-            sent=self.sent,lost=self.lost,motion_authorization="NONE")
+            sent=self.sent,lost=self.lost,dispatch_receipt=self.dispatch_receipt,motion_authorization="NONE")
