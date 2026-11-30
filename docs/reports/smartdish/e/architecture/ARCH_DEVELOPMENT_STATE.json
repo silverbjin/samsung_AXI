@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_ACTUAL_INITIAL_TF_RED_INITIAL_NO_SEND_READINESS_FIX_PENDING",
+  "ARCH_G02": "G02_05_05_INITIAL_TF_REPLAY_AND_FOCUSED_GREEN_TARGETED_CHILD_DDS_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check focused initial TF no-send readiness and both original RED replays, existing DDS child/action regression. No physical retry before GREEN. No timing or threshold change.",
+  "next": "Verify actual initial TF gap/no-send/recovery separate child DDS fixture with legacy 2 cases. Then one targeted actual nominal preaccept retry. No timeout changes.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1204,6 +1204,80 @@
       "tar_sha256": "1d1fb8e84ac11867507d459b99633c2b986946956286ef0fe66afd0356b6eb7e",
       "internal_files": 144,
       "archive_verified": true
+    },
+    {
+      "source_sha": "3b0021beb57babb3fc08594f9bb29aff2d1e3a67",
+      "run_id": 46410652205,
+      "job_id": 141820380626,
+      "status": "PASS",
+      "scope": "INITIAL_TF_L0_5_AND_BOTH_ORIGINAL_RED_REPLAY",
+      "artifact": {
+        "id": 15373529326,
+        "digest": "bc50aa58219905da988d2677e96e7140394af49c60291cbb3c6ddded64fac120"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "3b0021beb57babb3fc08594f9bb29aff2d1e3a67",
+      "run_id": 46410652268,
+      "job_id": 141820381246,
+      "status": "PASS",
+      "scope": "HISTORICAL_REGISTRATION_REPLAY",
+      "artifact": {
+        "id": 15373724215,
+        "digest": "e10ba1f5d2d5cb6aa79b6c63e27c0570815756588a9acd40bfc9ec346f2a5911"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "3b0021beb57babb3fc08594f9bb29aff2d1e3a67",
+      "run_id": 46410652138,
+      "job_id": 141820380502,
+      "status": "PASS",
+      "scope": "IPC_L0_REGRESSION",
+      "artifact": {
+        "id": 15373569638,
+        "digest": "8ff19088e1d66db8feffb531fa65db48746a5c7268b33574483201acabf0c9e6"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "3b0021beb57babb3fc08594f9bb29aff2d1e3a67",
+      "run_id": 46410652088,
+      "job_id": 141820380335,
+      "status": "PASS",
+      "scope": "ACTUAL_DDS_ACTION_6_CASES",
+      "artifact": {
+        "id": 15372584688,
+        "digest": "76eb9d71567598a747bb766b518ecb891601655e614f2b91bc054128d9ebe7e5"
+      },
+      "archive_verified": true,
+      "internal_files": 29
+    },
+    {
+      "source_sha": "3b0021beb57babb3fc08594f9bb29aff2d1e3a67",
+      "run_id": 46410652181,
+      "job_id": 141820380497,
+      "status": "PASS",
+      "scope": "PREACCEPT_L0_23_CASES",
+      "artifact": {
+        "id": 15375015007,
+        "digest": "d4e92043fe5ac4967e457faf914a216f326b0fa3e7fe995745b06dcff73ca8ab"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "3b0021beb57babb3fc08594f9bb29aff2d1e3a67",
+      "run_id": 46410652140,
+      "job_id": 141820380997,
+      "status": "PASS",
+      "scope": "ACTUAL_PREACCEPT_CHILD_DDS_2_CASES",
+      "artifact": {
+        "id": 15373719128,
+        "digest": "b3ae794cfbb0065a5530de20592cb6942ec3eaae19ae32220f1bff556391ed0b"
+      },
+      "archive_verified": true,
+      "internal_files": 38
     }
   ],
   "historical_config_diff": {

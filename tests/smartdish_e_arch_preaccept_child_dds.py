@@ -10,7 +10,7 @@ from smartdish_e_arch_health_gate import HealthGate
 from smartdish_a04_clearance import NOMINAL
 from smartdish_e_arch_tf_inputs import POSE_PREFIX
 from smartdish_robot.product_physics import ROBOT
-CASES=("normal_prepare","contact_before_accept")
+CASES=("normal_prepare","contact_before_accept","initial_tf_pending")
 from smartdish_e_arch_preaccept import PreparedGate
 from smartdish_e_arch_preaccept_channel import CHANNEL
 def need(ok,code):
@@ -60,7 +60,7 @@ def main(case,out):
         t=TransformStamped();t.header.frame_id=pa;t.child_frame_id=ch;stamp(t.header.stamp,s)
         t.transform.translation.x,t.transform.translation.y,t.transform.translation.z=xyz;t.transform.rotation.w=1.
         return t
-    def pub_cycle(*,odom=True,contact_bad=False,freeze_pose=False):
+    def pub_cycle(*,odom=True,contact_bad=False,freeze_pose=False,tf_gap=False):
         nonlocal sim,last_pose
         sim+=50_000_000
         clk=Clock();stamp(clk.clock,sim);pubs["/clock"].publish(clk)
@@ -71,7 +71,7 @@ def main(case,out):
             o.pose.pose.orientation.w=1.;pubs["/odom"].publish(o)
         # TF is sent ahead of the pose header, reducing unrelated first-pair
         # races. Freeze only briefly while binding; never restamp old input.
-        pubs["/tf"].publish(TFMessage(transforms=[tf("map","odom",sim,[0.,0.,0.]),tf("odom","base_footprint",sim,[0.,0.,0.])]))
+        pubs["/tf"].publish(TFMessage(transforms=[tf("map","odom",sim,[0.,0.,0.])]+([] if tf_gap else [tf("odom","base_footprint",sim,[0.,0.,0.])]))
         if last_pose is not None and not freeze_pose:
             pubs[POSE_PREFIX+ROBOT].publish(TFMessage(transforms=[tf("world",ROBOT,last_pose,[*NOMINAL[:2],0.])]))
         last_pose=sim
@@ -79,7 +79,7 @@ def main(case,out):
         h.collision1.name="obstacle::body::collision" if contact_bad else "floor::body::floor_collision"
         h.collision2.name="waffle_pi::wheel_left_link::wheel_left_collision";h.collision1.id=7;h.collision2.id=127;ct.contacts=[h]
         pubs["/arch_fixture/contact"].publish(ct)
-        sent.append(dict(steady_ns=time.monotonic_ns(),sim_ns=sim,odom=odom,contact_bad=contact_bad,freeze_pose=freeze_pose))
+        sent.append(dict(steady_ns=time.monotonic_ns(),sim_ns=sim,odom=odom,contact_bad=contact_bad,freeze_pose=freeze_pose,tf_gap=tf_gap))
     def drain():
         nonlocal last_hb_seq
         while True:
@@ -91,14 +91,14 @@ def main(case,out):
             need(heartbeat_state(h,source,run,ident,t,last_hb_seq)=="FRESH_SHADOW","ARCH_PROCESS_HEARTBEAT")
             last_hb_seq=h["health_seq"];rows.append(dict(received_ns=t,row=h))
             if gate.active is not None:gate.observe(h,t)
-    def spin_for(seconds,*,odom=True,contact_bad=False,freeze_pose=False,expect_alive=True):
+    def spin_for(seconds,*,odom=True,contact_bad=False,freeze_pose=False,tf_gap=False,expect_alive=True):
         nonlocal last_pub
         until=time.monotonic()+seconds;once=contact_bad
         while time.monotonic()<until:
             if expect_alive:need(proc.poll() is None,"ARCH_PROCESS_EARLY_EXIT")
             now=time.monotonic()
             if now-last_pub>=.05:
-                pub_cycle(odom=odom,contact_bad=once,freeze_pose=freeze_pose);once=False;last_pub=now
+                pub_cycle(odom=odom,contact_bad=once,freeze_pose=freeze_pose,tf_gap=tf_gap);once=False;last_pub=now
             for n in nodes:rclpy.spin_once(n,timeout_sec=0.)
             drain();time.sleep(.002)
     def event(kind,**extra):
@@ -128,8 +128,19 @@ def main(case,out):
         # The real child must already have exact TF, original current pose.
         snap=json.loads((out/"tf/snapshot.json").read_text())
         need(snap["current"]["complete"] and ROBOT in snap["previous_pose_stamps"],"ARCH_PROCESS_WARMUP_TF")
+        if case=="initial_tf_pending":
+            spin_for(.2,tf_gap=True)
         need(prepared.prepare(request,time.monotonic_ns()),"PREPARE_PARENT")
-        pre_event("prepare");spin_for(.15,freeze_pose=True)
+        pre_event("prepare")
+        if case=="initial_tf_pending":
+            spin_for(.15,tf_gap=True)
+            need(len(pre_rows)>=2 and all(x["row"]["readiness_pending"] and not x["row"]["faults"] for x in pre_rows)
+                and not prepared.decision(time.monotonic_ns())["ready_shadow"] and prepared.fault is None
+                and len(pre_events)==1 and not events,"PREPARE_INITIAL_TF_NO_SEND")
+            spin_for(.2)
+            need(prepared.decision(time.monotonic_ns())["ready_shadow"] and not prepared.fault
+                and not pre_rows[-1]["row"]["readiness_pending"],"PREPARE_INITIAL_TF_RECOVERY")
+        else:spin_for(.15,freeze_pose=True)
         need(len(pre_rows)>=2 and prepared.decision(time.monotonic_ns())["ready_shadow"],"PREPARE_CHILD_BASELINE:"+str(prepared.fault))
         spin_for(.2)
         need(len(pre_rows)>=4 and not prepared.fault and pre_rows[-1]["row"]["valid_until_ns"]>pre_rows[0]["row"]["valid_until_ns"],"PREPARE_REFRESH")
@@ -143,7 +154,7 @@ def main(case,out):
         # is proven separately in the preceding six-case Action fixture.
         spin_for(.1,freeze_pose=True);spin_for(.2)
         need(len(rows)>=2,"PREPARE_ACCEPTED_HEARTBEAT_MISSING")
-        if case=="normal_prepare":
+        if case!="contact_before_accept":
             need(not any(x["row"]["candidate_faults"] for x in rows) and gate.fault is None,"PREPARE_NOMINAL_HEARTBEAT")
         else:
             need(all("CONTACT_OBSERVATION" in x["row"]["candidate_faults"] for x in rows) and gate.fault is not None,"PREPARE_LATCH_HANDOFF")
@@ -161,7 +172,7 @@ def main(case,out):
         chosen=[x["row"] for x in pre_rows if x["row"]["health_seq"]==pre_events[1]["receipt_health_seq"]]
         need(len(chosen)==1 and rc["dispatch_receipt"]==chosen[0] and chosen[0]["steady_ns"]<=pre_events[1]["steady_ns"]<=chosen[0]["valid_until_ns"],"PREPARE_DISPATCH_ORIGIN")
         save(out/"result.json",dict(case=case,source_sha=source,run_id=run,prepared_receipts=len(pre_rows),
-            accepted_heartbeats=len(rows),first_fault=rc["first_fault"],faults=rc["faults"],child_exit=proc.returncode,
+            accepted_heartbeats=len(rows),initial_pending_receipts=sum(bool(x["row"].get("readiness_pending")) for x in pre_rows),first_fault=rc["first_fault"],faults=rc["faults"],child_exit=proc.returncode,
             history_rows=len(history),velocity_messages_published=0,motion_authorization="NONE",
             result="ARCH_PREACCEPT_CHILD_PASS",scope="ACTUAL_CHILD_DDS_FIXTURE_NOT_GAZEBO_OR_ACTION"))
     finally:
