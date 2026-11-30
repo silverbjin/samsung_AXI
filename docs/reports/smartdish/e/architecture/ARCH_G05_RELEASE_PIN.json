@@ -1,0 +1,46 @@
+{
+  "result": "G05_RELEASE_CANDIDATE_READY_FOR_OWNER_L3",
+  "functional_pin": "46face8766d32bbdb25edde067cc7fded7b5a790",
+  "functional_tree": "22c149024bf8ae986c602696bec38b343b19fb1f",
+  "g04_physical_pin": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+  "validation_sha": "be7d79cc0a4a62958ee0d7554095cc250a44c9b5",
+  "run_id": 46532843109,
+  "attempt": 1,
+  "gui_job": 142250991204,
+  "release_job": 142251414926,
+  "bootstrap_sha256": "23ed3bb6adf3d99d1136f63f550aabdb8e04d7a000192b3715f9f0ab77427fa3",
+  "manifest": {
+    "artifact_id": 15433282063,
+    "zip_sha256": "bc9266a9ce9852f1c4aab4cd5a6b506ef999827d87a7ace8df82b05ef4f3b639",
+    "manifest_sha256": "7f33b5aeddd40d6b5fd83bd789bc8754ee191e72c625f9909b5cd7163e53b15f",
+    "zip_crc_verified": true,
+    "internal_hash_verified": true
+  },
+  "gui": {
+    "artifact_id": 15432433490,
+    "zip_sha256": "58617bee80197a63c2b8f35b0ef967457c7aac83e307283becb22f651f256496",
+    "receipt_sha256": "49c50b0b83787569b6d7d5cb34b819f004458a55afabfca3b013f6436f77d538",
+    "scope": "ACTUAL_TK_WIDGET_FIXTURE_NOT_WSL2_OR_DDS",
+    "verified": true
+  },
+  "reviewed_runtime_delta": 18,
+  "legacy_blobs": 99,
+  "required_next": [
+    "Owner OFF actual WSL2 GUI and sealed strict B/raw/shadow/manifest",
+    "Owner synthetic ON actual WSL2 GUI and same host common manifest",
+    "Separate private checkpoint admission, actual private ON and user approval"
+  ],
+  "release_scope": "OWNER_TEST_CANDIDATE_ONLY",
+  "owner_l3": "NOT_RUN",
+  "main": "HOLD",
+  "main_observed": "1d7bbf244143aeb8a9b6c71f9c2605d53ac38b4b",
+  "motion_authorization": "NONE",
+  "safety_equivalence": "NOT_PROVEN",
+  "limitations": [
+    "Historical OFF shadow RED preserved; changed boundary replay/DDS qualification only",
+    "Original dish negative RED preserved; independent live safety authority not adopted",
+    "AMCL fallback actual trigger not exercised",
+    "Owner WSL2, private checkpoint and model quality unverified",
+    "Product Copilot job-log collection issue remains separate"
+  ]
+}
