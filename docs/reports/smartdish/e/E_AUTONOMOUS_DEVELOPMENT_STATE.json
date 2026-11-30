@@ -4,11 +4,11 @@
   "branch": "integration/smartdish-product-recovery",
   "pr": 66,
   "current_dbg": 43,
-  "phase": "E_PROD_08_OWNER_SYNTHETIC_CANDIDATE_RELEASED",
+  "phase": "E_PROD_08_OWNER_SYNTHETIC_RED_TF_JOIN_AND_SHUTDOWN",
   "last_successful_feature_sha": "e2afd5200e4addf3517e349394570dfd2964b2c3",
   "current_feature_sha": "4a32ac019406a2b496efc5b386e9e79c3a76aa65",
   "product_runtime_unchanged_from": "050b820f9a9dee19a90287ab47832de62858a711",
-  "latest_remote_head_at_audit": "c2ef33fe0dd0cd98eaa5adb40b79eb768bdf1709",
+  "latest_remote_head_at_audit": "5c633169e868fb95a884ccdf36be4d71612a221a",
   "head_note": "Only A product postmission evidence verifier/test/replay/docs changed from actual synthetic L2 PASS d2ec6f8; historical original cold3 remains RED. No physical runtime changes.",
   "required_ci": [],
   "processed_events": [
@@ -177,15 +177,15 @@
       "scope": "forensic historical cold3 exact strict POSITIVE_SUPPORT RED reproduced, remaining original assertions completed; diagnostic HOLD only, no acceptance"
     }
   ],
-  "first_failure_code": "DBG43_COLD3_POSITIVE_SUPPORT",
-  "root_cause": "A per-phase any positive support vs B every physics step support; actual seven isolated missing tray pair observations. Physical cause unproven.",
+  "first_failure_code": "E_PENDING_ROBOT_POSE_STALE",
+  "root_cause": "Oldest queued original pose age 504.816ms while waiting for exact TF; latest raw pose age 65.669ms and 21/21 transport/DDS joined. Specific TF edge and causal mechanism unproven; secondary RViz abort/Gazebo segfault during shutdown.",
   "debug_cycle": 4,
   "patch": "R4 guarded read-only scene retry within unchanged deadline; CI-only llvmpipe two threads, passive resource witness.; corrected resource JSONL serializer and added round-trip L0",
-  "last_education_report": "docs/reports/smartdish/e/E_PROD_08_PRODUCT_SCOPE_RELEASE_KO.md",
-  "next_action": "Owner runs exact synthetic one-shot on original WSL2 and submits unified archive plus SHA256. Review actual strict per-session evidence. Separate research stays record-only, no main merge or private run.",
-  "user_intervention_required": true,
+  "last_education_report": "docs/reports/smartdish/e/E_PROD_08_OWNER_SYNTHETIC_20261130_TF_QUEUE_RED_EDU_KO.md",
+  "next_action": "Bounded TF edge join and GUI/server shutdown boundary diagnosis. No timing-only retries, environment stabilization, additional physics research, private model run or main merge. Preserve verified owner failure and safety gates.",
+  "user_intervention_required": false,
   "execution_limit": "No connected persistent host; no verified CI completion event-to-agent binding. Chat API checks only; no 1h automation.",
-  "release_status": "OWNER_SYNTHETIC_CANDIDATE_ONLY_PRIVATE_L3_HOLD",
+  "release_status": "OWNER_SYNTHETIC_FAIL_PRIVATE_L3_HOLD",
   "last_updated_at": "2026-11-30T04:48:05Z",
   "last_updated_at_note": "Resolve actual commit and run timestamps at next remote audit.",
   "previous_feature_sha": "bd936c70338f483a96ba5132deea78383d53b146",
@@ -207,7 +207,7 @@
     "40": "ACTUAL_CI_SYNTHETIC_L2_AND_INDEPENDENT_QA_PASS_OWNER_PENDING",
     "41": "CI_GUI_3_OF_3_AND_63_CHILD_AUDITS_PASS_OWNER_GUI_PENDING",
     "42": "ARCHIVE_MODE_JOIN_L0_PASS_OWNER_PENDING",
-    "43": "PRODUCT_CANDIDATE_ADMISSION_APPROVED_STRICT_REPETITION_RESEARCH_RED_PRESERVED"
+    "43": "OWNER_SYNTHETIC_ACTUAL_FAIL_PRESERVE_CI_PASS"
   },
   "owner_candidate": {
     "pin": "4a32ac019406a2b496efc5b386e9e79c3a76aa65",
@@ -216,7 +216,9 @@
     "actual_synthetic_baseline": "d2ec6f8b89f7bc423724bec13de9b3aa6a536cea",
     "actual_synthetic_ci": 46348091315,
     "strict_replay_ci": 46351861557,
-    "actual_owner": "NOT_RUN",
-    "private_l3": "HOLD"
+    "actual_owner": "FAIL",
+    "private_l3": "HOLD",
+    "owner_run": "20261130T051544Z-4516",
+    "owner_archive_sha256": "59cff1a72da8893ea171266d6cb6a1c700a217d1ed9a125e58371a2719e84ae3"
   }
 }
