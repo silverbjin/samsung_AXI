@@ -7,12 +7,12 @@
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
-  "ARCH_G03": "PHYSICAL_OFF_PASS_SHADOW_REPLAY_L1_PASS_INHERITANCE_GATE_REQUESTED",
-  "ARCH_G04": "CONDITIONAL_AFTER_G03_INHERITANCE_GATE",
+  "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
+  "ARCH_G04": "ACTUAL_SYNTHETIC_ON_IN_PROGRESS",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Review G04 chain G03 inheritance gate actual terminal first; G04 actual ON auto starts only on gate PASS. Original OFF full physical/B/observation PASS, original shadow RED retained; replay and actual DDS changed-boundary PASS. No new OFF Gazebo run. On actual G04 RED analyze original artifacts, free Copilot optional candidate only. Owner/main HOLD.",
+  "next": "Read active G04 Run46442758191 actual-on, independent-on-qa, completion and conditional Copilot repair receipts. G03 scoped PASS (original actual OFF/B + replay + actual changed-boundary DDS, not fresh candidate OFF). Fresh G04 actual synthetic ON + exact common runtime/config comparison mandatory. On RED analyze exact archive before rerun; no blind OFF/ON repeat. If PASS close G04 and aggregate G05. No Owner/main.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1937,6 +1937,30 @@
           "result_sha256": "e2abab26db3f4b59860e0b31e418de4217b93d61c6c021aa5f75fe8fe6306873"
         }
       ]
+    },
+    {
+      "source_sha": "9234b90efc2dddfcb24f8323bb907070b652ed0c",
+      "run_id": 46442758191,
+      "attempt": 1,
+      "job_id": 141931916979,
+      "status": "PASS",
+      "scope": "G03_OFF_INHERITED_PHYSICS_CHANGED_SHADOW_L1_PASS",
+      "original_source_sha": "447e5995046f7d9c8de25cee938aadd58861f7aa",
+      "original_run": 46430062898,
+      "original_shadow": "FAIL",
+      "changed_observer_scope": "NO_MOTION_AUTHORITY",
+      "dds_run_id": 46441674146,
+      "replay_run_id": 46441170721,
+      "changed_files": 35,
+      "static_hashes": 20,
+      "artifacts": [
+        {
+          "id": 15390740967,
+          "digest": "e0564a412ef83b139d976c2a5ea9cb8ae1b3fa586cd7edaf4d562b73b7dab7c6",
+          "zip_verified": true,
+          "gate_json_sha256": "3f94c292099840cefb21d51a0a891dff18f3cb89eb8a600f311fb5b199a12e03"
+        }
+      ]
     }
   ],
   "historical_config_diff": {
@@ -2117,5 +2141,16 @@
     "next_exact_seq": 5931,
     "original_actual_mission": "PASS",
     "original_b": "PASS"
+  },
+  "active_run": {
+    "source_sha": "9234b90efc2dddfcb24f8323bb907070b652ed0c",
+    "run_id": 46442758191,
+    "attempt": 1,
+    "status": "in_progress",
+    "scope": "G04_ACTUAL_CI_SYNTHETIC_ON_AFTER_INHERITED_G03",
+    "g03_gate_job": 141931916979,
+    "actual_on_job": 141932394260,
+    "actual_on_status": "in_progress",
+    "release": "HOLD"
   }
 }
