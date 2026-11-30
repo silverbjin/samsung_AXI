@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_06_CM_NEGATIVE_FOCUSED_PASS_ACTUAL_REQUESTED",
+  "ARCH_G02": "G02_05_06_ACTUAL_STATIONARY_CM_NEGATIVE_AND_CLOSURE_PASS_MOVING_HAZARDS_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect same-unit actual stationary CM pre-send negative CI and remaining existing A/D/legacy regression. Require actual inactive state, no Goal send, exact withdrawal and clean shutdown; not moving safety equivalence. No G03.",
+  "next": "G02-05 remaining moving hazard equivalence, then G02-06 evidence isolation and G02-07 common Core. Legacy smoke cancelled on latest source, preserve earlier successful smoke and rerun affected regression before release.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1535,20 +1535,48 @@
     {
       "source_sha": "3602f4c4f42326c344fa766e4e4b4ccaa6a1f595",
       "run_id": 46415472993,
-      "status": "IN_PROGRESS",
+      "status": "PASS",
       "scope": "A_NAV_L0_L1"
     },
     {
       "source_sha": "3602f4c4f42326c344fa766e4e4b4ccaa6a1f595",
       "run_id": 46415472991,
-      "status": "IN_PROGRESS",
+      "status": "PASS",
       "scope": "A_D_L0_L1"
     },
     {
       "source_sha": "3602f4c4f42326c344fa766e4e4b4ccaa6a1f595",
       "run_id": 46415473098,
-      "status": "IN_PROGRESS",
+      "status": "PARTIAL_L0_PASS_L2_CANCELLED",
       "scope": "LEGACY_RESTAURANT_SMOKE"
+    },
+    {
+      "source_sha": "4cfc85be38efbb68dff22e6d64b98e2d88ec29cd",
+      "run_id": 46416114592,
+      "job_id": 141839109366,
+      "qa_job_id": 141841480866,
+      "status": "PASS",
+      "scope": "ACTUAL_STATIONARY_CM_LIFECYCLE_NEGATIVE_NOT_MOVING_HAZARD_EQUIVALENCE",
+      "artifacts": [
+        {
+          "id": 15376239099,
+          "digest": "b26fee829110cd1e8fab236c50e725f8808e7e4d7a8ad80af7bfbd0b0385f7e5"
+        },
+        {
+          "id": 15378135425,
+          "digest": "8a5a8ebbc0e91f9943190446f8c469a16296d6901a1dfc7bf3652b9eeb00c8cd"
+        }
+      ],
+      "tar_sha256": "dc8f90900792a3608e43e867483aeac3ea747325c697b7f4f1b3671949804a8d",
+      "internal_files": 130,
+      "archive_verified": true,
+      "actual_cm_state": 2,
+      "old_cm_inactive_observed": true,
+      "actual_goals_sent": 0,
+      "stationary_dwell_s": 1.873888583,
+      "stationary_samples": 33,
+      "first_fault": "E_MOVING_SENSOR_OR_GRAPH",
+      "withdrawal_closed": true
     }
   ],
   "historical_config_diff": {
