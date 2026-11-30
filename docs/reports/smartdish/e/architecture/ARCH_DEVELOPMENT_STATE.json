@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_INITIAL_TF_REPLAY_AND_FOCUSED_GREEN_TARGETED_CHILD_DDS_PENDING",
+  "ARCH_G02": "G02_05_05_INITIAL_TF_ACTUAL_CHILD_GREEN_NOMINAL_RETRY_REQUESTED",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check isolated DDS child fixture after explicit TF list syntax correction. No full physical mission until actual focused GREEN.",
+  "next": "Inspect actual nominal preaccept retry with narrow initial no-send TF readiness; require strict B, raw DDS, accepted safety and independent preaccept audit. On RED identify first new fault; no deadline extension.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1293,6 +1293,56 @@
       },
       "archive_verified": true,
       "internal_files": 4
+    },
+    {
+      "source_sha": "f1daca5f1e225aafda423af983953e477c927518",
+      "run_id": 46411168912,
+      "job_id": 141822158344,
+      "status": "PASS",
+      "scope": "LEGACY_ACTUAL_CHILD_DDS_3_CASES",
+      "artifact": {
+        "id": 15375080604,
+        "digest": "a3f061c6533a518be07aeba7f4061e320e90d08258dd61f8ad1b25282053f28e"
+      },
+      "archive_verified": true,
+      "internal_files": 50
+    },
+    {
+      "source_sha": "f1daca5f1e225aafda423af983953e477c927518",
+      "run_id": 46411168756,
+      "status": "PASS",
+      "scope": "IPC_FOCUSED",
+      "artifact": {
+        "id": 15375145431,
+        "digest": "c9004fda9fa0f7c9c6fbaa4ecc082f8f3264eefc558f952f2a9814307028421d"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "d70e9303c82342ba0fbadd936d18ecbc5b50a092",
+      "run_id": 46411442572,
+      "job_id": 141823101601,
+      "status": "PASS",
+      "scope": "ACTUAL_PREACCEPT_CHILD_DDS_3_CASES",
+      "artifact": {
+        "id": 15375385511,
+        "digest": "2bd5d6ee6995d1a3a8c803b5243d7b9e6608128d4006296455696427ce886cf1"
+      },
+      "archive_verified": true,
+      "internal_files": 54,
+      "initial_tf_pending": {
+        "pending_seqs": [
+          44,
+          45,
+          46
+        ],
+        "first_ready_seq": 47,
+        "dispatch_seq": 53,
+        "prepare_ns": 458332270850,
+        "dispatch_ns": 458886976795,
+        "first_fault": null,
+        "child_exit": 0
+      }
     }
   ],
   "historical_config_diff": {
