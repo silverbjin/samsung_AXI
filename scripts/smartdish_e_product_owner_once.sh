@@ -41,7 +41,7 @@ cmp -s "$RUNNER" scripts/smartdish_e_product_owner_once.sh || { echo E_OWNER_RUN
 echo "E_OWNER_SOURCE_SHA=$PIN"
 echo "E_OWNER_CI_L2_BASELINE=$L2_PIN"
 RUN="$(date -u +%Y%m%dT%H%M%SZ)-$$"
-if [[ "$MODE" == --integration-test && -n "${SMARTDISH_E_DIAGNOSTIC_RUN_ID:-}" ]]; then
+if [[ -n "${SMARTDISH_E_DIAGNOSTIC_RUN_ID:-}" ]]; then
   [[ "$SMARTDISH_E_DIAGNOSTIC_RUN_ID" =~ ^[0-9]{8}T[0-9]{6}Z-[0-9]+$ ]] || { echo E_OWNER_BAD_DIAGNOSTIC_RUN_ID;exit 2; }
   RUN="$SMARTDISH_E_DIAGNOSTIC_RUN_ID"
 fi

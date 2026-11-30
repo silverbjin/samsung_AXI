@@ -79,9 +79,12 @@ def tar_text(path,name):
             raise ValueError("ARCHIVE_RECEIPT_INVALID:"+name)
         return tf.extractfile(matches[0]).read().decode()
 
-def collect(log,work,pin,home,exit_code,*,run_id=None,host=None):
-    text=log.read_text(errors="replace");meta={"schema":1,"source_pin":pin,"child_exit":exit_code,
-        "scope":"SYNTHETIC_INTEGRATION_DIAGNOSTICS_ONLY","run_id":run_id,"host":host,"archives":{},"missing":[],"missing_reasons":{},"errors":[]}
+def collect(log,work,pin,home,exit_code,*,run_id=None,host=None,mode="--integration-test"):
+    if mode not in ("--integration-test","--run"):raise ValueError("DIAGNOSTIC_MODE_INVALID")
+    private=mode=="--run"
+    expected_qa="E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS" if private else "E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS"
+    text=log.read_text(errors="replace");meta={"schema":1,"source_pin":pin,"child_exit":exit_code,"mode":mode,
+        "scope":"OWNER_PRIVATE_INTEGRATION_DIAGNOSTICS_REVIEW_REQUIRED" if private else "SYNTHETIC_INTEGRATION_DIAGNOSTICS_ONLY","run_id":run_id,"host":host,"archives":{},"missing":[],"missing_reasons":{},"errors":[]}
     home=Path(home)
     specs=[
         ("bootstrap",r"^E_BOOTSTRAP_EVIDENCE=(/[^\r\n]+)$",home/".local/state/smartdish-e-bootstrap"),
@@ -96,14 +99,14 @@ def collect(log,work,pin,home,exit_code,*,run_id=None,host=None):
             info={"sha256":h,"basename":path.name,**verify_nested(path,label)}
             if label=="bootstrap":
                 r=read_receipt(tar_text(path,"status.txt"))
-                if r.get("bootstrap_pin")!=pin or r.get("owner_pin")!=pin or r.get("mode")!="--integration-test":
+                if r.get("bootstrap_pin")!=pin or r.get("owner_pin")!=pin or r.get("mode")!=mode:
                     raise ValueError("BOOTSTRAP_PIN_OR_MODE_MISMATCH")
                 if r.get("exit_code")!=str(exit_code):raise ValueError("BOOTSTRAP_EXIT_MISMATCH")
                 if run_id and (r.get("run_id")!=run_id or path.name!=run_id+".tar.gz" or r.get("host")!=host):raise ValueError("BOOTSTRAP_RUN_HOST_MISMATCH")
                 info["receipt"]=r
             if label=="owner":
                 r=read_receipt(tar_text(path,"a04_live/runner_receipt.txt"))
-                if r.get("source_sha")!=pin or r.get("mode")!="--integration-test" or tar_text(path,"a04_live/source_sha.txt").strip()!=pin:
+                if r.get("source_sha")!=pin or r.get("mode")!=mode or tar_text(path,"a04_live/source_sha.txt").strip()!=pin:
                     raise ValueError("OWNER_PIN_OR_MODE_MISMATCH")
                 if run_id and (r.get("run_id")!=run_id or path.parent.name!=run_id or r.get("host")!=host):raise ValueError("OWNER_RUN_HOST_MISMATCH")
                 info.update(run_id=path.parent.name,receipt=r)
@@ -120,8 +123,8 @@ def collect(log,work,pin,home,exit_code,*,run_id=None,host=None):
                         raise ValueError("QA_IDENTITY_MISMATCH")
                     shutil.copyfile(qa,dest/qa.name)
                     info["qa_verdict"]=q.get("verdict")
-                if exit_code==0 and (r.get("exit_code")!="0" or info.get("qa_verdict")!="E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS"):
-                    raise ValueError("SUCCESS_WITHOUT_SYNTHETIC_QA_PASS")
+                if exit_code==0 and (r.get("exit_code")!="0" or info.get("qa_verdict")!=expected_qa):
+                    raise ValueError("SUCCESS_WITHOUT_OWNER_QA_PASS" if private else "SUCCESS_WITHOUT_SYNTHETIC_QA_PASS")
         except (OSError,ValueError,KeyError,IndexError,tarfile.TarError) as exc:
             meta["errors"].append(label+":"+str(exc))
     if "owner" not in meta["archives"] and exit_code==0:
@@ -133,10 +136,10 @@ def collect(log,work,pin,home,exit_code,*,run_id=None,host=None):
     return meta
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--work",type=Path,required=True);p.add_argument("--pin",required=True);p.add_argument("--exit-code",type=int,required=True);p.add_argument("--home",type=Path,required=True);p.add_argument("--run-id",required=True);p.add_argument("--host",required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--work",type=Path,required=True);p.add_argument("--pin",required=True);p.add_argument("--exit-code",type=int,required=True);p.add_argument("--home",type=Path,required=True);p.add_argument("--run-id",required=True);p.add_argument("--host",required=True);p.add_argument("--mode",choices=("--integration-test","--run"),default="--integration-test");a=p.parse_args()
     if not re.fullmatch("[0-9a-f]{40}",a.pin):raise ValueError("PIN_REQUIRED")
     if not re.fullmatch("[0-9]{8}T[0-9]{6}Z-[0-9]+",a.run_id) or a.work.name!=a.run_id:raise ValueError("RUN_ID_REQUIRED")
-    meta=collect(a.work/"terminal.log",a.work,a.pin,a.home,a.exit_code,run_id=a.run_id,host=a.host)
+    meta=collect(a.work/"terminal.log",a.work,a.pin,a.home,a.exit_code,run_id=a.run_id,host=a.host,mode=a.mode)
     entries=sorted(x for x in a.work.rglob("*") if x.is_file())
     with (a.work/"SHA256SUMS").open("x") as f:
         for x in entries:f.write(digest(x)+"  "+str(x.relative_to(a.work))+"\n")

@@ -88,3 +88,40 @@ def test_traversal_member_not_bundled(tmp_path):
     a=archive(a,{"a04_live/../escape":"dummy"})
     r=collect(l,w,PIN,h,1)
     assert "owner:NESTED_UNSAFE_MEMBER" in r["errors"] and "owner" not in r["archives"]
+
+def test_private_diagnostics_mode_rejects_synthetic_receipts(tmp_path):
+    h,w,l,b,a=inputs(tmp_path)
+    r=collect(l,w,PIN,h,1,mode="--run")
+    assert r["mode"]=="--run" and not r["archives"]
+    assert set(r["errors"])=={"bootstrap:BOOTSTRAP_PIN_OR_MODE_MISMATCH","owner:OWNER_PIN_OR_MODE_MISMATCH"}
+
+def private_inputs(tmp_path,qa_verdict):
+    h,w,l,b,a=inputs(tmp_path)
+    b=archive(b,{"status.txt":f"bootstrap_pin={PIN}\nowner_pin={PIN}\nmode=--run\nexit_code=0\n"})
+    a=archive(a,{"a04_live/runner_receipt.txt":f"source_sha={PIN}\nmode=--run\nexit_code=0\n","a04_live/source_sha.txt":PIN})
+    qa=a.parent/"qa";qa.mkdir();(qa/"e_independent_qa.json").write_text(json.dumps(dict(source_sha=PIN,run_id="new",verdict=qa_verdict)))
+    return h,w,l,b,a
+
+def test_private_bundle_requires_private_qa(tmp_path):
+    h,w,l,b,a=private_inputs(tmp_path,"E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS")
+    r=collect(l,w,PIN,h,0,mode="--run")
+    assert "owner:SUCCESS_WITHOUT_OWNER_QA_PASS" in r["errors"] and r["archive_status"]=="INCOMPLETE"
+
+def test_private_bundle_only_candidate_never_model_release(tmp_path):
+    h,w,l,b,a=private_inputs(tmp_path,"E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS")
+    r=collect(l,w,PIN,h,0,mode="--run")
+    assert not r["errors"] and r["archive_status"]=="PACKAGED"
+    assert r["scope"]=="OWNER_PRIVATE_INTEGRATION_DIAGNOSTICS_REVIEW_REQUIRED"
+    assert not any(x.suffix==".pt" for x in w.rglob("*"))
+
+def test_private_early_failure_preserves_archive_without_download(tmp_path):
+    import os,subprocess
+    script=Path(__file__).resolve().parents[1]/"scripts/smartdish_e_product_diagnostic_once.sh"
+    env=dict(os.environ,HOME=str(tmp_path),SMARTDISH_E_DIAGNOSTIC_SHA=PIN,SMARTDISH_E_OWNER_RELEASE_SHA="b"*40)
+    result=subprocess.run(["bash",str(script),"--run"],env=env,capture_output=True,text=True,timeout=15)
+    assert result.returncode==2 and "E_DIAGNOSTIC_PRIVATE_RELEASE_PIN_REQUIRED" in result.stdout
+    path=Path(next(x.split("=",1)[1] for x in result.stdout.splitlines() if x.startswith("E_UNIFIED_DIAGNOSTICS=")))
+    assert hashlib.sha256(path.read_bytes()).hexdigest()==Path(str(path)+".sha256").read_text().split()[0]
+    with tarfile.open(path) as f:
+        assert b"mode=--run" in f.extractfile("./wrapper_status.txt").read()
+        assert json.load(f.extractfile("./fallback_manifest.json"))["archive_status"]=="INCOMPLETE"

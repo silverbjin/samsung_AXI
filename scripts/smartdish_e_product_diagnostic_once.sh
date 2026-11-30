@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Exact invocation diagnostic package for WSL2 synthetic integration only.
+# Exact invocation evidence wrapper. Default synthetic; private run requires explicit release PIN and existing Owner consent.
 set -Eeuo pipefail
 umask 077
 PIN="${SMARTDISH_E_DIAGNOSTIC_SHA:-}"
+MODE="${1:---integration-test}"
 RUN="$(date -u +%Y%m%dT%H%M%SZ)-$$"
 HOST="$(hostname)"
 OUT="$HOME/.local/state/smartdish-e-diagnostics/$RUN"
@@ -18,10 +19,10 @@ finish() {
   # Preserve the bounded finalization of an already terminated child.
   trap '' INT TERM
   set +e
-  printf 'run_id=%s\nhost=%s\nsource_pin=%s\nstage=%s\nchild_exit=%s\n' "$RUN" "$HOST" "$PIN" "$stage" "$rc" > "$OUT/wrapper_status.txt"
+  printf 'run_id=%s\nhost=%s\nsource_pin=%s\nmode=%s\nstage=%s\nchild_exit=%s\n' "$RUN" "$HOST" "$PIN" "$MODE" "$stage" "$rc" > "$OUT/wrapper_status.txt"
   bundle_rc=2
   if [[ -n "$TMP" && -f "$TMP/smartdish_e_product_diagnostic_bundle.py" && "$stage" == CHILD_FINISHED ]]; then
-    /usr/bin/python3 "$TMP/smartdish_e_product_diagnostic_bundle.py" --work "$OUT" --pin "$PIN" --exit-code "$rc" --home "$HOME" --run-id "$RUN" --host "$HOST"
+    /usr/bin/python3 "$TMP/smartdish_e_product_diagnostic_bundle.py" --work "$OUT" --pin "$PIN" --exit-code "$rc" --home "$HOME" --run-id "$RUN" --host "$HOST" --mode="$MODE"
     bundle_rc=$?
   fi
   if [[ ! -f "$OUT.tar.gz" || ! -f "$OUT.tar.gz.sha256" ]]; then
@@ -48,7 +49,11 @@ interruption() {
 }
 trap 'interruption 130' INT
 trap 'interruption 143' TERM
-[[ "$PIN" =~ ^[0-9a-f]{40}$ && $# == 0 && -t 0 ]] || { echo E_DIAGNOSTIC_PIN_AND_TTY_REQUIRED | tee -a "$OUT/terminal.log";exit 2; }
+[[ $# -le 1 && "$MODE" =~ ^--(integration-test|run)$ ]] || { echo E_DIAGNOSTIC_MODE_INVALID | tee -a "$OUT/terminal.log";exit 2; }
+if [[ "$MODE" == --run ]]; then
+  [[ "${SMARTDISH_E_OWNER_RELEASE_SHA:-}" == "$PIN" && "$PIN" =~ ^[0-9a-f]{40}$ ]] || { echo E_DIAGNOSTIC_PRIVATE_RELEASE_PIN_REQUIRED | tee -a "$OUT/terminal.log";exit 2; }
+fi
+[[ "$PIN" =~ ^[0-9a-f]{40}$ && -t 0 ]] || { echo E_DIAGNOSTIC_PIN_AND_TTY_REQUIRED | tee -a "$OUT/terminal.log";exit 2; }
 [[ -n "${WSL_DISTRO_NAME:-}" && -z "${GITHUB_ACTIONS:-}" && "${CI:-}" != true ]] || { echo E_DIAGNOSTIC_WSL2_REQUIRED | tee -a "$OUT/terminal.log";exit 2; }
 RAW="https://raw.githubusercontent.com/silverbjin/samsung_AXI/$PIN/scripts"
 TMP="$(mktemp -d)"
@@ -70,7 +75,7 @@ stage=HOST_PREFLIGHT
 export SMARTDISH_E_DIAGNOSTIC_RUN_ID="$RUN"
 stage=CHILD
 set +e
-SMARTDISH_E_BOOTSTRAP_SHA="$PIN" bash "$TMP/smartdish_e_product_owner_bootstrap.sh" --integration-test 2>&1 | (trap '' INT TERM;exec tee -a "$OUT/terminal.log")
+SMARTDISH_E_BOOTSTRAP_SHA="$PIN" bash "$TMP/smartdish_e_product_owner_bootstrap.sh" "$MODE" 2>&1 | (trap '' INT TERM;exec tee -a "$OUT/terminal.log")
 status=("${PIPESTATUS[@]}")
 rc="${status[0]}"
 stage=CHILD_FINISHED
