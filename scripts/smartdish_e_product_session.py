@@ -93,11 +93,14 @@ def review_waits(trace_root,d_events,request_id):
     return out
 
 def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spin,wait,*,owner=None,ci_fixture=None,ai_off=False):
-    if ai_off:off_ci(os.environ,container=Path('/.dockerenv').is_file(),owner=owner is not None,fixture=ci_fixture is not None)
+    if ai_off and owner is None:off_ci(os.environ,container=Path('/.dockerenv').is_file(),fixture=ci_fixture is not None)
     from smartdish_e_product_owner_scope import require_owner,MODEL_VERSION,MODEL_SHA,MODEL_SCOPE,model_receipt,fixture_receipt,FIXTURE_SCOPE,FIXTURE_VERSION,CI_FIXTURE_SCOPE,require_ci_fixture,ci_fixture_receipt
     require(not (owner is not None and ci_fixture is not None),"E_MODEL_SCOPE_CONFLICT")
     if owner is None:require_ci()
-    else:require_owner(owner["pin"],owner["run_id"])
+    else:
+        require_owner(owner["pin"],owner["run_id"])
+        from smartdish_e_product_owner_scope import off_mode
+        require(off_mode() is ai_off and owner.get("off",False) is ai_off and not (ai_off and owner.get("fixture")),"E_OWNER_MODE_MISMATCH")
     if ci_fixture is not None:require_ci_fixture(e["source_sha"],str(e["run_id"]))
     external=owner if owner is not None else ci_fixture
     fixture=ci_fixture is not None or (owner is not None and owner.get("fixture") is True)
@@ -130,7 +133,9 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     m=e["moving"]={"legs":[],"accepted":[],"transfers":[],"nav_quiescent":False,"scope":"ACTUAL_E_CI_SYNTHETIC_MODEL" if ci_fixture is not None else "ACTUAL_E_CI_DOUBLE" if owner is None else "ACTUAL_E_WSL2_SYNTHETIC_MODEL" if fixture else "ACTUAL_E_OWNER_PRIVATE_MODEL"}
     e["model_scope"]=CI_FIXTURE_SCOPE if ci_fixture is not None else "CI_DOUBLE_NOT_ACTUAL_MODEL" if owner is None else FIXTURE_SCOPE if fixture else MODEL_SCOPE
     e["ai_enabled"]=not ai_off
-    if ai_off:m["scope"]="ACTUAL_E_CI_PRODUCT_AI_OFF";e["model_scope"]=OFF_MODEL
+    if ai_off:
+        m["scope"]="ACTUAL_E_OWNER_AI_OFF" if owner is not None else "ACTUAL_E_CI_PRODUCT_AI_OFF";e["model_scope"]=OFF_MODEL
+        if owner is not None:e["owner_acceptance"]="OFF_REVIEW_REQUIRED";e["test4_opened"]=False
     e["private_model_loaded"]=False;e["synthetic_model_loaded"]=False;e["model_performance_pass"]=False
     if fixture:e["owner_acceptance"]="NOT_APPLICABLE_CI_SYNTHETIC" if ci_fixture is not None else "NOT_APPLICABLE_SYNTHETIC";e["test4_opened"]=False
     d_events=[];dds=[];workers=[];mailbox=OwnerMailbox();runtime=None;witness=None;ui=None;ui_log=None;c_proc=None;c_log=None;c=None;cap=None
@@ -448,7 +453,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         m["transfers"]=[x["body"] for x in transfers]
         if ai_off:
             require(c is None and c_proc is None and cap is None,"E_OFF_CHILD_CREATED")
-            m["mode_review"]=no_ai_session(out,e,dds,d_events,json.loads((out/"ui_events.json").read_text()),json.loads((out/"ui_result.json").read_text()),load["request_id"])
+            m["mode_review"]=no_ai_session(out,e,dds,d_events,json.loads((out/"ui_events.json").read_text()),json.loads((out/"ui_result.json").read_text()),load["request_id"],owner_off=owner is not None)
         if not ai_off:
             capture=events("capture_result");ai=events("stability");staff=events("staff_confirm")
             require(len(capture)==len(ai)==len(staff)==1 and capture[0]["body"]["status"]=="ACK" and ai[0]["body"]["inference_ok"] is True and staff[0]["body"]["action"]=="APPROVE_CONTINUE","E_CAPTURE_AI_STAFF")

@@ -1,9 +1,14 @@
 """Actual Owner Tk UI. No automatic start, threshold or staff approval."""
 import json,os,time,sys,uuid
 from pathlib import Path
-from smartdish_e_product_owner_scope import require_owner,owner_request,fixture_mode
+from smartdish_e_product_owner_scope import require_owner,owner_request,fixture_mode,off_mode
 def main():
     require_owner(os.environ["SMARTDISH_E_SOURCE_SHA"],os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"])
+    if off_mode():
+        if len(sys.argv)!=3 or sys.argv[2]!="--ai-off":raise RuntimeError("E_OWNER_OFF_UI_ARG")
+        from smartdish_e_product_owner_off_ui import run
+        return run(Path(sys.argv[1]))
+    if len(sys.argv)!=2:raise RuntimeError("E_OWNER_ON_UI_ARG")
     import tkinter as tk
     import rclpy
     from rclpy.node import Node

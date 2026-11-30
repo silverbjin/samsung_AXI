@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image
 import smartdish_b_product_evidence_qa as b
 from smartdish_e_product_odom import audit,ns,MAX_GAP_NS,PROFILE
-from smartdish_e_product_mode import audit_mode,no_ai_session,OFF_QA
+from smartdish_e_product_mode import audit_mode,no_ai_session,OFF_QA,OWNER_OFF_QA
 
 def need(ok,reason):b.need(ok,reason)
 def sha(p):return b.sha(p)
@@ -186,10 +186,10 @@ def review_startup(p,e,source,run):
          "E_STARTUP_RAW_STOP_UNPROVEN")
     return dict(startup_calls=1,discovery_dwell_s=c["discovery_dwell_s"],postcheck_dwell_s=dwell,odom_callbacks=len(rows))
 
-def review(root,repo,out,source,run,*,owner=False,fixture=False,ci_fixture=False,ai_off=False):
-    need(sum(map(bool,(owner,fixture,ci_fixture,ai_off)))<=1,"E_QA_SCOPE_CONFLICT")
+def review(root,repo,out,source,run,*,owner=False,fixture=False,ci_fixture=False,ai_off=False,owner_off=False):
+    need(sum(map(bool,(owner,fixture,ci_fixture,ai_off)))<=1 and (not owner_off or ai_off),"E_QA_SCOPE_CONFLICT")
     root=Path(root);p=root/"session";out=Path(out);out.mkdir(parents=True,exist_ok=True)
-    e=js(p/"evidence.json");b.require_session(e,source,run);audit_mode(e,ai_off)
+    e=js(p/"evidence.json");b.require_session(e,source,run);audit_mode(e,ai_off,owner_off=owner_off)
     cold_slot=None
     if (root/"cold_slot.txt").exists():
         cold_slot=(root/"cold_slot.txt").read_text().strip()
@@ -223,6 +223,13 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False,ci_fixture=False
         sup=js(root/"supervisor.json");need(sup["process_exit"]==0 and sup["cleanup"]["clean"] and not sup["cleanup"]["remaining"],"OWNER_SUPERVISOR")
     elif ai_off:
         need(e["first_error"] is None,"E_OFF_NOT_GREEN")
+        if owner_off:
+            need(e["owner_acceptance"]=="OFF_REVIEW_REQUIRED" and e["test4_opened"] is False,"E_OWNER_OFF_NOT_CANDIDATE")
+            receipt=dict(line.split("=",1) for line in (root/"runner_receipt.txt").read_text().splitlines())
+            need(receipt["source_sha"]==source and receipt["run_id"]==str(run) and receipt["mode"]=="--off-test" and receipt["exit_code"]=="0","E_OWNER_OFF_RUNNER")
+            sup=js(root/"supervisor.json");clean=js(root/"archive_cleanup.json")
+            need(sup["process_exit"]==0 and sup["cleanup"]["clean"] and not sup["cleanup"]["remaining"] and clean["clean"] and not clean["remaining"],"E_OWNER_OFF_SUPERVISOR")
+            need(js(root/"installed_origin.json")["source_sha"]==source,"E_OWNER_OFF_INSTALLED_PIN")
     else:
         need(e["scope"]=="ACTUAL_E_SINGLE_WORLD_CI_C_PREDICTOR_DOUBLE" and e["verdict"]=="E_SINGLE_WORLD_CI_DOUBLE_L2_PASS" and e["first_error"] is None,"E_L2_NOT_GREEN")
     need(e["navigate_to_pose_goals_sent"]==3 and e["velocity_commands_published"]==0 and e["moving"]["nav_quiescent"],"GOAL_COUNT")
@@ -310,7 +317,7 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False,ci_fixture=False
     goals=[r for r in d_events if r["topic"]=="/collection/nav_goal"]
     need([x["body"]["leg"] for x in goals]==["TO_TABLE","TO_RETURN","TO_HOME"],"E_GOAL_ORDER")
     if ai_off:
-        model=no_ai_session(p,e,dds,d_events,js(p/"ui_events.json"),js(p/"ui_result.json"),load["request_id"])
+        model=no_ai_session(p,e,dds,d_events,js(p/"ui_events.json"),js(p/"ui_result.json"),load["request_id"],owner_off=owner_off)
         need(model==e["moving"]["mode_review"],"E_OFF_REVIEW_MISMATCH")
         need(not (root/"model_preflight.json").exists(),"E_OFF_PREFLIGHT_PRESENT")
     else:
@@ -350,17 +357,17 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False,ci_fixture=False
     need(e["launch_shutdown_policy"]==shutdown_policy and "--noninteractive" in e["launch_argv"]
          and child_review["pass"] and child_review==e["launch_child_review"]==js(p/"launch_child_review.json"),
          "E_INDEPENDENT_CHILD_EXIT")
-    return dict(verdict=OFF_QA if ai_off else "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS" if ci_fixture else "E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS" if fixture else "E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS" if owner else "E_INDEPENDENT_CI_DOUBLE_PHYSICAL_QA_PASS",source_sha=source,run_id=run,cold_slot=cold_slot,pose_path=pose_path,
+    return dict(verdict=OWNER_OFF_QA if owner_off else OFF_QA if ai_off else "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS" if ci_fixture else "E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS" if fixture else "E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS" if owner else "E_INDEPENDENT_CI_DOUBLE_PHYSICAL_QA_PASS",source_sha=source,run_id=run,cold_slot=cold_slot,pose_path=pose_path,
         geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,startup=startup,final_post_plan_stop=final_stop,recovery=recovery,amcl_sensor_model=sensor_expected,ci_runtime=ci_runtime,
-        model=model,shutdown=shutdown,child_exit=child_review,writer_exit=writer,owner_l3="REVIEW_REQUIRED" if owner else "NOT_RUN",actual_private_model_loaded=owner,synthetic_model_loaded=fixture or ci_fixture)
+        model=model,shutdown=shutdown,child_exit=child_review,writer_exit=writer,owner_l3="OFF_REVIEW_REQUIRED" if owner_off else "REVIEW_REQUIRED" if owner else "NOT_RUN",actual_private_model_loaded=owner,synthetic_model_loaded=fixture or ci_fixture)
 
 def main():
     p=argparse.ArgumentParser()
     for k in ("tar","sidecar","repo","out"):p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--source-sha",required=True);p.add_argument("--run-id",required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--owner",action="store_true");mode.add_argument("--fixture",action="store_true");mode.add_argument("--ci-fixture",action="store_true");mode.add_argument("--ai-off",action="store_true");a=p.parse_args()
+    p.add_argument("--source-sha",required=True);p.add_argument("--run-id",required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--owner",action="store_true");mode.add_argument("--fixture",action="store_true");mode.add_argument("--ci-fixture",action="store_true");mode.add_argument("--ai-off",action="store_true");mode.add_argument("--owner-off",action="store_true");a=p.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         root,manifest=intake(a.tar,a.sidecar,tmp)
-        result=review(root,a.repo,a.out,a.source_sha,a.run_id,owner=a.owner,fixture=a.fixture,ci_fixture=a.ci_fixture,ai_off=a.ai_off)|{"archive":manifest}
+        result=review(root,a.repo,a.out,a.source_sha,a.run_id,owner=a.owner,fixture=a.fixture,ci_fixture=a.ci_fixture,ai_off=a.ai_off or a.owner_off,owner_off=a.owner_off)|{"archive":manifest}
         b.save(a.out/"e_independent_qa.json",result)
         print(result["verdict"])
 if __name__=="__main__":main()

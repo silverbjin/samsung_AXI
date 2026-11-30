@@ -9,10 +9,10 @@
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
   "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
   "ARCH_G04": "PASS_ACTUAL_SYNTHETIC_ON_STRICT_B_RAW_SHADOW_COMMON_MODE",
-  "ARCH_G05": "EVIDENCE_AGGREGATION_AND_LEGACY_SMOKE_REQUESTED_OWNER_OFF_ENTRY_HOLD",
+  "ARCH_G05": "CORE_AGGREGATE_PASS_LEGACY_SMOKE_ACTIVE_OWNER_OFF_CANDIDATE",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "G05: aggregate original OFF and ON archives/QA source provenance; legacy 99 tracked input files unchanged from PR44, but latest broad legacy run cancelled and APT acquisition changed, so run targeted original no-goal smoke only. Owner release runner currently has no explicit OFF mode; implement separate owner-only OFF admission and strict QA before G05 release freeze. No Owner execution command or main merge yet. AMCL no-motion fallback not exercised in G04 actual GREEN; preserve prior actual RED and L1 transport proof.",
+  "next": "Inspect legacy-no-goal active Run46528999434 and new Owner OFF L0+historical strict B replay. Owner OFF explicit local-only admission, no C model/runtime, shared core, manual UI, independent Owner OFF verdict; actual Owner NOT_RUN. Existing CI and ON scopes retain defaults. WSL2 shadow admission remains CI-only pending impact decision and proof, no release command/main.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2127,6 +2127,22 @@
           "verified": true
         }
       ]
+    },
+    {
+      "source_sha": "c8391ab5a9ead2bba46dc17e0652c4792163cabc",
+      "run_id": 46528999434,
+      "job_id": 142237576230,
+      "status": "PASS",
+      "scope": "G05_CORE_EVIDENCE_AGGREGATE_ORIGINAL_TARS_AND_QA",
+      "artifacts": [
+        {
+          "id": 15431415331,
+          "digest": "0dbf64a33cf1e40ca34cb638f9d9b90059eed7492d178ce20b0852455487ab51",
+          "zip_verified": true,
+          "manifest_sha256": "d296aae4150d2f4e21134a60bbc1512c0a214f3f7017866a772e1878a8d14f2f"
+        }
+      ],
+      "legacy_identical_blobs": 99
     }
   ],
   "historical_config_diff": {
