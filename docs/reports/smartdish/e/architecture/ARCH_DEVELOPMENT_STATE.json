@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_03_DBG01_LOSSLESS_AND_RESOURCE_PROBE_CI_PENDING",
+  "ARCH_G02": "G02_05_03_DBG01_FOCUSED_GREEN_ACTUAL_COMPARISON_REQUESTED",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Verify runs 46377645573 / 46377645537 / 46377645538 on optimization pin and resource-probe focused CI. Then one actual nominal comparison with read-only resource evidence, unchanged thresholds and strict QA.",
+  "next": "Inspect targeted actual nominal comparison result with read-only resource telemetry; independent B, observation and safety QA. No safety authority switch, no G03 until G02 complete.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -294,6 +294,74 @@
       "shadow_rows": 7011,
       "recorder_drop": 0,
       "safety_equivalence": "PARTIAL_ACTUAL_ODOM_FAULT_AGREEMENT_NOT_COMPLETE"
+    },
+    {
+      "source_sha": "7907596c56375ce4db699def22e3d61640e1f144",
+      "run_id": 46377645573,
+      "status": "PASS",
+      "l0": "2_OPTIMIZATION_7_RECORDER_8_SAFETY",
+      "actual_red_review": "ACTUAL_ODOM_FAULT_AGREEMENT_AND_EXISTING_CANCEL_PROVEN",
+      "nominal_mission": "FAIL",
+      "lossless_replay": "PASS",
+      "artifact": {
+        "id": 15357485579,
+        "digest": "a760115e479b47c0f3e7756b642a0cd6f92496cbabeeed4cac85d69d89681023"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "7907596c56375ce4db699def22e3d61640e1f144",
+      "run_id": 46377645537,
+      "status": "PASS",
+      "artifacts": [
+        {
+          "id": 15357360905,
+          "digest": "ec6d74ce80617ad7c7459d30699ca10eab0e4514e85d64fcc333fabc0676bf38"
+        },
+        {
+          "id": 15356824232,
+          "digest": "1f4797c6332af6634d2aeaf360b3f8458fed0851205b897f07915e4ab8e261b3"
+        }
+      ],
+      "archive_verified": true
+    },
+    {
+      "source_sha": "7907596c56375ce4db699def22e3d61640e1f144",
+      "run_id": 46377645538,
+      "status": "PASS",
+      "l1": "15_DDS_CASES",
+      "artifact": {
+        "id": 15357017706,
+        "digest": "a5892d36b60f210b1105eaae3c36d84031d7743c0d5f64dbcb9bbbd52d384d8d"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "f655fcddafdf734f36938af6c91949e041dcaab2",
+      "run_id": 46377796020,
+      "status": "PASS",
+      "l0": "3_RESOURCE_PLUS_IPC_REVIEW_RECORDER",
+      "artifact": {
+        "id": 15357520819,
+        "digest": "438feb8bfcd919c4c854685e10d1005fbc8ac5d374f8ac6a5f68f50b485d66c9"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "f655fcddafdf734f36938af6c91949e041dcaab2",
+      "run_id": 46377796008,
+      "status": "PASS",
+      "artifacts": [
+        {
+          "id": 15357211538,
+          "digest": "e03dde3bbb7dc6a93ff6614061383431f96620349b066b586250a70a2935c189"
+        },
+        {
+          "id": 15356978135,
+          "digest": "10b9730707a106f6f1191b52eeb68e676bd9637a959ffdace74472e20b649963"
+        }
+      ],
+      "archive_verified": true
     }
   ],
   "historical_config_diff": {

@@ -1,7 +1,10 @@
 {
-  "purpose": "G02-05 actual nominal accepted-to-stop independent Safety Shadow comparison",
-  "focused_source": "ab861a9d4b7b72c08aac7997962e3e791abdd8d3",
-  "focused_run": 46374731147,
+  "purpose": "G02-05-03 DBG01 actual nominal comparison after verified lossless work reduction",
+  "previous_red_run": 46375197222,
+  "focused_source": "7907596c56375ce4db699def22e3d61640e1f144",
+  "focused_run": 46377645573,
+  "resource_source": "f655fcddafdf734f36938af6c91949e041dcaab2",
+  "resource_run": 46377796020,
   "scope": "G02_ONLY_NOT_G04",
   "existing_live_guard": "UNCHANGED",
   "motion_authorization": "NONE",
