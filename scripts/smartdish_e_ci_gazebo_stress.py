@@ -2,8 +2,10 @@
 """DBG38 CI-only actual Gazebo stress. No sensor publishers or modified product safety limits."""
 import hashlib,json,math,os,subprocess,sys,tarfile,time
 from pathlib import Path
+from smartdish_e_ci_worker_group import WorkerGroup
 
 PROFILES=("recover","block")
+EXEC_PROFILES=("baseline",*PROFILES)
 def need(ok,code):
     if not ok:raise RuntimeError(code)
 def save(p,d):p.write_text(json.dumps(d,indent=2,allow_nan=False)+"\n")
@@ -13,7 +15,7 @@ def scope():
          and Path("/.dockerenv").is_file() and not os.environ.get("WSL_DISTRO_NAME")
          and os.environ.get("GITHUB_WORKSPACE")=="/work"
          and os.environ.get("GZ_PARTITION","").startswith("smartdish_a04_e_")
-         and os.environ.get("SMARTDISH_E_STRESS_PROFILE") in PROFILES
+         and os.environ.get("SMARTDISH_E_STRESS_PROFILE") in EXEC_PROFILES
          and os.environ.get("SMARTDISH_E_SESSION_TOKEN","").startswith("smartdish-e-")
          and len(os.environ.get("GITHUB_SHA",""))==40,"E_STRESS_SCOPE")
 
@@ -30,13 +32,21 @@ def load(root):
 def clock(root):
     import rclpy
     from rosgraph_msgs.msg import Clock
+    from nav_msgs.msg import Odometry
+    from sensor_msgs.msg import LaserScan
     from rclpy.qos import qos_profile_sensor_data
     rclpy.init();node=rclpy.create_node("e_ci_stress_clock_witness")
-    with (root/"clock.jsonl").open("x",buffering=1) as f:
+    with (root/"clock.jsonl").open("x",buffering=65536) as f, (root/"sensor_dds.jsonl").open("x",buffering=65536) as sensor:
         def cb(m):
             f.write(json.dumps(dict(steady_s=time.monotonic(),sim_ns=m.clock.sec*1000000000+m.clock.nanosec,
                                    publishers=node.count_publishers("/clock")))+"\n")
         sub=node.create_subscription(Clock,"/clock",cb,qos_profile_sensor_data)
+        def receive(kind,m):
+            at=time.monotonic_ns()
+            h=m.header.stamp
+            sensor.write(json.dumps(dict(topic=kind,steady_ns=at,sim_ns=h.sec*1000000000+h.nanosec),separators=(",",":"))+"\n")
+        odom=node.create_subscription(Odometry,"/odom",lambda m:receive("odom",m),qos_profile_sensor_data)
+        scan=node.create_subscription(LaserScan,"/scan",lambda m:receive("scan",m),qos_profile_sensor_data)
         start=time.monotonic()
         try:
             while not (root/"stop").exists() and time.monotonic()-start<940:rclpy.spin_once(node,timeout_sec=.1)
@@ -52,12 +62,18 @@ def run():
     profile=os.environ["SMARTDISH_E_STRESS_PROFILE"]
     out=Path(sys.argv[sys.argv.index("--out")+1])
     root=out.parent/"stress";root.mkdir(parents=True,exist_ok=False)
-    children={};delays=[];gate_calls=0
+    group=WorkerGroup(root);children=group.children;delays=[];gate_calls=0
     def child(kind):
-        log=(root/(kind+".log")).open("x")
-        try:children[kind]=subprocess.Popen([sys.executable,__file__,"--worker",kind,str(root)],stdout=log,stderr=subprocess.STDOUT)
-        finally:log.close()
+        return group.start(kind,[sys.executable,__file__,"--worker",kind,str(root)])
+    import smartdish_e_product_launch_shutdown as launch
     original=gate.capture_final_stop
+    original_stop=launch.stop_launch
+    def stop_launch(proc,launch_log,receipt,**kw):
+        # No process is excluded from exact-token audit. Join auxiliary readers/load
+        # BEFORE the existing launch writer audit snapshots all owned processes.
+        try:group.stop("BEFORE_LAUNCH_SHUTDOWN")
+        finally:result=original_stop(proc,launch_log,receipt,**kw)
+        return result
     def sleep(seconds):
         begin=time.monotonic();time.sleep(seconds);end=time.monotonic()
         delays.append(dict(start_s=begin,end_s=end,requested_s=seconds))
@@ -65,6 +81,7 @@ def run():
     def wrapped(phys,guard,receipt,raw,**kw):
         nonlocal gate_calls
         gate_calls+=1;need(gate_calls==1,"E_STRESS_DUPLICATE_GATE")
+        if profile=="baseline":return original(phys,guard,receipt,raw,**kw)
         child("load")
         until=time.monotonic()+2.
         while time.monotonic()<until and not (root/"load.jsonl").exists():time.sleep(.01)
@@ -74,18 +91,15 @@ def run():
             if profile=="block":sleep(.45)
             guard()
         return original(phys,delayed_guard,receipt,raw,**kw)
-    child("clock");gate.capture_final_stop=wrapped
+    child("clock");gate.capture_final_stop=wrapped;launch.stop_launch=stop_launch
     try:main()
     finally:
-        gate.capture_final_stop=original
-        (root/"stop").touch();exits={}
-        for kind,p in children.items():
-            try:exits[kind]=p.wait(timeout=5)
-            except subprocess.TimeoutExpired:p.kill();exits[kind]=p.wait()
+        gate.capture_final_stop=original;launch.stop_launch=original_stop
+        joined=group.stop("FINALLY")
         save(root/"receipt.json",dict(profile=profile,source_sha=os.environ["GITHUB_SHA"],
              run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],
-             gate_calls=gate_calls,children=exits))
-        need(all(v==0 for v in exits.values()),"E_STRESS_CHILD_EXIT")
+             gate_calls=gate_calls,children=joined["children"],worker_join=joined))
+        need(not joined["forced"] and all(v==0 for v in joined["children"].values()),"E_STRESS_CHILD_EXIT")
 
 def review(tar_path,sidecar,profile,source,run_id,attempt):
     need(profile in PROFILES,"E_STRESS_PROFILE")
@@ -105,6 +119,10 @@ def review(tar_path,sidecar,profile,source,run_id,attempt):
         g=js("session/final_post_plan_odom.json");d=g["receipt"];delay=js("stress/delays.json")
         need(r["profile"]==profile and r["source_sha"]==source==e["source_sha"]==g["source_sha"] and str(r["run_id"])==str(run_id)==str(e["run_id"])==str(g["run_id"]) and str(r["attempt"])==str(attempt),"E_STRESS_ID")
         need(r["gate_calls"]==1 and r["children"]=={"clock":0,"load":0},"E_STRESS_WORKERS")
+        join=r["worker_join"];writer=e["launch_writer_shutdown"]
+        need(join["boundary"]=="BEFORE_LAUNCH_SHUTDOWN" and join["children"]==r["children"] and not join["forced"] and join["started_s"]<=join["ended_s"]<=writer["started_s"] and not set(join["pids"].values()) & {x["pid"] for x in writer["initial_processes"]},"E_STRESS_WORKER_JOIN")
+        sensor=rows(read("stress/sensor_dds.jsonl"))
+        need({x["topic"] for x in sensor}=={"odom","scan"} and all(b["steady_ns"]>=a["steady_ns"] for a,b in zip(sensor,sensor[1:])),"E_STRESS_INDEPENDENT_DDS")
         need(delay and all(x["end_s"]-x["start_s"]>=x["requested_s"] for x in delay),"E_STRESS_DELAY")
         need(sup["reason"] is None and sup["cleanup"]["clean"] and not sup["cleanup"]["remaining"] and not sup["cleanup"]["forced_pids"],"E_STRESS_SUPERVISOR")
         need(len(e["lifecycle_shutdown"])==3 and all(v=="ACK" for v in e["lifecycle_shutdown"].values()),"E_STRESS_LIFECYCLE")

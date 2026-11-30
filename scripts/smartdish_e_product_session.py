@@ -2,7 +2,7 @@
 CI-only predictor double, D real FSM/Tk UI. No real checkpoint in CI; not Owner runner.
 """
 import argparse,faulthandler,hashlib,json,math,os,signal,subprocess,sys,threading,time
-from collections import OrderedDict
+from collections import OrderedDict,deque
 from pathlib import Path
 from smartdish_a04_clearance import save,sha,require
 from smartdish_a04_motion import gate_paths,Witness # optional E diagnostic close regression reviewed
@@ -150,6 +150,15 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     amcl_update=node.create_client(Empty,"/request_nomotion_update")
     update={"future":None,"last_request":-1.,"last_response":None,"error":None}
     diagnostic={"last":-1.}
+    loop_timing=deque(maxlen=256)
+    loop_current={}
+    def timed(stage,call):
+        start=time.monotonic_ns();cpu=time.thread_time_ns()
+        loop_current.update(stage=stage,start_ns=start)
+        try:return call()
+        finally:
+            loop_timing.append(dict(stage=stage,start_ns=start,end_ns=time.monotonic_ns(),thread_cpu_ns=time.thread_time_ns()-cpu))
+            loop_current.clear()
     steady_clock=Clock(clock_type=ClockType.STEADY_TIME)
     def report_ready(now):
         if runtime is None or now-diagnostic["last"]<.5:return
@@ -202,7 +211,8 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             first_fault(out,reason,dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"],accepted=m["accepted"],legs=m["legs"],
                 graph=g,graph_ok=graph_ok(g),scan_age_s=scan_age,odom_age_s=odom_age,scan_limit_s=.8,odom_limit_s=.3,
                 sensor_receive_times=dict(state["times"]),runtime_scan_at=runtime.scan_at,runtime_odom_at=runtime.odom_at,
-                clock_ns=clock[-1] if clock else None,phase=witness.phase if witness is not None else None))
+                clock_ns=clock[-1] if clock else None,phase=witness.phase if witness is not None else None,
+                recent_executor_timing=list(loop_timing),current_executor_stage=dict(loop_current)))
             raise RuntimeError(reason)
     try:
         phase("D_NODE_BEGIN")
@@ -321,10 +331,10 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         while time.monotonic()<deadline:
             require(all(w.error is None for w in workers),"E_CHILD_EXECUTOR_ERROR:"+str([w.error for w in workers]))
             if c_proc is not None:require(c_proc.poll() is None,"E_OWNER_C_EXIT_DURING_MISSION")
-            runtime.step()
+            timed("runtime_step",runtime.step)
             if witness.active:
-                motion_gate("E_MOVING_SENSOR_OR_GRAPH")
-                witness.sample()
+                timed("motion_gate",lambda:motion_gate("E_MOVING_SENSOR_OR_GRAPH"))
+                timed("witness_sample",witness.sample)
             if ui.poll() is not None:
                 require(ui.returncode==0,"E_UI_EXIT:"+str(ui.returncode));break
         else:raise RuntimeError("E_PRODUCT_SESSION_TIMEOUT")
@@ -432,6 +442,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         if trace:trace.close()
         node.destroy_timer(refresh_timer)
         save(out/"moving_progress.json",m)
+        save(out/"executor_timing_tail.json",dict(scope="E_MAIN_THREAD_WALL_AND_CPU_NOT_DDS_SEND",rows=list(loop_timing),current=dict(loop_current)))
         require(c_clean,"E_OWNER_C_CLEAN_EXIT_FAILED")
 
 def main():

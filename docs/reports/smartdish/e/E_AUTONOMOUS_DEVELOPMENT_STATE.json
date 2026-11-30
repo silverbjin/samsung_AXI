@@ -4,134 +4,13 @@
   "branch": "integration/smartdish-product-recovery",
   "pr": 66,
   "current_dbg": 38,
-  "phase": "WAIT_FOR_CI_COMPLETION",
+  "phase": "DISCOVER_CI_RUNS",
   "last_successful_feature_sha": "7bea92f7edeed6395e18cc91ee55c0f093985711",
-  "current_feature_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65",
+  "current_feature_sha": null,
   "product_runtime_unchanged_from": "050b820f9a9dee19a90287ab47832de62858a711",
-  "latest_remote_head_at_audit": "17dab54e486d760d8db6faedc7cc6e1951825f65",
+  "latest_remote_head_at_audit": "d0d83ee4b852c9b0836d4419f8267208ba5c1360",
   "head_note": "This document-only ledger commit is distinct from the tested feature/harness SHA; resolve live ref on resume.",
-  "required_ci": [
-    {
-      "name": "SmartDish D AI ON contract-only L0 L1 (NO_GOAL, no model)",
-      "run_id": 46332010080,
-      "run_attempt": 1,
-      "head_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65",
-      "status": "in_progress",
-      "conclusion": null,
-      "artifact_ids": [],
-      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332010080:1:38"
-    },
-    {
-      "name": "SmartDish A Navigation Adapter L0 and L1",
-      "run_id": 46332010102,
-      "run_attempt": 1,
-      "head_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65",
-      "status": "in_progress",
-      "conclusion": null,
-      "artifact_ids": [],
-      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332010102:1:38"
-    },
-    {
-      "name": "SmartDish C17 product-model admission / AI OFF regression (L0)",
-      "run_id": 46332010215,
-      "run_attempt": 1,
-      "head_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65",
-      "status": "in_progress",
-      "conclusion": null,
-      "artifact_ids": [],
-      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332010215:1:38"
-    },
-    {
-      "name": "SmartDish C / contract-only L0",
-      "run_id": 46332010259,
-      "run_attempt": 1,
-      "head_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65",
-      "status": "in_progress",
-      "conclusion": null,
-      "artifact_ids": [],
-      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332010259:1:38"
-    },
-    {
-      "name": "SmartDish D service contract and ROS package smoke (no real Gazebo)",
-      "run_id": 46332010105,
-      "run_attempt": 1,
-      "head_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65",
-      "status": "queued",
-      "conclusion": null,
-      "artifact_ids": [],
-      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332010105:1:38"
-    },
-    {
-      "name": "SmartDish B dataset contract CI",
-      "run_id": 46332010147,
-      "run_attempt": 1,
-      "head_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65",
-      "status": "completed",
-      "conclusion": "success",
-      "artifact_ids": [],
-      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332010147:1:38"
-    },
-    {
-      "name": "Restaurant Robot MVP CI",
-      "run_id": 46332010090,
-      "run_attempt": 1,
-      "head_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65",
-      "status": "in_progress",
-      "conclusion": null,
-      "artifact_ids": [],
-      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332010090:1:38"
-    },
-    {
-      "name": "SmartDish E Owner v1 AI integration (model-free CI, NO_NAV2)",
-      "run_id": 46332010076,
-      "run_attempt": 1,
-      "head_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65",
-      "status": "in_progress",
-      "conclusion": null,
-      "artifact_ids": [],
-      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332010076:1:38"
-    },
-    {
-      "name": "SmartDish E A+D integration contract (NO_GAZEBO)",
-      "run_id": 46332010287,
-      "run_attempt": 1,
-      "head_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65",
-      "status": "queued",
-      "conclusion": null,
-      "artifact_ids": [],
-      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332010287:1:38"
-    },
-    {
-      "name": "SmartDish E product recovery L0",
-      "run_id": 46332010121,
-      "run_attempt": 1,
-      "head_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65",
-      "status": "completed",
-      "conclusion": "success",
-      "artifact_ids": [],
-      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332010121:1:38"
-    },
-    {
-      "name": "SmartDish E actual single-world product CI double",
-      "run_id": 46332005605,
-      "run_attempt": 1,
-      "head_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65",
-      "status": "in_progress",
-      "conclusion": null,
-      "artifact_ids": [],
-      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332005605:1:38"
-    },
-    {
-      "name": "SmartDish E actual Gazebo stress DBG38",
-      "run_id": 46332005715,
-      "run_attempt": 1,
-      "head_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65",
-      "status": "in_progress",
-      "conclusion": null,
-      "artifact_ids": [],
-      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332005715:1:38"
-    }
-  ],
+  "required_ci": [],
   "processed_events": [
     {
       "event_key": "silverbjin/samsung_AXI:050b820f9a9dee19a90287ab47832de62858a711:46319616702:1:37",
@@ -146,17 +25,35 @@
       "artifact_id": 15336805379,
       "artifact_integrity": "ZIP SHA256 d965a7e2a81f3408507306c359e86a6ae5db14ec61bee1944ce08f63be827430; exact 165/165 internal hashes; independent raw 6 recovery+7 fail-closed; child exits zero",
       "scope": "isolated actual Jazzy DDS fixture; not physical Gazebo, network packet shaping, or actual /clock discontinuity"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332005715:1:38",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15338851174,
+        15339075855
+      ],
+      "first_fault": "E_MOVING_SENSOR_OR_GRAPH; E_STRESS_SHUTDOWN"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332005605:1:38",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15338149176
+      ],
+      "first_fault": "E_MOVING_SENSOR_OR_GRAPH"
     }
   ],
-  "first_failure_code": null,
-  "root_cause": null,
-  "debug_cycle": 0,
-  "patch": "CI-only optional stress harness: original final-stop gate, .55s recovery or .45s persistent guard delay; real CPU/IO and read-only clock witness; exact artifact independent review; default cold path unchanged.",
-  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_38_ACTUAL_GAZEBO_STRESS_EDU_KO.md",
-  "next_action": "Observe DBG38 actual stress 46332005715 and cold baseline 46332005605 and triggered regressions. Review first fault or independent artifact; no PASS until observed load, low RTF, actual recovery and blocked shutdown. Packet-level DDS and actual clock epoch remain open scope. Then DBG39.",
+  "first_failure_code": "E_MOVING_SENSOR_OR_GRAPH / E_STRESS_SHUTDOWN",
+  "root_cause": "Odom callback age exceeded .3s on recover and baseline; exact causal source unresolved. Stress worker lifetime extends past launch writer audit, confirmed two residual sibling processes. R2 joins them before unchanged audit; adds independent DDS and bounded main-thread timing diagnostics.",
+  "debug_cycle": 1,
+  "patch": "Join stress worker group before launch writer audit, verify exits; read-only Odom/Scan/Clock witness for baseline and stress; main thread timing tail. No safety limit change.",
+  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_38_R2_ODOM_FRESHNESS_AND_WORKER_LIFETIME_EDU_KO.md",
+  "next_action": "Resolve R2 function commit SHA from current HEAD; discover stress/baseline/L0/regressions; analyze first fault and independently hash artifacts. No post-commit doc-only push while CI in progress.",
   "user_intervention_required": false,
   "execution_limit": "No connected persistent host; no verified CI completion event-to-agent binding. Chat API checks only; no 1h automation.",
   "release_status": "HOLD",
-  "last_updated_at": "2026-11-30T00:58:26Z",
-  "last_updated_at_note": "GitHub run updated_at observed during this audit; not a scheduler trigger."
+  "last_updated_at": "2026-11-30T01:40:00Z",
+  "last_updated_at_note": "Audit timestamp rounded to minute; read actual run metadata.",
+  "previous_feature_sha": "17dab54e486d760d8db6faedc7cc6e1951825f65"
 }

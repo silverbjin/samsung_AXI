@@ -4,6 +4,10 @@ on:
     branches: [integration/smartdish-product-recovery]
     paths:
       - 'scripts/smartdish_e_ci_gazebo_stress.py'
+      - 'scripts/smartdish_e_ci_worker_group.py'
+      - 'scripts/smartdish_e_product_session.py'
+      - 'scripts/smartdish_e_ci_cold_run.sh'
+      - 'scripts/smartdish_e_ci_runtime.sh'
       - '.github/workflows/smartdish-e-product-gazebo-stress.yml'
   workflow_dispatch:
 permissions:
