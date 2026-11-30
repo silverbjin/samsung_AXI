@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_04_ACTUAL_CHILD_DDS_PASS_ADDITIVE_CI_CONTROL_FOCUSED_PENDING",
+  "ARCH_G02": "G02_05_04_ADDITIVE_NEGATIVE_REVIEW_IMPLEMENTED_FOCUSED_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Verify additive CI-only online gate L0, existing health and real DDS regressions. Prepare strict negative-only archive reviewer; then one actual Gazebo child-loss exact UUID cancellation. Existing guards remain enabled.",
+  "next": "Check online health L0/DDS regressions and negative reviewer L0. Then request one actual isolated Gazebo child-loss mission on marker; strict independent negative-only receipt required.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",

@@ -104,7 +104,7 @@ class SessionShadow:
         if d["fault"] is not None:return d
         if (self.online.injection is None and active is not None and active.uuid is not None
             and active.terminal is None and active.request["leg"]=="TO_TABLE"
-            and d["status"]=="FRESH_SHADOW_ONLY" and displacement>.25):
+            and d["status"]=="FRESH_SHADOW_ONLY" and displacement>.35):
             p=self.children["tf"][0]
             if p.poll() is not None:
                 self.online.gate.fail("ARCH_HEALTH_CHILD_EXIT_BEFORE_INJECTION",time.monotonic_ns())
