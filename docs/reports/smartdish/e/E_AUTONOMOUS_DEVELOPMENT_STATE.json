@@ -3,13 +3,13 @@
   "repository": "silverbjin/samsung_AXI",
   "branch": "integration/smartdish-product-recovery",
   "pr": 66,
-  "current_dbg": 40,
-  "phase": "TARGETED_ACTUAL_SYNTHETIC_L2_PENDING",
+  "current_dbg": 43,
+  "phase": "SUPPORT_EVIDENCE_CONTRACT_OFFLINE_REPLAY_PENDING",
   "last_successful_feature_sha": "e2afd5200e4addf3517e349394570dfd2964b2c3",
-  "current_feature_sha": "e2afd5200e4addf3517e349394570dfd2964b2c3",
+  "current_feature_sha": "d2ec6f8b89f7bc423724bec13de9b3aa6a536cea",
   "product_runtime_unchanged_from": "050b820f9a9dee19a90287ab47832de62858a711",
-  "latest_remote_head_at_audit": "ae2f5a82b16262b664f736b55a94f0258bc056dc",
-  "head_note": "Test/workflow/report only HEAD differs from physical feature PIN e2afd52; check exact diff.",
+  "latest_remote_head_at_audit": "d2ec6f8b89f7bc423724bec13de9b3aa6a536cea",
+  "head_note": "Physical session PIN d2ec6f8 passed actual synthetic L2 and 2/3 independent ordinary QA. New HEAD is product-only postmission evidence validator correction + offline tests/reports; no physical change.",
   "required_ci": [],
   "processed_events": [
     {
@@ -139,14 +139,36 @@
       "event_key": "silverbjin/samsung_AXI:ae2f5a82b16262b664f736b55a94f0258bc056dc:46347401085:1:42",
       "conclusion": "success",
       "scope": "24+144=168 tests PASS, new private/synthetic archive mode negative tests and early failure"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:d2ec6f8b89f7bc423724bec13de9b3aa6a536cea:46348091315:1:40",
+      "conclusion": "success",
+      "artifact_ids": [
+        15345378653,
+        15344814347
+      ],
+      "scope": "actual Gazebo actual synthetic CPU and independent physical QA PASS",
+      "artifact_integrity": "119/119 inner + ZIP/TAR, 3 UUIDs, real inference, no private"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:d2ec6f8b89f7bc423724bec13de9b3aa6a536cea:46348091290:1:43",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15345578150,
+        15345797937,
+        15346395100,
+        15345234886,
+        15346176874
+      ],
+      "scope": "actual 3/3, independent 2/3; slot3 POSITIVE_SUPPORT, 7 missing loaded tray pairs of 67262, 360/360 inner hashes"
     }
   ],
-  "first_failure_code": "DBG38_STRESS_RECOVER_E_MOVING_SENSOR_OR_GRAPH",
-  "root_cause": "CI stress resource pressure correlation; not established as product defect. WSL2 clock issue separate, record only.",
+  "first_failure_code": "DBG43_COLD3_POSITIVE_SUPPORT",
+  "root_cause": "A per-phase any positive support vs B every physics step support; actual seven isolated missing tray pair observations. Physical cause unproven.",
   "debug_cycle": 4,
   "patch": "R4 guarded read-only scene retry within unchanged deadline; CI-only llvmpipe two threads, passive resource witness.; corrected resource JSONL serializer and added round-trip L0",
-  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_40_ACTUAL_SYNTHETIC_L2_EDU_KO.md",
-  "next_action": "Review targeted actual synthetic Gazebo L2 run and independent QA, normal regression because shared code changed; no automatic stress timing retries. If environment-only fail, record and do not loop; fix reproducible product defects only. Then DBG43 review and Owner candidate.",
+  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_43_SUPPORT_CONTRACT_RED_GREEN_EDU_KO.md",
+  "next_action": "Read targeted offline support replay outcome. Preserve B gate and original RED; no whole-matrix rerun, environment changes or private model release. Assess physical evidence and explicit product acceptance boundary.",
   "user_intervention_required": false,
   "execution_limit": "No connected persistent host; no verified CI completion event-to-agent binding. Chat API checks only; no 1h automation.",
   "release_status": "HOLD",
@@ -165,9 +187,9 @@
     "37": "PASS_ISOLATED_ACTUAL_DDS",
     "38": "ORDINARY_L2_PASS_STRESS_RECOVER_FAIL_DEFERRED",
     "39": "CI_INSTALLED_PARITY_PASS_OWNER_PENDING",
-    "40": "ACTUAL_CPU_SYNTHETIC_DDS_L1_PASS_PHYSICAL_L2_PENDING",
+    "40": "ACTUAL_CI_SYNTHETIC_L2_AND_INDEPENDENT_QA_PASS_OWNER_PENDING",
     "41": "CI_GUI_3_OF_3_AND_63_CHILD_AUDITS_PASS_OWNER_GUI_PENDING",
     "42": "ARCHIVE_MODE_JOIN_L0_PASS_OWNER_PENDING",
-    "43": "HOLD"
+    "43": "HOLD_ORDINARY_COLD3_SUPPORT_QA_RED"
   }
 }

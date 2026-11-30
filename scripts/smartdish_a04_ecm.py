@@ -53,8 +53,28 @@ def verify_ticks(tick_path,pair_path,legs,geom,categorize,mission_mode="both"):
     for leg in legs:
         if leg.get('status')!='SUCCEEDED':continue
         phases.append(dict(phase=leg['mission']+'_'+leg['leg'],start=int(leg['start_sim_ns']),end=int(leg['end_sim_ns']),ids=leg['loaded_entity_ids'] or [],samples=0,first=None,last=None,previous_iteration=None,max_gap_ns=0,minimum_clearance_m=None,max_center_m=0.,max_z_error_m=0.,max_tilt_rad=0.,minimum_mast_clearance_m=None,positive_support_steps=0,positive_tray_steps=0,unexpected_pairs=[],errors=[]))
+    # Product E must not advertise a positive physics candidate when the
+    # existing independent B per-step support gate would reject the same rows.
+    # Preserve historical A research modes and do not infer actual loss of
+    # contact from absence of an observed positive pair.
+    if mission_mode=="product":
+        for p in phases:
+            p["support_evidence"]={k:dict(missing_steps=0,first_missing_sim_ns=None,
+                last_missing_sim_ns=None,missing_sample_sim_ns=[],current_run_steps=0,max_consecutive_missing_steps=0)
+                for k in ("ground","tray")}
     def err(p,k):
         if k not in p['errors']:p['errors'].append(k)
+    def observe_support(p,key,required,observed,stamp):
+        if not required:return
+        s=p["support_evidence"][key]
+        if observed:s["current_run_steps"]=0;return
+        s["missing_steps"]+=1
+        if s["first_missing_sim_ns"] is None:s["first_missing_sim_ns"]=stamp
+        s["last_missing_sim_ns"]=stamp
+        if len(s["missing_sample_sim_ns"])<16:s["missing_sample_sim_ns"].append(stamp)
+        s["current_run_steps"]+=1
+        s["max_consecutive_missing_steps"]=max(s["max_consecutive_missing_steps"],s["current_run_steps"])
+        err(p,"GROUND_SUPPORT_STEP_UNPROVEN" if key=="ground" else "TRAY_SUPPORT_STEP_UNPROVEN")
     with open(tick_path) as f:
         reader=csv.reader(f,delimiter='\t');header=next(reader)
         expected=['sim_ns','iteration','dt_ns','contact_components','pair_count','pairs']+[n+'_'+k for n in NAMES for k in ('id','x','y','z','qx','qy','qz','qw')]
@@ -102,7 +122,12 @@ def verify_ticks(tick_path,pair_path,legs,geom,categorize,mission_mode="both"):
             if count<=0:err(p,'CONTACT_COMPONENTS_NOT_OBSERVED')
             p['positive_support_steps']+=int('GROUND_SUPPORT' in cats)
             p['positive_tray_steps']+=int('TRAY_DISH' in cats)
+            if mission_mode=="product":
+                observe_support(p,"ground",True,"GROUND_SUPPORT" in cats,stamp)
+                observe_support(p,"tray",bool(p["ids"]),"TRAY_DISH" in cats,stamp)
     for p in phases:
+        if mission_mode=="product":
+            for s in p["support_evidence"].values():s.pop("current_run_steps")
         if p['samples']<2 or p['first'] is None or p['first']-p['start']>2_000_000 or p['end']-p['last']>2_000_000:err(p,'ECM_WINDOW_NOT_COVERED')
         if not p['positive_support_steps']:err(p,'GROUND_SUPPORT_NOT_OBSERVED')
         if p['ids'] and not p['positive_tray_steps']:err(p,'TRAY_SUPPORT_NOT_OBSERVED')

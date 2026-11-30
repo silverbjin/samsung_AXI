@@ -1,0 +1,57 @@
+name: SmartDish E product support contract offline replay
+on:
+  push:
+    branches: [integration/smartdish-product-recovery]
+    paths:
+      - 'scripts/smartdish_a04_ecm.py'
+      - 'tests/test_smartdish_a04_ecm.py'
+      - 'scripts/smartdish_e_ci_support_replay.py'
+      - '.github/workflows/smartdish-e-product-support-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  support-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin original A verifier and run focused tests
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/e_support_replay
+          git rev-parse HEAD > generated/e_support_replay/source_sha.txt
+          git fetch --no-tags --depth=1 origin d2ec6f8b89f7bc423724bec13de9b3aa6a536cea
+          git show FETCH_HEAD:scripts/smartdish_a04_ecm.py > generated/e_support_replay/baseline_ecm.py
+          python -m pip install pytest numpy scipy pandas matplotlib Pillow PyYAML
+          python -m py_compile scripts/smartdish_a04_ecm.py scripts/smartdish_e_ci_support_replay.py
+          python -m pytest -q tests/test_smartdish_a04_ecm.py | tee generated/e_support_replay/pytest.log
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46348091290
+          name: e-product-session-46348091290-cold-3
+          path: received/red
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46348091315
+          name: e-product-synthetic-46348091315
+          path: received/green
+      - name: Replay exact RED and GREEN from original evidence
+        run: |
+          set -Eeuo pipefail
+          python scripts/smartdish_e_ci_support_replay.py --baseline generated/e_support_replay/baseline_ecm.py --red received/red --green received/green --out generated/e_support_replay | tee generated/e_support_replay/replay.log
+      - name: Preserve evidence even on RED
+        if: always()
+        run: |
+          mkdir -p generated/e_support_replay
+          cd generated/e_support_replay
+          find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-support-replay-${{ github.run_id }}
+          path: generated/e_support_replay/
+          if-no-files-found: error
