@@ -1,0 +1,69 @@
+name: SmartDish E ARCH shared runner and historical safety replay
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - '.github/workflows/smartdish-e-architecture-common-runner-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shared script and embedded Python syntax
+        run: |
+          bash -n scripts/smartdish_e_ci_synthetic_l2.sh
+          python -m py_compile scripts/smartdish_e_arch_safety_live_review.py
+          python - <<'PY'
+          from pathlib import Path
+          import ast
+          lines=Path("scripts/smartdish_e_ci_synthetic_l2.sh").read_text().splitlines()
+          blocks=[]
+          active=None
+          for line in lines:
+              if active is None and "<<'PY'" in line:active=[]
+              elif active is not None and line=="PY":blocks.append("\n".join(active));active=None
+              elif active is not None:active.append(line)
+          assert active is None and len(blocks)==2
+          for b in blocks:ast.parse(b)
+          print("COMMON_RUNNER_SYNTAX_PASS")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-safety-live-46380538535
+          run-id: '46380538535'
+          github-token: ${{ github.token }}
+          path: received
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-safety-live-qa-46380538535
+          run-id: '46380538535'
+          github-token: ${{ github.token }}
+          path: prior
+      - name: Replay actual nominal ON safety comparison with original B receipt
+        run: |
+          set -euo pipefail
+          mkdir -p review
+          printf '%s  %s\n' 00e3f67dad223acde1a12dc309950224b8a8ac4bb73d5c5ba8540b02e6f9cd27 received/a04-live.tar.gz | sha256sum -c -
+          printf '%s  %s\n' 2c0a7d5538ec4633601d0fa08ad912c75414420abe2cbeaa61ca470f629f1bd3 prior/e_independent_qa.json | sha256sum -c -
+          printf '%s  %s\n' dee9aa6f3c81b2528ca412091ab3e2910c808931dc44a6b4b9ab0cd8da88aad1 prior/arch_safety_live_review.json | sha256sum -c -
+          python -m pip install numpy scipy pandas matplotlib Pillow PyYAML
+          python scripts/smartdish_e_arch_safety_live_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --b-qa prior/e_independent_qa.json --out review/arch_safety_live_review.json --source-sha 66ef7a8ac476c2e5edad86d7403ec99f7432b95d --run-id 46380538535
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          old=json.loads(Path("prior/arch_safety_live_review.json").read_text())
+          new=json.loads(Path("review/arch_safety_live_review.json").read_text())
+          assert old==new
+          assert new["safety_equivalence"]=="NOT_PROVEN" and new["motion_authorization"]=="NONE"
+          print("HISTORICAL_NOMINAL_SAFETY_REPLAY_MATCH")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: common-runner-review-${{ github.run_id }}
+          path: review/

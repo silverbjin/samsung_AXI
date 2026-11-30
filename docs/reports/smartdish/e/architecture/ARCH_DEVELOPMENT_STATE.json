@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Await corrected OFF DDS Run46426852003. G03 common runner/workflow prepared but gate request not created. Validate L1 and mode-aware safety QA before G02 close; same existing authority, original dish isolated-negative RED retained.",
+  "next": "Check corrected OFF DDS Run46426852003 and new offline common runner syntax + historical nominal safety review. Original source/QA verified, no G03 request until required L1 and replay complete.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
