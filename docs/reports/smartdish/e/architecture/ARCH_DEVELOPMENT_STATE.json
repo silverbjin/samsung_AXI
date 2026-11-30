@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_04_ADDITIVE_DBG01_SINGLE_GRAPH_FOCUSED_GREEN_RETRY_REQUESTED",
+  "ARCH_G02": "G02_05_04_ACTUAL_CHILD_LOSS_ADDITIVE_CANCEL_PASS_PREACCEPT_AND_ACTUAL_PHYSICAL_HAZARDS_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect actual targeted retry 46385551217 and independent review; keep expected-negative and nominal status separate. No G03.",
+  "next": "G02-05-05 request-bound pre-accept observation readiness, actual UUID transition and late accepted cancel. Preserve accepted-bound child loss GREEN. Existing guard stays enabled; actual physical hazards and evidence-only failure isolation remain before G02-07/G03.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -715,8 +715,34 @@
       "source_sha": "f4945c094e022f9db5995ce48cccb3a9942915b6",
       "run_id": 46385551217,
       "job_id": 141734853140,
-      "status": "IN_PROGRESS",
-      "scope": "ACTUAL_GAZEBO_CHILD_LOSS_RETRY_AFTER_SINGLE_GRAPH"
+      "status": "PASS",
+      "scope": "ACTUAL_GAZEBO_OBSERVER_LOSS_ADDITIVE_CANCEL_ONLY",
+      "qa_job_id": 141737228645,
+      "nominal_mission": "FAIL_EXPECTED",
+      "independent_negative_qa": "ACTUAL_GAZEBO_ADDITIVE_OBSERVER_LOSS_CANCEL_PASS",
+      "artifacts": [
+        {
+          "id": 15360946556,
+          "digest": "4a7787bb33aa2394fc03c3d2a07e365f55f2fc72e5d4c27a238c44b0c0ec7d10"
+        },
+        {
+          "id": 15361251030,
+          "digest": "f736be19f4cd54cbffb2fddfa524820e055ef673aad213e38b8309e3dae49c5b"
+        }
+      ],
+      "tar_sha256": "9c8860c9ae966f8cc93584738f0d64c6535422d85484685620bf1d0170e58b41",
+      "internal_files": 126,
+      "archive_verified": true,
+      "goal_uuid": "df4af953535940cc8a33a9d887f1abca",
+      "displacement_m": 0.3500260535996951,
+      "expiry_age_ms": 301.398526,
+      "injection_to_fault_ms": 237.888985,
+      "fault_to_terminal_ms": 61.703209,
+      "raw_stop_dwell_s": 1.454490642,
+      "raw_stop_samples": 31,
+      "actual_terminal": "CANCELED",
+      "old_guard": "UNCHANGED",
+      "safety_equivalence": "NOT_PROVEN"
     }
   ],
   "historical_config_diff": {
