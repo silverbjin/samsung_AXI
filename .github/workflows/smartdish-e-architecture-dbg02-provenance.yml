@@ -1,0 +1,45 @@
+name: SmartDish E ARCH DBG02 sealed provenance audit
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'scripts/smartdish_e_arch_preaccept_review.py'
+      - '.github/workflows/smartdish-e-architecture-dbg02-provenance.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sealed-dbg02:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Setup existing offline reviewers
+        run: |
+          set -euo pipefail
+          mkdir -p provenance
+          git rev-parse HEAD > provenance/source_sha.txt
+          test "$(cat provenance/source_sha.txt)" = "$GITHUB_SHA"
+          python -m pip install numpy==1.26.4 scipy==1.12.0 pillow==10.2.0 pyyaml==6.0.2 pandas==2.2.3 matplotlib==3.9.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-safety-live-46380538535
+          run-id: 46380538535
+          github-token: ${{ github.token }}
+          path: original
+      - name: Original sealed GREEN evidence only
+        run: |
+          set -euo pipefail
+          args=(--tar original/a04-live.tar.gz --sidecar original/a04-live.tar.gz.sha256 --source-sha 66ef7a8ac476c2e5edad86d7403ec99f7432b95d --run-id 46380538535)
+          python scripts/smartdish_e_arch_request_origin_review.py "${args[@]}" --require-three --out provenance/request.json
+          python scripts/smartdish_e_arch_timing_review.py "${args[@]}" --out provenance/timing.json
+          python scripts/smartdish_e_arch_safety_recompute.py "${args[@]}" --out provenance/recompute.json
+          python scripts/smartdish_e_arch_preaccept_review.py "${args[@]}" --out provenance/preaccept.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-dbg02-provenance-${{ github.run_id }}
+          path: provenance/

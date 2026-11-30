@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect actual isolated Gazebo child loss negative run and independent exact UUID cancellation, stop, old guard and shutdown review. No nominal pass or authority switch; subsequent pre-accept and physical hazard tests pending.",
+  "next": "Inspect actual negative 46384414498; offline DBG02 sealed provenance audit only in parallel. Pre-accept motion coverage remains pending.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -627,6 +627,13 @@
         "digest": "0e6633880f386ab2f0d536e4109d2c14c6eeb29717fdafd1393e121196f590fc"
       },
       "archive_verified": true
+    },
+    {
+      "source_sha": "78975dccfc2fa3e5599922f55bb58a7964fa1d71",
+      "run_id": 46384414498,
+      "job_id": 141731041051,
+      "status": "IN_PROGRESS",
+      "scope": "ACTUAL_GAZEBO_CHILD_LOSS_ADDITIVE_CANCEL_ONLY"
     }
   ],
   "historical_config_diff": {
