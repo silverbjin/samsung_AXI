@@ -37,7 +37,9 @@ jobs:
         run: |
           set -eo pipefail
           mkdir -p arch-l1
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git rev-parse HEAD > arch-l1/source_sha.txt
+          test "$(cat arch-l1/source_sha.txt)" = "$GITHUB_SHA"
           source /opt/ros/jazzy/setup.bash
           export ROS_DOMAIN_ID=87
           python3 tests/smartdish_e_arch_shadow_dds.py arch-l1/dds 2>&1 | tee arch-l1/test.log

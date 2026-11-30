@@ -6,11 +6,30 @@
   "parent_pr": 66,
   "ARCH_G00": "PARTIAL_SOURCE_AUDIT",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "SHADOW_RECORDER_IMPLEMENTED_CI_PENDING",
+  "ARCH_G02": "SHADOW_L0_PASS_L1_INFRA_RED_FIX_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check actual shadow L0/L1 CI; direct raw/config audit; establish independent live safety equivalence before wiring observation into mission; then common product OFF"
+  "next": "Check actual shadow L0/L1 CI; direct raw/config audit; establish independent live safety equivalence before wiring observation into mission; then common product OFF",
+  "ci": [
+    {
+      "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
+      "run_id": 46362872331,
+      "l0": "PASS_5",
+      "l1": "FAIL_BEFORE_DDS",
+      "first_fault": "GIT_DUBIOUS_OWNERSHIP_EXIT_128",
+      "artifacts": [
+        {
+          "id": 15351381659,
+          "digest": "3bd9726ff70048a7823c20e6dd19a4d09dec6b6dd19902364391863b1fbab497"
+        },
+        {
+          "id": 15350264069,
+          "digest": "fcf8d9386456d416aced2281f0b3a0ba98f885d412c649cece55ce9f889a8fae"
+        }
+      ]
+    }
+  ]
 }
