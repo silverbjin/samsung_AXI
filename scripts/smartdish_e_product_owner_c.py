@@ -11,8 +11,11 @@ def sha(data):return hashlib.sha256(data).hexdigest()
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--out",type=Path,required=True);p.add_argument("--checkpoint",type=Path,required=True)
-    p.add_argument("--pin",required=True);p.add_argument("--run-id",required=True);a=p.parse_args()
-    require_owner(a.pin,a.run_id)
+    p.add_argument("--pin",required=True);p.add_argument("--run-id",required=True)
+    p.add_argument("--ci-fixture",action="store_true");a=p.parse_args()
+    from smartdish_e_product_owner_scope import require_ci_fixture,ci_fixture_receipt,CI_FIXTURE_SCOPE
+    if a.ci_fixture:require_ci_fixture(a.pin,a.run_id)
+    else:require_owner(a.pin,a.run_id)
     import rclpy
     from rclpy.parameter import Parameter
     from rclpy.executors import ExternalShutdownException
@@ -32,10 +35,10 @@ def main():
         module_hashes[name]=sha(actual.read_bytes())
     meta=dict(scope=MODEL_SCOPE,private_model_loaded=True,checkpoint_sha256=MODEL_SHA,
               model_version=MODEL_VERSION,test4_opened=False,general_product_approved=False)
-    fixture=fixture_mode()
+    fixture=a.ci_fixture or fixture_mode()
     version_expected=FIXTURE_VERSION if fixture else MODEL_VERSION
     digest=os.environ["SMARTDISH_E_FIXTURE_SHA"] if fixture else MODEL_SHA
-    if fixture:meta.update(scope=FIXTURE_SCOPE,private_model_loaded=False,synthetic_model_loaded=True,checkpoint_sha256=digest,model_version=FIXTURE_VERSION,model_performance_pass=False)
+    if fixture:meta.update(scope=CI_FIXTURE_SCOPE if a.ci_fixture else FIXTURE_SCOPE,private_model_loaded=False,synthetic_model_loaded=True,checkpoint_sha256=digest,model_version=FIXTURE_VERSION,model_performance_pass=False)
     class RealObservedC(ProductStabilityInferenceNode):
         def __init__(self):
             self.raw=OrderedDict();self.real=None
@@ -54,6 +57,7 @@ def main():
                     if not Path(module.__file__).resolve().is_relative_to(site) or module.__version__!=versions[module.__name__]:
                         raise RuntimeError("E_OWNER_C_RUNTIME_ORIGIN")
                 if torch.version.cuda is not None:raise RuntimeError("E_OWNER_C_CPU_REQUIRED")
+                if a.ci_fixture:torch.set_num_threads(2)
                 self.versions=versions
                 return self.predict,version
             super().__init__(parameter_overrides=[Parameter("owner_gazebo_integration",value=True),
@@ -61,7 +65,7 @@ def main():
             if self.core.predictor is None or self.core.model_version!=version_expected or self.real is None:
                 raise RuntimeError("E_OWNER_ACTUAL_MODEL_NOT_LOADED")
             receipt=meta|{"versions":self.versions,"bytes":a.checkpoint.stat().st_size,"installed_module_hashes":module_hashes}
-            if not (fixture_receipt(receipt,digest,loaded=True) if fixture else loaded_receipt(receipt)):raise RuntimeError("E_OWNER_C_LOADED_RECEIPT")
+            if not (ci_fixture_receipt(receipt,digest,loaded=True) if a.ci_fixture else fixture_receipt(receipt,digest,loaded=True) if fixture else loaded_receipt(receipt)):raise RuntimeError("E_OWNER_C_LOADED_RECEIPT")
             tmp=a.out/"owner_c_loaded.tmp";write_json(tmp,receipt)
             os.replace(tmp,a.out/"owner_c_loaded.json")
         def _image(self,msg):

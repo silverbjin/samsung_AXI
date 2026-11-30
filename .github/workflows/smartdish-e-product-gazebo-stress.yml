@@ -1,19 +1,7 @@
 name: SmartDish E actual Gazebo stress DBG38
 on:
-  push:
-    branches: [integration/smartdish-product-recovery]
-    paths:
-      - 'scripts/smartdish_e_ci_gazebo_stress.py'
-      - 'scripts/smartdish_e_ci_worker_group.py'
-      - 'scripts/smartdish_e_product_session.py'
-      - 'scripts/smartdish_a04_no_goal.py'
-      - 'scripts/smartdish_e_product_launch_shutdown.py'
-      - 'scripts/smartdish_e_product_shutdown_recovery.py'
-      - 'scripts/smartdish_e_ci_cold_run.sh'
-      - 'scripts/smartdish_e_ci_runtime.sh'
-      - 'src/smartdish_robot/smartdish_robot/product_gazebo_backend.py'
-      - 'src/smartdish_robot/smartdish_robot/product_transfer.py'
-      - '.github/workflows/smartdish-e-product-gazebo-stress.yml'
+  # Owner-approved separate robustness track. Keep manual gate and historical FAIL.
+  # E source changes no longer launch automatic timing-only stress repeats.
   workflow_dispatch:
 permissions:
   contents: read

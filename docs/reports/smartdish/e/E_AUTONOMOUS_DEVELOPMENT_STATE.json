@@ -3,12 +3,12 @@
   "repository": "silverbjin/samsung_AXI",
   "branch": "integration/smartdish-product-recovery",
   "pr": 66,
-  "current_dbg": 42,
-  "phase": "ARCHIVE_MODE_JOIN_L0_PENDING",
+  "current_dbg": 40,
+  "phase": "TARGETED_ACTUAL_SYNTHETIC_L2_PENDING",
   "last_successful_feature_sha": "e2afd5200e4addf3517e349394570dfd2964b2c3",
   "current_feature_sha": "e2afd5200e4addf3517e349394570dfd2964b2c3",
   "product_runtime_unchanged_from": "050b820f9a9dee19a90287ab47832de62858a711",
-  "latest_remote_head_at_audit": "657362b75e0b6e1baf0685fcf2aed7b4943f2b01",
+  "latest_remote_head_at_audit": "ae2f5a82b16262b664f736b55a94f0258bc056dc",
   "head_note": "Test/workflow/report only HEAD differs from physical feature PIN e2afd52; check exact diff.",
   "required_ci": [],
   "processed_events": [
@@ -134,14 +134,19 @@
       "artifact_id": 15344835868,
       "artifact_integrity": "ZIP 58fd127099e3a314b2473d084c79ca695a2cc64489fa9e1974691cc87d274768,16/16 index",
       "scope": "actual installed A/C/D 31 records, actual CPU synthetic ResNet18 DDS L1, exact RGB, 1 inference, C exit0; no Gazebo or Owner claim"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:ae2f5a82b16262b664f736b55a94f0258bc056dc:46347401085:1:42",
+      "conclusion": "success",
+      "scope": "24+144=168 tests PASS, new private/synthetic archive mode negative tests and early failure"
     }
   ],
   "first_failure_code": "DBG38_STRESS_RECOVER_E_MOVING_SENSOR_OR_GRAPH",
   "root_cause": "CI stress resource pressure correlation; not established as product defect. WSL2 clock issue separate, record only.",
   "debug_cycle": 4,
   "patch": "R4 guarded read-only scene retry within unchanged deadline; CI-only llvmpipe two threads, passive resource witness.; corrected resource JSONL serializer and added round-trip L0",
-  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_39_42_PARITY_TORCH_GUI_ARCHIVE_EDU_KO.md",
-  "next_action": "Process targeted archive L0. Then bounded new actual synthetic L2 boundary verification and final release review; preserve R4 unchanged physical evidence; WSL2 environment stability record only. No stress timing retry.",
+  "last_education_report": "docs/reports/smartdish/e/E_PROD_DBG_40_ACTUAL_SYNTHETIC_L2_EDU_KO.md",
+  "next_action": "Review targeted actual synthetic Gazebo L2 run and independent QA, normal regression because shared code changed; no automatic stress timing retries. If environment-only fail, record and do not loop; fix reproducible product defects only. Then DBG43 review and Owner candidate.",
   "user_intervention_required": false,
   "execution_limit": "No connected persistent host; no verified CI completion event-to-agent binding. Chat API checks only; no 1h automation.",
   "release_status": "HOLD",
@@ -162,7 +167,7 @@
     "39": "CI_INSTALLED_PARITY_PASS_OWNER_PENDING",
     "40": "ACTUAL_CPU_SYNTHETIC_DDS_L1_PASS_PHYSICAL_L2_PENDING",
     "41": "CI_GUI_3_OF_3_AND_63_CHILD_AUDITS_PASS_OWNER_GUI_PENDING",
-    "42": "MODE_JOIN_AND_FAILURE_ARCHIVE_L0_PENDING",
+    "42": "ARCHIVE_MODE_JOIN_L0_PASS_OWNER_PENDING",
     "43": "HOLD"
   }
 }

@@ -64,3 +64,29 @@ def fixture_receipt(d,sha=None,loaded=False):
             digest!=MODEL_SHA and (sha is None or digest==sha) and
             (not loaded or (d.get("versions")==C_VERSIONS and isinstance(d.get("bytes"),int) and d["bytes"]>0 and
                 set(d.get("installed_module_hashes",{}))=={"model_runtime","product_stability_inference_node","product_inference"})))
+
+
+# Explicit CI synthetic scope; no Owner impersonation.
+CI_FIXTURE_SCOPE="CI_ACTUAL_SYNTHETIC_MODEL_L2_ONLY"
+CI_FIXTURE_SESSION="ACTUAL_E_SINGLE_WORLD_CI_SYNTHETIC_MODEL"
+CI_FIXTURE_VERDICT="E_SINGLE_WORLD_CI_SYNTHETIC_L2_PASS"
+def check_ci_fixture_identity(env,kernel,container,pin,run_id):
+    if (env.get("CI")!="true" or env.get("GITHUB_ACTIONS")!="true" or
+        env.get("SMARTDISH_E_CI_SYNTHETIC_L2")!="1" or not container or
+        env.get("WSL_DISTRO_NAME") or "microsoft" in kernel.lower() or
+        env.get("SMARTDISH_E_OWNER_CONSENT") or env.get("SMARTDISH_E_MODEL_MODE") or
+        not env.get("GZ_PARTITION","").startswith("smartdish_a04_e_") or
+        not re.fullmatch("[0-9a-f]{40}",pin) or env.get("GITHUB_SHA")!=pin or
+        not re.fullmatch("[0-9]+",str(run_id)) or env.get("GITHUB_RUN_ID")!=str(run_id) or
+        not re.fullmatch("[0-9]+",env.get("ROS_DOMAIN_ID",""))):
+        raise RuntimeError("E_CI_SYNTHETIC_L2_SCOPE")
+def require_ci_fixture(pin,run_id):
+    check_ci_fixture_identity(os.environ,Path("/proc/sys/kernel/osrelease").read_text(),
+                              Path("/.dockerenv").is_file(),pin,run_id)
+    if Path(sys.executable).resolve()!=Path("/usr/bin/python3").resolve():
+        raise RuntimeError("E_CI_SYNTHETIC_ROS_PYTHON")
+    if (subprocess.check_output(["git","rev-parse","HEAD"],text=True,timeout=10).strip()!=pin or
+        subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],text=True,timeout=10).strip()):
+        raise RuntimeError("E_CI_SYNTHETIC_SOURCE_DRIFT")
+def ci_fixture_receipt(d,sha=None,loaded=False):
+    return d.get("scope")==CI_FIXTURE_SCOPE and fixture_receipt(d|{"scope":FIXTURE_SCOPE},sha,loaded)

@@ -91,15 +91,17 @@ def review_waits(trace_root,d_events,request_id):
         out.append(dict(operation=op,wait_s=(b-a)/1e9,request=ends[0]["body"],steady_ns=b,samples=len(rows)))
     return out
 
-def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spin,wait,*,owner=None):
+def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spin,wait,*,owner=None,ci_fixture=None):
+    from smartdish_e_product_owner_scope import require_owner,MODEL_VERSION,MODEL_SHA,MODEL_SCOPE,model_receipt,fixture_receipt,FIXTURE_SCOPE,FIXTURE_VERSION,CI_FIXTURE_SCOPE,require_ci_fixture,ci_fixture_receipt
+    require(not (owner is not None and ci_fixture is not None),"E_MODEL_SCOPE_CONFLICT")
     if owner is None:require_ci()
-    else:
-        from smartdish_e_product_owner_scope import require_owner,MODEL_VERSION,MODEL_SHA,MODEL_SCOPE,model_receipt,fixture_receipt,FIXTURE_SCOPE,FIXTURE_VERSION
-        require_owner(owner["pin"],owner["run_id"])
-    fixture=owner is not None and owner.get("fixture") is True
+    else:require_owner(owner["pin"],owner["run_id"])
+    if ci_fixture is not None:require_ci_fixture(e["source_sha"],str(e["run_id"]))
+    external=owner if owner is not None else ci_fixture
+    fixture=ci_fixture is not None or (owner is not None and owner.get("fixture") is True)
     if fixture:
         fixture_sha=os.environ["SMARTDISH_E_FIXTURE_SHA"]
-        valid_model=lambda d:fixture_receipt(d,fixture_sha)
+        valid_model=lambda d:(ci_fixture_receipt if ci_fixture is not None else fixture_receipt)(d,fixture_sha)
     elif owner is not None:valid_model=model_receipt
     if owner is None and os.environ.get("SMARTDISH_E_COLD_SLOT"):
         slot=os.environ["SMARTDISH_E_COLD_SLOT"];require(slot in ("1","2","3"),"E_BAD_COLD_SLOT");e["cold_slot"]=slot
@@ -123,10 +125,10 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     phys.odom_witness=trace.odom
     # Conservative +0.3s margin so independent first postterminal sample spans >=1s.
     phys.stop.dwell=1.3
-    m=e["moving"]={"legs":[],"accepted":[],"transfers":[],"nav_quiescent":False,"scope":"ACTUAL_E_CI_DOUBLE" if owner is None else "ACTUAL_E_WSL2_SYNTHETIC_MODEL" if fixture else "ACTUAL_E_OWNER_PRIVATE_MODEL"}
-    e["model_scope"]="CI_DOUBLE_NOT_ACTUAL_MODEL" if owner is None else FIXTURE_SCOPE if fixture else MODEL_SCOPE
+    m=e["moving"]={"legs":[],"accepted":[],"transfers":[],"nav_quiescent":False,"scope":"ACTUAL_E_CI_SYNTHETIC_MODEL" if ci_fixture is not None else "ACTUAL_E_CI_DOUBLE" if owner is None else "ACTUAL_E_WSL2_SYNTHETIC_MODEL" if fixture else "ACTUAL_E_OWNER_PRIVATE_MODEL"}
+    e["model_scope"]=CI_FIXTURE_SCOPE if ci_fixture is not None else "CI_DOUBLE_NOT_ACTUAL_MODEL" if owner is None else FIXTURE_SCOPE if fixture else MODEL_SCOPE
     e["private_model_loaded"]=False;e["synthetic_model_loaded"]=False;e["model_performance_pass"]=False
-    if fixture:e["owner_acceptance"]="NOT_APPLICABLE_SYNTHETIC";e["test4_opened"]=False
+    if fixture:e["owner_acceptance"]="NOT_APPLICABLE_CI_SYNTHETIC" if ci_fixture is not None else "NOT_APPLICABLE_SYNTHETIC";e["test4_opened"]=False
     d_events=[];dds=[];workers=[];mailbox=OwnerMailbox();runtime=None;witness=None;ui=None;ui_log=None;c_proc=None;c_log=None;c=None
     def phase(name,initializing=True):
         row=dict(stage=name,initializing=initializing,steady_s=time.monotonic())
@@ -217,8 +219,8 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     try:
         phase("D_NODE_BEGIN")
         d=make_recovery_node(owner_ai_requested=True,nav_timeout_s=NAV_WALL_TIMEOUT_S,require_ui_threshold_receipt=(owner is None or fixture),threshold_audit_dir=out if owner is None or fixture else None)
-        if owner is None:d.logic.model_version=MODEL # CI-only explicit separate identity; no product admission mutation.
-        elif fixture:d.logic.model_version=FIXTURE_VERSION # explicit WSL2 test-only identity, not product admission
+        if fixture:d.logic.model_version=FIXTURE_VERSION # explicit test-only identity, not product admission
+        elif owner is None:d.logic.model_version=MODEL # CI-only explicit separate identity; no product admission mutation.
         else:require(d.logic.model_version==MODEL_VERSION,"E_OWNER_D_MODEL_ADMISSION")
         old_emit=d.logic.emit
         def emit(topic,**kw):
@@ -229,7 +231,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             with (out/"d_events.jsonl").open("a") as f:f.write(json.dumps(row)+"\n")
         d.logic.emit=emit
         phase("C_NODE_BEGIN")
-        if owner is None:
+        if external is None:
             c=make_ci_c(out);require(c.core.predictor is not None and c.core.model_version==MODEL,"C_DOUBLE_NOT_READY")
         phase("A_RUNTIME_BEGIN")
         def goal_gate():
@@ -270,16 +272,16 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         phase("EXECUTOR_CONSTRUCT_BEGIN")
         for child,mb in ((d,mailbox),(c,None),(cap,None)):
             if child is not None:workers.append(ThreadNode(child,mb))
-        if owner is not None:
-            phase("OWNER_C_PROCESS_BEGIN")
+        if external is not None:
+            phase("CI_SYNTHETIC_C_PROCESS_BEGIN" if ci_fixture is not None else "OWNER_C_PROCESS_BEGIN")
             c_log=(out/"owner_c.log").open("w")
             env=os.environ.copy()
             site=Path(env["SMARTDISH_E_C_SITE_PACKAGES"]).resolve()
             require(site.is_dir(),"E_OWNER_C_SITE_MISSING")
             env["PYTHONPATH"]=str(site)+(":"+env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
             c_proc=subprocess.Popen([sys.executable,"-u",str(Path(__file__).with_name("smartdish_e_product_owner_c.py")),
-                "--out",str(out),"--checkpoint",owner["checkpoint"],"--pin",owner["pin"],"--run-id",owner["run_id"]],
-                env=env,stdout=c_log,stderr=subprocess.STDOUT)
+                "--out",str(out),"--checkpoint",external["checkpoint"],"--pin",e["source_sha"],"--run-id",str(e["run_id"])]+
+                (["--ci-fixture"] if ci_fixture is not None else []),env=env,stdout=c_log,stderr=subprocess.STDOUT)
             until=time.monotonic()+30
             while not (out/"owner_c_loaded.json").exists() and time.monotonic()<until:
                 require(c_proc.poll() is None,"E_OWNER_C_EXIT_BEFORE_READY")
@@ -374,15 +376,15 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             arows=[json.loads(x) for x in (runtime.root/"a_runtime_events.jsonl").open()]
             published=[x for x in arows if x["event"]=="dish_transfer_result" and x["body"]["transfer_id"]==w["request"]["transfer_id"]]
             require(len(published)==1 and 0<=ns(published[0]["steady_s"])-w["steady_ns"]<20_000_000_000,"E_TRANSFER_DEADLINE")
-        if owner is None:
+        if external is None:
             e["model_scope"]="CI_DOUBLE_NOT_ACTUAL_MODEL";e["private_model_loaded"]=False
         else:
             require(valid_model(c_receipt) and valid_model(json.loads((out/"owner_c_loaded.json").read_text())),"E_OWNER_MODEL_PROVENANCE")
             require(c_receipt["prediction"]=={"status":aibody["raw_status"],"confidence":aibody["raw_confidence"]},"E_OWNER_ACTUAL_PREDICTION_MISMATCH")
-            e["model_scope"]=FIXTURE_SCOPE if fixture else MODEL_SCOPE;e["private_model_loaded"]=not fixture;e["checkpoint_sha256"]=fixture_sha if fixture else MODEL_SHA
+            e["model_scope"]=CI_FIXTURE_SCOPE if ci_fixture is not None else FIXTURE_SCOPE if fixture else MODEL_SCOPE;e["private_model_loaded"]=not fixture;e["checkpoint_sha256"]=fixture_sha if fixture else MODEL_SHA
             if fixture:e["synthetic_model_loaded"]=True;e["model_performance_pass"]=False
-            e["owner_l2_baseline"]="28dd5150b96ae842bebab1cd2ee1a3ce78cc4a33"
-            e["owner_acceptance"]="NOT_APPLICABLE_SYNTHETIC" if fixture else "REVIEW_REQUIRED";e["test4_opened"]=False
+            if owner is not None:e["owner_l2_baseline"]="28dd5150b96ae842bebab1cd2ee1a3ce78cc4a33"
+            e["owner_acceptance"]="NOT_APPLICABLE_CI_SYNTHETIC" if ci_fixture is not None else "NOT_APPLICABLE_SYNTHETIC" if fixture else "REVIEW_REQUIRED";e["test4_opened"]=False
         save(out/"moving_progress.json",m)
     except BaseException as exc:
         first_fault(out,str(exc),dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"],accepted=m["accepted"],legs=m["legs"]))
@@ -433,7 +435,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 try:c_proc.wait(timeout=5)
                 except subprocess.TimeoutExpired:c_proc.kill();c_proc.wait();c_clean=False
             c_clean=c_clean and c_proc.returncode==0
-            m["owner_c_exit"]={"exit":c_proc.returncode,"clean":c_clean}
+            m["ci_c_exit" if ci_fixture is not None else "owner_c_exit"]={"exit":c_proc.returncode,"clean":c_clean}
         if c_log:c_log.close()
         for worker in reversed(workers):worker.close()
         mailbox.close()
@@ -450,6 +452,16 @@ def main():
     p=argparse.ArgumentParser()
     for k in ("out","robot-source","bridge-source","world-source","map","poses","params","observer-plugin"):
         p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--ci-fixture-checkpoint",type=Path)
     a=p.parse_args();a.mode="candidate";a.motion=True;a.mission="product"
-    run(a,product_session=session)
+    if a.ci_fixture_checkpoint is None:
+        require(not os.environ.get("SMARTDISH_E_CI_SYNTHETIC_L2"),"E_CI_SYNTHETIC_CHECKPOINT_REQUIRED")
+        run(a,product_session=session)
+    else:
+        from functools import partial
+        from smartdish_e_product_owner_scope import require_ci_fixture
+        require_ci_fixture(os.environ["GITHUB_SHA"],os.environ["GITHUB_RUN_ID"])
+        path=a.ci_fixture_checkpoint.resolve()
+        require(path.is_file() and not a.ci_fixture_checkpoint.is_symlink() and sha(path)==os.environ["SMARTDISH_E_FIXTURE_SHA"],"E_CI_SYNTHETIC_CHECKPOINT_HASH")
+        run(a,product_session=partial(session,ci_fixture={"checkpoint":str(path)}),ci_fixture=True)
 if __name__=="__main__":main()

@@ -66,7 +66,7 @@ def wait_review(odom,d_events,rid):
         results.append(dict(operation=operation,wait_s=(z-a)/1e9,start_ns=a,steady_ns=z,request=end["body"],samples=len(window),status_heartbeats=len(starts)))
     return results
 
-def capture_review(p,load,cap,ai,c,*,owner=False,fixture=False):
+def capture_review(p,load,cap,ai,c,*,owner=False,fixture=False,ci_fixture=False):
     keys=("request_id","stack_id","transfer_id","capture_id","image_stamp_ns","rgb_sha256")
     need(all(cap[k]==ai[k]==c["request"][k] for k in keys),"CAPTURE_AI_ID")
     need(cap["request_id"]==load["request_id"] and cap["stack_id"]==load["stack_id"] and cap["transfer_id"]==load["transfer_id"],"CAPTURE_LOAD_ID")
@@ -88,9 +88,10 @@ def capture_review(p,load,cap,ai,c,*,owner=False,fixture=False):
     need(canonical==predict,"ROS_RAW_CANONICAL")
     need(c["invocation_count"]==1 and c["model_version"]==ai["model_version"],"C_INVOCATION_COUNT")
     # CI is explicitly an inference double; no private model claim or product model authorization.
-    if fixture:
-        from smartdish_e_product_owner_scope import fixture_receipt
-        need(fixture_receipt(c) and fixture_receipt(js(p/"owner_c_loaded.json"),c["checkpoint_sha256"],loaded=True),"FIXTURE_MODEL_SCOPE")
+    if fixture or ci_fixture:
+        from smartdish_e_product_owner_scope import fixture_receipt,ci_fixture_receipt
+        check=ci_fixture_receipt if ci_fixture else fixture_receipt
+        need(check(c) and check(js(p/"owner_c_loaded.json"),c["checkpoint_sha256"],loaded=True),"FIXTURE_MODEL_SCOPE")
         need(c["prediction"]=={"status":ai["raw_status"],"confidence":ai["raw_confidence"]} and ai["raw_status"]=="UNSTABLE" and abs(ai["raw_confidence"]-.75)<1e-5,"FIXTURE_ACTUAL_FORWARD")
     elif owner:
         from smartdish_e_product_owner_scope import model_receipt,loaded_receipt
@@ -99,7 +100,7 @@ def capture_review(p,load,cap,ai,c,*,owner=False,fixture=False):
     else:
         need(c["scope"]=="CI_DOUBLE_NOT_ACTUAL_MODEL" and c["private_model_loaded"] is False and c["model_version"]=="CI_DOUBLE_PRODUCT_E","CI_MODEL_SCOPE")
     result=dict(scope=c["scope"],rgb_sha256=cap["rgb_sha256"],capture_id=cap["capture_id"],model_version=c["model_version"])
-    if owner or fixture:result.update(checkpoint_sha256=c["checkpoint_sha256"],prediction=c["prediction"],general_product_approved=False)
+    if owner or fixture or ci_fixture:result.update(checkpoint_sha256=c["checkpoint_sha256"],prediction=c["prediction"],general_product_approved=False)
     return result
 
 def review_ci_runtime(root,source,run):
@@ -184,15 +185,28 @@ def review_startup(p,e,source,run):
          "E_STARTUP_RAW_STOP_UNPROVEN")
     return dict(startup_calls=1,discovery_dwell_s=c["discovery_dwell_s"],postcheck_dwell_s=dwell,odom_callbacks=len(rows))
 
-def review(root,repo,out,source,run,*,owner=False,fixture=False):
+def review(root,repo,out,source,run,*,owner=False,fixture=False,ci_fixture=False):
+    need(sum(map(bool,(owner,fixture,ci_fixture)))<=1,"E_QA_SCOPE_CONFLICT")
     root=Path(root);p=root/"session";out=Path(out);out.mkdir(parents=True,exist_ok=True)
     e=js(p/"evidence.json");b.require_session(e,source,run)
     cold_slot=None
     if (root/"cold_slot.txt").exists():
         cold_slot=(root/"cold_slot.txt").read_text().strip()
-        need(not owner and not fixture and cold_slot in ("1","2","3") and e.get("cold_slot")==cold_slot,"E_COLD_SLOT_IDENTITY")
+        need(not owner and not fixture and not ci_fixture and cold_slot in ("1","2","3") and e.get("cold_slot")==cold_slot,"E_COLD_SLOT_IDENTITY")
     need((root/"source_sha.txt").read_text().strip()==source and (root/"upstream_sha.txt").read_text().strip()==b.UPSTREAM,"E_SOURCE_PIN")
-    if fixture:
+    if ci_fixture:
+        from smartdish_e_product_owner_scope import CI_FIXTURE_SCOPE,CI_FIXTURE_SESSION,CI_FIXTURE_VERDICT
+        need(e["scope"]==CI_FIXTURE_SESSION and e["verdict"]==CI_FIXTURE_VERDICT and e["first_error"] is None and
+             e["private_model_loaded"] is False and e["synthetic_model_loaded"] is True and
+             e["model_performance_pass"] is False and e["owner_acceptance"]=="NOT_APPLICABLE_CI_SYNTHETIC" and e["test4_opened"] is False,"CI_FIXTURE_SESSION_SCOPE")
+        pre=js(root/"model_preflight.json")
+        need(pre["scope"]==CI_FIXTURE_SCOPE and pre["checkpoint_sha256"]==e["checkpoint_sha256"] and pre["private_model_loaded"] is False and pre["model_performance_pass"] is False,"CI_FIXTURE_GENERATION_RECEIPT")
+        need(e["moving"]["ci_c_exit"]=={"exit":0,"clean":True},"CI_FIXTURE_C_EXIT")
+        sup=js(root/"supervisor.json")
+        need(sup["process_exit"]==0 and sup["cleanup"]["clean"] and not sup["cleanup"]["remaining"],"CI_FIXTURE_SUPERVISOR")
+        runtime=js(root/"ci_fixture_runtime.json")
+        need(runtime["source_sha"]==source and str(runtime["run_id"])==str(run) and runtime["base_ref"]=="ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6" and runtime["packages_sha256"]==sha(root/"ci_fixture_packages.tsv") and runtime["pip_sha256"]==sha(root/"ci_fixture_pip.txt"),"CI_FIXTURE_RUNTIME")
+    elif fixture:
         from smartdish_e_product_owner_scope import FIXTURE_SCOPE,FIXTURE_SESSION,FIXTURE_VERDICT,CI_L2_PIN
         need(e["scope"]==FIXTURE_SESSION and e["verdict"]==FIXTURE_VERDICT and e["first_error"] is None and e["private_model_loaded"] is False and e["synthetic_model_loaded"] is True and e["model_performance_pass"] is False and e["owner_acceptance"]=="NOT_APPLICABLE_SYNTHETIC" and e["test4_opened"] is False and e["owner_l2_baseline"]==CI_L2_PIN,"FIXTURE_SESSION_SCOPE")
         pre=js(root/"model_preflight.json");need(pre["scope"]==FIXTURE_SCOPE and pre["checkpoint_sha256"]==e["checkpoint_sha256"] and pre["private_model_loaded"] is False and pre["model_performance_pass"] is False,"FIXTURE_GENERATION_RECEIPT")
@@ -291,7 +305,7 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
         need(0<=elapsed<20 and ack["table_count"]==0,"TRANSFER_DEADLINE")
         actual.append(dict(operation=ack["operation"],ids=ids,elapsed_s=elapsed,service=service))
     cap=one(topic("capture_result"),"CAPTURE_COUNT");ai=one(topic("stability"),"AI_COUNT")
-    model=capture_review(p,load,cap,ai,js(p/"c_predictor_receipt.json"),owner=owner,fixture=fixture)
+    model=capture_review(p,load,cap,ai,js(p/"c_predictor_receipt.json"),owner=owner,fixture=fixture,ci_fixture=ci_fixture)
     ui=js(p/"ui_events.json");approve=one([x for x in ui if x["event"]=="staff_confirm" and x["body"]["action"]=="APPROVE_CONTINUE"],"STAFF_APPROVAL_COUNT")
     need(approve["body"]["request_id"]==load["request_id"] and approve["body"]["capture_id"]==cap["capture_id"] and approve["body"]["stack_id"]==load["stack_id"],"STAFF_APPROVAL_ID")
     goals=[r for r in d_events if r["topic"]=="/collection/nav_goal"]
@@ -310,6 +324,12 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
         for name,h in loaded["installed_module_hashes"].items():
             need(any(x.get("package")=="smartdish_ai" and x.get("module")==name and x.get("sha256")==h for x in origin["records"]),"OWNER_C_ORIGIN_RECEIPT")
         need(origin["source_sha"]==source,"OWNER_INSTALLED_SOURCE_PIN")
+    if ci_fixture:
+        need(model["checkpoint_sha256"]==e["checkpoint_sha256"] and ui_result.get("staff_test_click") is True and ui_result.get("preview") is True and not ui_result.get("staff_operator_click"),"CI_FIXTURE_UI_SCOPE")
+        origin=js(root/"installed_origin.json");loaded=js(p/"owner_c_loaded.json")
+        for name,h in loaded["installed_module_hashes"].items():
+            need(any(x.get("package")=="smartdish_ai" and x.get("module")==name and x.get("sha256")==h for x in origin["records"]),"CI_FIXTURE_C_ORIGIN")
+        need(origin["source_sha"]==source,"CI_FIXTURE_SOURCE_PIN")
     shutdown=b.shutdown(p,e)
     from smartdish_e_product_launch_shutdown import audit_children,POLICY as shutdown_policy
     child_review=audit_children((p/"launch.log").read_text(errors="replace"))
@@ -320,17 +340,17 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False):
     need(e["launch_shutdown_policy"]==shutdown_policy and "--noninteractive" in e["launch_argv"]
          and child_review["pass"] and child_review==e["launch_child_review"]==js(p/"launch_child_review.json"),
          "E_INDEPENDENT_CHILD_EXIT")
-    return dict(verdict="E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS" if fixture else "E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS" if owner else "E_INDEPENDENT_CI_DOUBLE_PHYSICAL_QA_PASS",source_sha=source,run_id=run,cold_slot=cold_slot,pose_path=pose_path,
+    return dict(verdict="E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS" if ci_fixture else "E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS" if fixture else "E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS" if owner else "E_INDEPENDENT_CI_DOUBLE_PHYSICAL_QA_PASS",source_sha=source,run_id=run,cold_slot=cold_slot,pose_path=pose_path,
         geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,startup=startup,final_post_plan_stop=final_stop,recovery=recovery,amcl_sensor_model=sensor_expected,ci_runtime=ci_runtime,
-        model=model,shutdown=shutdown,child_exit=child_review,writer_exit=writer,owner_l3="REVIEW_REQUIRED" if owner else "NOT_RUN",actual_private_model_loaded=owner,synthetic_model_loaded=fixture)
+        model=model,shutdown=shutdown,child_exit=child_review,writer_exit=writer,owner_l3="REVIEW_REQUIRED" if owner else "NOT_RUN",actual_private_model_loaded=owner,synthetic_model_loaded=fixture or ci_fixture)
 
 def main():
     p=argparse.ArgumentParser()
     for k in ("tar","sidecar","repo","out"):p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--source-sha",required=True);p.add_argument("--run-id",required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--owner",action="store_true");mode.add_argument("--fixture",action="store_true");a=p.parse_args()
+    p.add_argument("--source-sha",required=True);p.add_argument("--run-id",required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--owner",action="store_true");mode.add_argument("--fixture",action="store_true");mode.add_argument("--ci-fixture",action="store_true");a=p.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         root,manifest=intake(a.tar,a.sidecar,tmp)
-        result=review(root,a.repo,a.out,a.source_sha,a.run_id,owner=a.owner,fixture=a.fixture)|{"archive":manifest}
+        result=review(root,a.repo,a.out,a.source_sha,a.run_id,owner=a.owner,fixture=a.fixture,ci_fixture=a.ci_fixture)|{"archive":manifest}
         b.save(a.out/"e_independent_qa.json",result)
         print(result["verdict"])
 if __name__=="__main__":main()

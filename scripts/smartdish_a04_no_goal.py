@@ -152,7 +152,8 @@ def shutdown_managers(node,proc,rclpy,manager_clients,detail):
             result[name]="POST_SHUTDOWN_STATE_UNPROVEN"
     return result
 
-def run(a, *, product_session=None,owner=None):
+def run(a, *, product_session=None,owner=None,ci_fixture=False):
+    require(not (ci_fixture and owner is not None),"E_CI_SYNTHETIC_OWNER_CONFLICT")
     if owner is None:
         require(os.environ.get("CI")=="true" and os.environ.get("GITHUB_ACTIONS")=="true" and
                 os.environ.get("GZ_PARTITION","").startswith("smartdish_a04_") and not os.environ.get("WSL_DISTRO_NAME"),"CI_ONLY")
@@ -161,6 +162,12 @@ def run(a, *, product_session=None,owner=None):
         require(product_session is not None,"E_OWNER_PRODUCT_SESSION_REQUIRED")
         require_owner(owner["pin"],owner["run_id"])
         if owner.get("fixture"):OWNER_VERDICT,OWNER_SCOPE=FIXTURE_VERDICT,FIXTURE_SESSION
+    if ci_fixture:
+        from smartdish_e_product_owner_scope import require_ci_fixture,CI_FIXTURE_SESSION,CI_FIXTURE_VERDICT
+        require_ci_fixture(os.environ["GITHUB_SHA"],os.environ["GITHUB_RUN_ID"])
+        require(product_session is not None,"E_CI_SYNTHETIC_PRODUCT_SESSION_REQUIRED")
+    product_scope=CI_FIXTURE_SESSION if ci_fixture else "ACTUAL_E_SINGLE_WORLD_CI_C_PREDICTOR_DOUBLE" if owner is None else OWNER_SCOPE
+    product_verdict=CI_FIXTURE_VERDICT if ci_fixture else "E_SINGLE_WORLD_CI_DOUBLE_L2_PASS" if owner is None else OWNER_VERDICT
     if product_session is not None:require(a.motion and a.mode=="candidate" and a.mission=="product","E_PRODUCT_SCOPE")
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     evidence={"scope":"ACTUAL_NAV2_COMPUTE_PATH_ONLY_NO_MOTION","mode":a.mode,
@@ -168,7 +175,7 @@ def run(a, *, product_session=None,owner=None):
               "run_id":os.environ["GITHUB_RUN_ID"] if owner is None else owner["run_id"],"navigate_to_pose_goals_sent":0,
               "velocity_commands_published":0,"first_error":None,"motion_authorized":False,"paths":[]}
     if product_session is not None:
-        evidence["scope"]="ACTUAL_E_SINGLE_WORLD_CI_C_PREDICTOR_DOUBLE" if owner is None else OWNER_SCOPE
+        evidence["scope"]=product_scope
         evidence["private_model_loaded"]=False;evidence["synthetic_model_loaded"]=False
     proc=node=None;log=None;initialized=False;clock=deque(maxlen=4096);manager_clients={}
     import rclpy
@@ -551,7 +558,7 @@ def run(a, *, product_session=None,owner=None):
                 evidence["verdict"]="ACTUAL_A_MOTION_DIAGNOSTIC_COMPLETE"
             else:
                 product_session(node,out,phys,g,sources,buffer,state,clock,evidence,scene,static,target,spin,wait)
-                evidence["scope"]="ACTUAL_E_SINGLE_WORLD_CI_C_PREDICTOR_DOUBLE" if owner is None else OWNER_SCOPE
+                evidence["scope"]=product_scope
                 evidence["verdict"]="ACTUAL_E_MISSION_COMPLETE_PENDING_SHUTDOWN"
     except BaseException as exc:
         evidence["first_error"]=repr(exc);evidence["verdict"]="FAIL"
@@ -629,7 +636,7 @@ def run(a, *, product_session=None,owner=None):
                         from smartdish_e_product_pose_diagnostics import transport_summary
                         evidence["pose_transport_review"]=transport_summary(out/"ecm_pose_transport.tsv")
                         require(evidence["pose_transport_review"]["robot_rows"]>0 and not evidence["pose_transport_review"]["errors"],"E_TRANSPORT_DIAGNOSTICS_INCOMPLETE")
-                        evidence["verdict"]="E_SINGLE_WORLD_CI_DOUBLE_L2_PASS" if owner is None else OWNER_VERDICT
+                        evidence["verdict"]=product_verdict
                         evidence["moving"]["verdict"]=evidence["verdict"]
                         evidence["clearance_gate"]="E_ACTUAL_CI_CANDIDATE_MAP_CLEARANCE_PASS" if owner is None else "E_ACTUAL_OWNER_CANDIDATE_MAP_CLEARANCE_PASS"
                     else:
@@ -640,7 +647,7 @@ def run(a, *, product_session=None,owner=None):
                 if evidence.get("first_error") is None:
                     evidence["first_error"]=repr(exc);evidence["verdict"]="FAIL"
         save(out/"evidence.json",evidence)
-    require(evidence["verdict"]==(("E_SINGLE_WORLD_CI_DOUBLE_L2_PASS" if owner is None else OWNER_VERDICT) if product_session is not None else "ACTUAL_A_MOTION_DIAGNOSTIC_COMPLETE" if a.motion else "ACTUAL_NO_GOAL_DIAGNOSTIC_COMPLETE"),evidence["first_error"])
+    require(evidence["verdict"]==(product_verdict if product_session is not None else "ACTUAL_A_MOTION_DIAGNOSTIC_COMPLETE" if a.motion else "ACTUAL_NO_GOAL_DIAGNOSTIC_COMPLETE"),evidence["first_error"])
 def main():
     p=argparse.ArgumentParser()
     for k in ("out","robot-source","bridge-source","world-source","map","poses","params"):
