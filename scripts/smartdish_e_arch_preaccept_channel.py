@@ -3,7 +3,7 @@ Opt-in shadow scope, no action calls or motion authorization.
 """
 from copy import deepcopy
 from collections import OrderedDict
-from smartdish_e_arch_preaccept import request_key,loaded_ids,prepared_receipt
+from smartdish_e_arch_preaccept import request_key,loaded_ids,prepared_receipt,initial_tf_pending
 from smartdish_e_arch_identity_channel import identity,MAX_EVENTS
 CHANNEL="ARCH_PREACCEPT_V1"
 class RequestObservation:
@@ -36,7 +36,7 @@ class RequestObservation:
                 self.phase="DISPATCHED"
                 n=event.get("receipt_health_seq")
                 chosen=self.sent_receipts.get(n) if type(n) is int else None
-                if (chosen is None or chosen["faults"] or chosen["request"]!=key or chosen["loaded_ids"]!=ids
+                if (chosen is None or chosen["faults"] or chosen.get("readiness_pending") or chosen["request"]!=key or chosen["loaded_ids"]!=ids
                     or not chosen["steady_ns"]<=event["steady_ns"]<=chosen["valid_until_ns"]):
                     self.fail("PREACCEPT_CHANNEL_DISPATCH_UNPROVEN",now)
                 else:self.dispatch_receipt=deepcopy(chosen)
@@ -53,7 +53,11 @@ class RequestObservation:
         if self.phase not in ("PREPARED","DISPATCHED"):return None
         now=round(row["steady_s"]*1e9)
         r=prepared_receipt(self.request|{"loaded_ids":self.ids},row,self.geom)
-        for code in r["faults"]:self.fail(code,now,row["health_seq"])
+        pending=(self.phase=="PREPARED" and not self.faults and
+            (self.last is None or bool(self.last.get("readiness_pending"))) and initial_tf_pending(row,r))
+        r["readiness_pending"]=list(r["faults"]) if pending else []
+        if not pending:
+            for code in r["faults"]:self.fail(code,now,row["health_seq"])
         r["instant_faults"]=list(r["faults"]);r["faults"]=list(self.faults)
         r["first_fault"]=deepcopy(self.first_fault);r["channel"]=CHANNEL
         self.last=deepcopy(r)
@@ -80,7 +84,7 @@ class RequestObservation:
             ident=identity(event);key=request_key(ident)
             if self.phase!="DISPATCHED" or key!=self.request or event["loaded_ids"]!=self.ids:
                 raise ValueError("PREACCEPT_CHANNEL_ACCEPT_ID")
-            if self.last is None or event["steady_ns"]>self.last["valid_until_ns"]:
+            if self.last is None or self.last.get("readiness_pending") or event["steady_ns"]>self.last["valid_until_ns"]:
                 self.fail("PREACCEPT_CHANNEL_ACCEPT_OBSERVATION_EXPIRED",now)
             self.phase="ACCEPTED";return True
         except (KeyError,TypeError,ValueError) as e:return self.fail(str(e),now)

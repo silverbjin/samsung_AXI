@@ -1,7 +1,7 @@
 """Independent nominal actual product preaccept audit, no authority transfer."""
 import argparse,gzip,hashlib,json,tempfile
 from pathlib import Path
-from smartdish_e_arch_preaccept import prepared_receipt,request_key
+from smartdish_e_arch_preaccept import prepared_receipt,request_key,initial_tf_pending
 from smartdish_e_arch_identity_channel import identity
 from smartdish_e_arch_registration_shadow import RegistrationWindow
 from smartdish_e_arch_preaccept_channel import CHANNEL
@@ -27,11 +27,13 @@ def audit(root,source,run,bqa,shadow,safety):
     byseq={};prev=0
     for q in receipts:
         x=q["row"];n=x["health_seq"]
-        need(x["channel"]==CHANNEL and n>prev and x["faults"]==x["instant_faults"]==[] and x["first_fault"] is None and x["motion_authorization"]=="NONE" and x["request"]["source_sha"]==source and x["request"]["run_id"]==run,"PREACCEPT_LIVE_RECEIPT_ID")
+        need(x["channel"]==CHANNEL and n>prev and x["faults"]==[] and x["instant_faults"]==x.get("readiness_pending",[]) and x["first_fault"] is None and x["motion_authorization"]=="NONE" and x["request"]["source_sha"]==source and x["request"]["run_id"]==run,"PREACCEPT_LIVE_RECEIPT_ID")
         need(0<=q["received_ns"]-x["steady_ns"]<=300_000_000,"PREACCEPT_LIVE_RECEIPT_AGE")
         byseq[n]=q;prev=n
     geom=js(p/"static/geometry.json");h=hashlib.sha256();seen=set();count=0;origins={};trackers={};proofs={}
     inbox=js(s/"identity_events.json");accepted_events={x["event"]["goal_uuid"]:x for x in inbox["rows"] if x["event"]["kind"]=="accepted"}
+    first_ready=set();pending_count=0
+    dispatch_by_leg={d["request"]["leg"]:d for d in dispatches}
     with gzip.open(s/"history.jsonl.gz","rb") as f:
         for b in f:
             h.update(b);count+=1;x=json.loads(b);r=x.get("preaccept_receipt")
@@ -49,9 +51,18 @@ def audit(root,source,run,bqa,shadow,safety):
             if r is None:continue
             need(count==x["health_seq"]==r["health_seq"] and count in byseq and byseq[count]["row"]==r,"PREACCEPT_LIVE_ORIGINAL_SAMPLE")
             recompute=prepared_receipt(r["request"]|{"loaded_ids":r["loaded_ids"]},x,geom)
-            need(all(r[k]==v for k,v in recompute.items()),"PREACCEPT_LIVE_RECOMPUTE")
+            need(all(r[k]==v for k,v in recompute.items() if k!="faults") and r["instant_faults"]==recompute["faults"],"PREACCEPT_LIVE_RECOMPUTE")
+            leg=r["request"]["leg"]
+            if r.get("readiness_pending"):
+                need(leg not in first_ready and initial_tf_pending(x,recompute)
+                     and byseq[count]["received_ns"]<=dispatch_by_leg[leg]["dispatch_ns"],"PREACCEPT_LIVE_INITIAL_PENDING")
+                pending_count+=1
+            else:
+                need(recompute["faults"]==[],"PREACCEPT_LIVE_READY_FAULT")
+                first_ready.add(leg)
             seen.add(count);origins[count]=x
     need(seen==set(byseq) and h.hexdigest()==writer["logical_sha256"] and count==writer["written"],"PREACCEPT_LIVE_HISTORY_HASH")
+    need(parent["decision"]["initial_pending_count"]==pending_count and len(first_ready)==3,"PREACCEPT_LIVE_PENDING_COUNT")
     need(len(proofs)==3 and list(proofs.values())==child["registration_handoffs"],"PREACCEPT_HANDOFF_COVERAGE")
     nav=lines(p/"raw_stop/nav_events.jsonl");accepted=[x for x in nav if x["kind"]=="accepted"];progress=js(p/"moving_progress.json")
     arows=lines(p/"product_receipts/a_runtime_events.jsonl");metrics=[]
@@ -72,7 +83,7 @@ def audit(root,source,run,bqa,shadow,safety):
             prepare_to_dispatch_ms=(d["dispatch_ns"]-prep["steady_ns"])/1e6,send_margin_ms=(selected["valid_until_ns"]-d["send_return_ns"])/1e6,
             acceptance_margin_ms=(prior["row"]["valid_until_ns"]-n["steady_ns"])/1e6))
     return dict(result="ACTUAL_GAZEBO_PREACCEPT_NOMINAL_ADDITIVE_PASS",source_sha=source,run_id=run,legs=metrics,
-        prepared_receipts=len(receipts),history_rows=count,raw_receipt_recompute="PASS",existing_live_guard="UNCHANGED",
+        prepared_receipts=len(receipts),initial_pending_receipts=pending_count,history_rows=count,raw_receipt_recompute="PASS",existing_live_guard="UNCHANGED",
         scope="ACTUAL_NOMINAL_PREACCEPT_ADDITIVE_ONLY",motion_authorization="NONE",safety_equivalence="NOT_PROVEN",release_status="HOLD")
 def main():
     from smartdish_e_product_qa_adapter import intake

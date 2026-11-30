@@ -61,7 +61,7 @@ class RegistrationWindow:
             t=receipt["steady_ns"];at=accepted["steady_ns"];end=receipt["valid_until_ns"]
             if (key!=self.identity or self.pair is not None or self.latest is not None or self.fault
                 or accepted["kind"]!="accepted" or receipt["request"]!=req or receipt["loaded_ids"]!=accepted["loaded_ids"]
-                or receipt["faults"]!=[] or receipt["instant_faults"]!=[] or receipt["first_fault"] is not None
+                or receipt.get("readiness_pending") or receipt["faults"]!=[] or receipt["instant_faults"]!=[] or receipt["first_fault"] is not None
                 or receipt["motion_authorization"]!="NONE" or receipt["existing_live_guard"]!="UNCHANGED"
                 or origin["identity"] is not None or origin["source_sha"]!=req["source_sha"] or origin["run_id"]!=req["run_id"]
                 or origin["health_seq"]!=receipt["health_seq"] or origin["preaccept_receipt"]!=receipt

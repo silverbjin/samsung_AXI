@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_REGISTRATION_HANDOFF_FOCUSED_GREEN_ACTUAL_RETRY_REQUESTED",
+  "ARCH_G02": "G02_05_05_ACTUAL_INITIAL_TF_RED_INITIAL_NO_SEND_READINESS_FIX_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect actual Run46406789241 on immutable d713efaf2009671f00a2239bbed02b3585b7a907 and independent QA. Do not trigger another physical run without new evidence. On GREEN continue G02 physical hazard equivalence, then G02-06/07 before G03.",
+  "next": "Check focused initial TF no-send readiness and both original RED replays, existing DDS child/action regression. No physical retry before GREEN. No timing or threshold change.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1169,7 +1169,7 @@
       "source_sha": "d713efaf2009671f00a2239bbed02b3585b7a907",
       "run_id": 46406789241,
       "job_id": 141807105654,
-      "status": "IN_PROGRESS",
+      "status": "FAIL",
       "scope": "ACTUAL_GAZEBO_PREACCEPT_RETRY_AFTER_ORIGINAL_HANDOFF",
       "required_reviews": [
         "actual_three_leg_mission",
@@ -1177,7 +1177,33 @@
         "raw_DDS_integrity",
         "accepted_safety",
         "original_preaccept_and_registration_handoff_recompute"
-      ]
+      ],
+      "qa_job_id": 141812576318,
+      "first_fault": "ARCH_PREACCEPT_ADDITIVE_OBSERVATION_FAULT",
+      "root_predicate": "INITIAL_PREPARE_EXACT_TF_MISSING",
+      "actual_goals": [
+        "SUCCEEDED",
+        "SUCCEEDED",
+        "NOT_SENT"
+      ],
+      "actual_registration_handoff_seeds": [
+        175,
+        2585
+      ],
+      "first_fault_health_seq": 6830,
+      "artifacts": [
+        {
+          "id": 15373151929,
+          "digest": "922a3919b4c1525a3899aaaa858aad75b56bbba90cf3a15667002d9eade547c9"
+        },
+        {
+          "id": 15372508057,
+          "digest": "f3a1c297cf0f0b1e29b180044e29464be56119dfe5a8fd3e4dab3ddfa92df00e"
+        }
+      ],
+      "tar_sha256": "1d1fb8e84ac11867507d459b99633c2b986946956286ef0fe66afd0356b6eb7e",
+      "internal_files": 144,
+      "archive_verified": true
     }
   ],
   "historical_config_diff": {

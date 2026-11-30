@@ -66,11 +66,41 @@ def prepared_receipt(request,row,geom):
         health_seq=row["health_seq"],steady_ns=round(now*1e9),valid_until_ns=deadline,
         faults=list(dict.fromkeys(faults)),motion_authorization="NONE",existing_live_guard="UNCHANGED")
 
+INITIAL_TF_PENDING=["ACTUAL_MOVING_REGISTRATION","PREPARE_EXACT_TF"]
+
+def initial_tf_pending(row,receipt):
+    """Initial stationary readiness only, never a valid send receipt.
+    Other failures and all post-dispatch missing evidence remain fail-closed.
+    """
+    try:
+        inp=row["inputs"];p=row["pose_tf"];c=p["current"];robot=inp["robot"]
+        from smartdish_e_arch_registration_shadow import EDGES
+        from smartdish_e_arch_safety_shadow import vector
+        if (receipt["faults"]!=INITIAL_TF_PENDING or row["identity"] is not None
+            or row["verdict"]["checks"]["ACTUAL_MOVING_REGISTRATION"]["status"]!="MISSING"
+            or c["complete"] is not False or c["query_sim_ns"]!=robot["sim_ns"]
+            or c.get("tf_exact") is not None or set(c["edges"])!={n for n,_,_ in EDGES}
+            or receipt["valid_until_ns"]<receipt["steady_ns"]):
+            return False
+        missing=0
+        for n,parent,child in EDGES:
+            e=c["edges"][n]
+            if e["available"] is False and e["transform"] is None and e["reason"]=="ExtrapolationException":
+                missing+=1
+            elif e["available"] is True:
+                v=e["transform"]
+                if (v["parent"],v["child"],v["stamp_ns"])!=(parent,child,robot["sim_ns"]) or not vector(v["xyz"],3) or not vector(v["q"],4) or not any(v["q"]):
+                    return False
+            else:return False
+        v=inp["odom_twist"]["linear"];w=inp["odom_twist"]["angular"]
+        return missing>0 and vector(v,3) and vector(w,3) and math.hypot(*v)<=.01 and math.hypot(*w)<=.02
+    except (KeyError,TypeError,ValueError,ArithmeticError):return False
+
 class PreparedGate:
     def __init__(self,source,run):
         self.source=source;self.run=run;self.phase="IDLE";self.request=None;self.ids=None
         self.last=None;self.seq=0;self.last_now=0;self.prepared_ns=None;self.sent_ns=None
-        self.actual=None;self.fault=None;self.used=set()
+        self.actual=None;self.fault=None;self.used=set();self.last_sample_ns=None;self.initial_pending_count=0
     def fail(self,code,now):
         if self.fault is None:self.fault=dict(reason=code,steady_ns=now)
         return False
@@ -93,10 +123,17 @@ class PreparedGate:
                 return self.fail("PREPARE_RECEIPT_ID",now)
             if any(type(v) is not int for v in (t,seq,end,received_ns)) or seq<=self.seq or not self.prepared_ns<=t<=received_ns<=now<=end<=t+LIMIT_NS:
                 return self.fail("PREPARE_RECEIPT_TIME_OR_SEQUENCE",now)
-            if self.last is not None and t<=self.last["steady_ns"]:return self.fail("PREPARE_SAMPLE_REPLAY",now)
+            if self.last_sample_ns is not None and t<=self.last_sample_ns:return self.fail("PREPARE_SAMPLE_REPLAY",now)
             if row["faults"]!=[]:return self.fail("PREPARE_OBSERVATION_FAULT",now)
+            if row.get("readiness_pending"):
+                if (self.phase!="PREPARED" or self.last is not None or row["readiness_pending"]!=INITIAL_TF_PENDING
+                    or row.get("instant_faults")!=INITIAL_TF_PENDING or row.get("first_fault") is not None):
+                    return self.fail("PREPARE_PENDING_NOT_INITIAL",now)
+                self.seq=seq;self.last_sample_ns=t;self.initial_pending_count+=1
+                return False
+            if row.get("instant_faults"):return self.fail("PREPARE_OBSERVATION_FAULT",now)
         except (KeyError,TypeError,ValueError):return self.fail("PREPARE_RECEIPT_INVALID",now)
-        self.last=deepcopy(row);self.seq=seq;return True
+        self.last=deepcopy(row);self.seq=seq;self.last_sample_ns=t;return True
     def decision(self,now):
         self.time(now)
         if self.phase=="DISPATCHED" and (self.last is None or now>self.last["valid_until_ns"]):
@@ -105,7 +142,7 @@ class PreparedGate:
         return dict(phase=self.phase,request=deepcopy(self.request),loaded_ids=deepcopy(self.ids),
             ready_shadow=ready,actual_uuid=None if self.actual is None else self.actual["goal_uuid"],
             cancel_required=bool(self.fault and self.phase in ("DISPATCHED","ACCEPTED")),
-            fault=deepcopy(self.fault),motion_authorization="NONE",existing_live_guard="UNCHANGED")
+            fault=deepcopy(self.fault),initial_pending_count=self.initial_pending_count,motion_authorization="NONE",existing_live_guard="UNCHANGED")
     def dispatched(self,now):
         if not self.decision(now)["ready_shadow"]:return self.fail("PREPARE_DISPATCH_WITHOUT_FRESH_RECEIPT",now)
         self.phase="DISPATCHED";self.sent_ns=now;return True
