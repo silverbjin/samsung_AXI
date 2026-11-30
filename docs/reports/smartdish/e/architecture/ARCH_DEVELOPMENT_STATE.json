@@ -6,11 +6,11 @@
   "parent_pr": 66,
   "ARCH_G00": "PARTIAL_SOURCE_AUDIT",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "NOT_RUN",
+  "ARCH_G02": "SHADOW_RECORDER_IMPLEMENTED_CI_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "G02 additive shadow contract and focused CI; no live safety bypass; raw/config audit outstanding"
+  "next": "Check actual shadow L0/L1 CI; direct raw/config audit; establish independent live safety equivalence before wiring observation into mission; then common product OFF"
 }
