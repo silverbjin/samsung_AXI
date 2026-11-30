@@ -8,11 +8,11 @@
   "ARCH_G01": "DESIGN_CANDIDATE",
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
   "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
-  "ARCH_G04": "APT_10_GREEN_G03_INHERIT_GREEN_ACTUAL_ON_RETRY_IN_PROGRESS",
+  "ARCH_G04": "NAV_STARTUP_AMCL_ONLY_RED_FOCUSED_CANDIDATE_REQUESTED",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect active Run46445703214 actual-on terminal result and original archive, then independent-on-qa and completion. No duplicate run. Prior actual-on failed before session; apt 10-case and inherited gate PASS. If actual product RED use original evidence first. Agent prior gh job log acquisition failure unresolved; pre-session RED avoids AI calls. No paid API/main/Owner.",
+  "next": "Check startup-amcl L0/DDS and apt prerequisite; G03 inheritance then actual ON only on success. Actual AMCL root mechanism not proved; candidate one no-motion update if only AMCL missing, existing all-flags and deadline intact. No user intervention, no paid API. Original REDs retained.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2021,6 +2021,33 @@
           "gate_json_sha256": "4ba539648b29b6a48481d9f065ef9ae273d0f3168b3969389964cadbed73e45e"
         }
       ]
+    },
+    {
+      "source_sha": "3f87527d294b10252549a47380735b509e0fd835",
+      "run_id": 46445703214,
+      "attempt": 1,
+      "job_id": 141942815231,
+      "status": "FAIL",
+      "scope": "G04_ACTUAL_NAV_STARTUP_NO_GOAL",
+      "first_fault": "E_NAV_STARTUP_DISCOVERY_TIMEOUT",
+      "apt_actual": "PASS_AFTER_MIRROR_FAILOVER",
+      "amcl_initial_pose_logged": true,
+      "remaining_missing": "amcl",
+      "startup_calls": 0,
+      "navigate_goals": 0,
+      "actual_inference": "NOT_RUN",
+      "lifecycle_ack": 3,
+      "cleanup": "PASS",
+      "tar_sha256": "eb402dee0c8ac3c96f36b2a4195dfea2a6d88319e864417739cb047bcebe93c4",
+      "internal_files": 68,
+      "artifacts": [
+        {
+          "id": 15393181990,
+          "digest": "9d55ea1448b4674a4fa60abb7f7ce11a6252b74441fe2ab427b1921820c5fee1",
+          "zip_verified": true
+        }
+      ],
+      "agent_status": "LOG_ACQUISITION_FAIL_BEFORE_INFERENCE"
     }
   ],
   "historical_config_diff": {
@@ -2201,17 +2228,5 @@
     "next_exact_seq": 5931,
     "original_actual_mission": "PASS",
     "original_b": "PASS"
-  },
-  "active_run": {
-    "source_sha": "3f87527d294b10252549a47380735b509e0fd835",
-    "run_id": 46445703214,
-    "attempt": 1,
-    "status": "in_progress",
-    "scope": "G04_ACTUAL_CI_SYNTHETIC_ON_RETRY_AFTER_APT_FIX",
-    "apt_policy_job": 141942416188,
-    "g03_gate_job": 141942484791,
-    "actual_on_job": 141942815231,
-    "actual_on_status": "in_progress",
-    "release": "HOLD"
   }
 }

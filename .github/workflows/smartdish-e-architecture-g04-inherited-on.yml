@@ -18,8 +18,32 @@ jobs:
         run: |
           bash -n scripts/smartdish_e_ci_apt_policy.sh
           bash tests/test_smartdish_e_ci_apt_policy.sh
+  startup-amcl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      ROS_DOMAIN_ID: '215'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+    steps:
+      - uses: actions/checkout@v4
+      - name: L0 and actual DDS startup localization boundary
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p startup-proof
+          source /opt/ros/jazzy/setup.bash
+          python3 -m py_compile scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_startup_amcl.py
+          python3 tests/test_smartdish_e_product_startup_amcl.py -v 2>&1 | tee startup-proof/l0.log
+          timeout 25s python3 tests/smartdish_e_startup_amcl_dds.py | tee startup-proof/dds.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g04-startup-amcl-proof-${{ github.run_id }}
+          path: startup-proof/
   g03-inheritance:
-    needs: apt-policy
+    needs: [apt-policy, startup-amcl]
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
@@ -178,7 +202,7 @@ jobs:
           name: e-arch-g04-on-qa-${{ github.run_id }}
           path: qa/
   completion:
-    needs: [apt-policy, g03-inheritance, actual-on, independent-on-qa]
+    needs: [apt-policy, startup-amcl, g03-inheritance, actual-on, independent-on-qa]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     outputs:
@@ -188,6 +212,7 @@ jobs:
         id: state
         env:
           APT_POLICY: ${{ needs.apt-policy.result }}
+          STARTUP_AMCL: ${{ needs.startup-amcl.result }}
           SESSION_STARTED: ${{ needs.actual-on.outputs.session_started }}
           OFF_INHERIT: ${{ needs.g03-inheritance.result }}
           ON_RUN: ${{ needs.actual-on.result }}
@@ -197,9 +222,9 @@ jobs:
           python - <<'PY'
           import json,os
           from pathlib import Path
-          r={k:os.environ[k] for k in ("APT_POLICY","OFF_INHERIT","ON_RUN","ON_QA")}
-          stage="NONE" if all(x=="success" for x in r.values()) else "APT_POLICY" if r["APT_POLICY"]!="success" else "G03_INHERIT" if r["OFF_INHERIT"]!="success" else "G04_PRE_SESSION" if os.environ["SESSION_STARTED"]!="true" else "G04"
-          next_step={"NONE":"REVIEW_G03_G04_ARTIFACTS_FOR_G05","APT_POLICY":"ANALYZE_APT_POLICY_RED","G03_INHERIT":"ANALYZE_INHERITANCE_RED_NO_ON_MISSION","G04_PRE_SESSION":"ANALYZE_PRE_SESSION_ORIGINAL_RED_NO_AI_CALL","G04":"ANALYZE_G04_ORIGINAL_RED_ARTIFACT"}[stage]
+          r={k:os.environ[k] for k in ("APT_POLICY","STARTUP_AMCL","OFF_INHERIT","ON_RUN","ON_QA")}
+          stage="NONE" if all(x=="success" for x in r.values()) else "APT_POLICY" if r["APT_POLICY"]!="success" else "STARTUP_AMCL" if r["STARTUP_AMCL"]!="success" else "G03_INHERIT" if r["OFF_INHERIT"]!="success" else "G04_PRE_SESSION" if os.environ["SESSION_STARTED"]!="true" else "G04"
+          next_step={"NONE":"REVIEW_G03_G04_ARTIFACTS_FOR_G05","APT_POLICY":"ANALYZE_APT_POLICY_RED","STARTUP_AMCL":"ANALYZE_STARTUP_AMCL_FOCUSED_RED","G03_INHERIT":"ANALYZE_INHERITANCE_RED_NO_ON_MISSION","G04_PRE_SESSION":"ANALYZE_PRE_SESSION_ORIGINAL_RED_NO_AI_CALL","G04":"ANALYZE_G04_ORIGINAL_RED_ARTIFACT"}[stage]
           Path("continuation/next.json").write_text(json.dumps(dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],jobs=r,next=next_step,release="HOLD_NO_MAIN_MERGE"),indent=2)+"\n")
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("failed_stage="+stage+"\n")
           print(next_step)

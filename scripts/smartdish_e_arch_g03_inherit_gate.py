@@ -18,6 +18,10 @@ FIXTURE={"tests/fixtures/smartdish_ci_agent_probe.py","tests/test_smartdish_ci_a
 # Narrow infrastructure-only change, proven by the mandatory apt-policy
 # prerequisite; exact installed package manifest comparison is unchanged.
 INFRA={"scripts/smartdish_e_ci_apt_policy.sh","tests/test_smartdish_e_ci_apt_policy.sh"}
+# Startup repair is a distinct changed runtime boundary. Its mandatory
+# L0/actual DDS prerequisite proves transport, not actual AMCL. Original OFF
+# never had an AMCL-only discovery gap; fresh ON still must pass all gates.
+STARTUP={"scripts/smartdish_a04_no_goal.py","scripts/smartdish_e_product_startup_amcl.py","tests/test_smartdish_e_product_startup_amcl.py","tests/smartdish_e_startup_amcl_dds.py"}
 def git(repo,*args):return subprocess.check_output(["git","-C",str(repo),*args],text=True,timeout=60).strip()
 def metadata(p):return p.startswith(("docs/reports/smartdish/e/architecture/",".github/workflows/",".github/ci-agent/"))
 def delta(repo,base,head):return set(git(repo,"diff","--name-only",base,head).splitlines())
@@ -26,11 +30,11 @@ def common_diff(repo,candidate,dds_pin):
     for pin in (SOURCE,REPLAY_PIN,dds_pin):
         subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",pin,candidate],check=True,timeout=30)
     changes=delta(repo,SOURCE,candidate)
-    need(CHANGED_RUNTIME<=changes and all(metadata(p) or p in CHANGED_RUNTIME|OFFLINE|FIXTURE|INFRA for p in changes),"INHERIT_UNEXPECTED_COMMON_CHANGE:"+str(sorted(changes-CHANGED_RUNTIME-OFFLINE-FIXTURE-INFRA)))
+    need(CHANGED_RUNTIME<=changes and all(metadata(p) or p in CHANGED_RUNTIME|OFFLINE|FIXTURE|INFRA|STARTUP for p in changes),"INHERIT_UNEXPECTED_COMMON_CHANGE:"+str(sorted(changes-CHANGED_RUNTIME-OFFLINE-FIXTURE-INFRA-STARTUP)))
     # The live observer path must be identical at both the replay and actual
     # focused DDS pins and the new G04 candidate. Only fixture or QA changes.
     for pin in (REPLAY_PIN,dds_pin):
-        need(all(metadata(p) or p in FIXTURE|INFRA or p in OFFLINE-{"scripts/smartdish_e_arch_safety_live_review.py"} for p in delta(repo,pin,candidate)),"INHERIT_OBSERVER_PROOF_DRIFT")
+        need(all(metadata(p) or p in FIXTURE|INFRA|STARTUP or p in OFFLINE-{"scripts/smartdish_e_arch_safety_live_review.py"} for p in delta(repo,pin,candidate)),"INHERIT_OBSERVER_PROOF_DRIFT")
     return sorted(changes)
 def static_receipt(root,run):
     p=root/"session/static"
@@ -60,6 +64,8 @@ def off_gate(root,repo,qa,archive,request,replay_file,dds,candidate):
     r=js(replay_file)
     need(r["result"]=="G03_ORIGINAL_RED_NOMINAL_TRANSITION_REPLAY_PASS" and r["source_sha"]==SOURCE and r["run_id"]==RUN and r["tar_sha256"]==TAR and r["internal_files"]==126 and r["history_rows"]==8489 and r["candidate_faults"]=={} and r["original_shadow"]=="FAIL" and r["scope"]=="OFFLINE_REPLAY_NOT_LIVE_GREEN" and r["motion_authorization"]=="NONE","INHERIT_REPLAY_SCOPE")
     d,n=verified_dds(dds,request);changes=common_diff(repo,candidate,request["dds_source_sha"])
+    original_evidence=js(root/"session/evidence.json")
+    need(not any(x["flags"].get("amcl") is False and all(v is True for k,v in x["flags"].items() if k!="amcl") for x in original_evidence["navigation_startup_control"]["discovery_changes"]),"INHERIT_OFF_STARTUP_FALLBACK_WOULD_CHANGE")
     orig=gate(root,repo,qa,SOURCE,RUN,"OFF",archive,original_shadow_red=True)
     return dict(gate="G03_OFF_INHERITED_PHYSICS_CHANGED_SHADOW_L1_PASS",candidate_sha=candidate,original_off=orig,
         original_shadow="FAIL",original_actual="PASS",original_b="PASS",shadow_replay_sha256=REPLAY_SHA,
