@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect actual negative 46384414498; offline DBG02 sealed provenance audit only in parallel. Pre-accept motion coverage remains pending.",
+  "next": "Check offline exact verdict correction and ongoing actual 46384414498. No new physical mission.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -634,6 +634,21 @@
       "job_id": 141731041051,
       "status": "IN_PROGRESS",
       "scope": "ACTUAL_GAZEBO_CHILD_LOSS_ADDITIVE_CANCEL_ONLY"
+    },
+    {
+      "source_sha": "9ae6db0c91706d0206ea50a464066d726c1d659c",
+      "run_id": 46384703882,
+      "job_id": 141731999218,
+      "status": "FAIL",
+      "first_fault": "PREACCEPT_SOURCE_WRONG_VERDICT_LITERAL",
+      "request_origin": "PASS",
+      "timing": "PASS",
+      "recompute": "PASS",
+      "artifact": {
+        "id": 15359179938,
+        "digest": "fc01d2af58019afb9cb0f175610ae7991c62ed5594fe8cc025fe74056819ba9e"
+      },
+      "archive_verified": true
     }
   ],
   "historical_config_diff": {
