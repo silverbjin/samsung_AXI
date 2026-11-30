@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect targeted actual nominal comparison result with read-only resource telemetry; independent B, observation and safety QA. No safety authority switch, no G03 until G02 complete.",
+  "next": "Inspect actual run 46378040439 and strict B, shadow and safety QA. Timing reviewer (separate read-only CI) preserves original RTF/gaps and resource counters, not causal proof.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -362,6 +362,13 @@
         }
       ],
       "archive_verified": true
+    },
+    {
+      "source_sha": "cd51505bbc3350aaf7f57300e902e783f80f2b9f",
+      "run_id": 46378040439,
+      "job_id": 141710159195,
+      "status": "IN_PROGRESS",
+      "scope": "ACTUAL_NOMINAL_SAFETY_SHADOW_DBG01_RESOURCE_DIAGNOSTIC"
     }
   ],
   "historical_config_diff": {
