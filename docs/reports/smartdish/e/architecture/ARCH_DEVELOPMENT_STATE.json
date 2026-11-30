@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Inspect single actual nominal preaccept retry after exact original registration handoff. Require actual mission, strict B, raw, safety and preaccept original handoff recompute. No G03 until remaining G02 complete.",
+  "next": "Inspect actual Run46406789241 on immutable d713efaf2009671f00a2239bbed02b3585b7a907 and independent QA. Do not trigger another physical run without new evidence. On GREEN continue G02 physical hazard equivalence, then G02-06/07 before G03.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1078,7 +1078,13 @@
       ],
       "tar_sha256": "2b6ac9893ef2cb4940e3783fe8382a79eb936755a92a8d7ac968ab83918adf92",
       "internal_files": 144,
-      "archive_verified": true
+      "archive_verified": true,
+      "actual_cancel_ms": 47.222945,
+      "actual_stop_dwell_s": 1.402046065,
+      "actual_stop_samples": 36,
+      "lifecycle_ack": 3,
+      "cleanup_exit": 0,
+      "velocity_commands_published": 0
     },
     {
       "source_sha": "5079f4e4d96cc6b4073f2f330029b4d99c64c7cb",
@@ -1158,6 +1164,20 @@
         "digest": "ba92739fc21185c2b25d0678f7c118853a08ecc6ece52a8f430fbd3f9f4cddce"
       },
       "archive_verified": true
+    },
+    {
+      "source_sha": "d713efaf2009671f00a2239bbed02b3585b7a907",
+      "run_id": 46406789241,
+      "job_id": 141807105654,
+      "status": "IN_PROGRESS",
+      "scope": "ACTUAL_GAZEBO_PREACCEPT_RETRY_AFTER_ORIGINAL_HANDOFF",
+      "required_reviews": [
+        "actual_three_leg_mission",
+        "B_physical_QA",
+        "raw_DDS_integrity",
+        "accepted_safety",
+        "original_preaccept_and_registration_handoff_recompute"
+      ]
     }
   ],
   "historical_config_diff": {
