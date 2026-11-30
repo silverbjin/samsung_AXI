@@ -4,15 +4,15 @@
   "branch": "feat/smartdish-e-architecture-refactor",
   "main_at_start": "1d7bbf244143aeb8a9b6c71f9c2605d53ac38b4b",
   "parent_pr": 66,
-  "ARCH_G00": "PARTIAL_SOURCE_AUDIT_HISTORICAL_ARCHIVE_CI_PENDING",
+  "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "SHADOW_L0_L1_PASS_LIVE_SAFETY_EQUIVALENCE_PENDING",
+  "ARCH_G02": "SHADOW_RECORDER_L0_L1_PASS_LATEST_SAFETY_SHADOW_L0_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Historical archive CI audit; independent latest safety shadow evaluator and coverage; no mission rerun until safe separation",
+  "next": "Latest safety shadow L0 and inventory detail review; then actual DDS acquisition and equivalence; old guard remains active",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -46,6 +46,22 @@
           "digest": "4322468024b23aa7c82531161afe891a5b6540f45213b18cff31c674e18f15e6"
         }
       ]
+    },
+    {
+      "source_sha": "73292c4c8e4cadd28b5413e304ba5d509197d7d5",
+      "run_id": 46363376508,
+      "scope": "HISTORICAL_ZIP_TAR_INVENTORY_NOT_QUALIFICATION",
+      "result": "PASS",
+      "inner_files": [
+        119,
+        120
+      ],
+      "static_common_same": 17,
+      "static_common_different": 5,
+      "artifact": {
+        "id": 15350773832,
+        "digest": "d541fb931b59da1f8e672bead9075706c6ea7c781eebcf42c69d3a4d57938a4c"
+      }
     }
   ]
 }
