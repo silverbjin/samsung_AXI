@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_05_REAL_DDS_REQUEST_ACTION_FIXTURE_PASS_PRODUCT_CHILD_BOUNDARY_PENDING",
+  "ARCH_G02": "G02_05_05_PREACCEPT_CHILD_SHADOW_PROTOCOL_IMPLEMENTED_CI_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "G02-05-05 product safety child request-bound prepare/refresh and actual UUID handoff; preserve old accepted-only wire protocol compatibility, actual pending fault cancellation; then physical hazard and evidence isolation. No G03 until G02 complete.",
+  "next": "Check actual child request refresh/contact-before-accept fixture and legacy child DDS regressions. Product Session parent wiring not yet enabled.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",

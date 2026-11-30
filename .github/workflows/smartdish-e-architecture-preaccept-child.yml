@@ -1,0 +1,72 @@
+name: SmartDish E ARCH G02-05 preaccept child DDS IPC
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'scripts/smartdish_e_arch_safety_process.py'
+      - 'scripts/smartdish_e_arch_preaccept_channel.py'
+      - 'scripts/smartdish_e_arch_preaccept.py'
+      - 'tests/smartdish_e_arch_preaccept_child_dds.py'
+      - '.github/workflows/smartdish-e-architecture-preaccept-child.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-child:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      PYTHONNOUSERSITE: '1'
+      SMARTDISH_E_ARCH_SAFETY_SHADOW: '1'
+      SMARTDISH_E_ARCH_PREACCEPT_CHILD_FIXTURE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare actual Jazzy dependencies
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p arch-preaccept-child
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git rev-parse HEAD > arch-preaccept-child/source_sha.txt
+          test "$(cat arch-preaccept-child/source_sha.txt)" = "$GITHUB_SHA"
+          SMARTDISH_CI_APT_LOG_DIR=arch-preaccept-child/apt bash scripts/smartdish_e_ci_apt.sh python3-numpy python3-scipy python3-pil python3-yaml ros-jazzy-ros-gz-interfaces ros-jazzy-nav-msgs ros-jazzy-sensor-msgs ros-jazzy-tf2-ros ros-jazzy-tf2-msgs ros-jazzy-lifecycle-msgs
+      - name: Actual isolated DDS sensor and CM service cases
+        shell: bash
+        run: |
+          set -Eeo pipefail
+          source /opt/ros/jazzy/setup.bash
+          python3 -m py_compile scripts/smartdish_e_arch_safety_process.py tests/smartdish_e_arch_preaccept_child_dds.py
+          cases=(normal_prepare contact_before_accept)
+          failed=0
+          for i in "${!cases[@]}"; do
+            export ROS_DOMAIN_ID=$((210+i))
+            c="${cases[$i]}"
+            if ! timeout --signal=TERM --kill-after=3s 30s python3 -u tests/smartdish_e_arch_preaccept_child_dds.py "$c" "arch-preaccept-child/$c" 2>&1 | tee "arch-preaccept-child/$c.log"; then failed=1; fi
+          done
+          test "$failed" = 0
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          root=Path("arch-preaccept-child")
+          rows=[json.loads(p.read_text()) for p in root.glob("*/result.json")]
+          assert len(rows)==2
+          assert all(r["result"]=="ARCH_PREACCEPT_CHILD_PASS" and r["source_sha"]==os.environ["GITHUB_SHA"] and r["run_id"]==os.environ["GITHUB_RUN_ID"] and r["velocity_messages_published"]==0 for r in rows)
+          (root/"aggregate.json").write_text(json.dumps(rows,indent=2)+"\n")
+          print("ARCH_PREACCEPT_CHILD_2_PASS")
+          PY
+      - name: Preserve exact evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p arch-preaccept-child
+          cd arch-preaccept-child
+          find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-preaccept-child-dds-${{ github.run_id }}
+          path: arch-preaccept-child/
+          if-no-files-found: error

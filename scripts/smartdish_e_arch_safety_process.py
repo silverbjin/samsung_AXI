@@ -9,9 +9,11 @@ def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
     p=argparse.ArgumentParser()
     for k in ("tf-out","safety-out","config"):p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--identity-fd",type=int,required=True);a=p.parse_args()
+    p.add_argument("--identity-fd",type=int,required=True);p.add_argument("--preaccept-shadow",action="store_true");a=p.parse_args()
     if os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("CI")!="true" or os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")!="1" or os.environ.get("WSL_DISTRO_NAME"):
         raise RuntimeError("ARCH_LIVE_SAFETY_CI_SCOPE")
+    if a.preaccept_shadow and (os.environ.get("SMARTDISH_E_ARCH_PREACCEPT_CHILD_FIXTURE")!="1" or not Path("/.dockerenv").is_file() or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST" or os.environ.get("ROS_DOMAIN_ID") not in ("210","211")):
+        raise RuntimeError("ARCH_PREACCEPT_CHILD_CI_SCOPE")
     c=json.loads(a.config.read_text());source=c["source_sha"];run=c["run_id"]
     if source!=os.environ["GITHUB_SHA"] or run!=os.environ["GITHUB_RUN_ID"] or digest(c["geometry_path"])!=c["geometry_sha256"] or digest(c["contact_sources_path"])!=c["contact_sources_sha256"]:
         raise RuntimeError("ARCH_SAFETY_CONFIG_ID")
@@ -30,6 +32,10 @@ def main():
     node=rclpy.create_node("smartdish_e_arch_safety_shadow")
     observer=LiveSafetyInputs(node,geom,sources,source,run)
     inbox=IdentityInbox(source,run,observer.bind,observer.close_goal)
+    pre=None
+    if a.preaccept_shadow:
+        from smartdish_e_arch_preaccept_channel import RequestObservation,CHANNEL
+        pre=RequestObservation(source,run,geom,lambda active:setattr(observer.state,"active",active))
     sent=0;lost=0;last=0.;last_beat=0.;last_id=None;latch=FaultLatch();immediate_fault_beats=0
     def drain():
         for _ in range(16):
@@ -40,7 +46,13 @@ def main():
             try:row=json.loads(b)
             except (ValueError,UnicodeError):
                 inbox.fault=inbox.fault or "ARCH_CHANNEL_JSON";continue
-            inbox.receive(row,time.monotonic_ns())
+            t=time.monotonic_ns()
+            if pre is not None and isinstance(row,dict) and row.get("channel")==CHANNEL:
+                pre.receive(row,t);continue
+            ok=inbox.receive(row,t)
+            if pre is not None and ok:
+                if row["kind"]=="accepted":pre.accepted(row,t)
+                elif row["kind"]=="stop_verified":pre.close(row,t)
     try:
         (a.tf_out/"ready.json").write_text(json.dumps(dict(scope="SHADOW",robot="waffle_pi",safety_inputs=True)))
         while not stop:
@@ -55,6 +67,13 @@ def main():
                 faults=[x for x in faults if x!="ACTUAL_MOVING_REGISTRATION"]
             if inbox.fault:faults.append("ARCH_SAFETY_IDENTITY_CHANNEL")
             if r and r["status"] not in ("EXACT_CURRENT","RECENT_ORIGINAL_TF_PENDING"):faults.append("ARCH_REGISTRATION_CANDIDATE_UNPROVEN")
+            if pre is not None:
+                prepared=pre.sample(row)
+                row["preaccept_receipt"]=prepared
+                if row["identity"] is not None:faults.extend(x for x in pre.faults if x not in faults)
+                if prepared is not None:
+                    try:send(sock,prepared);pre.sent+=1
+                    except (OSError,ValueError,RuntimeError):pre.lost+=1;pre.fail("PREACCEPT_CHANNEL_SEND_LOST",time.monotonic_ns(),row["health_seq"])
             row["candidate_faults"]=faults
             new_fault=latch.observe(row)
             row.update(latch.fields())
@@ -77,6 +96,7 @@ def main():
         (a.safety_out/"heartbeat_sent.json").write_text(json.dumps(dict(source_sha=source,run_id=run,
             sent=sent,lost=lost,immediate_fault_beats=immediate_fault_beats,**latch.fields(),motion_authorization="NONE"),indent=2)+"\n")
         (a.safety_out/"cm_lease.json").write_text(json.dumps(list(observer.cm_rows),indent=2)+"\n")
+        if pre is not None:(a.safety_out/"preaccept_events.json").write_text(json.dumps(pre.receipt(),indent=2)+"\n")
         node.destroy_node();rclpy.shutdown();sock.close()
-    return 0 if r["complete"] and not inbox.fault and inbox.active is None and lost==0 else 1
+    return 0 if r["complete"] and not inbox.fault and inbox.active is None and lost==0 and (pre is None or (pre.phase=="IDLE" and pre.lost==0)) else 1
 if __name__=="__main__":raise SystemExit(main())
