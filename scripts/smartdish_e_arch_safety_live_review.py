@@ -1,0 +1,140 @@
+"""Independent audit of actual product shadow history and received health.
+
+The old A safety and B physical QA remain mandatory. No authority is issued.
+The reviewer distinguishes normal sampled candidate comparison from full
+live equivalence, negative physics, pre-accept and actual cancel proof.
+"""
+import argparse,collections,gzip,hashlib,json,tempfile
+from pathlib import Path
+from smartdish_e_arch_identity_channel import identity,heartbeat_state,HEARTBEAT_MAX_AGE_S
+MAX_AGE_NS=round(HEARTBEAT_MAX_AGE_S*1e9)
+def need(ok,code):
+    if not ok:raise ValueError(code)
+def js(p):return json.loads(p.read_text())
+def lines(p):return [json.loads(l) for l in p.open()]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def candidate_faults(row):
+    v=row["verdict"];r=row["registration_candidate"]
+    faults=list(v["faults_or_missing"])
+    if r and r["status"]=="RECENT_ORIGINAL_TF_PENDING" and v["checks"]["ACTUAL_MOVING_REGISTRATION"]["status"]=="MISSING":
+        need(0<=r["pair_age_s"]<=.5 and 0<=r["pair_sim_lag_ns"]<=250_000_000,"ARCH_LIVE_RECENT_PAIR_BOUNDS")
+        faults=[x for x in faults if x!="ACTUAL_MOVING_REGISTRATION"]
+    if row.get("identity_channel_fault"):faults.append("ARCH_SAFETY_IDENTITY_CHANNEL")
+    if r and r["status"] not in ("EXACT_CURRENT","RECENT_ORIGINAL_TF_PENDING"):faults.append("ARCH_REGISTRATION_CANDIDATE_UNPROVEN")
+    return faults
+def heartbeat_window(rows,start,stop):
+    if not rows:return dict(count=0,pass_=False,reason="ARCH_HEALTH_MISSING")
+    a=[x["row"]["steady_ns"] for x in rows];b=[x["received_ns"] for x in rows]
+    age=max(y-x for x,y in zip(a,b))
+    gaps=[y-x for x,y in zip(b,b[1:])]
+    source_gaps=[y-x for x,y in zip(a,a[1:])]
+    first=b[0]-start;last=stop-a[-1]
+    ok=(0<=first<=MAX_AGE_NS and -MAX_AGE_NS<=last<=MAX_AGE_NS and
+        0<=age<=MAX_AGE_NS and all(0<=g<=MAX_AGE_NS for g in gaps+source_gaps))
+    return dict(count=len(rows),pass_=ok,first_receive_delay_ns=first,last_sample_to_stop_ns=last,
+        max_receive_age_ns=age,max_receive_gap_ns=max(gaps,default=0),max_source_gap_ns=max(source_gaps,default=0))
+def audit(root,source,run,bqa):
+    root=Path(root);p=root/"session";a=p/"architecture_shadow";s=a/"safety"
+    proc=js(a/"processes.json");cfg=js(a/"safety_config.json")
+    need(proc["source_sha"]==cfg["source_sha"]==source and proc["run_id"]==cfg["run_id"]==run,"ARCH_SAFETY_SOURCE")
+    need(cfg["geometry_sha256"]==sha(p/"static/geometry.json") and cfg["contact_sources_sha256"]==sha(p/"static/contact_sources.json"),"ARCH_SAFETY_STATIC_HASH")
+    need(not proc["errors"] and set(proc["children"])=={"recorder","tf"} and all(x["early_exit"] is None and not x["forced"] and x["exit"]==0 for x in proc["children"].values()),"ARCH_SAFETY_CHILD_EXIT")
+    writer=js(s/"writer_receipt.json");sent=js(s/"heartbeat_sent.json");received=js(a/"health_receipt.json")
+    need(writer["complete"] and writer["received"]==writer["written"] and writer["dropped"]==0 and writer["error"] is None and writer["stopped"],"ARCH_SAFETY_WRITER")
+    need(sent["source_sha"]==received["source_sha"]==source and sent["run_id"]==received["run_id"]==run and sent["lost"]==0 and received["stopped"] and received["error"] is None and sent["sent"]==received["count"]>0,"ARCH_SAFETY_HEALTH_TRANSPORT")
+    nav=lines(p/"raw_stop/nav_events.jsonl");events=js(a/"identity_sent.json");inbox=js(s/"identity_events.json");progress=js(p/"moving_progress.json")
+    need(inbox["source_sha"]==source and inbox["run_id"]==run and inbox["first_fault"] is None and inbox["active"] is None and inbox["terminal"] is None,"ARCH_SAFETY_IDENTITY_INBOX")
+    need(len(nav)==len(events)==len(inbox["rows"])==inbox["event_count"]==9,"ARCH_SAFETY_EVENT_COUNT")
+    windows={};legby={x["goal_uuid"]:x for x in progress["legs"]}
+    for n,event,got in zip(nav,events,inbox["rows"]):
+        need(got["status"]=="ACK" and got["event"]==event and got["reason"] is None,"ARCH_SAFETY_EVENT_ACK")
+        need({k:v for k,v in n.items() if k!="profile"}=={k:v for k,v in event.items() if k!="loaded_ids"},"ARCH_SAFETY_ORIGINAL_EVENT_JOIN")
+        need(0<=got["received_ns"]-event["steady_ns"]<=MAX_AGE_NS,"ARCH_SAFETY_EVENT_AGE")
+        ident=identity(event);uid=ident["goal_uuid"]
+        if event["kind"]=="accepted":
+            need(uid not in windows and event["loaded_ids"]==(legby[uid]["loaded_entity_ids"] or []),"ARCH_SAFETY_LOAD_ID")
+            windows[uid]=dict(identity=ident,start=event["steady_ns"],received_start=got["received_ns"],ids=event["loaded_ids"])
+        elif event["kind"]=="terminal":
+            need(windows[uid]["identity"]==ident and event["terminal_status"]=="SUCCEEDED","ARCH_SAFETY_TERMINAL")
+            windows[uid]["terminal"]=event["steady_ns"]
+        elif event["kind"]=="stop_verified":
+            need(windows[uid]["identity"]==ident and event["terminal_status"]=="SUCCEEDED" and windows[uid]["start"]<windows[uid]["terminal"]<event["steady_ns"],"ARCH_SAFETY_STOP_ORDER")
+            windows[uid]["stop"]=event["steady_ns"];windows[uid]["received_stop"]=got["received_ns"]
+        else:raise ValueError("ARCH_SAFETY_EVENT_KIND")
+    need(len(windows)==3 and all("stop" in w for w in windows.values()),"ARCH_SAFETY_EVENT_COVERAGE")
+    hb=lines(a/"health_received.jsonl");need(len(hb)==received["count"],"ARCH_SAFETY_HEALTH_COUNT")
+    by_seq={};groups=collections.defaultdict(list);last_seq=0
+    for h in hb:
+        row=h["row"];uid=row["identity"]["goal_uuid"];w=windows[uid]
+        need(row["health_seq"] not in by_seq and heartbeat_state(row,source,run,w["identity"],h["received_ns"],last_seq)==h["status"]=="FRESH_SHADOW","ARCH_SAFETY_HEALTH_ID_AGE")
+        need(row["writer_dropped"]==0 and row["writer_error"] is None,"ARCH_SAFETY_HEALTH_WRITER")
+        last_seq=row["health_seq"];by_seq[last_seq]=h;groups[uid].append(h)
+    metrics={uid:dict(leg=w["identity"]["leg"],goal_uuid=uid,samples=0,registration=collections.Counter(),
+        faults=collections.Counter(),first_fault=None,max_scan_age_s=0.,max_odom_age_s=0.,max_pair_age_s=0.,
+        max_pair_lag_ns=0,health=heartbeat_window(groups[uid],w["start"],w["stop"])) for uid,w in windows.items()}
+    cm=js(s/"cm_lease.json")
+    need(bool(cm) and cm[0]["event"]=="request" and cm[0]["seq"]==1,"ARCH_SAFETY_CM_TRACE_START")
+    responses={};requests={};pending=None
+    for x in cm:
+        seq=x["seq"]
+        if x["event"]=="request":
+            need(pending is None and seq==len(requests)+1,"ARCH_SAFETY_CM_REQUEST_ORDER")
+            requests[seq]={k:v for k,v in x.items() if k!="event"};pending=seq
+        elif x["event"]=="response":
+            need(seq==pending and x["sent_s"]==requests[seq]["sent_s"] and x["received_s"]>=x["sent_s"],"ARCH_SAFETY_CM_RESPONSE_ORDER")
+            responses[seq]={k:v for k,v in x.items() if k!="event"};pending=None
+        else:raise ValueError("ARCH_SAFETY_CM_EVENT_KIND")
+    seen_hb=set();h=hashlib.sha256();last=0.;count=0;logical_bytes=0
+    with gzip.open(s/"history.jsonl.gz","rb") as f:
+        for raw in f:
+            h.update(raw);logical_bytes+=len(raw);need(logical_bytes<=400_000_000 and len(raw)<=2_000_000,"ARCH_SAFETY_HISTORY_LIMIT")
+            row=json.loads(raw);count+=1;now=row["steady_s"];at=round(now*1e9)
+            need(row["health_seq"]==count and now>=last and row["source_sha"]==source and row["run_id"]==run and row["motion_authorization"]=="NONE","ARCH_SAFETY_SAMPLE_ID")
+            need(row["pose_tf"]["now_steady_s"]==now,"ARCH_SAFETY_SAMPLE_TIME")
+            last=now
+            ident=row["identity"]
+            if ident is None:continue
+            uid=ident["goal_uuid"];w=windows[uid];d=metrics[uid]
+            need(ident==w["identity"] and w["received_start"]<=at<=w["received_stop"] and row["inputs"]["loaded_ids"]==w["ids"],"ARCH_SAFETY_ACTIVE_SAMPLE_ID")
+            faults=candidate_faults(row);need(faults==row["candidate_faults"],"ARCH_SAFETY_CANDIDATE_RECEIPT")
+            r=row["registration_candidate"];need(r["identity"]==ident and r["motion_authorization"]=="NONE","ARCH_SAFETY_REGISTRATION_ID")
+            d["samples"]+=1;d["registration"][r["status"]]+=1;d["faults"].update(faults)
+            if faults and d["first_fault"] is None:d["first_fault"]=dict(health_seq=count,steady_s=now,faults=faults,checks=row["verdict"]["checks"],registration=r)
+            for k,field in (("scan_at","max_scan_age_s"),("odom_at","max_odom_age_s")):
+                if row["inputs"][k] is not None:d[field]=max(d[field],now-row["inputs"][k])
+            if r["pair_age_s"] is not None:d["max_pair_age_s"]=max(d["max_pair_age_s"],r["pair_age_s"])
+            if r["pair_sim_lag_ns"] is not None:d["max_pair_lag_ns"]=max(d["max_pair_lag_ns"],r["pair_sim_lag_ns"])
+            g=row["inputs"]["graph"];lease=g["cm_lease"];resp=lease["cm_response"]
+            if resp is not None:need(responses.get(resp["seq"])==resp,"ARCH_SAFETY_CM_ORIGIN")
+            if lease["cm_pending"] is not None:need(requests.get(lease["cm_pending"]["seq"])==lease["cm_pending"],"ARCH_SAFETY_CM_PENDING_ORIGIN")
+            if g["cm_active"]:
+                need(resp is not None and resp["state"]==3 and resp["error"] is None and 0<=lease["cm_age_s"]<=2. and 0<=resp["rtt_s"]<=2.,"ARCH_SAFETY_CM_LEASE")
+            if count in by_seq:
+                v=by_seq[count]["row"]
+                need(v["identity"]==ident and v["steady_ns"]==at and v["candidate_faults"]==faults and v["registration_status"]==r["status"],"ARCH_SAFETY_HEARTBEAT_SAMPLE_JOIN")
+                seen_hb.add(count)
+    need(h.hexdigest()==writer["logical_sha256"] and count==writer["written"] and seen_hb==set(by_seq),"ARCH_SAFETY_HISTORY_HASH_OR_HEARTBEAT_JOIN")
+    b_ok=bool(bqa and bqa.get("verdict")=="E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS" and bqa.get("source_sha")==source and str(bqa.get("run_id"))==run)
+    passed=b_ok and all(d["samples"]>0 and not d["faults"] and d["health"]["pass_"] for d in metrics.values())
+    return dict(scope="ACTUAL_PRODUCT_NOMINAL_ACCEPTED_TO_STOP_SHADOW_COMPARISON",
+        source_sha=source,run_id=run,history_sha256=h.hexdigest(),history_rows=count,
+        identity_events=9,heartbeat_count=len(hb),cm_requests=len(requests),cm_responses=len(responses),
+        legs=metrics,b_independent_qa="PASS" if b_ok else "NOT_PASS",
+        result="NOMINAL_SHADOW_COMPARISON_PASS" if passed else "NOMINAL_SHADOW_COMPARISON_FAIL",
+        not_proven=["pre_accept_safety","actual_negative_physics","actual_cancel_stop_on_new_fault","live_authority_switch"],
+        motion_authorization="NONE",existing_live_guard="UNCHANGED",safety_equivalence="NOT_PROVEN")
+def main():
+    from smartdish_e_product_qa_adapter import intake
+    p=argparse.ArgumentParser()
+    for k in ("tar","sidecar","b-qa","out"):p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--source-sha",required=True);p.add_argument("--run-id",required=True);a=p.parse_args()
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            root,id=intake(a.tar,a.sidecar,d)
+            r=audit(root,a.source_sha,a.run_id,js(a.b_qa) if a.b_qa.is_file() else None)|id
+    except Exception as exc:
+        r=dict(result="NOMINAL_SHADOW_COMPARISON_FAIL",error=type(exc).__name__+":"+str(exc),
+            source_sha=a.source_sha,run_id=a.run_id,motion_authorization="NONE",safety_equivalence="NOT_PROVEN")
+    a.out.write_text(json.dumps(r,indent=2,sort_keys=True,allow_nan=False)+"\n");print(json.dumps(r))
+    need(r["result"]=="NOMINAL_SHADOW_COMPARISON_PASS","ARCH_SAFETY_LIVE_REVIEW_FAIL")
+if __name__=="__main__":main()

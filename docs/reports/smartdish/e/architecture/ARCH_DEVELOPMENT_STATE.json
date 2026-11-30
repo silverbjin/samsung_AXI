@@ -6,13 +6,13 @@
   "parent_pr": 66,
   "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
   "ARCH_G01": "DESIGN_CANDIDATE",
-  "ARCH_G02": "G02_05_03_PROCESS_IDENTITY_SHADOW_IMPLEMENTED_FOCUSED_CI_PENDING",
+  "ARCH_G02": "G02_05_03_IPC_GREEN_LIVE_REVIEW_IMPLEMENTED_FOCUSED_CI_PENDING",
   "ARCH_G03": "NOT_RUN",
   "ARCH_G04": "NOT_RUN",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check actual focused IPC L0 and recorder regression; add independent live safety receipt review and explicit actual Gazebo run only after focused green. Existing guard unchanged; no G03.",
+  "next": "Verify new independent safety live-review L0 and IPC regression. Then one explicit G02-05 real Gazebo safety shadow nominal comparison with existing B QA. No live authority; negative physical and pre-accept/cancel remain pending.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -219,6 +219,36 @@
       "velocity_messages_published": 0,
       "actual_nav2": false,
       "safety_equivalence": "NOT_PROVEN"
+    },
+    {
+      "source_sha": "ce5df05de68f2f28cf85dd9eca4983f672375e2f",
+      "run_id": 46374217197,
+      "job_id": 141697838286,
+      "status": "PASS",
+      "l0": "7_IPC_AND_7_RECORDER",
+      "artifact": {
+        "id": 15355766400,
+        "digest": "4af15fc881fe66d3ba4f09282de51ea5bc50d789dbfde04c1354891ccad6e4a3"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "ce5df05de68f2f28cf85dd9eca4983f672375e2f",
+      "run_id": 46374217078,
+      "status": "PASS",
+      "l0": "7",
+      "l1": "ACTUAL_DDS_REQUEST_GATE_AND_RAW_GZIP_REGRESSION",
+      "artifacts": [
+        {
+          "id": 15355846324,
+          "digest": "c36b8ffd439e6cd9903d60d397f70bebb931f94e87e3ae6d08efdd27758ef4b2"
+        },
+        {
+          "id": 15355612359,
+          "digest": "01fcef1f817a76878bf2336c6d3396b319cd322f564003421e4cf684258da528"
+        }
+      ],
+      "archive_verified": true
     }
   ],
   "historical_config_diff": {
