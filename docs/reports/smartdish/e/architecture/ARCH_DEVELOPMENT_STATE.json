@@ -12,7 +12,7 @@
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Verify isolated Copilot probe candidate publish and GREEN workflow. Original G03 actual OFF and B physical QA PASS, shadow registration RED; investigate original archive offline before any physical rerun. No paid API, no Owner/main.",
+  "next": "G03 original actual archive Run46430062898 shadow registration RED: download and verify original TAR and original pairs/TO_HOME boundary offline. Prior physical mission and B QA PASS; do not repeat mission by default. Copilot Free probe end-to-end PASS including isolated candidate auto-commit; product auto-publish and repeated AI repair loop not proven. No main/Owner.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -1962,7 +1962,7 @@
     ]
   },
   "ci_agent_bridge": {
-    "status": "COPILOT_FREE_TOKEN_AND_PROBE_PATCH_PASS_AUTO_PUBLISH_PROBE_REQUESTED",
+    "status": "COPILOT_FREE_PROBE_END_TO_END_AUTO_COMMIT_AND_GREEN_PASS",
     "original_connector": "404_ACTION_NOT_FOUND_BEFORE_INVOCATION",
     "provider": "GITHUB_COPILOT_CLI_FREE",
     "provider_pin": "306c6a196a99dcc6582530c396a19d2672d5e9ec",
@@ -1987,7 +1987,7 @@
       "zip_sha256": "b47fe6b90b7caaee86b9c01f1d9c9ed43e7293c4dc9d6aefd737730f6f7e9b0d",
       "zip_verified": true
     },
-    "next": "Verify isolated probe auto-publish and independent remote GREEN by original artifact replay without extra inference; actual product auto-publication NOT ENABLED.",
+    "next": "Actual product automatic publication disabled; next develop original RED archive evidence replay and scope-specific verifier, then evaluate bounded repair candidate. Pin verified CLI 1.0.117 for next run; no paid fallback.",
     "owner_confirmed_free_and_no_paid_overage": true,
     "paid_provider_enabled": false,
     "credential": "ephemeral_GITHUB_TOKEN",
@@ -2033,6 +2033,30 @@
         {
           "id": 15388856534,
           "digest": "112b9ef8295af638eb17d49e816adbbe9900e31b89f638539b31fcfb290b67cc",
+          "zip_verified": true
+        }
+      ]
+    },
+    "publication_probe": {
+      "source_sha": "a00800a1988e570b5c08fdfa244c88bde6023434",
+      "workflow_sha": "cad6ea0615418b0b4c6183a50489126dbf0e415d",
+      "run_id": 46438758208,
+      "status": "PASS",
+      "publish_job": 141917765939,
+      "verify_job": 141917934609,
+      "branch": "ci/agent-probe-46438138263",
+      "candidate_sha": "ff5b27f3575ac1c39eb9496748d5ce6f5d3f5781",
+      "scope": "PROBE_ONLY_NOT_PRODUCT",
+      "additional_ai_invocations": 0,
+      "artifacts": [
+        {
+          "id": 15388662255,
+          "digest": "3dd68afbe12bf7bfe1547e8f5de9735326e82df76575cc930cb3ba273a375580",
+          "zip_verified": true
+        },
+        {
+          "id": 15387836950,
+          "digest": "338ca686e1bf8e09967080a15b492648c0955f9a275ebf894f5be20eb15ef8b7",
           "zip_verified": true
         }
       ]
