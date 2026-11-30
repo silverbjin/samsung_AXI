@@ -8,11 +8,11 @@
   "ARCH_G01": "DESIGN_CANDIDATE",
   "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
   "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
-  "ARCH_G04": "NAV_STARTUP_AMCL_ONLY_RED_FOCUSED_CANDIDATE_REQUESTED",
+  "ARCH_G04": "AMCL_L0_DDS_GREEN_G03_INHERIT_GREEN_ACTUAL_ON_RETRY_IN_PROGRESS",
   "ARCH_G05": "NOT_RUN",
   "ARCH_G06": "HOLD",
   "release": "HOLD_NO_MAIN_MERGE",
-  "next": "Check startup-amcl L0/DDS and apt prerequisite; G03 inheritance then actual ON only on success. Actual AMCL root mechanism not proved; candidate one no-motion update if only AMCL missing, existing all-flags and deadline intact. No user intervention, no paid API. Original REDs retained.",
+  "next": "Inspect active Run46450821263 actual-on terminal and original archive; inspect actual AMCL startup receipt, unchanged READY requirements, actual inference/mission, strict B/raw/shadow/mode parity. No duplicate dispatch. G03 inherited OFF PASS, original shadow RED retained. If actual RED, diagnose first fault before rerun. No paid API or main/Owner.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2048,6 +2048,53 @@
         }
       ],
       "agent_status": "LOG_ACQUISITION_FAIL_BEFORE_INFERENCE"
+    },
+    {
+      "source_sha": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+      "run_id": 46450821263,
+      "attempt": 1,
+      "job_id": 141960555294,
+      "status": "PASS",
+      "scope": "APT_POLICY_10_CASES_REGRESSION",
+      "tests": 10
+    },
+    {
+      "source_sha": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+      "run_id": 46450821263,
+      "attempt": 1,
+      "job_id": 141960555790,
+      "status": "PASS",
+      "scope": "AMCL_STARTUP_L0_AND_ACTUAL_DDS_FIXTURE_NOT_ACTUAL_AMCL",
+      "l0_tests": 6,
+      "state_probes": 1,
+      "update_calls": 1,
+      "actual_pose_callback_fixture": true,
+      "ack_alone_not_ready": true,
+      "artifacts": [
+        {
+          "id": 15392228587,
+          "digest": "d22fa89670ed6ff794e951cfe9a7542cd2244ab150f3ea4cdad529046c284be8",
+          "zip_verified": true
+        }
+      ]
+    },
+    {
+      "source_sha": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+      "run_id": 46450821263,
+      "attempt": 1,
+      "job_id": 141960871482,
+      "status": "PASS",
+      "scope": "G03_INHERITED_ACTUAL_OFF_WITH_STARTUP_BOUNDARY_CHANGE",
+      "original_shadow": "FAIL",
+      "changed_files": 45,
+      "artifacts": [
+        {
+          "id": 15392833233,
+          "digest": "20417ef26b38a972349161b3f168fa86c4b45e8be50ca2306b9a5da62c032cb3",
+          "zip_verified": true,
+          "gate_json_sha256": "0d30487a2305126ff50ebe465d5d27c1d28fcc2fbfc729a31b6a6f0f25f2dffa"
+        }
+      ]
     }
   ],
   "historical_config_diff": {
@@ -2228,5 +2275,18 @@
     "next_exact_seq": 5931,
     "original_actual_mission": "PASS",
     "original_b": "PASS"
+  },
+  "active_run": {
+    "source_sha": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+    "run_id": 46450821263,
+    "attempt": 1,
+    "status": "in_progress",
+    "scope": "G04_ACTUAL_SYNTHETIC_ON_AFTER_AMCL_STARTUP_FIX",
+    "apt_policy_job": 141960555294,
+    "startup_amcl_job": 141960555790,
+    "g03_gate_job": 141960871482,
+    "actual_on_job": 141961252902,
+    "actual_on_status": "in_progress",
+    "release": "HOLD"
   }
 }
