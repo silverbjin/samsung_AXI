@@ -26,7 +26,7 @@
     "TO_HOME": 0.41502
   },
   "baseline_native_rtf": null,
-  "next": "RTF51_ACTUAL_DDS_QUALIFICATION",
+  "next": "RTF04_NATIVE_PRODUCT_STARTUP_SHUTDOWN_INTEGRATION",
   "motion_authorization": "NONE",
   "owner_acceptance": "HOLD",
   "policy": {
@@ -175,6 +175,12 @@
         "base": "f044517069f06fd226ecc3ec035c4390ae4041a6",
         "motion_authorization": "NONE",
         "owner_acceptance": "HOLD"
+      },
+      "rtf51_recovery": {
+        "run": 46771277186,
+        "id": 15552521885,
+        "digest": "sha256:c224f8f6170547689dcab4f5a2c0d3d63dfe36e6344e46953901ca9bcf7f4c97",
+        "repair_sha": "aa4c04832f9d19de0e6e86aaca349e109e465c4d"
       }
     },
     "RTF06": {
