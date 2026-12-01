@@ -2,7 +2,7 @@ name: SmartDish trusted product qualification and RTF04 resume
 run-name: SmartDish product ${{ inputs.phase || 'qualify' }} ${{ inputs.candidate || '2b370157d5587ede206165b9c3241801b39adaa5' }}
 on:
   push:
-    branches: [main, infra/smartdish-product-ci-mvp-freeze]
+    branches: [main, infra/smartdish-product-ci-mvp-freeze, infra/smartdish-product-ci-safe-directory]
     paths: ['.github/workflows/smartdish-product-qualification.yml','.github/smartdish/rtf04_resume/**']
   workflow_dispatch:
     inputs:
@@ -39,7 +39,7 @@ jobs:
           python .github/smartdish/rtf04_resume/gate.py
   candidate_l0:
     needs: admit
-    if: github.ref == 'refs/heads/infra/smartdish-product-ci-mvp-freeze'
+    if: startsWith(github.ref, 'refs/heads/infra/smartdish-product-ci-')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -74,7 +74,10 @@ jobs:
           fetch-depth: 0
       - name: Confirm exact product source
         shell: bash
-        run: test "$(git -c safe.directory=\"$PWD\" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
       - name: Install static test prerequisites
         run: |
           sudo apt-get update -qq
@@ -117,7 +120,10 @@ jobs:
           fetch-depth: 0
       - name: Confirm exact product source
         shell: bash
-        run: test "$(git -c safe.directory=\"$PWD\" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
       - name: Install official ROS 2 / Gazebo Harmonic runtime
         shell: bash
         run: |
@@ -268,7 +274,10 @@ jobs:
           fetch-depth: 0
       - name: Confirm exact product source
         shell: bash
-        run: test "$(git -c safe.directory=\"$PWD\" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
       - name: Install isolated Python prerequisites
         run: |
           sudo apt-get update -qq
@@ -305,7 +314,10 @@ jobs:
           fetch-depth: 0
       - name: Confirm exact product source
         shell: bash
-        run: test "$(git -c safe.directory=\"$PWD\" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
       - name: Official packages for existing Nav2 commander
         shell: bash
         run: |
@@ -348,7 +360,10 @@ jobs:
           fetch-depth: 0
       - name: Confirm exact product source
         shell: bash
-        run: test "$(git -c safe.directory=\"$PWD\" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
       - name: Dependencies and tests
         run: |
           set -Eeuo pipefail
@@ -384,7 +399,10 @@ jobs:
           fetch-depth: 0
       - name: Confirm exact product source
         shell: bash
-        run: test "$(git -c safe.directory=\"$PWD\" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
       - name: Install toolchain and build D package without touching S7
         shell: bash
         run: |
@@ -450,7 +468,10 @@ jobs:
           fetch-depth: 0
       - name: Confirm exact product source
         shell: bash
-        run: test "$(git -c safe.directory=\"$PWD\" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
       - name: Install pure-Python dependencies and validate (NO_GOAL)
         run: |
           set -Eeuo pipefail
@@ -482,7 +503,10 @@ jobs:
           fetch-depth: 0
       - name: Confirm exact product source
         shell: bash
-        run: test "$(git -c safe.directory=\"$PWD\" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
       - name: Build existing service/C/A packages without Nav2 or models
         shell: bash
         run: |
@@ -518,7 +542,10 @@ jobs:
           fetch-depth: 0
       - name: Confirm exact product source
         shell: bash
-        run: test "$(git -c safe.directory=\"$PWD\" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
       - name: Python and syntax contracts; no Nav2 fabricated PASS
         run: |
           set -Eeuo pipefail
@@ -555,7 +582,10 @@ jobs:
           fetch-depth: 0
       - name: Confirm exact product source
         shell: bash
-        run: test "$(git -c safe.directory=\"$PWD\" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
       - name: Install official Nav2 and minimal build toolchain
         shell: bash
         run: |
@@ -604,7 +634,10 @@ jobs:
           fetch-depth: 0
       - name: Confirm exact product source
         shell: bash
-        run: test "$(git -c safe.directory=\"$PWD\" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
       - name: Python contract and safe synthetic regression (no data/model/Goals)
         run: |
           set -Eeuo pipefail
@@ -658,7 +691,10 @@ jobs:
           fetch-depth: 0
       - name: Confirm exact product source
         shell: bash
-        run: test "$(git -c safe.directory=\"$PWD\" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
       - name: Build C+D+A and verify owner-only DDS without weights/Goal
         shell: bash
         run: |

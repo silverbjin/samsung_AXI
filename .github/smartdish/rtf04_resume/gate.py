@@ -14,7 +14,7 @@ def read(path,pin):
 def main():
     phase=os.environ["PHASE"];pin=os.environ["CANDIDATE"];ref=os.environ["GITHUB_REF"]
     need(os.environ["GITHUB_REPOSITORY"]==REPO and phase in ("qualify","verify") and re.fullmatch("[0-9a-f]{40}",pin),"SCOPE")
-    need(ref in ("refs/heads/main","refs/heads/infra/smartdish-product-ci-mvp-freeze"),"TRUSTED_REF")
+    need(ref in ("refs/heads/main","refs/heads/infra/smartdish-product-ci-mvp-freeze","refs/heads/infra/smartdish-product-ci-safe-directory"),"TRUSTED_REF")
     need(head(BRANCH)==pin,"PRODUCT_HEAD")
     goal=read("RTF80_GOAL.json",pin)
     need(goal["id"]=="OWNER_OFF_RTF80" and goal["status"]=="ACTIVE" and goal["owner_acceptance"]=="HOLD" and goal["motion_authorization"]=="NONE" and goal["next"]=="RTF04_NATIVE_PRODUCT_STARTUP_SHUTDOWN_INTEGRATION","GOAL")
