@@ -1,2 +1,2 @@
 # RTF51 actual RED recovery
-Authenticated original artifact; known permission failure. Nonroot HOME and ROS_LOG_DIR isolated; AMENT setup nounset compatibility repaired; no product change. Verification pending.
+Authenticated original artifact; known permission failure. Previous nonroot and AMENT fixes preserved. Bounded warmup repeats before measurement only; exact measured DDS remains required. Verification pending.
