@@ -28,5 +28,6 @@ with p.open("rb") as f:compact_hash=hashlib.file_digest(f,"sha256").hexdigest()
 print("PERF07_ACTUAL_OWNER_RED_REPLAY="+json.dumps(dict(result="PASS_DIAGNOSTIC_ONLY",source_sha=m["source_sha"],run_id=m["run_id"],original_sha256=h,original_bytes=s.stat().st_size,compact_sha256=compact_hash,compact_bytes=p.stat().st_size,diagnostic_status=m["diagnostic_status"],archives={k:{"internal_files":v["internal_files"],"tar_sha256":v["tar_sha256"]} for k,v in m["archives"].items()},raw_records=m["archives"]["owner"]["raw_records"],motion_authorization="NONE",owner_acceptance="HOLD")))
 PY
 '@
-& "$env:SystemRoot\System32\wsl.exe" -d Ubuntu-24.04 --exec /bin/bash --noprofile --norc -c $linux
+$encoded=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($linux.Replace("`r`n","`n")))
+& "$env:SystemRoot\System32\wsl.exe" -d Ubuntu-24.04 --exec /bin/bash --noprofile --norc -c "printf '%s' $encoded | /usr/bin/base64 -d | /bin/bash --noprofile --norc"
 exit $LASTEXITCODE
