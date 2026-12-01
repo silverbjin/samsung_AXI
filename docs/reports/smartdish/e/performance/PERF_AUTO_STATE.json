@@ -80,8 +80,8 @@
       }
     }
   },
-  "next_task": "RTF05_06_ISOLATED_TF_AND_PRODUCT_SPOOL_INTEGRATION",
-  "task_status": "RTF80_ACTIVE_RTF05_06",
+  "next_task": "RTF04_PRODUCT_SPOOL_51_TOPIC_QUALIFICATION_AND_RTF05_06_INTEGRATION",
+  "task_status": "RTF80_ACTIVE_RUNTIME_INTEGRATION_REQUIRED",
   "owner_acceptance": "HOLD",
   "motion_authorization": "NONE",
   "max_ai_calls_per_run": 2,
@@ -272,7 +272,7 @@
       "TO_HOME": 0.41502
     },
     "baseline_native_rtf": null,
-    "next": "RTF05_06_ISOLATED_TF_AND_PRODUCT_SPOOL_INTEGRATION",
+    "next": "RTF04_PRODUCT_SPOOL_51_TOPIC_QUALIFICATION_AND_RTF05_06_INTEGRATION",
     "motion_authorization": "NONE",
     "owner_acceptance": "HOLD",
     "policy": {
@@ -424,7 +424,22 @@
         "fault_ns": 21995037938524,
         "available_chain_receipt_ns": 21994542671201,
         "available_at_fault": true,
-        "receipt_sha": "5cbe6fc46c5a497567a68c3a940d8ce08bf767fba3f602b7a248a96ddbea713c"
+        "receipt_sha": "5cbe6fc46c5a497567a68c3a940d8ce08bf767fba3f602b7a248a96ddbea713c",
+        "tf_ingress": {
+          "status": "PASS_ACTUAL_ISOLATED_DDS_CANDIDATE_ONLY",
+          "source": "84cd1b48671256c511a813dab2935f5059484f43",
+          "host": "DESKTOP-EDHHFAG",
+          "domain": 228,
+          "exact_stamp_ns": 10500000000,
+          "static_late_join": true,
+          "future_rejected": true,
+          "unknown_frame_rejected": true,
+          "caller_spin": false,
+          "thread_joined": true,
+          "error": null,
+          "motion_authorization": "NONE",
+          "duration_s": 2.74
+        }
       }
     }
   }
