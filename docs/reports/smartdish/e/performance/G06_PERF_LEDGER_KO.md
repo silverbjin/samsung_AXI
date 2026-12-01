@@ -3,7 +3,7 @@
 | 단계 | 상태 | 산출물/다음 행동 |
 |---|---|---|
 | PERF-01 | PASS (audit scope only) | [inventory](FEATURE_INVENTORY_KO.md) / [dependency](DEPENDENCY_MATRIX_KO.md) / [report](G06_PERF_01_AUDIT_EDU_KO.md) |
-| PERF-02 | READY | 동일 조건 성능 baseline 및 budget; native RTF, CPU/thread, GPU, contact rate, queue measurement |
+| PERF-02 | HOLD (partial actual replay PASS) | [baseline](PERFORMANCE_BASELINE_KO.md), [report](G06_PERF_02_BASELINE_EDU_KO.md), same-host native/producer/thread/GPU/queue measurement pending |
 | PERF-03 | NOT_RUN | 무손실 recorder 개선 및 replay/DDS |
 | PERF-04 | NOT_RUN | TF/물리 최적화와 안전 동등성 |
 | PERF-05 | NOT_RUN | profile contract 구현·negative |
@@ -15,3 +15,5 @@
 각 단계별 입력: requirement/predicate, baseline SHA/run/env/profile/artifact/hash, candidate functional SHA/report HEAD, transitive dependency diff, safety/evidence/functional/perf impact, hypothesis, minimum gate, actual CI/job/artifact results, metrics before/after, residual, owner, decision. 상태 READY/IN_PROGRESS/NOT_RUN/FAIL/HOLD/PASS/INHERITED_PASS를 정확 scope로 기록. CI 미종료/누락/UNKNOWN은 PASS 아님. 변경 없는 기존 검수 반복 금지. 다음 단계 전 현 단계 완료 판정과 교육용 보고서 커밋 필수. main 병합/권한 변경 별도 승인.
 
 2026-12-01: 실제 source/receipt 대조 완료. Owner shadow는 motion_authorization NONE, preaccept=false; strict ACCEPT evidence는 필수. 미확정 의존성 보존. 성능/제품 PASS 아님.
+
+2026-12-01 PERF-02: original RED replay verified locally, parser L0 focused 5 checks; workflow requested by push, final CI not yet known. SentinelX connected host differs from original owner; no matched measurement. PERF-03~08 not advanced; existing user acceptance HOLD.

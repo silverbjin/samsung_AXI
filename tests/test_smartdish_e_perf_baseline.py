@@ -1,0 +1,31 @@
+"""Focused parser boundary checks; full original archive replay is separately reported."""
+import base64
+import importlib.util
+import json
+import pathlib
+import struct
+import tempfile
+import unittest
+import zipfile
+
+p=pathlib.Path(__file__).resolve().parents[1]/'scripts/smartdish_e_perf_baseline.py'
+s=importlib.util.spec_from_file_location('baseline',p)
+b=importlib.util.module_from_spec(s);s.loader.exec_module(b)
+
+class TestBaseline(unittest.TestCase):
+    def test_little(self):
+        self.assertEqual(b.decode_clock({'cdr_base64':base64.b64encode(b'\x00\x01\x00\x00'+struct.pack('<iI',2,3)).decode()}),2000000003)
+    def test_big(self):
+        self.assertEqual(b.decode_clock({'cdr_base64':base64.b64encode(b'\x00\x00\x00\x00'+struct.pack('>iI',2,3)).decode()}),2000000003)
+    def test_short(self):
+        with self.assertRaises(ValueError):b.decode_clock({'cdr_base64':base64.b64encode(b'bad').decode()})
+    def test_bad_nsec(self):
+        with self.assertRaises(ValueError):b.decode_clock({'cdr_base64':base64.b64encode(b'\x00\x01\x00\x00'+struct.pack('<iI',1,10**9)).decode()})
+    def test_bad_hash(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/'bad.zip'
+            with zipfile.ZipFile(p,'w') as z:
+                z.writestr('DIAGNOSTIC_MANIFEST.json',json.dumps({'scope':'DIAGNOSTIC_BUNDLE_NOT_ACCEPTANCE','files':{'bad':{'bytes':3,'sha256':'0'*64}}}));z.writestr('bad',b'bad')
+            with self.assertRaisesRegex(ValueError,'ZIP_HASH'):b.replay(p)
+
+if __name__=='__main__':unittest.main()
