@@ -1,5 +1,8 @@
 {
-  "result": "RTF51_DDS_STRING_TRANSPORT_PADDING_REFERENCE_MISMATCH",
+  "result": "RTF51_LOCAL_VS_REMOTE_RAW_REFERENCE_MISMATCH",
+  "sixth_red": 46682429661,
+  "sixth_artifact": 15505059997,
+  "sixth_digest": "63fb48571c58d61b6433b76deab5d24939d8e33b42517a861f8387b0d805966b",
   "fifth_red": 46680730876,
   "fifth_artifact": 15503804191,
   "fifth_digest": "177b84f4f5e378d8f77efa3cb47f89fb6946ac0b866bbcb5a7bc106a75958cdd",
@@ -12,7 +15,7 @@
   "second_red": 46677644006,
   "second_artifact": 15504065956,
   "second_digest": "2fc399623e7dcc72fb239578801950e8aeba7757f8c7e315de7145eddad87645",
-  "repair_base": "cdd49424ba10257b38facdc9bcdadc3e0b2f991c",
+  "repair_base": "fa74d6b13ac951d5456e0102a1eb592c54132915",
   "red": 46666582403,
   "artifact": 15501182305,
   "digest": "60dfdf36a8c37433a527f9cf45ef5a1cebf6040feadd5ebebb19ce6238dac815",
@@ -23,6 +26,6 @@
   "final_conclusion": "cancelled",
   "motion_authorization": "NONE",
   "goal_pass": false,
-  "repair_run": 46682318020,
-  "trusted_main": "dde505905689015c331c35cbd0f77e2eb6462054"
+  "repair_run": 46683396467,
+  "trusted_main": "0a6cbb4da1f2174b3806ca846e77ef8a1ea4b014"
 }
