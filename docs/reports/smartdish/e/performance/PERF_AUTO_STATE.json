@@ -17,12 +17,13 @@
     "PERF05_RUNTIME_MANIFEST_L0": {
       "source_sha": "085ee3787e7597108c71a3caa984ec34d0b1e3bc",
       "run_id": 46595736940,
-      "result": "PASS_CANDIDATE_L0_INTEGRATED_FOLLOWUP_PENDING",
-      "blob_sha256": "e25131d94ebe6698f87e13d7599cd6f3a5604665dda798bccb8b80a3b89dc5ec"
+      "result": "PASS_INTEGRATED_L0_ONLY",
+      "blob_sha256": "e25131d94ebe6698f87e13d7599cd6f3a5604665dda798bccb8b80a3b89dc5ec",
+      "integrated_sha": "04499e56d3abed6ec04dfc17980d2f37bad76dbf"
     }
   },
   "next_task": "PERF05_RUNTIME_MANIFEST",
-  "task_status": "L0_INTEGRATED_FOLLOWUP_PENDING",
+  "task_status": "L0_INTEGRATED_PASS_L1_PENDING",
   "owner_acceptance": "HOLD",
   "motion_authorization": "NONE",
   "max_ai_calls_per_run": 2
