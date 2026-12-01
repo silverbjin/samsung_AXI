@@ -87,3 +87,5 @@ PERF-03/04 Cycle2 full replay PASS: 22da07ddb63e7fdbe0c95611a5464ef244521159, ra
 PERF-03/04 Cycle3 actual isolated DDS contact-only ABBA candidate, no product change. Actual test pending.
 
 PERF-03/04 Cycle3 actual DDS exact gate FAIL: typed1/native1 3926 exact, native2 missing3, typed2 missing2; all sticky fault exact. Receipt hash verified, no production admission. New test-only actual callback readiness and missing position diagnosis; no QoS or product change.
+
+PERF-03/04 Cycle3 actual readiness-controlled DDS scoped PASS: 972dfc24cd17a902c62c56aeda0901b4ac42c6ca, 3926/3926×4 exact field/order/state and first fault, typed846773→native713804ns/row (~15.7%), receipt verified. Prior RED retained. No product runtime change yet. Next contact-only candidate with provenance and fail-closed admission; PERF03 L2 FAIL_HOLD, PERF04 runtime gate HOLD, no user action.
