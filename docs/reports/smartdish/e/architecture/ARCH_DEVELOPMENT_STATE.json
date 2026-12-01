@@ -10,9 +10,9 @@
   "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
   "ARCH_G04": "PASS_ACTUAL_SYNTHETIC_ON_STRICT_B_RAW_SHADOW_COMMON_MODE",
   "ARCH_G05": "PASS_RELEASE_CANDIDATE_READY_FOR_OWNER_L3",
-  "ARCH_G06": "G06_01_OWNER_OFF_READY_AWAITING_ACTUAL_LOCAL_EXECUTION",
+  "ARCH_G06": "G06_01_OWNER_OFF_INTERRUPTED_LOCALIZATION_SERVICE_RED_DIAGNOSTIC_REQUESTED",
   "release": "G05_TEST_CANDIDATE_FROZEN_MAIN_HOLD",
-  "next": "G06-01 actual local WSL2 OFF execution at immutable G05 release PIN. User manually consents YES-E-OFF-TEST-GO and operates GUI. Inspect actual sealed archives and independent strict B/raw/shadow/manifest, plus explicit visual review, before synthetic. SentinelX read-only host listing returned no connected host; no remote launch or OS change. Preserve G05 release. No main merge.",
+  "next": "Run targeted actual Owner map_server + lifecycle_manager only with original map and isolated local DDS domain; one ZIP diagnostic. No product mission retry before evidence. Existing release PIN unchanged; single wrapper future actual OFF/ON attempts. CI bundle focused tests pending.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2627,7 +2627,7 @@
     "actual_owner": "NOT_RUN",
     "remote_access": "SENTINELX_NO_CONNECTED_HOST",
     "owner_visual": "NOT_RUN",
-    "off": "AWAITING_LOCAL_EXECUTION",
+    "off": "HOLD_LOCALIZATION_MAP_CHANGE_STATE_RESPONSE_TIMEOUT_INTERRUPTED",
     "synthetic": "NOT_RUN_BLOCKED_OFF_REVIEW",
     "private": "NOT_RUN_BLOCKED_SYNTHETIC_REVIEW",
     "main": "HOLD",
@@ -2638,6 +2638,33 @@
       "qa.tar.gz.sha256",
       "bootstrap run archive",
       "bootstrap run archive sidecar"
-    ]
+    ],
+    "original": {
+      "source_sha": "46face8766d32bbdb25edde067cc7fded7b5a790",
+      "bootstrap_run": "20261201T000356Z-570",
+      "owner_run": "20261201T000400Z-678",
+      "bootstrap_sha256": "6195c314ba5c5170978cfe4020104bd22e81ed33de2a12efae295119708dacc1",
+      "actual_sha256": "70472cece4967de30e88382e8defb4492eee526e7b120e5fd1a9ef06bd0dcfb5",
+      "internal_files": [
+        6,
+        59
+      ],
+      "verified": true,
+      "first_observed_fault": "/map_server/change_state response timeout",
+      "missing": [
+        "map",
+        "amcl",
+        "tf"
+      ],
+      "startup_calls": 0,
+      "goals": 0,
+      "velocity_commands": 0,
+      "exit_code": 130,
+      "supervisor_signal": 2,
+      "supervisor_clean": false,
+      "remaining": 0,
+      "qa": "NOT_RUN",
+      "root_cause": "DDS_RESPONSE_FAILURE_MECHANISM_UNPROVEN"
+    }
   }
 }

@@ -1,0 +1,17 @@
+name: SmartDish G06 single diagnostic bundle focused
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'scripts/smartdish_e_g06_diagnostic.py'
+      - 'tests/test_smartdish_e_g06_diagnostic.py'
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m py_compile scripts/smartdish_e_g06_diagnostic.py
+          python3 tests/test_smartdish_e_g06_diagnostic.py -v
