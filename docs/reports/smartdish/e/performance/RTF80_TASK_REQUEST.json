@@ -1,10 +1,9 @@
 {
-  "schema": 1,
   "goal": "OWNER_OFF_RTF80",
   "target": 0.8,
-  "product_pin": "d3475f36df8bd678c70b0db10054ecf88b0acd4f",
-  "task": "RTF04_NATIVE_SPOOL_QUALIFICATION",
-  "prior_ci": 46627634261,
+  "task": "RTF06_TF_INGRESS_AND_RUNTIME_INTEGRATION_QUALIFICATION",
+  "product_pin": "f044517069f06fd226ecc3ec035c4390ae4041a6",
+  "motion_authorization": "NONE",
   "owner_acceptance": "HOLD",
-  "motion_authorization": "NONE"
+  "next_on_success": "RTF04_PRODUCT_SPOOL_51_TOPIC_QUALIFICATION_AND_RTF05_06_INTEGRATION"
 }

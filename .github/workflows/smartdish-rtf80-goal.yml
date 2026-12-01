@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: d3475f36df8bd678c70b0db10054ecf88b0acd4f
+          ref: f044517069f06fd226ecc3ec035c4390ae4041a6
           path: product
           persist-credentials: false
       - name: Admit exact goal and test native metric gate
@@ -40,6 +40,7 @@ jobs:
           cd product
           python -m py_compile scripts/smartdish_e_rtf80_gate.py scripts/smartdish_e_perf_probe.py scripts/smartdish_e_arch_session_shadow.py scripts/smartdish_g06_compact.py scripts/smartdish_e_arch_owner_review.py
           bash -n scripts/smartdish_e_product_owner_once.sh
+          python -m py_compile scripts/smartdish_e_rtf80_tf_ingress.py tests/smartdish_e_rtf80_tf_ingress_dds.py
           python tests/test_smartdish_e_rtf80_gate.py -v
           python tests/test_smartdish_e_rtf80_spool.py -v
           python -m py_compile scripts/smartdish_e_rtf80_spool.py scripts/smartdish_e_rtf80_spool_replay.py tests/smartdish_e_rtf80_spool_dds.py
@@ -59,12 +60,12 @@ jobs:
           import json,os
           from pathlib import Path
           q=json.loads(Path("docs/reports/smartdish/e/performance/RTF80_TASK_REQUEST.json").read_text())
-          r=dict(request=q,controller_run=int(os.environ["GITHUB_RUN_ID"]),result="RTF04_L0_PASS_NATIVE_DDS_AND_REPLAY_REQUIRED" if os.environ["JOB_STATUS"]=="success" else "RTF04_REPAIR_REQUIRED",goal_status="ACTIVE",goal_pass=False,ai_on="HOLD",motion_authorization="NONE",owner_acceptance="HOLD")
+          r=dict(request=q,controller_run=int(os.environ["GITHUB_RUN_ID"]),result="RTF06_L0_PASS_RUNTIME_INTEGRATION_REQUIRED" if os.environ["JOB_STATUS"]=="success" else "RTF06_REPAIR_REQUIRED",goal_status="ACTIVE",goal_pass=False,ai_on="HOLD",motion_authorization="NONE",owner_acceptance="HOLD")
           Path("proof/result.json").write_text(json.dumps(r,indent=2)+"\n")
           print(json.dumps(r))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rtf80-rtf04-${{ github.run_id }}
+          name: rtf80-rtf06-${{ github.run_id }}
           path: proof/
