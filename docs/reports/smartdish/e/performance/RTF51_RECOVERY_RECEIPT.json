@@ -1,0 +1,15 @@
+{
+  "result": "ROS_LOG_DIRECTORY_PERMISSION",
+  "red": 46666582403,
+  "artifact": 15501182305,
+  "digest": "60dfdf36a8c37433a527f9cf45ef5a1cebf6040feadd5ebebb19ce6238dac815",
+  "controller_base": "c912f20a8bcc05a318b3263bb45583593d994313",
+  "product_base": "9b2ed56fa19ff732cd4a146842490d87b458dddd",
+  "job_id": 142710078640,
+  "job_log_sha256": "6c0edb151f492d9cc82fde7a836f748e0fca92276cf86306a44f0d48b279afe1",
+  "final_conclusion": "cancelled",
+  "motion_authorization": "NONE",
+  "goal_pass": false,
+  "repair_run": 46677532069,
+  "trusted_main": "1606b6d739fa9ef1c0a888a1875f7bd87a367429"
+}
