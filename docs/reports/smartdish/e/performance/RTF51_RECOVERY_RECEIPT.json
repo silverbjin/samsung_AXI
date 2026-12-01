@@ -1,5 +1,8 @@
 {
-  "result": "RTF51_LOCAL_VS_REMOTE_RAW_REFERENCE_MISMATCH",
+  "result": "RTF51_RECORDER_RECEIPT_RED",
+  "latest_red": 46683570031,
+  "latest_artifact": 15506676231,
+  "latest_digest": "aa87d79cf601d1d8709c14f727bf6ea23735754b7423d6dff90319222af6225b",
   "sixth_red": 46682429661,
   "sixth_artifact": 15505059997,
   "sixth_digest": "63fb48571c58d61b6433b76deab5d24939d8e33b42517a861f8387b0d805966b",
@@ -15,17 +18,17 @@
   "second_red": 46677644006,
   "second_artifact": 15504065956,
   "second_digest": "2fc399623e7dcc72fb239578801950e8aeba7757f8c7e315de7145eddad87645",
-  "repair_base": "fa74d6b13ac951d5456e0102a1eb592c54132915",
+  "repair_base": "0c97c14e7416c3ea071d2aa24ba9460b13b5b525",
   "red": 46666582403,
   "artifact": 15501182305,
   "digest": "60dfdf36a8c37433a527f9cf45ef5a1cebf6040feadd5ebebb19ce6238dac815",
   "controller_base": "c912f20a8bcc05a318b3263bb45583593d994313",
   "product_base": "9b2ed56fa19ff732cd4a146842490d87b458dddd",
   "job_id": 142710078640,
-  "job_log_sha256": "f1a562673055a2fa1c1faaaa8147635efc890c005739041776009da4769aa081",
+  "job_log_sha256": "6c0edb151f492d9cc82fde7a836f748e0fca92276cf86306a44f0d48b279afe1",
   "final_conclusion": "cancelled",
   "motion_authorization": "NONE",
   "goal_pass": false,
-  "repair_run": 46683396467,
-  "trusted_main": "0a6cbb4da1f2174b3806ca846e77ef8a1ea4b014"
+  "repair_run": 46771163392,
+  "trusted_main": "e102b9092feace3ce21d602621a75ee57be32095"
 }

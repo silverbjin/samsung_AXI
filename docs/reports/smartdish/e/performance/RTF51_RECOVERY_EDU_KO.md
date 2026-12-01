@@ -1,2 +1,2 @@
 # RTF51 actual RED recovery
-Authenticated original artifact; known permission failure. Previous fixes preserved; separate process existing Python RawRecorder and native raw receiver, exact CDR equality. Verification pending.
+Authenticated latest RECORDER_RECEIPT RED and historical artifacts. Candidate uses exact one-argument callback and one signal per process, preserves independent receipt diagnostics. Root cause not yet proven. Verification pending.
