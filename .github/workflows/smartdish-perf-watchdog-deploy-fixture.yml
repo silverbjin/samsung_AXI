@@ -1,0 +1,38 @@
+name: SmartDish watchdog deployment fixture launcher
+on:
+  workflow_dispatch:
+    inputs:
+      seed:
+        required: true
+        type: string
+  push:
+    branches: [feat/smartdish-perf-orchestrator]
+    paths: ['docs/reports/smartdish/e/performance/PERF_WATCHDOG_DEPLOY_FIXTURE.json']
+permissions:
+  contents: read
+  actions: write
+jobs:
+  launch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-perf-orchestrator
+          python - <<'PY'
+          import json,os,subprocess,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          from smartdish_perf_watchdog import post,WATCH,read_state
+          q=json.loads(Path("docs/reports/smartdish/e/performance/PERF_WATCHDOG_DEPLOY_FIXTURE.json").read_text())
+          assert q["seed"]=="75001" and q["motion_authorization"]=="NONE"
+          pin,state=read_state()
+          assert state["goal"]["result"]=="GOAL_PASS"
+          post(WATCH,dict(kind="fixture-crash",seed=q["seed"],parent_run="0"))
+          print("DEPLOY_FIXTURE_CRASH_DISPATCHED")
+          PY

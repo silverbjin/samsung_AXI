@@ -163,9 +163,29 @@ def exercise(out):
     need(not claim(key,pin),"WD_DUPLICATE_NOT_BLOCKED")
     result={"result":"ACTUAL_WATCHDOG_RESTART_AND_DEDUP_PASS","failed_run":crash["id"],"recovery_run":recovery["id"],"checkpoint_ref":"ci/perf-watchdog-fixture-checkpoint-"+seed,"duplicate_blocked":True,"motion_authorization":"NONE","owner_acceptance":"HOLD","ai_calls":0}
     put(out/"result.json",result);print(json.dumps(result))
+def event_fixture(seed,prior,out):
+    """A separate default-branch event delivers this isolated recovery request."""
+    out.mkdir(parents=True,exist_ok=False);pin=os.environ["GITHUB_SHA"]
+    need(seed=="75001","WD_EVENT_FIXTURE_SCOPE")
+    r=api(f"actions/runs/{prior}");authenticate(r,WATCH)
+    need(r["status"]=="completed" and r["conclusion"]=="failure" and r["head_sha"]==pin and r["display_title"]=="PERF watchdog fixture-crash "+seed,"WD_EVENT_FIXTURE_PARENT")
+    refs=api("git/matching-refs/heads/ci/perf-watchdog-fixture-checkpoint-"+seed)
+    need(any(x["ref"]=="refs/heads/ci/perf-watchdog-fixture-checkpoint-"+seed and x["object"]["sha"]==pin for x in refs),"WD_EVENT_FIXTURE_CHECKPOINT")
+    key="fixture-restart-"+str(prior)+"-1"
+    if not claim(key,pin):
+        put(out/"result.json",{"result":"DUPLICATE_EVENT_HOLD","prior":prior,"motion_authorization":"NONE"});return
+    post(WATCH,dict(kind="fixture-resume",seed=seed,parent_run=str(prior)))
+    recovery=find(WATCH,"PERF watchdog fixture-resume "+seed,pin)
+    recovery=terminal(recovery["id"],WATCH,300)
+    need(recovery["conclusion"]=="success","WD_EVENT_RECOVERY_FAILED")
+    need(not claim(key,pin),"WD_EVENT_DUPLICATE_NOT_BLOCKED")
+    result=dict(result="DEFAULT_BRANCH_EVENT_RECOVERY_PASS",failed_run=prior,recovery_run=recovery["id"],source_sha=pin,duplicate_blocked=True,motion_authorization="NONE",owner_acceptance="HOLD",ai_calls=0)
+    put(out/"result.json",result);print(json.dumps(result))
+
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("kind");p.add_argument("--out",type=Path,required=True);p.add_argument("--parent",type=int,default=46609610574);p.add_argument("--seed",default="");p.add_argument("--watchdog",type=int);p.add_argument("--product",type=Path);a=p.parse_args()
     if a.kind=="reconcile":reconcile(a.parent,a.out)
     elif a.kind=="exercise":exercise(a.out)
+    elif a.kind=="fixture-event":event_fixture(a.seed,a.parent,a.out)
     elif a.kind=="resume-goal":resume(a.product,a.out,a.parent,a.watchdog)
     else:fixture(a.kind,a.seed,a.parent,a.out)

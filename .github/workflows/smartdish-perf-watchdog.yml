@@ -8,7 +8,7 @@ on:
     inputs:
       kind:
         type: choice
-        options: [reconcile, fixture-crash, fixture-resume]
+        options: [reconcile, fixture-crash, fixture-resume, fixture-event]
         required: true
       seed:
         type: string
@@ -127,3 +127,30 @@ jobs:
         with:
           name: perf-watchdog-fixture-${{ github.run_id }}
           path: fixture/
+
+  event-fixture:
+    if: github.event_name == 'workflow_dispatch' && inputs.kind == 'fixture-event'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SEED: ${{ inputs.seed }}
+          PARENT: ${{ inputs.parent_run }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-perf-orchestrator
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          [[ "$SEED" == 75001 && "$PARENT" =~ ^[0-9]+$ ]]
+          python scripts/smartdish_perf_watchdog.py fixture-event --seed "$SEED" --parent "$PARENT" --out event-recovery
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-watchdog-event-recovery-${{ github.run_id }}
+          path: event-recovery/
