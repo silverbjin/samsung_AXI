@@ -93,3 +93,5 @@ PERF-03/04 Cycle3 actual readiness-controlled DDS scoped PASS: 972dfc24cd17a902c
 PERF-03/04 Cycle4 candidate ABI/hash-pinned native Contact adapter and optional actual LiveSafetyInputs injection, 15 existing DDS/CM cases plus native negatives CI requested. Default product path unchanged, no activation. PERF03 FAIL_HOLD.
 
 Cycle4 actual candidate adapter full archive replay requested; CI46580332006 in progress. No product activation.
+
+PERF-03/04 Cycle4 scoped PASS: CI46580332006 actual 15 DDS/CM +2 loader tests, artifact15455340496 53 internal hashes verified; actual Owner exact adapter full replay185851/185851 Contact failed0, 304990 selected, 305 checkpoints, nine negatives, same binary SHA as CI. Default typed path unchanged. Next CI nominal-only runtime integration; PERF03 L2 FAIL_HOLD and PERF04 final gate HOLD.

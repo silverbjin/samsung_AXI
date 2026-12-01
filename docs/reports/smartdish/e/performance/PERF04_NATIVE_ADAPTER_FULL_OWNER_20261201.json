@@ -1,0 +1,137 @@
+{
+  "scope": "FULL_EXACT_CANDIDATE_CONTACT_ADAPTER_REPLAY_NOT_PRODUCT",
+  "source_sha": "841829664d788c2f922e2999d859972fbfb72400",
+  "run_id": "20261201T033039Z-450",
+  "archive_sha256": "3d21bcab76e98bfbe1a659ffc9e7a4ebb6e66ca292e00e6dd8c5ac07155965b3",
+  "library_sha256": "9fd0c3d9461ef5168394e4730f8f24b597d15973a61af45f66e9eaa5674e648e",
+  "negative_cases": [
+    {
+      "name": "ordered_duplicate_hits",
+      "expected": null,
+      "actual": null,
+      "equal": true
+    },
+    {
+      "name": "unicode_unknown",
+      "expected": "CONTACT_UNEXPECTED",
+      "actual": "CONTACT_UNEXPECTED",
+      "equal": true
+    },
+    {
+      "name": "unidentified",
+      "expected": "CONTACT_UNIDENTIFIED",
+      "actual": "CONTACT_UNIDENTIFIED",
+      "equal": true
+    },
+    {
+      "name": "zero_stamp_active",
+      "expected": "ARCH_CONTACT_HEADER_INVALID",
+      "actual": "ARCH_CONTACT_HEADER_INVALID",
+      "equal": true
+    },
+    {
+      "name": "zero_stamp_idle",
+      "expected": null,
+      "actual": null,
+      "equal": true
+    },
+    {
+      "name": "empty_contacts",
+      "expected": null,
+      "actual": null,
+      "equal": true
+    },
+    {
+      "name": "unexpected_order",
+      "expected": "CONTACT_UNEXPECTED",
+      "actual": "CONTACT_UNEXPECTED",
+      "equal": true
+    },
+    {
+      "name": "source_drift",
+      "expected": "ARCH_CONTACT_SOURCE_DRIFT",
+      "actual": "ARCH_CONTACT_SOURCE_DRIFT",
+      "equal": true
+    },
+    {
+      "name": "clock_duplicate_and_reverse",
+      "expected": "ARCH_CLOCK_EPOCH_REVERSED",
+      "actual": "ARCH_CLOCK_EPOCH_REVERSED",
+      "equal": true
+    }
+  ],
+  "replay": {
+    "raw_rows": 331045,
+    "selected_rows": 304990,
+    "topic_counts": {
+      "/clock": 119139,
+      "/smartdish/a04/contact/c000": 119129,
+      "/smartdish/a04/contact/c025": 66722
+    },
+    "contact_hits": {
+      "/clock": 0,
+      "/smartdish/a04/contact/c000": 475260,
+      "/smartdish/a04/contact/c025": 66722
+    },
+    "state_checkpoints": 305,
+    "projection_sha256": "7f978c9035567f3a3680b4be257f3e20ed6d25001c35cc4d6dcece26f809a489",
+    "raw_sha256": "a3e55d87003be334b34cc588487499f540f5e2ff42f805744fe3e49f7ef93ff2",
+    "field_equal": true,
+    "state_equal": true,
+    "cumulative_decode_cpu_ms": {
+      "python_ns": 50307.286795,
+      "native_ns": 5517.839018
+    },
+    "final_state": {
+      "scan_at": null,
+      "odom_at": null,
+      "odom_twist": null,
+      "clock_fault": false,
+      "clock_observation": {
+        "stamp_ns": 141791000000,
+        "at": 481.274294968,
+        "body": {},
+        "unique": 119139
+      },
+      "scan_observation": null,
+      "odom_observation": null,
+      "contact": {
+        "seen": true,
+        "fault": null,
+        "at": 481.271559109,
+        "counts": {
+          "/smartdish/a04/contact/c000": 119129,
+          "/smartdish/a04/contact/c025": 66722
+        },
+        "categories": {
+          "GROUND_SUPPORT": 475260,
+          "TRAY_DISH": 66722
+        },
+        "silence_policy": "EVENT_ONLY_NOT_NEGATIVE_EVIDENCE"
+      },
+      "input_faults": {},
+      "callback_counts": {
+        "clock": 119139
+      }
+    }
+  },
+  "receipt": {
+    "scope": "NATIVE_CONTACT_PROJECTION_V1",
+    "abi": 1,
+    "source_sha": "841829664d788c2f922e2999d859972fbfb72400",
+    "run_id": "20261201T033039Z-450",
+    "library_sha256": "9fd0c3d9461ef5168394e4730f8f24b597d15973a61af45f66e9eaa5674e648e",
+    "attempted": 185851,
+    "decoded": 185851,
+    "failed": 0,
+    "contact_counts": {
+      "/smartdish/a04/contact/c000": 119129,
+      "/smartdish/a04/contact/c025": 66722
+    },
+    "complete": true,
+    "motion_authorization": "NONE"
+  },
+  "clock_path": "EXISTING_TYPED",
+  "motion_authorization": "NONE",
+  "acceptance": false
+}
