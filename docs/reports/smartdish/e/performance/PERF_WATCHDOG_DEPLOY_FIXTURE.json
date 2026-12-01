@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "seed": "75001",
+  "scope": "DEPLOYED_DEFAULT_BRANCH_EVENT_FIXTURE_ONLY",
+  "motion_authorization": "NONE",
+  "owner_acceptance": "HOLD"
+}
