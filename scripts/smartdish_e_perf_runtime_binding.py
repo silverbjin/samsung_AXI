@@ -46,3 +46,20 @@ def verify(evidence, source, run, ai_off, *, acceptance=True):
     if acceptance and profile != "ACCEPT":
         raise ValueError("PERF_RUNTIME_PROFILE_NOT_ACCEPT")
     return truth
+
+def verify_archive(evidence, repo, source, run, ai_off):
+    """Historical compatibility only when exact source proves no hook."""
+    if "perf_runtime_manifest" in evidence:
+        return verify(evidence, source, run, ai_off)
+    import subprocess
+    if not isinstance(source, str) or not re.fullmatch("[0-9a-f]{40}", source):
+        raise ValueError("PERF_RUNTIME_SOURCE")
+    try:
+        text = subprocess.check_output(
+            ["git", "-C", str(repo), "show", source+":scripts/smartdish_a04_no_goal.py"],
+            text=True, timeout=10)
+    except (subprocess.SubprocessError, OSError) as exc:
+        raise ValueError("PERF_RUNTIME_SOURCE_UNPROVEN") from exc
+    if "perf_runtime_binding" in text or "perf_runtime_manifest" in text:
+        raise ValueError("PERF_RUNTIME_MANIFEST_MISSING")
+    return None
