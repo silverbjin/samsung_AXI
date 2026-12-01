@@ -1,0 +1,172 @@
+name: SmartDish PERF07 product goal
+on:
+  push:
+    branches: [feat/smartdish-perf-orchestrator]
+    paths: ['docs/reports/smartdish/e/performance/PERF07_GOAL_REQUEST.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-perf07-product-goal
+  cancel-in-progress: false
+jobs:
+  admit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      pin: ${{ steps.pin.outputs.pin }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os,subprocess,base64
+          from pathlib import Path
+          q=json.loads(Path("docs/reports/smartdish/e/performance/PERF07_GOAL_REQUEST.json").read_text())
+          assert os.environ["GITHUB_REPOSITORY"]=="silverbjin/samsung_AXI" and os.environ["GITHUB_REF"]=="refs/heads/feat/smartdish-perf-orchestrator" and os.environ["GITHUB_RUN_ATTEMPT"]=="1"
+          api=lambda p:json.loads(subprocess.check_output(["gh","api","repos/silverbjin/samsung_AXI/"+p],timeout=45))
+          pin=q["product_pin"];assert api("git/ref/heads/feat/smartdish-e-observation-performance")["object"]["sha"]==pin
+          s=api("contents/docs/reports/smartdish/e/performance/PERF_AUTO_STATE.json?ref="+pin)
+          state=json.loads(base64.b64decode(s["content"]));assert state["goal"]["result"]=="GOAL_PASS" and state["next_task"]=="PERF07_COMPACT" and state["goal"]["source_sha"]==q["baseline"] and state["goal"]["product_run"]==q["baseline_run"]
+          for a in q["archives"]:
+              r=api("actions/runs/"+str(a["run"]));assert r["head_sha"]==a["source"] and r["status"]=="completed" and r["run_attempt"]==1
+              r=api("actions/artifacts/"+str(a["id"]));assert r["digest"]=="sha256:"+a["digest"] and not r["expired"]
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("pin="+pin+"\n")
+          PY
+  l0:
+    needs: admit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.admit.outputs.pin }}
+          persist-credentials: false
+      - name: Compact integrity negatives and explicit Owner scope tests
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/smartdish_g06_compact.py scripts/smartdish_e_g06_diagnostic.py scripts/smartdish_e_perf_owner_admission.py scripts/smartdish_a04_no_goal.py scripts/smartdish_a04_motion.py scripts/smartdish_e_product_session.py scripts/smartdish_e_arch_session_shadow.py scripts/smartdish_e_perf06_startup_review.py scripts/smartdish_e_arch_owner_review.py scripts/smartdish_e_perf_scan_ingress.py
+          bash -n scripts/smartdish_e_product_owner_once.sh scripts/smartdish_e_product_owner_bootstrap.sh
+          python tests/test_smartdish_g06_compact.py -v
+          python tests/test_smartdish_e_perf_owner_admission.py -v
+          python tests/test_smartdish_e_perf_scan_ingress.py -v
+          python tests/test_smartdish_e_perf_pose_bracket.py -v
+  archive:
+    needs: [admit,l0]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [red,off,on]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.admit.outputs.pin }}
+          path: product
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          mkdir proof
+          python - <<'PY'
+          import json,os,subprocess,sys,hashlib
+          from pathlib import Path
+          q=json.loads(Path("docs/reports/smartdish/e/performance/PERF07_GOAL_REQUEST.json").read_text())
+          a=next(x for x in q["archives"] if x["name"]==os.environ["MODE"])
+          p=Path("original.zip")
+          with p.open("xb") as f:subprocess.run(["gh","api",f'repos/silverbjin/samsung_AXI/actions/artifacts/{a["id"]}/zip'],stdout=f,check=True,timeout=180)
+          sys.path.insert(0,"product/scripts")
+          from smartdish_g06_compact import compact,sha
+          m=compact(p,Path("proof/compact.zip"),native=(a["source"],str(a["run"]),a["mode"],a["exit"]),expected_sha=a["digest"])
+          assert m["acceptance"] is False and m["original_zip_sha256"]==sha(p)==a["digest"] and m["archives"]["owner"]["internal_files"]>100
+          r=dict(result="PERF07_ACTUAL_ORIGINAL_COMPACT_PASS",candidate_sha=q["product_pin"],source=a,compact_sha256=sha("proof/compact.zip"),compact_bytes=Path("proof/compact.zip").stat().st_size,original_bytes=p.stat().st_size,manifest=m,motion_authorization="NONE")
+          Path("proof/result.json").write_text(json.dumps(r,indent=2))
+          print(json.dumps({k:v for k,v in r.items() if k!="manifest"}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf07-archive-${{ matrix.mode }}-${{ github.run_id }}
+          path: proof/
+  release:
+    needs: [admit,l0,archive]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.admit.outputs.pin }}
+          path: product
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: perf07-archive-*-${{ github.run_id }}
+          path: proof
+      - name: Impact-based release candidate readiness, preserve original physical evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir release
+          python - <<'PY'
+          import json,os,subprocess,sys,hashlib
+          from pathlib import Path
+          q=json.loads(Path("docs/reports/smartdish/e/performance/PERF07_GOAL_REQUEST.json").read_text())
+          pin=q["product_pin"];base=q["baseline"];rid=os.environ["GITHUB_RUN_ID"]
+          p=Path("product");git=lambda *a:subprocess.check_output(["git","-C",str(p),*a],text=True).strip()
+          assert git("rev-parse","HEAD")==pin
+          changed=git("diff","--name-only",base,pin).splitlines()
+          # Explicit change inventory; Owner path change is not an inherited Owner pass.
+          allowed={"scripts/smartdish_g06_compact.py","scripts/smartdish_e_g06_diagnostic.py","scripts/smartdish_e_perf_owner_admission.py","scripts/smartdish_e_perf_scan_ingress.py","scripts/smartdish_a04_no_goal.py","scripts/smartdish_a04_motion.py","scripts/smartdish_e_product_session.py","scripts/smartdish_e_arch_session_shadow.py","scripts/smartdish_e_perf06_startup_review.py","scripts/smartdish_e_product_owner_once.sh","scripts/smartdish_e_arch_owner_review.py","tests/test_smartdish_g06_compact.py","tests/test_smartdish_e_perf_owner_admission.py",".github/workflows/smartdish-perf06-scan-recipe.yml",".github/workflows/smartdish-perf-auto-state-l0.yml"}
+          assert all(x in allowed or x.startswith("docs/reports/smartdish/e/performance/") for x in changed),changed
+          r=[]
+          for a in q["archives"]:
+              v=json.loads((Path("proof")/f'perf07-archive-{a["name"]}-{rid}'/"result.json").read_text())
+              assert v["result"]=="PERF07_ACTUAL_ORIGINAL_COMPACT_PASS" and v["candidate_sha"]==pin and v["source"]==a;r.append(v)
+          files=["scripts/smartdish_e_g06_diagnostic.py","scripts/smartdish_g06_compact.py","scripts/smartdish_e_product_owner_bootstrap.sh","scripts/smartdish_e_product_owner_once.sh"]
+          h={k:hashlib.sha256((p/k).read_bytes()).hexdigest() for k in files}
+          result=dict(result="PERF07_COMPACT_PASS_OWNER_CANDIDATE_REVIEW_REQUIRED",source_sha=pin,run_id=int(rid),baseline_sha=base,baseline_run=q["baseline_run"],changed=changed,archive_proofs=[{k:v[k] for k in ("source","compact_sha256","compact_bytes","original_bytes")} for v in r],script_sha256=h,owner_scope="ACTUAL_OWNER_OFF_FIRST_GUI_TTY_CONSENT_REQUIRED",native_contact="CI_ONLY_OWNER_ORIGINAL_CONTACT",owner_acceptance="HOLD",motion_authorization="NONE",next="PERF08_OWNER_OFF",limitations=["Owner source admission and changed review tested L0; actual WSL2 physical execution required","Historical native pair not new candidate L2","Owner RED archive replay not included unless separately accessible"])
+          Path("release/result.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf07-owner-candidate-${{ github.run_id }}
+          path: release/
+  terminal:
+    needs: [admit,l0,archive,release]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          ADMIT: ${{ needs.admit.result }}
+          L0: ${{ needs.l0.result }}
+          ARCHIVE: ${{ needs.archive.result }}
+          RELEASE: ${{ needs.release.result }}
+        run: |
+          mkdir terminal
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          r={k:os.environ[k] for k in ("ADMIT","L0","ARCHIVE","RELEASE")}
+          Path("terminal/result.json").write_text(json.dumps(dict(stages=r,result="OWNER_CANDIDATE_REVIEW_REQUIRED" if all(x=="success" for x in r.values()) else "HOLD_OR_FAIL",motion_authorization="NONE",owner_acceptance="HOLD"),indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf07-goal-terminal-${{ github.run_id }}
+          path: terminal/

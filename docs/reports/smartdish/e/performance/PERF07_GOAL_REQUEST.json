@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "goal": "PERF07_COMPACT_TO_OWNER_READY",
+  "product_pin": "5ccf9accb6c3082de0d302239d3007734ce5acd1",
+  "baseline": "813572337147a885886e8c3ed089b9da57d219dd",
+  "baseline_run": 46608279326,
+  "archives": [
+    {
+      "name": "red",
+      "run": 46605528977,
+      "source": "db53b0145246d275f1e12d7bc828c8370c28587e",
+      "id": 15465464537,
+      "digest": "7a9e31dbf9b42237f8f48e8d92f88e67efaa3c96e5a51605f759027f500aa277",
+      "mode": "CI_OFF",
+      "exit": 1
+    },
+    {
+      "name": "off",
+      "run": 46608279326,
+      "source": "813572337147a885886e8c3ed089b9da57d219dd",
+      "id": 15467815781,
+      "digest": "1a35c83bbbf8ab35cb4f1f75690bf4043c53e123cc980b00887e2ebaf2c1a950",
+      "mode": "CI_OFF",
+      "exit": 0
+    },
+    {
+      "name": "on",
+      "run": 46608279326,
+      "source": "813572337147a885886e8c3ed089b9da57d219dd",
+      "id": 15467792730,
+      "digest": "684bb1d4ce4e141ea3179b4764dd66d55788a56fc656cce9d6d5040b04f2e4ba",
+      "mode": "CI_ON",
+      "exit": 0
+    }
+  ],
+  "max_ai_calls": 0,
+  "owner_acceptance": "HOLD",
+  "motion_authorization": "NONE"
+}
