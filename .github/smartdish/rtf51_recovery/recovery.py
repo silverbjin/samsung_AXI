@@ -8,7 +8,10 @@ ART=15501182305
 DIGEST="60dfdf36a8c37433a527f9cf45ef5a1cebf6040feadd5ebebb19ce6238dac815"
 CTRL="c912f20a8bcc05a318b3263bb45583593d994313"
 PROD="9b2ed56fa19ff732cd4a146842490d87b458dddd"
-REPAIR_BASE="0bef3a1da15260ec66731fa7454d6d44f129dc6f"
+REPAIR_BASE="cdd49424ba10257b38facdc9bcdadc3e0b2f991c"
+FIFTH_RED=46680730876
+FIFTH_ART=15503804191
+FIFTH_DIGEST="177b84f4f5e378d8f77efa3cb47f89fb6946ac0b866bbcb5a7bc106a75958cdd"
 FOURTH_RED=46679457505
 FOURTH_ART=15503483343
 FOURTH_DIGEST="07a142fda4c156e1bc4361dc975dcbf96adfdce5746502808fbd99846c998674"
@@ -64,7 +67,18 @@ def verify_red():
     with zipfile.ZipFile(io.BytesIO(b4)) as z:
         need(z.namelist()==["dds.log"] and z.testzip() is None,"FOURTH_ZIP")
         log4=z.read("dds.log").decode();need("RTF51_WARM_ROUNDS 2" in log4 and "assert set(got)==set(expected)" in log4 and "AssertionError" in log4,"FOURTH_UNKNOWN_RED")
-    return dict(result="RTF51_MEASURED_CDR_OR_COUNT_MISMATCH",fourth_red=FOURTH_RED,fourth_artifact=FOURTH_ART,fourth_digest=FOURTH_DIGEST,third_red=THIRD_RED,third_artifact=THIRD_ART,third_digest=THIRD_DIGEST,second_red=SECOND_RED,second_artifact=SECOND_ART,second_digest=SECOND_DIGEST,repair_base=REPAIR_BASE,red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(raw).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
+    fifth=api("actions/runs/"+str(FIFTH_RED))
+    need(fifth["head_sha"]=="2a219e15c428888dd1edd1f935a2cabb6fb0a5a7" and fifth["head_branch"]=="main" and fifth["head_repository"]["full_name"]==REPO and fifth["path"].split("@")[0]==".github/workflows/"+WORK and fifth["display_title"]=="RTF51 recovery verify" and fifth["status"]=="completed" and fifth["conclusion"]=="failure" and fifth["run_attempt"]==1,"FIFTH_RED_ID")
+    a5=api("actions/artifacts/"+str(FIFTH_ART));need(a5["workflow_run"]["id"]==FIFTH_RED and not a5["expired"] and a5["digest"]=="sha256:"+FIFTH_DIGEST,"FIFTH_ART_ID")
+    b5=gh("actions/artifacts/"+str(FIFTH_ART)+"/zip");need(hashlib.sha256(b5).hexdigest()==FIFTH_DIGEST,"FIFTH_ART_SHA")
+    with zipfile.ZipFile(io.BytesIO(b5)) as z:
+        need(z.namelist()==["dds.log"] and z.testzip() is None,"FIFTH_ZIP")
+        lines=z.read("dds.log").decode().splitlines();matches=[json.loads(x.split("RTF51_MEASURED_DIAGNOSTIC ",1)[1]) for x in lines if x.startswith("RTF51_MEASURED_DIAGNOSTIC ")]
+        need(len(matches)==1,"FIFTH_DIAGNOSTIC");m=matches[0]
+        need(m["received"]==m["written"]==153 and len(m["counts"])==51 and set(m["counts"].values())=={3} and len(m["mismatches"])==13 and not m["unexpected"],"FIFTH_COUNT")
+        raw=bytes.fromhex("000100000100000000");padded=raw+b"\x00"*3
+        need(all(x["original"].startswith("/collection/") and x["count"]==3 and x["expected_bytes"]==9 and x["expected_sha"]==hashlib.sha256(raw).hexdigest() and x["received_bytes"]==[12]*3 and x["received_sha"]==[hashlib.sha256(padded).hexdigest()]*3 for x in m["mismatches"]),"FIFTH_PADDING_PROOF")
+    return dict(result="RTF51_DDS_STRING_TRANSPORT_PADDING_REFERENCE_MISMATCH",fifth_red=FIFTH_RED,fifth_artifact=FIFTH_ART,fifth_digest=FIFTH_DIGEST,fourth_red=FOURTH_RED,fourth_artifact=FOURTH_ART,fourth_digest=FOURTH_DIGEST,third_red=THIRD_RED,third_artifact=THIRD_ART,third_digest=THIRD_DIGEST,second_red=SECOND_RED,second_artifact=SECOND_ART,second_digest=SECOND_DIGEST,repair_base=REPAIR_BASE,red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(raw).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
 def dispatch(phase,pin,parent):
     args=dict(ref="main",inputs=dict(phase=phase,candidate=pin,parent=str(parent)))
     subprocess.run(["gh","api","-X","POST","repos/"+REPO+"/actions/workflows/"+WORK+"/dispatches","--input","-"],input=json.dumps(args),text=True,check=True,timeout=45)
@@ -88,5 +102,5 @@ def strict_pass(rid,pin):
     with zipfile.ZipFile(io.BytesIO(b)) as z:
         need(z.testzip() is None and set(z.namelist())=={"result.json","dds.log"},"VERIFY_ZIP")
         v=json.loads(z.read("result.json"));log=z.read("dds.log").decode()
-    need(v["result"]=="RTF51_ACTUAL_DDS_PASS" and v["rows"]==153 and v["topics"]==51 and v["repair_sha"]==pin and v["product_sha"]==PROD and v["run_id"]==rid and v["goal_pass"] is False and '"result": "RTF51_ACTUAL_DDS_PASS"' in log,"VERIFY_RECEIPT")
+    need(v["result"]=="RTF51_ACTUAL_DDS_PASS" and v["rows"]==153 and v["topics"]==51 and v["repair_sha"]==pin and v["product_sha"]==PROD and v["run_id"]==rid and v["goal_pass"] is False and v["raw_reference_exact"] is True and v["publisher_transport_verified"] is True and v["fixture_sha256"]==hashlib.sha256(Path(__file__).with_name("manifest_dds_repair.py").read_bytes()).hexdigest() and '"result": "RTF51_ACTUAL_DDS_PASS"' in log,"VERIFY_RECEIPT")
     return dict(run=rid,id=a[0]["id"],digest=a[0]["digest"],repair_sha=pin)
