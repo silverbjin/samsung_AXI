@@ -53,3 +53,5 @@ PERF-03 Cycle2 encoder scoped PASS: 844af8368090f468e179a303196538d665e0de73, CI
 PERF-03 Cycle3 isolated executor A/B benchmark candidate, actual archive 5s loaded, remapped topics/51 manifest subscriptions, ABBA, same QoS, no product runtime change. L0/actual DDS pending.
 
 PERF-03 Cycle3 actual ABBA 4/4 exact 4237 CDR each, 51 subscriptions, main CPU/row 814342→782614ns (~3.90%); no drop; receipt verified. Modest gain not root cause; conservative persistent Recorder executor candidate, L0 and actual production-node DDS pending. PERF-03 remains IN_PROGRESS.
+
+PERF-03 Cycle4 L0 first FAIL 46572770679 missing NumPy in hosted pure L0 environment (7 tests passed); split ROS-dependent test to actual Owner, no runtime change in correction. Reverify.
