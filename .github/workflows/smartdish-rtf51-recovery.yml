@@ -2,7 +2,7 @@ name: SmartDish RTF51 evidence recovery
 run-name: RTF51 recovery ${{ inputs.phase || 'repair' }}
 on:
   push:
-    branches: [main, infra/smartdish-level5-rtf51-recovery, infra/smartdish-rtf51-recovery-cycle2, infra/smartdish-rtf51-recovery-cycle3, infra/smartdish-rtf51-recovery-cycle4, infra/smartdish-rtf51-recovery-cycle5]
+    branches: [main, infra/smartdish-level5-rtf51-recovery, infra/smartdish-rtf51-recovery-cycle2, infra/smartdish-rtf51-recovery-cycle3, infra/smartdish-rtf51-recovery-cycle4, infra/smartdish-rtf51-recovery-cycle5, infra/smartdish-rtf51-recovery-transport]
     paths: ['.github/workflows/smartdish-rtf51-recovery.yml','.github/smartdish/rtf51_recovery/**']
   workflow_dispatch:
     inputs:

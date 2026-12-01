@@ -27,7 +27,22 @@ D=Path("docs/reports/smartdish/e/performance")
 WORK="smartdish-rtf51-recovery.yml"
 def need(v,c):
     if not v:raise RuntimeError(c)
-def gh(p):return subprocess.check_output(["gh","api","repos/"+REPO+"/"+p],timeout=90)
+def gh(p):
+    # Read-only GET: bounded retry for explicit transient errors, never write/dispatch.
+    import time
+    for attempt in range(3):
+        try:
+            r=subprocess.run(["gh","api","repos/"+REPO+"/"+p],capture_output=True,timeout=45)
+        except subprocess.TimeoutExpired:
+            if attempt==2:raise
+            time.sleep(2**attempt);continue
+        if r.returncode==0:return r.stdout
+        err=r.stderr.decode("utf-8","replace")
+        if attempt==2 or not any("HTTP "+str(code) in err for code in (429,500,502,503,504)):
+            raise RuntimeError("GET_FAILED:"+p)
+        print("RTF51_TRANSIENT_GET_RETRY",p,attempt+1,flush=True)
+        time.sleep(2**attempt)
+    raise RuntimeError("GET_EXHAUSTED")
 def api(p):return json.loads(gh(p))
 def head(b):return api("git/ref/heads/"+b)["object"]["sha"]
 def verify_red():
