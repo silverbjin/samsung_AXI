@@ -8,7 +8,11 @@ ART=15501182305
 DIGEST="60dfdf36a8c37433a527f9cf45ef5a1cebf6040feadd5ebebb19ce6238dac815"
 CTRL="c912f20a8bcc05a318b3263bb45583593d994313"
 PROD="9b2ed56fa19ff732cd4a146842490d87b458dddd"
-REPAIR_BASE="fa74d6b13ac951d5456e0102a1eb592c54132915"
+REPAIR_BASE="0c97c14e7416c3ea071d2aa24ba9460b13b5b525"
+LATEST_RED=46683570031
+LATEST_ART=15506676231
+LATEST_DIGEST="aa87d79cf601d1d8709c14f727bf6ea23735754b7423d6dff90319222af6225b"
+LATEST_MAIN="0a6cbb4da1f2174b3806ca846e77ef8a1ea4b014"
 SIXTH_RED=46682429661
 SIXTH_ART=15505059997
 SIXTH_DIGEST="63fb48571c58d61b6433b76deab5d24939d8e33b42517a861f8387b0d805966b"
@@ -61,8 +65,8 @@ def verify_red():
     need("Built target rtf80_native_spool" in log,"RED_BUILD_MISSING")
     job=api("actions/jobs/142710078640")
     need(job["run_id"]==RED and job["head_sha"]==CTRL and job["status"]=="completed","RED_JOB_ID")
-    raw=subprocess.check_output(["gh","api","--allow-escape-sequences","repos/"+REPO+"/actions/jobs/142710078640/logs"],timeout=90)
-    err=raw.decode("utf-8")
+    original_job_log=subprocess.check_output(["gh","api","--allow-escape-sequences","repos/"+REPO+"/actions/jobs/142710078640/logs"],timeout=90)
+    err=original_job_log.decode("utf-8")
     need("Built target rtf80_native_spool" in err and "failed to initialize logging" in err and "Failed to create log directory '/nonexistent/.ros/log': 13" in err,"UNKNOWN_RED")
     second=api("actions/runs/"+str(SECOND_RED))
     need(second["head_sha"]=="1606b6d739fa9ef1c0a888a1875f7bd87a367429" and second["head_branch"]=="main" and second["head_repository"]["full_name"]==REPO and second["path"].split("@")[0]==".github/workflows/"+WORK and second["display_title"]=="RTF51 recovery verify" and second["status"]=="completed" and second["conclusion"]=="failure" and second["run_attempt"]==1,"SECOND_RED_ID")
@@ -106,7 +110,17 @@ def verify_red():
         need(len(matches)==1,"SIXTH_DIAGNOSTIC");m=matches[0]
         need(m["received"]==m["written"]==153 and len(m["native_counts"])==len(m["reference_counts"])==51 and set(m["native_counts"].values())==set(m["reference_counts"].values())=={3} and len(m["mismatches"])==13,"SIXTH_COUNT")
         need(all(x["original"].startswith("/collection/") and x["native_sha"]==[hashlib.sha256(padded).hexdigest()]*3 and x["reference_sha"]==[hashlib.sha256(raw).hexdigest()]*3 for x in m["mismatches"]),"SIXTH_LOCAL_REFERENCE_PROOF")
-    return dict(result="RTF51_LOCAL_VS_REMOTE_RAW_REFERENCE_MISMATCH",sixth_red=SIXTH_RED,sixth_artifact=SIXTH_ART,sixth_digest=SIXTH_DIGEST,fifth_red=FIFTH_RED,fifth_artifact=FIFTH_ART,fifth_digest=FIFTH_DIGEST,fourth_red=FOURTH_RED,fourth_artifact=FOURTH_ART,fourth_digest=FOURTH_DIGEST,third_red=THIRD_RED,third_artifact=THIRD_ART,third_digest=THIRD_DIGEST,second_red=SECOND_RED,second_artifact=SECOND_ART,second_digest=SECOND_DIGEST,repair_base=REPAIR_BASE,red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(raw).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
+    latest=api("actions/runs/"+str(LATEST_RED))
+    need(latest["head_sha"]==LATEST_MAIN and latest["head_branch"]=="main" and latest["head_repository"]["full_name"]==REPO and latest["path"].split("@")[0]==".github/workflows/"+WORK and latest["display_title"]=="RTF51 recovery verify" and latest["status"]=="completed" and latest["conclusion"]=="failure" and latest["run_attempt"]==1,"LATEST_RED_ID")
+    a7=api("actions/artifacts/"+str(LATEST_ART))
+    need(a7["workflow_run"]["id"]==LATEST_RED and not a7["expired"] and a7["digest"]=="sha256:"+LATEST_DIGEST,"LATEST_ART_ID")
+    b7=gh("actions/artifacts/"+str(LATEST_ART)+"/zip")
+    need(hashlib.sha256(b7).hexdigest()==LATEST_DIGEST,"LATEST_ART_SHA")
+    with zipfile.ZipFile(io.BytesIO(b7)) as z:
+        need(z.namelist()==["dds.log"] and z.testzip() is None,"LATEST_ZIP")
+        log7=z.read("dds.log").decode()
+        need("Built target rtf80_native_spool" in log7 and "RTF51_WARM_ROUNDS" in log7 and "RuntimeError: RECORDER_RECEIPT" in log7,"LATEST_UNKNOWN_RED")
+    return dict(result="RTF51_RECORDER_RECEIPT_RED",latest_red=LATEST_RED,latest_artifact=LATEST_ART,latest_digest=LATEST_DIGEST,sixth_red=SIXTH_RED,sixth_artifact=SIXTH_ART,sixth_digest=SIXTH_DIGEST,fifth_red=FIFTH_RED,fifth_artifact=FIFTH_ART,fifth_digest=FIFTH_DIGEST,fourth_red=FOURTH_RED,fourth_artifact=FOURTH_ART,fourth_digest=FOURTH_DIGEST,third_red=THIRD_RED,third_artifact=THIRD_ART,third_digest=THIRD_DIGEST,second_red=SECOND_RED,second_artifact=SECOND_ART,second_digest=SECOND_DIGEST,repair_base=REPAIR_BASE,red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(original_job_log).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
 def dispatch(phase,pin,parent):
     args=dict(ref="main",inputs=dict(phase=phase,candidate=pin,parent=str(parent)))
     subprocess.run(["gh","api","-X","POST","repos/"+REPO+"/actions/workflows/"+WORK+"/dispatches","--input","-"],input=json.dumps(args),text=True,check=True,timeout=45)
@@ -115,7 +129,7 @@ def parent(rid,phase):
     deadline=time.monotonic()+180
     while True:
         r=api("actions/runs/"+str(rid))
-        need(r["head_branch"]=="main" and r["head_repository"]["full_name"]==REPO and r["path"].split("@")[0]==".github/workflows/"+WORK and r["run_attempt"]==1 and r["display_title"]=="RTF51 recovery "+phase,"PARENT_ID")
+        need(r["head_branch"]=="main" and r["head_repository"]["full_name"]==REPO and r["path"].split("@")[0]==".github/workflows/"+WORK and r["run_attempt"]==1 and r["display_title"].startswith("RTF51 recovery "+phase+" ") and r["display_title"].rsplit(" ",1)[1].isdigit(),"PARENT_ID")
         if r["status"]=="completed":
             need(r["conclusion"]=="success","PARENT_RED");return r
         need(time.monotonic()<deadline,"PARENT_WAIT")

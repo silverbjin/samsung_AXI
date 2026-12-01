@@ -1,8 +1,8 @@
 name: SmartDish RTF51 evidence recovery
-run-name: RTF51 recovery ${{ inputs.phase || 'repair' }}
+run-name: RTF51 recovery ${{ inputs.phase || 'repair' }} ${{ inputs.parent || '46683570031' }}
 on:
   push:
-    branches: [main, infra/smartdish-level5-rtf51-recovery, infra/smartdish-rtf51-recovery-cycle2, infra/smartdish-rtf51-recovery-cycle3, infra/smartdish-rtf51-recovery-cycle4, infra/smartdish-rtf51-recovery-cycle5, infra/smartdish-rtf51-recovery-transport, infra/smartdish-rtf51-recovery-cycle6]
+    branches: [main, infra/smartdish-level5-rtf51-recovery, infra/smartdish-rtf51-recovery-cycle2, infra/smartdish-rtf51-recovery-cycle3, infra/smartdish-rtf51-recovery-cycle4, infra/smartdish-rtf51-recovery-cycle5, infra/smartdish-rtf51-recovery-transport, infra/smartdish-rtf51-recovery-cycle6, infra/smartdish-level5-rtf51-recovery-v2]
     paths: ['.github/workflows/smartdish-rtf51-recovery.yml','.github/smartdish/rtf51_recovery/**']
   workflow_dispatch:
     inputs:
@@ -34,7 +34,47 @@ jobs:
           cd .github/smartdish/rtf51_recovery
           python -m py_compile recovery.py smartdish_e_rtf80_product_spool.py test_smartdish_e_rtf80_product_spool.py
           bash -n verify_fixture.sh
+          python -m unittest discover -s . -p 'test_level5_reconcile.py' -v
           python -c 'from recovery import verify_red;print(verify_red())'
+  candidate:
+    needs: admit
+    if: github.ref == 'refs/heads/infra/smartdish-level5-rtf51-recovery-v2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 9b2ed56fa19ff732cd4a146842490d87b458dddd
+          path: product
+          persist-credentials: false
+      - name: Actual isolated candidate DDS qualification (no writes)
+        run: |
+          set -euo pipefail
+          cp .github/smartdish/rtf51_recovery/manifest_dds_repair.py product/tests/smartdish_e_rtf80_manifest_dds.py
+          mkdir proof diagnostics
+          docker run --rm -v "$PWD/product:/src:ro" -v "$PWD/.github/smartdish/rtf51_recovery/verify_fixture.sh:/verify.sh:ro" -v "$PWD/diagnostics:/diagnostics" ros:jazzy-ros-base bash /verify.sh 2>&1 | tee proof/dds.log
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=[json.loads(x) for x in Path("proof/dds.log").read_text().splitlines() if x.startswith('{"result": "RTF51_ACTUAL_DDS_PASS"')]
+          assert len(rows)==1 and rows[0]["topics"]==51 and rows[0]["rows"]==153 and rows[0]["raw_reference_exact"] is True and rows[0]["publisher_transport_verified"] is True and rows[0]["motion_authorization"]=="NONE"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtf51-v2-candidate-${{ github.run_id }}
+          path: proof/
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: rtf51-v2-failure-diagnostics-${{ github.run_id }}
+          path: diagnostics/
+          if-no-files-found: warn
   repair:
     needs: admit
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.phase == 'repair')
@@ -52,7 +92,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: fa74d6b13ac951d5456e0102a1eb592c54132915
+          ref: 0c97c14e7416c3ea071d2aa24ba9460b13b5b525
           path: controller
       - name: Evidence driven repair and immutable commit
         env:
@@ -67,13 +107,13 @@ jobs:
           v.update(repair_run=int(os.environ["GITHUB_RUN_ID"]),trusted_main=os.environ["GITHUB_SHA"])
           p=Path("controller")/D/"RTF51_RECOVERY_RECEIPT.json"
           p.write_text(json.dumps(v,indent=2)+"\n")
-          (p.parent/"RTF51_RECOVERY_EDU_KO.md").write_text("# RTF51 actual RED recovery\nAuthenticated original artifact; known permission failure. Previous fixes preserved; separate process existing Python RawRecorder and native raw receiver, exact CDR equality. Verification pending.\n")
+          (p.parent/"RTF51_RECOVERY_EDU_KO.md").write_text("# RTF51 actual RED recovery\nAuthenticated latest RECORDER_RECEIPT RED and historical artifacts. Candidate uses exact one-argument callback and one signal per process, preserves independent receipt diagnostics. Root cause not yet proven. Verification pending.\n")
           PY
           cp .github/smartdish/rtf51_recovery/verify_fixture.sh controller/scripts/smartdish_rtf51_verify_fixture.sh
           cp .github/smartdish/rtf51_recovery/manifest_dds_repair.py controller/scripts/smartdish_rtf51_manifest_dds_repair.py
           cd controller
           git add scripts/smartdish_rtf51_verify_fixture.sh scripts/smartdish_rtf51_manifest_dds_repair.py docs/reports/smartdish/e/performance/RTF51_RECOVERY_{RECEIPT.json,EDU_KO.md}
-          git -c user.name=smartdish-ci -c user.email=smartdish-ci@users.noreply.github.com commit -m "fix(ci): repair actual RTF51 separate raw recorder reference"
+          git -c user.name=smartdish-ci -c user.email=smartdish-ci@users.noreply.github.com commit -m "fix(ci): repair actual RTF51 recorder receipt candidate"
           git push origin HEAD:refs/heads/feat/smartdish-rtf51-recovery-controller
           sha=$(git rev-parse HEAD)
           cd ..
@@ -120,8 +160,8 @@ jobs:
           PY
           cmp repair/scripts/smartdish_rtf51_manifest_dds_repair.py .github/smartdish/rtf51_recovery/manifest_dds_repair.py
           cp repair/scripts/smartdish_rtf51_manifest_dds_repair.py product/tests/smartdish_e_rtf80_manifest_dds.py
-          mkdir proof
-          docker run --rm -v "$PWD/product:/src:ro" -v "$PWD/repair/scripts/smartdish_rtf51_verify_fixture.sh:/verify.sh:ro" ros:jazzy-ros-base bash /verify.sh 2>&1 | tee proof/dds.log
+          mkdir proof diagnostics
+          docker run --rm -v "$PWD/product:/src:ro" -v "$PWD/repair/scripts/smartdish_rtf51_verify_fixture.sh:/verify.sh:ro" -v "$PWD/diagnostics:/diagnostics" ros:jazzy-ros-base bash /verify.sh 2>&1 | tee proof/dds.log
           python - <<'PY'
           from recovery import *
           lines=Path("proof/dds.log").read_text().splitlines()
@@ -135,6 +175,12 @@ jobs:
         with:
           name: rtf51-recovered-${{ github.run_id }}
           path: proof/
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: rtf51-failure-diagnostics-${{ github.run_id }}
+          path: diagnostics/
+          if-no-files-found: warn
       - env:
           GH_TOKEN: ${{ github.token }}
           PIN: ${{ inputs.candidate }}

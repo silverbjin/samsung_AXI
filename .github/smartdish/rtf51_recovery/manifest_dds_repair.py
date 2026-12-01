@@ -1,5 +1,6 @@
 """Actual isolated 51-topic native vs separate production Python raw recorder proof."""
 import base64,collections,gzip,hashlib,json,os,signal,subprocess,sys,tempfile,time
+from contextlib import nullcontext
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from smartdish_e_arch_session_shadow import manifest
@@ -33,9 +34,15 @@ def reference(out):
         else:
             seen.add(t)
             if len(seen)==51:(out/"warm").write_text("1")
+    def callback_for(topic, typ):
+        # rclpy may supply MessageInfo to callbacks accepting two arguments.
+        # Bind the metadata in a closure, not optional callback arguments.
+        def receive(payload):
+            cb(topic,typ,payload)
+        return receive
     for r in rows:
         t,y=r["topic"],r["type"]
-        subs.append(node.create_subscription(get_message(y),t,lambda b,t=t,y=y:cb(t,y,b),qos(r),raw=True))
+        subs.append(node.create_subscription(get_message(y),t,callback_for(t,y),qos(r),raw=True))
     (out/"ready").write_text("1")
     try:
         while not stop and rec.writer_error is None:
@@ -51,7 +58,8 @@ def main():
     try:
         for r in rows:
             cls=get_message(r["type"]);pubs[r["topic"]]=node.create_publisher(cls,r["topic"],qos(r));expected[r["topic"]]=serialize_message(cls())
-        with tempfile.TemporaryDirectory() as d:
+        evidence=os.environ.get("RTF51_PROOF_DIR")
+        with (nullcontext(evidence) if evidence else tempfile.TemporaryDirectory()) as d:
             native=Path(d)/"native";ref=Path(d)/"reference";native.mkdir();ref.mkdir()
             p=subprocess.Popen([sys.argv[1],str(native),"--manifest51",*argv(config())])
             q=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),"--reference",str(ref)])
@@ -59,10 +67,12 @@ def main():
                 stop=time.monotonic()+seconds
                 while not fn():
                     need(p.poll() is None and q.poll() is None and time.monotonic()<stop,"FIXTURE_TIMEOUT");time.sleep(.025)
-            def terminate(proc):
-                if proc.poll() is None:proc.send_signal(signal.SIGINT)
+            def reap(proc):
                 try:return proc.wait(timeout=20)
-                except subprocess.TimeoutExpired:proc.kill();proc.wait();raise
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=5)
+                    return -signal.SIGKILL
             try:
                 wait(lambda:(native/"ready").exists() and (ref/"ready").exists() and all(x.get_subscription_count()==2 for x in pubs.values()),20)
                 until=time.monotonic()+10;rounds=0
@@ -81,9 +91,19 @@ def main():
             finally:
                 if p.poll() is None:p.send_signal(signal.SIGINT)
                 if q.poll() is None:q.send_signal(signal.SIGINT)
-                rc=terminate(p);qc=terminate(q)
-            nr=json.loads((native/"receipt.json").read_text());pr=json.loads((ref/"legacy/receipt.json").read_text())
-            need(rc==qc==0 and nr["complete"] and nr["dropped"]==0 and pr["recorder_integrity"]=="COMPLETE" and pr["dropped"]==0,"RECORDER_RECEIPT")
+                rc=reap(p);qc=reap(q)
+                print("RTF51_PROCESS_EXIT",json.dumps(dict(native_rc=rc,reference_rc=qc)),flush=True)
+            def receipt(path):
+                try:return json.loads(path.read_text())
+                except (OSError,ValueError) as exc:
+                    return {"read_error":type(exc).__name__+":"+str(exc)}
+            nr=receipt(native/"receipt.json");pr=receipt(ref/"legacy/receipt.json")
+            print("RTF51_RECORDER_RECEIPTS",json.dumps(dict(native=nr,reference=pr),default=str),flush=True)
+            need(rc==0,"NATIVE_EXIT");need(qc==0,"REFERENCE_EXIT")
+            need(nr.get("complete") is True,"NATIVE_INCOMPLETE")
+            need(nr.get("dropped")==0,"NATIVE_DROP")
+            need(pr.get("recorder_integrity")=="COMPLETE","REFERENCE_INCOMPLETE")
+            need(pr.get("dropped")==0,"REFERENCE_DROP")
             got=collections.defaultdict(list);reference=collections.defaultdict(list)
             with (native/"raw.spool").open("rb") as fp:
                 for _,t,y,b,_ in records(fp,nr["written"]):
