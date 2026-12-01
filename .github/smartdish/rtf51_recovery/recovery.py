@@ -8,6 +8,10 @@ ART=15501182305
 DIGEST="60dfdf36a8c37433a527f9cf45ef5a1cebf6040feadd5ebebb19ce6238dac815"
 CTRL="c912f20a8bcc05a318b3263bb45583593d994313"
 PROD="9b2ed56fa19ff732cd4a146842490d87b458dddd"
+REPAIR_BASE="3b51d75114a1a76f04ed284d4f58e65cb6afcd1b"
+SECOND_RED=46677644006
+SECOND_ART=15504065956
+SECOND_DIGEST="2fc399623e7dcc72fb239578801950e8aeba7757f8c7e315de7145eddad87645"
 REC="feat/smartdish-rtf51-recovery-controller"
 PB="feat/smartdish-e-observation-performance"
 D=Path("docs/reports/smartdish/e/performance")
@@ -33,7 +37,14 @@ def verify_red():
     raw=subprocess.check_output(["gh","api","--allow-escape-sequences","repos/"+REPO+"/actions/jobs/142710078640/logs"],timeout=90)
     err=raw.decode("utf-8")
     need("Built target rtf80_native_spool" in err and "failed to initialize logging" in err and "Failed to create log directory '/nonexistent/.ros/log': 13" in err,"UNKNOWN_RED")
-    return dict(result="ROS_LOG_DIRECTORY_PERMISSION",red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(raw).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
+    second=api("actions/runs/"+str(SECOND_RED))
+    need(second["head_sha"]=="1606b6d739fa9ef1c0a888a1875f7bd87a367429" and second["head_branch"]=="main" and second["head_repository"]["full_name"]==REPO and second["path"].split("@")[0]==".github/workflows/"+WORK and second["display_title"]=="RTF51 recovery verify" and second["status"]=="completed" and second["conclusion"]=="failure" and second["run_attempt"]==1,"SECOND_RED_ID")
+    a2=api("actions/artifacts/"+str(SECOND_ART));need(a2["workflow_run"]["id"]==SECOND_RED and not a2["expired"] and a2["digest"]=="sha256:"+SECOND_DIGEST,"SECOND_ART_ID")
+    b2=gh("actions/artifacts/"+str(SECOND_ART)+"/zip");need(hashlib.sha256(b2).hexdigest()==SECOND_DIGEST,"SECOND_ART_SHA")
+    with zipfile.ZipFile(io.BytesIO(b2)) as z:
+        need(z.namelist()==["dds.log"] and z.testzip() is None,"SECOND_ZIP")
+        need("AMENT_TRACE_SETUP_FILES: unbound variable" in z.read("dds.log").decode(),"SECOND_UNKNOWN_RED")
+    return dict(result="ROS_LOG_DIRECTORY_PERMISSION_AND_AMENT_NOUNSET",second_red=SECOND_RED,second_artifact=SECOND_ART,second_digest=SECOND_DIGEST,repair_base=REPAIR_BASE,red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(raw).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
 def dispatch(phase,pin,parent):
     args=dict(ref="main",inputs=dict(phase=phase,candidate=pin,parent=str(parent)))
     subprocess.run(["gh","api","-X","POST","repos/"+REPO+"/actions/workflows/"+WORK+"/dispatches","--input","-"],input=json.dumps(args),text=True,check=True,timeout=45)
