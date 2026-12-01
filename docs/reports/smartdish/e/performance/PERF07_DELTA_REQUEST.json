@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "goal": "PERF07_DELTA_SEAL_AND_PERF08_ENTRY",
+  "candidate": "efd51460dd3f35185f2e0df2c5915b1bd268c60d",
+  "prior": "5ccf9accb6c3082de0d302239d3007734ce5acd1",
+  "prior_run": 46617840778,
+  "prior_release_artifact": 15470662890,
+  "prior_release_digest": "e954ef5364336c3cbada44c6603ab94240d8e6a5d3f879a37a0e4192e4a26ce2",
+  "expected_delta": [
+    "scripts/smartdish_e_arch_safety_process.py",
+    "docs/reports/smartdish/e/performance/PERF07_CYCLE3_TYPED_OWNER_STARTUP_EDU_KO.md"
+  ],
+  "owner_acceptance": "HOLD",
+  "motion_authorization": "NONE"
+}

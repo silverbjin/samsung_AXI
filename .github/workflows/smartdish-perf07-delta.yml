@@ -1,0 +1,78 @@
+name: SmartDish PERF07 final delta seal
+on:
+  push:
+    branches: [feat/smartdish-perf-orchestrator]
+    paths: ['docs/reports/smartdish/e/performance/PERF07_DELTA_REQUEST.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-perf07-delta-seal
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: efd51460dd3f35185f2e0df2c5915b1bd268c60d
+          path: product
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exact prior GREEN and changed Owner child scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir proof
+          python - <<'PY'
+          import json,os,subprocess,hashlib,zipfile,ast
+          from pathlib import Path
+          q=json.loads(Path("docs/reports/smartdish/e/performance/PERF07_DELTA_REQUEST.json").read_text())
+          assert os.environ["GITHUB_REPOSITORY"]=="silverbjin/samsung_AXI" and os.environ["GITHUB_REF"]=="refs/heads/feat/smartdish-perf-orchestrator" and os.environ["GITHUB_RUN_ATTEMPT"]=="1"
+          api=lambda p:json.loads(subprocess.check_output(["gh","api","repos/silverbjin/samsung_AXI/"+p],timeout=45))
+          pin=q["candidate"];prior=q["prior"];p=Path("product");git=lambda *a:subprocess.check_output(["git","-C",str(p),*a],text=True)
+          assert api("git/ref/heads/feat/smartdish-e-observation-performance")["object"]["sha"]==pin==git("rev-parse","HEAD").strip()
+          assert set(git("diff","--name-only",prior,pin).splitlines())==set(q["expected_delta"])
+          r=api("actions/runs/"+str(q["prior_run"]));assert r["status"]=="completed" and r["conclusion"]=="success"
+          a=api("actions/artifacts/"+str(q["prior_release_artifact"]));assert a["digest"]=="sha256:"+q["prior_release_digest"] and not a["expired"]
+          zpath=Path("prior.zip")
+          with zpath.open("xb") as f:subprocess.run(["gh","api",f'repos/silverbjin/samsung_AXI/actions/artifacts/{a["id"]}/zip'],stdout=f,check=True,timeout=60)
+          assert hashlib.sha256(zpath.read_bytes()).hexdigest()==q["prior_release_digest"]
+          with zipfile.ZipFile(zpath) as z:
+              assert z.testzip() is None and z.namelist()==["result.json"];v=json.loads(z.read("result.json"))
+          assert v["source_sha"]==prior and v["result"]=="PERF07_COMPACT_PASS_OWNER_CANDIDATE_REVIEW_REQUIRED" and len(v["archive_proofs"])==3
+          for k,h in v["script_sha256"].items():assert hashlib.sha256((p/k).read_bytes()).hexdigest()==h
+          child="scripts/smartdish_e_arch_safety_process.py"
+          old=git("show",prior+":"+child)
+          a='    if startup and (owner or a.preaccept_shadow or not a.nominal_transition_shadow or os.environ.get("ROS_DOMAIN_ID") not in ("198","199")):'
+          b='    if startup and (a.preaccept_shadow or not a.nominal_transition_shadow or (not owner and os.environ.get("ROS_DOMAIN_ID") not in ("198","199"))):'
+          c='        if c.get("owner_observation")!=receipt:raise RuntimeError("ARCH_OWNER_CONFIG_SCOPE")'
+          d=c+'\n        if startup:\n            from smartdish_e_perf_owner_admission import require_candidate\n            require_candidate(dict(pin=source,run_id=run,off=receipt["mode"]=="off",fixture=receipt["mode"]=="fixture"),product=True)'
+          d=d.replace("\\\n","\n")
+          assert old.count(a)==old.count(c)==1 and old.replace(a,b).replace(c,d)==(p/child).read_text()
+          # Actual parsed predicate equivalence for all CI boolean/domain combinations.
+          def predicate(s):
+              node=ast.parse(s.strip()+"\n    pass").body[0]
+              return compile(ast.Expression(node.test),"<predicate>","eval")
+          import itertools,types
+          aa,bb=predicate(a),predicate(b)
+          for startup,preaccept,nominal,domain in itertools.product((False,True),(False,True),(False,True),("198","199","100","214")):
+              env={"startup":startup,"owner":False,"a":types.SimpleNamespace(preaccept_shadow=preaccept,nominal_transition_shadow=nominal),"os":types.SimpleNamespace(environ={"ROS_DOMAIN_ID":domain})}
+              assert eval(aa,{"__builtins__":{}},env)==eval(bb,{"__builtins__":{}},env)
+          v.update(source_sha=pin,prior_source_sha=prior,prior_run=q["prior_run"],delta=q["expected_delta"],qualification_run=int(os.environ["GITHUB_RUN_ID"]),result="PERF07_COMPACT_PASS_PERF08_OWNER_OFF_READY",owner_acceptance="HOLD",motion_authorization="NONE")
+          Path("proof/result.json").write_text(json.dumps(v,indent=2)+"\n")
+          print(json.dumps(v))
+          PY
+          cd product
+          python -m py_compile scripts/smartdish_e_arch_safety_process.py scripts/smartdish_e_perf_owner_admission.py
+          python tests/test_smartdish_e_perf_owner_admission.py -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf07-final-owner-entry-${{ github.run_id }}
+          path: proof/
