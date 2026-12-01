@@ -49,13 +49,15 @@ jobs:
           sys.path.insert(0,"scripts")
           from smartdish_ci_agent_patch import MODES
           mode=os.environ["MODE"];slot=os.environ["SLOT"];event=os.environ["EVENT_RUN"];source=os.environ["EVENT_SHA"]
-          assert mode in ("perf_profile","perf_diagnose") and slot in ("first","retry")
+          assert mode in ("perf_profile","perf_manifest","perf_diagnose") and slot in ("first","retry")
           assert re.fullmatch("[0-9]+",event) and re.fullmatch("[0-9a-f]{40}",source)
           data=dict(mode=mode,slot=slot,event_run=event,event_sha=source,source_sha=os.environ["GITHUB_SHA"],allowed_paths=sorted(MODES[mode]))
           base="repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions"
           api=lambda p:subprocess.check_output(["gh","api",p],timeout=40)
           if mode=="perf_profile":
               data["task"]="Implement PERF05 pure resolve contract in the sole allowed existing stub. Read tests/test_smartdish_e_perf_profile_contract.py; None defaults ACCEPT; strict uppercase profile and OFF/ON strings, lowercase SHA40, ASCII run_id [A-Za-z0-9_.-]{1,128}. All required flags true; profile_eligible is scope only, not acceptance. No runtime activation. Use only stdlib. Do not modify tests. Prior strict OFF L2 passed."
+          if mode=="perf_manifest":
+              data["task"]="Implement actual PERF05 runtime manifest pure build(profile,ai_mode,source_sha,run_id,runtime_hashes) in sole allowed existing stub. Read tests/test_smartdish_e_perf_runtime_manifest.py and trusted scripts/smartdish_e_perf_runtime_binding.py; import resolve from smartdish_e_perf_profile. Return exactly independent expected result. Validate exact seven runtime hash keys and lowercase SHA256 values; no I/O, no mutation, no authority, no launcher/test edits. Use only json/hashlib/re and resolve; simple pure AST, no decorators or annotations. Existing profile code unchanged. No runtime activation by agent."
           if mode=="perf_diagnose" or slot=="retry":
               rid=event if mode=="perf_diagnose" else os.environ["GITHUB_RUN_ID"]
               jobs=json.loads(api(base+"/runs/"+rid+"/jobs?per_page=100"))["jobs"]
