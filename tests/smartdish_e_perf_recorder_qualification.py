@@ -48,8 +48,8 @@ def main():
             # Audit helper expects a metrics receipt; this qualification records
             # integrity only, not an additional CPU performance measurement.
             receipt=json.loads((normal/"raw/receipt.json").read_text())
-            (normal/"metrics.json").write_text(json.dumps(dict(receipt=receipt,main_cpu_ns=0)))
-            result=audit(normal,expected);result.pop("main_cpu_ns");result.pop("main_cpu_per_received_ns")
+            (normal/"metrics.json").write_text(json.dumps(dict(receipt=receipt)))
+            result=audit(normal,expected)
             require(result["per_topic_exact"],"NOMINAL_CDR")
             clear()
             interrupted=root/"interrupted";interrupted.mkdir();proc=start(interrupted)

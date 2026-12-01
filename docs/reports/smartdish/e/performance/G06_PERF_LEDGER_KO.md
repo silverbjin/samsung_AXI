@@ -59,3 +59,5 @@ PERF-03 Cycle4 L0 first FAIL 46572770679 missing NumPy in hosted pure L0 environ
 PERF-03 Cycle4 persistent Recorder candidate scoped PASS: df76d0ba69e2008c6fc170e8754fe9a0943aa2f9, L0 Run46572887524 15/15; actual ROS lossless2/2 and production Recorder gzip/plain DDS exact2/2 each, clean shutdown/receipt verified. Main CPU improvement 3.9% fixture only; no whole mission. Pending affected negative writer/interrupt and high-rate actual-node qualification. PERF-03 IN_PROGRESS.
 
 PERF-03 Cycle5 production high-rate / affected writer negative qualification candidate committed; CI and actual Owner isolated execution pending.
+
+Cycle5 added independent reviewer rejection fixtures and existing writer/IPC regression; no synthetic CPU value in actual-node qualification. New CI pending.

@@ -17,3 +17,5 @@ Functional PIN df76d0ba69e2008c6fc170e8754fe9a0943aa2f9, L0 Run46572887524 Job14
 
 ## Cycle 5 — qualification candidate
 Actual production Recorder (not benchmark receiver) with same 51-topic remapped 5s workload; exact per-topic CDR/sequence/hash, normal signal close; isolated own child SIGKILL negative must lack sealed receipt. Separate deterministic writer thread queue overflow (no overwrite), gzip write ENOSPC injection (not filling disk), blocked finalize timeout must never expose sealed hash and sticky receipt. L0/Owner pending. Actual raw reviewer hash/child admission and strict B equivalence not yet claimed.
+
+Cycle5 supplement: qualification audit leaves CPU metric absent rather than dummy zero. Independent actual raw reviewer exercised on explicitly incomplete fixture: missing required topics, stream hash mismatch, CDR tamper, failed child, missing receipt. Existing real writer/socket evidence isolation regression included. No change to production safety/reviewer. CI pending.

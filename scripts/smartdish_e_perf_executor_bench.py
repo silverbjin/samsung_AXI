@@ -80,7 +80,8 @@ def audit(out,expected):
             require(digest==j["cdr_sha256"],"CDR_SHA");seen[j["topic"]].append(digest)
     require(h.hexdigest()==receipt["raw_sha256"] and i==receipt["received"]==receipt["written"] and not receipt["dropped"],"RECORDER_INTEGRITY")
     r.update(per_topic_exact=seen==expected,expected=sum(map(len,expected.values())),received=i,
-             topic_counts={k:len(v) for k,v in seen.items()},main_cpu_per_received_ns=r["main_cpu_ns"]/max(1,i))
+             topic_counts={k:len(v) for k,v in seen.items()})
+    if "main_cpu_ns" in r:r["main_cpu_per_received_ns"]=r["main_cpu_ns"]/max(1,i)
     return r
 def experiment(config,rows,pin,output):
     import rclpy
