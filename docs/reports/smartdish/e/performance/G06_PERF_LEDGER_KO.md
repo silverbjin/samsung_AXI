@@ -160,3 +160,6 @@ Run46591120496 functional PIN 165865031f5ef60f823fa299d5658c98ae93f9e4, Job14244
 
 ## PERF07 final / PERF08 entry
 - Actual archive replay and L0 CI46617840778 PASS, exact delta qualification46618224591 PASS. Actual historical Owner RED replay on target via SentinelX PASS_DIAGNOSTIC_ONLY, no new robot run. Final candidate efd51460dd3f35185f2e0df2c5915b1bd268c60d; [entry receipt](PERF07_FINAL_OWNER_ENTRY.json), [Owner runbook](PERF08_OWNER_OFF_RUNBOOK_KO.md). Native pair original preserved; PERF07 complete within diagnostic and admission scope. Next PERF08_OWNER (OFF first) waiting actual local GUI/TTY consent. Owner acceptance HOLD, synthetic/private held, main unmerged.
+
+## PERF08 Owner RED — RTF recovery
+Actual run 20261201T094853Z-4956 FAIL, ON HOLD; DDS RTF .310616/.246239 loaded, native stats not collected. See PERF08_OWNER_RTF_RED_AUDIT_KO.md. Prior CI/compact scope retained, next Owner RTF recovery before ON.

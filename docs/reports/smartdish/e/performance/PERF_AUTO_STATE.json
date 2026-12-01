@@ -81,7 +81,7 @@
     }
   },
   "next_task": "PERF08_OWNER",
-  "task_status": "PERF08_OWNER_OFF_READY_WAITING_LOCAL_GUI_TTY",
+  "task_status": "PERF08_OFF_FAIL_RTF_RECOVERY_REQUIRED",
   "owner_acceptance": "HOLD",
   "motion_authorization": "NONE",
   "max_ai_calls_per_run": 2,
@@ -229,12 +229,19 @@
     }
   },
   "owner_goal": {
-    "stage": "OFF_WAITING_LOCAL_GUI_TTY_CONSENT",
-    "synthetic_on": "HOLD_UNTIL_OFF_PASS",
-    "private_on": "HOLD_SEPARATE_MODEL_ADMISSION_AND_APPROVAL",
+    "stage": "OFF_FAIL_RTF_RECOVERY_REQUIRED",
+    "synthetic_on": "HOLD_OFF_AND_RTF_RECOVERY",
+    "private_on": "HOLD",
     "owner_acceptance": "HOLD",
     "native_contact": "NOT_ENABLED_OWNER_ORIGINAL_FULL_CONTACT",
-    "performance": "MATCHED_OWNER_RUNTIME_NOT_MEASURED",
-    "motion_authorization": "NONE"
+    "performance": "RTF_RECOVERY_REQUIRED",
+    "motion_authorization": "NONE",
+    "latest_owner_run": "20261201T094853Z-4956"
+  },
+  "owner_rtf_audit": {
+    "run": "20261201T094853Z-4956",
+    "source_sha": "efd51460dd3f35185f2e0df2c5915b1bd268c60d",
+    "result": "TARGET_NOT_DEMONSTRATED_DDS_RTF_REGRESSION",
+    "report": "PERF08_OWNER_RTF_RED_AUDIT_KO.md"
   }
 }
