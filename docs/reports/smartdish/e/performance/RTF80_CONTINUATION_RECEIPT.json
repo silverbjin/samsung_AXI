@@ -1,0 +1,9 @@
+{
+  "result": "RTF51_CANDIDATE_IMPLEMENTED_L0_PASS",
+  "controller_run": 46666531610,
+  "controller_source": "c912f20a8bcc05a318b3263bb45583593d994313",
+  "parent_run": 46630446386,
+  "base": "f044517069f06fd226ecc3ec035c4390ae4041a6",
+  "motion_authorization": "NONE",
+  "owner_acceptance": "HOLD"
+}

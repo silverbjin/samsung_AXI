@@ -26,7 +26,7 @@
     "TO_HOME": 0.41502
   },
   "baseline_native_rtf": null,
-  "next": "RTF04_PRODUCT_SPOOL_51_TOPIC_QUALIFICATION_AND_RTF05_06_INTEGRATION",
+  "next": "RTF51_ACTUAL_DDS_QUALIFICATION",
   "motion_authorization": "NONE",
   "owner_acceptance": "HOLD",
   "policy": {
@@ -166,7 +166,16 @@
         "Isolated domain 227, Clock/Contacts only; not full product 51-topic manifest",
         "Product startup receipt, bounded finalization, archive size and independent QA integration pending",
         "No product RTF measurement"
-      ]
+      ],
+      "runtime_manifest_candidate": {
+        "result": "RTF51_CANDIDATE_IMPLEMENTED_L0_PASS",
+        "controller_run": 46666531610,
+        "controller_source": "c912f20a8bcc05a318b3263bb45583593d994313",
+        "parent_run": 46630446386,
+        "base": "f044517069f06fd226ecc3ec035c4390ae4041a6",
+        "motion_authorization": "NONE",
+        "owner_acceptance": "HOLD"
+      }
     },
     "RTF06": {
       "status": "PASS_ORIGINAL_EDGE_REPLAY_CAUSAL_HYPOTHESIS_NOT_PRODUCT_FIX",
