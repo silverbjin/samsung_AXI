@@ -1,12 +1,15 @@
 {
-  "result": "RTF51_WARMUP_INCOMPLETE_AFTER_ENV_FIXES",
+  "result": "RTF51_MEASURED_CDR_OR_COUNT_MISMATCH",
+  "fourth_red": 46679457505,
+  "fourth_artifact": 15503483343,
+  "fourth_digest": "07a142fda4c156e1bc4361dc975dcbf96adfdce5746502808fbd99846c998674",
   "third_red": 46678414073,
   "third_artifact": 15504441568,
   "third_digest": "0dfc90b33879fed7815d7a33f4c72965fc1a4dc8da516eb0c39f175ff7008196",
   "second_red": 46677644006,
   "second_artifact": 15504065956,
   "second_digest": "2fc399623e7dcc72fb239578801950e8aeba7757f8c7e315de7145eddad87645",
-  "repair_base": "cd4d7c2cd451fb9fae1dfea677128baeebc42b67",
+  "repair_base": "0bef3a1da15260ec66731fa7454d6d44f129dc6f",
   "red": 46666582403,
   "artifact": 15501182305,
   "digest": "60dfdf36a8c37433a527f9cf45ef5a1cebf6040feadd5ebebb19ce6238dac815",
@@ -17,6 +20,6 @@
   "final_conclusion": "cancelled",
   "motion_authorization": "NONE",
   "goal_pass": false,
-  "repair_run": 46679314187,
-  "trusted_main": "15facb2f9b49e4def6f44827ddfbf6ecc927f213"
+  "repair_run": 46680575951,
+  "trusted_main": "2a219e15c428888dd1edd1f935a2cabb6fb0a5a7"
 }
