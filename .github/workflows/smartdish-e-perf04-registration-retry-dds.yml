@@ -1,0 +1,45 @@
+name: SmartDish PERF-04 actual DDS TF retry
+on:
+  push:
+    branches: [feat/smartdish-e-observation-performance]
+    paths:
+      - 'tests/smartdish_e_perf_registration_retry_dds.py'
+      - '.github/workflows/smartdish-e-perf04-registration-retry-dds.yml'
+permissions:
+  contents: read
+jobs:
+  actual-dds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      ROS_DOMAIN_ID: '226'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Actual Jazzy TF2 late arrival and expiry
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p perf-retry
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          SMARTDISH_CI_APT_LOG_DIR=perf-retry/apt bash scripts/smartdish_e_ci_apt.sh python3-numpy python3-scipy python3-pil python3-yaml ros-jazzy-tf2-ros ros-jazzy-tf2-msgs
+          source /opt/ros/jazzy/setup.bash
+          python3 -m py_compile tests/smartdish_e_perf_registration_retry_dds.py
+          sha256sum tests/smartdish_e_perf_registration_retry_dds.py scripts/smartdish_e_arch_registration_shadow.py scripts/smartdish_e_arch_tf_inputs.py > perf-retry/source.sha256
+          timeout --signal=TERM --kill-after=3s 30s python3 -u tests/smartdish_e_perf_registration_retry_dds.py perf-retry/actual
+      - name: Seal evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p perf-retry
+          (cd perf-retry && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf04-registration-dds-${{ github.run_id }}
+          path: perf-retry/
+          if-no-files-found: error
