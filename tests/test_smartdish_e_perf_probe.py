@@ -2,7 +2,8 @@ import sys,unittest,os
 from pathlib import Path
 from types import SimpleNamespace as NS
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from smartdish_e_perf_probe import Counter,Collector,ns,thread_delta,thread_snapshot
+from smartdish_e_perf_probe import Counter,Collector,ProbeChild,ns,thread_delta,thread_snapshot
+import tempfile,json
 class Tests(unittest.TestCase):
     def test_count(self):
         c=Counter()
@@ -32,4 +33,11 @@ class Tests(unittest.TestCase):
         t=thread_snapshot(os.getpid())
         self.assertTrue(any(r["pid"]==os.getpid() for r in t["rows"]))
         self.assertFalse(t["truncated"])
+    def test_missing_child_holds(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=ProbeChild(d,"a"*40,"fixture","perf_fixture",[])
+            self.assertEqual(p.close()["status"],"PERF_DIAGNOSTIC_HOLD")
+            self.assertEqual(json.loads((Path(d)/"perf_native_receipt.json").read_text())["motion_authorization"],"NONE")
+    def test_child_bad_scope(self):
+        with self.assertRaises(ValueError):ProbeChild("/tmp","bad","fixture","perf_fixture",[])
 if __name__=="__main__":unittest.main()

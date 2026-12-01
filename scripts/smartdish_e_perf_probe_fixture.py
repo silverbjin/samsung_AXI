@@ -2,7 +2,7 @@
 """Isolated no-robot Gazebo smoke; no product launch, no ROS actions."""
 import argparse, hashlib, json, os, signal, subprocess, tempfile, time, uuid
 from pathlib import Path
-from smartdish_e_perf_probe import collect
+from smartdish_e_perf_probe import ProbeChild
 SDF="""<sdf version="1.8"><world name="perf_fixture">
 <physics name="p" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1</real_time_factor></physics>
 <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
@@ -22,7 +22,12 @@ def main():
             try:
                 time.sleep(3)
                 if proc.poll() is not None:raise RuntimeError("FIXTURE_EARLY_EXIT")
-                result=collect("perf_fixture",["/smartdish/a04/contact/c000"],os.getpid(),10,a.source_sha,run)
+                child=ProbeChild(root,a.source_sha,run,"perf_fixture",["/smartdish/a04/contact/c000"])
+                child.start()
+                try:time.sleep(10)
+                finally:child_receipt=child.close()
+                result=json.loads((root/"perf_native.json").read_text())
+                result["probe_child_receipt"]=child_receipt
             finally:
                 if proc.poll() is None:
                     os.killpg(proc.pid,signal.SIGINT)
@@ -36,5 +41,5 @@ def main():
                     log.seek(0);result["fixture_log_tail"]=log.read()[-3000:]
                     with a.out.open("x") as f:json.dump(result,f,allow_nan=False,separators=(",",":"))
     print(json.dumps({k:result[k] for k in ("run_id","status","native_stats_received","fixture_contact_seen","fixture_server_exit","contacts","callback_errors")}))
-    return 0 if result["status"]=="MEASURED_REVIEW_REQUIRED" and result["fixture_contact_seen"] and proc.returncode in (0,-signal.SIGINT,130) else 3
+    return 0 if result["status"]=="MEASURED_REVIEW_REQUIRED" and result["fixture_contact_seen"] and result["probe_child_receipt"]["status"]=="MEASURED_REVIEW_REQUIRED" and result["stop_requested"] and proc.returncode in (0,-signal.SIGINT,130) else 3
 if __name__=="__main__":raise SystemExit(main())

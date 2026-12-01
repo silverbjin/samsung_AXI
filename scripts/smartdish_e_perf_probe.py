@@ -4,12 +4,15 @@ Never sends robot commands or changes system settings. Transport counts are
 subscriber observations, not publisher completeness. No acceptance decision.
 """
 import argparse
+import hashlib
 import json
 import math
 import os
 from pathlib import Path
 import re
+import signal
 import subprocess
+import sys
 import threading
 import time
 from smartdish_e_arch_resource_probe import proc_stat, subtree
@@ -117,8 +120,8 @@ class Collector:
             if not math.isfinite(row["native_rtf"]):raise ValueError("RTF")
             with self.lock:
                 self.stats_count+=1
-                # 6000 rows is bounded; incomplete traces are explicitly marked.
-                if len(self.stats)<6000:self.stats.append(row)
+                # 12000 rows is bounded; incomplete traces are explicitly marked.
+                if len(self.stats)<12000:self.stats.append(row)
                 else:self.stats_truncated=True
         except (ValueError,OverflowError):
             with self.lock:self.errors+=1
@@ -144,16 +147,17 @@ class Collector:
                         contacts={c:v.result() for c,v in self.counters.items()})
 
 
-def collect(world,contacts,root_pid,duration,source_sha,run_id):
+def collect(world,contacts,root_pid,duration,source_sha,run_id,stop=None):
+    stop=threading.Event() if stop is None else stop
     if not PIN.fullmatch(source_sha) or not re.fullmatch(r"[A-Za-z0-9_-]{1,96}",run_id):
         raise ValueError("PROBE_IDENTITY")
     partition=os.environ.get("GZ_PARTITION","")
     if not partition.startswith(("smartdish_a04_owner_","smartdish_perf_fixture_","smartdish_a04_e_")):
         raise ValueError("PROBE_PARTITION")
-    if not 1<=duration<=600 or root_pid<=0:raise ValueError("PROBE_BOUNDS")
+    if not 1<=duration<=1200 or root_pid<=0:raise ValueError("PROBE_BOUNDS")
     c=Collector(world,contacts);c.subscribe()
     start=time.monotonic_ns();prev=None;prev_at=None; samples=[]
-    while time.monotonic_ns()-start<duration*1e9:
+    while not stop.is_set() and time.monotonic_ns()-start<duration*1e9:
         at=time.monotonic_ns();t=thread_snapshot(root_pid)
         gpu=gpu_snapshot();end=time.monotonic_ns()
         samples.append(dict(steady_ns=at,probe_wall_ns=end-at,thread_snapshot=t,
@@ -161,14 +165,71 @@ def collect(world,contacts,root_pid,duration,source_sha,run_id):
                             gpu=gpu))
         prev,prev_at=t,at
         # Avoid busy loop; work time is separately measured.
-        time.sleep(max(0,min(2-(end-at)/1e9,duration-(end-start)/1e9)))
+        stop.wait(max(0,min(2-(end-at)/1e9,duration-(end-start)/1e9)))
     result=c.snapshot()
     return dict(result,scope="PERF_DIAGNOSTIC_ONLY",motion_authorization="NONE",acceptance=False,
                 source_sha=source_sha,run_id=run_id,world=world,partition=partition,
                 root_pid=root_pid,elapsed_ns=time.monotonic_ns()-start,samples=samples,
+                stop_requested=stop.is_set(),
                 status="MEASURED_REVIEW_REQUIRED" if result["native_stats_received"] and not result["native_stats_truncated"] and not result["callback_errors"] else "HOLD_NATIVE_STATS_OR_CALLBACK",
                 producer_rate_scope="OBSERVED_GZ_TRANSPORT_NOT_DIRECT_PUBLISHER_COUNTER",
                 queue_high_water=None)
+
+
+
+class ProbeChild:
+    """Lifecycle of one optional diagnostic child; no control or QA authority."""
+    def __init__(self,root,source,run,world,contacts,root_pid=None):
+        self.root=Path(root);self.source=source;self.run=run;self.world=world
+        self.contacts=tuple(contacts);self.root_pid=os.getpid() if root_pid is None else root_pid
+        self.process=None;self.log=None;self.error=None;self.forced=False
+        self.stop_requested=False;self.closed=False
+        if not PIN.fullmatch(source) or not re.fullmatch(r"[A-Za-z0-9_-]{1,96}",run):
+            raise ValueError("PROBE_CHILD_IDENTITY")
+        Collector(world,list(self.contacts))
+    def start(self):
+        if self.process is not None or self.closed:raise RuntimeError("PROBE_CHILD_REUSE")
+        try:
+            self.log=(self.root/"perf_native.log").open("x")
+            args=[sys.executable,"-u",str(Path(__file__).resolve()),"--world",self.world,
+                  "--source-sha",self.source,"--run-id",self.run,
+                  "--duration","1200","--root-pid",str(self.root_pid),
+                  "--out",str(self.root/"perf_native.json")]
+            for topic in self.contacts:args.extend(("--contact",topic))
+            self.process=subprocess.Popen(args,stdout=self.log,stderr=subprocess.STDOUT)
+        except (OSError,ValueError) as e:self.error=type(e).__name__
+    def request_stop(self):
+        if self.stop_requested:return
+        self.stop_requested=True
+        try:
+            if self.process is not None and self.process.poll() is None:self.process.send_signal(signal.SIGINT)
+        except OSError as e:self.error=type(e).__name__
+    def close(self):
+        if self.closed:raise RuntimeError("PROBE_CHILD_ALREADY_CLOSED")
+        self.closed=True;self.request_stop()
+        rc=None;digest=None;measurement=None
+        try:
+            if self.process is not None:
+                try:rc=self.process.wait(timeout=8)
+                except subprocess.TimeoutExpired:
+                    self.forced=True;self.process.kill();rc=self.process.wait(timeout=3)
+            if self.log is not None:self.log.close()
+            path=self.root/"perf_native.json"
+            if path.is_file():
+                data=path.read_bytes()
+                r=json.loads(data)
+                if (r.get("source_sha")!=self.source or r.get("run_id")!=self.run
+                    or r.get("world")!=self.world or r.get("scope")!="PERF_DIAGNOSTIC_ONLY"
+                    or r.get("motion_authorization")!="NONE" or r.get("acceptance") is not False):
+                    raise ValueError("PROBE_CHILD_RECEIPT_IDENTITY")
+                digest=hashlib.sha256(data).hexdigest();measurement=r.get("status")
+        except (OSError,ValueError,subprocess.TimeoutExpired) as e:self.error=type(e).__name__
+        result=dict(scope="OPTIONAL_PERF_DIAGNOSTIC_NOT_ACCEPTANCE",source_sha=self.source,run_id=self.run,
+                    child_exit=rc,forced=self.forced,error=self.error,measurement=measurement,
+                    measurement_sha256=digest,motion_authorization="NONE",
+                    status="MEASURED_REVIEW_REQUIRED" if rc==0 and not self.forced and self.error is None and measurement=="MEASURED_REVIEW_REQUIRED" else "PERF_DIAGNOSTIC_HOLD")
+        (self.root/"perf_native_receipt.json").write_text(json.dumps(result,indent=2)+"\n")
+        return result
 
 
 def main():
@@ -178,9 +239,15 @@ def main():
     p.add_argument("--source-sha",required=True);p.add_argument("--run-id",required=True)
     p.add_argument("--out",required=True,type=Path)
     a=p.parse_args()
-    with a.out.open("x") as f:
-        r=collect(a.world,a.contact,a.root_pid,a.duration,a.source_sha,a.run_id)
-        json.dump(r,f,allow_nan=False,separators=(",",":"));f.write("\n")
+    stop=threading.Event()
+    def on_stop(*_):stop.set()
+    old={sig:signal.signal(sig,on_stop) for sig in (signal.SIGINT,signal.SIGTERM)}
+    try:
+        with a.out.open("x") as f:
+            r=collect(a.world,a.contact,a.root_pid,a.duration,a.source_sha,a.run_id,stop)
+            json.dump(r,f,allow_nan=False,separators=(",",":"));f.write("\n")
+    finally:
+        for sig,h in old.items():signal.signal(sig,h)
     print("PERF_PROBE_RESULT="+r["status"])
     return 0 if r["status"]=="MEASURED_REVIEW_REQUIRED" else 3
 

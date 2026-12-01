@@ -48,7 +48,7 @@ class SessionShadow:
         self.root=Path(root).resolve()
         self.source=source;self.run=run;self.sources=sources
         self.children={};self.errors=[];self.started_ns=None
-        self.geometry=geometry;self.safety=safety;self.socket=None;self.health=None;self.nav_events=[];self.resource=None
+        self.geometry=geometry;self.safety=safety;self.socket=None;self.health=None;self.nav_events=[];self.resource=None;self.perf=None
         self.negative_case=negative_case;self.ai_enabled=ai_enabled;self.owner_observation=owner_observation
         if owner_observation is not None and (not safety or negative_case is not None or preaccept):raise ValueError("ARCH_OWNER_SHADOW_SCOPE")
         self.nominal_transition=os.environ.get("SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW")=="1"
@@ -89,10 +89,29 @@ class SessionShadow:
                 finally:child.close()
                 self.health=HeartbeatReceiver(self.socket,self.root,self.source,self.run,offer=self.online.offer if self.online else None,prepare_offer=self.preaccept.offer if self.preaccept else None)
                 self.resource=ResourceProbe(self.root,self.source,self.run)
+                self.start_performance_probe()
             else:
                 spawn("tf","smartdish_e_arch_tf_probe_node.py",["--out",str(self.root/"tf"),"--history",
                     *[v for name in DISHES for v in ("--dish",name)]])
         except Exception as exc:self.errors.append("START:"+repr(exc))
+    def start_performance_probe(self):
+        # Optional, diagnostic-only, explicit Owner OFF request. Existing
+        # authority and required shadow children are unchanged.
+        if os.environ.get("SMARTDISH_E_PERF_NATIVE")!="1":return
+        try:
+            if (self.owner_observation is None or self.ai_enabled or self.negative_case is not None
+                or self.preaccept is not None or os.environ.get("GZ_PARTITION")!="smartdish_a04_owner_"+self.run):
+                raise ValueError("PERF_OWNER_OFF_SCOPE")
+            from smartdish_e_perf_probe import ProbeChild
+            topics=[t for t in ("/smartdish/a04/contact/c000","/smartdish/a04/contact/c025") if t in self.sources]
+            self.perf=ProbeChild(self.root,self.source,self.run,"restaurant",topics)
+            self.perf.start()
+        except Exception as exc:
+            # Missing optional diagnostics will HOLD performance review,
+            # not grant motion or suppress an existing required fault.
+            (self.root/"perf_native_start_error.json").write_text(json.dumps(dict(
+                scope="OPTIONAL_PERF_DIAGNOSTIC_NOT_ACCEPTANCE",source_sha=self.source,
+                run_id=self.run,status="PERF_DIAGNOSTIC_HOLD",error=type(exc).__name__))+"\n")
     def nav_event(self,kind,body,at,extra,ids=None):
         if not self.safety:return
         try:
@@ -126,6 +145,7 @@ class SessionShadow:
             p.send_signal(signal.SIGTERM)
         return d
     def close(self):
+        if self.perf is not None:self.perf.request_stop()
         rows={}
         for name,(p,log) in self.children.items():
             try:
@@ -159,6 +179,10 @@ class SessionShadow:
                 r=self.resource.close()
                 if not r["stopped"] or r["error"] or not r["samples"]:self.errors.append("RESOURCE_PROBE:"+str(r))
             except Exception as exc:self.errors.append("RESOURCE_CLOSE:"+repr(exc))
+        if self.perf is not None:
+            try:self.perf.close()
+            except Exception as exc:
+                (self.root/"perf_native_close_error.json").write_text(json.dumps(dict(scope="OPTIONAL_PERF_DIAGNOSTIC_NOT_ACCEPTANCE",status="PERF_DIAGNOSTIC_HOLD",error=type(exc).__name__)))
         if self.safety:
             try:(self.root/"identity_sent.json").write_text(json.dumps(self.nav_events,indent=2)+"\n")
             except Exception as exc:self.errors.append("IDENTITY_RECEIPT:"+repr(exc))
