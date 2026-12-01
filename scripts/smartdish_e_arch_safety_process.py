@@ -21,7 +21,7 @@ def main():
         raise RuntimeError("ARCH_NOMINAL_TRANSITION_CI_SCOPE")
     from smartdish_e_arch_startup_data import enabled, safety_publish
     startup=enabled()
-    if startup and (owner or a.preaccept_shadow or not a.nominal_transition_shadow or os.environ.get("ROS_DOMAIN_ID") not in ("198","199")):
+    if startup and (a.preaccept_shadow or not a.nominal_transition_shadow or (not owner and os.environ.get("ROS_DOMAIN_ID") not in ("198","199"))):
         raise RuntimeError("ARCH_STARTUP_DATA_SCOPE")
     from smartdish_e_arch_nominal_registration import seed_idle_transition
     c=json.loads(a.config.read_text());source=c["source_sha"];run=c["run_id"]
@@ -30,6 +30,9 @@ def main():
         from smartdish_e_arch_owner_observation import require_observation
         receipt=require_observation(source,run,preaccept=a.preaccept_shadow,nominal=a.nominal_transition_shadow)
         if c.get("owner_observation")!=receipt:raise RuntimeError("ARCH_OWNER_CONFIG_SCOPE")
+        if startup:
+            from smartdish_e_perf_owner_admission import require_candidate
+            require_candidate(dict(pin=source,run_id=run,off=receipt["mode"]=="off",fixture=receipt["mode"]=="fixture"),product=True)
     elif c.get("owner_observation") is not None or source!=os.environ["GITHUB_SHA"] or run!=os.environ["GITHUB_RUN_ID"]:
         raise RuntimeError("ARCH_SAFETY_CONFIG_ID")
     if digest(c["geometry_path"])!=c["geometry_sha256"] or digest(c["contact_sources_path"])!=c["contact_sources_sha256"]:
