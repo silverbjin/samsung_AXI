@@ -1,0 +1,157 @@
+{
+  "scope": "HISTORICAL_SAFETY_READ_ONLY_AUDIT_NOT_PRODUCT",
+  "source_sha": "841829664d788c2f922e2999d859972fbfb72400",
+  "run_id": "20261201T033039Z-450",
+  "archive_sha256": "3d21bcab76e98bfbe1a659ffc9e7a4ebb6e66ca292e00e6dd8c5ac07155965b3",
+  "safety_history_sha256": "af152b3fb75715ee4756d3f67b20f6cb49b3b1df554d98efdbc3c0b99c44b533",
+  "raw_sha256": "a3e55d87003be334b34cc588487499f540f5e2ff42f805744fe3e49f7ef93ff2",
+  "snapshots": 7486,
+  "raw_rows": 331045,
+  "elapsed_s": 381.031528528,
+  "sample_gap_median_ms": 50.70889199998874,
+  "sample_gap_p99_ms": 53.088887999990675,
+  "max_gap_ms": 69.91156999998793,
+  "sample_counts": {
+    "IDLE": 733,
+    "TO_TABLE": 1994,
+    "TO_RETURN": 4759
+  },
+  "current_queries": {
+    "IDLE": 725,
+    "TO_TABLE": 1994,
+    "TO_RETURN": 4759
+  },
+  "same_stamp": {
+    "IDLE": 386,
+    "TO_TABLE": 1118,
+    "TO_RETURN": 3496
+  },
+  "same_stamp_result_changed": {
+    "IDLE": 71,
+    "TO_TABLE": 404,
+    "TO_RETURN": 788
+  },
+  "same_stamp_availability_changed": 771,
+  "same_stamp_exact_transform_changed": 490,
+  "current_exact_counts": {
+    "IDLE:False": 90,
+    "IDLE:True": 635,
+    "TO_TABLE:True": 1786,
+    "TO_TABLE:False": 208,
+    "TO_RETURN:False": 495,
+    "TO_RETURN:True": 4264
+  },
+  "graph_changes": {
+    "cmd_vel_smoothed": 1
+  },
+  "configured_contact_topics": 28,
+  "estimated_graph_query_calls": 232066,
+  "estimated_exact_tf_lookup_calls": 22434,
+  "final_sensor_callbacks": {
+    "clock": 88435,
+    "odom": 6203,
+    "scan": 1240
+  },
+  "final_contact_callbacks": {
+    "/smartdish/a04/contact/c000": 88439,
+    "/smartdish/a04/contact/c025": 53320
+  },
+  "final_pose_callbacks": {
+    "waffle_pi": 2482,
+    "smartdish_product_dish_00": 1335,
+    "smartdish_product_dish_01": 1318,
+    "smartdish_product_dish_02": 1304
+  },
+  "windows": {
+    "TO_TABLE": {
+      "wall_s": 101.46555036599999,
+      "safety": {
+        "clock": 27682,
+        "odom": 2189,
+        "scan": 438,
+        "c000": 27682,
+        "c025": 0
+      },
+      "recorder": {
+        "clock": 40838,
+        "c000": 40838,
+        "odom": 2189,
+        "scan": 438
+      },
+      "ratio": {
+        "clock": 0.6778490621479994,
+        "c000": 0.6778490621479994,
+        "odom": 1,
+        "scan": 1
+      }
+    },
+    "TO_RETURN": {
+      "wall_s": 241.92443205500004,
+      "safety": {
+        "clock": 50860,
+        "odom": 3157,
+        "scan": 631,
+        "c000": 50860,
+        "c025": 50861
+      },
+      "recorder": {
+        "c000": 63126,
+        "clock": 63126,
+        "c025": 63125,
+        "odom": 3157,
+        "scan": 631
+      },
+      "ratio": {
+        "c000": 0.8056902068878117,
+        "clock": 0.8056902068878117,
+        "c025": 0.8057188118811881,
+        "odom": 1,
+        "scan": 1
+      }
+    }
+  },
+  "notes": [
+    "Receiver counts are not source-completeness proof.",
+    "Graph and TF query counts are inferred from current source and history, not a CPU profile.",
+    "Exact TF at same pose stamp can change on later arrival; no stamp-only cache."
+  ],
+  "motion_authorization": "NONE",
+  "acceptance": false,
+  "component_profile": {
+    "scope": "OFFLINE_TYPED_CDR_COMPONENT_ONLY",
+    "rows": 3924,
+    "topic_counts": {
+      "/smartdish/a04/contact/c000": 1308,
+      "/smartdish/a04/contact/c025": 1308,
+      "/clock": 1308
+    },
+    "repeats": [
+      {
+        "deserialize_cpu_ms": 936.923655,
+        "state_dispatch_cpu_ms": 7.746408
+      },
+      {
+        "deserialize_cpu_ms": 784.630376,
+        "state_dispatch_cpu_ms": 8.307363
+      },
+      {
+        "deserialize_cpu_ms": 738.889803,
+        "state_dispatch_cpu_ms": 7.883133
+      }
+    ],
+    "deserialize_median_ms": 784.630376,
+    "state_dispatch_median_ms": 7.883133,
+    "state_repeat_equal": true,
+    "contact_counts": {
+      "/smartdish/a04/contact/c000": 1308,
+      "/smartdish/a04/contact/c025": 1308
+    },
+    "contact_categories": {
+      "GROUND_SUPPORT": 5230,
+      "TRAY_DISH": 1308
+    },
+    "contact_fault": null,
+    "input_faults": {},
+    "motion_authorization": "NONE"
+  }
+}
