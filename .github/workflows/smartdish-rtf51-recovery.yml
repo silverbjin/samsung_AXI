@@ -2,7 +2,7 @@ name: SmartDish RTF51 evidence recovery
 run-name: RTF51 recovery ${{ inputs.phase || 'repair' }}
 on:
   push:
-    branches: [main, infra/smartdish-level5-rtf51-recovery, infra/smartdish-rtf51-recovery-cycle2, infra/smartdish-rtf51-recovery-cycle3]
+    branches: [main, infra/smartdish-level5-rtf51-recovery, infra/smartdish-rtf51-recovery-cycle2, infra/smartdish-rtf51-recovery-cycle3, infra/smartdish-rtf51-recovery-cycle4]
     paths: ['.github/workflows/smartdish-rtf51-recovery.yml','.github/smartdish/rtf51_recovery/**']
   workflow_dispatch:
     inputs:
@@ -52,7 +52,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: cd4d7c2cd451fb9fae1dfea677128baeebc42b67
+          ref: 0bef3a1da15260ec66731fa7454d6d44f129dc6f
           path: controller
       - name: Evidence driven repair and immutable commit
         env:
@@ -67,13 +67,13 @@ jobs:
           v.update(repair_run=int(os.environ["GITHUB_RUN_ID"]),trusted_main=os.environ["GITHUB_SHA"])
           p=Path("controller")/D/"RTF51_RECOVERY_RECEIPT.json"
           p.write_text(json.dumps(v,indent=2)+"\n")
-          (p.parent/"RTF51_RECOVERY_EDU_KO.md").write_text("# RTF51 actual RED recovery\nAuthenticated original artifact; known permission failure. Previous nonroot and AMENT fixes preserved. Bounded warmup repeats before measurement only; exact measured DDS remains required. Verification pending.\n")
+          (p.parent/"RTF51_RECOVERY_EDU_KO.md").write_text("# RTF51 actual RED recovery\nAuthenticated original artifact; known permission failure. Previous fixes preserved; paced fixture measurement and per-topic count/CDR diagnostics. Exact measured DDS remains required. Verification pending.\n")
           PY
           cp .github/smartdish/rtf51_recovery/verify_fixture.sh controller/scripts/smartdish_rtf51_verify_fixture.sh
           cp .github/smartdish/rtf51_recovery/manifest_dds_repair.py controller/scripts/smartdish_rtf51_manifest_dds_repair.py
           cd controller
           git add scripts/smartdish_rtf51_verify_fixture.sh scripts/smartdish_rtf51_manifest_dds_repair.py docs/reports/smartdish/e/performance/RTF51_RECOVERY_{RECEIPT.json,EDU_KO.md}
-          git -c user.name=smartdish-ci -c user.email=smartdish-ci@users.noreply.github.com commit -m "fix(ci): repair actual RTF51 bounded discovery warmup"
+          git -c user.name=smartdish-ci -c user.email=smartdish-ci@users.noreply.github.com commit -m "fix(ci): repair actual RTF51 fixture paced measurement and diagnostics"
           git push origin HEAD:refs/heads/feat/smartdish-rtf51-recovery-controller
           sha=$(git rev-parse HEAD)
           cd ..

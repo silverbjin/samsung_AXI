@@ -39,7 +39,9 @@ def main():
                 print("RTF51_WARM_ROUNDS",warm_rounds,flush=True)
                 time.sleep(.3);(out/"begin").write_text("1");wait(lambda:(out/"ack").exists(),5)
                 for _ in range(3):
-                    for t,p in pubs.items():p.publish(expected[t])
+                    for t,p in pubs.items():
+                        p.publish(expected[t])
+                        time.sleep(.01)
                     time.sleep(.1)
                 time.sleep(.7)
             finally:
@@ -51,7 +53,10 @@ def main():
             with (out/"raw.spool").open("rb") as f:
                 for _,t,y,b,_ in records(f,receipt["written"]):
                     assert types[t]==y;got[t].append(b)
-            assert set(got)==set(expected) and all(v==[expected[t]]*3 for t,v in got.items())
+            import hashlib
+            bad=[dict(topic=t,original=next(x["original"] for x in rows if x["topic"]==t),count=len(got.get(t,[])),expected_bytes=len(expected[t]),expected_sha=hashlib.sha256(expected[t]).hexdigest(),received_bytes=[len(b) for b in got.get(t,[])],received_sha=[hashlib.sha256(b).hexdigest() for b in got.get(t,[])]) for t in expected if got.get(t,[])!=[expected[t]]*3]
+            print("RTF51_MEASURED_DIAGNOSTIC",json.dumps(dict(received=receipt["received"],written=receipt["written"],counts={t:len(got.get(t,[])) for t in expected},mismatches=bad,unexpected=sorted(set(got)-set(expected)))),flush=True)
+            assert set(got)==set(expected) and all(v==[expected[t]]*3 for t,v in got.items()),"RTF51_MEASURED_EXACT_MISMATCH"
             print(json.dumps(dict(result="RTF51_ACTUAL_DDS_PASS",topics=51,rows=153,qos=["sensor","reliable","transient"],scope="ISOLATED_FIXTURE_NOT_PRODUCT",motion_authorization="NONE")))
     finally:
         node.destroy_node();rclpy.shutdown()

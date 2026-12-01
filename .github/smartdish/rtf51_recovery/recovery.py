@@ -8,7 +8,10 @@ ART=15501182305
 DIGEST="60dfdf36a8c37433a527f9cf45ef5a1cebf6040feadd5ebebb19ce6238dac815"
 CTRL="c912f20a8bcc05a318b3263bb45583593d994313"
 PROD="9b2ed56fa19ff732cd4a146842490d87b458dddd"
-REPAIR_BASE="cd4d7c2cd451fb9fae1dfea677128baeebc42b67"
+REPAIR_BASE="0bef3a1da15260ec66731fa7454d6d44f129dc6f"
+FOURTH_RED=46679457505
+FOURTH_ART=15503483343
+FOURTH_DIGEST="07a142fda4c156e1bc4361dc975dcbf96adfdce5746502808fbd99846c998674"
 THIRD_RED=46678414073
 THIRD_ART=15504441568
 THIRD_DIGEST="0dfc90b33879fed7815d7a33f4c72965fc1a4dc8da516eb0c39f175ff7008196"
@@ -54,7 +57,14 @@ def verify_red():
     with zipfile.ZipFile(io.BytesIO(b3)) as z:
         need(z.namelist()==["dds.log"] and z.testzip() is None,"THIRD_ZIP")
         log3=z.read("dds.log").decode();need("Built target rtf80_native_spool" in log3 and 'wait(lambda:(out/"warm").exists(),10)' in log3 and "AssertionError" in log3,"THIRD_UNKNOWN_RED")
-    return dict(result="RTF51_WARMUP_INCOMPLETE_AFTER_ENV_FIXES",third_red=THIRD_RED,third_artifact=THIRD_ART,third_digest=THIRD_DIGEST,second_red=SECOND_RED,second_artifact=SECOND_ART,second_digest=SECOND_DIGEST,repair_base=REPAIR_BASE,red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(raw).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
+    fourth=api("actions/runs/"+str(FOURTH_RED))
+    need(fourth["head_sha"]=="15facb2f9b49e4def6f44827ddfbf6ecc927f213" and fourth["head_branch"]=="main" and fourth["head_repository"]["full_name"]==REPO and fourth["path"].split("@")[0]==".github/workflows/"+WORK and fourth["display_title"]=="RTF51 recovery verify" and fourth["status"]=="completed" and fourth["conclusion"]=="failure" and fourth["run_attempt"]==1,"FOURTH_RED_ID")
+    a4=api("actions/artifacts/"+str(FOURTH_ART));need(a4["workflow_run"]["id"]==FOURTH_RED and not a4["expired"] and a4["digest"]=="sha256:"+FOURTH_DIGEST,"FOURTH_ART_ID")
+    b4=gh("actions/artifacts/"+str(FOURTH_ART)+"/zip");need(hashlib.sha256(b4).hexdigest()==FOURTH_DIGEST,"FOURTH_ART_SHA")
+    with zipfile.ZipFile(io.BytesIO(b4)) as z:
+        need(z.namelist()==["dds.log"] and z.testzip() is None,"FOURTH_ZIP")
+        log4=z.read("dds.log").decode();need("RTF51_WARM_ROUNDS 2" in log4 and "assert set(got)==set(expected)" in log4 and "AssertionError" in log4,"FOURTH_UNKNOWN_RED")
+    return dict(result="RTF51_MEASURED_CDR_OR_COUNT_MISMATCH",fourth_red=FOURTH_RED,fourth_artifact=FOURTH_ART,fourth_digest=FOURTH_DIGEST,third_red=THIRD_RED,third_artifact=THIRD_ART,third_digest=THIRD_DIGEST,second_red=SECOND_RED,second_artifact=SECOND_ART,second_digest=SECOND_DIGEST,repair_base=REPAIR_BASE,red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(raw).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
 def dispatch(phase,pin,parent):
     args=dict(ref="main",inputs=dict(phase=phase,candidate=pin,parent=str(parent)))
     subprocess.run(["gh","api","-X","POST","repos/"+REPO+"/actions/workflows/"+WORK+"/dispatches","--input","-"],input=json.dumps(args),text=True,check=True,timeout=45)
