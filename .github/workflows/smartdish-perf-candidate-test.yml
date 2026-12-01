@@ -1,0 +1,46 @@
+name: SmartDish PERF isolated candidate verification
+on:
+  workflow_call:
+    inputs:
+      slot:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  candidate-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-auto-patch-${{ github.run_id }}-${{ inputs.slot }}
+          path: proposed
+      - name: Independent immutable test, no token or network in candidate container
+        run: |
+          set -euo pipefail
+          python scripts/smartdish_ci_agent_patch.py --root . --response proposed/response.json --out "$RUNNER_TEMP/recheck" --mode perf_profile --source-sha "$GITHUB_SHA"
+          cmp proposed/result.json "$RUNNER_TEMP/recheck/result.json"
+          mkdir -p "$RUNNER_TEMP/sandbox" proof
+          cp scripts/smartdish_e_perf_profile.py tests/test_smartdish_e_perf_profile_contract.py "$RUNNER_TEMP/sandbox/"
+          chmod -R a+rX "$RUNNER_TEMP/sandbox"
+          docker pull python:3.12-slim
+          image="$(docker image inspect python:3.12-slim --format '{{index .RepoDigests 0}}')"
+          echo "$image" > proof/test-image.txt
+          timeout 45s docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 32 --memory 256m --cpus 1 --user 65534:65534 -e PYTHONDONTWRITEBYTECODE=1 -v "$RUNNER_TEMP/sandbox:/candidate:ro" "$image" python -B /candidate/test_smartdish_e_perf_profile_contract.py -v 2>&1 | tee proof/tests.log
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          r=json.loads(Path("proposed/result.json").read_text())
+          assert r["status"]=="STATIC_CANDIDATE_ONLY" and r["files"]==["scripts/smartdish_e_perf_profile.py"]
+          r.update(test_result="PROFILE_CONTRACT_L0_PASS",candidate_blob_sha256=hashlib.sha256(Path(r["files"][0]).read_bytes()).hexdigest(),runtime_activation=False)
+          Path("proof/result.json").write_text(json.dumps(r,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-auto-test-${{ github.run_id }}-${{ inputs.slot }}
+          path: proof/

@@ -115,3 +115,15 @@ jobs:
         with:
           name: perf04-native-l2-off-qa-${{ github.run_id }}
           path: qa/
+
+  continuation:
+    needs: [apt-policy, actual-off, independent-qa]
+    if: ${{ always() && !cancelled() }}
+    permissions:
+      contents: write
+      actions: read
+      copilot-requests: write
+    uses: ./.github/workflows/smartdish-perf-agent-cycle.yml
+    with:
+      event_run: ${{ github.run_id }}
+      event_sha: ${{ github.sha }}

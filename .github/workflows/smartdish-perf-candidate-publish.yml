@@ -1,0 +1,108 @@
+name: SmartDish PERF verified candidate publication
+on:
+  workflow_call:
+    inputs:
+      slot:
+        required: true
+        type: string
+      event_run:
+        required: true
+        type: string
+      event_sha:
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      pin: ${{ steps.publish.outputs.pin }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-auto-patch-${{ github.run_id }}-${{ inputs.slot }}
+          path: proposed
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-auto-test-${{ github.run_id }}-${{ inputs.slot }}
+          path: checked
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-auto-route-${{ github.run_id }}
+          path: route
+      - name: Publish exact tested source without executing generated code
+        id: publish
+        env:
+          SLOT: ${{ inputs.slot }}
+          EVENT_RUN: ${{ inputs.event_run }}
+          EVENT_SHA: ${{ inputs.event_sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-e-observation-performance
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          case "$SLOT" in first|retry) ;; *) exit 2;; esac
+          python scripts/smartdish_ci_agent_patch.py --root . --response proposed/response.json --out "$RUNNER_TEMP/recheck" --mode perf_profile --source-sha "$GITHUB_SHA"
+          cmp proposed/result.json "$RUNNER_TEMP/recheck/result.json"
+          python - <<'PY'
+          import json,hashlib,os
+          from pathlib import Path
+          a=json.loads(Path("proposed/result.json").read_text());b=json.loads(Path("checked/result.json").read_text())
+          assert all(b[k]==v for k,v in a.items()) and b["test_result"]=="PROFILE_CONTRACT_L0_PASS" and b["runtime_activation"] is False
+          assert a["files"]==["scripts/smartdish_e_perf_profile.py"]
+          assert hashlib.sha256(Path(a["files"][0]).read_bytes()).hexdigest()==b["candidate_blob_sha256"]
+          route=json.loads(Path("route/receipt.json").read_text())
+          assert route["route"]=="PROFILE" and route["gate"]=="G03_OFF_PASS" and route["event_run"]==os.environ["EVENT_RUN"] and route["event_sha"]==os.environ["EVENT_SHA"]
+          p=Path("docs/reports/smartdish/e/performance")/("AUTO_PERF05_"+os.environ["GITHUB_RUN_ID"]+"_EDU_KO.md")
+          p.write_text("# PERF-05 Copilot 개발 후보 교육 보고서\n\n- WHY: prior actual OFF strict GREEN → next profile config.\n- WHAT: pure profile resolver, mode/profile independent, required evidence unchanged. Runtime not activated.\n- HOW: read-only Copilot, existing static path gate, independent isolated tests, immutable source.\n- TEST/RESULT: PROFILE_CONTRACT_L0_PASS; exact blob "+b["candidate_blob_sha256"]+".\n- Source: "+os.environ["GITHUB_SHA"]+"; prior run "+route["event_run"]+"; automation run "+os.environ["GITHUB_RUN_ID"]+"; slot "+os.environ["SLOT"]+".\n- LIMITATION: contract only; runtime wiring, L1/L2 and Owner remain HOLD. Next: PERF05_RUNTIME_MANIFEST. No main/feature update.\n")
+          PY
+          report="docs/reports/smartdish/e/performance/AUTO_PERF05_$GITHUB_RUN_ID"_EDU_KO.md
+          git add "$report"
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          git -c user.name='smartdish-ci[bot]' -c user.email='smartdish-ci[bot]@users.noreply.github.com' commit -m 'feat(SmartDish): independently tested PERF05 profile contract candidate'
+          pin="$(git rev-parse HEAD)";branch="ci/perf-agent-$GITHUB_RUN_ID"
+          test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
+          test -z "$(git ls-remote --heads origin "refs/heads/$branch")"
+          git push origin "$pin:refs/heads/$branch"
+          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$pin"
+          echo "pin=$pin" >> "$GITHUB_OUTPUT"
+          mkdir -p proof
+          printf '{"candidate_sha":"%s","branch":"%s","scope":"PERF05_L0_ONLY","next":"PERF05_RUNTIME_MANIFEST"}\n' "$pin" "$branch" > proof/publication.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-auto-publication-${{ github.run_id }}
+          path: proof/
+  remote-verify:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.pin }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-auto-test-${{ github.run_id }}-${{ inputs.slot }}
+          path: checked
+      - name: Verify remote commit exact tested bytes (no push trigger needed)
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 2
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          r=json.loads(Path("checked/result.json").read_text())
+          assert hashlib.sha256(Path("scripts/smartdish_e_perf_profile.py").read_bytes()).hexdigest()==r["candidate_blob_sha256"]
+          assert r["test_result"]=="PROFILE_CONTRACT_L0_PASS"
+          print("PERF05_ACTUAL_COPILOT_CANDIDATE_REMOTE_PASS")
+          PY

@@ -9,6 +9,7 @@ ACTUAL = {
  "tests/test_smartdish_e_ci_apt_policy.sh",
 }
 PROBE = {"tests/fixtures/smartdish_ci_agent_probe.py"}
+MODES = {"probe":PROBE,"actual":ACTUAL,"perf_profile":{"scripts/smartdish_e_perf_profile.py"},"perf_diagnose":set()}
 FIELDS = {"status","first_fault","hypothesis","evidence","impact","verification","patch"}
 def need(ok, code):
     if not ok: raise ValueError(code)
@@ -17,12 +18,12 @@ def git(root,*args):
 def digest(b):return hashlib.sha256(b).hexdigest()
 def prepare(root,response,mode,source):
     need(set(response)==FIELDS and all(type(x) is str for x in response.values()),"AGENT_SCHEMA")
-    need(mode in ("actual","probe") and re.fullmatch("[0-9a-f]{40}",source),"AGENT_SCOPE")
+    need(mode in MODES and re.fullmatch("[0-9a-f]{40}",source),"AGENT_SCOPE")
     need(git(root,"rev-parse","HEAD").strip()==source,"AGENT_SOURCE")
     need(not git(root,"status","--porcelain","--untracked-files=no").strip(),"AGENT_DIRTY_TREE")
     need(all(response[k].strip() for k in FIELDS-{"patch","status"}),"AGENT_EMPTY_REASON")
     need(response["status"] in ("PATCH","HOLD"),"AGENT_STATUS")
-    patch=response["patch"];allowed=PROBE if mode=="probe" else ACTUAL
+    patch=response["patch"];allowed=MODES[mode]
     if response["status"]=="HOLD":
         need(not patch.strip(),"AGENT_HOLD_WITH_PATCH")
         return {"status":"HOLD","source_sha":source,"files":[]}
@@ -53,7 +54,7 @@ def prepare(root,response,mode,source):
 def main():
     p=argparse.ArgumentParser()
     for k in ("root","response","out"):p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--mode",choices=("probe","actual"),required=True);p.add_argument("--source-sha",required=True)
+    p.add_argument("--mode",choices=tuple(MODES),required=True);p.add_argument("--source-sha",required=True)
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     raw=a.response.read_bytes();need(len(raw)<=60000,"AGENT_RESPONSE_SIZE")
     response=json.loads(raw);receipt=prepare(a.root,response,a.mode,a.source_sha)
