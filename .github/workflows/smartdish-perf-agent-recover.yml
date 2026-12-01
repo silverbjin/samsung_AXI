@@ -1,0 +1,84 @@
+name: SmartDish PERF recover exact Copilot response
+on:
+  push:
+    branches: [feat/smartdish-e-observation-performance]
+    paths:
+      - 'docs/reports/smartdish/e/performance/PERF_AUTO_RECOVERY_REQUEST.json'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: smartdish-perf-auto
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-auto-response-46589776786-first
+          run-id: '46589776786'
+          github-token: ${{ github.token }}
+          path: original
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-auto-route-46589776786
+          run-id: '46589776786'
+          github-token: ${{ github.token }}
+          path: route
+      - name: Verify historical event, original response and unchanged task inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-e-observation-performance
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          r=json.loads(Path("route/receipt.json").read_text())
+          assert r["event_run"]=="46586870008" and r["event_sha"]=="260dacf86495e5ce4f888e145f0a23bd9529cc0f" and r["gate"]=="G03_OFF_PASS" and r["route"]=="PROFILE"
+          api=lambda p:json.loads(subprocess.check_output(["gh","api","repos/silverbjin/samsung_AXI/actions/"+p],timeout=30))
+          a=api("runs/46589776786");assert a["status"]=="completed" and a["conclusion"]=="failure" and a["head_sha"]=="b1309b6dcaac5905169a4b00a01059468a660129"
+          arts={x["name"]:x for x in api("runs/46589776786/artifacts")["artifacts"]}
+          assert arts["perf-auto-response-46589776786-first"]["digest"]=="sha256:fe88164883c4b674c9d914cd46aa0703f7eb27a99458f6656f8fdb344bd49c8c"
+          assert arts["perf-auto-route-46589776786"]["digest"]=="sha256:ce5acf57dc5e27a55e33d956df99ef43abea934b0f5b6c97ffe409815c5eac11"
+          for p in ("scripts/smartdish_e_perf_profile.py","tests/test_smartdish_e_perf_profile_contract.py",".github/ci-agent/response.schema.json"):
+              assert subprocess.check_output(["git","show","b1309b6dcaac5905169a4b00a01059468a660129:"+p])==Path(p).read_bytes(),p
+          assert Path("original/exit.txt").read_text().strip()=="0"
+          PY
+          python scripts/smartdish_e_perf_recover_response.py --raw original/response.raw --schema .github/ci-agent/response.schema.json --out "$RUNNER_TEMP/response.json"
+          python scripts/smartdish_ci_agent_patch.py --root . --response "$RUNNER_TEMP/response.json" --out "$RUNNER_TEMP/repair" --mode perf_profile --source-sha "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf-auto-route-${{ github.run_id }}
+          path: route/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf-auto-patch-${{ github.run_id }}-first
+          path: ${{ runner.temp }}/repair/
+  candidate-test:
+    needs: recover
+    permissions:
+      contents: read
+    uses: ./.github/workflows/smartdish-perf-candidate-test.yml
+    with:
+      slot: first
+  publish:
+    needs: candidate-test
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/smartdish-perf-candidate-publish.yml
+    with:
+      slot: first
+      event_run: '46586870008'
+      event_sha: '260dacf86495e5ce4f888e145f0a23bd9529cc0f'

@@ -16,6 +16,45 @@ def need(ok, code):
 def git(root,*args):
     return subprocess.check_output(["git","-C",str(root),*args],text=True,timeout=20)
 def digest(b):return hashlib.sha256(b).hexdigest()
+def strict_profile_patch(patch):
+    """One existing pure module; every diff body line must be accounted for."""
+    p=next(iter(MODES["perf_profile"]))
+    lines=patch.splitlines()
+    need(lines[:3]==["diff --git a/"+p+" b/"+p,"--- a/"+p,"+++ b/"+p],"PERF_PATCH_HEADER")
+    need(len(lines)>4,"PERF_PATCH_EMPTY")
+    i=3
+    while i<len(lines):
+        m=re.fullmatch(r"@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(?: .*)?",lines[i])
+        need(m is not None,"PERF_PATCH_HUNK")
+        old=int(m.group(2) or 1);new=int(m.group(4) or 1);i+=1
+        a=b=0
+        while i<len(lines) and not lines[i].startswith("@@ "):
+            line=lines[i]
+            need(bool(line) and line[0] in " +-","PERF_PATCH_BODY")
+            a+=line[0] in " -";b+=line[0] in " +";i+=1
+        need((a,b)==(old,new),"PERF_PATCH_HUNK_COUNT")
+def pure_profile(path):
+    tree=ast.parse(path.read_text())
+    fn=[x for x in tree.body if isinstance(x,ast.FunctionDef)]
+    need(len(fn)==1 and fn[0].name=="resolve" and not fn[0].decorator_list,"PERF_PURE_FUNCTION")
+    allowed_imports={"json","hashlib","re"}
+    for x in tree.body:
+        if isinstance(x,ast.Import):
+            need(all(a.name in allowed_imports and a.asname is None for a in x.names),"PERF_PURE_IMPORT")
+        else:need(isinstance(x,ast.FunctionDef) or (isinstance(x,ast.Expr) and isinstance(x.value,ast.Constant) and isinstance(x.value.value,str)),"PERF_PURE_TOPLEVEL")
+    allowed_nodes=(ast.Module,ast.Expr,ast.Constant,ast.Import,ast.alias,ast.FunctionDef,ast.arguments,ast.arg,
+        ast.If,ast.Assign,ast.Return,ast.Raise,ast.BoolOp,ast.And,ast.Or,ast.UnaryOp,ast.Not,ast.Compare,
+        ast.Is,ast.IsNot,ast.Eq,ast.NotEq,ast.In,ast.NotIn,ast.Name,ast.Load,ast.Store,ast.Tuple,ast.List,
+        ast.Set,ast.Dict,ast.Call,ast.keyword,ast.Attribute,ast.Subscript,ast.IfExp)
+    for x in ast.walk(tree):
+        need(isinstance(x,allowed_nodes),"PERF_PURE_AST:"+type(x).__name__)
+        if isinstance(x,ast.Name):need(not x.id.startswith("_"),"PERF_PURE_NAME")
+        if isinstance(x,ast.Attribute):need(x.attr in ("dumps","fullmatch","sha256","encode","hexdigest") and isinstance(x.ctx,ast.Load),"PERF_PURE_ATTR")
+        if isinstance(x,ast.Call):
+            if isinstance(x.func,ast.Name):need(x.func.id in ("isinstance","type","ValueError","str"),"PERF_PURE_CALL")
+            else:need(isinstance(x.func,ast.Attribute),"PERF_PURE_CALL")
+    args=fn[0].args
+    need([a.arg for a in args.args]==["profile","ai_mode","source_sha","run_id"] and not args.posonlyargs and not args.kwonlyargs and args.vararg is None and args.kwarg is None and not args.defaults,"PERF_PURE_SIGNATURE")
 def prepare(root,response,mode,source):
     need(set(response)==FIELDS and all(type(x) is str for x in response.values()),"AGENT_SCHEMA")
     need(mode in MODES and re.fullmatch("[0-9a-f]{40}",source),"AGENT_SCOPE")
@@ -33,6 +72,7 @@ def prepare(root,response,mode,source):
     need(headers and len(headers)<=3 and len(set(headers))==len(headers),"AGENT_PATCH_FILES")
     need(all(a==b and a in allowed for a,b in headers),"AGENT_PATH_DENIED")
     need(not re.search(r"^(?:new file mode|deleted file mode|old mode|new mode|rename |copy |GIT binary patch|Binary files )",patch,re.M),"AGENT_PATCH_METADATA")
+    if mode=="perf_profile":strict_profile_patch(patch)
     subprocess.run(["git","-C",str(root),"apply","--check","--index","-"],input=patch,text=True,check=True,timeout=20)
     subprocess.run(["git","-C",str(root),"apply","--index","-"],input=patch,text=True,check=True,timeout=20)
     changes=git(root,"diff","--cached","--name-status").splitlines()
@@ -44,6 +84,7 @@ def prepare(root,response,mode,source):
         need(path.is_file() and not path.is_symlink(),"AGENT_FILE_TYPE")
         if path.suffix==".py":ast.parse(path.read_text(),filename=p)
         elif path.suffix==".sh":subprocess.run(["bash","-n",str(path)],check=True,timeout=10)
+    if mode=="perf_profile":pure_profile(root/next(iter(MODES[mode])))
     if mode=="probe":
         # Never import/execute arbitrary generated code. A one-expression fixture
         # has an exact known repair and is not product acceptance.
