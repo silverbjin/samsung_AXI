@@ -97,3 +97,5 @@ Cycle4 actual candidate adapter full archive replay requested; CI46580332006 in 
 PERF-03/04 Cycle4 scoped PASS: CI46580332006 actual 15 DDS/CM +2 loader tests, artifact15455340496 53 internal hashes verified; actual Owner exact adapter full replay185851/185851 Contact failed0, 304990 selected, 305 checkpoints, nine negatives, same binary SHA as CI. Default typed path unchanged. Next CI nominal-only runtime integration; PERF03 L2 FAIL_HOLD and PERF04 final gate HOLD.
 
 PERF-03/04 Cycle5 CI nominal-only native integration candidate committed; binary/config/receipt provenance, no Owner or preaccept activation. L0 pending, then new scoped actual OFF L2, no duplicate old run.
+
+Cycle5 L0 PASS Run46581122140 2 tests+syntax; native probe L0 46581122021 PASS. New targeted actual OFF L2 with native Contact only, 12 source hash admission, strict B/raw/safety. Prior L2 RED retained. Actual pending, no Owner activation.

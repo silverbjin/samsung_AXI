@@ -1,0 +1,24 @@
+{
+  "scope": "PERF04_NATIVE_CONTACT_CHANGED_RUNTIME_OFF_L2",
+  "basis": "e4225c0f23a0a277f1cdeca51cd2000784864224",
+  "previous_red_run": 46575909362,
+  "prior_dds_run": 46580332006,
+  "admission_l0_run": 46581122140,
+  "reason": "New native Contact-only nominal shadow candidate reduces actual isolated DDS CPU with exact field and safety parity. New L2 hypothesis, not repeated old runtime. Actual physical/guard scheduling and evidence unchanged authority must be verified.",
+  "functional_sha256": {
+    "scripts/smartdish_e_arch_recorder_node.py": "be0da0d1d8ce2ee428b511d4ec5d5934d333ab11bb9dde7568a2ac7187721567",
+    "scripts/smartdish_e_arch_observation.py": "b2e610447db6429a4430e490a204ee39db0b0d2578e3aa15ae0244c500a5bcba",
+    "scripts/smartdish_e_arch_contact_projection.py": "69826776fbb3d547e7c476755ad6308b565559ae6e8c855c765a7c833534aef6",
+    "scripts/smartdish_e_arch_safety_inputs.py": "360641cdc94ead4fab0bad6b40abdcd4bf37d7b990809c69e0f3e28f4ceaa32b",
+    "tests/perf_native_projection/projection.cpp": "0c6f1eb67166541e20b1dc971453d2ac91a40d6103f2c31506b325babfb3ca04",
+    "tests/perf_native_projection/CMakeLists.txt": "5d061fa27754a21c89d4e3c53481d00a2f95c2404acaaee62cb9386362cc53b9",
+    "scripts/smartdish_e_arch_contact_admission.py": "590c447b9bda4ef37fe53366bfcb9e4c9dbde6555f61b35b1c7e69c9996221ea",
+    "scripts/smartdish_e_arch_session_shadow.py": "f9e9d3e70abfd9875995ece2382378492a4a3522cb2fe6f77cad3624f5d217ec",
+    "scripts/smartdish_e_arch_safety_process.py": "2dcd8eabdca4d94df0bbcf374447fc2fe4fcdd199f5f376614095cf8ec9599d1",
+    "scripts/smartdish_e_arch_safety_live_review.py": "c23f0bfebff4af0afe45546d817e69e298c905cc99bcc932878b663946a493a8",
+    "scripts/smartdish_e_ci_synthetic_l2.sh": "a7dc130cbe4136d2ac9c31a8db4370fbc4c28ae2373bc1bc8dce3c2c2573f709",
+    "scripts/smartdish_e_arch_mode_pair_gate.py": "f38dbc7c6b27a99f3859773eaf31f088ffd4e69c84b92b9f399c449d9ae8bcf8"
+  },
+  "owner_acceptance": false,
+  "ai_on": false
+}
