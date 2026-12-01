@@ -1,0 +1,4 @@
+# AUTO07/08 — actual terminal diagnosis and explicit dispatch capability
+- AUTO05/06 real run46600219450 2/2 success. Current RED event46598530813, exact terminal artifact15462938783 SHA256462c6a2fb436348977ab90e9ab81c1215f341607c4fda4a3144bb95f30310bc3. Bridge artifact15463431839 digest0a6e395ac88ca4acea32a751c9b608e9aa0f8c74e7e2cbd75423f0d22509f5ff.
+- Added one-time event claim branch, no-force audit branch, bounded read-only diagnosis, strict HOLD/empty patch contract, explicit dispatch probe. Corrected ON B verdict constant and require common pair comparison. No new Gazebo or previous fixture rerun.
+- Scope: no safety patches without trusted recipe, no arbitrary model commands, no full PERF07 activation before strict pair. One Copilot call soft cap30, prior Free policy retained. No user PC or main update. Actual worker outcome pending; event dispatch probe only, not claimed as production continuation.

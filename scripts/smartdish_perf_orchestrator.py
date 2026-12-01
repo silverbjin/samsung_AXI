@@ -54,7 +54,7 @@ def artifact(run,name,out):
     return dict(id=a["id"],digest=a["digest"],name=name)
 def pair_gate(run,source,root):
     """Require full independent OFF and ON receipts, not the aggregate job alone."""
-    result={}
+    result={};gates={}
     for mode in ("OFF","ON"):
         p=root/(mode.lower()+".zip");a=artifact(run,f"perf06-{mode.lower()}-qa-{run}",p)
         with zipfile.ZipFile(p) as z:
@@ -64,10 +64,14 @@ def pair_gate(run,source,root):
                 raw=z.read(name);q=json.loads(raw)
                 need(g["qa_sha256"][name]==sha(raw) and q["source_sha"]==source and str(q["run_id"])==str(run),"ORCH_QA:"+name)
                 if field=="result":need(q[field]==("OBSERVATION_INTEGRITY_PASS" if name=="arch_shadow_review.json" else "NOMINAL_SHADOW_COMPARISON_PASS"),"ORCH_QA_RESULT")
-                else:need(q[field]==("E_INDEPENDENT_CI_PRODUCT_AI_OFF_PHYSICAL_QA_PASS" if mode=="OFF" else "E_INDEPENDENT_CI_SYNTHETIC_PRODUCT_PHYSICAL_QA_PASS"),"ORCH_B_RESULT")
+                else:need(q[field]==("E_INDEPENDENT_CI_PRODUCT_AI_OFF_PHYSICAL_QA_PASS" if mode=="OFF" else "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS"),"ORCH_B_RESULT")
                 archive=q["archive"] if field=="verdict" else q
                 need(archive["tar_sha256"]==g["tar_sha256"] and archive["internal_files"]==g["internal_files"],"ORCH_QA_ARCHIVE")
+        gates[mode]=g
         result[mode]=a|{"tar_sha256":g["tar_sha256"],"gate":g["gate"]}
+    from smartdish_e_arch_mode_pair_gate import compare
+    result["common"]=compare(gates["OFF"],gates["ON"])
+    need(result["common"]["result"]=="G03_G04_COMMON_MODE_REGRESSION_PASS","ORCH_COMMON_PAIR")
     return result
 def wait(run,source,seconds,out):
     until=time.monotonic()+seconds

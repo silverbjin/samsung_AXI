@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "event_run": 46598530813,
+  "event_sha": "eef14ddc7f058710b84b76f21cf70b96edd7eaff",
+  "kind": "terminal",
+  "max_ai_calls": 1,
+  "scope": "read-only RED diagnosis plus bounded explicit dispatch probe"
+}
