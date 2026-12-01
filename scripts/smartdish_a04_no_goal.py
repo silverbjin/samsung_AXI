@@ -244,6 +244,9 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
             cmd.insert(2,"--noninteractive")
             evidence["launch_shutdown_policy"]=POLICY
         evidence["launch_argv"]=cmd
+        if product_session is not None:
+            from smartdish_e_perf_runtime_binding import attach
+            attach(evidence,os.environ.get("SMARTDISH_E_PERF_PROFILE"),ai_off)
         proc=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
         rclpy.init(domain_id=int(os.environ["ROS_DOMAIN_ID"]));initialized=True
         node=rclpy.create_node("smartdish_navigation_adapter" if product_session is not None else "smartdish_a04_no_goal",parameter_overrides=[Parameter("use_sim_time",value=True)])
