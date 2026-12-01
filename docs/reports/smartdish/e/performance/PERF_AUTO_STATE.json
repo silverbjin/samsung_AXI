@@ -28,7 +28,7 @@
     }
   },
   "next_task": "PERF06_INTEGRATION",
-  "task_status": "PERF06_SCAN_PATH_DIAGNOSIS_REQUIRED",
+  "task_status": "PERF06_SCAN_RECIPE_DISPATCHED_L0_PASS",
   "owner_acceptance": "HOLD",
   "motion_authorization": "NONE",
   "max_ai_calls_per_run": 2,
@@ -62,6 +62,55 @@
     "automatic_runtime_patch_authorized": false,
     "perf07_recipe": "NOT_REGISTERED",
     "main_registration": "NOT_REQUIRED_FOR_EXPLICIT_RELAY",
+    "owner_acceptance": "HOLD"
+  },
+  "scan_task": {
+    "task": "PERF06_SCAN_ISOLATED_INGRESS",
+    "original_run": 46598530813,
+    "source_sha": "db53b0145246d275f1e12d7bc828c8370c28587e",
+    "controller_sha": "6bb04244b3d430bf9b031714270da846e4112920",
+    "first_dispatch_red_run": 46605098493,
+    "registration_run": 46605348205,
+    "controller_run": 46605472171,
+    "actual_run": 46605528977,
+    "dispatch_artifact_id": 15466440099,
+    "dispatch_artifact_digest": "sha256:61b0ff1adfc5d260c94feb20b34a709bd20bf3edf239971299b573761af5871f",
+    "l0": "PASS_4_TESTS",
+    "jobs_at_checkpoint": [
+      {
+        "name": "scan-l0",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 142497234983
+      },
+      {
+        "name": "registration",
+        "status": "completed",
+        "conclusion": "skipped",
+        "id": 142497238423
+      },
+      {
+        "name": "scan-dds",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 142497308430
+      },
+      {
+        "name": "pair / apt-policy",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 142497681188
+      },
+      {
+        "name": "pair / actual-off",
+        "status": "in_progress",
+        "conclusion": null,
+        "id": 142497806379
+      }
+    ],
+    "scope": "CI_ONLY",
+    "max_ai_calls_for_recipe": 0,
+    "motion_authorization": "NONE",
     "owner_acceptance": "HOLD"
   }
 }
