@@ -118,7 +118,7 @@ jobs:
           need(Path("repair/scripts/smartdish_rtf51_verify_fixture.sh").read_bytes()==Path(".github/smartdish/rtf51_recovery/verify_fixture.sh").read_bytes(),"REPAIR_DIFF")
           PY
           mkdir proof
-          docker run --rm -v "$PWD/product:/src:ro" -v "$PWD/repair/scripts/smartdish_rtf51_verify_fixture.sh:/verify.sh:ro" ros:jazzy-ros-base bash /verify.sh | tee proof/dds.log
+          docker run --rm -v "$PWD/product:/src:ro" -v "$PWD/repair/scripts/smartdish_rtf51_verify_fixture.sh:/verify.sh:ro" ros:jazzy-ros-base bash /verify.sh 2>&1 | tee proof/dds.log
           python - <<'PY'
           from recovery import *
           lines=Path("proof/dds.log").read_text().splitlines()

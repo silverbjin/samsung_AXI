@@ -27,8 +27,13 @@ def verify_red():
     with zipfile.ZipFile(io.BytesIO(b)) as z:
         need(z.namelist()==["rtf51-dds.log"] and z.testzip() is None,"RED_ZIP")
         log=z.read("rtf51-dds.log").decode()
-    need("Built target rtf80_native_spool" in log and "failed to initialize logging" in log and "Failed to create log directory '/nonexistent/.ros/log': 13" in log,"UNKNOWN_RED")
-    return dict(result="ROS_LOG_DIRECTORY_PERMISSION",red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
+    need("Built target rtf80_native_spool" in log,"RED_BUILD_MISSING")
+    job=api("actions/jobs/142710078640")
+    need(job["run_id"]==RED and job["head_sha"]==CTRL and job["status"]=="completed","RED_JOB_ID")
+    raw=gh("actions/jobs/142710078640/logs")
+    err=raw.decode("utf-8")
+    need("Built target rtf80_native_spool" in err and "failed to initialize logging" in err and "Failed to create log directory '/nonexistent/.ros/log': 13" in err,"UNKNOWN_RED")
+    return dict(result="ROS_LOG_DIRECTORY_PERMISSION",red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(raw).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
 def dispatch(phase,pin,parent):
     args=dict(ref="main",inputs=dict(phase=phase,candidate=pin,parent=str(parent)))
     subprocess.run(["gh","api","-X","POST","repos/"+REPO+"/actions/workflows/"+WORK+"/dispatches","--input","-"],input=json.dumps(args),text=True,check=True,timeout=45)
