@@ -80,8 +80,8 @@
       }
     }
   },
-  "next_task": "RTF01_NATIVE_BASELINE",
-  "task_status": "RTF80_ACTIVE_RTF01",
+  "next_task": "RTF02_OWNER_NATIVE_CONTACT",
+  "task_status": "RTF80_ACTIVE_RTF02",
   "owner_acceptance": "HOLD",
   "motion_authorization": "NONE",
   "max_ai_calls_per_run": 2,
@@ -272,7 +272,7 @@
       "TO_HOME": 0.41502
     },
     "baseline_native_rtf": null,
-    "next": "RTF01_NATIVE_BASELINE",
+    "next": "RTF02_OWNER_NATIVE_CONTACT",
     "motion_authorization": "NONE",
     "owner_acceptance": "HOLD",
     "policy": {
@@ -283,6 +283,29 @@
       "no_goal_pass_on_ci_only": true,
       "stop_success_only_on_verified_target": true,
       "blocked_state_remains_active": true
+    },
+    "stages": {
+      "RTF01": {
+        "status": "PASS_MEASUREMENT_CONTRACT_AND_NO_ROBOT_FIXTURE",
+        "source": "96cb1b550cd217466b1fe780bdd30291eaceab06",
+        "ci_run": 46626254833,
+        "fixture": {
+          "run": "fixture_aa9c03565a184b87828c717a01dddd75",
+          "samples": 99,
+          "sim_delta_ns": 9855000000,
+          "real_delta_ns": 9854868518,
+          "steady_delta_ns": 9854612308,
+          "contact_sim_hz": 1000,
+          "contact_sensor_config_hz": 50,
+          "sha256": "6f371fc4633fed3874177f975cd16bb1e75a12d5ef6f71f3a227684ae2ea1280",
+          "scope": "NO_ROBOT_FIXTURE_NOT_PRODUCT"
+        },
+        "limitations": [
+          "No matched full product native baseline yet",
+          "Probe overhead matched A/B pending",
+          "Fixture cannot satisfy product goal"
+        ]
+      }
     }
   }
 }
