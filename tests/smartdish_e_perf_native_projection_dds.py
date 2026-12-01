@@ -27,6 +27,8 @@ def receiver(cfg,out,library,mode):
     sources=json.loads(cfg.read_text());names=topic_map(sources)
     state=SafetyInputState();state.active=True;seen=collections.defaultdict(list)
     callback_ns=collections.Counter();first_fault=None;errors=[];stop=False
+    warmed=set();measuring=False;active_topics={"/clock","/smartdish/a04/contact/c000","/smartdish/a04/contact/c025"}
+    warm_file=out/"warm_seen.json";begin_file=out/"measure_begin";ack_file=out/"measure_ack"
     native=Native(library) if mode=="native_contact" else None
     def sig(*_):
         nonlocal stop
@@ -34,6 +36,12 @@ def receiver(cfg,out,library,mode):
     signal.signal(signal.SIGINT,sig);signal.signal(signal.SIGTERM,sig)
     def callback(t,m):
         nonlocal first_fault,stop
+        # Fixture-only preflight: prove actual callback receipt, not just graph match.
+        # No warm-up message is counted as measured safety evidence.
+        if not measuring:
+            if t in active_topics and t not in warmed:
+                warmed.add(t);warm_file.write_text(json.dumps(sorted(warmed)))
+            return
         at=time.monotonic();start=time.thread_time_ns()
         try:
             if t=="/clock":
@@ -59,12 +67,16 @@ def receiver(cfg,out,library,mode):
         need(ex.add_node(node),"ADD_NODE")
         (out/"ready").write_text("ready")
         start=time.monotonic_ns();cpu=time.thread_time_ns()
-        while not stop:ex.spin_once(timeout_sec=.02)
+        while not stop:
+            if not measuring and begin_file.exists():
+                need(warmed==active_topics,"WARMUP_MISSING")
+                measuring=True;start=time.monotonic_ns();cpu=time.thread_time_ns();ack_file.write_text("ack")
+            ex.spin_once(timeout_sec=.02)
         elapsed=time.monotonic_ns()-start;main_cpu=time.thread_time_ns()-cpu
     finally:
         ex.remove_node(node);need(ex.shutdown(timeout_sec=2),"SHUTDOWN")
         node.destroy_node();rclpy.shutdown()
-    result=dict(mode=mode,counts={t:len(v) for t,v in seen.items()},digests={t:digest(v) for t,v in seen.items()},
+    result=dict(mode=mode,received_values=dict(seen),counts={t:len(v) for t,v in seen.items()},digests={t:digest(v) for t,v in seen.items()},
         callback_cpu_ns=dict(callback_ns),elapsed_ns=elapsed,main_cpu_ns=main_cpu,state=state.snapshot(),first_fault=first_fault,errors=errors)
     (out/"result.json").write_text(json.dumps(result,allow_nan=False))
     return 0 if not errors else 3
@@ -104,6 +116,21 @@ def main(archive,sha,source,run,library,output):
                     until=time.monotonic()+15
                     while not ((out/"ready").exists() and all(p.get_subscription_count()==1 for p in pubs.values())):
                         need(proc.poll() is None and time.monotonic()<until,"DISCOVERY");time.sleep(.02)
+                    warm={}
+                    for topic,_,raw in rows:warm.setdefault(topic,raw)
+                    until=time.monotonic()+6
+                    while True:
+                        for topic,raw in warm.items():pubs[topic].publish(raw)
+                        time.sleep(.1)
+                        try:got=set(json.loads((out/"warm_seen.json").read_text()))
+                        except (FileNotFoundError,json.JSONDecodeError):got=set()
+                        if got==set(warm):break
+                        need(proc.poll() is None and time.monotonic()<until,"WARMUP_CALLBACK")
+                    time.sleep(.3) # drain test-only preflight before resetting measurement
+                    (out/"measure_begin").write_text("start")
+                    until=time.monotonic()+3
+                    while not (out/"measure_ack").is_file():
+                        need(proc.poll() is None and time.monotonic()<until,"MEASUREMENT_ACK");time.sleep(.01)
                     begin=time.monotonic_ns();lateness=[]
                     for topic,at,raw in rows:
                         wait=begin+at-start_stamp-time.monotonic_ns()
@@ -120,6 +147,16 @@ def main(archive,sha,source,run,library,output):
                 r=json.loads((out/"result.json").read_text());actual=r["state"]
                 r["exit"]=rc;r["publisher_late_p99_ns"]=sorted(lateness)[int(.99*(len(lateness)-1))]
                 r["exact_projection"]=r["counts"]==expected_counts and r["digests"]==expected_hashes
+                actual_values=r.pop("received_values")
+                missing={};unexpected={}
+                # Ordered subsequence, not set equality; duplicates remain meaningful.
+                for topic,values in expected.items():
+                    want=json.loads(json.dumps(values));got=actual_values.get(topic,[]);j=0;omitted=[]
+                    for k,value in enumerate(want):
+                        if j<len(got) and got[j]==value:j+=1
+                        else:omitted.append(dict(index=k,stamp_sec=value[0],stamp_nsec=value[1]))
+                    missing[topic]=omitted;unexpected[topic]=len(got)-j
+                r["missing_positions"]=missing;r["unexpected_values"]=unexpected;r["preflight_callback_topics"]=sorted(warm)
                 r["state_exact_counts"]=actual["contact"]["counts"]==snap["contact"]["counts"] and actual["contact"]["categories"]==snap["contact"]["categories"] and actual["callback_counts"]==snap["callback_counts"] and actual["input_faults"]==snap["input_faults"]
                 first=r["first_fault"]
                 r["fault_exact"]=actual["contact"]["fault"]=="CONTACT_UNEXPECTED" and first is not None and first["topic"]==t and first["value"][2][0][0]=="obstacle::body::collision"

@@ -85,3 +85,5 @@ PERF-03/04 Cycle2 full historical native projection and deterministic safety sta
 PERF-03/04 Cycle2 full replay PASS: 22da07ddb63e7fdbe0c95611a5464ef244521159, raw331045 verified, selected304990 (541982 hits) exact, 305 state checkpoints, nine negative cases. Receipt verified; actual DDS and native integration still pending, PERF03 FAIL_HOLD. No production changes.
 
 PERF-03/04 Cycle3 actual isolated DDS contact-only ABBA candidate, no product change. Actual test pending.
+
+PERF-03/04 Cycle3 actual DDS exact gate FAIL: typed1/native1 3926 exact, native2 missing3, typed2 missing2; all sticky fault exact. Receipt hash verified, no production admission. New test-only actual callback readiness and missing position diagnosis; no QoS or product change.
