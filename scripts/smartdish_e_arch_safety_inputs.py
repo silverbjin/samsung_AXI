@@ -105,7 +105,7 @@ class SafetyInputState:
 
 class LiveSafetyInputs:
     """Must be called by the owning executor only; no control outputs."""
-    def __init__(self,node,geom,sources,source_sha,run_id):
+    def __init__(self,node,geom,sources,source_sha,run_id,*,contact_projection=None):
         from rclpy.qos import qos_profile_sensor_data
         from rclpy.clock import Clock,ClockType
         from sensor_msgs.msg import LaserScan
@@ -129,7 +129,18 @@ class LiveSafetyInputs:
         for topic,typ,fn in (("/scan",LaserScan,self.state.on_scan),("/odom",Odometry,self.state.on_odom),("/clock",ClockMsg,self.state.on_clock)):
             self.subs.append(node.create_subscription(typ,topic,lambda m,cb=fn:cb(m,time.monotonic()),qos_profile_sensor_data))
         for topic,source in self.sources.items():
-            self.subs.append(node.create_subscription(Contacts,topic,lambda m,t=topic,s=source:self.state.on_contact(m,t,s,time.monotonic()),qos_profile_sensor_data))
+            if contact_projection is None:
+                self.subs.append(node.create_subscription(Contacts,topic,lambda m,t=topic,s=source:self.state.on_contact(m,t,s,time.monotonic()),qos_profile_sensor_data))
+            else:
+                def projected(raw,t=topic,s=source):
+                    at=time.monotonic()
+                    try:m=contact_projection.decode(raw)
+                    except Exception:
+                        self.state.fault("ARCH_CONTACT_PROJECTION_DECODE")
+                        self.state.contact_fault=self.state.contact_fault or "ARCH_CONTACT_PROJECTION_DECODE"
+                        raise
+                    self.state.on_contact(m,t,s,at)
+                self.subs.append(node.create_subscription(Contacts,topic,projected,qos_profile_sensor_data,raw=True))
         self.timer=node.create_timer(.4,self.poll_cm,clock=Clock(clock_type=ClockType.STEADY_TIME))
     def poll_cm(self):
         if self.future is not None and self.future.done():

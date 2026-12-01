@@ -51,8 +51,13 @@ def main(case,out):
     pubs["/tf"]=src.create_publisher(TFMessage,"/tf",qos)
     loaded=case=="dish_offset";names=(ROBOT,*DISH_NAMES) if loaded else (ROBOT,)
     for name in names:pubs[POSE_PREFIX+name]=src.create_publisher(TFMessage,POSE_PREFIX+name,qos_profile_sensor_data)
+    projection=None
+    native=os.environ.get("SMARTDISH_E_TEST_CONTACT_NATIVE")
+    if native:
+        from smartdish_e_arch_contact_projection import Projection
+        projection=Projection(Path(native),os.environ["SMARTDISH_E_TEST_CONTACT_SHA256"])
     collector=LiveSafetyInputs(obs,{"floor":{"lo":[-10,-10,0],"hi":[10,10,0]},"obstacles":[]},
-        {"/arch_fixture/contact":{"model":"floor","link":"body","collision":"floor_collision"}},source,run)
+        {"/arch_fixture/contact":{"model":"floor","link":"body","collision":"floor_collision"}},source,run,contact_projection=projection)
     ident=dict(source_sha=source,run_id=run,request_id="fixture-"+case,leg="TO_RETURN" if loaded else "TO_TABLE",goal_uuid="a"*32)
     need(collector.bind(ident,[11,12,13] if loaded else []),"ARCH_FIXTURE_BIND")
     sim=80_000_000_000;counter=0;last=None;baseline=None;final=None
@@ -125,6 +130,10 @@ def main(case,out):
         report=dict(case=case,source_sha=source,run_id=run,scope="ACTUAL_DDS_FIXTURE_NOT_ACTUAL_ROBOT_OR_GAZEBO",
             baseline=baseline,final=final,fixture_publish_calls=counter,velocity_messages_published=0,
             result="ARCH_SAFETY_INPUT_DDS_CASE_PASS")
+        if projection is not None:
+            receipt=projection.receipt(source,run,collector.state.contact_counts)
+            need(receipt["complete"],"ARCH_FIXTURE_PROJECTION_RECEIPT")
+            report["contact_projection"]=receipt
         (out/"result.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
         print("ARCH_SAFETY_INPUT_DDS_CASE_PASS",case)
     finally:

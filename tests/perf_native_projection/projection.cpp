@@ -32,6 +32,7 @@ template<class Msg> Msg decode(const uint8_t *data,size_t n) {
   return msg;
 }
 }
+extern "C" uint32_t smartdish_projection_abi() noexcept {return 1;}
 extern "C" int smartdish_project(int kind,const uint8_t *data,size_t n,uint8_t *out,size_t cap) noexcept {
   if (!data || !out || n<4 || n>2000000 || cap>2000000 || cap<12) return -1;
   try {
