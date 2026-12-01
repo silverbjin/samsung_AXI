@@ -14,12 +14,25 @@ import threading
 import time
 
 
+class MeasuredQueue(Queue):
+    """Queue high-water measurement under the existing Queue mutex.
+    _put executes only after successful admission; no extra lock or sampling.
+    """
+    def __init__(self, maxsize):
+        super().__init__(maxsize=maxsize)
+        self.high_water = 0
+
+    def _put(self, item):
+        super()._put(item)
+        self.high_water = max(self.high_water, self._qsize())
+
+
 class RawBuffer:
     """Single producer, single consumer, bounded, non-blocking admission."""
     def __init__(self, capacity):
         if type(capacity) is not int or not 1 <= capacity <= 65536:
             raise ValueError("ARCH_QUEUE_CAPACITY")
-        self.queue = Queue(maxsize=capacity)
+        self.queue = MeasuredQueue(maxsize=capacity)
         self.capacity = capacity
         self.received = self.dropped = 0
         self.closed = False
@@ -112,7 +125,8 @@ class RawRecorder:
                        source_sha=self.source_sha, run_id=self.run_id,
                        received=self.buffer.received, dropped=self.buffer.dropped,
                        written=self.written if stopped else None,
-                       capacity=self.buffer.capacity, writer_stopped=stopped,
+                       capacity=self.buffer.capacity, queue_high_water=self.buffer.queue.high_water if stopped else None,
+                       writer_stopped=stopped,
                        writer_error=self.writer_error if stopped else "ARCH_WRITER_TIMEOUT",
                        raw_sha256=self.digest.hexdigest() if stopped else None,
                        raw_file=self.raw_file, raw_compression='gzip' if self.compressed else 'none',

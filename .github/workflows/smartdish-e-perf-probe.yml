@@ -6,6 +6,9 @@ on:
       - 'scripts/smartdish_e_perf_probe.py'
       - 'scripts/smartdish_e_perf_probe_fixture.py'
       - 'tests/test_smartdish_e_perf_probe.py'
+      - 'tests/test_smartdish_e_perf_queue.py'
+      - 'scripts/smartdish_e_arch_observation.py'
+      - 'scripts/smartdish_e_arch_safety_writer.py'
       - '.github/workflows/smartdish-e-perf-probe.yml'
 permissions:
   contents: read
@@ -17,4 +20,5 @@ jobs:
       - run: |
           python3 -m py_compile scripts/smartdish_e_perf_probe.py scripts/smartdish_e_perf_probe_fixture.py
           python3 tests/test_smartdish_e_perf_probe.py -v
+          python3 tests/test_smartdish_e_perf_queue.py -v
           sha256sum scripts/smartdish_e_perf_probe.py scripts/smartdish_e_perf_probe_fixture.py scripts/smartdish_e_arch_resource_probe.py

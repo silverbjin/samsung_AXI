@@ -1,13 +1,14 @@
 """Bounded nonblocking derived safety-history writer. Raw CDR stays separate."""
 import gzip,hashlib,json,os,threading
 from pathlib import Path
-from queue import Queue,Empty,Full
+from queue import Empty,Full
+from smartdish_e_arch_observation import MeasuredQueue
 
 class SafetyWriter:
     def __init__(self,tf_out,safety_out,capacity=256):
         self.tf=Path(tf_out);self.root=Path(safety_out)
         self.tf.mkdir(parents=True,exist_ok=False);self.root.mkdir(parents=True,exist_ok=False)
-        self.q=Queue(maxsize=capacity);self.done=threading.Event()
+        self.q=MeasuredQueue(maxsize=capacity);self.done=threading.Event()
         self.received=0;self.written=0;self.dropped=0;self.error=None
         self.digest=hashlib.sha256();self.thread=threading.Thread(target=self.work,daemon=True)
         self.thread.start()
@@ -36,7 +37,7 @@ class SafetyWriter:
         self.done.set();self.thread.join(10.)
         stopped=not self.thread.is_alive()
         r=dict(scope="DERIVED_SHADOW_HISTORY_NOT_RAW_CDR",received=self.received,written=self.written if stopped else None,
-            dropped=self.dropped,error=self.error if stopped else "ARCH_SAFETY_WRITER_TIMEOUT",stopped=stopped,
+            dropped=self.dropped,capacity=self.q.maxsize,queue_high_water=self.q.high_water if stopped else None,error=self.error if stopped else "ARCH_SAFETY_WRITER_TIMEOUT",stopped=stopped,
             logical_sha256=self.digest.hexdigest() if stopped else None,
             complete=stopped and self.error is None and self.dropped==0 and self.received==self.written and self.written>0,
             motion_authorization="NONE")
