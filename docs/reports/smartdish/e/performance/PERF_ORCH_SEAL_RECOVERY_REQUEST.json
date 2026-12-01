@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "source_sha": "d476e2e1e6832df43449f750fcdf0dc616f4927e",
+  "successor_run": 46602256069,
+  "proof_artifact": 15464496932,
+  "reason": "implicit success() skipped seal despite independent PASS",
+  "max_ai_calls": 0,
+  "owner_acceptance": "HOLD",
+  "motion_authorization": "NONE"
+}

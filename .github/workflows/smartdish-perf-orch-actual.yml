@@ -209,7 +209,7 @@ jobs:
           PY
   seal:
     needs: [evidence, independent]
-    if: github.event_name == 'workflow_dispatch' && needs.independent.result == 'success'
+    if: ${{ always() && !cancelled() && github.event_name == 'workflow_dispatch' && needs.evidence.result == 'success' && needs.independent.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

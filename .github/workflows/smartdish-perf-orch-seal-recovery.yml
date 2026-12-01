@@ -1,0 +1,78 @@
+name: SmartDish PERF actual successor seal recovery
+on:
+  push:
+    branches: [feat/smartdish-perf-orchestrator]
+    paths: ['docs/reports/smartdish/e/performance/PERF_ORCH_SEAL_RECOVERY_REQUEST.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-perf-orch-actual
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact successful prior independent qualification without rerun
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p proof
+          python - <<'PY'
+          import os,sys,json,hashlib,subprocess,zipfile
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          from smartdish_perf_orchestrator import api,artifact
+          base="d476e2e1e6832df43449f750fcdf0dc616f4927e";parent=46602028789;successor=46602256069
+          d=Path("docs/reports/smartdish/e/performance")
+          q=json.loads((d/"PERF_ORCH_SEAL_RECOVERY_REQUEST.json").read_text())
+          assert q["source_sha"]==base and q["successor_run"]==successor and q["max_ai_calls"]==0
+          assert os.environ["GITHUB_REF"]=="refs/heads/feat/smartdish-perf-orchestrator" and os.environ["GITHUB_RUN_ATTEMPT"]=="1"
+          r=json.loads((d/"PERF_ORCH_CANDIDATE_RECEIPT.json").read_text())
+          assert r["controller_run"]==parent and r["motion_authorization"]=="NONE"
+          for run,source,event,expected in ((parent,r["source_sha"],"push",{"evidence":"success","develop":"success","independent":"success","integrate":"success","dispatch":"success","terminal":"success"}),(successor,base,"workflow_dispatch",{"evidence":"success","independent":"success","develop":"skipped","seal":"skipped","terminal":"success"})):
+              j=api(f"actions/runs/{run}")
+              assert j["head_sha"]==source and j["head_branch"]=="feat/smartdish-perf-orchestrator" and j["event"]==event and j["status"]=="completed" and j["run_attempt"]==1 and j["conclusion"]=="success"
+              jobs={x["name"]:x["conclusion"] for x in api(f"actions/runs/{run}/jobs?per_page=100")["jobs"]}
+              assert all(jobs[k]==v for k,v in expected.items())
+          p=Path("proof")
+          verified={}
+          for run,aid,digest in ((parent,15464621323,"58d2a512698f6f8e8bb3f422d9112d1a2b877c08780fcb6b54894e3fa97fe4d0"),(successor,15464496932,"be0044d29b270c1ae05976ab34f7dbb4bef673282fb66f15f5dfbc7db42fe78e")):
+              path=p/f"{run}.zip";a=artifact(run,f"perf-actual-proof-{run}",path)
+              assert a["id"]==aid and a["digest"]=="sha256:"+digest
+              with zipfile.ZipFile(path) as z:
+                  code=z.read("smartdish_perf_fault_classifier.py");fault=z.read("fault_input.json");tests=z.read("tests.log")
+                  assert hashlib.sha256(code).hexdigest()==r["code_sha256"]==z.read("code.sha256").decode().strip()
+                  assert code==Path("scripts/smartdish_perf_fault_classifier.py").read_bytes()
+                  assert b'ACTUAL_RED_CLASSIFICATION {"graph_failed": false, "scan_stale": true, "odom_stale": false}' in tests and b"Ran 2 tests" in tests
+                  assert z.read("inputs.sha256").decode().splitlines()[0].split()[0]==hashlib.sha256(Path("tests/test_smartdish_perf_fault_classifier.py").read_bytes()).hexdigest()
+                  verified[run]=(code,fault)
+          assert verified[parent]==verified[successor]
+          t=artifact(successor,f"perf-actual-terminal-{successor}",p/"terminal.zip")
+          assert t["id"]==15464012362 and t["digest"]=="sha256:b337479759e7eeffb9cada2c4b4b408e118f070be4354db0a3f1beddbc630ed8"
+          with zipfile.ZipFile(p/"terminal.zip") as z:
+              t=json.loads(z.read("result.json"))
+              assert t["result"]=="HOLD_OR_FAIL" and t["stages"]["SEAL"]=="skipped" and t["stages"]["INDEPENDENT"]=="success"
+          r.update(verified_source=base,successor_run=successor,seal_recovery_run=int(os.environ["GITHUB_RUN_ID"]),result="PASS_ACTUAL_RED_READ_ONLY_DIAGNOSTIC",next="PERF06_SCAN_PATH_DIAGNOSIS_REQUIRED",evidence=json.loads(verified[successor][1]),automatic_runtime_patch_authorized=False)
+          assert not (d/"PERF_ORCH_ACTUAL_STATE.json").exists()
+          (d/"PERF_ORCH_ACTUAL_STATE.json").write_text(json.dumps(r,indent=2)+"\n")
+          (d/"AUTO09_ACTUAL_SUCCESSOR_EDU_KO.md").write_text("# AUTO09 실제 연속 개발 검수\n\n"+json.dumps(r,ensure_ascii=False,indent=2)+"\n\n두 독립 검수의 원본 입력 및 구현 코드 동일. GitHub 기본 success 조건으로 누락된 seal만 복구. 실제 제품 수락 또는 안전 변경 아님.\n")
+          (p/"result.json").write_text(json.dumps(r,indent=2))
+          print(json.dumps(r))
+          PY
+          ref=refs/heads/feat/smartdish-perf-orchestrator
+          test "$(git ls-remote --heads origin "$ref" | cut -f1)" = "$GITHUB_SHA"
+          git add docs/reports/smartdish/e/performance/PERF_ORCH_ACTUAL_STATE.json docs/reports/smartdish/e/performance/AUTO09_ACTUAL_SUCCESSOR_EDU_KO.md
+          git -c user.name='smartdish-ci[bot]' -c user.email='smartdish-ci[bot]@users.noreply.github.com' commit -m 'docs(SmartDish): recover skipped seal from exact qualified actual successor'
+          git push origin "HEAD:$ref"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-orch-seal-recovery-${{ github.run_id }}
+          path: proof/

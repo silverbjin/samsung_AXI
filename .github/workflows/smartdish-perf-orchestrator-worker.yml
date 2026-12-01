@@ -63,7 +63,9 @@ jobs:
             exit 0
           fi
           test "$KIND" = terminal
-          python scripts/smartdish_perf_orchestrator.py --run "$EVENT_RUN" --source "$EVENT_SHA" --out routed
+          wait=0
+          if test "$GITHUB_EVENT_NAME" = workflow_dispatch; then wait=180; fi
+          python scripts/smartdish_perf_orchestrator.py --run "$EVENT_RUN" --source "$EVENT_SHA" --seconds "$wait" --out routed
           python - <<'PY'
           import json,os,subprocess
           from pathlib import Path
