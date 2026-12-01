@@ -1,0 +1,34 @@
+name: SmartDish Level5 RTF51 recovery reconciler
+on:
+  workflow_run:
+    workflows: ['SmartDish RTF51 evidence recovery']
+    branches: [main]
+    types: [completed]
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-level5-rtf51-reconcile
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd .github/smartdish/rtf51_recovery
+          python -m unittest test_level5_reconcile -v
+          python level5_reconcile.py

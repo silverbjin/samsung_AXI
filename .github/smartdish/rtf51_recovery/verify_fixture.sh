@@ -14,4 +14,11 @@ trap 'rm -rf -- "$dir"' EXIT
 chown nobody:nogroup "$dir"
 chmod 700 "$dir"
 export HOME="$dir" ROS_LOG_DIR="$dir/log"
+# CI mount only. Preserve receipts/spool even on fixture failure.
+if [ -d /diagnostics ]; then
+  mkdir /diagnostics/fixture
+  chown nobody:nogroup /diagnostics/fixture
+  chmod 700 /diagnostics/fixture
+  export RTF51_PROOF_DIR=/diagnostics/fixture
+fi
 su -m -s /bin/bash nobody -c 'set -e; test "$(id -u)" != 0; test -w "$HOME"; mkdir -m 700 "$ROS_LOG_DIR"; test -w "$ROS_LOG_DIR"; source /opt/ros/jazzy/setup.bash; ROS_DOMAIN_ID=227 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST /usr/bin/python3 /src/tests/smartdish_e_rtf80_manifest_dds.py /tmp/build/rtf80_native_spool'
