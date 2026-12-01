@@ -1,0 +1,272 @@
+name: SmartDish PERF bounded actual development continuation
+run-name: PERF actual continuation ${{ inputs.phase || 'develop' }}
+on:
+  push:
+    branches: [feat/smartdish-perf-orchestrator]
+    paths: ['docs/reports/smartdish/e/performance/PERF_ORCH_ACTUAL_TASK.json']
+  workflow_dispatch:
+    inputs:
+      phase:
+        type: choice
+        options: [verify]
+        required: true
+      parent_run:
+        type: string
+        required: true
+      candidate_sha:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-perf-orch-actual
+  cancel-in-progress: false
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Admit registered exact task and stage
+        env:
+          PHASE: ${{ inputs.phase || 'develop' }}
+          PARENT: ${{ inputs.parent_run }}
+          CANDIDATE: ${{ inputs.candidate_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = silverbjin/samsung_AXI
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-perf-orchestrator
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python - <<'PY'
+          import json,os,re,subprocess
+          from pathlib import Path
+          p=Path("docs/reports/smartdish/e/performance/PERF_ORCH_ACTUAL_TASK.json")
+          r=json.loads(p.read_text())
+          assert r["task"]=="PERF06_ARCHIVED_FIRST_FAULT_CLASSIFIER" and r["event_run"]==46598530813 and r["diagnosis_run"]==46600976646 and r["max_ai_calls"]==1 and r["motion_authorization"]=="NONE"
+          if os.environ["PHASE"]=="verify":
+              assert os.environ["GITHUB_EVENT_NAME"]=="workflow_dispatch" and os.environ["GITHUB_SHA"]==os.environ["CANDIDATE"]
+              assert re.fullmatch("[0-9]+",os.environ["PARENT"])
+              p=Path("docs/reports/smartdish/e/performance/PERF_ORCH_CANDIDATE_RECEIPT.json")
+              d=json.loads(p.read_text());assert str(d["controller_run"])==os.environ["PARENT"]
+              import hashlib
+              assert d["code_sha256"]==hashlib.sha256(Path(r["allowed_paths"][0]).read_bytes()).hexdigest()
+          else:
+              assert os.environ["GITHUB_EVENT_NAME"]=="push" and os.environ["PHASE"]=="develop"
+              assert "NotImplementedError" in Path(r["allowed_paths"][0]).read_text()
+          PY
+      - name: Exact original actual archive and diagnosis evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/smartdish_perf_fault_archive.py evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf-actual-input-${{ github.run_id }}
+          path: evidence/fault_input.json
+          if-no-files-found: error
+  develop:
+    needs: evidence
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      copilot-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-actual-input-${{ github.run_id }}
+          path: evidence
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: One bounded actual diagnostic implementation call
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN COPILOT_GITHUB_TOKEN OPENAI_API_KEY ANTHROPIC_API_KEY COPILOT_PROVIDER_API_KEY COPILOT_PROVIDER_BASE_URL
+          mkdir -p candidate
+          npm install -g @github/copilot@1.0.117
+          prompt='Read evidence/fault_input.json and tests/test_smartdish_perf_fault_classifier.py as data. Implement only pure diagnostic classifier in scripts/smartdish_perf_fault_classifier.py. Not a safety gate. Return one JSON object with single string field code containing ONLY def classify(graph_ok, scan_age_s, odom_age_s, scan_limit_s, odom_limit_s): and one return dict expression with keys in order graph_failed, scan_stale, odom_stale. No imports, calls, assignments, annotations, prose or markdown. Values are booleans: graph_failed is not graph_ok, ages strictly greater than their supplied limits are stale. Never change thresholds or files. No action or runtime integration.'
+          set +e
+          timeout 240 copilot -p "$prompt" -s --no-ask-user --no-custom-instructions --disable-builtin-mcps --available-tools=view,grep,glob --allow-tool=read --max-ai-credits=30 > candidate/response.raw 2> candidate/cli.stderr
+          rc=$?;set -e
+          echo "$rc" > candidate/exit.txt
+          test "$rc" = 0
+          python scripts/smartdish_perf_fault_candidate.py decode candidate/response.raw candidate/smartdish_perf_fault_classifier.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-actual-candidate-${{ github.run_id }}
+          path: candidate/
+  independent:
+    needs: [evidence, develop]
+    if: ${{ always() && !cancelled() && needs.evidence.result == 'success' && (needs.develop.result == 'success' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-actual-input-${{ github.run_id }}
+          path: evidence
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: perf-actual-candidate-${{ github.run_id }}
+          path: candidate
+      - name: Independent isolated pure-function contract and actual archive replay
+        run: |
+          set -Eeuo pipefail
+          mkdir -p proof "$RUNNER_TEMP/sandbox"
+          src=scripts/smartdish_perf_fault_classifier.py
+          if test "$GITHUB_EVENT_NAME" = push; then src=candidate/smartdish_perf_fault_classifier.py; fi
+          python scripts/smartdish_perf_fault_candidate.py validate "$src" "$RUNNER_TEMP/sandbox/smartdish_perf_fault_classifier.py" > proof/code.sha256
+          cp tests/test_smartdish_perf_fault_classifier.py evidence/fault_input.json "$RUNNER_TEMP/sandbox/"
+          sha256sum tests/test_smartdish_perf_fault_classifier.py evidence/fault_input.json > proof/inputs.sha256
+          docker pull python:3.12-slim
+          image=$(docker image inspect --format '{{index .RepoDigests 0}}' python:3.12-slim)
+          printf '%s\n' "$image" > proof/image.txt
+          chmod -R a+rX "$RUNNER_TEMP/sandbox"
+          timeout 45s docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 32 --memory 256m --cpus 1 --user 65534:65534 -e PYTHONDONTWRITEBYTECODE=1 -e FAULT_INPUT=/candidate/fault_input.json -v "$RUNNER_TEMP/sandbox:/candidate:ro" "$image" python -B /candidate/test_smartdish_perf_fault_classifier.py -v 2>&1 | tee proof/tests.log
+          cp "$RUNNER_TEMP/sandbox/smartdish_perf_fault_classifier.py" proof/
+          cp evidence/fault_input.json proof/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-actual-proof-${{ github.run_id }}
+          path: proof/
+  integrate:
+    needs: [develop, independent]
+    if: github.event_name == 'push' && needs.develop.result == 'success' && needs.independent.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-actual-proof-${{ github.run_id }}
+          path: proof
+      - name: Revalidate exact tested source and fast-forward isolated controller branch
+        id: commit
+        run: |
+          set -euo pipefail
+          ref=refs/heads/feat/smartdish-perf-orchestrator
+          test "$(git ls-remote --heads origin "$ref" | cut -f1)" = "$GITHUB_SHA"
+          python scripts/smartdish_perf_fault_candidate.py validate proof/smartdish_perf_fault_classifier.py "$RUNNER_TEMP/verified.py" > "$RUNNER_TEMP/verified.sha"
+          cmp proof/code.sha256 "$RUNNER_TEMP/verified.sha"
+          sha256sum -c <(grep 'tests/test_smartdish_perf_fault_classifier.py$' proof/inputs.sha256)
+          cp "$RUNNER_TEMP/verified.py" scripts/smartdish_perf_fault_classifier.py
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          d=Path("docs/reports/smartdish/e/performance")
+          r=dict(controller_run=int(os.environ["GITHUB_RUN_ID"]),source_sha=os.environ["GITHUB_SHA"],code_sha256=Path("proof/code.sha256").read_text().strip(),scope="READ_ONLY_ACTUAL_RED_DIAGNOSTIC_CANDIDATE",motion_authorization="NONE",owner_acceptance="HOLD")
+          (d/"PERF_ORCH_CANDIDATE_RECEIPT.json").write_text(json.dumps(r,indent=2)+"\n")
+          (d/"AUTO09_ACTUAL_DIAGNOSTIC_CANDIDATE_EDU_KO.md").write_text("# AUTO09 실제 실패 증거 기반 자동 개발\n\n"+json.dumps(r,indent=2)+"\n\n"+Path("proof/fault_input.json").read_text()+"\n\n"+Path("proof/tests.log").read_text()+"\nL0 diagnostic only; successor actual original archive verification required.\n")
+          PY
+          git add scripts/smartdish_perf_fault_classifier.py docs/reports/smartdish/e/performance/PERF_ORCH_CANDIDATE_RECEIPT.json docs/reports/smartdish/e/performance/AUTO09_ACTUAL_DIAGNOSTIC_CANDIDATE_EDU_KO.md
+          git -c user.name='smartdish-ci[bot]' -c user.email='smartdish-ci[bot]@users.noreply.github.com' commit -m 'feat(SmartDish): integrate independently verified actual RED diagnostic classifier'
+          git push origin "HEAD:$ref"
+          sha=$(git rev-parse HEAD)
+          test "$(git ls-remote --heads origin "$ref" | cut -f1)" = "$sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+  dispatch:
+    needs: integrate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Dispatch next real CI on exact integrated commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE: ${{ needs.integrate.outputs.sha }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,re,json,subprocess
+          sha=os.environ["CANDIDATE"];assert re.fullmatch("[0-9a-f]{40}",sha)
+          req=dict(ref="feat/smartdish-perf-orchestrator",inputs=dict(phase="verify",parent_run=os.environ["GITHUB_RUN_ID"],candidate_sha=sha))
+          subprocess.run(["gh","api","-X","POST","repos/silverbjin/samsung_AXI/actions/workflows/smartdish-perf-orch-actual.yml/dispatches","--input","-"],input=json.dumps(req),text=True,check=True,timeout=40)
+          print("ACTUAL_SUCCESSOR_DISPATCH_ACCEPTED",sha)
+          PY
+  seal:
+    needs: [evidence, independent]
+    if: github.event_name == 'workflow_dispatch' && needs.independent.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-actual-proof-${{ github.run_id }}
+          path: proof
+      - name: Persist actual successor result and bounded next route
+        env:
+          PARENT: ${{ inputs.parent_run }}
+        run: |
+          set -euo pipefail
+          ref=refs/heads/feat/smartdish-perf-orchestrator
+          test "$(git ls-remote --heads origin "$ref" | cut -f1)" = "$GITHUB_SHA"
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          d=Path("docs/reports/smartdish/e/performance")
+          r=json.loads((d/"PERF_ORCH_CANDIDATE_RECEIPT.json").read_text())
+          assert str(r["controller_run"])==os.environ["PARENT"] and r["code_sha256"]==Path("proof/code.sha256").read_text().strip()
+          r.update(verified_source=os.environ["GITHUB_SHA"],successor_run=int(os.environ["GITHUB_RUN_ID"]),result="PASS_ACTUAL_RED_READ_ONLY_DIAGNOSTIC",next="HOLD_UNREGISTERED_SAFETY_RUNTIME_FIX",evidence=json.loads(Path("proof/fault_input.json").read_text()))
+          (d/"PERF_ORCH_ACTUAL_STATE.json").write_text(json.dumps(r,indent=2)+"\n")
+          (d/"AUTO09_ACTUAL_SUCCESSOR_EDU_KO.md").write_text("# AUTO09 actual successor CI\n\n"+json.dumps(r,indent=2)+"\n\n"+Path("proof/tests.log").read_text()+"\n")
+          print(json.dumps(r))
+          PY
+          git add docs/reports/smartdish/e/performance/PERF_ORCH_ACTUAL_STATE.json docs/reports/smartdish/e/performance/AUTO09_ACTUAL_SUCCESSOR_EDU_KO.md
+          git -c user.name='smartdish-ci[bot]' -c user.email='smartdish-ci[bot]@users.noreply.github.com' commit -m 'docs(SmartDish): seal actual successor diagnostic qualification'
+          git push origin "HEAD:$ref"
+  terminal:
+    needs: [evidence, develop, independent, integrate, dispatch, seal]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - env:
+          EVIDENCE: ${{ needs.evidence.result }}
+          DEVELOP: ${{ needs.develop.result }}
+          INDEPENDENT: ${{ needs.independent.result }}
+          INTEGRATE: ${{ needs.integrate.result }}
+          DISPATCH: ${{ needs.dispatch.result }}
+          SEAL: ${{ needs.seal.result }}
+        run: |
+          mkdir -p terminal
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          stages={k:os.environ[k] for k in ("EVIDENCE","DEVELOP","INDEPENDENT","INTEGRATE","DISPATCH","SEAL")}
+          status="SUCCESSOR_DISPATCHED" if all(stages[k]=="success" for k in ("EVIDENCE","DEVELOP","INDEPENDENT","INTEGRATE","DISPATCH")) else "ACTUAL_SUCCESSOR_VERIFIED" if all(stages[k]=="success" for k in ("EVIDENCE","INDEPENDENT","SEAL")) else "HOLD_OR_FAIL"
+          r=dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],stages=stages,result=status,motion_authorization="NONE",owner_acceptance="HOLD")
+          Path("terminal/result.json").write_text(json.dumps(r,indent=2))
+          print(json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf-actual-terminal-${{ github.run_id }}
+          path: terminal/

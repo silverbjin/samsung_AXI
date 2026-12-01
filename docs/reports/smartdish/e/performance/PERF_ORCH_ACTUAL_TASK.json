@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "PERF06_ARCHIVED_FIRST_FAULT_CLASSIFIER",
+  "scope": "READ_ONLY_DIAGNOSTIC_ONLY",
+  "event_run": 46598530813,
+  "event_sha": "eef14ddc7f058710b84b76f21cf70b96edd7eaff",
+  "diagnosis_run": 46600976646,
+  "allowed_paths": [
+    "scripts/smartdish_perf_fault_classifier.py"
+  ],
+  "max_ai_calls": 1,
+  "next_on_pass": "VERIFY_ACTUAL_ARCHIVE_IN_NEW_CI",
+  "next_on_verified": "HOLD_UNREGISTERED_SAFETY_RUNTIME_FIX",
+  "motion_authorization": "NONE",
+  "owner_acceptance": "HOLD"
+}
