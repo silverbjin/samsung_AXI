@@ -27,6 +27,10 @@ def run(a):
             stage="SHADOW";s=audit(root,a.source_sha,a.run_id,b,owner_mode=a.mode)|identity;save(a.out/"arch_safety_live_review.json",s)
             if s["result"]!="NOMINAL_SHADOW_COMPARISON_PASS":raise ValueError("OWNER_SHADOW_HOLD")
             result["stages"][stage]="PASS"
+            stage="PERF_OWNER"
+            from smartdish_e_perf_owner_admission import review_owner
+            perf=review_owner(root,a.source_sha,a.run_id,a.mode)
+            save(a.out/"owner_perf_review.json",perf);result["stages"][stage]="PASS"
         result["result"]="OWNER_NOMINAL_ARCHIVE_QA_PASS_REVIEW_REQUIRED"
     except Exception as exc:
         result["stages"][stage]="FAIL";result["first_error"]=type(exc).__name__+":"+str(exc)

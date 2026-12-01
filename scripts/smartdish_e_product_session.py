@@ -340,7 +340,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         phase("WITNESS_BEGIN")
         from smartdish_e_product_pose_diagnostics import PoseDiagnostics
         pose_diag=PoseDiagnostics(out,dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"]))
-        witness=Witness(node,out,phys,g,sources,buffer,state,clock,diagnostics=pose_diag)
+        witness=Witness(node,out,phys,g,sources,buffer,state,clock,diagnostics=pose_diag,owner=owner)
         phase("DDS_OBSERVER_BEGIN")
         qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)
         def recv(key,msg):
@@ -378,10 +378,14 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         wait(lambda:runtime.preflight() and runtime.nav.client.server_is_ready() and graph() and witness.raw.get("waffle_pi") is not None,30,"E_RUNTIME_READY")
         from smartdish_e_arch_startup_data import enabled
         if enabled():
-            require(owner is None and arch_shadow is not None and arch_shadow.nominal_transition
-                    and negative_case is None and not preaccept and physical_negative is None and not cm_negative
-                    and os.environ.get("SMARTDISH_E_ARCH_CONTACT_NATIVE")=="1"
+            require(arch_shadow is not None and arch_shadow.nominal_transition
+                    and negative_case is None and not preaccept and physical_negative is None and not cm_negative,"ARCH_STARTUP_DATA_SCOPE")
+            if owner is None:
+                require(os.environ.get("SMARTDISH_E_ARCH_CONTACT_NATIVE")=="1"
                     and os.environ.get("ROS_DOMAIN_ID") in ("198","199"),"ARCH_STARTUP_DATA_SCOPE")
+            else:
+                from smartdish_e_perf_owner_admission import require_candidate
+                require_candidate(owner,product=True)
             # Additional bounded evidence prerequisite; A guard and stop remain independent.
             wait(lambda:runtime.preflight() and graph() and phys.stop.verified(time.monotonic()) and arch_shadow.startup_ready(),
                  15,"ARCH_OBSERVER_ACTUAL_DATA")

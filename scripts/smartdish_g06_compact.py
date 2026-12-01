@@ -54,7 +54,7 @@ def inspect_tar(path,pin,run,mode,rc,add,work,*,kind="owner"):
     with tarfile.open(path,"r:gz") as t:
         for m in t:
             n=m.name.removeprefix("./").rstrip("/")
-            if n=="" and m.isdir():continue
+            if n in ("",".") and m.isdir():continue
             need(safe(n) and n not in seen and (m.isfile() or m.isdir()) and not m.issparse(),"COMPACT_TAR_MEMBER")
             seen.add(n);total+=m.size
             need(total<=MAX_TOTAL and m.size<=MAX_MEMBER and len(seen)<3000,"COMPACT_TAR_LIMIT")

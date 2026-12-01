@@ -6,19 +6,19 @@ from smartdish_e_arch_startup_data import evaluate,safety_record
 from smartdish_e_product_qa_adapter import intake
 def need(ok,reason):
     if not ok:raise ValueError(reason)
-def verify(root,source,run):
+def verify(root,source,run,*,owner=False):
     base=root/"session/architecture_shadow";a=json.loads((base/"startup_admitted.json").read_text())
     raw=a["raw"];safe=a["safety"];at=a["admitted_steady_s"]
-    need(a["scope"]=="CI_NOMINAL_OBSERVATION_STARTUP_ONLY" and a["source_sha"]==source and a["run_id"]==run and a["motion_authorization"]=="NONE","STARTUP_ADMISSION_ID")
+    need(a["scope"]==("OWNER_NOMINAL_OBSERVATION_STARTUP_ONLY" if owner else "CI_NOMINAL_OBSERVATION_STARTUP_ONLY") and a["source_sha"]==source and a["run_id"]==run and a["motion_authorization"]=="NONE","STARTUP_ADMISSION_ID")
     need(evaluate(raw,safe,source,run,at),"STARTUP_ADMISSION_REPLAY")
-    stream=gzip.decompress((base/"raw/raw_dds.jsonl.gz").read_bytes())
     rr=json.loads((base/"raw/receipt.json").read_text())
-    need(hashlib.sha256(stream).hexdigest()==rr["raw_sha256"] and rr["dropped"]==0,"STARTUP_RAW_RECEIPT")
-    observations={}
-    for line in stream.splitlines():
-        r=json.loads(line);topic=r["topic"];received=r["receive_steady_ns"]/1e9
-        if topic in raw["topics"] and received<=raw["steady_s"]:
-            old=observations.get(topic,{"count":0});observations[topic]={"count":old["count"]+1,"at":received}
+    logical=hashlib.sha256();observations={}
+    with gzip.open(base/"raw/raw_dds.jsonl.gz","rb") as stream:
+        for line in stream:
+            logical.update(line);r=json.loads(line);topic=r["topic"];received=r["receive_steady_ns"]/1e9
+            if topic in raw["topics"] and received<=raw["steady_s"]:
+                old=observations.get(topic,{"count":0});observations[topic]={"count":old["count"]+1,"at":received}
+    need(logical.hexdigest()==rr["raw_sha256"] and rr["dropped"]==0,"STARTUP_RAW_RECEIPT")
     need(observations==raw["topics"],"STARTUP_RAW_ORIGINAL")
     history=gzip.decompress((base/"safety/history.jsonl.gz").read_bytes())
     rows=[json.loads(line) for line in history.splitlines()]

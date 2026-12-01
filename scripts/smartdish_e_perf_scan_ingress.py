@@ -8,6 +8,10 @@ from dataclasses import dataclass
 FLAG="SMARTDISH_E_PERF_SCAN_ISOLATED"
 def enabled():return os.environ.get(FLAG)=="1"
 def admit(*,product,owner):
+    if owner is not None:
+        from smartdish_e_perf_owner_admission import require_candidate
+        require_candidate(owner,product=product)
+        return
     if not (product and owner is None and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("CI")=="true"
         and Path("/.dockerenv").is_file() and not os.environ.get("WSL_DISTRO_NAME")
         and os.environ.get("ROS_DOMAIN_ID") in ("198","199") and os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST"
@@ -58,12 +62,12 @@ class ScanInbox:
             last_stamp_ns=None if self.latest is None else self.latest.stamp_ns,
             last_receive_s=None if self.latest is None else self.latest.receive_s)
 class ScanReceiver:
-    def __init__(self,source,run,out):
+    def __init__(self,source,run,out,*,owner=False):
         from rclpy import create_node
         from rclpy.executors import SingleThreadedExecutor
         from rclpy.qos import qos_profile_sensor_data
         from sensor_msgs.msg import LaserScan
-        self.inbox=ScanInbox();self.source=source;self.run=str(run);self.out=Path(out)
+        self.inbox=ScanInbox();self.source=source;self.run=str(run);self.out=Path(out);self.owner=owner
         self.node=create_node("smartdish_e_scan_ingress")
         self.sub=self.node.create_subscription(LaserScan,"/scan",self.callback,qos_profile_sensor_data)
         self.executor=SingleThreadedExecutor()
@@ -87,7 +91,7 @@ class ScanReceiver:
             self.executor.remove_node(self.node)
             joined=bool(self.executor.shutdown(timeout_sec=2.))
             self.node.destroy_node()
-        row=self.inbox.summary()|dict(scope="CI_ISOLATED_SCAN_INPUT_NOT_MOTION_AUTHORITY",
+        row=self.inbox.summary()|dict(scope="OWNER_ISOLATED_SCAN_INPUT_NOT_MOTION_AUTHORITY" if self.owner else "CI_ISOLATED_SCAN_INPUT_NOT_MOTION_AUTHORITY",
             source_sha=self.source,run_id=self.run,thread_joined=joined,motion_authorization="NONE")
         p=self.out/"scan_ingress_receipt.json";p.write_text(json.dumps(row,indent=2,allow_nan=False)+"\n")
         return row

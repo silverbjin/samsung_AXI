@@ -184,6 +184,9 @@ read -r consent </dev/tty
 [[ "$consent" == "$CONSENT" ]] || { echo E_OWNER_CONSENT_DENIED;exit 2; }
 export SMARTDISH_E_OWNER_CONSENT="$consent"
 export SMARTDISH_E_ARCH_OWNER_OBSERVATION=1 SMARTDISH_E_ARCH_LIVE_SHADOW=1 SMARTDISH_E_ARCH_SAFETY_SHADOW=1 SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW=1
+# Only after explicit local GUI/TTY consent. Never enable CI native Contact projection on Owner.
+export SMARTDISH_E_PERF_OWNER_CANDIDATE=1 SMARTDISH_E_PERF_SCAN_ISOLATED=1 SMARTDISH_E_PERF_POSE_BRACKET=1 SMARTDISH_E_ARCH_OBSERVATION_STARTUP_GATE=1 SMARTDISH_E_PERF_PROFILE=ACCEPT
+unset SMARTDISH_E_ARCH_CONTACT_NATIVE
 STARTED=1
 /usr/bin/python3 -u scripts/smartdish_e_product_supervisor.py --owner \
   --phase "$ROOT/session/startup_phase.json" --report "$ROOT/supervisor.json" -- \

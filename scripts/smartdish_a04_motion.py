@@ -185,7 +185,7 @@ def gate_paths(e):
             any(p["name"]=="ros_gz_bridge" for p in e["subscribers"]["/cmd_vel"]),"CHAIN_SUBSCRIBERS")
 
 class Witness:
-    def __init__(self,node,out,phys,geom,sources,buffer,state,clock,*,diagnostics=None):
+    def __init__(self,node,out,phys,geom,sources,buffer,state,clock,*,diagnostics=None,owner=None):
         from rclpy.qos import qos_profile_sensor_data
         from ros_gz_interfaces.msg import Contacts
         from tf2_msgs.msg import TFMessage
@@ -195,14 +195,14 @@ class Witness:
         self.trace=(out/"motion_pose.jsonl").open("w");self.contacts=(out/"contacts.jsonl").open("w")
         self.contact_health={};self.subs=[];self.active=False
         self.summary={};self.diagnostics=diagnostics;self.pending_poses=None;self.pose_windows={}
-        # Explicit native CI only; Owner and all existing legacy paths retain
-        # their original behavior. The raw original callback evidence remains.
+        # Exact admitted nominal CI or explicit WSL2 candidate only.
+        # Legacy paths retain their original behavior.
         import os
         from collections import deque
         self.bracket_pose=os.environ.get("SMARTDISH_E_PERF_POSE_BRACKET")=="1"
         if self.bracket_pose:
             from smartdish_e_perf_scan_ingress import admit
-            admit(product=diagnostics is not None,owner=None)
+            admit(product=diagnostics is not None,owner=owner)
         self.pose_history={n:deque(maxlen=8) for n in (ROBOT,*DISH_NAMES)}
         def pose(m,name):
             for t in m.transforms:

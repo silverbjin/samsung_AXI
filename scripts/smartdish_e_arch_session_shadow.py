@@ -128,6 +128,7 @@ class SessionShadow:
             raise RuntimeError("ARCH_STARTUP_DATA_HEALTH")
         row=read_pair(self.root,self.source,self.run)
         if row is None:return False
+        if self.owner_observation is not None:row["scope"]="OWNER_NOMINAL_OBSERVATION_STARTUP_ONLY"
         atomic(self.root/"startup_admitted.json",row)
         return True
     def nav_event(self,kind,body,at,extra,ids=None):

@@ -258,7 +258,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
         from smartdish_e_perf_scan_ingress import enabled,admit,ScanReceiver
         if enabled():
             admit(product=product_session is not None,owner=owner)
-            scan_receiver=ScanReceiver(evidence["source_sha"],evidence["run_id"],out)
+            scan_receiver=ScanReceiver(evidence["source_sha"],evidence["run_id"],out,owner=owner is not None)
             state["_scan_sync"]=lambda:scan_receiver.sync(state)
         def clk(m):
             ns=stamp(m.clock)
