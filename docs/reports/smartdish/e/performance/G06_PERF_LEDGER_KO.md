@@ -157,3 +157,6 @@ Run46591120496 functional PIN 165865031f5ef60f823fa299d5658c98ae93f9e4, Job14244
 ## 제품 개발 복귀 결정 (최신 상태 우선)
 - PERF06 actual strict native pair PASS, run46608279326 / functional PIN813572337147a885886e8c3ed089b9da57d219dd; next_task PERF07_COMPACT. PERF07 ready, PERF08 Owner HOLD. 이전 historical NOT_RUN/FAIL 기록을 덮어쓰지 않는다.
 - 지원 인프라 독립 개발 동결, PR75/76 main 병합, Level5 final HOLD. 상세 [제품 복귀 원장](PRODUCT_RESUME_CHECKPOINT.json) 및 [로드맵](SMARTDISH_PRODUCT_RESUME_ROADMAP_KO.md). 원래 제품 계약 및 기존 증거 그대로 유지.
+
+## PERF07 final / PERF08 entry
+- Actual archive replay and L0 CI46617840778 PASS, exact delta qualification46618224591 PASS. Actual historical Owner RED replay on target via SentinelX PASS_DIAGNOSTIC_ONLY, no new robot run. Final candidate efd51460dd3f35185f2e0df2c5915b1bd268c60d; [entry receipt](PERF07_FINAL_OWNER_ENTRY.json), [Owner runbook](PERF08_OWNER_OFF_RUNBOOK_KO.md). Native pair original preserved; PERF07 complete within diagnostic and admission scope. Next PERF08_OWNER (OFF first) waiting actual local GUI/TTY consent. Owner acceptance HOLD, synthetic/private held, main unmerged.

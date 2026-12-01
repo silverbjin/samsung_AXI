@@ -50,10 +50,38 @@
           "motion_authorization": "NONE"
         }
       }
+    },
+    "PERF07_COMPACT": {
+      "source_sha": "efd51460dd3f35185f2e0df2c5915b1bd268c60d",
+      "run_id": 46618224591,
+      "result": "PASS_COMPACT_ACTUAL_ARCHIVE_REPLAY_AND_OWNER_ENTRY_CONTRACT",
+      "prior_run": 46617840778,
+      "final_artifact": {
+        "id": 15471222412,
+        "digest": "sha256:35716261aecee247fe4f054eb4595576625ede616d51739a779aeda523f030aa"
+      },
+      "owner_red_replay": {
+        "result": "PASS_DIAGNOSTIC_ONLY",
+        "host": "DESKTOP-EDHHFAG",
+        "run": "20261201T004411Z-4415",
+        "source_sha": "6841b481e7cbe2cc1afcc1cbada4e6d04c773c82",
+        "original_sha256": "75f98a9f9846174711850a5dfec1f141e882aa0fbb0c5221032e4ce733ca39d2",
+        "original_bytes": 135560084,
+        "compact_sha256": "e2916f5e507aa1c47ea6e95af89b7c3a7d1571a3d128caf12dcdb5420fb09743",
+        "compact_bytes": 191319,
+        "raw_records": 334206,
+        "internal_files": {
+          "bootstrap": 6,
+          "owner": 126
+        },
+        "original_preserved": true,
+        "diagnostic_status": "PARTIAL",
+        "replay_script_pin": "66021243e33cfa536426a17ca9788d817febdfec"
+      }
     }
   },
-  "next_task": "PERF07_COMPACT",
-  "task_status": "PERF06_NATIVE_PAIR_PASS",
+  "next_task": "PERF08_OWNER",
+  "task_status": "PERF08_OWNER_OFF_READY_WAITING_LOCAL_GUI_TTY",
   "owner_acceptance": "HOLD",
   "motion_authorization": "NONE",
   "max_ai_calls_per_run": 2,
@@ -199,5 +227,14 @@
       },
       "pair_pass": true
     }
+  },
+  "owner_goal": {
+    "stage": "OFF_WAITING_LOCAL_GUI_TTY_CONSENT",
+    "synthetic_on": "HOLD_UNTIL_OFF_PASS",
+    "private_on": "HOLD_SEPARATE_MODEL_ADMISSION_AND_APPROVAL",
+    "owner_acceptance": "HOLD",
+    "native_contact": "NOT_ENABLED_OWNER_ORIGINAL_FULL_CONTACT",
+    "performance": "MATCHED_OWNER_RUNTIME_NOT_MEASURED",
+    "motion_authorization": "NONE"
   }
 }

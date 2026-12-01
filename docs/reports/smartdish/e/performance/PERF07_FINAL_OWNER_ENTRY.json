@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "result": "PERF07_COMPACT_PASS_PERF08_OWNER_OFF_READY",
+  "functional_pin": "efd51460dd3f35185f2e0df2c5915b1bd268c60d",
+  "baseline_pin": "813572337147a885886e8c3ed089b9da57d219dd",
+  "baseline_run": 46608279326,
+  "orchestrator_archive_run": 46617840778,
+  "orchestrator_delta_run": 46618224591,
+  "final_artifact": {
+    "id": 15471222412,
+    "digest": "sha256:35716261aecee247fe4f054eb4595576625ede616d51739a779aeda523f030aa"
+  },
+  "l0_tests": 21,
+  "delta_tests": 4,
+  "archive_proofs": [
+    {
+      "mode": "CI_RED",
+      "run": 46605528977,
+      "original_id": 15465464537,
+      "original_bytes": 113238870,
+      "compact_bytes": 121193,
+      "artifact_id": 15469854605,
+      "artifact_digest": "sha256:4bf60865018477042ca3843456595ad7ffc6a8cd6924d637f0c1910d919b568f"
+    },
+    {
+      "mode": "CI_OFF",
+      "run": 46608279326,
+      "original_id": 15467815781,
+      "original_bytes": 191843747,
+      "compact_bytes": 175603,
+      "artifact_id": 15472195408,
+      "artifact_digest": "sha256:0f2c782f79df15be6b3d2f878e7c96097eb29cf8487e62940cda537fab60c619"
+    },
+    {
+      "mode": "CI_ON",
+      "run": 46608279326,
+      "original_id": 15467792730,
+      "original_bytes": 185729967,
+      "compact_bytes": 176526,
+      "artifact_id": 15470323815,
+      "artifact_digest": "sha256:34737a20f69ec2bf7f7ce7991f31d86dd0efad7e29dd71928e052ae3cf1bc1cd"
+    }
+  ],
+  "actual_owner_red_replay": {
+    "result": "PASS_DIAGNOSTIC_ONLY",
+    "host": "DESKTOP-EDHHFAG",
+    "run": "20261201T004411Z-4415",
+    "source_sha": "6841b481e7cbe2cc1afcc1cbada4e6d04c773c82",
+    "original_sha256": "75f98a9f9846174711850a5dfec1f141e882aa0fbb0c5221032e4ce733ca39d2",
+    "original_bytes": 135560084,
+    "compact_sha256": "e2916f5e507aa1c47ea6e95af89b7c3a7d1571a3d128caf12dcdb5420fb09743",
+    "compact_bytes": 191319,
+    "raw_records": 334206,
+    "internal_files": {
+      "bootstrap": 6,
+      "owner": 126
+    },
+    "original_preserved": true,
+    "diagnostic_status": "PARTIAL",
+    "replay_script_pin": "66021243e33cfa536426a17ca9788d817febdfec"
+  },
+  "script_sha256": {
+    "diagnostic": "c41c2c0d0a8921b2f0d08c99d0a1e58bbe86e5cd1c3bb80334cad5a77506aeb0",
+    "compact": "6f28331525cfbdb91e14231d5a1c69bde55c1672dec13e0617261f957b125c81",
+    "bootstrap": "110ce98d63e4a8d35f74b742a843b60e53c15cd76a6f0ae94061282cfd0b8c3e",
+    "owner_once": "a39a8f5b2e89376c73f38a7d9c108a0fd3661863362e013c10644adbcb0fe5db"
+  },
+  "owner": {
+    "stage": "OFF_WAITING_LOCAL_GUI_TTY_CONSENT",
+    "synthetic_on": "HOLD_UNTIL_OFF_PASS",
+    "private_on": "HOLD_SEPARATE_MODEL_ADMISSION_AND_APPROVAL",
+    "owner_acceptance": "HOLD",
+    "native_contact": "NOT_ENABLED_OWNER_ORIGINAL_FULL_CONTACT",
+    "performance": "MATCHED_OWNER_RUNTIME_NOT_MEASURED",
+    "motion_authorization": "NONE"
+  },
+  "limitations": [
+    "Native physical baseline is previous exact source, not new Owner candidate actual L2.",
+    "Changed Owner admission verified by L0 and CI predicate equivalence; actual Owner mission required.",
+    "Compact cannot substitute full strict B QA.",
+    "No Owner actual motion or final release approval."
+  ]
+}
