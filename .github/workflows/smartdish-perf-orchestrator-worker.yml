@@ -92,6 +92,7 @@ jobs:
                   ref+="-precall-recovery"
                   if not subprocess.check_output(["git","ls-remote","--heads","origin",ref],text=True).strip():
                       route=r["route"]
+          Path("routed/route_selection.json").write_text(json.dumps(dict(route=route,event_key=r["event_key"],claim_ref=ref,source_sha=r["source_sha"],run_id=r["run_id"],motion_authorization="NONE"),indent=2)+"\n")
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:
               f.write("route="+route+"\nevent_run="+str(r["run_id"])+"\nevent_sha="+r["source_sha"]+"\nclaim_ref="+ref+"\n")
           PY
