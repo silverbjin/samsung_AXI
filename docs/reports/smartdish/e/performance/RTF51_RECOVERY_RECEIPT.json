@@ -1,5 +1,9 @@
 {
-  "result": "ROS_LOG_DIRECTORY_PERMISSION",
+  "result": "ROS_LOG_DIRECTORY_PERMISSION_AND_AMENT_NOUNSET",
+  "second_red": 46677644006,
+  "second_artifact": 15504065956,
+  "second_digest": "2fc399623e7dcc72fb239578801950e8aeba7757f8c7e315de7145eddad87645",
+  "repair_base": "3b51d75114a1a76f04ed284d4f58e65cb6afcd1b",
   "red": 46666582403,
   "artifact": 15501182305,
   "digest": "60dfdf36a8c37433a527f9cf45ef5a1cebf6040feadd5ebebb19ce6238dac815",
@@ -10,6 +14,6 @@
   "final_conclusion": "cancelled",
   "motion_authorization": "NONE",
   "goal_pass": false,
-  "repair_run": 46677532069,
-  "trusted_main": "1606b6d739fa9ef1c0a888a1875f7bd87a367429"
+  "repair_run": 46678294947,
+  "trusted_main": "f900b47f51579d4ec8f25f6a99ef7ad849383b18"
 }
