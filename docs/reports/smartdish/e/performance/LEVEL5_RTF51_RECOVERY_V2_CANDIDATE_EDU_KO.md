@@ -1,0 +1,6 @@
+# Level5 RTF51 v2 — candidate GREEN, deployment pending
+Plan 7bb6ee764d947179fe874c6cbbd9a8ad99819a40. Candidate c12e4525ac685d00c4557355cf34ece76aef3276.
+Real CI 46770587400: admit and actual candidate PASS. 13 route tests PASS; all 7 historical RED evidence records admitted. Artifact 15550429891, sha256:b88bedc0a89ad51f013d4261a495d79aa5303920d876b69af93c72a5bcfe3af0.
+Jazzy actual independent DDS: 51 topics, 3 messages each, native 153/153, Python 153/153, dropped 0/0; both exits 0, native complete, Python COMPLETE, writer stopped, no writer error, no CDR mismatch, publisher transport verified. Fixture SHA256 35b20f0c4f6b077526530ea0ae92ed3827d9e17675b25bf36b6c95fa46f95941.
+Combined callback binding and single-signal repair candidate recovered fixture; isolated causal contribution of each edit was not established. Extra fix ensures synthetic diagnostics can be uploaded after any failure (previous directory mode 0700); watchdog rechecks absent repair before fallback dispatch. Verify this final candidate again before deployment.
+Not RTF80 product PASS; not Owner acceptance; no paid AI or motion. Next actual default branch repair -> independent verify -> automatically integrated product candidate. Unknown RED remains ACTIVE_BLOCKED, not arbitrary AI repair.

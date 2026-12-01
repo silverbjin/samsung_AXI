@@ -68,6 +68,8 @@ def main():
         if os.environ["GITHUB_EVENT_NAME"]!="schedule":return
         verify_red()
         need(head(PB)==PROD and head(REC)==REPAIR_BASE,"REPAIR_HEAD_DRIFT")
+        current=api("actions/workflows/"+WORK+"/runs?branch=main&per_page=100")["workflow_runs"]
+        if any(authentic(x,main_sha) and x["display_title"]==f"RTF51 recovery repair {LATEST_RED}" for x in current):return
         dispatch("repair",REPAIR_BASE,LATEST_RED)
     elif decision in ("DISPATCH_VERIFY","DISPATCH_INTEGRATE"):
         r=repair[0]

@@ -10,7 +10,18 @@ cmake -S /src/tests/rtf80_native_spool -B /tmp/build -DCMAKE_BUILD_TYPE=Release
 cmake --build /tmp/build -j2
 chmod -R a+rX /tmp/build
 dir=$(mktemp -d /tmp/rtf51-ros.XXXXXXXX)
-trap 'rm -rf -- "$dir"' EXIT
+# Root-owned wrapper makes only isolated synthetic failure evidence readable by CI.
+# Keep original exit status; no permission changes to product or Owner files.
+cleanup() {
+  status=$?
+  trap - EXIT
+  if [ -d /diagnostics/fixture ]; then
+    chmod -R a+rX /diagnostics/fixture || status=1
+  fi
+  rm -rf -- "$dir"
+  exit "$status"
+}
+trap cleanup EXIT
 chown nobody:nogroup "$dir"
 chmod 700 "$dir"
 export HOME="$dir" ROS_LOG_DIR="$dir/log"
