@@ -25,3 +25,5 @@ PERF-02 v2 CI final: a51a32d90b8d5e4c4cac3103dc739956f1fa859f, [Run46560863742](
 2026-12-01 Owner approved Remote QA MVP. [Spec](../../../plans/product_recovery/architecture/SMARTDISH_REMOTE_QA_SPEC_KO.md), [RQ-01 report](../remote_qa/RQ_01_EDU_KO.md). RQ-01 candidate/HOLD, CI and target pending; RQ-02~04 scoped to PERF. Free slot occupied by different host. PERF-02 HOLD unchanged.
 
 RQ-01 L0 CI SUCCESS: [Run46563438557](https://github.com/silverbjin/samsung_AXI/actions/runs/46563438557), Job142356410557, source b43c86b4819e906cceacd65125e803932deec9c8. Raw SHA and Windows CRLF checkout hash reconciled in report. Actual target connection/readiness still HOLD; no config or product execution change.
+
+RQ-01 actual target connected; original receipt recovered + hash, two HOLD causes isolated via read-only remote probes. ROS vendor Harmonic 8.15.0 and process-local D3D12 RTX3060 confirmed. v2 readiness correction pending CI/actual repeat. No system settings changed. PERF-02 HOLD.
