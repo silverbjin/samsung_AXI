@@ -6,6 +6,7 @@ on:
       - 'scripts/smartdish_e_perf_executor_bench.py'
       - 'scripts/smartdish_e_arch_recorder_node.py'
       - 'tests/smartdish_e_perf_recorder_qualification.py'
+      - 'tests/smartdish_e_perf_recorder_startup_dds.py'
       - 'tests/test_smartdish_e_perf_recorder_faults.py'
       - '.github/workflows/smartdish-e-perf-executor-bench.yml'
 permissions:
@@ -22,7 +23,8 @@ jobs:
           python3 tests/test_smartdish_e_perf_queue.py -v
           # ROS/NumPy-dependent lossless/contact test runs on actual Owner Jazzy.
           python3 tests/test_smartdish_e_arch_shadow.py -v
-          python3 -m py_compile tests/smartdish_e_perf_recorder_qualification.py
+          python3 -m py_compile tests/smartdish_e_perf_recorder_qualification.py tests/smartdish_e_perf_recorder_startup_dds.py
+          sha256sum tests/smartdish_e_perf_recorder_startup_dds.py
           python3 tests/test_smartdish_e_perf_recorder_faults.py -v
           python3 tests/test_smartdish_e_arch_evidence_isolation.py -v
           sha256sum tests/smartdish_e_perf_recorder_qualification.py tests/test_smartdish_e_perf_recorder_faults.py
