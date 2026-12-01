@@ -8,7 +8,10 @@ ART=15501182305
 DIGEST="60dfdf36a8c37433a527f9cf45ef5a1cebf6040feadd5ebebb19ce6238dac815"
 CTRL="c912f20a8bcc05a318b3263bb45583593d994313"
 PROD="9b2ed56fa19ff732cd4a146842490d87b458dddd"
-REPAIR_BASE="cdd49424ba10257b38facdc9bcdadc3e0b2f991c"
+REPAIR_BASE="fa74d6b13ac951d5456e0102a1eb592c54132915"
+SIXTH_RED=46682429661
+SIXTH_ART=15505059997
+SIXTH_DIGEST="63fb48571c58d61b6433b76deab5d24939d8e33b42517a861f8387b0d805966b"
 FIFTH_RED=46680730876
 FIFTH_ART=15503804191
 FIFTH_DIGEST="177b84f4f5e378d8f77efa3cb47f89fb6946ac0b866bbcb5a7bc106a75958cdd"
@@ -93,7 +96,17 @@ def verify_red():
         need(m["received"]==m["written"]==153 and len(m["counts"])==51 and set(m["counts"].values())=={3} and len(m["mismatches"])==13 and not m["unexpected"],"FIFTH_COUNT")
         raw=bytes.fromhex("000100000100000000");padded=raw+b"\x00"*3
         need(all(x["original"].startswith("/collection/") and x["count"]==3 and x["expected_bytes"]==9 and x["expected_sha"]==hashlib.sha256(raw).hexdigest() and x["received_bytes"]==[12]*3 and x["received_sha"]==[hashlib.sha256(padded).hexdigest()]*3 for x in m["mismatches"]),"FIFTH_PADDING_PROOF")
-    return dict(result="RTF51_DDS_STRING_TRANSPORT_PADDING_REFERENCE_MISMATCH",fifth_red=FIFTH_RED,fifth_artifact=FIFTH_ART,fifth_digest=FIFTH_DIGEST,fourth_red=FOURTH_RED,fourth_artifact=FOURTH_ART,fourth_digest=FOURTH_DIGEST,third_red=THIRD_RED,third_artifact=THIRD_ART,third_digest=THIRD_DIGEST,second_red=SECOND_RED,second_artifact=SECOND_ART,second_digest=SECOND_DIGEST,repair_base=REPAIR_BASE,red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(raw).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
+    sixth=api("actions/runs/"+str(SIXTH_RED))
+    need(sixth["head_sha"]=="dde505905689015c331c35cbd0f77e2eb6462054" and sixth["head_branch"]=="main" and sixth["head_repository"]["full_name"]==REPO and sixth["path"].split("@")[0]==".github/workflows/"+WORK and sixth["display_title"]=="RTF51 recovery verify" and sixth["status"]=="completed" and sixth["conclusion"]=="failure" and sixth["run_attempt"]==1,"SIXTH_RED_ID")
+    a6=api("actions/artifacts/"+str(SIXTH_ART));need(a6["workflow_run"]["id"]==SIXTH_RED and not a6["expired"] and a6["digest"]=="sha256:"+SIXTH_DIGEST,"SIXTH_ART_ID")
+    b6=gh("actions/artifacts/"+str(SIXTH_ART)+"/zip");need(hashlib.sha256(b6).hexdigest()==SIXTH_DIGEST,"SIXTH_ART_SHA")
+    with zipfile.ZipFile(io.BytesIO(b6)) as z:
+        need(z.namelist()==["dds.log"] and z.testzip() is None,"SIXTH_ZIP")
+        lines=z.read("dds.log").decode().splitlines();matches=[json.loads(x.split("RTF51_RAW_REFERENCE_DIAGNOSTIC ",1)[1]) for x in lines if x.startswith("RTF51_RAW_REFERENCE_DIAGNOSTIC ")]
+        need(len(matches)==1,"SIXTH_DIAGNOSTIC");m=matches[0]
+        need(m["received"]==m["written"]==153 and len(m["native_counts"])==len(m["reference_counts"])==51 and set(m["native_counts"].values())==set(m["reference_counts"].values())=={3} and len(m["mismatches"])==13,"SIXTH_COUNT")
+        need(all(x["original"].startswith("/collection/") and x["native_sha"]==[hashlib.sha256(padded).hexdigest()]*3 and x["reference_sha"]==[hashlib.sha256(raw).hexdigest()]*3 for x in m["mismatches"]),"SIXTH_LOCAL_REFERENCE_PROOF")
+    return dict(result="RTF51_LOCAL_VS_REMOTE_RAW_REFERENCE_MISMATCH",sixth_red=SIXTH_RED,sixth_artifact=SIXTH_ART,sixth_digest=SIXTH_DIGEST,fifth_red=FIFTH_RED,fifth_artifact=FIFTH_ART,fifth_digest=FIFTH_DIGEST,fourth_red=FOURTH_RED,fourth_artifact=FOURTH_ART,fourth_digest=FOURTH_DIGEST,third_red=THIRD_RED,third_artifact=THIRD_ART,third_digest=THIRD_DIGEST,second_red=SECOND_RED,second_artifact=SECOND_ART,second_digest=SECOND_DIGEST,repair_base=REPAIR_BASE,red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(raw).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
 def dispatch(phase,pin,parent):
     args=dict(ref="main",inputs=dict(phase=phase,candidate=pin,parent=str(parent)))
     subprocess.run(["gh","api","-X","POST","repos/"+REPO+"/actions/workflows/"+WORK+"/dispatches","--input","-"],input=json.dumps(args),text=True,check=True,timeout=45)
