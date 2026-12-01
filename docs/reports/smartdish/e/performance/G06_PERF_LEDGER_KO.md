@@ -55,3 +55,5 @@ PERF-03 Cycle3 isolated executor A/B benchmark candidate, actual archive 5s load
 PERF-03 Cycle3 actual ABBA 4/4 exact 4237 CDR each, 51 subscriptions, main CPU/row 814342→782614ns (~3.90%); no drop; receipt verified. Modest gain not root cause; conservative persistent Recorder executor candidate, L0 and actual production-node DDS pending. PERF-03 remains IN_PROGRESS.
 
 PERF-03 Cycle4 L0 first FAIL 46572770679 missing NumPy in hosted pure L0 environment (7 tests passed); split ROS-dependent test to actual Owner, no runtime change in correction. Reverify.
+
+PERF-03 Cycle4 persistent Recorder candidate scoped PASS: df76d0ba69e2008c6fc170e8754fe9a0943aa2f9, L0 Run46572887524 15/15; actual ROS lossless2/2 and production Recorder gzip/plain DDS exact2/2 each, clean shutdown/receipt verified. Main CPU improvement 3.9% fixture only; no whole mission. Pending affected negative writer/interrupt and high-rate actual-node qualification. PERF-03 IN_PROGRESS.
