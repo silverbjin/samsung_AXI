@@ -1,0 +1,19 @@
+name: SmartDish PERF-03 recorder cost L0
+on:
+  push:
+    branches: [feat/smartdish-e-observation-performance]
+    paths:
+      - 'scripts/smartdish_e_perf_recorder_bench.py'
+      - 'tests/test_smartdish_e_perf_recorder_bench.py'
+      - '.github/workflows/smartdish-e-perf-recorder-bench.yml'
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m py_compile scripts/smartdish_e_perf_recorder_bench.py
+          python3 tests/test_smartdish_e_perf_recorder_bench.py -v
+          sha256sum scripts/smartdish_e_perf_recorder_bench.py
