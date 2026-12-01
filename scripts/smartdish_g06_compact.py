@@ -10,7 +10,7 @@ MAX_TOTAL=1_000_000_000
 MAX_SELECTED=2_000_000
 MAX_RAW=2_000_000_000
 OUTER={"console.log","bootstrap/bootstrap.tar.gz","bootstrap/bootstrap.tar.gz.sha256","owner/a04-live.tar.gz","owner/a04-live.tar.gz.sha256","owner/qa.tar.gz","owner/qa.tar.gz.sha256","owner/qa_console.log"}
-KEEP=set("first-fault.json evidence.json ui_result.json moving_progress.json renderer.log resource_samples.jsonl resource_receipt.json processes.json health_receipt.json pose_diagnostics_summary.json receipt.json ready.json manifest.json source_sha.txt supervisor.json startup_phases.jsonl startup_phase.json launch_child_review.json launch_writer_shutdown.json executor_timing_tail.json contact_sources.json owner_common_input_manifest.json installed_origin.json host.txt runner_receipt.txt scan_ingress_receipt.json startup_admitted.json pose_window_receipt.json archive_cleanup.json".split())
+KEEP=set("first-fault.json evidence.json ui_result.json moving_progress.json renderer.log resource_samples.jsonl resource_receipt.json processes.json health_receipt.json pose_diagnostics_summary.json receipt.json ready.json manifest.json source_sha.txt supervisor.json startup_phases.jsonl startup_phase.json launch_child_review.json launch_writer_shutdown.json executor_timing_tail.json contact_sources.json owner_common_input_manifest.json installed_origin.json host.txt runner_receipt.txt scan_ingress_receipt.json startup_admitted.json pose_window_receipt.json archive_cleanup.json perf_native_receipt.json rtf80_review.json".split())
 def need(ok,why):
     if not ok:raise ValueError(why)
 def safe(n):

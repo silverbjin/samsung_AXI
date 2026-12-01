@@ -111,7 +111,7 @@ class SessionShadow:
                 or self.preaccept is not None or os.environ.get("GZ_PARTITION")!="smartdish_a04_owner_"+self.run):
                 raise ValueError("PERF_OWNER_OFF_SCOPE")
             from smartdish_e_perf_probe import ProbeChild
-            topics=[t for t in ("/smartdish/a04/contact/c000","/smartdish/a04/contact/c025") if t in self.sources]
+            topics=[] if os.environ.get("SMARTDISH_E_RTF80_MEASURE")=="1" else [t for t in ("/smartdish/a04/contact/c000","/smartdish/a04/contact/c025") if t in self.sources]
             self.perf=ProbeChild(self.root,self.source,self.run,"restaurant",topics)
             self.perf.start()
         except Exception as exc:

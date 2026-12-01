@@ -31,6 +31,13 @@ def run(a):
             from smartdish_e_perf_owner_admission import review_owner
             perf=review_owner(root,a.source_sha,a.run_id,a.mode)
             save(a.out/"owner_perf_review.json",perf);result["stages"][stage]="PASS"
+            if a.mode=="off":
+                stage="RTF80"
+                from smartdish_e_rtf80_gate import review_archive
+                metric=review_archive(root,a.source_sha,a.run_id)
+                save(a.out/"rtf80_review.json",metric)
+                if metric["result"]!="RTF80_METRIC_PASS":raise ValueError("OWNER_RTF80_HOLD")
+                result["stages"][stage]="PASS"
         result["result"]="OWNER_NOMINAL_ARCHIVE_QA_PASS_REVIEW_REQUIRED"
     except Exception as exc:
         result["stages"][stage]="FAIL";result["first_error"]=type(exc).__name__+":"+str(exc)

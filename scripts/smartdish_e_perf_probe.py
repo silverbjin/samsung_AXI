@@ -121,7 +121,7 @@ class Collector:
             with self.lock:
                 self.stats_count+=1
                 # 12000 rows is bounded; incomplete traces are explicitly marked.
-                if len(self.stats)<12000:self.stats.append(row)
+                if len(self.stats)<24000:self.stats.append(row)
                 else:self.stats_truncated=True
         except (ValueError,OverflowError):
             with self.lock:self.errors+=1
@@ -154,7 +154,7 @@ def collect(world,contacts,root_pid,duration,source_sha,run_id,stop=None):
     partition=os.environ.get("GZ_PARTITION","")
     if not partition.startswith(("smartdish_a04_owner_","smartdish_perf_fixture_","smartdish_a04_e_")):
         raise ValueError("PROBE_PARTITION")
-    if not 1<=duration<=1200 or root_pid<=0:raise ValueError("PROBE_BOUNDS")
+    if not 1<=duration<=2000 or root_pid<=0:raise ValueError("PROBE_BOUNDS")
     c=Collector(world,contacts);c.subscribe()
     start=time.monotonic_ns();prev=None;prev_at=None; samples=[]
     while not stop.is_set() and time.monotonic_ns()-start<duration*1e9:
@@ -193,7 +193,7 @@ class ProbeChild:
             self.log=(self.root/"perf_native.log").open("x")
             args=[sys.executable,"-u",str(Path(__file__).resolve()),"--world",self.world,
                   "--source-sha",self.source,"--run-id",self.run,
-                  "--duration","1200","--root-pid",str(self.root_pid),
+                  "--duration","2000","--root-pid",str(self.root_pid),
                   "--out",str(self.root/"perf_native.json")]
             for topic in self.contacts:args.extend(("--contact",topic))
             self.process=subprocess.Popen(args,stdout=self.log,stderr=subprocess.STDOUT)
