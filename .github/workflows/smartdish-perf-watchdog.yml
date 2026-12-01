@@ -1,0 +1,129 @@
+name: SmartDish PERF watchdog
+run-name: PERF watchdog ${{ inputs.kind || 'bootstrap' }} ${{ inputs.seed || '' }}
+on:
+  push:
+    branches: [feat/smartdish-perf-orchestrator]
+    paths: ['docs/reports/smartdish/e/performance/PERF_WATCHDOG_REQUEST.json']
+  workflow_dispatch:
+    inputs:
+      kind:
+        type: choice
+        options: [reconcile, fixture-crash, fixture-resume]
+        required: true
+      seed:
+        type: string
+        required: false
+      parent_run:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  registration:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m py_compile scripts/smartdish_perf_watchdog.py
+          python tests/test_smartdish_perf_watchdog.py -v
+  exercise:
+    needs: registration
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify current physical goal, then exercise independent fault recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-perf-orchestrator
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path("docs/reports/smartdish/e/performance/PERF_WATCHDOG_REQUEST.json").read_text())
+          assert q["scope"] in ("REGISTER_ONLY","ACTUAL_FIXTURE") and q["motion_authorization"]=="NONE"
+          PY
+          python scripts/smartdish_perf_watchdog.py reconcile --parent 46609610574 --out production
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          assert json.loads(Path("production/result.json").read_text())["result"]=="STOP_GOAL_PASS"
+          PY
+          if grep -q ACTUAL_FIXTURE docs/reports/smartdish/e/performance/PERF_WATCHDOG_REQUEST.json; then
+            python scripts/smartdish_perf_watchdog.py exercise --out exercise
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-watchdog-bootstrap-${{ github.run_id }}
+          path: |
+            production/
+            exercise/
+  reconcile:
+    if: github.event_name == 'workflow_dispatch' && inputs.kind == 'reconcile'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: perf-watchdog-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PARENT: ${{ inputs.parent_run }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-perf-orchestrator
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          [[ "$PARENT" =~ ^[0-9]+$ ]]
+          python scripts/smartdish_perf_watchdog.py reconcile --parent "$PARENT" --out reconcile
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-watchdog-reconcile-${{ github.run_id }}
+          path: reconcile/
+  fixture:
+    if: github.event_name == 'workflow_dispatch' && (inputs.kind == 'fixture-crash' || inputs.kind == 'fixture-resume')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact isolated checkpoint crash or resume; never run ROS
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KIND: ${{ inputs.kind }}
+          SEED: ${{ inputs.seed }}
+          PARENT: ${{ inputs.parent_run }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-perf-orchestrator
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          [[ "$SEED" =~ ^[0-9]+$ && "$PARENT" =~ ^[0-9]+$ ]]
+          python scripts/smartdish_perf_watchdog.py "$KIND" --seed "$SEED" --parent "$PARENT" --out fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-watchdog-fixture-${{ github.run_id }}
+          path: fixture/

@@ -1,5 +1,14 @@
 name: SmartDish PERF06 persistent goal continuation
+run-name: ${{ inputs.resume_parent && format('PERF06 recovery {0}', inputs.resume_parent) || 'SmartDish PERF06 persistent goal continuation' }}
 on:
+  workflow_dispatch:
+    inputs:
+      resume_parent:
+        required: true
+        type: string
+      watchdog_run:
+        required: true
+        type: string
   push:
     branches: [feat/smartdish-perf-orchestrator]
     paths: ['docs/reports/smartdish/e/performance/PERF_GOAL_LOOP_REQUEST.json']
@@ -11,6 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   admit:
+    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -66,3 +76,36 @@ jobs:
           name: perf-goal-loop-result-${{ github.run_id }}
           path: goal-result/
           if-no-files-found: error
+
+  recovery:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/smartdish-e-observation-performance
+          path: product
+          fetch-depth: 0
+      - name: Restore exact durable checkpoint, adopt existing child, continue goal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARENT: ${{ inputs.resume_parent }}
+          WATCHDOG: ${{ inputs.watchdog_run }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-perf-orchestrator
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          [[ "$PARENT" =~ ^[0-9]+$ && "$WATCHDOG" =~ ^[0-9]+$ ]]
+          python scripts/smartdish_perf_watchdog.py resume-goal --parent "$PARENT" --watchdog "$WATCHDOG" --product "$GITHUB_WORKSPACE/product" --out "$GITHUB_WORKSPACE/recovered-goal"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-goal-recovery-${{ github.run_id }}
+          path: recovered-goal/
