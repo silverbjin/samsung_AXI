@@ -20,7 +20,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   admit:
-    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -28,6 +27,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Exact prior supervisor, child and bounded goal policy
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -47,8 +47,25 @@ jobs:
           assert r["head_sha"]==INITIAL_PIN and r["head_branch"]=="feat/smartdish-e-observation-performance" and r["event"]=="workflow_dispatch" and r["run_attempt"]==1
           assert api("git/ref/heads/feat/smartdish-e-observation-performance")["object"]["sha"]==BASE
           PY
+      - name: Authenticate recovery admission
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARENT: ${{ inputs.resume_parent }}
+          WATCHDOG: ${{ inputs.watchdog_run }}
+        run: |
+          python - <<'PY'
+          import os,sys
+          sys.path.insert(0,'scripts')
+          from smartdish_perf_watchdog import api,authenticate,LOOP,WATCH,need
+          p=int(os.environ['PARENT']);w=int(os.environ['WATCHDOG'])
+          r=api(f'actions/runs/{p}');authenticate(r,LOOP)
+          q=api(f'actions/runs/{w}');authenticate(q,WATCH)
+          need(r['status']=='completed' and q['head_sha']==os.environ['GITHUB_SHA'],'WD_RECOVERY_ADMISSION')
+          PY
   loop:
     needs: admit
+    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     permissions:
@@ -78,6 +95,7 @@ jobs:
           if-no-files-found: error
 
   recovery:
+    needs: admit
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 350

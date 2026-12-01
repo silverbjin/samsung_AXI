@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
-  "scope": "REGISTER_ONLY",
+  "scope": "ACTUAL_FIXTURE",
   "goal_id": "PERF06_NATIVE_OFF_ON",
   "original_loop_run": 46609610574,
   "product_run": 46608279326,
   "max_ai_calls": 0,
   "motion_authorization": "NONE",
-  "owner_acceptance": "HOLD"
+  "owner_acceptance": "HOLD",
+  "registration_run": 46612962800
 }

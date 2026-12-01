@@ -62,10 +62,17 @@ def checkpoint(owner,pin,state):
         need(pin in (INITIAL_PIN,BASE),"WD_INITIAL_DRIFT")
         r=api(f"actions/runs/{INITIAL_RUN}");valid_run(r,INITIAL_RUN,INITIAL_PIN)
         return INITIAL_RUN,INITIAL_PIN,["POSE_ORIGINAL_BRACKET"]
-    need(g.get("status")=="RUNNING" and g.get("controller_run")==owner,"WD_CHECKPOINT_OWNER")
+    need(g.get("status")=="RUNNING","WD_CHECKPOINT_STATE")
+    origin=g["controller_run"];ancestor=owner
+    for _ in range(4):
+        if ancestor==origin:break
+        parent=api(f"actions/runs/{ancestor}");authenticate(parent,LOOP)
+        m=re.fullmatch(r"PERF06 recovery ([0-9]+)",parent["display_title"])
+        need(m is not None,"WD_CHECKPOINT_LINEAGE");ancestor=int(m.group(1))
+    need(ancestor==origin,"WD_CHECKPOINT_OWNER")
     used=g["used_recipes"];need(1<=len(used)<=3 and len(set(used))==len(used),"WD_RECIPE_HISTORY")
     rows=api("actions/runs?head_sha="+pin+"&event=workflow_dispatch&per_page=100")["workflow_runs"]
-    rows=[r for r in rows if r["head_branch"]==PROD and r["display_title"]=="PERF06 isolated Scan recipe "+str(owner) and r["head_sha"]==pin]
+    rows=[r for r in rows if r["head_branch"]==PROD and r["display_title"]=="PERF06 isolated Scan recipe "+str(origin) and r["head_sha"]==pin]
     # No blind POST after an ambiguous interruption between dispatch and receipt.
     need(len(rows)==1,"WD_DISPATCH_UNCERTAIN_OR_DUPLICATE")
     r=rows[0];valid_run(r,r["id"],pin);return r["id"],pin,used
@@ -108,6 +115,8 @@ def resume(root,out,owner_id,watchdog_id):
     if plan(state,parent)!="RECOVER_CHECKPOINT":
         put(out/"result.json",{"result":"NO_RESUME_REQUIRED","motion_authorization":"NONE"});return
     current,source,used=checkpoint(owner_id,pin,state)
+    if not claim("execute-resume-"+str(owner_id)+"-1",os.environ["GITHUB_SHA"]):
+        put(out/"result.json",{"result":"DUPLICATE_RECOVERY_EXECUTION_BLOCKED","motion_authorization":"NONE"});return
     exact_source(root,source)
     rid=int(os.environ["GITHUB_RUN_ID"])
     while True:
