@@ -28,16 +28,40 @@
     }
   },
   "next_task": "PERF06_INTEGRATION",
-  "task_status": "PERF06_OFF_RED_STARTUP_EVIDENCE_CANDIDATE",
+  "task_status": "PERF06_SCAN_PATH_DIAGNOSIS_REQUIRED",
   "owner_acceptance": "HOLD",
   "motion_authorization": "NONE",
   "max_ai_calls_per_run": 2,
   "last_failure": {
-    "run_id": 46596576245,
-    "source_sha": "5e7e8f1b409081d14fce329791bc5bc20bc13bfd",
+    "run_id": 46598530813,
+    "source_sha": "eef14ddc7f058710b84b76f21cf70b96edd7eaff",
     "reason": "E_MOVING_SENSOR_OR_GRAPH",
-    "scope": "OFF_RED_OBSERVER_NOT_READY",
-    "artifact_id": 15461149758,
-    "tar_sha256": "ca8dc58f06e93ac3e9f769e5743a1dbb3a2ae25e4684ddcf0f79512a7abd1661"
+    "scope": "OFF_TO_RETURN_SCAN_FRESHNESS_RED",
+    "artifact_id": 15463202120,
+    "tar_sha256": "0fc86d2997ad668bcd1e62c6ea13606a019cfadb1633821f1a31d2bcb46195d1",
+    "graph_ok": true,
+    "scan_age_s": 0.8007613890000584,
+    "odom_age_s": 0.018940954000072452,
+    "startup_dds": "PASS",
+    "causal_attribution": "UNKNOWN"
+  },
+  "orchestration": {
+    "status": "PASS_SCOPED_ACTUAL_CROSS_RUN_AND_PRODUCER_REPLAY",
+    "controller_branch": "feat/smartdish-perf-orchestrator",
+    "controller_sha": "919ccc9f5ed5bd308d3bfc2fe9595df5240868cc",
+    "terminal_bridge_run": 46600219450,
+    "diagnosis_run": 46600976646,
+    "dispatch_probe_run": 46601165686,
+    "actual_develop_run": 46602028789,
+    "actual_candidate_sha": "d476e2e1e6832df43449f750fcdf0dc616f4927e",
+    "actual_successor_run": 46602256069,
+    "seal_recovery_run": 46602803727,
+    "producer_relay_replay_run": 46603114318,
+    "relay_worker_run": 46603145072,
+    "relay_proof_artifact": 15464991304,
+    "automatic_runtime_patch_authorized": false,
+    "perf07_recipe": "NOT_REGISTERED",
+    "main_registration": "NOT_REQUIRED_FOR_EXPLICIT_RELAY",
+    "owner_acceptance": "HOLD"
   }
 }
