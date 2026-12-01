@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "scope": "PERF06_WATCHDOG_MVP",
+  "status": "PASS_SCOPED_ACTUAL_RESTART_AND_DEDUP",
+  "production": {
+    "goal": "GOAL_PASS",
+    "run": 46608279326,
+    "source_sha": "813572337147a885886e8c3ed089b9da57d219dd",
+    "sealed_head": "3279b40f0d451ac5b6da6884297b9b84b25a82d4",
+    "controller_run": 46609610574,
+    "watchdog_route": "STOP_GOAL_PASS",
+    "product_reruns": 0
+  },
+  "watchdog": {
+    "source_sha": "c742d33d1839aaf117a973da5e263cda3a73c878",
+    "registration_run": 46612962800,
+    "bootstrap_run": 46613282245,
+    "failed_fixture_run": 46613344207,
+    "recovery_fixture_run": 46613430683,
+    "bootstrap_artifact": {
+      "id": 15468398083,
+      "digest": "sha256:e68dfebb2498e4ab3aff5e0fb9204650561d6494087f65e4228381b274ffb5ba"
+    },
+    "checkpoint_ref": "ci/perf-watchdog-fixture-checkpoint-46613282245",
+    "restart_claim_ref": "ci/perf-watchdog-fixture-restart-46613344207-1",
+    "completion_ref": "ci/perf-watchdog-fixture-complete-46613282245",
+    "duplicate_blocked": true,
+    "ai_calls": 0
+  },
+  "independent_trigger": {
+    "pr": 75,
+    "source_sha": "62a0aaf2f90a3afed2af26abc01871211dcd8ea8",
+    "dry_run": 46613564282,
+    "dry_run_result": "GOAL_COMPLETE",
+    "default_branch_activation": "NOT_MERGED",
+    "event": "workflow_run completed",
+    "fallback_minutes": 15
+  },
+  "limitations": [
+    "Actual recovery fixture is non-ROS; interrupted live product controller recovery not yet exercised.",
+    "Default-branch event/schedule deployment remains pending.",
+    "An ambiguous claimed dispatch with no observable child is explicitly held; no blind repeated physical dispatch.",
+    "PERF07 recipe not registered."
+  ],
+  "owner_acceptance": "HOLD",
+  "motion_authorization": "NONE"
+}
