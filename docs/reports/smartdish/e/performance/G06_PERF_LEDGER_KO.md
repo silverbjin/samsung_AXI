@@ -3,10 +3,10 @@
 | 단계 | 상태 | 산출물/다음 행동 |
 |---|---|---|
 | PERF-01 | PASS (audit scope only) | [inventory](FEATURE_INVENTORY_KO.md) / [dependency](DEPENDENCY_MATRIX_KO.md) / [report](G06_PERF_01_AUDIT_EDU_KO.md) |
-| PERF-02 | HOLD (partial actual replay PASS) | [baseline](PERFORMANCE_BASELINE_KO.md), [report](G06_PERF_02_BASELINE_EDU_KO.md), same-host native/producer/thread/GPU/queue measurement pending |
-| PERF-03 | NOT_RUN | 무손실 recorder 개선 및 replay/DDS |
-| PERF-04 | NOT_RUN | TF/물리 최적화와 안전 동등성 |
-| PERF-05 | NOT_RUN | profile contract 구현·negative |
+| PERF-02 | BASELINE_SCOPE_PASS_WITH_LIMITATIONS | [baseline](PERFORMANCE_BASELINE_KO.md), [report](G06_PERF_02_BASELINE_EDU_KO.md), same-host native/producer/thread/GPU/queue measurement pending |
+| PERF-03 | COMPONENT_PASS + NOMINAL_OFF_L2_INHERITED_PASS | 무손실 recorder 개선 및 replay/DDS |
+| PERF-04 | NOMINAL_OFF_L2_PASS (scope only) | TF/물리 최적화와 안전 동등성 |
+| PERF-05 | PROFILE_CONTRACT_L0_PASS; RUNTIME_PENDING | profile contract 구현·negative |
 | PERF-06 | NOT_RUN | L2 OFF/ON strict B 및 세 축 판정 |
 | PERF-07 | NOT_RUN | compact wrapper 통합 및 CI |
 | PERF-08 | HOLD | Owner OFF/synthetic/private 실제 인수 |
@@ -125,3 +125,9 @@ Run46590370745 source 341a7eb5b40c511b21401e2ee7129f950afb6431 completed success
 
 ## AUTO state L0 final scoped PASS
 Run46591120496 functional PIN 165865031f5ef60f823fa299d5658c98ae93f9e4, Job142448917470 completed success, 10 patch admission (including malformed hunk/pure AST/diagnose path refusal), 6 event/state (including no completed task repeat and drift), 4 actual generated profile contract tests, marker PERF_AUTO_COMPLETED_TASK_NO_REPEAT_PASS. Total20/20. First actual Copilot inference and recovery/publish remote verified; actual candidate fast-forward already done. Next registered cursor PERF05_RUNTIME_MANIFEST, automatic implementation scope/test recipe not yet registered; future L2 RED automatically diagnosed, not automatically safety-source repaired. Terminal reporting workflow code present, actual new finalizer on RED/PASS not yet exercised. No full PERF05 runtime, PERF06–08 autonomous execution or Owner consent bypass. No main merge.
+
+
+## 2026-12-01 Owner 승인 — PERF02/03 scope closure
+- PERF-02 BASELINE_SCOPE_PASS_WITH_LIMITATIONS / CLOSED_FOR_DEVELOPMENT. Actual Owner PIN841829664d788c2f922e2999d859972fbfb72400 / 20261201T033039Z-450; native .326241 all/.261102 return; DDS .326293/.261055. Existing NAV_TIMEOUT RED and strict B missing remain. Freeze standalone measurement infrastructure. Probe overhead, exact producer/bridge completeness and matched full-session performance are open limitations (not waived); assign performance budget/impact to PERF06 before entry, matched actual Owner candidate and full mission to PERF08. No artificial hard .80 RTF, no unsafe timing waiver.
+- PERF-03 COMPONENT_PASS + NOMINAL_OFF_L2_INHERITED_PASS / CLOSED_FOR_DEVELOPMENT. Compared full untruncated Git trees at qualification4574dcfd68eb36fdca94cee87dcdf8467bae82dd, actual GREEN260dacf86495e5ce4f888e145f0a23bd9529cc0f, audited HEAD0c7ff7412706158f4ebe5840a90744046985aafd: identical Recorder blob9a9a75af88c73b43eaede8d730ea841ba70e7025, observation blob1c4fc57d32bc0940a98861199d22aea92bb9e82e, qualification bloba375891c91eef426668934b35c0ea48f50f55d0d, faults bloba976c1cd86b4de1995d39651c092f81710468ef8. GREEN is descendant of qualification; later shared runtime TF/contact/CI admission changes separately qualified by actual OFF. GREEN→audited HEAD 6 commits, no product runtime change (automation and docs only); source hashes in PERF04_NATIVE_L2_RUN_REQUEST.json. Requeried run46586870008 terminal 3/3 success (jobs142434799224/142434892066/142439230817); artifacts15457414299 and15456959985 available, QA digest sha256:7f94027969bef981da11c4a21ea16e8aabc94acffaac9f1d2825742e6acad095. Prior raw/B/shadow verified nominal evidence reused, no repeated L2. Prior RED46575909362/46581266296 unchanged. No standalone causality/Owner speedup/ON/authority claim. Shared runtime impact after future changes reviewed in PERF06. Original artifact bytes not re-downloaded in this audit.
+- WHY/HOW: close measurement/Recorder scope rather than repeat expensive identical execution, preserve full strict safety/evidence contracts. Performance and release outcomes remain independent. Next: Level4 bounded automation MVP with registered PERF05_RUNTIME_MANIFEST; actual runtime/independent L1 pending. Existing PERF05 profile contract PASS immutable. No main merge/Owner action.
