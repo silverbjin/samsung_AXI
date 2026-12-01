@@ -17,7 +17,8 @@ def main():
     p.add_argument("--capacity", type=int, default=4096)
     p.add_argument("--gzip", action="store_true")
     a = p.parse_args()
-    from rclpy import init, shutdown, create_node, spin_once
+    from rclpy import init, shutdown, create_node
+    from rclpy.executors import SingleThreadedExecutor
     from rclpy.signals import SignalHandlerOptions
     from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
     from rosidl_runtime_py.utilities import get_message
@@ -39,6 +40,7 @@ def main():
     signal.signal(signal.SIGINT, on_signal)
     signal.signal(signal.SIGTERM, on_signal)
     node = None
+    executor = None
     initialized = False
     receipt = None
     try:
@@ -55,15 +57,26 @@ def main():
                 durability=DurabilityPolicy.TRANSIENT_LOCAL if item["qos"] == "transient" else DurabilityPolicy.VOLATILE)
             node.create_subscription(get_message(item["type"]), item["topic"],
                 callback_for(item["topic"], item["type"]), qos, raw=True)
+        executor = SingleThreadedExecutor()
+        if not executor.add_node(node):
+            raise RuntimeError("ARCH_RECORDER_EXECUTOR_ADD")
         (Path(a.out) / "ready.json").write_text(json.dumps(dict(scope="SHADOW_ONLY", topics=sorted(names))))
         while not stop and recorder.writer_error is None:
-            spin_once(node, timeout_sec=.05)
+            executor.spin_once(timeout_sec=.05)
     finally:
-        if node is not None:
-            node.destroy_node()
-        if initialized:
-            shutdown()
-        receipt = recorder.close()
+        try:
+            if executor is not None:
+                executor.remove_node(node)
+                if not executor.shutdown(timeout_sec=2):
+                    raise RuntimeError("ARCH_RECORDER_EXECUTOR_SHUTDOWN")
+        finally:
+            try:
+                if node is not None:
+                    node.destroy_node()
+                if initialized:
+                    shutdown()
+            finally:
+                receipt = recorder.close()
     return 0 if receipt["recorder_integrity"] == "COMPLETE" else 1
 
 

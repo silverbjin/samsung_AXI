@@ -51,3 +51,5 @@ PERF-03 Cycle1 actual component benchmark PASS: original JSON162.955ms -> cached
 PERF-03 Cycle2 encoder scoped PASS: 844af8368090f468e179a303196538d665e0de73, CI46571623900 (10 checks), native probe L0 CI46571623911 success; actual all331045 rows byte equal, 519922730 bytes exact hash, actual DDS 2/2 no drop, receipt independently verified. PERF-03 IN_PROGRESS pending main executor cost and affected negatives/integration; not product performance PASS. No user action now.
 
 PERF-03 Cycle3 isolated executor A/B benchmark candidate, actual archive 5s loaded, remapped topics/51 manifest subscriptions, ABBA, same QoS, no product runtime change. L0/actual DDS pending.
+
+PERF-03 Cycle3 actual ABBA 4/4 exact 4237 CDR each, 51 subscriptions, main CPU/row 814342→782614ns (~3.90%); no drop; receipt verified. Modest gain not root cause; conservative persistent Recorder executor candidate, L0 and actual production-node DDS pending. PERF-03 remains IN_PROGRESS.
