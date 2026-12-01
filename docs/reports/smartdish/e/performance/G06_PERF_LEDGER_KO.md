@@ -79,3 +79,5 @@ PERF-03 Cycle8 startup DDS ABBA PASS: 13a2819343465a2551e1e652cb8c7753f4c3d2e4, 
 PERF-03/04 shared bottleneck next experiment: official ROS native projection vs Python typed CDR on same actual archive, no production change; no additional package install or product mission. L2 gate remains FAIL_HOLD. Actual build/replay pending.
 
 PERF-03/04 native projection scoped experiment PASS: 8172f06d21433cadca36ee6f79ce78760a65085f, actual Owner CMake Release compile, 3924 actual CDR field/state equality, Python666.296→native28.046ms (-95.79%), 3 negative bounds, verified receipt. Full archive and actual DDS safety equivalence pending; no production library/authority change. PERF03 L2 FAIL_HOLD.
+
+PERF-03/04 Cycle2 full historical native projection and deterministic safety state negatives added; actual compile/replay pending. No live deployment or gate promotion.
