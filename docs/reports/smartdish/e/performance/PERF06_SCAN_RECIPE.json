@@ -45,10 +45,11 @@
     "scripts/smartdish_e_perf_scan_review.py": "b97a463a24dcd361233f2af535ed77ec14e784a7",
     "tests/test_smartdish_e_perf_scan_ingress.py": "ace9d2daaf514325a9261db416ec9cb9a0ec7926",
     "tests/smartdish_e_perf_scan_dds.py": "e54491eafe5361eaad011cbcaee855abc292f173",
-    ".github/workflows/smartdish-perf06-scan-recipe.yml": "a712ff06469f071b6ddfdebb64a6832054654817",
+    ".github/workflows/smartdish-perf06-scan-recipe.yml": "87c4fa64fbffe0f9bf834d2ff6c3a2df786791dd",
     ".github/workflows/smartdish-perf-orchestrator-relay.yml": "51919e1191c3b713ceb6ce375278322bc2270313"
   },
   "max_ai_calls": 0,
   "motion_authorization": "NONE",
-  "owner_acceptance": "HOLD"
+  "owner_acceptance": "HOLD",
+  "registration_recovery_of": 46605098493
 }

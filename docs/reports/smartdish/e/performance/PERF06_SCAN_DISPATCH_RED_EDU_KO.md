@@ -1,0 +1,2 @@
+# PERF06 Scan dispatch recovery
+Controller46605098493 admit PASS; one-time claim e66ceca09fe4c24f9ca09425f3cb72a8adaae234 created, workflow_dispatch POST returned HTTP404 before any product run. No motion or AI consumed. New product workflow was dispatch-only and had no registered run. Add push-only registration job, skip every physical/L0/L1/final/relay job on push. Update exact workflow blob in recipe. After actual registration PASS, permit one recovery claim only for exact failed controller and 404, no generic retry. No source safety change.
