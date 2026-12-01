@@ -1,0 +1,93 @@
+name: SmartDish PERF orchestrator Scan task
+on:
+  push:
+    branches: [feat/smartdish-perf-orchestrator]
+    paths: ['docs/reports/smartdish/e/performance/PERF_ORCH_SCAN_TASK.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: perf-orch-scan-task
+  cancel-in-progress: false
+jobs:
+  admit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    outputs:
+      pin: ${{ steps.admit.outputs.pin }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Register exact original diagnosis, changed candidate and task recipe
+        id: admit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python tests/test_smartdish_perf_orchestrator.py -v
+          mkdir -p admitted
+          python - <<'PY'
+          import os,json,subprocess,sys,base64
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          from smartdish_perf_orchestrator import api
+          d=Path("docs/reports/smartdish/e/performance")
+          q=json.loads((d/"PERF_ORCH_SCAN_TASK.json").read_text())
+          state=json.loads((d/"PERF_ORCH_ACTUAL_STATE.json").read_text())
+          assert os.environ["GITHUB_REPOSITORY"]=="silverbjin/samsung_AXI" and os.environ["GITHUB_REF"]=="refs/heads/feat/smartdish-perf-orchestrator" and os.environ["GITHUB_RUN_ATTEMPT"]=="1"
+          assert q["task"]=="PERF06_SCAN_ISOLATED_INGRESS" and q["max_ai_calls"]==0 and q["motion_authorization"]=="NONE"
+          assert state["result"]=="PASS_ACTUAL_RED_READ_ONLY_DIAGNOSTIC" and state["seal_recovery_run"]==q["prior_diagnostic_seal"]==46602803727
+          v=state["evidence"];assert str(q["original_run"])==v["run_id"] and q["original_source"]==v["source_sha"] and q["original_artifact"]==v["artifact_id"] and q["original_digest"]=="sha256:"+v["zip_sha256"]
+          g=v["gate_input"];assert g["graph_ok"] and g["scan_age_s"]>g["scan_limit_s"]==.8 and g["odom_age_s"]<=g["odom_limit_s"]==.3
+          run=api("actions/runs/"+str(q["original_run"]))
+          assert run["status"]=="completed" and run["conclusion"]=="failure" and run["head_sha"]==q["original_source"]
+          for rid in (q["prior_diagnostic_seal"],q["prior_relay"]):
+              r=api("actions/runs/"+str(rid));assert r["status"]=="completed" and r["conclusion"]=="success"
+          pin=q["product_sha"];ref=api("git/ref/heads/feat/smartdish-e-observation-performance")["object"]["sha"];assert ref==pin
+          recipe=api("contents/docs/reports/smartdish/e/performance/PERF06_SCAN_RECIPE.json?ref="+pin)
+          r=json.loads(base64.b64decode(recipe["content"]));assert r["task"]==q["task"] and r["red_run"]==q["original_run"] and r["red_artifact"]==q["original_artifact"] and r["max_ai_calls"]==0
+          claim="refs/heads/ci/perf-orch-task-scan-"+str(q["original_run"])
+          assert not subprocess.check_output(["git","ls-remote","--heads","origin",claim],text=True).strip()
+          (Path("admitted")/"task.json").write_text(json.dumps(q|{"controller_run":int(os.environ["GITHUB_RUN_ID"]),"claim_ref":claim,"result":"SCAN_RECIPE_ADMITTED"},indent=2))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("pin="+pin+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf-orch-scan-admission-${{ github.run_id }}
+          path: admitted/
+  dispatch:
+    needs: admit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Atomic one-time task claim then dispatch exact product recipe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIN: ${{ needs.admit.outputs.pin }}
+        run: |
+          set -euo pipefail
+          ref=refs/heads/ci/perf-orch-task-scan-46598530813
+          test -z "$(git ls-remote --heads origin "$ref")"
+          git push origin "$GITHUB_SHA:$ref"
+          test "$(git ls-remote --heads origin "$ref" | cut -f1)" = "$GITHUB_SHA"
+          mkdir -p receipt
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          pin=os.environ["PIN"];rid=os.environ["GITHUB_RUN_ID"]
+          assert subprocess.check_output(["git","ls-remote","--heads","origin","refs/heads/feat/smartdish-e-observation-performance"],text=True).split()[0]==pin
+          req=dict(ref="feat/smartdish-e-observation-performance",inputs=dict(controller_run=rid,candidate_sha=pin))
+          subprocess.run(["gh","api","-X","POST","repos/silverbjin/samsung_AXI/actions/workflows/smartdish-perf06-scan-recipe.yml/dispatches","--input","-"],input=json.dumps(req),text=True,check=True,timeout=45)
+          r=dict(result="REGISTERED_SCAN_RECIPE_DISPATCHED",controller_run=rid,candidate_sha=pin,motion_authorization="NONE",owner_acceptance="HOLD")
+          Path("receipt/result.json").write_text(json.dumps(r,indent=2));print(json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-orch-scan-dispatch-${{ github.run_id }}
+          path: receipt/

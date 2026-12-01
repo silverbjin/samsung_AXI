@@ -6,7 +6,8 @@ REPO="silverbjin/samsung_AXI"
 BRANCH="feat/smartdish-e-observation-performance"
 WORKFLOWS={
  "smartdish-perf05-archive-l1-perf06.yml":("perf05-l1-perf06-final-",("archive-l1","seal-l1","perf06-pair / apt-policy","perf06-pair / actual-off","perf06-pair / independent-qa","perf06-pair / actual-on","perf06-pair / independent-on-qa","perf06-pair / completion","final")),
- "smartdish-perf06-startup-retry.yml":("perf06-startup-final-",("startup-l0","startup-dds","pair / apt-policy","pair / actual-off","pair / independent-qa","pair / actual-on","pair / independent-on-qa","pair / completion","final"))
+ "smartdish-perf06-startup-retry.yml":("perf06-startup-final-",("startup-l0","startup-dds","pair / apt-policy","pair / actual-off","pair / independent-qa","pair / actual-on","pair / independent-on-qa","pair / completion","final")),
+ "smartdish-perf06-scan-recipe.yml":("perf06-scan-final-",("scan-l0","scan-dds","pair / apt-policy","pair / actual-off","pair / independent-qa","pair / actual-on","pair / independent-on-qa","pair / completion","final"))
 }
 def need(ok,code):
     if not ok:raise ValueError(code)
@@ -52,7 +53,7 @@ def artifact(run,name,out):
         need(len(names)==len(set(names)) and all(not n.startswith("/") and ".." not in Path(n).parts for n in names) and sum(x.file_size for x in z.infolist())<=30_000_000,"ORCH_ZIP_SCOPE")
         need(z.testzip() is None,"ORCH_ZIP_CRC")
     return dict(id=a["id"],digest=a["digest"],name=name)
-def pair_gate(run,source,root):
+def pair_gate(run,source,root,*,scan=False):
     """Require full independent OFF and ON receipts, not the aggregate job alone."""
     result={};gates={}
     for mode in ("OFF","ON"):
@@ -67,6 +68,11 @@ def pair_gate(run,source,root):
                 else:need(q[field]==("E_INDEPENDENT_CI_PRODUCT_AI_OFF_PHYSICAL_QA_PASS" if mode=="OFF" else "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS"),"ORCH_B_RESULT")
                 archive=q["archive"] if field=="verdict" else q
                 need(archive["tar_sha256"]==g["tar_sha256"] and archive["internal_files"]==g["internal_files"],"ORCH_QA_ARCHIVE")
+            if scan:
+                sr=json.loads(z.read("scan_ingress_review.json"));st=json.loads(z.read("startup_review.json"))
+                need(sr["result"]=="PERF06_ACTUAL_SCAN_INGRESS_PASS" and st["result"]=="PERF06_OBSERVER_STARTUP_ORIGINAL_PASS","ORCH_SCAN_STARTUP_REVIEW")
+                for q in (sr,st):need(q["source_sha"]==source and str(q["run_id"])==str(run) and q["motion_authorization"]=="NONE","ORCH_SCAN_REVIEW_ID")
+                need(sr["archive"]["tar_sha256"]==st["tar_sha256"]==g["tar_sha256"] and sr["archive"]["internal_files"]==st["internal_files"]==g["internal_files"],"ORCH_SCAN_REVIEW_ARCHIVE")
         gates[mode]=g
         result[mode]=a|{"tar_sha256":g["tar_sha256"],"gate":g["gate"]}
     # Same exact common contract as product gate; avoid importing ROS/QA dependencies.
@@ -87,7 +93,7 @@ def wait(run,source,seconds,out):
     jobs=api(f"actions/runs/{run}/jobs?per_page=100")["jobs"]
     decision=classify(r,jobs,receipt,run,source);decision["terminal_artifact"]=info
     if decision["route"]=="VERIFY_PAIR_THEN_PERF07":
-        decision["pair"]=pair_gate(run,source,out)
+        decision["pair"]=pair_gate(run,source,out,scan=path=="smartdish-perf06-scan-recipe.yml")
         decision["route"]="PERF07_COMPACT"
     (out/"decision.json").write_text(json.dumps(decision,indent=2)+"\n")
     print(json.dumps(decision))
