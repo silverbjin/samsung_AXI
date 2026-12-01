@@ -5,7 +5,7 @@
   "mode": "off-test",
   "exit_code": 1,
   "original_zip_sha256": "75f98a9f9846174711850a5dfec1f141e882aa0fbb0c5221032e4ce733ca39d2",
-  "replay_output_sha256": "4037f549e6cfc358b4799d314f073e19479eae169e9432b0225eff977e7db897",
+  "replay_output_sha256": "5ef234f0946949c6fab74752358253f3faad5cab8e28f03f6aaf3a45a244c4cd",
   "raw_rows": 334206,
   "clock_regressions": 0,
   "clock_windows": {
@@ -63,5 +63,33 @@
   "thread_cpu": null,
   "acceptance": false,
   "performance_gate": "HOLD_UNMATCHED_BASELINE",
-  "scope_note": "Selected exact replay output metrics, not full output byte copy. Source host differs from currently connected remote host."
+  "scope_note": "Selected exact replay output metrics, not full output byte copy. Source host differs from currently connected remote host.",
+  "contact_observed_rates": {
+    "/smartdish/a04/contact/c000": {
+      "count": 121080,
+      "unique_stamps": 121080,
+      "duplicate_adjacent": 0,
+      "reversed": 0,
+      "median_positive_stamp_gap_ns": 1000000,
+      "observed_sim_hz": 983.1032802858072,
+      "observed_wall_hz": 298.82836585139637,
+      "scope": "RECEIVED_HEADERS_NOT_PUBLISHER_RATE"
+    },
+    "/smartdish/a04/contact/c025": {
+      "count": 66107,
+      "unique_stamps": 66107,
+      "duplicate_adjacent": 0,
+      "reversed": 0,
+      "median_positive_stamp_gap_ns": 1000000,
+      "observed_sim_hz": 999.9394947814249,
+      "observed_wall_hz": 261.2313380516802,
+      "scope": "RECEIVED_HEADERS_NOT_PUBLISHER_RATE"
+    }
+  },
+  "resource_probe_elapsed_ms": {
+    "median": 155.163862,
+    "p95_floor": 389.871422,
+    "max": 685.908411,
+    "scope": "WALL_DURATION_NOT_CPU_TIME"
+  }
 }

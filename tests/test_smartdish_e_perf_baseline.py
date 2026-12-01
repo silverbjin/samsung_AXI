@@ -28,4 +28,15 @@ class TestBaseline(unittest.TestCase):
                 z.writestr('DIAGNOSTIC_MANIFEST.json',json.dumps({'scope':'DIAGNOSTIC_BUNDLE_NOT_ACCEPTANCE','files':{'bad':{'bytes':3,'sha256':'0'*64}}}));z.writestr('bad',b'bad')
             with self.assertRaisesRegex(ValueError,'ZIP_HASH'):b.replay(p)
 
+    def test_contact_little(self):
+        self.assertEqual(b.decode_contact_header(b'\x00\x01\x00\x00'+struct.pack('<iI',1,123)+b'header and payload'),1000000123)
+    def test_contact_big(self):
+        self.assertEqual(b.decode_contact_header(b'\x00\x00\x00\x00'+struct.pack('>iI',1,123)+b'header and payload'),1000000123)
+    def test_contact_rate(self):
+        r=b.observed_contact_rate([(0,0),(1000000,3000000),(2000000,6000000)])
+        self.assertEqual(r['observed_sim_hz'],1000);self.assertEqual(r['duplicate_adjacent'],0)
+    def test_contact_reverse(self):
+        r=b.observed_contact_rate([(2,0),(2,1),(1,2)])
+        self.assertEqual(r['duplicate_adjacent'],1);self.assertEqual(r['reversed'],1);self.assertIsNone(r['observed_sim_hz'])
+
 if __name__=='__main__':unittest.main()

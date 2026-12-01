@@ -6,11 +6,6 @@ on:
       - 'scripts/smartdish_e_perf_baseline.py'
       - 'tests/test_smartdish_e_perf_baseline.py'
       - '.github/workflows/smartdish-e-perf-baseline.yml'
-  pull_request:
-    paths:
-      - 'scripts/smartdish_e_perf_baseline.py'
-      - 'tests/test_smartdish_e_perf_baseline.py'
-      - '.github/workflows/smartdish-e-perf-baseline.yml'
 permissions:
   contents: read
 jobs:

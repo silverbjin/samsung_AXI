@@ -32,6 +32,23 @@ def decode_clock(row):
     return sec * 10**9 + ns
 
 
+def decode_contact_header(payload):
+    # ros_gz_interfaces/msg/Contacts begins with std_msgs/Header (sec, nanosec).
+    require(len(payload) >= 12 and payload[:2] in (b'\x00\x00', b'\x00\x01'), 'CONTACT_CDR')
+    sec, ns = struct.unpack_from('<iI' if payload[1] else '>iI', payload, 4)
+    require(ns < 10**9, 'CONTACT_NSEC')
+    return sec * 10**9 + ns
+
+
+def observed_contact_rate(points):
+    stamps = [p[0] for p in points]
+    gaps = [b-a for a,b in zip(stamps, stamps[1:])]
+    positive = [x for x in gaps if x>0]
+    sim = (stamps[-1]-stamps[0])/1e9 if len(points)>1 else 0
+    wall = (points[-1][1]-points[0][1])/1e9 if len(points)>1 else 0
+    return dict(count=len(points),unique_stamps=len(set(stamps)),duplicate_adjacent=sum(x==0 for x in gaps),reversed=sum(x<0 for x in gaps),median_positive_stamp_gap_ns=statistics.median(positive) if positive else None,observed_sim_hz=(len(points)-1)/sim if sim>0 and all(x>=0 for x in gaps) else None,observed_wall_hz=(len(points)-1)/wall if wall>0 else None,scope='RECEIVED_HEADERS_NOT_PUBLISHER_RATE')
+
+
 def replay(source):
     with tempfile.TemporaryDirectory() as work, zipfile.ZipFile(source) as z:
         require(len(z.namelist()) == len(set(z.namelist())), 'ZIP_DUPLICATE')
@@ -75,6 +92,7 @@ def replay(source):
             ordered = sorted(spans.values(), key=lambda g:g['accepted'])
             require(all(a['stop_verified']<=b['accepted'] for a,b in zip(ordered,ordered[1:])), 'LEG_OVERLAP')
             groups = collections.defaultdict(list)
+            contacts = collections.defaultdict(list)
             counts = collections.Counter(); sizes = collections.Counter(); h = hashlib.sha256(); prev = None; seq=0; regressions=0
             with t.extractfile(members[arch+'raw/'+receipt['raw_file']]) as f, gzip.GzipFile(fileobj=f) as raw:
                 for line in raw:
@@ -83,6 +101,8 @@ def replay(source):
                     payload=base64.b64decode(row['cdr_base64'],validate=True)
                     require(hashlib.sha256(payload).hexdigest()==row['cdr_sha256'], 'CDR_HASH')
                     topic=row['topic']; counts[topic]+=1;sizes[topic]+=len(line)
+                    if row['ros_type']=='ros_gz_interfaces/msg/Contacts':
+                        contacts[topic].append((decode_contact_header(payload),row['receive_steady_ns']))
                     if topic!='/clock':continue
                     pt=(row['receive_steady_ns'],decode_clock(row))
                     if prev is not None:
@@ -120,7 +140,9 @@ def replay(source):
                     if v['available']:
                         vals.append(float(next(x.split('=')[1] for x in v['text'].splitlines()[0].split() if x.startswith('avg10='))))
                 return statistics.median(vals) if vals else None
-            return dict(scope='PERF_DIAGNOSTIC_ONLY',source_sha=m['source_sha'],run_id=m['run_id'],mode=m['mode'],exit_code=m['exit_code'],host=read('a04_live/host.txt').decode().strip(),raw_rows=seq,clock_regressions=regressions,clock_windows={k:metric(v) for k,v in groups.items()},goal_windows=spans,topic_counts=dict(counts),topic_logical_bytes=dict(sizes),cpu_process_percent=cpu,cpu_psi_median=psi('cpu_pressure'),io_psi_median=psi('io_pressure'),resource_samples=len(resources),config_hashes={k:v for k,v in e.items() if k.endswith('_sha256')},native_rtf=None,gpu_utilization=None,producer_contact_rate=None,queue_high_water=None,thread_cpu=None,acceptance=False,performance_gate='HOLD_UNMATCHED_BASELINE')
+            elapsed_ms = sorted((row['end_ns']-row['steady_ns'])/1e6 for row in resources)
+            require(elapsed_ms and elapsed_ms[0]>=0,'RESOURCE_TIME')
+            return dict(contact_observed_rates={k:observed_contact_rate(v) for k,v in contacts.items()},resource_probe_elapsed_ms=dict(median=statistics.median(elapsed_ms),p95_floor=elapsed_ms[int(.95*(len(elapsed_ms)-1))],max=max(elapsed_ms),scope='WALL_DURATION_NOT_CPU_TIME'),scope='PERF_DIAGNOSTIC_ONLY',source_sha=m['source_sha'],run_id=m['run_id'],mode=m['mode'],exit_code=m['exit_code'],host=read('a04_live/host.txt').decode().strip(),raw_rows=seq,clock_regressions=regressions,clock_windows={k:metric(v) for k,v in groups.items()},goal_windows=spans,topic_counts=dict(counts),topic_logical_bytes=dict(sizes),cpu_process_percent=cpu,cpu_psi_median=psi('cpu_pressure'),io_psi_median=psi('io_pressure'),resource_samples=len(resources),config_hashes={k:v for k,v in e.items() if k.endswith('_sha256')},native_rtf=None,gpu_utilization=None,producer_contact_rate=None,queue_high_water=None,thread_cpu=None,acceptance=False,performance_gate='HOLD_UNMATCHED_BASELINE')
 
 
 if __name__=='__main__':

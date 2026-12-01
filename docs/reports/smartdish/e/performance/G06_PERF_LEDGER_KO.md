@@ -17,3 +17,5 @@
 2026-12-01: 실제 source/receipt 대조 완료. Owner shadow는 motion_authorization NONE, preaccept=false; strict ACCEPT evidence는 필수. 미확정 의존성 보존. 성능/제품 PASS 아님.
 
 2026-12-01 PERF-02: original RED replay verified locally, parser L0 focused 5 checks; workflow requested by push, final CI not yet known. SentinelX connected host differs from original owner; no matched measurement. PERF-03~08 not advanced; existing user acceptance HOLD.
+
+PERF-02 replay v1 CI Run46560429492 and 46560436253 PASS (job142346189303 verified five tests). Additional contact header and ResourceProbe elapsed metrics added; local replay/4 focused checks PASS, v2 CI pending. Duplicate auto triggers for new L0 workflow removed. Gate remains HOLD; no product runtime changes, no Owner re-run authorized yet.
