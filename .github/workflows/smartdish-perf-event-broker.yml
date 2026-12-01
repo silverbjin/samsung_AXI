@@ -1,0 +1,60 @@
+name: SmartDish PERF terminal event broker
+on:
+  workflow_run:
+    workflows:
+      - SmartDish PERF05 archive L1 to PERF06 actual pair
+      - SmartDish PERF06 actual observer startup DDS and changed pair
+    branches: [feat/smartdish-e-observation-performance]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      event_run:
+        type: string
+        required: true
+      event_sha:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: perf-event-broker-${{ github.event.workflow_run.id || inputs.event_run }}
+  cancel-in-progress: false
+jobs:
+  relay:
+    if: github.repository == 'silverbjin/samsung_AXI' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # No checkout of producer code, no execution of artifact content.
+      - name: Authenticate exact terminal event and dispatch branch worker
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_RUN: ${{ github.event.workflow_run.id || inputs.event_run }}
+          EVENT_SHA: ${{ github.event.workflow_run.head_sha || inputs.event_sha }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os,re,subprocess
+          repo="silverbjin/samsung_AXI";branch="feat/smartdish-e-observation-performance"
+          run=os.environ["EVENT_RUN"];sha=os.environ["EVENT_SHA"]
+          assert re.fullmatch("[0-9]+",run) and re.fullmatch("[0-9a-f]{40}",sha)
+          def api(p):return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p],timeout=40))
+          r=api("actions/runs/"+run)
+          assert str(r["id"])==run and r["head_sha"]==sha and r["head_branch"]==branch
+          assert r["head_repository"]["full_name"]==repo and r["repository"]["full_name"]==repo
+          assert r["event"] in ("push","workflow_dispatch") and r["run_attempt"]==1 and r["status"]=="completed"
+          assert r["path"].split("@")[0] in (".github/workflows/smartdish-perf05-archive-l1-perf06.yml",".github/workflows/smartdish-perf06-startup-retry.yml")
+          if r["conclusion"] not in ("success","failure"):
+              print("BROKER_HOLD_NON_SUCCESS_FAILURE");raise SystemExit(0)
+          # Never use a fork or a caller-selected ref/workflow. Exact immutable event
+          # identity is validated again by the branch worker; claim prevents duplicates.
+          assert api("git/ref/heads/"+branch)["object"]["type"]=="commit"
+          claim="refs/heads/ci/perf-orch-event-"+run+"-1"
+          refs=api("git/matching-refs/heads/ci/perf-orch-event-"+run+"-1")
+          if any(x["ref"]==claim for x in refs):
+              print("BROKER_DUPLICATE_HOLD");raise SystemExit(0)
+          payload=dict(ref=branch,inputs=dict(kind="terminal",event_run=run,event_sha=sha))
+          subprocess.run(["gh","api","-X","POST","repos/"+repo+"/actions/workflows/smartdish-perf-orchestrator-worker.yml/dispatches","--input","-"],input=json.dumps(payload),text=True,check=True,timeout=45)
+          print("BROKER_DISPATCH_ACCEPTED",run,sha)
+          PY
