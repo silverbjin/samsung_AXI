@@ -1,5 +1,8 @@
 {
-  "result": "RTF51_MEASURED_CDR_OR_COUNT_MISMATCH",
+  "result": "RTF51_DDS_STRING_TRANSPORT_PADDING_REFERENCE_MISMATCH",
+  "fifth_red": 46680730876,
+  "fifth_artifact": 15503804191,
+  "fifth_digest": "177b84f4f5e378d8f77efa3cb47f89fb6946ac0b866bbcb5a7bc106a75958cdd",
   "fourth_red": 46679457505,
   "fourth_artifact": 15503483343,
   "fourth_digest": "07a142fda4c156e1bc4361dc975dcbf96adfdce5746502808fbd99846c998674",
@@ -9,17 +12,17 @@
   "second_red": 46677644006,
   "second_artifact": 15504065956,
   "second_digest": "2fc399623e7dcc72fb239578801950e8aeba7757f8c7e315de7145eddad87645",
-  "repair_base": "0bef3a1da15260ec66731fa7454d6d44f129dc6f",
+  "repair_base": "cdd49424ba10257b38facdc9bcdadc3e0b2f991c",
   "red": 46666582403,
   "artifact": 15501182305,
   "digest": "60dfdf36a8c37433a527f9cf45ef5a1cebf6040feadd5ebebb19ce6238dac815",
   "controller_base": "c912f20a8bcc05a318b3263bb45583593d994313",
   "product_base": "9b2ed56fa19ff732cd4a146842490d87b458dddd",
   "job_id": 142710078640,
-  "job_log_sha256": "6c0edb151f492d9cc82fde7a836f748e0fca92276cf86306a44f0d48b279afe1",
+  "job_log_sha256": "f1a562673055a2fa1c1faaaa8147635efc890c005739041776009da4769aa081",
   "final_conclusion": "cancelled",
   "motion_authorization": "NONE",
   "goal_pass": false,
-  "repair_run": 46680575951,
-  "trusted_main": "2a219e15c428888dd1edd1f935a2cabb6fb0a5a7"
+  "repair_run": 46682318020,
+  "trusted_main": "dde505905689015c331c35cbd0f77e2eb6462054"
 }
