@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "goal": "OWNER_OFF_RTF80",
+  "target": 0.8,
+  "task": "RTF04_PRODUCT_SPOOL_51_TOPIC_QUALIFICATION",
+  "parent_run": 46630446386,
+  "parent_source": "8bb0c9f3b7ab750f9d61ac1dc6542b3041f83d59",
+  "parent_artifact": 15479647317,
+  "parent_digest": "7c635cb7204fd3e128c782482315aec73ab6dbef8bf0cd405a97605a71ab5313",
+  "product_base": "f044517069f06fd226ecc3ec035c4390ae4041a6",
+  "motion_authorization": "NONE",
+  "owner_acceptance": "HOLD",
+  "max_ai_calls": 0
+}
