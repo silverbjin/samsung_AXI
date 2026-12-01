@@ -69,9 +69,11 @@ def pair_gate(run,source,root):
                 need(archive["tar_sha256"]==g["tar_sha256"] and archive["internal_files"]==g["internal_files"],"ORCH_QA_ARCHIVE")
         gates[mode]=g
         result[mode]=a|{"tar_sha256":g["tar_sha256"],"gate":g["gate"]}
-    from smartdish_e_arch_mode_pair_gate import compare
-    result["common"]=compare(gates["OFF"],gates["ON"])
-    need(result["common"]["result"]=="G03_G04_COMMON_MODE_REGRESSION_PASS","ORCH_COMMON_PAIR")
+    # Same exact common contract as product gate; avoid importing ROS/QA dependencies.
+    for k in ("base_ref","inputs","installed_common_modules","packages_sha256","resolved_runtime","nav_recovery","amcl_policy","launch_policy","launch_argv"):
+        need(gates["OFF"]["common"][k]==gates["ON"]["common"][k],"ORCH_COMMON_DRIFT:"+k)
+    need(gates["OFF"]["common"].get("contact_projection")==gates["ON"]["common"].get("contact_projection"),"ORCH_CONTACT_PROJECTION")
+    result["common"]={"result":"G03_G04_COMMON_MODE_REGRESSION_PASS","motion_authorization":"NONE"}
     return result
 def wait(run,source,seconds,out):
     until=time.monotonic()+seconds

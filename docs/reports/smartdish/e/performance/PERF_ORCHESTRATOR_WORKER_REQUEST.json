@@ -4,5 +4,6 @@
   "event_sha": "eef14ddc7f058710b84b76f21cf70b96edd7eaff",
   "kind": "terminal",
   "max_ai_calls": 1,
-  "scope": "read-only RED diagnosis plus bounded explicit dispatch probe"
+  "scope": "one pre-inference log acquisition recovery; no repeated product run or second consumed AI call",
+  "recovery_of": 46600602666
 }

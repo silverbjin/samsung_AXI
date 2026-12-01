@@ -30,6 +30,7 @@ jobs:
       route: ${{ steps.route.outputs.route }}
       event_run: ${{ steps.route.outputs.event_run }}
       event_sha: ${{ steps.route.outputs.event_sha }}
+      claim_ref: ${{ steps.route.outputs.claim_ref }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -72,8 +73,25 @@ jobs:
           ref="refs/heads/ci/perf-orch-event-"+str(r["run_id"])+"-1"
           existing=subprocess.check_output(["git","ls-remote","--heads","origin",ref],text=True).strip()
           route="DUPLICATE_HOLD" if existing else r["route"]
+          # Exactly one recovery for the proven pre-inference log acquisition RED.
+          # A generic failed/cancelled AI call never authorizes another call.
+          if existing and os.environ["GITHUB_EVENT_NAME"]=="push" and os.environ["GITHUB_REF"]=="refs/heads/feat/smartdish-perf-orchestrator":
+              q=json.loads(Path("docs/reports/smartdish/e/performance/PERF_ORCHESTRATOR_WORKER_REQUEST.json").read_text())
+              if q.get("recovery_of")==46600602666:
+                  assert r["run_id"]==46598530813 and r["route"]=="DIAGNOSE_READ_ONLY"
+                  assert existing.split()[0]=="3c39485da4f715b62433d1c4ac36c0b16382cd88"
+                  api=lambda p:json.loads(subprocess.check_output(["gh","api","repos/silverbjin/samsung_AXI/actions/"+p],timeout=40))
+                  old=api("runs/46600602666")
+                  assert old["head_sha"]==existing.split()[0] and old["status"]=="completed" and old["conclusion"]=="failure"
+                  jobs={j["name"]:j for j in api("runs/46600602666/jobs?per_page=100")["jobs"]}
+                  assert jobs["route"]["conclusion"]==jobs["claim"]["conclusion"]=="success" and jobs["diagnose"]["conclusion"]=="failure"
+                  st={s["name"]:s for s in jobs["diagnose"]["steps"]}
+                  assert st["Collect exact terminal failed job log"]["conclusion"]=="failure" and st["One bounded Copilot diagnosis; no write permission"]["conclusion"]=="skipped"
+                  ref+="-precall-recovery"
+                  if not subprocess.check_output(["git","ls-remote","--heads","origin",ref],text=True).strip():
+                      route=r["route"]
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:
-              f.write("route="+route+"\nevent_run="+str(r["run_id"])+"\nevent_sha="+r["source_sha"]+"\n")
+              f.write("route="+route+"\nevent_run="+str(r["run_id"])+"\nevent_sha="+r["source_sha"]+"\nclaim_ref="+ref+"\n")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
@@ -96,10 +114,12 @@ jobs:
       - name: Atomic single-consumption claim (no force, no feature change)
         env:
           EVENT_RUN: ${{ needs.route.outputs.event_run }}
+          CLAIM_REF: ${{ needs.route.outputs.claim_ref }}
         run: |
           set -euo pipefail
           [[ "$EVENT_RUN" =~ ^[0-9]+$ ]]
-          ref="refs/heads/ci/perf-orch-event-$EVENT_RUN-1"
+          ref="$CLAIM_REF"
+          [[ "$ref" == "refs/heads/ci/perf-orch-event-$EVENT_RUN-1" || "$ref" == "refs/heads/ci/perf-orch-event-$EVENT_RUN-1-precall-recovery" ]]
           test -z "$(git ls-remote --heads origin "$ref")"
           git push origin "$GITHUB_SHA:$ref"
           test "$(git ls-remote --heads origin "$ref" | cut -f1)" = "$GITHUB_SHA"
@@ -125,7 +145,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir -p .ci-agent
+          mkdir -p .ci-agent diagnosis
           python - <<'PY'
           import json,re,subprocess
           from pathlib import Path
@@ -134,8 +154,10 @@ jobs:
           jobs=json.loads(api(f"runs/{rid}/jobs?per_page=100"))["jobs"]
           red=[j for j in jobs if j["name"]==r["first_failed_job"] and j["conclusion"]=="failure"]
           assert len(red)==1
-          raw=api("jobs/"+str(red[0]["id"])+"/logs").decode("utf-8",errors="replace")[-60000:]
+          raw=subprocess.check_output(["gh","api","--allow-escape-sequences","repos/silverbjin/samsung_AXI/actions/jobs/"+str(red[0]["id"])+"/logs"],timeout=60).decode("utf-8",errors="replace")[-60000:]
+          raw=re.sub(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)","",raw)
           raw=re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]","",raw)
+          raw="".join(c for c in raw if c in "\n\t" or ord(c)>=32 and ord(c)!=127)
           raw=re.sub(r"(?:sk-(?:proj-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})","[REDACTED]",raw)
           Path(".ci-agent/terminal.log").write_text(raw)
           PY
@@ -165,7 +187,7 @@ jobs:
           path: diagnosis/
   successor-probe:
     needs: [route, claim, diagnose]
-    if: ${{ always() && !cancelled() && needs.route.outputs.route == 'DIAGNOSE_READ_ONLY' && needs.claim.result == 'success' && needs.diagnose.result == 'success' }}
+    if: ${{ always() && !cancelled() && needs.route.outputs.route == 'DIAGNOSE_READ_ONLY' && needs.claim.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
