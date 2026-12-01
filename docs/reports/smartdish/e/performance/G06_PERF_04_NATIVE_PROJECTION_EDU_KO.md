@@ -24,3 +24,5 @@ PIN 972dfc24cd17a902c62c56aeda0901b4ac42c6ca; six source Git blobs verified, DDS
 
 ## Cycle 4 candidate — optional real LiveSafetyInputs integration
 Add ABI version and hash-pinned loader, bounded projection output checks and sticky decode counters. LiveSafetyInputs optional dependency uses raw Contact only, original callback receipt time before decode, same existing on_contact; invalid decode raises and never falls back. Default constructor remains typed, no SessionShadow/process/Owner launcher enablement. Existing 15 actual DDS/CM cases rerun with native adapter in isolated CI, explicit test-only option; actual library negative tests (bad hash, symlink, empty/truncated CDR), receipt exact callback counts. This stage tests affected input boundary before product integration and authority/manifest review; no full L2 rerun yet. CI pending.
+
+Cycle4 exact adapter replay added: same full original archive, native only Contact, typed Clock, exact candidate wrapper/ABI/receipt and nine negatives. Prior experimental binary replaced by ABI-added candidate; full archive recheck needed for actual wrapper. Owner replay pending alongside CI46580332006.
