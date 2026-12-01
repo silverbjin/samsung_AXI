@@ -2,10 +2,9 @@
   "schema": 1,
   "goal": "OWNER_OFF_RTF80",
   "target": 0.8,
-  "product_pin": "96cb1b550cd217466b1fe780bdd30291eaceab06",
-  "plan_pin": "5aec7e159369a0a16b0341bc12b19781c615e909",
-  "task": "RTF01_NATIVE_BASELINE",
-  "next_on_pass": "RTF02_OWNER_NATIVE_CONTACT",
+  "product_pin": "865fc2e35e37aabc034be27ca6eabb988fc8c161",
+  "task": "RTF02_OWNER_NATIVE_CONTACT_L0",
+  "prior_ci": 46626254833,
   "owner_acceptance": "HOLD",
   "motion_authorization": "NONE"
 }
