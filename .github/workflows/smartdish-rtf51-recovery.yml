@@ -2,7 +2,7 @@ name: SmartDish RTF51 evidence recovery
 run-name: RTF51 recovery ${{ inputs.phase || 'repair' }}
 on:
   push:
-    branches: [main, infra/smartdish-level5-rtf51-recovery]
+    branches: [main, infra/smartdish-level5-rtf51-recovery, infra/smartdish-rtf51-recovery-cycle2]
     paths: ['.github/workflows/smartdish-rtf51-recovery.yml','.github/smartdish/rtf51_recovery/**']
   workflow_dispatch:
     inputs:
@@ -52,7 +52,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: c912f20a8bcc05a318b3263bb45583593d994313
+          ref: 3b51d75114a1a76f04ed284d4f58e65cb6afcd1b
           path: controller
       - name: Evidence driven repair and immutable commit
         env:
@@ -63,16 +63,16 @@ jobs:
           python - <<'PY'
           from recovery import *
           v=verify_red()
-          need(head(PB)==PROD and head(REC)==CTRL,"HEAD_DRIFT_OR_ALREADY_REPAIRED")
+          need(head(PB)==PROD and head(REC)==REPAIR_BASE,"HEAD_DRIFT_OR_ALREADY_REPAIRED")
           v.update(repair_run=int(os.environ["GITHUB_RUN_ID"]),trusted_main=os.environ["GITHUB_SHA"])
           p=Path("controller")/D/"RTF51_RECOVERY_RECEIPT.json"
           p.write_text(json.dumps(v,indent=2)+"\n")
-          (p.parent/"RTF51_RECOVERY_EDU_KO.md").write_text("# RTF51 actual RED recovery\nAuthenticated original artifact; known permission failure. Nonroot HOME and ROS_LOG_DIR isolated, no product change. Verification pending.\n")
+          (p.parent/"RTF51_RECOVERY_EDU_KO.md").write_text("# RTF51 actual RED recovery\nAuthenticated original artifact; known permission failure. Nonroot HOME and ROS_LOG_DIR isolated; AMENT setup nounset compatibility repaired; no product change. Verification pending.\n")
           PY
           cp .github/smartdish/rtf51_recovery/verify_fixture.sh controller/scripts/smartdish_rtf51_verify_fixture.sh
           cd controller
           git add scripts/smartdish_rtf51_verify_fixture.sh docs/reports/smartdish/e/performance/RTF51_RECOVERY_{RECEIPT.json,EDU_KO.md}
-          git -c user.name=smartdish-ci -c user.email=smartdish-ci@users.noreply.github.com commit -m "fix(ci): repair actual RTF51 nonroot ROS logging failure"
+          git -c user.name=smartdish-ci -c user.email=smartdish-ci@users.noreply.github.com commit -m "fix(ci): repair actual RTF51 Jazzy setup nounset failure"
           git push origin HEAD:refs/heads/feat/smartdish-rtf51-recovery-controller
           sha=$(git rev-parse HEAD)
           cd ..
