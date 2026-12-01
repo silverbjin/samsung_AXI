@@ -10,9 +10,9 @@
   "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
   "ARCH_G04": "PASS_ACTUAL_SYNTHETIC_ON_STRICT_B_RAW_SHADOW_COMMON_MODE",
   "ARCH_G05": "PASS_RELEASE_CANDIDATE_READY_FOR_OWNER_L3",
-  "ARCH_G06": "G06_01_OWNER_OFF_DISPATCH_RED_FIX_CANDIDATE",
+  "ARCH_G06": "G06_01_OFF_DISPATCH_FOCUSED_PASS_DIAGNOSTIC_WRAPPER_RETEST",
   "release": "G05_TEST_CANDIDATE_FROZEN_MAIN_HOLD",
-  "next": "Recheck corrected test fixture; source dispatch and prompts unchanged. New functional PIN only after successful focused CI.",
+  "next": "Verify single ZIP wrapper with new functional pin, original localization map path retained, actual partial prompt relay fixture and original four bundle tests. Then issue new exact wrapper SHA for Owner OFF retry. Original G05 and actual REDs preserved, no full mission repeat until user.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2376,6 +2376,26 @@
       "first_fault": "AttributeError: types.SimpleNamespace has no attribute STDOUT",
       "owner_off_regression": "PASS",
       "product_source_changed": false
+    },
+    {
+      "source_sha": "6841b481e7cbe2cc1afcc1cbada4e6d04c773c82",
+      "run_id": 46546907444,
+      "job_id": 142299940566,
+      "status": "PASS",
+      "scope": "G06_OWNER_OFF_EXACT_SOURCE_DISPATCH_FIXTURE_AND_EXISTING_CONTRACTS",
+      "focused_tests": 5,
+      "existing_tests": 36,
+      "subtests": 42,
+      "artifacts": [
+        {
+          "id": 15438234997,
+          "digest": "d2418c606e5e9b3c1bb84bb958dbfa6e29f314ad81155ee796af511ba2d54a40",
+          "zip_verified": true
+        }
+      ],
+      "bootstrap_sha256": "110ce98d63e4a8d35f74b742a843b60e53c15cd76a6f0ae94061282cfd0b8c3e",
+      "session_sha256": "816f89c51fb5b40866c8c2bc34b23d3468ba03cc896b3d21fbe8763d5c3c2456",
+      "actual_owner": "NOT_RUN"
     }
   ],
   "historical_config_diff": {
@@ -2788,6 +2808,14 @@
       "cleanup": "PASS",
       "remaining": 0,
       "qa": "NOT_RUN"
+    },
+    "repair_candidate": {
+      "functional_pin": "6841b481e7cbe2cc1afcc1cbada4e6d04c773c82",
+      "bootstrap_sha256": "110ce98d63e4a8d35f74b742a843b60e53c15cd76a6f0ae94061282cfd0b8c3e",
+      "scope": "OWNER_OFF_DISPATCH_AND_PROMPT_ONLY",
+      "ci_run": 46546907444,
+      "status": "FOCUSED_PASS_WRAPPER_PENDING",
+      "original_release_pin": "46face8766d32bbdb25edde067cc7fded7b5a790"
     }
   }
 }

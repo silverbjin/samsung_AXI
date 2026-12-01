@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """One upload per G06 attempt. No private weights or broad directory collection."""
-import argparse,datetime,hashlib,json,os,re,signal,subprocess,sys,tarfile,time,zipfile
+import argparse,codecs,datetime,hashlib,json,os,re,signal,subprocess,sys,tarfile,time,zipfile
 from pathlib import Path
-PIN="46face8766d32bbdb25edde067cc7fded7b5a790"
-BOOT_SHA="23ed3bb6adf3d99d1136f63f550aabdb8e04d7a000192b3715f9f0ab77427fa3"
+PIN="6841b481e7cbe2cc1afcc1cbada4e6d04c773c82"
+ORIGINAL_PIN="46face8766d32bbdb25edde067cc7fded7b5a790"
+BOOT_SHA="110ce98d63e4a8d35f74b742a843b60e53c15cd76a6f0ae94061282cfd0b8c3e"
 ORIGINAL_RUN="20261201T000400Z-678"
 ORIGINAL_TAR="70472cece4967de30e88382e8defb4492eee526e7b120e5fd1a9ef06bd0dcfb5"
 MAP_HASHES={"localization.yaml":"d9971701f0a4039e794ad20584f9914a18ff3d800dea4f4efec4360fe08cfa80","localization.pgm":"67b40b1cbdb2eba004c8374676bb3f9cfb255d88b9be3809cd5c5f2cb8f7fc21"}
@@ -12,9 +13,9 @@ def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def save(p,d):
     p.write_text(json.dumps(d,indent=2,ensure_ascii=False,allow_nan=False)+"\n")
-def paths(home,run):
+def paths(home,run,pin=PIN):
     b=home/".local/state/smartdish-e-bootstrap"/run
-    e=home/".local/state/smartdish-e-product"/PIN/"runs"/run
+    e=home/".local/state/smartdish-e-product"/pin/"runs"/run
     return {"bootstrap/bootstrap.tar.gz":Path(str(b)+".tar.gz"),"bootstrap/bootstrap.tar.gz.sha256":Path(str(b)+".tar.gz.sha256"),
         "owner/a04-live.tar.gz":e/"a04-live.tar.gz","owner/a04-live.tar.gz.sha256":e/"a04-live.tar.gz.sha256",
         "owner/qa.tar.gz":e/"qa.tar.gz","owner/qa.tar.gz.sha256":e/"qa.tar.gz.sha256","owner/qa_console.log":e/"qa_console.log"}
@@ -33,7 +34,7 @@ def seal(dest,files,run,mode,rc):
                 value=bool(words and words[0]==included[n]["sha256"])
             pairs[n]=value
     manifest=dict(schema=1,scope="DIAGNOSTIC_BUNDLE_NOT_ACCEPTANCE",source_sha=PIN,run_id=run,mode=mode,exit_code=rc,
-        files=included,missing=missing,original_archive_sidecar_match=pairs)
+        files=included,missing=missing,original_archive_sidecar_match=pairs,diagnostic_script_sha256=sha(Path(__file__).resolve()))
     tmp=dest.with_suffix(".zip.tmp")
     with zipfile.ZipFile(tmp,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
         z.writestr("DIAGNOSTIC_MANIFEST.json",json.dumps(manifest,indent=2)+"\n")
@@ -46,7 +47,7 @@ def seal(dest,files,run,mode,rc):
     os.replace(tmp,dest)
     return manifest
 def source_map(home,out):
-    archive=paths(home,ORIGINAL_RUN)["owner/a04-live.tar.gz"]
+    archive=paths(home,ORIGINAL_RUN,ORIGINAL_PIN)["owner/a04-live.tar.gz"]
     if sha(archive)!=ORIGINAL_TAR:raise RuntimeError("ORIGINAL_TAR_SHA")
     with tarfile.open(archive,"r:gz") as t:
         for name,h in MAP_HASHES.items():
@@ -128,6 +129,16 @@ def probe(out):
         for sig,h in old.items():signal.signal(sig,h)
         save(out/"probe_result.json",dict(result=result,error=error,samples=samples,maps=maps,latest=latest,child_exit=[c.returncode for c in children],elapsed_s=time.monotonic()-start,motion_authorization="NONE",scope="MAP_ONLY_NOT_PRODUCT_ACCEPTANCE"))
     return 0 if result=="MAP_ONLY_LOCALIZATION_SERVICE_PASS" else 3
+def relay_output(stream,log,display):
+    # Pipe reads must not wait for a newline: an interactive child may wait
+    # for /dev/tty input immediately after printing a partial prompt.
+    decoder=codecs.getincrementaldecoder("utf-8")(errors="replace")
+    while True:
+        chunk=os.read(stream.fileno(),4096)
+        text=decoder.decode(chunk,final=not chunk)
+        if text:
+            log.write(text);log.flush();display.write(text);display.flush()
+        if not chunk:break
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("mode",choices=("localization-probe","off-test","integration-test","run","internal-probe"))
@@ -168,8 +179,8 @@ def main():
                 subprocess.run(["curl","-fsSLo",str(boot),RAW+PIN+"/scripts/smartdish_e_product_owner_bootstrap.sh"],check=True)
                 if sha(boot)!=BOOT_SHA:raise RuntimeError("BOOTSTRAP_SHA")
                 cmd=["bash",str(boot),"--"+a.mode]
-            child=subprocess.Popen(cmd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,errors="replace",bufsize=1)
-            for line in child.stdout:log.write(line);log.flush();print(line,end="",flush=True)
+            child=subprocess.Popen(cmd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0)
+            with child.stdout:relay_output(child.stdout,log,sys.stdout)
             rc=child.wait()
             if rc<0:rc=128-rc
             if interrupted and rc==0:rc=128+interrupted[0]
