@@ -20,7 +20,7 @@ def run(source,owner,ci_fixture,ai_off,out):
     env={} if ai_off else {"SMARTDISH_E_C_SITE_PACKAGES":str(out)}
     if not ai_off and (owner is not None or ci_fixture is not None):(out/"owner_c_loaded.json").write_text("{}")
     scope=dict(owner=owner,ci_fixture=ci_fixture,ai_off=ai_off,out=out,os=SimpleNamespace(environ=env),Path=Path,
-       require=require,phase=phases.append,subprocess=SimpleNamespace(Popen=popen),sys=sys,__file__=str(ROOT/"scripts/smartdish_e_product_session.py"),
+       require=require,phase=phases.append,subprocess=SimpleNamespace(Popen=popen,STDOUT=-2),sys=sys,__file__=str(ROOT/"scripts/smartdish_e_product_session.py"),
        time=SimpleNamespace(monotonic=lambda:1.),json=__import__("json"),e={"source_sha":"a"*40,"run_id":"fixture"},
        fixture=ci_fixture is not None or bool(owner and owner.get("fixture")),valid_model=lambda x:True,spin=lambda:None)
     try:exec(extract(source),scope)

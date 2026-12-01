@@ -12,7 +12,7 @@
   "ARCH_G05": "PASS_RELEASE_CANDIDATE_READY_FOR_OWNER_L3",
   "ARCH_G06": "G06_01_OWNER_OFF_DISPATCH_RED_FIX_CANDIDATE",
   "release": "G05_TEST_CANDIDATE_FROZEN_MAIN_HOLD",
-  "next": "Verify focused actual production dispatch red-green (Owner OFF without C env, CI OFF/double, Owner private/fixture and CI synthetic ON unchanged) and existing contracts. Then new immutable functional pin and single diagnostic wrapper with matching bootstrap SHA, prompt visibility proof. Original G05 release and original REDs preserved; no Owner rerun until new candidate focused gate green.",
+  "next": "Recheck corrected test fixture; source dispatch and prompts unchanged. New functional PIN only after successful focused CI.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2366,6 +2366,16 @@
       "tests": 4,
       "script_sha256": "ba67d72be9e710c86ce5c99bdecd863be4502dadd953c1412291ebd5aadceb9d",
       "probe_function_unchanged": true
+    },
+    {
+      "source_sha": "e9d6aab7a8b6753c2ccadfd47ef3dbd9fef40d2e",
+      "run_id": 46546804622,
+      "job_id": 142299579701,
+      "status": "FAIL",
+      "scope": "FOCUSED_TEST_FIXTURE_ERROR_ON_STDOUT_ATTRIBUTE",
+      "first_fault": "AttributeError: types.SimpleNamespace has no attribute STDOUT",
+      "owner_off_regression": "PASS",
+      "product_source_changed": false
     }
   ],
   "historical_config_diff": {

@@ -1,0 +1,1 @@
+원본 Run46546804622 focused Job142299579701: 5 tests, ON mock subprocess STDOUT attribute missing; Owner OFF and original KeyError reproduction PASS. Fixture only fix adds STDOUT=-2, no product changes. Original RED preserved; pending recheck.
