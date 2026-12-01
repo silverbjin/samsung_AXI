@@ -1,3 +1,2 @@
-"""Pure derived classification for archived motion-gate evidence only."""
 def classify(graph_ok, scan_age_s, odom_age_s, scan_limit_s, odom_limit_s):
-    raise NotImplementedError("PERF06_READ_ONLY_CLASSIFIER_PENDING")
+    return {"graph_failed": not graph_ok, "scan_stale": scan_age_s > scan_limit_s, "odom_stale": odom_age_s > odom_limit_s}

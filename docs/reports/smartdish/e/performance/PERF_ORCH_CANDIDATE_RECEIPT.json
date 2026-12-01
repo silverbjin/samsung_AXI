@@ -1,0 +1,8 @@
+{
+  "controller_run": 46602028789,
+  "source_sha": "d860f755a540c4c205165f686473b8043d2a7f2c",
+  "code_sha256": "34cb6ad1fa0b779d36406ea3c525ebe4b0580a4e663c105384a44d0e33a5c679",
+  "scope": "READ_ONLY_ACTUAL_RED_DIAGNOSTIC_CANDIDATE",
+  "motion_authorization": "NONE",
+  "owner_acceptance": "HOLD"
+}
