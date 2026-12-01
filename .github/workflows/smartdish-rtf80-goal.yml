@@ -1,0 +1,64 @@
+name: SmartDish RTF80 goal qualification
+on:
+  push:
+    branches: [feat/smartdish-perf-orchestrator]
+    paths: ['docs/reports/smartdish/e/performance/RTF80_TASK_REQUEST.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-rtf80-goal
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 96cb1b550cd217466b1fe780bdd30291eaceab06
+          path: product
+          persist-credentials: false
+      - name: Admit exact goal and test native metric gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          q=json.loads(Path("docs/reports/smartdish/e/performance/RTF80_TASK_REQUEST.json").read_text())
+          g=json.loads(Path("product/docs/reports/smartdish/e/performance/RTF80_GOAL.json").read_text())
+          assert os.environ["GITHUB_REPOSITORY"]=="silverbjin/samsung_AXI" and os.environ["GITHUB_REF"]=="refs/heads/feat/smartdish-perf-orchestrator" and os.environ["GITHUB_RUN_ATTEMPT"]=="1"
+          assert subprocess.check_output(["git","-C","product","rev-parse","HEAD"],text=True).strip()==q["product_pin"]
+          assert g["id"]==q["goal"]=="OWNER_OFF_RTF80" and g["target_native_rtf"]==q["target"]==.8 and g["status"]=="ACTIVE" and g["ai_on"]=="HOLD_UNTIL_GOAL_PASS"
+          assert q["motion_authorization"]==g["motion_authorization"]=="NONE"
+          PY
+          cd product
+          python -m py_compile scripts/smartdish_e_rtf80_gate.py scripts/smartdish_e_perf_probe.py scripts/smartdish_e_arch_session_shadow.py scripts/smartdish_g06_compact.py scripts/smartdish_e_arch_owner_review.py
+          bash -n scripts/smartdish_e_product_owner_once.sh
+          python tests/test_smartdish_e_rtf80_gate.py -v
+          python tests/test_smartdish_e_perf_probe.py -v
+          python tests/test_smartdish_g06_compact.py -v
+      - name: Seal stage only, never goal success
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p proof
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads(Path("docs/reports/smartdish/e/performance/RTF80_TASK_REQUEST.json").read_text())
+          r=dict(request=q,controller_run=int(os.environ["GITHUB_RUN_ID"]),result="RTF01_L0_PASS_ACTUAL_FIXTURE_REQUIRED" if os.environ["JOB_STATUS"]=="success" else "RTF01_REPAIR_REQUIRED",goal_status="ACTIVE",goal_pass=False,ai_on="HOLD",motion_authorization="NONE",owner_acceptance="HOLD")
+          Path("proof/result.json").write_text(json.dumps(r,indent=2)+"\n")
+          print(json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtf80-rtf01-${{ github.run_id }}
+          path: proof/
