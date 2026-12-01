@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "scope": "AUTO05_06_BOOTSTRAP",
+  "run_id": 46598530813,
+  "source_sha": "eef14ddc7f058710b84b76f21cf70b96edd7eaff",
+  "wait_seconds": 6600,
+  "owner_acceptance": "HOLD",
+  "motion_authorization": "NONE"
+}

@@ -1,0 +1,59 @@
+name: SmartDish PERF orchestrator bounded bridge
+on:
+  push:
+    branches: [feat/smartdish-perf-orchestrator]
+    paths:
+      - 'docs/reports/smartdish/e/performance/PERF_ORCHESTRATOR_REQUEST.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-perf-orchestrator-bootstrap
+  cancel-in-progress: false
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m py_compile scripts/smartdish_perf_orchestrator.py
+          python tests/test_smartdish_perf_orchestrator.py -v
+      - name: Actual historical RED receipt, no product rerun
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/smartdish_perf_orchestrator.py --run 46596576245 --source 5e7e8f1b409081d14fce329791bc5bc20bc13bfd --out historical
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("historical/decision.json").read_text())
+          assert r["route"]=="DIAGNOSE_READ_ONLY" and r["first_failed_job"]=="perf06-pair / actual-off"
+          assert r["terminal_artifact"]["digest"]=="sha256:2b3398f9ea0551e41db4c8a4367c1cbc5eb125a5b12da37943089a9a916d3e6a"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-orchestrator-contract-${{ github.run_id }}
+          path: historical/
+  bridge:
+    needs: contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Wait for the existing exact PERF06 run; no cancel or rerun
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python scripts/smartdish_perf_orchestrator.py --run 46598530813 --source eef14ddc7f058710b84b76f21cf70b96edd7eaff --seconds 6600 --out terminal
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-orchestrator-terminal-${{ github.run_id }}
+          path: terminal/
