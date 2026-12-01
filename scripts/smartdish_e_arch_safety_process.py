@@ -55,7 +55,7 @@ def main():
     if receipt is not None:(a.safety_out/"owner_admission.json").write_text(json.dumps(receipt,indent=2)+"\n")
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     node=rclpy.create_node("smartdish_e_arch_safety_shadow")
-    observer=LiveSafetyInputs(node,geom,sources,source,run,contact_projection=projection)
+    observer=LiveSafetyInputs(node,geom,sources,source,run,contact_projection=projection,retry_original_pairs=projection is not None)
     inbox=IdentityInbox(source,run,observer.bind,observer.close_goal)
     pre=None
     if a.preaccept_shadow:

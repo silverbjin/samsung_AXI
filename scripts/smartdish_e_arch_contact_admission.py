@@ -7,7 +7,7 @@ LIBRARY="libsmartdish_perf_projection.so"
 FILES=("tests/perf_native_projection/projection.cpp","tests/perf_native_projection/CMakeLists.txt",
        "scripts/smartdish_e_arch_contact_projection.py","scripts/smartdish_e_arch_contact_admission.py",
        "scripts/smartdish_e_arch_safety_inputs.py","scripts/smartdish_e_arch_safety_process.py",
-       "scripts/smartdish_e_arch_session_shadow.py")
+       "scripts/smartdish_e_arch_session_shadow.py","scripts/smartdish_e_arch_registration_shadow.py")
 FORBIDDEN=("WSL_DISTRO_NAME","SMARTDISH_E_ARCH_OWNER_OBSERVATION","SMARTDISH_E_ARCH_PREACCEPT_L2",
            "SMARTDISH_E_ARCH_PREACCEPT_CHILD_FIXTURE","SMARTDISH_E_ARCH_PROCESS_FIXTURE",
            "SMARTDISH_E_ARCH_NEGATIVE_L2","SMARTDISH_E_ARCH_PHYSICAL_NEGATIVE","SMARTDISH_E_ARCH_PRESEND_CM_NEGATIVE")
@@ -28,7 +28,7 @@ def requested(env):
 def expected(root,source,run,repo):
     root=Path(root);repo=Path(repo);lib=root/"contact_projection"/LIBRARY
     need(lib.parent.resolve()==root.resolve()/"contact_projection" and 0<lib.stat().st_size<=20_000_000,"ARCH_CONTACT_PROJECTION_FILE_SCOPE")
-    return dict(scope=SCOPE,abi=ABI,source_sha=source,run_id=run,library_sha256=sha(lib),
+    return dict(scope=SCOPE,abi=ABI,source_sha=source,run_id=run,library_sha256=sha(lib),registration_retry="BOUNDED_ORIGINAL_V1",
                 source_files={p:sha(repo/p) for p in FILES},
                 packages_sha256=sha(root/"ci_fixture_packages.tsv"),motion_authorization="NONE")
 def verify(root,source,run,repo):

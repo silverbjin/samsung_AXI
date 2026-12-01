@@ -118,7 +118,7 @@ def audit(root,source,run,bqa,*,owner_mode=None):
                 else:
                     if nominal_window is None:
                         ev=accepted_rows[ident["goal_uuid"]]
-                        nominal_window=RegistrationWindow(ident)
+                        nominal_window=RegistrationWindow(ident,retry_original_pairs=bool(cfg.get("contact_projection",{}).get("registration_retry")=="BOUNDED_ORIGINAL_V1"))
                         nominal_seed=seed_idle_transition(nominal_window,ev["event"],ev["received_ns"],stop_by_seq.get(ev["event"]["seq"]-1),prior_row)
                     need(row["nominal_registration_handoff"]==nominal_seed,"ARCH_NOMINAL_HANDOFF_ORIGINAL_JOIN")
                     need(nominal_window.observe(ident,row["pose_tf"],now)==row["registration_candidate"],"ARCH_NOMINAL_REGISTRATION_RECOMPUTE")
