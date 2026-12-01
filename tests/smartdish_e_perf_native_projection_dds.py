@@ -29,7 +29,8 @@ def receiver(cfg,out,library,mode):
     callback_ns=collections.Counter();first_fault=None;errors=[];stop=False
     warmed=set();measuring=False;active_topics={"/clock","/smartdish/a04/contact/c000","/smartdish/a04/contact/c025"}
     warm_file=out/"warm_seen.json";begin_file=out/"measure_begin";ack_file=out/"measure_ack"
-    native=Native(library) if mode=="native_contact" else None
+    from smartdish_e_arch_contact_projection import Projection,sha
+    native=Projection(library,sha(library)) if mode=="native_contact" else None
     def sig(*_):
         nonlocal stop
         stop=True
@@ -51,7 +52,9 @@ def receiver(cfg,out,library,mode):
                 value=(st.sec,st.nanosec,tuple((str(c.collision1.name),str(c.collision2.name)) for c in m.contacts))
                 state.on_contact(m,t,sources[t],at)
             else:
-                value=native(1,m);apply(state,t,at,value,sources)
+                msg=native.decode(m);st=msg.header.stamp
+                value=(st.sec,st.nanosec,tuple((c.collision1.name,c.collision2.name) for c in msg.contacts))
+                state.on_contact(msg,t,sources[t],at)
             seen[t].append(value)
             if first_fault is None and state.contact_fault is not None:
                 first_fault=dict(topic=t,value=value,reason=state.contact_fault)

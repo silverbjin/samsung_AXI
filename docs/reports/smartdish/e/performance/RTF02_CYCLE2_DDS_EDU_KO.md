@@ -1,0 +1,2 @@
+# RTF02 Cycle 2 — actual DDS production adapter fixture
+Use the existing isolated 28-topic DDS ABBA fixture with actual production Projection.decode adapter rather than lower-level benchmark wrapper, latest Owner RED original. Preserve original state and first-fault parity, exact per-topic received values, no motion. Reuse actual WSL2 and isolated domain225. Also qualify exact separate Owner admission and legacy CI scope L0. No default activation or product PASS.
