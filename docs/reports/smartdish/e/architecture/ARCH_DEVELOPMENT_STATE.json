@@ -12,7 +12,7 @@
   "ARCH_G05": "PASS_RELEASE_CANDIDATE_READY_FOR_OWNER_L3",
   "ARCH_G06": "G06_01_OWNER_OFF_INTERRUPTED_LOCALIZATION_SERVICE_RED_DIAGNOSTIC_REQUESTED",
   "release": "G05_TEST_CANDIDATE_FROZEN_MAIN_HOLD",
-  "next": "Run targeted actual Owner map_server + lifecycle_manager only with original map and isolated local DDS domain; one ZIP diagnostic. No product mission retry before evidence. Existing release PIN unchanged; single wrapper future actual OFF/ON attempts. CI bundle focused tests pending.",
+  "next": "Single diagnostic bundle 3 L0 tests passed. Additional early failure case and actual ROS2 map-only CI fixture requested. Owner focused probe after verification; original OFF interrupted HOLD. No actual product rerun or PIN change.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2320,6 +2320,12 @@
           "verified": true
         }
       ]
+    },
+    {
+      "source_sha": "c462f6b69574ddc8824b456a27222e223644e69c",
+      "run_id": 46543720398,
+      "status": "PASS",
+      "scope": "G06_DIAGNOSTIC_BUNDLE_3_L0_CASES"
     }
   ],
   "historical_config_diff": {

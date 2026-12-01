@@ -62,6 +62,7 @@ def probe(out):
     from lifecycle_msgs.srv import GetState
     from std_srvs.srv import Trigger
     from nav_msgs.msg import OccupancyGrid
+    from rosgraph_msgs.msg import Clock
     from ament_index_python.packages import get_package_prefix
     from rclpy.utilities import get_rmw_implementation_identifier
     rclpy.init();node=rclpy.create_node("smartdish_g06_localization_probe")
@@ -78,17 +79,20 @@ def probe(out):
         until=time.monotonic()+2
         while time.monotonic()<until:rclpy.spin_once(node,timeout_sec=.1)
         if any(n!="smartdish_g06_localization_probe" for n,_ in node.get_node_names_and_namespaces()):raise RuntimeError("PROBE_DOMAIN_BUSY")
-        save(out/"runtime.json",dict(rmw=get_rmw_implementation_identifier(),domain=os.environ.get("ROS_DOMAIN_ID"),
+        save(out/"runtime.json",dict(rmw=get_rmw_implementation_identifier(),domain=os.environ.get("ROS_DOMAIN_ID"),clock="SYNTHETIC_ISOLATED_NO_GAZEBO",
             env={k:os.environ.get(k) for k in ("RMW_IMPLEMENTATION","ROS_AUTOMATIC_DISCOVERY_RANGE","ROS_LOCALHOST_ONLY","ROS_STATIC_PEERS","CYCLONEDDS_URI","FASTDDS_DEFAULT_PROFILES_FILE","FASTRTPS_DEFAULT_PROFILES_FILE","RMW_FASTRTPS_USE_QOS_FROM_XML")},
             kernel=os.uname().release,scope="MAP_SERVER_ONLY_NOT_GAZEBO"))
         qos=QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)
         sub=node.create_subscription(OccupancyGrid,"/map",lambda m:maps.append(dict(t=time.monotonic()-start,width=m.info.width,height=m.info.height,resolution=m.info.resolution)),qos)
+        clock=node.create_publisher(Clock,"/clock",10)
+        def tick_clock():
+            ns=1_000_000_000+int((time.monotonic()-start)*1e9);msg=Clock();msg.clock.sec=ns//1_000_000_000;msg.clock.nanosec=ns%1_000_000_000;clock.publish(msg)
         clients={"map_state":node.create_client(GetState,"/map_server/get_state"),"manager_active":node.create_client(Trigger,"/lifecycle_manager_localization/is_active")}
         spawn("nav2_map_server","map_server",["--ros-args","-r","__node:=map_server","-p","use_sim_time:=true","-p","yaml_filename:="+str(out/"localization.yaml")],"map_server")
         spawn("nav2_lifecycle_manager","lifecycle_manager",["--ros-args","-r","__node:=lifecycle_manager_localization","-p","use_sim_time:=true","-p","autostart:=true","-p","node_names:=[map_server]"],"manager")
         deadline=time.monotonic()+35;next_poll=0
         while time.monotonic()<deadline and not interrupted:
-            rclpy.spin_once(node,timeout_sec=.1);now=time.monotonic()
+            tick_clock();rclpy.spin_once(node,timeout_sec=.1);now=time.monotonic()
             if any(c.poll() is not None for c in children):raise RuntimeError("PROBE_CHILD_EXIT")
             for k,(f,at) in list(pending.items()):
                 if f.done():
@@ -116,7 +120,9 @@ def probe(out):
         for c in children:
             try:c.wait(timeout=5)
             except subprocess.TimeoutExpired:
-                os.killpg(c.pid,signal.SIGKILL);c.wait()
+                try:os.killpg(c.pid,signal.SIGKILL)
+                except ProcessLookupError:pass
+                c.wait()
         for f in logs:f.close()
         node.destroy_node();rclpy.shutdown()
         for sig,h in old.items():signal.signal(sig,h)
@@ -147,11 +153,12 @@ def main():
                 raise RuntimeError("ACTUAL_WSL2_TTY_REQUIRED")
             env=os.environ.copy()
             if a.mode=="localization-probe":
+                for n in ("runtime.json","probe_result.json","map_server.log","manager.log","map_input.json"):
+                    files["probe/"+n]=work/n
                 source_map(home,work)
+                save(work/"map_input.json",dict(original_run=ORIGINAL_RUN,original_archive_sha256=ORIGINAL_TAR,map_sha256=MAP_HASHES))
                 # Test only actual map server/manager. No service control of existing product.
                 env.update(ROS_DOMAIN_ID=str(200+os.getpid()%20),ROS_AUTOMATIC_DISCOVERY_RANGE="LOCALHOST")
-                for n in ("runtime.json","probe_result.json","map_server.log","manager.log"):
-                    files["probe/"+n]=work/n
                 cmd=["bash","-c",'source /opt/ros/jazzy/setup.bash && exec /usr/bin/python3 "$1" internal-probe --out "$2"',"probe",str(Path(__file__).resolve()),str(work)]
             else:
                 files.update(paths(home,run));env.update(SMARTDISH_E_DIAGNOSTIC_RUN_ID=run,SMARTDISH_E_BOOTSTRAP_SHA=PIN,SMARTDISH_E_OWNER_RELEASE_SHA=PIN)
