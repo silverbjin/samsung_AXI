@@ -1,0 +1,7 @@
+# PERF-02 / RQ-03 — Native 성능 계측기 개발 중간 보고서 (주니어 교육용)
+## WHY
+Owner RQ01 실제 15/15, 연결/결과 회수 성공. 성능 기준판의 native RTF/GPU/thread/contact source 측정 공백 해결이 목적. 원격 관리 플랫폼 확대하지 않는다.
+## WHAT / HOW
+실제 target ROS Jazzy environment에서 gz transport13 / msgs10 WorldStatistics/Contacts, rclpy Python bindings 확인. nvidia-smi utilization query 성공 (device-wide single sample 28%, memory util21%, 974MiB; 제품 성능 아님), 원본 RED archive 존재, 제품 프로세스 조회에서 대상 없음. 최초 remote inline command quoting 문제 발생, fixed stdin Python probe로 해결. Native topic statistics와 제한된 contact 구독 4개 이하, constant-memory stamp counters, bounded stats 6000, thread procfs cumulative ticks + PID/TID identity, device GPU, probe wall time. No motion/control/ROS commands, no product settings changed. Existing ResourceProbe proc_stat/subtree 재사용. Native contact subscriber rate != producer counter or DDS completeness. Queue high-water pending. Isolated fixture uses unique Gazebo partition, no robot/no product, static floor and passive ball; only own child process cleanup, no global kill. Separate from product acceptance.
+## TEST / RESULT
+Candidate source, L0 tests (7), actual target fixture pending. No actual product baseline or acceptance. RQ02 existing fixed reviewed SHA workflow reuse; no new generic dispatcher/task. Next CI -> actual isolated fixture -> low-overhead product integration and compare; user consent/TTY/GUI preserved, no whole product re-run without actual admission.

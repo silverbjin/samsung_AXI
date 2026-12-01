@@ -1,0 +1,20 @@
+name: SmartDish PERF native probe L0
+on:
+  push:
+    branches: [feat/smartdish-e-observation-performance]
+    paths:
+      - 'scripts/smartdish_e_perf_probe.py'
+      - 'scripts/smartdish_e_perf_probe_fixture.py'
+      - 'tests/test_smartdish_e_perf_probe.py'
+      - '.github/workflows/smartdish-e-perf-probe.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m py_compile scripts/smartdish_e_perf_probe.py scripts/smartdish_e_perf_probe_fixture.py
+          python3 tests/test_smartdish_e_perf_probe.py -v
+          sha256sum scripts/smartdish_e_perf_probe.py scripts/smartdish_e_perf_probe_fixture.py scripts/smartdish_e_arch_resource_probe.py
