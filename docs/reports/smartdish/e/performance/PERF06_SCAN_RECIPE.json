@@ -45,7 +45,7 @@
     "scripts/smartdish_e_perf_scan_review.py": "b97a463a24dcd361233f2af535ed77ec14e784a7",
     "tests/test_smartdish_e_perf_scan_ingress.py": "ace9d2daaf514325a9261db416ec9cb9a0ec7926",
     "tests/smartdish_e_perf_scan_dds.py": "e54491eafe5361eaad011cbcaee855abc292f173",
-    ".github/workflows/smartdish-perf06-scan-recipe.yml": "8398c0b96db25bbfab3373ae05cf75c385bf4413",
+    ".github/workflows/smartdish-perf06-scan-recipe.yml": "35c0cf0113237cec83af60afd14a040a81dd8359",
     ".github/workflows/smartdish-perf-orchestrator-relay.yml": "51919e1191c3b713ceb6ce375278322bc2270313",
     "scripts/smartdish_e_product_pose_window.py": "3981b8c2e5a300484d64d12854c5b27b9c5864c4",
     "scripts/smartdish_a04_motion.py": "e59793f94d5479ca5ad68707854c3f9c2b7d39c8",

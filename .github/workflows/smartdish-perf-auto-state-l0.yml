@@ -23,8 +23,12 @@ jobs:
           python tests/test_smartdish_e_perf_auto_gate.py -v
           PYTHONPATH=scripts python tests/test_smartdish_e_perf_profile_contract.py -v
           PYTHONPATH=scripts python - <<'PY'
+          import json
+          from pathlib import Path
           from smartdish_e_perf_auto_gate import next_route
           r=next_route(".",{"route":"PROFILE"})
-          assert r["route"]=="NEXT_TASK_HOLD" and r["next_task"]=="PERF05_RUNTIME_MANIFEST"
+          s=json.loads(Path("docs/reports/smartdish/e/performance/PERF_AUTO_STATE.json").read_text())
+          assert r["route"]=="NEXT_TASK_HOLD" and r["next_task"]==s["next_task"]
+          assert s["completed"]["PERF05_PROFILE_CONTRACT"]["result"]=="PASS_L0_CONTRACT_ONLY"
           print("PERF_AUTO_COMPLETED_TASK_NO_REPEAT_PASS")
           PY
