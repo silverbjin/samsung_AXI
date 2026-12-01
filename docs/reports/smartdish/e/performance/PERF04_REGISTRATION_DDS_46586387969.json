@@ -1,0 +1,42 @@
+{
+  "scope": "ACTUAL_DDS_TF2_RETRY_NOT_PRODUCT",
+  "source_sha": "b4c252035fa96f16edf6aeffa88b30ab225ce06a",
+  "run_id": "46586387969",
+  "artifact_id": 15457480610,
+  "zip_sha256": "ae73024689b0f98a61a95cf39a0e4b3bc5bc61a8296c08233dd23022fd43e4d1",
+  "verified_internal_files": 7,
+  "replay_exact": true,
+  "original_receipt_unchanged": true,
+  "expired_rejected": true,
+  "rows": [
+    {
+      "label": "initial",
+      "status": "EXACT_CURRENT",
+      "stamp_ns": 10000000000,
+      "pair_age_s": 0.0005462409999950069
+    },
+    {
+      "label": "prior_pending",
+      "status": "RECENT_ORIGINAL_TF_PENDING",
+      "stamp_ns": 10000000000,
+      "pair_age_s": 0.0015992680000067594
+    },
+    {
+      "label": "late_original",
+      "status": "RECENT_ORIGINAL_TF_PENDING",
+      "reason": "ARCH_REGISTRATION_RECOVERED_ORIGINAL_PAIR",
+      "stamp_ns": 10100000000,
+      "pair_age_s": 0.0015838039999920284,
+      "lag_ns": 100000000
+    },
+    {
+      "label": "expired",
+      "status": "MISSING",
+      "reason": "ARCH_REGISTRATION_ORIGINAL_PAIR_EXPIRED",
+      "stamp_ns": 10100000000,
+      "pair_age_s": 0.5230712540000013,
+      "lag_ns": 200000000
+    }
+  ],
+  "motion_authorization": "NONE"
+}

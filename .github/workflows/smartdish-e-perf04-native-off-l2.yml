@@ -49,12 +49,14 @@ jobs:
           python3 - <<'PY'
           import json
           from pathlib import Path
-          import hashlib
+          import hashlib, subprocess
           r=Path("docs/reports/smartdish/e/performance/")
           request=json.loads((r/"PERF04_NATIVE_L2_RUN_REQUEST.json").read_text())
           assert request["scope"]=="PERF04_NATIVE_CONTACT_CHANGED_RUNTIME_OFF_L2"
           for path,digest in request["functional_sha256"].items():
               assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==digest,path
+          for path,digest in request["functional_git_blob"].items():
+              assert subprocess.check_output(["git","hash-object",path],text=True).strip()==digest,path
           PY
           bash scripts/smartdish_e_ci_synthetic_l2.sh 2>&1 | tee generated/a04_live/console.log
       - name: Archive actual evidence even on RED
