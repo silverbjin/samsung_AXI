@@ -1,0 +1,7 @@
+# G06-PERF-02 — Owner 실측 기준판 교육 보고서
+## WHAT / WHY
+실패한 제품 실행도 재현 가능한 성능 기준판이 된다. 기존 안전 계약을 우회하지 않고 사용자가 1회 실행한 뒤 SentinelX로 원본을 읽고 작은 결과만 회수했다. [정량 기준판](PERFORMANCE_BASELINE_OWNER_20261201_KO.md)과 [실제 계측 기록](PERFORMANCE_BASELINE_OWNER_20261201.json)을 참고한다.
+## HOW / TEST
+두 original tar의 SHA, 신규 bootstrap sidecar, native measurement hash, raw sequence/CDR/logical SHA, goal accepted→terminal 및 exact stop, process/CPU/thread/gpu/queue, actual generated world/Nav2 path normalization and package list 비교. Remote receipt independently read and SHA verified. No upload of full original. RTF native and DDS elapsed ratios agree; they are not the same as instantaneous RTF median. No CI dispatch for documentary-only commit.
+## RESULT / LIMITATIONS
+Native RTF .32624 all/.26110 loaded; repeated NAV_TIMEOUT, no AI loaded. CPU main thread near one full core in Recorder and TF; writer alone is not proven cause. GPU device-wide not saturated in sampled metric; cannot exclude per-engine bottleneck. Queue not full, IO PSI zero median. 5307 c000 1ms-grid gaps even when local queue drops0; no exact producer completeness conclusion, no gate relaxation. Same source configs normalized but different manual timing and probe work; not rigorous A/B. Baseline established as RED; product acceptance unchanged FAIL. Next offline actual CDR benchmark and targeted DDS executor investigation, not another full mission until new hypothesis. No user action now.
