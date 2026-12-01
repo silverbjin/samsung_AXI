@@ -1,7 +1,7 @@
 name: SmartDish PERF watchdog independent trigger
 on:
   workflow_run:
-    workflows: ['SmartDish PERF06 persistent goal continuation']
+    workflows: ['SmartDish PERF06 persistent goal continuation', 'SmartDish PERF watchdog']
     branches: [feat/smartdish-perf-orchestrator]
     types: [completed]
   schedule:

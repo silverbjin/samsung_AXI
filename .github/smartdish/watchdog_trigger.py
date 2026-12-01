@@ -29,7 +29,22 @@ def main():
     if event=="workflow_run":
         with open(os.environ["GITHUB_EVENT_PATH"]) as f:e=json.load(f)["workflow_run"]
         r=api("actions/runs/"+str(e["id"]))
-        assert r["head_sha"]==e["head_sha"] and authentic(r,LOOP) and r["status"]=="completed"
+        assert r["head_sha"]==e["head_sha"] and r["status"]=="completed"
+        if authentic(r,WATCH):
+            # One immutable deployment fixture only; all other watchdog events
+            # are ignored. No product state is modified, no recursive trigger.
+            if r["head_sha"]!="ac1e20746cbb3942a762c86c6c16c4932fbef356" or r["display_title"]!="PERF watchdog fixture-crash 75001" or r["conclusion"]!="failure":
+                print("WATCHDOG_NON_FIXTURE_EVENT_IGNORED");return
+            checkpoint=api("git/matching-refs/heads/ci/perf-watchdog-fixture-checkpoint-75001")
+            assert any(x["ref"]=="refs/heads/ci/perf-watchdog-fixture-checkpoint-75001" and x["object"]["sha"]==r["head_sha"] for x in checkpoint)
+            assert api("git/ref/heads/"+CTRL)["object"]["sha"]==r["head_sha"]
+            key="refs/heads/ci/perf-watchdog-fixture-restart-"+str(r["id"])+"-1"
+            if any(x["ref"]==key for x in api("git/matching-refs/heads/ci/perf-watchdog-fixture-restart-"+str(r["id"])+"-1")):
+                print("DEPLOY_FIXTURE_DUPLICATE_IGNORED");return
+            payload={"ref":CTRL,"inputs":{"kind":"fixture-event","seed":"75001","parent_run":str(r["id"])}}
+            subprocess.run(["gh","api","-X","POST",f"repos/{REPO}/actions/workflows/{WATCH.split('/')[-1]}/dispatches","--input","-"],input=json.dumps(payload),text=True,check=True,timeout=40)
+            print("DEFAULT_BRANCH_FIXTURE_EVENT_DISPATCH_ACCEPTED",r["id"]);return
+        assert authentic(r,LOOP)
     pin=api("git/ref/heads/"+PROD)["object"]["sha"]
     state=json.loads(base64.b64decode(api("contents/"+STATE+"?ref="+pin)["content"]))
     rows=api("actions/workflows/"+LOOP.split("/")[-1]+"/runs?branch=feat%2Fsmartdish-perf-orchestrator&per_page=30")["workflow_runs"]
