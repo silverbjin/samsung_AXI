@@ -2,7 +2,7 @@ name: SmartDish RTF51 evidence recovery
 run-name: RTF51 recovery ${{ inputs.phase || 'repair' }}
 on:
   push:
-    branches: [main, infra/smartdish-level5-rtf51-recovery, infra/smartdish-rtf51-recovery-cycle2, infra/smartdish-rtf51-recovery-cycle3, infra/smartdish-rtf51-recovery-cycle4]
+    branches: [main, infra/smartdish-level5-rtf51-recovery, infra/smartdish-rtf51-recovery-cycle2, infra/smartdish-rtf51-recovery-cycle3, infra/smartdish-rtf51-recovery-cycle4, infra/smartdish-rtf51-recovery-cycle5]
     paths: ['.github/workflows/smartdish-rtf51-recovery.yml','.github/smartdish/rtf51_recovery/**']
   workflow_dispatch:
     inputs:
@@ -52,7 +52,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 0bef3a1da15260ec66731fa7454d6d44f129dc6f
+          ref: cdd49424ba10257b38facdc9bcdadc3e0b2f991c
           path: controller
       - name: Evidence driven repair and immutable commit
         env:
@@ -67,13 +67,13 @@ jobs:
           v.update(repair_run=int(os.environ["GITHUB_RUN_ID"]),trusted_main=os.environ["GITHUB_SHA"])
           p=Path("controller")/D/"RTF51_RECOVERY_RECEIPT.json"
           p.write_text(json.dumps(v,indent=2)+"\n")
-          (p.parent/"RTF51_RECOVERY_EDU_KO.md").write_text("# RTF51 actual RED recovery\nAuthenticated original artifact; known permission failure. Previous fixes preserved; paced fixture measurement and per-topic count/CDR diagnostics. Exact measured DDS remains required. Verification pending.\n")
+          (p.parent/"RTF51_RECOVERY_EDU_KO.md").write_text("# RTF51 actual RED recovery\nAuthenticated original artifact; known permission failure. Previous fixes preserved; independent Python raw reference and native raw CDR byte equality, publisher String wire padding proven. Verification pending.\n")
           PY
           cp .github/smartdish/rtf51_recovery/verify_fixture.sh controller/scripts/smartdish_rtf51_verify_fixture.sh
           cp .github/smartdish/rtf51_recovery/manifest_dds_repair.py controller/scripts/smartdish_rtf51_manifest_dds_repair.py
           cd controller
           git add scripts/smartdish_rtf51_verify_fixture.sh scripts/smartdish_rtf51_manifest_dds_repair.py docs/reports/smartdish/e/performance/RTF51_RECOVERY_{RECEIPT.json,EDU_KO.md}
-          git -c user.name=smartdish-ci -c user.email=smartdish-ci@users.noreply.github.com commit -m "fix(ci): repair actual RTF51 fixture paced measurement and diagnostics"
+          git -c user.name=smartdish-ci -c user.email=smartdish-ci@users.noreply.github.com commit -m "fix(ci): repair actual RTF51 raw receive reference contract"
           git push origin HEAD:refs/heads/feat/smartdish-rtf51-recovery-controller
           sha=$(git rev-parse HEAD)
           cd ..
@@ -126,7 +126,7 @@ jobs:
           from recovery import *
           lines=Path("proof/dds.log").read_text().splitlines()
           rows=[json.loads(x) for x in lines if x.startswith('{"result": "RTF51_ACTUAL_DDS_PASS"')]
-          need(len(rows)==1 and rows[0]["topics"]==51 and rows[0]["rows"]==153 and rows[0]["motion_authorization"]=="NONE","DDS_RECEIPT")
+          need(len(rows)==1 and rows[0]["topics"]==51 and rows[0]["rows"]==153 and rows[0]["motion_authorization"]=="NONE" and rows[0]["raw_reference_exact"] is True and rows[0]["publisher_transport_verified"] is True,"DDS_RECEIPT")
           v=rows[0];v.update(repair_sha=os.environ["PIN"],product_sha=PROD,run_id=int(os.environ["GITHUB_RUN_ID"]),goal_pass=False)
           Path("proof/result.json").write_text(json.dumps(v,indent=2)+"\n")
           PY
