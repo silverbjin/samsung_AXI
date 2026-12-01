@@ -1,0 +1,15 @@
+#!/bin/bash
+set -Eeuo pipefail
+# Only CI isolated fixture; never modify Owner environment.
+apt-get update -qq
+apt-get install -y -qq ros-jazzy-ros-gz-interfaces libssl-dev build-essential cmake
+source /opt/ros/jazzy/setup.bash
+cmake -S /src/tests/rtf80_native_spool -B /tmp/build -DCMAKE_BUILD_TYPE=Release
+cmake --build /tmp/build -j2
+chmod -R a+rX /tmp/build
+dir=$(mktemp -d /tmp/rtf51-ros.XXXXXXXX)
+trap 'rm -rf -- "$dir"' EXIT
+chown nobody:nogroup "$dir"
+chmod 700 "$dir"
+export HOME="$dir" ROS_LOG_DIR="$dir/log"
+su -m -s /bin/bash nobody -c 'test "$(id -u)" != 0; test -w "$HOME"; mkdir -m 700 "$ROS_LOG_DIR"; test -w "$ROS_LOG_DIR"; source /opt/ros/jazzy/setup.bash; ROS_DOMAIN_ID=227 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST /usr/bin/python3 /src/tests/smartdish_e_rtf80_manifest_dds.py /tmp/build/rtf80_native_spool'
