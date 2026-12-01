@@ -190,6 +190,16 @@ unset SMARTDISH_E_ARCH_CONTACT_NATIVE
 if [[ "$MODE" == --off-test ]]; then
   export SMARTDISH_E_PERF_NATIVE=1 SMARTDISH_E_RTF80_MEASURE=1
 fi
+# Experimental opt-in, not enabled by default until isolated and integration qualification.
+if [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT:-0}" == 1 ]]; then
+  [[ "$MODE" == --off-test ]] || { echo RTF80_NATIVE_OFF_ONLY;exit 2; }
+  mkdir "$ROOT/contact_projection"
+  cmake -S tests/perf_native_projection -B "$STATE/rtf80_projection" -DCMAKE_BUILD_TYPE=Release > "$ROOT/contact_projection/build.log" 2>&1
+  cmake --build "$STATE/rtf80_projection" -j2 >> "$ROOT/contact_projection/build.log" 2>&1
+  cp "$STATE/rtf80_projection/libsmartdish_perf_projection.so" "$ROOT/contact_projection/libsmartdish_perf_projection.so"
+elif [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT:-0}" != 0 ]]; then
+  echo RTF80_NATIVE_FLAG_INVALID;exit 2
+fi
 STARTED=1
 /usr/bin/python3 -u scripts/smartdish_e_product_supervisor.py --owner \
   --phase "$ROOT/session/startup_phase.json" --report "$ROOT/supervisor.json" -- \

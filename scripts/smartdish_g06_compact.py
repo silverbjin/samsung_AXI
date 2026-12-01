@@ -69,7 +69,7 @@ def inspect_tar(path,pin,run,mode,rc,add,work,*,kind="owner"):
                 with raw.open("xb") as dest:
                     while b:=f.read(1<<20):h.update(b);dest.write(b)
             else:
-                retain=(kind=="owner" and PurePosixPath(key).name in KEEP or key=="SHA256SUMS" or kind=="bootstrap" and key=="status.txt" or kind=="qa" and key=="owner_review.json") and m.size<=MAX_SELECTED
+                retain=(kind=="owner" and PurePosixPath(key).name in KEEP or key=="SHA256SUMS" or kind=="bootstrap" and key=="status.txt" or kind=="qa" and key in ("owner_review.json","rtf80_review.json")) and m.size<=MAX_SELECTED
                 while b:=f.read(1<<20):
                     h.update(b)
                     if retain:buf.extend(b)

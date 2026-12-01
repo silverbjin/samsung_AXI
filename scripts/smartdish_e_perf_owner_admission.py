@@ -25,5 +25,12 @@ def review_owner(root,source,run,mode):
     need(r["thread_joined"] is True and r["error"] is None and r["unique"]>=3 and r["received"]==r["unique"]+r["invalid"]+r["duplicates"],"OWNER_PERF_SCAN_RECEIPT")
     profile=verify_profile(e,source,run,mode=="off")
     start=verify(root,source,run,owner=True)
-    need(not (root/"contact_projection/manifest.json").exists(),"OWNER_PERF_NATIVE_FORBIDDEN")
-    return dict(result="OWNER_PERF_INPUT_RECEIPTS_PASS_REVIEW_REQUIRED",source_sha=source,run_id=run,mode=mode,scan=r,startup=start,profile=profile,contact_projection="ORIGINAL_OWNER_FULL_CONTACT",motion_authorization="NONE",owner_acceptance="REVIEW_REQUIRED")
+    projection="ORIGINAL_OWNER_FULL_CONTACT"
+    if (root/"contact_projection/manifest.json").exists():
+        need(mode=="off","OWNER_PERF_NATIVE_FORBIDDEN")
+        from smartdish_e_arch_contact_admission import verify_receipt
+        cfg=json.loads((p/"architecture_shadow/safety_config.json").read_text())
+        pr=verify_receipt(root,source,run,Path(__file__).resolve().parents[1],cfg)
+        need(pr is not None,"RTF80_NATIVE_OWNER_RECEIPT")
+        projection="OWNER_RTF80_NATIVE_CONTACT_REVIEWED"
+    return dict(result="OWNER_PERF_INPUT_RECEIPTS_PASS_REVIEW_REQUIRED",source_sha=source,run_id=run,mode=mode,scan=r,startup=start,profile=profile,contact_projection=projection,motion_authorization="NONE",owner_acceptance="REVIEW_REQUIRED")

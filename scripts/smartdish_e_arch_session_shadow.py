@@ -58,13 +58,18 @@ class SessionShadow:
     def start(self):
         self.started_ns=time.monotonic_ns()
         try:
-            from smartdish_e_arch_contact_admission import requested,admit,verify
+            from smartdish_e_arch_contact_admission import requested,admit,verify,seal_owner
             native=None
             if requested(os.environ):
-                if not self.safety or self.owner_observation is not None or self.preaccept or self.negative_case is not None or not self.nominal_transition:
+                if not self.safety or self.preaccept or self.negative_case is not None or not self.nominal_transition:
                     raise ValueError("ARCH_CONTACT_PROJECTION_SESSION_SCOPE")
-                admit(self.root.parent.parent,self.source,self.run)
-                native=verify(self.root.parent.parent,self.source,self.run,Path(__file__).resolve().parents[1])
+                owner_native=self.owner_observation is not None
+                root=self.root.parent.parent;repo=Path(__file__).resolve().parents[1]
+                if owner_native:
+                    if self.ai_enabled or self.owner_observation["mode"]!="off":raise ValueError("RTF80_NATIVE_OWNER_MODE")
+                    seal_owner(root,self.source,self.run,repo)
+                else:admit(root,self.source,self.run)
+                native=verify(root,self.source,self.run,repo,owner=owner_native)
             self.root.mkdir(parents=True,exist_ok=False)
             config=self.root/"manifest.json"
             config.write_text(json.dumps(manifest(self.sources,self.ai_enabled),indent=2)+"\n")

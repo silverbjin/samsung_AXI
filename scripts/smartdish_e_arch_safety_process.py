@@ -41,11 +41,11 @@ def main():
     from smartdish_e_arch_contact_admission import requested,admit,verify,LIBRARY
     projection=None
     if requested(os.environ) or "contact_projection" in c:
-        if owner or a.preaccept_shadow or not a.nominal_transition_shadow or not requested(os.environ):
+        if a.preaccept_shadow or not a.nominal_transition_shadow or not requested(os.environ):
             raise ValueError("ARCH_CONTACT_PROJECTION_CHILD_SCOPE")
         root=a.config.resolve().parent.parent.parent
-        admit(root,source,run)
-        manifest=verify(root,source,run,Path(__file__).resolve().parents[1])
+        admit(root,source,run,owner=owner)
+        manifest=verify(root,source,run,Path(__file__).resolve().parents[1],owner=owner)
         if c.get("contact_projection")!=manifest:raise ValueError("ARCH_CONTACT_PROJECTION_CONFIG")
         from smartdish_e_arch_contact_projection import Projection
         projection=Projection(root/"contact_projection"/LIBRARY,manifest["library_sha256"])

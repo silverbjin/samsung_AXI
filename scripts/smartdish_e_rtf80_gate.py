@@ -40,7 +40,8 @@ def measure(probe,spans,source,run):
 def review_archive(root,source,run):
     root=Path(root);p=root/"session";a=p/"architecture_shadow"
     e=json.loads((p/"evidence.json").read_text())
-    need(e["source_sha"]==source and e["run_id"]==run and e["verdict"]=="PASS" and e["ai_enabled"] is False and e["scope"]=="ACTUAL_E_OWNER_AI_OFF","RTF_OFF_EVIDENCE")
+    from smartdish_e_product_mode import OWNER_OFF_SCOPE,OWNER_OFF_VERDICT
+    need(e["source_sha"]==source and e["run_id"]==run and e["verdict"]==OWNER_OFF_VERDICT and e["first_error"] is None and e["ai_enabled"] is False and e["scope"]==OWNER_OFF_SCOPE,"RTF_OFF_EVIDENCE")
     need(e["perf_runtime_manifest"]["profile_contract"]["profile"]=="ACCEPT","RTF_PROFILE")
     b=(a/"perf_native.json").read_bytes();r=json.loads((a/"perf_native_receipt.json").read_text())
     need(r["source_sha"]==source and r["run_id"]==run and r["measurement_sha256"]==hashlib.sha256(b).hexdigest() and r["child_exit"]==0 and r["forced"] is False and r["error"] is None and r["status"]=="MEASURED_REVIEW_REQUIRED","RTF_RECEIPT")

@@ -59,6 +59,23 @@
         "Probe overhead matched A/B pending",
         "Fixture cannot satisfy product goal"
       ]
+    },
+    "RTF02": {
+      "status": "OWNER_FULL_RED_REPLAY_PASS_RUNTIME_CANDIDATE_PENDING",
+      "replay_source": "96cb1b550cd217466b1fe780bdd30291eaceab06",
+      "archive_sha": "1291dd7987d3d13c070c8f0865e7effd76803f4540b8a8234288776d44fc1f8b",
+      "raw_rows": 407210,
+      "contact_rows": 223875,
+      "selected_rows": 375705,
+      "checkpoints": 376,
+      "negative_cases": 9,
+      "decode_cpu_ms": {
+        "typed": 59469.127565,
+        "native": 6466.015207
+      },
+      "receipt_sha": "42e822b0f3fce81b43d7126b0baf2f1429a6a3957228dc842059b8e4a3df4d24",
+      "job": "job_38fc4ca761b6",
+      "runtime_enabled_by_default": false
     }
   }
 }
