@@ -39,3 +39,6 @@
 
 ## 4. Evidence 전달
 Full sealed raw archive는 Owner 로컬 보존, B strict/최종 인수에 사용. Compact upload는 오류·실행/성능/통계/해시·누락 목록; COMPACT_DIAGNOSTIC_NOT_ACCEPTANCE, original link/hash, 생성 실패 명시. 기본 compact 1개 안내, 필요한 원본만 추가 요청. full archive 원본 변경·삭제 금지. 후처리 단계 별도, runtime RTF 개선으로 계산하지 않는다.
+
+## 2026-12-01 추가 Owner 지침 (기존 일률 금지 조항의 범위 한정 개정)
+[환경별 Timing 및 C++ 정책](SMARTDISH_ENV_TIMING_CPP_POLICY_KO.md) 적용. CI 통과 확인된 대응 범위의 WSL2 wall execution budget 완화 및 성능 지표 진단화, C++ hot path 우선, 공개 issue 근거 조사. 기존 물리/증거/안전 의존 계약은 유지; CI RED/HOLD를 우회하지 않는다. 이번 후보의 수치와 실제 인수는 미검수.

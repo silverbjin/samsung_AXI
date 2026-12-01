@@ -21,3 +21,6 @@ Unknown/unclassified, expired safety heartbeat, identity mismatch -> fail closed
 
 ## v2 검수 범위 (계약 수치 변경 없음)
 위 predicate는 모두 유지하며 세부 근거를 Impact Card로 추적한다. 변경되지 않고 기존 live guard가 그대로 책임지는 predicate는 dependency/config/실행 경계 동일성과 원 증거 범위가 확인될 때 계승할 수 있다. 새 safety path에 판단/권한이 이전되는 predicate는 이전의 실제 증거만으로 신규 path를 승인하지 않는다. 영향별 필요한 독립 최신 입력/물리 negative/정지 인과를 증명하고 별도 승인 받는다. 계승 여부 미확정 또는 required safety loss는 fail-closed/HOLD. 전체 위험 목록을 이유로 동일 가설의 actual mission을 무한 반복하지 않는다. 추가 물리 연구를 제품 요구 미충족 면제에 사용하지 않는다.
+
+## 2026-12-01 추가 Owner 지침 (기존 일률 금지 조항의 범위 한정 개정)
+[환경별 Timing 및 C++ 정책](SMARTDISH_ENV_TIMING_CPP_POLICY_KO.md) 적용. CI 통과 확인된 대응 범위의 WSL2 wall execution budget 완화 및 성능 지표 진단화, C++ hot path 우선, 공개 issue 근거 조사. 기존 물리/증거/안전 의존 계약은 유지; CI RED/HOLD를 우회하지 않는다. 이번 후보의 수치와 실제 인수는 미검수.

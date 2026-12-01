@@ -70,3 +70,6 @@ Owner RED 기록: /clock 수신 기준 전체 .304, TO_TABLE .356, TO_RETURN .25
 
 ## 5. 관리 및 종료
 [프로파일/성능 계약](SMARTDISH_OBSERVATION_PERFORMANCE_CONTRACT_KO.md), [impact v3](SMARTDISH_CHANGE_IMPACT_VERIFICATION_KO.md), [작업 원장](../../../reports/smartdish/e/performance/G06_PERF_LEDGER_KO.md) 사용. 기능 PIN vs 보고서 HEAD 분리; 브랜치 fast-forward/PR, force push 금지, 기존 SHA/RED/GREEN 기록 보존. 변경 단위마다 commit 및 교육용 보고서. GitHub CI는 종료와 artifact 실제 확인 후 상태 갱신, 중복 dispatch 금지, 무료 범위 유지. 기존 사용자 계약의 불명확 항목은 HOLD로 표기하고 임의 승인하지 않는다.
+
+## 2026-12-01 추가 Owner 지침 (기존 일률 금지 조항의 범위 한정 개정)
+[환경별 Timing 및 C++ 정책](SMARTDISH_ENV_TIMING_CPP_POLICY_KO.md) 적용. CI 통과 확인된 대응 범위의 WSL2 wall execution budget 완화 및 성능 지표 진단화, C++ hot path 우선, 공개 issue 근거 조사. 기존 물리/증거/안전 의존 계약은 유지; CI RED/HOLD를 우회하지 않는다. 이번 후보의 수치와 실제 인수는 미검수.

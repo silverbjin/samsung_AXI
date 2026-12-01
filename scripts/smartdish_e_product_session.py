@@ -102,6 +102,9 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         from smartdish_e_product_owner_scope import off_mode
         require(off_mode() is ai_off and owner.get("off",False) is ai_off and not (ai_off and owner.get("fixture")),"E_OWNER_MODE_MISMATCH")
     if ci_fixture is not None:require_ci_fixture(e["source_sha"],str(e["run_id"]))
+    from smartdish_e_product_timing_policy import policy
+    timing=policy(owner_verified=owner is not None)
+    e["execution_timing_policy"]=timing.receipt()
     # Owner identity is not AI admission. OFF never selects an external C process.
     external=None if ai_off else (owner if owner is not None else ci_fixture)
     fixture=ci_fixture is not None or (owner is not None and owner.get("fixture") is True)
@@ -281,7 +284,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 geometry=g,safety=os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",negative_case=negative_case,preaccept=preaccept,ai_enabled=not ai_off,owner_observation=owner_observation)
             arch_shadow.start()
         phase("D_NODE_BEGIN")
-        d=make_recovery_node(owner_ai_requested=not ai_off,nav_timeout_s=NAV_WALL_TIMEOUT_S,require_ui_threshold_receipt=(not ai_off and (owner is None or fixture)),threshold_audit_dir=out if not ai_off and (owner is None or fixture) else None)
+        d=make_recovery_node(owner_ai_requested=not ai_off,nav_timeout_s=timing.nav_wall_s,owner_wsl2_timing=owner is not None,require_ui_threshold_receipt=(not ai_off and (owner is None or fixture)),threshold_audit_dir=out if not ai_off and (owner is None or fixture) else None)
         if ai_off:require(d.logic.model_version is None,"E_OFF_D_MODEL_ADMISSION")
         elif fixture:d.logic.model_version=FIXTURE_VERSION # explicit test-only identity, not product admission
         elif owner is None:d.logic.model_version=MODEL # CI-only explicit separate identity; no product admission mutation.
@@ -323,7 +326,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             goal_ready_wait_s=GOAL_READY_WAIT_S,goal_gate=goal_gate,goal_authorize=authorize)
         e["goal_ready_wait_s"]=GOAL_READY_WAIT_S
         if preaccept:runtime.nav.before_send=lambda req:arch_shadow.preaccept.dispatch(req,list(runtime.transfer.loaded_ids) if req["leg"]=="TO_RETURN" else [])
-        runtime.nav.timeout=float(NAV_WALL_TIMEOUT_S)
+        runtime.nav.timeout=float(timing.nav_wall_s)
         runtime.nav.wait_arrival_within_stop_deadline=True
         e["nav_wall_timeout_s"]={"A":runtime.nav.timeout,"D":d.logic.nav_timeout_s}
         require(runtime.nav.timeout==d.logic.nav_timeout_s,"E_NAV_DEADLINE_DRIFT")
@@ -410,7 +413,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         ui_log=(out/"ui.log").open("w")
         ui_file="smartdish_e_product_ui_ci.py" if owner is None else "smartdish_e_product_owner_ui.py"
         ui=subprocess.Popen([sys.executable,"-u",str(Path(__file__).with_name(ui_file)),str(out)]+(["--ai-off"] if ai_off else []),stdout=ui_log,stderr=subprocess.STDOUT)
-        deadline=time.monotonic()+650
+        deadline=time.monotonic()+timing.mission_wall_s
         while time.monotonic()<deadline:
             require(all(w.error is None for w in workers),"E_CHILD_EXECUTOR_ERROR:"+str([w.error for w in workers]))
             if c_proc is not None:require(c_proc.poll() is None,"E_OWNER_C_EXIT_DURING_MISSION")
