@@ -1,0 +1,2 @@
+# RTF51 transient transport recovery
+Actual repair run 46681690263 failed before commit because GET artifact 15504441568 returned HTTP 503. Recovery controller head cdd49424... unchanged. Add bounded retry only on read-only GET for explicit 429/5xx or timeout, no write/dispatch retry, hash checks remain mandatory. New main activation run will adopt unchanged repair base; no identical failed candidate physical rerun, no product changes. Fifth actual RED recipe retained.
