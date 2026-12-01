@@ -26,7 +26,7 @@
     "TO_HOME": 0.41502
   },
   "baseline_native_rtf": null,
-  "next": "RTF05_06_TF_ORIGINAL_EDGE_AUDIT_AND_RUNTIME_INTEGRATION",
+  "next": "RTF05_06_ISOLATED_TF_AND_PRODUCT_SPOOL_INTEGRATION",
   "motion_authorization": "NONE",
   "owner_acceptance": "HOLD",
   "policy": {
@@ -167,6 +167,18 @@
         "Product startup receipt, bounded finalization, archive size and independent QA integration pending",
         "No product RTF measurement"
       ]
+    },
+    "RTF06": {
+      "status": "PASS_ORIGINAL_EDGE_REPLAY_CAUSAL_HYPOTHESIS_NOT_PRODUCT_FIX",
+      "scope": "INDEPENDENT_RECORDER_TF_REPLAY_NOT_MAIN_BUFFER_RECEIPT",
+      "source_run": "20261201T094853Z-4956",
+      "rows": 407210,
+      "pose_stamp_ns": 169750000000,
+      "pose_receipt_ns": 21994536626181,
+      "fault_ns": 21995037938524,
+      "available_chain_receipt_ns": 21994542671201,
+      "available_at_fault": true,
+      "receipt_sha": "5cbe6fc46c5a497567a68c3a940d8ce08bf767fba3f602b7a248a96ddbea713c"
     }
   }
 }
