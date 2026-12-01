@@ -50,6 +50,34 @@ class RawBuffer:
             return False
 
 
+class CanonicalRowEncoder:
+    """Exact schema-v1 JSONL encoding with bounded immutable token cache.
+    No payload or CDR digest cache; all original byte and order contracts remain.
+    """
+    def __init__(self):
+        self.tokens = {}
+
+    def encode(self, seq, topic, typ, payload, received):
+        # Keep old json.dumps semantics for noncanonical direct API callers.
+        if type(seq) is not int or type(received) is not int or type(topic) is not str or type(typ) is not str:
+            row = dict(seq=seq, topic=topic, ros_type=typ, receive_steady_ns=received,
+                       cdr_base64=base64.b64encode(payload).decode("ascii"),
+                       cdr_sha256=hashlib.sha256(payload).hexdigest())
+            return (json.dumps(row, sort_keys=True, allow_nan=False) + "\n").encode()
+        key = (topic, typ)
+        pair = self.tokens.get(key)
+        if pair is None:
+            pair = (json.dumps(typ, ensure_ascii=True).encode(),
+                    json.dumps(topic, ensure_ascii=True).encode())
+            if len(self.tokens) < 256:
+                self.tokens[key] = pair
+        return (b'{"cdr_base64": "' + base64.b64encode(payload) +
+                b'", "cdr_sha256": "' + hashlib.sha256(payload).hexdigest().encode() +
+                b'", "receive_steady_ns": ' + str(received).encode() +
+                b', "ros_type": ' + pair[0] + b', "seq": ' + str(seq).encode() +
+                b', "topic": ' + pair[1] + b'}\n')
+
+
 class RawRecorder:
     def __init__(self, out, source_sha, run_id, capacity=4096, *, compressed=False):
         if len(source_sha) != 40 or any(c not in "0123456789abcdef" for c in source_sha):
@@ -79,6 +107,7 @@ class RawRecorder:
                 stream = gzip.GzipFile(fileobj=f, mode="wb", compresslevel=1, mtime=0) if self.compressed else f
                 pending = bytearray()
                 pending_rows = 0
+                encoder = CanonicalRowEncoder()
                 def flush_batch():
                     nonlocal pending_rows
                     if pending:
@@ -94,10 +123,7 @@ class RawRecorder:
                         except Empty:
                             flush_batch()
                             continue
-                        row = dict(seq=seq, topic=topic, ros_type=typ, receive_steady_ns=received,
-                                   cdr_base64=base64.b64encode(payload).decode("ascii"),
-                                   cdr_sha256=hashlib.sha256(payload).hexdigest())
-                        raw = (json.dumps(row, sort_keys=True, allow_nan=False) + "\n").encode()
+                        raw = encoder.encode(seq, topic, typ, payload, received)
                         # Bound memory by 64 KiB plus at most one complete original row.
                         # Do not alter JSONL bytes, record order, queue admission or CDR hash.
                         pending.extend(raw)

@@ -45,3 +45,5 @@ PERF-02 Owner baseline wrapper readiness scoped PASS: [Run46568714601](https://g
 2026-12-01 PERF-02 actual Owner baseline PASS_WITH_LIMITATIONS (baseline only): 841829664d788c2f922e2999d859972fbfb72400 / 20261201T033039Z-450, native .326241/.261102 loaded, DDS .326293/.261055, hashes verified; repeated OFF mission FAIL NAV_TIMEOUT, strict B not completed. [Baseline](PERFORMANCE_BASELINE_OWNER_20261201_KO.md) / [education](G06_PERF_02_OWNER_BASELINE_EDU_KO.md). Actual source/bridge publisher completeness and probe-off overhead open; no waiver. PERF-03 READY for offline CDR and DDS cost optimization; PERF-04~07 NOT_RUN; PERF-08 HOLD. Prior baseline preserved.
 
 PERF-03 IN_PROGRESS: actual installed rclpy spin_once add/remove/guard verified. Offline exact CDR cost benchmark candidate; L0/Owner archive replay pending. No runtime change.
+
+PERF-03 Cycle1 actual component benchmark PASS: original JSON162.955ms -> cached81.754ms, exact sample logical bytes, full source verified; gzip163.293ms, binary experimental30.518ms. Choose cached canonical JSON only, runtime candidate implemented; CI/actual replay/DDS pending. No binary format change. PERF-03 IN_PROGRESS.

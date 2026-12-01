@@ -5,6 +5,8 @@ on:
     paths:
       - 'scripts/smartdish_e_perf_recorder_bench.py'
       - 'tests/test_smartdish_e_perf_recorder_bench.py'
+      - 'tests/test_smartdish_e_perf_recorder_encoding.py'
+      - 'scripts/smartdish_e_arch_observation.py'
       - '.github/workflows/smartdish-e-perf-recorder-bench.yml'
 permissions:
   contents: read
@@ -16,4 +18,6 @@ jobs:
       - run: |
           python3 -m py_compile scripts/smartdish_e_perf_recorder_bench.py
           python3 tests/test_smartdish_e_perf_recorder_bench.py -v
-          sha256sum scripts/smartdish_e_perf_recorder_bench.py
+          python3 tests/test_smartdish_e_perf_recorder_encoding.py -v
+          python3 tests/test_smartdish_e_perf_queue.py -v
+          sha256sum scripts/smartdish_e_perf_recorder_bench.py scripts/smartdish_e_arch_observation.py
