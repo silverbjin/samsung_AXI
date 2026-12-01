@@ -82,6 +82,15 @@ jobs:
               gp=json.loads(goal.read_text())
               if any(x["candidate_sha"]==r["source_sha"] for x in gp["recipes"]):
                   route="GOAL_SUPERVISED"
+          if r["workflow"]=="smartdish-perf06-scan-recipe.yml" and route!="GOAL_SUPERVISED":
+              from smartdish_perf_orchestrator import get_run,api
+              product=get_run(r["run_id"]);title=product["display_title"]
+              prefix="PERF06 isolated Scan recipe "
+              if title.startswith(prefix) and title[len(prefix):].isdigit():
+                  parent=get_run(int(title[len(prefix):]))
+                  if parent["head_branch"]=="feat/smartdish-perf-orchestrator" and parent["head_repository"]["full_name"]=="silverbjin/samsung_AXI" and parent["path"].split("@")[0]==".github/workflows/smartdish-perf-orch-goal-loop.yml" and parent["run_attempt"]==1:
+                      jobs=api("actions/runs/"+str(parent["id"])+"/jobs?per_page=100")["jobs"]
+                      if any(j["name"]=="admit" and j["conclusion"]=="success" for j in jobs):route="GOAL_SUPERVISED"
           # Exactly one recovery for the proven pre-inference log acquisition RED.
           # A generic failed/cancelled AI call never authorizes another call.
           if existing and os.environ["GITHUB_EVENT_NAME"]=="push" and os.environ["GITHUB_REF"]=="refs/heads/feat/smartdish-perf-orchestrator":

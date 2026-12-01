@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "goal_id": "PERF06_NATIVE_OFF_ON",
+  "initial_supervisor_run": 46608212659,
+  "initial_product_run": 46608279326,
+  "initial_product_sha": "813572337147a885886e8c3ed089b9da57d219dd",
+  "expected_product_head": "fd8499fcb5feb4d4a00b87d6216789a7b56f1847",
+  "max_distinct_trials": 3,
+  "registered_transforms": [
+    "POSE_ORIGINAL_BRACKET",
+    "RECORDER_PRIORITY",
+    "POSE_EARLY_NEAREST"
+  ],
+  "max_ai_calls_in_loop": 0,
+  "owner_acceptance": "HOLD",
+  "motion_authorization": "NONE"
+}

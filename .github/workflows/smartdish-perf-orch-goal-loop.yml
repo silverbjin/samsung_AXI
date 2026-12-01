@@ -1,0 +1,68 @@
+name: SmartDish PERF06 persistent goal continuation
+on:
+  push:
+    branches: [feat/smartdish-perf-orchestrator]
+    paths: ['docs/reports/smartdish/e/performance/PERF_GOAL_LOOP_REQUEST.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-perf06-persistent-goal
+  cancel-in-progress: false
+jobs:
+  admit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact prior supervisor, child and bounded goal policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/smartdish_perf_goal_loop.py
+          python tests/test_smartdish_perf_goal_loop.py -v
+          python - <<'PY'
+          import os,sys,json
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          from smartdish_perf_goal_loop import api,INITIAL_RUN,INITIAL_PIN,INITIAL_CONTROLLER,BASE
+          q=json.loads(Path("docs/reports/smartdish/e/performance/PERF_GOAL_LOOP_REQUEST.json").read_text())
+          assert os.environ["GITHUB_REPOSITORY"]=="silverbjin/samsung_AXI" and os.environ["GITHUB_REF"]=="refs/heads/feat/smartdish-perf-orchestrator" and os.environ["GITHUB_RUN_ATTEMPT"]=="1"
+          assert q["initial_product_run"]==INITIAL_RUN and q["initial_product_sha"]==INITIAL_PIN and q["initial_supervisor_run"]==INITIAL_CONTROLLER and q["expected_product_head"]==BASE and q["max_distinct_trials"]==3
+          c=api(f"actions/runs/{INITIAL_CONTROLLER}");r=api(f"actions/runs/{INITIAL_RUN}")
+          assert c["head_sha"]=="babca4220b7771f60167b7bcc7a9db884e609971" and c["head_branch"]=="feat/smartdish-perf-orchestrator" and c["run_attempt"]==1
+          assert r["head_sha"]==INITIAL_PIN and r["head_branch"]=="feat/smartdish-e-observation-performance" and r["event"]=="workflow_dispatch" and r["run_attempt"]==1
+          assert api("git/ref/heads/feat/smartdish-e-observation-performance")["object"]["sha"]==BASE
+          PY
+  loop:
+    needs: admit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/smartdish-e-observation-performance
+          path: product
+          fetch-depth: 0
+      - name: Persistent evidence-driven goal loop
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python scripts/smartdish_perf_goal_loop.py --product "$GITHUB_WORKSPACE/product" --out "$GITHUB_WORKSPACE/goal-result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-goal-loop-result-${{ github.run_id }}
+          path: goal-result/
+          if-no-files-found: error
