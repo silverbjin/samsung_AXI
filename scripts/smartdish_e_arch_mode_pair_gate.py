@@ -21,6 +21,7 @@ def compare(off,on):
     need(off["source_sha"]==on["source_sha"] and off["run_id"]==on["run_id"],"PAIR_SOURCE")
     for k in ("base_ref","inputs","installed_common_modules","packages_sha256","resolved_runtime","nav_recovery","amcl_policy","launch_policy","launch_argv"):
         need(off["common"][k]==on["common"][k],"PAIR_COMMON_DRIFT:"+k)
+    need(off["common"].get("contact_projection")==on["common"].get("contact_projection"),"PAIR_CONTACT_PROJECTION")
     return dict(result="G03_G04_COMMON_MODE_REGRESSION_PASS",source_sha=on["source_sha"],run_id=on["run_id"],off_tar_sha256=off["tar_sha256"],on_tar_sha256=on["tar_sha256"],motion_authorization="NONE",safety_equivalence="NOT_PROVEN",owner_l3="NOT_RUN",release="HOLD")
 
 def gate(root,repo,qa,source,run,mode,archive,*,original_shadow_red=False):
@@ -64,6 +65,10 @@ def gate(root,repo,qa,source,run,mode,archive,*,original_shadow_red=False):
     # Exact bytes/paths are deliberately compared on the same isolated CI run.
     common={k:m[k] for k in ("base_ref","inputs","installed_common_modules","packages_sha256")}
     common.update(resolved_runtime={k:e[k] for k in RUNTIME},nav_recovery=e["nav_recovery_policy"],amcl_policy=e["amcl_sensor_policy"],launch_policy=e["launch_shutdown_policy"],launch_argv=e["launch_argv"])
+    if (root/"contact_projection/manifest.json").exists():
+        from smartdish_e_arch_contact_admission import verify
+        common["contact_projection"]=verify(root,source,run,repo)
+        need(js(qa/"arch_safety_live_review.json").get("contact_projection",{}).get("library_sha256")==common["contact_projection"]["library_sha256"],"MODE_CONTACT_PROJECTION_REVIEW")
     return dict(gate="G03_ORIGINAL_OFF_PHYSICAL_PASS_SHADOW_RED" if original_shadow_red else "G03_OFF_PASS" if off else "G04_ON_PASS",mode=mode,source_sha=source,run_id=run,qa_sha256=hashes,common=common,**archive)
 
 def main():

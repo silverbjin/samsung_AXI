@@ -58,6 +58,13 @@ class SessionShadow:
     def start(self):
         self.started_ns=time.monotonic_ns()
         try:
+            from smartdish_e_arch_contact_admission import requested,admit,verify
+            native=None
+            if requested(os.environ):
+                if not self.safety or self.owner_observation is not None or self.preaccept or self.negative_case is not None or not self.nominal_transition:
+                    raise ValueError("ARCH_CONTACT_PROJECTION_SESSION_SCOPE")
+                admit(self.root.parent.parent,self.source,self.run)
+                native=verify(self.root.parent.parent,self.source,self.run,Path(__file__).resolve().parents[1])
             self.root.mkdir(parents=True,exist_ok=False)
             config=self.root/"manifest.json"
             config.write_text(json.dumps(manifest(self.sources,self.ai_enabled),indent=2)+"\n")
@@ -81,6 +88,7 @@ class SessionShadow:
                     geometry_path=str(gp),geometry_sha256=hashlib.sha256(gp.read_bytes()).hexdigest(),
                     contact_sources_path=str(cp),contact_sources_sha256=hashlib.sha256(cp.read_bytes()).hexdigest())
                 if self.owner_observation is not None:config_data["owner_observation"]=self.owner_observation
+                if native is not None:config_data["contact_projection"]=native
                 cfg.write_text(json.dumps(config_data,indent=2)+"\n")
                 self.socket,child=pair()
                 try:

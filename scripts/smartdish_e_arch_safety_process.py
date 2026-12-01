@@ -31,6 +31,17 @@ def main():
     if digest(c["geometry_path"])!=c["geometry_sha256"] or digest(c["contact_sources_path"])!=c["contact_sources_sha256"]:
         raise RuntimeError("ARCH_SAFETY_CONFIG_ID")
     geom=json.loads(Path(c["geometry_path"]).read_text());sources=json.loads(Path(c["contact_sources_path"]).read_text())
+    from smartdish_e_arch_contact_admission import requested,admit,verify,LIBRARY
+    projection=None
+    if requested(os.environ) or "contact_projection" in c:
+        if owner or a.preaccept_shadow or not a.nominal_transition_shadow or not requested(os.environ):
+            raise ValueError("ARCH_CONTACT_PROJECTION_CHILD_SCOPE")
+        root=a.config.resolve().parent.parent.parent
+        admit(root,source,run)
+        manifest=verify(root,source,run,Path(__file__).resolve().parents[1])
+        if c.get("contact_projection")!=manifest:raise ValueError("ARCH_CONTACT_PROJECTION_CONFIG")
+        from smartdish_e_arch_contact_projection import Projection
+        projection=Projection(root/"contact_projection"/LIBRARY,manifest["library_sha256"])
     import rclpy
     from rclpy.signals import SignalHandlerOptions
     from smartdish_e_arch_safety_inputs import LiveSafetyInputs
@@ -44,7 +55,7 @@ def main():
     if receipt is not None:(a.safety_out/"owner_admission.json").write_text(json.dumps(receipt,indent=2)+"\n")
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     node=rclpy.create_node("smartdish_e_arch_safety_shadow")
-    observer=LiveSafetyInputs(node,geom,sources,source,run)
+    observer=LiveSafetyInputs(node,geom,sources,source,run,contact_projection=projection)
     inbox=IdentityInbox(source,run,observer.bind,observer.close_goal)
     pre=None
     if a.preaccept_shadow:
@@ -124,6 +135,11 @@ def main():
             sent=sent,lost=lost,immediate_fault_beats=immediate_fault_beats,**latch.fields(),motion_authorization="NONE"),indent=2)+"\n")
         (a.safety_out/"cm_lease.json").write_text(json.dumps(list(observer.cm_rows),indent=2)+"\n")
         if pre is not None:(a.safety_out/"preaccept_events.json").write_text(json.dumps(pre.receipt(),indent=2)+"\n")
+        projection_complete=True
+        if projection is not None:
+            pr=projection.receipt(source,run,observer.state.contact_counts)
+            (a.safety_out/"contact_projection_receipt.json").write_text(json.dumps(pr,indent=2)+"\n")
+            projection_complete=pr["complete"]
         node.destroy_node();rclpy.shutdown();sock.close()
-    return 0 if r["complete"] and not inbox.fault and inbox.active is None and lost==0 and (pre is None or (pre.phase=="IDLE" and pre.lost==0)) else 1
+    return 0 if projection_complete and r["complete"] and not inbox.fault and inbox.active is None and lost==0 and (pre is None or (pre.phase=="IDLE" and pre.lost==0)) else 1
 if __name__=="__main__":raise SystemExit(main())

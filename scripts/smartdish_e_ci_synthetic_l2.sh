@@ -31,6 +31,12 @@ set -u
 cmake -S scripts/smartdish_a04_observer -B /tmp/a04-observer 2>&1 | tee "$EVD/ecm_configure.log"
 cmake --build /tmp/a04-observer -j2 2>&1 | tee "$EVD/ecm_build.log"
 sha256sum /tmp/a04-observer/libsmartdish_a04_observer.so > "$EVD/ecm_binary.sha256"
+if [[ "${SMARTDISH_E_ARCH_CONTACT_NATIVE:-0}" == 1 ]]; then
+  mkdir -p "$EVD/contact_projection"
+  cmake -S tests/perf_native_projection -B /tmp/a04-contact-projection -DCMAKE_BUILD_TYPE=Release -DCMAKE_LIBRARY_OUTPUT_DIRECTORY="$PWD/$EVD/contact_projection" 2>&1 | tee "$EVD/contact_projection/configure.log"
+  cmake --build /tmp/a04-contact-projection --parallel 2 2>&1 | tee "$EVD/contact_projection/build.log"
+  /usr/bin/python3 scripts/smartdish_e_arch_contact_admission.py --root "$EVD" --repo "$GITHUB_WORKSPACE" --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+fi
 colcon build --packages-up-to restaurant_world restaurant_bringup smartdish_robot smartdish_ai smartdish_service 2>&1 | tee "$EVD/build.log"
 set +u
 source install/setup.bash

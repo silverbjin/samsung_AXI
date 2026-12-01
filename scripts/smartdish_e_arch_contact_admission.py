@@ -1,0 +1,59 @@
+"""Explicit CI-only nominal Contact projection admission and offline evidence."""
+import argparse,json,os,re,subprocess
+from pathlib import Path
+from smartdish_e_arch_contact_projection import ABI,SCOPE,sha,need
+FLAG="SMARTDISH_E_ARCH_CONTACT_NATIVE"
+LIBRARY="libsmartdish_perf_projection.so"
+FILES=("tests/perf_native_projection/projection.cpp","tests/perf_native_projection/CMakeLists.txt",
+       "scripts/smartdish_e_arch_contact_projection.py","scripts/smartdish_e_arch_contact_admission.py",
+       "scripts/smartdish_e_arch_safety_inputs.py","scripts/smartdish_e_arch_safety_process.py",
+       "scripts/smartdish_e_arch_session_shadow.py")
+FORBIDDEN=("WSL_DISTRO_NAME","SMARTDISH_E_ARCH_OWNER_OBSERVATION","SMARTDISH_E_ARCH_PREACCEPT_L2",
+           "SMARTDISH_E_ARCH_PREACCEPT_CHILD_FIXTURE","SMARTDISH_E_ARCH_PROCESS_FIXTURE",
+           "SMARTDISH_E_ARCH_NEGATIVE_L2","SMARTDISH_E_ARCH_PHYSICAL_NEGATIVE","SMARTDISH_E_ARCH_PRESEND_CM_NEGATIVE")
+def check_scope(env,container,source,run):
+    off=env.get("SMARTDISH_E_CI_PRODUCT_OFF")=="1";on=env.get("SMARTDISH_E_CI_SYNTHETIC_L2")=="1"
+    need(container and env.get(FLAG)=="1" and env.get("GITHUB_ACTIONS")=="true" and env.get("CI")=="true" and
+        not any(env.get(k) for k in FORBIDDEN) and off!=on and env.get("ROS_DOMAIN_ID")==("198" if off else "199") and
+        env.get("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST" and
+        all(env.get(k)=="1" for k in ("SMARTDISH_E_ARCH_LIVE_SHADOW","SMARTDISH_E_ARCH_SAFETY_SHADOW","SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW")) and
+        re.fullmatch("[0-9a-f]{40}",source) is not None and re.fullmatch("[0-9]+",run) is not None and
+        env.get("GITHUB_SHA")==source and env.get("GITHUB_RUN_ID")==run,"ARCH_CONTACT_PROJECTION_SCOPE")
+def admit(root,source,run):
+    check_scope(os.environ,Path("/.dockerenv").is_file(),source,run)
+    need(Path(root).resolve()==(Path(os.environ["GITHUB_WORKSPACE"])/"generated/a04_live").resolve(),"ARCH_CONTACT_PROJECTION_ROOT")
+def requested(env):
+    value=env.get(FLAG,"0");need(value in ("0","1"),"ARCH_CONTACT_PROJECTION_FLAG")
+    return value=="1"
+def expected(root,source,run,repo):
+    root=Path(root);repo=Path(repo);lib=root/"contact_projection"/LIBRARY
+    need(lib.parent.resolve()==root.resolve()/"contact_projection" and 0<lib.stat().st_size<=20_000_000,"ARCH_CONTACT_PROJECTION_FILE_SCOPE")
+    return dict(scope=SCOPE,abi=ABI,source_sha=source,run_id=run,library_sha256=sha(lib),
+                source_files={p:sha(repo/p) for p in FILES},
+                packages_sha256=sha(root/"ci_fixture_packages.tsv"),motion_authorization="NONE")
+def verify(root,source,run,repo):
+    root=Path(root);m=json.loads((root/"contact_projection/manifest.json").read_text())
+    need(m==expected(root,source,run,repo),"ARCH_CONTACT_PROJECTION_MANIFEST")
+    return m
+def verify_receipt(root,source,run,repo,cfg):
+    root=Path(root);s=root/"session/architecture_shadow/safety";p=s/"contact_projection_receipt.json"
+    if "contact_projection" not in cfg:
+        need(not (root/"contact_projection/manifest.json").exists() and not p.exists(),"ARCH_CONTACT_PROJECTION_UNDECLARED")
+        return None
+    m=verify(root,source,run,repo);need(cfg["contact_projection"]==m,"ARCH_CONTACT_PROJECTION_CONFIG")
+    r=json.loads(p.read_text());counts=r["contact_counts"]
+    need(r["scope"]==SCOPE and r["abi"]==ABI and r["source_sha"]==source and r["run_id"]==run and
+         r["library_sha256"]==m["library_sha256"] and r["motion_authorization"]=="NONE" and r["complete"] is True and
+         r["failed"]==0 and r["attempted"]==r["decoded"]==sum(counts.values())>0 and
+         all(type(v) is int and v>=0 for v in counts.values()),"ARCH_CONTACT_PROJECTION_RECEIPT")
+    return r
+def main():
+    p=argparse.ArgumentParser()
+    for k in ("root","repo","source-sha","run-id"):p.add_argument("--"+k,required=True)
+    a=p.parse_args();root=Path(a.root);repo=Path(a.repo).resolve()
+    admit(root,a.source_sha,a.run_id)
+    need(subprocess.check_output(["git","-C",str(repo),"rev-parse","HEAD"],text=True,timeout=10).strip()==a.source_sha,"ARCH_CONTACT_PROJECTION_PIN")
+    m=expected(root,a.source_sha,a.run_id,repo)
+    with (root/"contact_projection/manifest.json").open("x") as f:json.dump(m,f,indent=2,sort_keys=True)
+    print("ARCH_CONTACT_PROJECTION_SEALED",m["library_sha256"])
+if __name__=="__main__":main()
