@@ -4,3 +4,6 @@ Only infra files, no product source or product main merge. Immediate workflow_ru
 
 ## Deployment qualification
 One immutable non-ROS crash fixture at controller commit ac1e20746cbb3942a762c86c6c16c4932fbef356, seed 75001. Default branch workflow_run validates actual terminal crash and durable checkpoint, explicitly dispatches fixture-event; separate watchdog atomically claims and calls fixture-resume. All other watchdog events ignored. This fixture is isolated from production state; current PERF06 GOAL_PASS must not be rerun. No new paid AI.
+
+## Deployed event observation and fallback
+After #75 deployment, actual bot-dispatched crash 46614724701 completed but no workflow_run was observed. GitHub GITHUB_TOKEN chained-event suppression is a candidate, not established exclusive cause. Qualify the scheduled fallback against that same immutable failed checkpoint; no second crash or physical run. The one-time fixture is skipped once its durable claim or active recovery exists. No external token, no paid service. Keep 15-minute fallback.

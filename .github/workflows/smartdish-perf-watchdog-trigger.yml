@@ -7,7 +7,7 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   push:
-    branches: [infra/smartdish-perf-watchdog-trigger]
+    branches: [infra/smartdish-perf-watchdog-trigger, infra/smartdish-watchdog-missed-event]
     paths: ['.github/workflows/smartdish-perf-watchdog-trigger.yml','.github/smartdish/watchdog_trigger.py','.github/smartdish/test_watchdog_trigger.py']
 permissions:
   contents: read
