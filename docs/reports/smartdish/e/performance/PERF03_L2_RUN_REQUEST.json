@@ -1,0 +1,14 @@
+{
+  "scope": "PERF03_RECORDER_CHANGED_RUNTIME_OFF_L2",
+  "basis": "24a1948758d9dcb18b6a81f675a82c5bc0172a9d",
+  "reason": "Actual physical/safety scheduling impact from recorder executor and writer changes; historical replay and high-rate DDS cannot prove live product behavior.",
+  "functional_sha256": {
+    "scripts/smartdish_e_arch_recorder_node.py": "be0da0d1d8ce2ee428b511d4ec5d5934d333ab11bb9dde7568a2ac7187721567",
+    "scripts/smartdish_e_arch_observation.py": "b2e610447db6429a4430e490a204ee39db0b0d2578e3aa15ae0244c500a5bcba"
+  },
+  "historical_green_replay_run": 46574040035,
+  "recorder_qualification_run": 46573625290,
+  "owner_acceptance": false,
+  "ai_on": false,
+  "scope_note": "Existing guard, all observers, nominal transition shadow retained; CI llvmpipe, not Owner RTF comparison."
+}
