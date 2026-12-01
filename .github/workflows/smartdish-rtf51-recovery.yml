@@ -2,7 +2,7 @@ name: SmartDish RTF51 evidence recovery
 run-name: RTF51 recovery ${{ inputs.phase || 'repair' }}
 on:
   push:
-    branches: [main, infra/smartdish-level5-rtf51-recovery, infra/smartdish-rtf51-recovery-cycle2]
+    branches: [main, infra/smartdish-level5-rtf51-recovery, infra/smartdish-rtf51-recovery-cycle2, infra/smartdish-rtf51-recovery-cycle3]
     paths: ['.github/workflows/smartdish-rtf51-recovery.yml','.github/smartdish/rtf51_recovery/**']
   workflow_dispatch:
     inputs:
@@ -52,7 +52,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 3b51d75114a1a76f04ed284d4f58e65cb6afcd1b
+          ref: cd4d7c2cd451fb9fae1dfea677128baeebc42b67
           path: controller
       - name: Evidence driven repair and immutable commit
         env:
@@ -67,12 +67,13 @@ jobs:
           v.update(repair_run=int(os.environ["GITHUB_RUN_ID"]),trusted_main=os.environ["GITHUB_SHA"])
           p=Path("controller")/D/"RTF51_RECOVERY_RECEIPT.json"
           p.write_text(json.dumps(v,indent=2)+"\n")
-          (p.parent/"RTF51_RECOVERY_EDU_KO.md").write_text("# RTF51 actual RED recovery\nAuthenticated original artifact; known permission failure. Nonroot HOME and ROS_LOG_DIR isolated; AMENT setup nounset compatibility repaired; no product change. Verification pending.\n")
+          (p.parent/"RTF51_RECOVERY_EDU_KO.md").write_text("# RTF51 actual RED recovery\nAuthenticated original artifact; known permission failure. Previous nonroot and AMENT fixes preserved. Bounded warmup repeats before measurement only; exact measured DDS remains required. Verification pending.\n")
           PY
           cp .github/smartdish/rtf51_recovery/verify_fixture.sh controller/scripts/smartdish_rtf51_verify_fixture.sh
+          cp .github/smartdish/rtf51_recovery/manifest_dds_repair.py controller/scripts/smartdish_rtf51_manifest_dds_repair.py
           cd controller
-          git add scripts/smartdish_rtf51_verify_fixture.sh docs/reports/smartdish/e/performance/RTF51_RECOVERY_{RECEIPT.json,EDU_KO.md}
-          git -c user.name=smartdish-ci -c user.email=smartdish-ci@users.noreply.github.com commit -m "fix(ci): repair actual RTF51 Jazzy setup nounset failure"
+          git add scripts/smartdish_rtf51_verify_fixture.sh scripts/smartdish_rtf51_manifest_dds_repair.py docs/reports/smartdish/e/performance/RTF51_RECOVERY_{RECEIPT.json,EDU_KO.md}
+          git -c user.name=smartdish-ci -c user.email=smartdish-ci@users.noreply.github.com commit -m "fix(ci): repair actual RTF51 bounded discovery warmup"
           git push origin HEAD:refs/heads/feat/smartdish-rtf51-recovery-controller
           sha=$(git rev-parse HEAD)
           cd ..
@@ -117,6 +118,8 @@ jobs:
           need(v["repair_run"]==rid and v["trusted_main"]==p["head_sha"] and all(v[k]==x for k,x in verify_red().items()),"REPAIR_RECEIPT")
           need(Path("repair/scripts/smartdish_rtf51_verify_fixture.sh").read_bytes()==Path(".github/smartdish/rtf51_recovery/verify_fixture.sh").read_bytes(),"REPAIR_DIFF")
           PY
+          cmp repair/scripts/smartdish_rtf51_manifest_dds_repair.py .github/smartdish/rtf51_recovery/manifest_dds_repair.py
+          cp repair/scripts/smartdish_rtf51_manifest_dds_repair.py product/tests/smartdish_e_rtf80_manifest_dds.py
           mkdir proof
           docker run --rm -v "$PWD/product:/src:ro" -v "$PWD/repair/scripts/smartdish_rtf51_verify_fixture.sh:/verify.sh:ro" ros:jazzy-ros-base bash /verify.sh 2>&1 | tee proof/dds.log
           python - <<'PY'
@@ -175,11 +178,12 @@ jobs:
           s=json.loads((root/D/"PERF_AUTO_STATE.json").read_text());s["rtf_goal"]=g;s["next_task"]=g["next"];s["task_status"]="RTF80_ACTIVE_PRODUCT_SPOOL_ADAPTER";(root/D/"PERF_AUTO_STATE.json").write_text(json.dumps(s,indent=2)+"\n")
           (root/D/"RTF51_RECOVERY_PRODUCT_INTEGRATION_EDU_KO.md").write_text("# Actual RTF51 recovery and automatic product successor\n"+json.dumps(v,indent=2)+"\nNative spool product evidence finalizer implemented and L0 tested; live capture/startup/shutdown activation pending. No motion, no final RTF PASS.\n")
           PY
+          cp .github/smartdish/rtf51_recovery/manifest_dds_repair.py product/tests/smartdish_e_rtf80_manifest_dds.py
           cp .github/smartdish/rtf51_recovery/smartdish_e_rtf80_product_spool.py product/scripts/
           cp .github/smartdish/rtf51_recovery/test_smartdish_e_rtf80_product_spool.py product/tests/
           cd product
           python tests/test_smartdish_e_rtf80_product_spool.py -v
           python tests/test_smartdish_e_rtf80_spool.py -v
-          git add scripts/smartdish_e_rtf80_product_spool.py tests/test_smartdish_e_rtf80_product_spool.py docs/reports/smartdish/e/performance/{RTF80_GOAL.json,PERF_AUTO_STATE.json,RTF51_RECOVERY_PRODUCT_INTEGRATION_EDU_KO.md}
+          git add scripts/smartdish_e_rtf80_product_spool.py tests/test_smartdish_e_rtf80_product_spool.py tests/smartdish_e_rtf80_manifest_dds.py docs/reports/smartdish/e/performance/{RTF80_GOAL.json,PERF_AUTO_STATE.json,RTF51_RECOVERY_PRODUCT_INTEGRATION_EDU_KO.md}
           git -c user.name=smartdish-ci -c user.email=smartdish-ci@users.noreply.github.com commit -m "feat(SmartDish): auto-advance recovered RTF51 to product spool evidence integration"
           git push origin HEAD:refs/heads/feat/smartdish-e-observation-performance
