@@ -83,3 +83,5 @@ PERF-03/04 native projection scoped experiment PASS: 8172f06d21433cadca36ee6f79c
 PERF-03/04 Cycle2 full historical native projection and deterministic safety state negatives added; actual compile/replay pending. No live deployment or gate promotion.
 
 PERF-03/04 Cycle2 full replay PASS: 22da07ddb63e7fdbe0c95611a5464ef244521159, raw331045 verified, selected304990 (541982 hits) exact, 305 state checkpoints, nine negative cases. Receipt verified; actual DDS and native integration still pending, PERF03 FAIL_HOLD. No production changes.
+
+PERF-03/04 Cycle3 actual isolated DDS contact-only ABBA candidate, no product change. Actual test pending.
