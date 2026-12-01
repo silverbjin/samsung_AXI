@@ -26,7 +26,7 @@ jobs:
           repo="silverbjin/samsung_AXI";branch="feat/smartdish-e-observation-performance"
           target="feat/smartdish-perf-orchestrator"
           run=os.environ["GITHUB_RUN_ID"];source=os.environ["GITHUB_SHA"];replay=os.environ["REPLAY"]=="true"
-          assert os.environ["GITHUB_REPOSITORY"]==repo and os.environ["GITHUB_REF"]=="refs/heads/"+branch and os.environ["GITHUB_RUN_ATTEMPT"]=="1" and os.environ["GITHUB_EVENT_NAME"]=="push"
+          assert os.environ["GITHUB_REPOSITORY"]==repo and os.environ["GITHUB_REF"]=="refs/heads/"+branch and os.environ["GITHUB_RUN_ATTEMPT"]=="1" and os.environ["GITHUB_EVENT_NAME"] in ("push","workflow_dispatch")
           def api(p):return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p],timeout=40))
           current=api("actions/runs/"+run)
           assert str(current["id"])==run and current["head_sha"]==source and current["head_branch"]==branch and current["head_repository"]["full_name"]==repo and current["run_attempt"]==1
@@ -37,7 +37,7 @@ jobs:
               previous=api("actions/runs/"+run)
               assert previous["status"]=="completed" and previous["conclusion"]=="failure" and previous["head_sha"]==source and previous["head_branch"]==branch
           else:
-              names={".github/workflows/smartdish-perf05-archive-l1-perf06.yml":"perf05-l1-perf06-final-", ".github/workflows/smartdish-perf06-startup-retry.yml":"perf06-startup-final-"}
+              names={".github/workflows/smartdish-perf05-archive-l1-perf06.yml":"perf05-l1-perf06-final-", ".github/workflows/smartdish-perf06-startup-retry.yml":"perf06-startup-final-", ".github/workflows/smartdish-perf06-scan-recipe.yml":"perf06-scan-final-"}
               assert path in names
               jobs=api("actions/runs/"+run+"/jobs?per_page=100")["jobs"]
               assert any(j["name"]=="final" and j["conclusion"]=="success" for j in jobs)

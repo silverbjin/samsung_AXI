@@ -1,0 +1,115 @@
+name: SmartDish PERF06 isolated Scan recipe
+run-name: PERF06 isolated Scan recipe ${{ inputs.controller_run }}
+on:
+  workflow_dispatch:
+    inputs:
+      controller_run:
+        required: true
+        type: string
+      candidate_sha:
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: smartdish-perf-auto
+  cancel-in-progress: false
+jobs:
+  scan-l0:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Bind exact trusted registered controller task and original source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CTRL: ${{ inputs.controller_run }}
+          PIN: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = silverbjin/samsung_AXI
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-e-observation-performance
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_SHA" = "$PIN"
+          python - <<'PY'
+          import json,os,subprocess,re
+          from pathlib import Path
+          r=json.loads(Path("docs/reports/smartdish/e/performance/PERF06_SCAN_RECIPE.json").read_text())
+          assert r["scope"]=="PERF06_SCAN_DDS_THEN_CHANGED_PAIR" and r["max_ai_calls"]==0
+          for p,h in r["functional_git_blob"].items():assert subprocess.check_output(["git","hash-object",p],text=True).strip()==h,p
+          assert re.fullmatch("[0-9]+",os.environ["CTRL"])
+          api=lambda p:json.loads(subprocess.check_output(["gh","api","repos/silverbjin/samsung_AXI/"+p],timeout=40))
+          c=api("actions/runs/"+os.environ["CTRL"])
+          assert c["head_branch"]=="feat/smartdish-perf-orchestrator" and c["head_repository"]["full_name"]=="silverbjin/samsung_AXI" and c["path"].split("@")[0]==".github/workflows/smartdish-perf-orch-scan.yml" and c["run_attempt"]==1
+          jobs=api("actions/runs/"+os.environ["CTRL"]+"/jobs?per_page=100")["jobs"]
+          assert any(j["name"]=="admit" and j["conclusion"]=="success" for j in jobs)
+          PY
+          python -m py_compile scripts/smartdish_e_perf_scan_ingress.py scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_session.py src/smartdish_robot/smartdish_robot/product_runtime.py scripts/smartdish_e_perf_scan_review.py tests/smartdish_e_perf_scan_dds.py
+          python tests/test_smartdish_e_perf_scan_ingress.py -v
+  scan-dds:
+    needs: scan-l0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      ROS_DOMAIN_ID: '228'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Actual isolated Scan DDS and blocked control executor
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p scan-proof
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          SMARTDISH_CI_APT_LOG_DIR=scan-proof/apt bash scripts/smartdish_e_ci_apt.sh ros-jazzy-sensor-msgs
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          timeout --signal=TERM --kill-after=5s 45s python3 -u tests/smartdish_e_perf_scan_dds.py scan-proof/actual | tee scan-proof/fixture.log
+          cp scan-proof/actual/result.json scan-proof/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf06-scan-dds-${{ github.run_id }}
+          path: scan-proof/
+  pair:
+    needs: scan-dds
+    uses: ./.github/workflows/smartdish-perf06-pair.yml
+    with:
+      startup_gate: true
+      scan_gate: true
+  final:
+    needs: [scan-l0, scan-dds, pair]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          L0: ${{ needs.scan-l0.result }}
+          DDS: ${{ needs.scan-dds.result }}
+          PAIR: ${{ needs.pair.result }}
+        run: |
+          mkdir -p final
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          s={k:os.environ[k] for k in ("L0","DDS","PAIR")}
+          r=dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],stages=s,result="REVIEW_PERF06_CHANGED_PAIR_EVIDENCE" if all(v=="success" for v in s.values()) else "HOLD_OR_FAIL",owner_acceptance="HOLD",motion_authorization="NONE")
+          Path("final/result.json").write_text(json.dumps(r,indent=2));print(json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf06-scan-final-${{ github.run_id }}
+          path: final/
+  orchestrator-relay:
+    needs: final
+    if: ${{ always() && !cancelled() && needs.final.result == 'success' }}
+    permissions:
+      contents: read
+      actions: write
+    uses: ./.github/workflows/smartdish-perf-orchestrator-relay.yml

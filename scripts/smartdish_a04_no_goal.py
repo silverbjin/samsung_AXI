@@ -185,7 +185,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
     if product_session is not None:
         evidence["scope"]=product_scope
         evidence["private_model_loaded"]=False;evidence["synthetic_model_loaded"]=False
-    proc=node=None;log=None;initialized=False;clock=deque(maxlen=4096);manager_clients={}
+    proc=node=None;log=None;initialized=False;clock=deque(maxlen=4096);manager_clients={};scan_receiver=None
     import rclpy
     from rclpy.qos import QoSProfile,ReliabilityPolicy,DurabilityPolicy,qos_profile_sensor_data
     from rclpy.parameter import Parameter
@@ -255,6 +255,11 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
         qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)
         latched=QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)
         state={"scan":0,"odom":0,"amcl":None,"footprints":{},"map":None,"odom_first":None,"odom_max":0.,"cmd_nonzero":0,"times":{}}
+        from smartdish_e_perf_scan_ingress import enabled,admit,ScanReceiver
+        if enabled():
+            admit(product=product_session is not None,owner=owner)
+            scan_receiver=ScanReceiver(evidence["source_sha"],evidence["run_id"],out)
+            state["_scan_sync"]=lambda:scan_receiver.sync(state)
         def clk(m):
             ns=stamp(m.clock)
             if clock and ns<clock[-1]:raise RuntimeError("CLOCK_REVERSED")
@@ -273,10 +278,10 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
             if max(abs(m.linear.x),abs(m.linear.y),abs(m.angular.z))>1e-5:state["cmd_nonzero"]+=1
         subs=[node.create_subscription(Clock,"/clock",clk,qos),
               node.create_subscription(Odometry,"/odom",odom,qos_profile_sensor_data),
-              node.create_subscription(LaserScan,"/scan",scan,qos_profile_sensor_data),
               node.create_subscription(PoseWithCovarianceStamped,"/amcl_pose",amcl,qos),
               node.create_subscription(OccupancyGrid,"/map",lambda m:state.update(map=m),latched),
               node.create_subscription(Twist,"/cmd_vel",cmdvel,qos)]
+        if scan_receiver is None:subs.append(node.create_subscription(LaserScan,"/scan",scan,qos_profile_sensor_data))
         if a.motion:
             subs.append(node.create_subscription(OccupancyGrid,"/a04/clearance_map",lambda m:state.update(clearance_map=m),latched))
         for n in ("global_costmap","local_costmap"):
@@ -286,6 +291,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
         def spin():
             require(proc.poll() is None,"LAUNCH_EARLY_EXIT")
             rclpy.spin_once(node,timeout_sec=.10)
+            if scan_receiver is not None:scan_receiver.sync(state)
             require(not phys.callback_error,"PHYS_CALLBACK:"+str(phys.callback_error))
             if not evidence.get("motion_authorized"):require(state["odom_max"]<=.03 and state["cmd_nonzero"]==0,"NO_GOAL_MOTION_DETECTED")
         def wait(check,seconds,label):
@@ -628,6 +634,13 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
             save(out/"evidence.progress.json",evidence)
             if evidence["cleanup"]["forced"] or evidence["cleanup"]["exit"]!=0:
                 evidence["first_error"]=evidence["first_error"] or "LAUNCH_CLEANUP_FAILED";evidence["verdict"]="FAIL"
+        if scan_receiver is not None:
+            try:
+                sr=scan_receiver.close();evidence["scan_ingress"]=sr
+                if not sr["thread_joined"] or sr["error"]:
+                    evidence["first_error"]=evidence["first_error"] or "PERF_SCAN_INGRESS_SHUTDOWN";evidence["verdict"]="FAIL"
+            except Exception as exc:
+                evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
         if node:node.destroy_node()
         if initialized and rclpy.ok():rclpy.shutdown()
         if log:log.close()

@@ -220,7 +220,9 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     def graph():
         return graph_ok(graph_snapshot())
     def motion_gate(reason):
-        g=graph_snapshot();now=time.monotonic()
+        g=graph_snapshot()
+        if runtime is not None:runtime.sync_scan()
+        now=time.monotonic()
         scan_age=now-state["times"].get("scan",0);odom_age=now-state["times"].get("odom",0)
         if not (graph_ok(g) and scan_age<=.8 and odom_age<=.3):
             first_fault(out,reason,dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"],accepted=m["accepted"],legs=m["legs"],
@@ -302,6 +304,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             c=make_ci_c(out);require(c.core.predictor is not None and c.core.model_version==MODEL,"C_DOUBLE_NOT_READY")
         phase("A_RUNTIME_BEGIN")
         def goal_gate():
+            if runtime is not None:runtime.sync_scan()
             old=(graph() and cm_lease.send_ready() and time.monotonic()-state["times"].get("odom",0)<=.3 and
                     time.monotonic()-state["times"].get("scan",0)<=.8)
             if not old or not preaccept:return old
@@ -323,7 +326,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         runtime=ProductRuntime(node,target,scene,static,out/"product_receipts",e["source_sha"],
             accepted_hook=lambda rid,leg,uid:accepted_hook(mailbox,d,rid,leg,uid),
             cm_active=cm_active,physical=phys,shared_clock=clock,
-            goal_ready_wait_s=GOAL_READY_WAIT_S,goal_gate=goal_gate,goal_authorize=authorize)
+            goal_ready_wait_s=GOAL_READY_WAIT_S,goal_gate=goal_gate,goal_authorize=authorize,scan_input=state.get("_scan_sync"))
         e["goal_ready_wait_s"]=GOAL_READY_WAIT_S
         if preaccept:runtime.nav.before_send=lambda req:arch_shadow.preaccept.dispatch(req,list(runtime.transfer.loaded_ids) if req["leg"]=="TO_RETURN" else [])
         runtime.nav.timeout=float(timing.nav_wall_s)
