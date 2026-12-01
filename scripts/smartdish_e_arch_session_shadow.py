@@ -120,6 +120,16 @@ class SessionShadow:
             (self.root/"perf_native_start_error.json").write_text(json.dumps(dict(
                 scope="OPTIONAL_PERF_DIAGNOSTIC_NOT_ACCEPTANCE",source_sha=self.source,
                 run_id=self.run,status="PERF_DIAGNOSTIC_HOLD",error=type(exc).__name__))+"\n")
+    def startup_ready(self):
+        from smartdish_e_arch_startup_data import read_pair,atomic
+        if self.errors or set(self.children)!={"recorder","tf"} or any(p.poll() is not None for p,_ in self.children.values()):
+            raise RuntimeError("ARCH_STARTUP_DATA_CHILD")
+        if self.health is None or self.health.error:
+            raise RuntimeError("ARCH_STARTUP_DATA_HEALTH")
+        row=read_pair(self.root,self.source,self.run)
+        if row is None:return False
+        atomic(self.root/"startup_admitted.json",row)
+        return True
     def nav_event(self,kind,body,at,extra,ids=None):
         if not self.safety:return
         try:

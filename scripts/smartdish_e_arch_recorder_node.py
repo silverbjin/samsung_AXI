@@ -43,13 +43,17 @@ def main():
     executor = None
     initialized = False
     receipt = None
+    from smartdish_e_arch_startup_data import RawStartup, enabled
+    startup = RawStartup(Path(a.out)/"startup_data.json",a.source_sha,a.run_id) if enabled() else None
     try:
         init(signal_handler_options=SignalHandlerOptions.NO)
         initialized = True
         node = create_node("smartdish_e_arch_shadow_recorder")
         def callback_for(topic, typ):
             def callback(raw):
-                recorder.offer(topic, typ, raw, time.monotonic_ns())
+                at=time.monotonic_ns()
+                ok=recorder.offer(topic, typ, raw, at)
+                if startup is not None and ok:startup.receive(topic,at/1e9)
             return callback
         for item in config:
             qos = QoSProfile(depth=100,
@@ -63,6 +67,7 @@ def main():
         (Path(a.out) / "ready.json").write_text(json.dumps(dict(scope="SHADOW_ONLY", topics=sorted(names))))
         while not stop and recorder.writer_error is None:
             executor.spin_once(timeout_sec=.05)
+            if startup is not None:startup.publish(time.monotonic(),recorder)
     finally:
         try:
             if executor is not None:

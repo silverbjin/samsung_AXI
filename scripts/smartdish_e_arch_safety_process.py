@@ -19,6 +19,10 @@ def main():
         raise RuntimeError("ARCH_PREACCEPT_CHILD_CI_SCOPE")
     if not owner and a.nominal_transition_shadow and (a.preaccept_shadow or not Path("/.dockerenv").is_file() or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST" or os.environ.get("SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW")!="1" or os.environ.get("ROS_DOMAIN_ID") not in ("198","199","214")):
         raise RuntimeError("ARCH_NOMINAL_TRANSITION_CI_SCOPE")
+    from smartdish_e_arch_startup_data import enabled, safety_publish
+    startup=enabled()
+    if startup and (owner or a.preaccept_shadow or not a.nominal_transition_shadow or os.environ.get("ROS_DOMAIN_ID") not in ("198","199")):
+        raise RuntimeError("ARCH_STARTUP_DATA_SCOPE")
     from smartdish_e_arch_nominal_registration import seed_idle_transition
     c=json.loads(a.config.read_text());source=c["source_sha"];run=c["run_id"]
     receipt=None
@@ -117,6 +121,7 @@ def main():
                 row["nominal_registration_handoff"]=nominal_seed
                 if row["identity"] is None:last_idle=row
             writer.offer(row)
+            if startup:safety_publish(a.safety_out/"startup_data.json",row)
             if heartbeat_due(now,last_beat,row["identity"],last_id,new_fault):
                 if new_fault:immediate_fault_beats+=1
                 h=dict(source_sha=source,run_id=run,identity=row["identity"],health_seq=row["health_seq"],

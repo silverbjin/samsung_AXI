@@ -373,6 +373,15 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         phase("INIT_COMPLETE",False)
         faulthandler.cancel_dump_traceback_later();stacks.close()
         wait(lambda:runtime.preflight() and runtime.nav.client.server_is_ready() and graph() and witness.raw.get("waffle_pi") is not None,30,"E_RUNTIME_READY")
+        from smartdish_e_arch_startup_data import enabled
+        if enabled():
+            require(owner is None and arch_shadow is not None and arch_shadow.nominal_transition
+                    and negative_case is None and not preaccept and physical_negative is None and not cm_negative
+                    and os.environ.get("SMARTDISH_E_ARCH_CONTACT_NATIVE")=="1"
+                    and os.environ.get("ROS_DOMAIN_ID") in ("198","199"),"ARCH_STARTUP_DATA_SCOPE")
+            # Additional bounded evidence prerequisite; A guard and stop remain independent.
+            wait(lambda:runtime.preflight() and graph() and phys.stop.verified(time.monotonic()) and arch_shadow.startup_ready(),
+                 15,"ARCH_OBSERVER_ACTUAL_DATA")
         ready=runtime.arm_verified()
         stack=verify_ready(ready,runtime.root/"startup/ready.json",scene,e["source_sha"])
         wait(lambda:runtime.preflight() and graph(),10,"E_AFTER_READY_FRESH")

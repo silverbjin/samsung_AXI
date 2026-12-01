@@ -28,8 +28,16 @@
     }
   },
   "next_task": "PERF06_INTEGRATION",
-  "task_status": "READY_FOR_ACTUAL_PAIR",
+  "task_status": "PERF06_OFF_RED_STARTUP_EVIDENCE_CANDIDATE",
   "owner_acceptance": "HOLD",
   "motion_authorization": "NONE",
-  "max_ai_calls_per_run": 2
+  "max_ai_calls_per_run": 2,
+  "last_failure": {
+    "run_id": 46596576245,
+    "source_sha": "5e7e8f1b409081d14fce329791bc5bc20bc13bfd",
+    "reason": "E_MOVING_SENSOR_OR_GRAPH",
+    "scope": "OFF_RED_OBSERVER_NOT_READY",
+    "artifact_id": 15461149758,
+    "tar_sha256": "ca8dc58f06e93ac3e9f769e5743a1dbb3a2ae25e4684ddcf0f79512a7abd1661"
+  }
 }
