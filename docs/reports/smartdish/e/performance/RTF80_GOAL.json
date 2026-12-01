@@ -26,7 +26,7 @@
     "TO_HOME": 0.41502
   },
   "baseline_native_rtf": null,
-  "next": "RTF03_CONTACT_HOTPATH_AUDIT",
+  "next": "RTF04_NATIVE_BINARY_SPOOL",
   "motion_authorization": "NONE",
   "owner_acceptance": "HOLD",
   "policy": {
@@ -92,6 +92,48 @@
         "receipt_sha": "5bb0274d921f58ff4034584037491c26ebba8f31fef6782c92b0afeaebe32a96",
         "scope": "ACTUAL_ISOLATED_DDS_NOT_PRODUCT"
       }
+    },
+    "RTF03": {
+      "status": "PASS_ACTUAL_CONTACT_HOTPATH_INVENTORY",
+      "source_run": "20261201T094853Z-4956",
+      "history_rows": 9671,
+      "history_sha": "cf98ebebcfd401bebf7daa339eb3b8dc1c5a5ff17edcd19cc88d8ad2bb109b0a",
+      "contact_sources": 28,
+      "counts": {
+        "recorder": {
+          "c000": 151832,
+          "c025": 72043
+        },
+        "safety": {
+          "c000": 110475,
+          "c025": 58966
+        },
+        "witness": {
+          "c000": 20779,
+          "c025": 11626
+        }
+      },
+      "native_fixture_contact_hz": 1000,
+      "estimated_graph_queries": 299801,
+      "exact_tf_queries_by_leg": {
+        "IDLE": 1115,
+        "TO_TABLE": 2331,
+        "TO_RETURN": 5201,
+        "TO_HOME": 1023
+      },
+      "same_stamp_queries": {
+        "IDLE": 666,
+        "TO_TABLE": 1452,
+        "TO_RETURN": 3897,
+        "TO_HOME": 593
+      },
+      "same_stamp_changed": {
+        "IDLE": 121,
+        "TO_TABLE": 457,
+        "TO_RETURN": 869,
+        "TO_HOME": 202
+      },
+      "limits": "Received counts over different lifecycle/active windows, not loss rate or publisher completeness; graph/TF query counts inferred, not CPU attribution; do not remove live guard or sample."
     }
   }
 }
