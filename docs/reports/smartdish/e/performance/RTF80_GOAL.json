@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "OWNER_OFF_RTF80",
+  "status": "ACTIVE",
+  "target_native_rtf": 0.8,
+  "target_windows": [
+    "ALL_ACTIVE",
+    "TO_TABLE",
+    "TO_RETURN",
+    "TO_HOME"
+  ],
+  "metric": "native_sim_delta/native_real_delta_unpaused",
+  "require_same_candidate_full_off": true,
+  "require_strict_b": true,
+  "require_original_evidence": true,
+  "require_matched_owner_config": true,
+  "require_gui": true,
+  "owner_host": "DESKTOP-EDHHFAG",
+  "ai_on": "HOLD_UNTIL_GOAL_PASS",
+  "baseline_source": "efd51460dd3f35185f2e0df2c5915b1bd268c60d",
+  "baseline_run": "20261201T094853Z-4956",
+  "baseline_dds_rtf": {
+    "ALL": 0.310616,
+    "TO_TABLE": 0.369873,
+    "TO_RETURN": 0.246239,
+    "TO_HOME": 0.41502
+  },
+  "baseline_native_rtf": null,
+  "next": "RTF01_NATIVE_BASELINE",
+  "motion_authorization": "NONE",
+  "owner_acceptance": "HOLD",
+  "policy": {
+    "no_paid_ai": true,
+    "no_identical_retry": true,
+    "no_safety_relaxation": true,
+    "no_automatic_gui_consent": true,
+    "no_goal_pass_on_ci_only": true,
+    "stop_success_only_on_verified_target": true,
+    "blocked_state_remains_active": true
+  }
+}
