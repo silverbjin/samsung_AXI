@@ -21,3 +21,5 @@
 PERF-02 replay v1 CI Run46560429492 and 46560436253 PASS (job142346189303 verified five tests). Additional contact header and ResourceProbe elapsed metrics added; local replay/4 focused checks PASS, v2 CI pending. Duplicate auto triggers for new L0 workflow removed. Gate remains HOLD; no product runtime changes, no Owner re-run authorized yet.
 
 PERF-02 v2 CI final: a51a32d90b8d5e4c4cac3103dc739956f1fa859f, [Run46560863742](https://github.com/silverbjin/samsung_AXI/actions/runs/46560863742), job142347682714, 9/9 + py_compile PASS. Local replay/remote source blob exact. Native/GPU/thread/producer/queue baseline and final performance budget not yet available; original owner host not connected. PERF-02 HOLD, PERF-03~07 NOT_RUN, PERF-08 HOLD. No acceptance command, no runtime change. Other existing auto CI status in_progress at audit.
+
+2026-12-01 Owner approved Remote QA MVP. [Spec](../../../plans/product_recovery/architecture/SMARTDISH_REMOTE_QA_SPEC_KO.md), [RQ-01 report](../remote_qa/RQ_01_EDU_KO.md). RQ-01 candidate/HOLD, CI and target pending; RQ-02~04 scoped to PERF. Free slot occupied by different host. PERF-02 HOLD unchanged.
