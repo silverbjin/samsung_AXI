@@ -26,7 +26,7 @@
     "TO_HOME": 0.41502
   },
   "baseline_native_rtf": null,
-  "next": "RTF02_OWNER_NATIVE_CONTACT",
+  "next": "RTF03_CONTACT_HOTPATH_AUDIT",
   "motion_authorization": "NONE",
   "owner_acceptance": "HOLD",
   "policy": {
@@ -61,7 +61,7 @@
       ]
     },
     "RTF02": {
-      "status": "OWNER_FULL_RED_REPLAY_PASS_RUNTIME_CANDIDATE_PENDING",
+      "status": "PASS_SCOPED_REPLAY_DDS_ADMISSION_CANDIDATE_RUNTIME_HOLD",
       "replay_source": "96cb1b550cd217466b1fe780bdd30291eaceab06",
       "archive_sha": "1291dd7987d3d13c070c8f0865e7effd76803f4540b8a8234288776d44fc1f8b",
       "raw_rows": 407210,
@@ -75,7 +75,23 @@
       },
       "receipt_sha": "42e822b0f3fce81b43d7126b0baf2f1429a6a3957228dc842059b8e4a3df4d24",
       "job": "job_38fc4ca761b6",
-      "runtime_enabled_by_default": false
+      "runtime_enabled_by_default": false,
+      "candidate_pin": "865fc2e35e37aabc034be27ca6eabb988fc8c161",
+      "ci_run": 46627634261,
+      "dds": {
+        "job": "job_4a439f45737c",
+        "source_run": "20261201T094853Z-4956",
+        "configured_contact_topics": 28,
+        "rows_per_trial": 3381,
+        "trials": 4,
+        "all_exact": true,
+        "main_cpu_per_row_ns": {
+          "typed": 847148.9979296066,
+          "native": 666893.1020408163
+        },
+        "receipt_sha": "5bb0274d921f58ff4034584037491c26ebba8f31fef6782c92b0afeaebe32a96",
+        "scope": "ACTUAL_ISOLATED_DDS_NOT_PRODUCT"
+      }
     }
   }
 }
