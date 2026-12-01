@@ -29,3 +29,5 @@ RQ-01 L0 CI SUCCESS: [Run46563438557](https://github.com/silverbjin/samsung_AXI/
 RQ-01 actual target connected; original receipt recovered + hash, two HOLD causes isolated via read-only remote probes. ROS vendor Harmonic 8.15.0 and process-local D3D12 RTX3060 confirmed. v2 readiness correction pending CI/actual repeat. No system settings changed. PERF-02 HOLD.
 
 RQ-01 v2 first CI FAIL (46566354647), script generation escaping defect; corrected from v1, no actual deployment. Reverify Windows CI first.
+
+RQ-01 PASS (read-only readiness scope) after Windows L0 [46566490265](https://github.com/silverbjin/samsung_AXI/actions/runs/46566490265), actual remote 15/15 measured, exit0, exact pin/blob + CI normalized hash verified, independent receipt SHA verified. See [educational report](../remote_qa/RQ_01_EDU_KO.md). RQ-02 READY, RQ-03/04 pending (basic result recovery smoke PASS); PERF-02 HOLD until matched measurement, PERF-03~08 unchanged. No user intervention currently required, no permanent GPU/config/policy changes or motion authorization.

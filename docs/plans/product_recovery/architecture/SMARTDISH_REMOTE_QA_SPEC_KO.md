@@ -15,3 +15,5 @@ Receipt identity/hash/exit/cleanup, full local 원본, compact diagnostic only. 
 RQ-01 후보 구현, Windows CI 및 실제 target 검수 pending. RQ-02~04 planned; PERF-02 HOLD, 이후 순차 진행. 각 단계 교육용 md/결과 함께 커밋. PERF-08 실제 Owner 인수/명시 승인, main 병합 별도 승인.
 
 RQ-01 v2: ROS Jazzy vendor 패키지 및 sourced fixed gz version query; default renderer와 process-local D3D12를 각각 기록. 선택된 D3D12 probe는 실제 product runner의 환경 일치 확인을 대체하지 않는다. 기존 RQ-01 v1 HOLD 증거 보존.
+
+2026-12-01 RQ-01 actual target readiness PASS (15/15, receipt/hash and CI verified), see RQ_01_EDU_KO.md; default renderer remains software, process-local D3D12 verified. RQ-02 READY, no permission expansion; actual product configuration and performance not yet proven. Prior HOLD/CI FAIL preserved as history.
