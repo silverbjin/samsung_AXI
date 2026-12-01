@@ -1,0 +1,34 @@
+name: SmartDish Level5 RTF80 watchdog
+on:
+  workflow_run:
+    workflows: ['SmartDish RTF80 goal qualification', 'SmartDish RTF80 continuous development']
+    branches: [feat/smartdish-perf-orchestrator]
+    types: [completed]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main, infra/smartdish-rtf80-watchdog]
+    paths: ['.github/workflows/smartdish-rtf80-watchdog.yml','.github/smartdish/rtf80_watchdog.py','.github/smartdish/test_rtf80_watchdog.py']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-rtf80-watchdog
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python .github/smartdish/test_rtf80_watchdog.py -v
+          python .github/smartdish/rtf80_watchdog.py
