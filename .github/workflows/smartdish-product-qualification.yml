@@ -37,6 +37,29 @@ jobs:
         run: |
           set -euo pipefail
           python .github/smartdish/rtf04_resume/gate.py
+  candidate_l0:
+    needs: admit
+    if: github.ref == 'refs/heads/infra/smartdish-product-ci-mvp-freeze'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          path: product
+          persist-credentials: false
+      - name: Validate static successor template with product dependencies
+        run: |
+          set -euo pipefail
+          python -m compileall -q trusted/.github/smartdish/rtf04_resume
+          cp trusted/.github/smartdish/rtf04_resume/native_lifecycle.py product/scripts/smartdish_e_rtf80_native_lifecycle.py
+          cp trusted/.github/smartdish/rtf04_resume/test_native_lifecycle.py product/tests/test_smartdish_e_rtf80_native_lifecycle.py
+          cd product
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_native_lifecycle.py' -v
   mvp_l0-static:
     if: needs.admit.outputs.phase == 'qualify' && github.ref == 'refs/heads/main'
     needs: admit
@@ -82,6 +105,11 @@ jobs:
       LIBGL_ALWAYS_SOFTWARE: '1'
       GALLIUM_DRIVER: llvmpipe
     steps:
+      - name: Ensure Git checkout supports immutable source proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v git >/dev/null; then apt-get update -qq && apt-get install -y --no-install-recommends git; fi
       - uses: actions/checkout@v4
         with:
           ref: 2b370157d5587ede206165b9c3241801b39adaa5
@@ -265,6 +293,11 @@ jobs:
     container:
       image: ros:jazzy-ros-base-noble
     steps:
+      - name: Ensure Git checkout supports immutable source proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v git >/dev/null; then apt-get update -qq && apt-get install -y --no-install-recommends git; fi
       - uses: actions/checkout@v4
         with:
           ref: 2b370157d5587ede206165b9c3241801b39adaa5
@@ -339,6 +372,11 @@ jobs:
       ROS_DOMAIN_ID: '86'
       RMW_IMPLEMENTATION: rmw_fastrtps_cpp
     steps:
+      - name: Ensure Git checkout supports immutable source proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v git >/dev/null; then apt-get update -qq && apt-get install -y --no-install-recommends git; fi
       - uses: actions/checkout@v4
         with:
           ref: 2b370157d5587ede206165b9c3241801b39adaa5
@@ -432,6 +470,11 @@ jobs:
     env:
       ROS_DOMAIN_ID: '189'
     steps:
+      - name: Ensure Git checkout supports immutable source proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v git >/dev/null; then apt-get update -qq && apt-get install -y --no-install-recommends git; fi
       - uses: actions/checkout@v4
         with:
           ref: 2b370157d5587ede206165b9c3241801b39adaa5
@@ -500,6 +543,11 @@ jobs:
     container:
       image: ros:jazzy-ros-base-noble
     steps:
+      - name: Ensure Git checkout supports immutable source proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v git >/dev/null; then apt-get update -qq && apt-get install -y --no-install-recommends git; fi
       - uses: actions/checkout@v4
         with:
           ref: 2b370157d5587ede206165b9c3241801b39adaa5
@@ -598,6 +646,11 @@ jobs:
     env:
       ROS_DOMAIN_ID: "188"
     steps:
+      - name: Ensure Git checkout supports immutable source proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v git >/dev/null; then apt-get update -qq && apt-get install -y --no-install-recommends git; fi
       - uses: actions/checkout@v4
         with:
           ref: 2b370157d5587ede206165b9c3241801b39adaa5
