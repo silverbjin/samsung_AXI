@@ -1,0 +1,55 @@
+name: SmartDish PERF-03 historical GREEN replay
+on:
+  push:
+    branches: [feat/smartdish-e-observation-performance]
+    paths:
+      - 'scripts/smartdish_e_perf_encoder_replay.py'
+      - '.github/workflows/smartdish-e-perf03-green-replay.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g03-off-46430062898
+          run-id: '46430062898'
+          github-token: ${{ github.token }}
+          path: off
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g03-off-qa-46430062898
+          run-id: '46430062898'
+          github-token: ${{ github.token }}
+          path: old-off
+      - name: Reuse G05 strict B replay and verify candidate encoder bytes
+        run: |
+          set -euo pipefail
+          mkdir -p proof
+          python3 -m py_compile scripts/smartdish_e_perf_encoder_replay.py
+          python3 scripts/smartdish_e_perf_encoder_replay.py --tar off/a04-live.tar.gz --sidecar off/a04-live.tar.gz.sha256 --source-sha 447e5995046f7d9c8de25cee938aadd58861f7aa --run-id 46430062898 --out proof/encoder_green.json
+          python -m pip install numpy==1.26.4 scipy==1.12.0 pillow==10.2.0 pyyaml==6.0.2 pandas==2.2.3 matplotlib==3.9.2
+          python scripts/smartdish_e_product_qa_adapter.py --ai-off --tar off/a04-live.tar.gz --sidecar off/a04-live.tar.gz.sha256 --repo . --out proof/off --source-sha 447e5995046f7d9c8de25cee938aadd58861f7aa --run-id 46430062898
+          python - <<'PY'
+          import hashlib,json,math
+          from pathlib import Path
+          def compare(a,b):
+              if type(a) is float and type(b) is float:return math.isclose(a,b,rel_tol=1e-10,abs_tol=1e-12)
+              if type(a) is not type(b):return False
+              if isinstance(a,dict):return a.keys()==b.keys() and all(compare(a[k],b[k]) for k in a)
+              if isinstance(a,list):return len(a)==len(b) and all(compare(x,y) for x,y in zip(a,b))
+              return a==b
+          old=Path("old-off/e_independent_qa.json").read_bytes()
+          assert hashlib.sha256(old).hexdigest()=="207b9be00b2db14a9d351be478de3dc6f127dce74530186fc241199c992d8d74"
+          assert compare(json.loads(old),json.loads(Path("proof/off/e_independent_qa.json").read_text()))
+          print("PERF03_HISTORICAL_GREEN_B_PARITY")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf03-green-replay-${{ github.run_id }}
+          path: proof/
