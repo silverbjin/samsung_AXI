@@ -70,7 +70,8 @@ else
 if [[ ! -e "$CHECKPOINT" && ! -L "$CHECKPOINT" && -z "$MODEL_SOURCE" && "$MODE" != --prepare ]]; then
   echo '기존 PC에서 승인된 c_v1_frozen_head.pt 원본을 USB 또는 Windows 로컬 디스크로 이전하십시오.'
   echo '원본의 절대 경로(/mnt/c/... 또는 /mnt/d/...)를 입력하십시오. 빈 입력은 종료합니다.'
-  read -r -p 'Private checkpoint source: ' MODEL_SOURCE </dev/tty
+  printf '%s\n' 'Private checkpoint source: 절대 경로를 입력하고 Enter를 누르십시오.'
+  read -r MODEL_SOURCE </dev/tty
 fi
 MODEL_ARGS=(--dest "$CHECKPOINT")
 if [[ -n "$MODEL_SOURCE" ]]; then MODEL_ARGS+=(--source "$MODEL_SOURCE"); fi
@@ -101,7 +102,8 @@ else INITIAL_CLASS=EXISTING_UNVERIFIED; fi
 echo "E_BOOTSTRAP_ENV_INITIAL=$INITIAL_CLASS" | tee "$OUT/environment.log"
 if (( ${#missing[@]} )); then
   printf 'E_BOOTSTRAP_MISSING_APT=%s\n' "${missing[@]}" | tee "$OUT/missing_apt.log"
-  read -r -p '누락 시스템 패키지 설치 승인 YES-E-INSTALL-DEPS: ' consent </dev/tty
+  printf '%s\n' '누락 시스템 패키지 설치 승인: YES-E-INSTALL-DEPS 를 입력하고 Enter를 누르십시오.'
+  read -r consent </dev/tty
   [[ "$consent" == YES-E-INSTALL-DEPS ]] || { echo E_BOOTSTRAP_SYSTEM_INSTALL_DECLINED;exit 2; }
   sudo apt-get update 2>&1 | tee "$OUT/apt_update.log"
   if ! apt-cache show ros-jazzy-ros-base >/dev/null 2>&1; then

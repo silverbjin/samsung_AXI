@@ -179,7 +179,8 @@ if [[ "$MODE" == --integration-test ]]; then
   CONSENT=YES-E-INTEGRATION-TEST-GO
   echo '합성 모델 통합 검수 전용: 실제 AI 품질/Owner L3 인수 불가.'
 fi
-read -r -p "$CONSENT 입력: " consent </dev/tty
+printf '\n실행 승인 대기: %s 를 입력하고 Enter를 누르십시오.\n' "$CONSENT"
+read -r consent </dev/tty
 [[ "$consent" == "$CONSENT" ]] || { echo E_OWNER_CONSENT_DENIED;exit 2; }
 export SMARTDISH_E_OWNER_CONSENT="$consent"
 export SMARTDISH_E_ARCH_OWNER_OBSERVATION=1 SMARTDISH_E_ARCH_LIVE_SHADOW=1 SMARTDISH_E_ARCH_SAFETY_SHADOW=1 SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW=1

@@ -102,7 +102,8 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         from smartdish_e_product_owner_scope import off_mode
         require(off_mode() is ai_off and owner.get("off",False) is ai_off and not (ai_off and owner.get("fixture")),"E_OWNER_MODE_MISMATCH")
     if ci_fixture is not None:require_ci_fixture(e["source_sha"],str(e["run_id"]))
-    external=owner if owner is not None else ci_fixture
+    # Owner identity is not AI admission. OFF never selects an external C process.
+    external=None if ai_off else (owner if owner is not None else ci_fixture)
     fixture=ci_fixture is not None or (owner is not None and owner.get("fixture") is True)
     if fixture:
         fixture_sha=os.environ["SMARTDISH_E_FIXTURE_SHA"]
@@ -347,7 +348,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         phase("EXECUTOR_CONSTRUCT_BEGIN")
         for child,mb in ((d,mailbox),(c,None),(cap,None)):
             if child is not None:workers.append(ThreadNode(child,mb))
-        if external is not None:
+        if not ai_off and external is not None:
             phase("CI_SYNTHETIC_C_PROCESS_BEGIN" if ci_fixture is not None else "OWNER_C_PROCESS_BEGIN")
             c_log=(out/"owner_c.log").open("w")
             env=os.environ.copy()
@@ -363,6 +364,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 spin()
             require((out/"owner_c_loaded.json").is_file() and valid_model(json.loads((out/"owner_c_loaded.json").read_text())),"E_OWNER_C_NOT_READY")
             e["private_model_loaded"]=not fixture;e["synthetic_model_loaded"]=fixture
+        if ai_off:require(external is None and c is None and c_proc is None and cap is None and c_log is None,"E_OFF_CHILD_CREATED_AT_STARTUP")
         phase("EXECUTOR_START_BEGIN")
         for worker in workers:worker.start()
         phase("INIT_COMPLETE",False)

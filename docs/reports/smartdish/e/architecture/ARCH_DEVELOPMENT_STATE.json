@@ -10,9 +10,9 @@
   "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
   "ARCH_G04": "PASS_ACTUAL_SYNTHETIC_ON_STRICT_B_RAW_SHADOW_COMMON_MODE",
   "ARCH_G05": "PASS_RELEASE_CANDIDATE_READY_FOR_OWNER_L3",
-  "ARCH_G06": "G06_01_OWNER_MAP_ONLY_PASS_ONE_QUERY_TIMEOUT_OFF_RETRY_ADMITTED",
+  "ARCH_G06": "G06_01_OWNER_OFF_DISPATCH_RED_FIX_CANDIDATE",
   "release": "G05_TEST_CANDIDATE_FROZEN_MAIN_HOLD",
-  "next": "One controlled actual Owner OFF retry using unchanged release PIN 46face8766d32bbdb25edde067cc7fded7b5a790 via verified single diagnostic wrapper PIN 5620b1bb1177122725b4d2e013ab2ccc2d1be77f mode off-test. Map-only actual local probe PASS with one recovered is_active read-only query timeout; original change_state delivery cause not established. No RMW, lifecycle, safety or timeout changes. No repeated map-only probe or autonomous retry. Original OFF never moved and was interrupted before original startup budget expired; next attempt should preserve natural first failure/cleanup unless safety requires immediate stop. User manual consent and GUI. Submit one ZIP. If same localization RED recurs, diagnose original full-stack lifecycle/graph and timing evidence before any next mission retry. Synthetic/private blocked; no main merge.",
+  "next": "Verify focused actual production dispatch red-green (Owner OFF without C env, CI OFF/double, Owner private/fixture and CI synthetic ON unchanged) and existing contracts. Then new immutable functional pin and single diagnostic wrapper with matching bootstrap SHA, prompt visibility proof. Original G05 release and original REDs preserved; no Owner rerun until new candidate focused gate green.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2673,7 +2673,7 @@
     "actual_owner": "ATTEMPTED_ORIGINAL_OFF_INTERRUPTED_MAP_ONLY_DIAGNOSTIC_PASS",
     "remote_access": "SENTINELX_NO_CONNECTED_HOST",
     "owner_visual": "NOT_RUN",
-    "off": "HOLD_ONE_EXACT_PIN_RETRY_ADMITTED_AFTER_TARGETED_PROBE",
+    "off": "HOLD_OWNER_OFF_C_DISPATCH_KEYERROR",
     "synthetic": "NOT_RUN_BLOCKED_OFF_REVIEW",
     "private": "NOT_RUN_BLOCKED_SYNTHETIC_REVIEW",
     "main": "HOLD",
@@ -2750,6 +2750,34 @@
       "exit_code": 0,
       "root_cause": "UNPROVEN_READ_ONLY_QUERY_TIMEOUT_NOT_SAME_AS_LIFECYCLE_CHANGE_STATE_RESPONSE_ERROR",
       "motion_authorization": "NONE"
+    },
+    "retry_red": {
+      "run_id": "20261201T002639Z-3147",
+      "source_sha": "46face8766d32bbdb25edde067cc7fded7b5a790",
+      "zip_sha256": "d73ed00d45c11a0ba066f7838bffc8378d467d33868f0cbfccdb6eddc5757872",
+      "bootstrap_sha256": "473a9aef90274875a881cfd2064d57bcd27f382e87ba8865af2e50d84e4391ea",
+      "actual_sha256": "b4954ea64dfe368740c1c61868c03de9aea41fbb5be59f63a2823646462b5598",
+      "zip_crc_verified": true,
+      "internal_files": [
+        6,
+        112
+      ],
+      "first_fault": "KeyError('SMARTDISH_E_C_SITE_PACKAGES')",
+      "startup": "STARTUP_ACK",
+      "startup_calls": 1,
+      "amcl_update_calls": 0,
+      "goals": 0,
+      "velocity_commands": 0,
+      "raw_received": 2351,
+      "raw_dropped": 0,
+      "shadow_rows": 42,
+      "shadow_dropped": 0,
+      "exit_code": 1,
+      "elapsed_s": 43.344141144000105,
+      "lifecycle_ack": 3,
+      "cleanup": "PASS",
+      "remaining": 0,
+      "qa": "NOT_RUN"
     }
   }
 }
