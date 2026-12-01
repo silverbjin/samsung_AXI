@@ -55,12 +55,13 @@ jobs:
           assert re.fullmatch("[0-9]+",os.environ["CTRL"])
           api=lambda p:json.loads(subprocess.check_output(["gh","api","repos/silverbjin/samsung_AXI/"+p],timeout=40))
           c=api("actions/runs/"+os.environ["CTRL"])
-          assert c["head_branch"]=="feat/smartdish-perf-orchestrator" and c["head_repository"]["full_name"]=="silverbjin/samsung_AXI" and c["path"].split("@")[0]==".github/workflows/smartdish-perf-orch-scan.yml" and c["run_attempt"]==1
+          assert c["head_branch"]=="feat/smartdish-perf-orchestrator" and c["head_repository"]["full_name"]=="silverbjin/samsung_AXI" and c["path"].split("@")[0] in (".github/workflows/smartdish-perf-orch-scan.yml",".github/workflows/smartdish-perf-orch-goal.yml") and c["run_attempt"]==1
           jobs=api("actions/runs/"+os.environ["CTRL"]+"/jobs?per_page=100")["jobs"]
           assert any(j["name"]=="admit" and j["conclusion"]=="success" for j in jobs)
           PY
           python -m py_compile scripts/smartdish_e_perf_scan_ingress.py scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_session.py src/smartdish_robot/smartdish_robot/product_runtime.py scripts/smartdish_e_perf_scan_review.py tests/smartdish_e_perf_scan_dds.py
           python tests/test_smartdish_e_perf_scan_ingress.py -v
+          python tests/test_smartdish_e_perf_pose_bracket.py -v
   scan-dds:
     needs: scan-l0
     runs-on: ubuntu-24.04

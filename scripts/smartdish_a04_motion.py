@@ -195,6 +195,15 @@ class Witness:
         self.trace=(out/"motion_pose.jsonl").open("w");self.contacts=(out/"contacts.jsonl").open("w")
         self.contact_health={};self.subs=[];self.active=False
         self.summary={};self.diagnostics=diagnostics;self.pending_poses=None;self.pose_windows={}
+        # Explicit native CI only; Owner and all existing legacy paths retain
+        # their original behavior. The raw original callback evidence remains.
+        import os
+        from collections import deque
+        self.bracket_pose=os.environ.get("SMARTDISH_E_PERF_POSE_BRACKET")=="1"
+        if self.bracket_pose:
+            from smartdish_e_perf_scan_ingress import admit
+            admit(product=diagnostics is not None,owner=None)
+        self.pose_history={n:deque(maxlen=8) for n in (ROBOT,*DISH_NAMES)}
         def pose(m,name):
             for t in m.transforms:
                 if t.child_frame_id.split("::")[-1].split("/")[-1]!=name:continue
@@ -208,6 +217,7 @@ class Witness:
                 if last and stamp<last["sim_ns"]:self.bad="POSE_EPOCH_REVERSED"
                 if not last or stamp>last["sim_ns"]:
                     self.raw[name]=v
+                    if self.bracket_pose:self.pose_history[name].append(v)
                     if self.pending_poses is not None and self.active:
                         try:self.pending_poses.push(v)
                         except RuntimeError as exc:self.bad=str(exc)
@@ -231,8 +241,8 @@ class Witness:
         self.phase=phase;self.active=True;self.loaded_ids=loaded_ids;self.last=None;self.last_dishes=None
         if self.diagnostics is not None:
             from smartdish_e_product_pose_window import PoseWindow
-            self.pending_poses=PoseWindow(ROBOT,DISH_NAMES if loaded_ids else ())
-            self.pending_poses.seed(self.raw)
+            self.pending_poses=PoseWindow(ROBOT,DISH_NAMES if loaded_ids else (),bracket=self.bracket_pose and bool(loaded_ids))
+            self.pending_poses.seed(self.raw,self.pose_history if self.bracket_pose else None)
         self.summary[phase]={"samples":0,"min_clearance_m":None,"max_registration_error_m":0.,"max_pose_gap_ns":0,
                              "max_center_m":0.,"max_z_error_m":0.,"max_tilt_rad":0.,"max_dish_gap_ns":0,
                              "max_odom_linear_mps":0.,"max_odom_angular_radps":0.}

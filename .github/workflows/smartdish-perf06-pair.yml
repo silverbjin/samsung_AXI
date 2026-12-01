@@ -36,6 +36,7 @@ jobs:
       SMARTDISH_E_PERF_PROFILE: ACCEPT
       SMARTDISH_E_ARCH_OBSERVATION_STARTUP_GATE: ${{ inputs.startup_gate && '1' || '0' }}
       SMARTDISH_E_PERF_SCAN_ISOLATED: ${{ inputs.scan_gate && '1' || '0' }}
+      SMARTDISH_E_PERF_POSE_BRACKET: ${{ inputs.scan_gate && '1' || '0' }}
       SMARTDISH_CI_APT_MIRROR_ORDER: us_first
       ROS_DOMAIN_ID: '198'
       ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
@@ -152,6 +153,7 @@ jobs:
       SMARTDISH_E_PERF_PROFILE: ACCEPT
       SMARTDISH_E_ARCH_OBSERVATION_STARTUP_GATE: ${{ inputs.startup_gate && '1' || '0' }}
       SMARTDISH_E_PERF_SCAN_ISOLATED: ${{ inputs.scan_gate && '1' || '0' }}
+      SMARTDISH_E_PERF_POSE_BRACKET: ${{ inputs.scan_gate && '1' || '0' }}
       SMARTDISH_CI_APT_MIRROR_ORDER: us_first
       ROS_DOMAIN_ID: '199'
       ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
