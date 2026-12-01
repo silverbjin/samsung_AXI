@@ -28,7 +28,7 @@ def attach(evidence, profile, ai_off):
     args = (profile, mode, evidence["source_sha"], str(evidence["run_id"]), hashes)
     truth = expected(*args)
     candidate = build(*args)
-    if candidate != truth or hashes != {k:evidence[k] for k in RUNTIME}:
+    if json.dumps(candidate,sort_keys=True,separators=(",",":"),ensure_ascii=True) != json.dumps(truth,sort_keys=True,separators=(",",":"),ensure_ascii=True) or hashes != {k:evidence[k] for k in RUNTIME}:
         raise ValueError("PERF_RUNTIME_CANDIDATE_DRIFT")
     # Serialize trusted truth, not an agent-owned mutable object.
     evidence["perf_runtime_manifest"] = truth
@@ -41,7 +41,7 @@ def verify(evidence, source, run, ai_off, *, acceptance=True):
     profile = manifest["profile_contract"]["profile"]
     truth = expected(profile, "OFF" if ai_off else "ON", source, str(run),
                      {k:evidence[k] for k in RUNTIME})
-    if manifest != truth:
+    if json.dumps(manifest,sort_keys=True,separators=(",",":"),ensure_ascii=True) != json.dumps(truth,sort_keys=True,separators=(",",":"),ensure_ascii=True):
         raise ValueError("PERF_RUNTIME_MANIFEST_DRIFT")
     if acceptance and profile != "ACCEPT":
         raise ValueError("PERF_RUNTIME_PROFILE_NOT_ACCEPT")

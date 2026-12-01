@@ -35,7 +35,7 @@ class Manifest(unittest.TestCase):
         for key,value in (("manifest_sha256","a"*64),("runtime_hashes",{})):
             bad=copy.deepcopy(e);bad["perf_runtime_manifest"][key]=value
             with self.assertRaises(ValueError):verify(bad,self.sha,"r1",True)
-        for key,value in (("motion_authorization","YES"),("required",{}),("ai_mode","ON"),("source_sha","b"*40),("profile_eligible",False)):
+        for key,value in (("motion_authorization","YES"),("required",{}),("ai_mode","ON"),("source_sha","b"*40),("profile_eligible",False),("profile_eligible",1)):
             bad=copy.deepcopy(e);bad["perf_runtime_manifest"]["profile_contract"][key]=value
             with self.assertRaises(ValueError):verify(bad,self.sha,"r1",True)
         bad=copy.deepcopy(e);bad["world_sha256"]="b"*64

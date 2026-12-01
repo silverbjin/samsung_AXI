@@ -1,0 +1,362 @@
+name: SmartDish PERF05 runtime manifest bounded Level4
+on:
+  push:
+    branches: [feat/smartdish-e-observation-performance]
+    paths:
+      - 'docs/reports/smartdish/e/performance/PERF_AUTO_MANIFEST_REQUEST.json'
+permissions:
+  contents: write
+  actions: read
+  copilot-requests: write
+concurrency:
+  group: smartdish-perf-auto
+  cancel-in-progress: false
+jobs:
+  route:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact task and archived strict OFF evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = silverbjin/samsung_AXI
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-e-observation-performance
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/feat/smartdish-e-observation-performance" --jq .object.sha)" = "$GITHUB_SHA"
+          PYTHONPATH=scripts python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          from smartdish_e_perf_auto_gate import classify,next_route,PRIOR_RUN,PRIOR_SHA,PRIOR_QA
+          from smartdish_ci_agent_patch import MODES
+          from smartdish_e_perf_runtime_wire import FILES,gitblob
+          d=Path("docs/reports/smartdish/e/performance")
+          s=json.loads((d/"PERF_AUTO_STATE.json").read_text())
+          q=json.loads((d/"PERF_AUTO_MANIFEST_REQUEST.json").read_text())
+          g=json.loads((d/"PERF_AUTO_TASK_REGISTRY.json").read_text())
+          assert s["next_task"]==g["task"]==q["task"]=="PERF05_RUNTIME_MANIFEST"
+          assert s["task_status"]=="READY_NEEDS_TRUSTED_INTEGRATION_SCOPE" and "PERF05_RUNTIME_MANIFEST_L0" not in s["completed"]
+          assert g["allowed_paths"]==sorted(MODES["perf_manifest"]) and g["max_ai_calls"]==1
+          assert g["credit_soft_cap"]==30 and s["motion_authorization"]==g["motion_authorization"]=="NONE"
+          assert (q["prior_run"],q["prior_sha"],q["prior_qa_digest"])==(PRIOR_RUN,PRIOR_SHA,PRIOR_QA)
+          assert next_route(".",{"route":"PROFILE"})["route"]=="NEXT_TASK_HOLD"
+          for name,(blob,_,_) in FILES.items():assert gitblob(Path(name).read_bytes())==blob
+          base="repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"+PRIOR_RUN
+          api=lambda path:json.loads(subprocess.check_output(["gh","api",path],timeout=40))
+          r=classify(api(base),api(base+"/jobs?per_page=100")["jobs"],event_run=PRIOR_RUN,event_sha=PRIOR_SHA,current_run=os.environ["GITHUB_RUN_ID"],current_sha=os.environ["GITHUB_SHA"])
+          arts=[a for a in api(base+"/artifacts?per_page=100")["artifacts"] if a["name"]==r["qa_name"] and not a["expired"]]
+          assert len(arts)==1 and arts[0]["id"]==15457414299 and arts[0]["digest"]==PRIOR_QA
+          Path("route.json").write_text(json.dumps(r))
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15457414299/zip" > "$RUNNER_TEMP/qa.zip"
+          echo "7f94027969bef981da11c4a21ea16e8aabc94acffaac9f1d2825742e6acad095  $RUNNER_TEMP/qa.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/qa.zip" -d "$RUNNER_TEMP/qa"
+          PYTHONPATH=scripts python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from smartdish_e_perf_auto_gate import check_green
+          r=check_green(Path(os.environ["RUNNER_TEMP"])/"qa",json.loads(Path("route.json").read_text()))
+          assert r["gate"]=="G03_OFF_PASS"
+          r["task"]="PERF05_RUNTIME_MANIFEST"
+          Path("route.json").write_text(json.dumps(r,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf-manifest-route-${{ github.run_id }}
+          path: route.json
+  develop:
+    needs: route
+    permissions:
+      contents: read
+      actions: read
+      copilot-requests: write
+    uses: ./.github/workflows/smartdish-perf-agent-task.yml
+    with:
+      mode: perf_manifest
+      slot: first
+      event_run: '46586870008'
+      event_sha: '260dacf86495e5ce4f888e145f0a23bd9529cc0f'
+  candidate-test-first:
+    needs: develop
+    if: needs.develop.outputs.status == 'STATIC_CANDIDATE_ONLY'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-auto-patch-${{ github.run_id }}-first
+          path: proposed
+      - name: Static admission and independent isolated test
+        run: |
+          set -euo pipefail
+          python scripts/smartdish_ci_agent_patch.py --root . --response proposed/response.json --out "$RUNNER_TEMP/recheck" --mode perf_manifest --source-sha "$GITHUB_SHA"
+          cmp proposed/result.json "$RUNNER_TEMP/recheck/result.json"
+          mkdir -p "$RUNNER_TEMP/sandbox" proof
+          cp scripts/smartdish_e_perf_runtime_manifest.py scripts/smartdish_e_perf_runtime_binding.py scripts/smartdish_e_perf_profile.py tests/test_smartdish_e_perf_runtime_manifest.py "$RUNNER_TEMP/sandbox/"
+          chmod -R a+rX "$RUNNER_TEMP/sandbox"
+          docker pull python:3.12-slim
+          image="$(docker image inspect python:3.12-slim --format '{{index .RepoDigests 0}}')"
+          echo "$image" > proof/test-image.txt
+          timeout 45s docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 32 --memory 256m --cpus 1 --user 65534:65534 -e PYTHONDONTWRITEBYTECODE=1 -v "$RUNNER_TEMP/sandbox:/candidate:ro" "$image" python -B /candidate/test_smartdish_e_perf_runtime_manifest.py -v 2>&1 | tee proof/tests.log
+          python scripts/smartdish_e_perf_runtime_wire.py
+          python scripts/smartdish_e_perf_runtime_wire.py --check
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          r=json.loads(Path("proposed/result.json").read_text())
+          assert r["status"]=="STATIC_CANDIDATE_ONLY" and r["files"]==["scripts/smartdish_e_perf_runtime_manifest.py"]
+          r.update(test_result="PERF05_MANIFEST_CANDIDATE_L0_PASS",candidate_blob_sha256=hashlib.sha256(Path(r["files"][0]).read_bytes()).hexdigest(),runtime_activation=False)
+          Path("proof/result.json").write_text(json.dumps(r,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-manifest-tested-${{ github.run_id }}
+          path: proof/
+  publish:
+    needs: candidate-test-first
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      pin: ${{ steps.commit.outputs.pin }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-auto-patch-${{ github.run_id }}-first
+          path: proposed
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-manifest-tested-${{ github.run_id }}
+          path: checked
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-manifest-route-${{ github.run_id }}
+          path: route
+      - name: Publish exact tested candidate without executing it
+        id: commit
+        run: |
+          set -euo pipefail
+          python scripts/smartdish_ci_agent_patch.py --root . --response proposed/response.json --out "$RUNNER_TEMP/recheck" --mode perf_manifest --source-sha "$GITHUB_SHA"
+          cmp proposed/result.json "$RUNNER_TEMP/recheck/result.json"
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          a=json.loads(Path("proposed/result.json").read_text());b=json.loads(Path("checked/result.json").read_text());r=json.loads(Path("route/route.json").read_text())
+          assert all(b[k]==v for k,v in a.items()) and b["test_result"]=="PERF05_MANIFEST_CANDIDATE_L0_PASS" and b["runtime_activation"] is False
+          assert a["files"]==["scripts/smartdish_e_perf_runtime_manifest.py"] and hashlib.sha256(Path(a["files"][0]).read_bytes()).hexdigest()==b["candidate_blob_sha256"]
+          assert r["task"]=="PERF05_RUNTIME_MANIFEST" and r["gate"]=="G03_OFF_PASS"
+          PY
+          test "$(git diff --cached --name-only)" = scripts/smartdish_e_perf_runtime_manifest.py
+          git -c user.name='smartdish-ci[bot]' -c user.email='smartdish-ci[bot]@users.noreply.github.com' commit -m 'feat(SmartDish): isolated independently tested runtime manifest candidate'
+          pin="$(git rev-parse HEAD)"
+          test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
+          branch="ci/perf-manifest-$GITHUB_RUN_ID"
+          test -z "$(git ls-remote --heads origin "refs/heads/$branch")"
+          git push origin "$pin:refs/heads/$branch"
+          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$pin"
+          echo "pin=$pin" >> "$GITHUB_OUTPUT"
+  remote-verify:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.pin }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-manifest-tested-${{ github.run_id }}
+          path: checked
+      - name: Verify remote candidate bytes and parent
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
+          test "$(git diff --name-only HEAD^ HEAD)" = scripts/smartdish_e_perf_runtime_manifest.py
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          r=json.loads(Path("checked/result.json").read_text())
+          assert hashlib.sha256(Path("scripts/smartdish_e_perf_runtime_manifest.py").read_bytes()).hexdigest()==r["candidate_blob_sha256"]
+          assert r["test_result"]=="PERF05_MANIFEST_CANDIDATE_L0_PASS"
+          PY
+  integrate:
+    needs: [publish, remote-verify]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      pin: ${{ steps.commit.outputs.pin }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-manifest-tested-${{ github.run_id }}
+          path: checked
+      - name: Trusted wiring and fast-forward only on exact feature HEAD
+        id: commit
+        env:
+          CANDIDATE: ${{ needs.publish.outputs.pin }}
+        run: |
+          set -euo pipefail
+          branch=feat/smartdish-e-observation-performance
+          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          git fetch --no-tags origin "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^")" = "$GITHUB_SHA"
+          test "$(git diff --name-only "$GITHUB_SHA" "$CANDIDATE")" = scripts/smartdish_e_perf_runtime_manifest.py
+          git checkout --detach "$CANDIDATE"
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          r=json.loads(Path("checked/result.json").read_text())
+          assert hashlib.sha256(Path("scripts/smartdish_e_perf_runtime_manifest.py").read_bytes()).hexdigest()==r["candidate_blob_sha256"]
+          PY
+          python scripts/smartdish_e_perf_runtime_wire.py
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=Path("docs/reports/smartdish/e/performance")
+          p=d/"PERF_AUTO_STATE.json";s=json.loads(p.read_text());r=json.loads(Path("checked/result.json").read_text())
+          assert s["next_task"]=="PERF05_RUNTIME_MANIFEST" and s["task_status"]=="READY_NEEDS_TRUSTED_INTEGRATION_SCOPE"
+          s["completed"]["PERF05_RUNTIME_MANIFEST_L0"]={"source_sha":os.environ["CANDIDATE"],"run_id":int(os.environ["GITHUB_RUN_ID"]),"result":"PASS_CANDIDATE_L0_INTEGRATED_FOLLOWUP_PENDING","blob_sha256":r["candidate_blob_sha256"]}
+          s["task_status"]="L0_INTEGRATED_FOLLOWUP_PENDING"
+          p.write_text(json.dumps(s,indent=2)+"\n")
+          (d/("AUTO_MANIFEST_"+os.environ["GITHUB_RUN_ID"]+"_EDU_KO.md")).write_text("# PERF05 Runtime Manifest auto development\n\n- WHY: bind runtime profile to source/run/mode/config evidence.\n- WHAT: independently verified candidate; trusted prelaunch and archive review hooks.\n- TEST: isolated L0 pass, exact candidate remote verification. Follow-up integrated CI pending.\n- LIMIT: no L1/L2, Owner acceptance or motion authority. No main merge.\n- Candidate: "+os.environ["CANDIDATE"]+"\n")
+          PY
+          git add scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_qa_adapter.py docs/reports/smartdish/e/performance/PERF_AUTO_STATE.json docs/reports/smartdish/e/performance/AUTO_MANIFEST_*_EDU_KO.md
+          test "$(git diff --cached --name-only | wc -l)" -eq 4
+          git -c user.name='smartdish-ci[bot]' -c user.email='smartdish-ci[bot]@users.noreply.github.com' commit -m 'feat(SmartDish): trusted runtime manifest wiring and scoped cursor advance'
+          pin="$(git rev-parse HEAD)"
+          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          git push origin "$pin:refs/heads/$branch"
+          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$pin"
+          echo "pin=$pin" >> "$GITHUB_OUTPUT"
+  verify-integrated:
+    needs: integrate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.integrate.outputs.pin }}
+          persist-credentials: false
+          fetch-depth: 3
+      - name: Explicit successor CI
+        run: |
+          set -euo pipefail
+          python scripts/smartdish_e_perf_runtime_wire.py --check
+          mkdir -p "$RUNNER_TEMP/sandbox"
+          cp scripts/smartdish_e_perf_runtime_manifest.py scripts/smartdish_e_perf_runtime_binding.py scripts/smartdish_e_perf_profile.py tests/test_smartdish_e_perf_runtime_manifest.py "$RUNNER_TEMP/sandbox/"
+          chmod -R a+rX "$RUNNER_TEMP/sandbox"
+          docker pull python:3.12-slim
+          image="$(docker image inspect python:3.12-slim --format '{{index .RepoDigests 0}}')"
+          timeout 45s docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 32 --memory 256m --cpus 1 --user 65534:65534 -e PYTHONDONTWRITEBYTECODE=1 -v "$RUNNER_TEMP/sandbox:/candidate:ro" "$image" python -B /candidate/test_smartdish_e_perf_runtime_manifest.py -v
+          python -m py_compile scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_qa_adapter.py
+          PYTHONPATH=scripts python - <<'PY'
+          import subprocess
+          from smartdish_e_perf_runtime_binding import verify_archive
+          new=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          old=subprocess.check_output(["git","rev-parse","HEAD^^"],text=True).strip()
+          assert verify_archive({},".",old,"r1",True) is None
+          for sha,code in ((new,"PERF_RUNTIME_MANIFEST_MISSING"),("f"*40,"PERF_RUNTIME_SOURCE_UNPROVEN")):
+              try:verify_archive({},".",sha,"r1",True)
+              except ValueError as exc:assert str(exc)==code
+              else:raise AssertionError("missing manifest allowed")
+          PY
+          echo PERF05_RUNTIME_MANIFEST_INTEGRATED_L0_PASS
+  seal:
+    needs: [integrate, verify-integrated]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      pin: ${{ steps.seal.outputs.pin }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.integrate.outputs.pin }}
+      - name: Record successor result and prevent repetition
+        id: seal
+        run: |
+          set -euo pipefail
+          branch=feat/smartdish-e-observation-performance
+          pin="$(git rev-parse HEAD)"
+          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$pin"
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          d=Path("docs/reports/smartdish/e/performance");p=d/"PERF_AUTO_STATE.json";s=json.loads(p.read_text())
+          assert s["task_status"]=="L0_INTEGRATED_FOLLOWUP_PENDING"
+          s["completed"]["PERF05_RUNTIME_MANIFEST_L0"]["result"]="PASS_INTEGRATED_L0_ONLY"
+          s["completed"]["PERF05_RUNTIME_MANIFEST_L0"]["integrated_sha"]=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          s["task_status"]="L0_INTEGRATED_PASS_L1_PENDING";p.write_text(json.dumps(s,indent=2)+"\n")
+          with (d/("AUTO_MANIFEST_"+os.environ["GITHUB_RUN_ID"]+"_EDU_KO.md")).open("a") as f:f.write("\n- Successor integrated L0 CI PASS. Actual L1/L2 remain pending. Do not repeat the completed candidate task.\n")
+          PY
+          git add docs/reports/smartdish/e/performance/PERF_AUTO_STATE.json docs/reports/smartdish/e/performance/AUTO_MANIFEST_*_EDU_KO.md
+          git -c user.name='smartdish-ci[bot]' -c user.email='smartdish-ci[bot]@users.noreply.github.com' commit -m 'docs(SmartDish): seal runtime manifest integrated L0 result'
+          git push origin "HEAD:refs/heads/$branch"
+          echo "pin=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  finalizer:
+    needs: [route, develop, candidate-test-first, publish, remote-verify, integrate, verify-integrated, seal]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Seal terminal outcome without promoting product gate
+        env:
+          ROUTE: ${{ needs.route.result }}
+          DEVELOP: ${{ needs.develop.result }}
+          TEST: ${{ needs.candidate-test-first.result }}
+          PUBLISH: ${{ needs.publish.result }}
+          REMOTE: ${{ needs.remote-verify.result }}
+          INTEGRATE: ${{ needs.integrate.result }}
+          VERIFY: ${{ needs.verify-integrated.result }}
+          SEAL: ${{ needs.seal.result }}
+          CANDIDATE: ${{ needs.publish.outputs.pin }}
+          INTEGRATED: ${{ needs.integrate.outputs.pin }}
+          SEALED: ${{ needs.seal.outputs.pin }}
+        run: |
+          mkdir -p final
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          stages={k:os.environ[k] for k in ("ROUTE","DEVELOP","TEST","PUBLISH","REMOTE","INTEGRATE","VERIFY","SEAL")}
+          status="PASS_INTEGRATED_L0_ONLY_L1_PENDING" if all(v=="success" for v in stages.values()) else "HOLD_OR_FAIL"
+          r=dict(result=status,source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],candidate_sha=os.environ["CANDIDATE"],integrated_sha=os.environ["INTEGRATED"],sealed_sha=os.environ["SEALED"],stages=stages,owner_acceptance="HOLD",motion_authorization="NONE")
+          Path("final/result.json").write_text(json.dumps(r,indent=2))
+          Path("final/EDU_KO.md").write_text("# AUTO-04 terminal receipt\n\n"+json.dumps(r,ensure_ascii=False)+"\nNo L1/L2 or Owner PASS. Classify any failure before new bounded request.\n")
+          print(json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-manifest-final-${{ github.run_id }}
+          path: final/
