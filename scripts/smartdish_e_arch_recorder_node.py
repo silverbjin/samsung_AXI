@@ -67,7 +67,9 @@ def main():
         (Path(a.out) / "ready.json").write_text(json.dumps(dict(scope="SHADOW_ONLY", topics=sorted(names))))
         while not stop and recorder.writer_error is None:
             executor.spin_once(timeout_sec=.05)
-            if startup is not None:startup.publish(time.monotonic(),recorder)
+            if startup is not None:
+                startup.publish(time.monotonic(),recorder)
+                if startup.finished:startup=None
     finally:
         try:
             if executor is not None:

@@ -121,7 +121,8 @@ def main():
                 row["nominal_registration_handoff"]=nominal_seed
                 if row["identity"] is None:last_idle=row
             writer.offer(row)
-            if startup:safety_publish(a.safety_out/"startup_data.json",row)
+            if startup:
+                startup=not safety_publish(a.safety_out/"startup_data.json",row,writer)
             if heartbeat_due(now,last_beat,row["identity"],last_id,new_fault):
                 if new_fault:immediate_fault_beats+=1
                 h=dict(source_sha=source,run_id=run,identity=row["identity"],health_seq=row["health_seq"],

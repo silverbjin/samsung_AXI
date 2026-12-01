@@ -1,0 +1,4 @@
+# PERF06 Cycle 2 — startup receipt focused qualification (candidate)
+- New L0 checks missing/stale/wrong-identity/writer-fault/authority. Actual DDS fixture domain227 runs production raw Recorder process and independent LiveSafetyInputs, no goal/no velocity command/no Gazebo. Withhold streams, prove rejection, resume and prove actual input admission, withhold again and reject stale, reacquire. No repetition of existing PASS fixtures.
+- On DDS PASS only, reuse changed paired actual OFF/ON workflow. Independent archive verifier checks original raw callback counts and typed snapshot before first accepted UUID, not only the readiness JSON. Existing B/raw/shadow/strict safety unchanged. No Owner activation and no C++ changes without new measured bottleneck.
+- Actual results pending; original RED retained. No model call, no paid provider. Next run bound to exact new functional Git blobs and prior terminal RED.

@@ -29,13 +29,15 @@ def fresh(now,at,limit):
 class RawStartup:
     def __init__(self,path,source,run):
         self.path=Path(path);self.source=source;self.run=str(run)
-        self.rows={};self.last=0.
+        self.rows={};self.last=0.;self.finished=False
     def receive(self,topic,at):
         if topic in TOPICS or topic.startswith("/smartdish/a04/contact/") or topic=="/arch_fixture/contact":
             old=self.rows.get(topic,{"count":0})
             self.rows[topic]={"count":old["count"]+1,"at":at}
     def publish(self,now,recorder):
-        if (self.path.parent.parent/"startup_admitted.json").exists() or now-self.last<.1:return
+        if (self.path.parent.parent/"startup_admitted.json").exists():
+            self.finished=True;return
+        if now-self.last<.1:return
         self.last=now
         atomic(self.path,dict(source_sha=self.source,run_id=self.run,kind="RAW",
             steady_s=now,topics=self.rows,dropped=recorder.buffer.dropped,
@@ -50,10 +52,14 @@ def safety_record(row):
         robot_at=(i["robot"] or {}).get("steady_s"),contact_seen=i["contact"]["seen"],
         contact_fault=i["contact"]["fault"],input_faults=i["input_faults"])
 
-def safety_publish(path,row):
+def safety_publish(path,row,writer=None):
     path=Path(path)
-    if not (path.parent.parent/"startup_admitted.json").exists():
-        atomic(path,safety_record(row))
+    if (path.parent.parent/"startup_admitted.json").exists():return True
+    record=safety_record(row)
+    if writer is not None:
+        record["writer_dropped"]=writer.dropped;record["writer_error"]=writer.error
+    atomic(path,record)
+    return False
 
 def evaluate(raw,safety,source,run,now):
     """Both independent streams must have actual received data before first arm."""
@@ -66,6 +72,7 @@ def evaluate(raw,safety,source,run,now):
             item=raw["topics"][topic]
             if type(item["count"]) is not int or item["count"]<count or not fresh(now,item["at"],age):return False
         if not any((t.startswith("/smartdish/a04/contact/") or t=="/arch_fixture/contact") and type(v["count"]) is int and v["count"]>0 for t,v in raw["topics"].items()):return False
+        if safety.get("writer_dropped",0)!=0 or safety.get("writer_error") is not None:return False
         if safety["identity"] is not None or safety["input_faults"] or safety["contact_fault"] is not None or safety["contact_seen"] is not True:return False
         if set(safety["checks"])!=set(CHECKS) or any(v!="PASS" for v in safety["checks"].values()):return False
         return (fresh(now,safety["scan_at"],.8) and fresh(now,safety["odom_at"],.3)
