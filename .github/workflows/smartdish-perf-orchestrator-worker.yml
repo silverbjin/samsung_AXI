@@ -1,0 +1,24 @@
+name: SmartDish PERF orchestrator worker
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        type: choice
+        options: [terminal, probe]
+        required: true
+      event_run:
+        type: string
+        required: true
+      event_sha:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  default-branch-registration-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - run: |
+          echo "Registration only; dispatch the reviewed feature branch worker."
+          exit 2
