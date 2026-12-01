@@ -1,0 +1,5 @@
+# PERF-03/04 공통 병목 실험 — ROS 공식 C++ 타입 기반 Contact projection
+## WHY
+Owner RED safety typed CDR conversion median784.630ms/3924, state dispatch7.883ms. Existing exact TF cannot be cached by stamp. Recorder L2 RED remains. Test whether conversion of unused contact geometry into Python objects dominates before adding any runtime dependency.
+## WHAT/HOW
+Offline experimental shared library uses ROS Jazzy rclcpp::Serialization for actual Contacts and Clock, extracts only original header stamp and ordered exact collision names (all hits, no filtering); ctypes returns bounded binary projection (not CDR parser). Compare full projected fields and existing SafetyInputState snapshot, per-topic and aggregate CPU ABBAAB three repeats, test empty/invalid-kind/bounded-output rejection. Actual installed Owner C++ headers/libs and tools available; isolated temp build only, no apt/install/host changes, no DDS/motion. No product code or safety authority changes. Source hash and actual results pending. This is a dependency investigation, not PERF-04 gate promotion.
