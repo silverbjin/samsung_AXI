@@ -27,7 +27,9 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           SMARTDISH_CI_APT_LOG_DIR=perf-retry/apt bash scripts/smartdish_e_ci_apt.sh python3-numpy python3-scipy python3-pil python3-yaml ros-jazzy-tf2-ros ros-jazzy-tf2-msgs
+          set +u
           source /opt/ros/jazzy/setup.bash
+          set -u
           python3 -m py_compile tests/smartdish_e_perf_registration_retry_dds.py
           sha256sum tests/smartdish_e_perf_registration_retry_dds.py scripts/smartdish_e_arch_registration_shadow.py scripts/smartdish_e_arch_tf_inputs.py > perf-retry/source.sha256
           timeout --signal=TERM --kill-after=3s 30s python3 -u tests/smartdish_e_perf_registration_retry_dds.py perf-retry/actual
