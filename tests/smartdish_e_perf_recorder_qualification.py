@@ -59,12 +59,25 @@ def main():
                 time.sleep(.2)
             finally:rc=stop(proc,signal.SIGKILL)
             require(rc==-signal.SIGKILL and not (interrupted/"raw/receipt.json").exists(),"INTERRUPT_MUST_NOT_SEAL")
-            clear()
+            # SIGKILL cannot send DDS participant disposal. A surviving publisher
+            # can retain a matched endpoint until the middleware lease expires.
+            stale_matches=sum(p.get_subscription_count() for p in pubs.values())
         answer=dict(scope="ACTUAL_RECORDER_QUALIFICATION_NOT_PRODUCT",source_sha=pin,original_run=original,
-                    normal=result,interrupted=dict(exit=rc,receipt_exists=False,admission="REJECT_MISSING_RECEIPT"),
+                    normal=result,interrupted=dict(exit=rc,receipt_exists=False,admission="REJECT_MISSING_RECEIPT",
+                    immediate_old_participant_matches=stale_matches),
                     motion_authorization="NONE",acceptance=False)
-        with output.open("x") as f:json.dump(answer,f,indent=2)
-        print(json.dumps(answer,separators=(",",":")))
     finally:node.destroy_node();rclpy.shutdown()
-    return 0
+    # Check a new participant after both owned processes have exited. A stale
+    # cached endpoint on the old publisher is not a living OS process.
+    rclpy.init();probe=rclpy.create_node("perf_recorder_post_interrupt")
+    try:
+        until=time.monotonic()+2
+        while time.monotonic()<until:rclpy.spin_once(probe,timeout_sec=.1)
+        nodes=[x for x in probe.get_node_names_and_namespaces() if x[0]!="perf_recorder_post_interrupt"]
+        topics=[x for x in probe.get_topic_names_and_types() if x[0].startswith("/perf_executor_fixture/")]
+        answer["fresh_graph"]=dict(other_nodes=nodes,fixture_topics=topics,clear=not nodes and not topics)
+    finally:probe.destroy_node();rclpy.shutdown()
+    with output.open("x") as f:json.dump(answer,f,indent=2)
+    print(json.dumps(answer,separators=(",",":")))
+    return 0 if answer["fresh_graph"]["clear"] else 3
 if __name__=="__main__":raise SystemExit(main())

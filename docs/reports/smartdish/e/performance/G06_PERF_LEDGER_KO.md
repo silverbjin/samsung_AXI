@@ -61,3 +61,5 @@ PERF-03 Cycle4 persistent Recorder candidate scoped PASS: df76d0ba69e2008c6fc170
 PERF-03 Cycle5 production high-rate / affected writer negative qualification candidate committed; CI and actual Owner isolated execution pending.
 
 Cycle5 added independent reviewer rejection fixtures and existing writer/IPC regression; no synthetic CPU value in actual-node qualification. New CI pending.
+
+PERF-03 Cycle5 L0 46573355582 PASS22; actual qualification first FAIL after SIGKILL at old-publisher discovery cleanup. Fresh independent graph zero nodes/topics. Correct only fixture cleanup semantics, retain normal graceful and independent fresh graph check; no product deadline change. Reverify.
