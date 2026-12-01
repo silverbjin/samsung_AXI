@@ -1,0 +1,55 @@
+{
+  "scope": "ACTUAL_RECORDER_QUALIFICATION_NOT_PRODUCT",
+  "source_sha": "4574dcfd68eb36fdca94cee87dcdf8467bae82dd",
+  "original_run": "20261201T033039Z-450",
+  "normal": {
+    "receipt": {
+      "capacity": 4096,
+      "dropped": 0,
+      "queue_high_water": 12,
+      "raw_compression": "gzip",
+      "raw_file": "raw_dds.jsonl.gz",
+      "raw_sha256": "f31f609d42826dff773c8500f98d8dde276abdf5187e28927fed8e9299f5738b",
+      "received": 4237,
+      "recorder_integrity": "COMPLETE",
+      "release_status": "HOLD_INDEPENDENT_QA_REQUIRED",
+      "run_id": "qualify",
+      "schema_version": 1,
+      "scope": "SHADOW_RAW_DDS_ONLY_NOT_SAFETY_OR_QA",
+      "source_sha": "4574dcfd68eb36fdca94cee87dcdf8467bae82dd",
+      "writer_error": null,
+      "writer_stopped": true,
+      "written": 4237
+    },
+    "per_topic_exact": true,
+    "expected": 4237,
+    "received": 4237,
+    "topic_counts": {
+      "/perf_executor_fixture/t2": 1307,
+      "/perf_executor_fixture/t10": 1307,
+      "/perf_executor_fixture/t35": 1307,
+      "/perf_executor_fixture/t7": 27,
+      "/perf_executor_fixture/t1": 66,
+      "/perf_executor_fixture/t4": 105,
+      "/perf_executor_fixture/t39": 25,
+      "/perf_executor_fixture/t6": 26,
+      "/perf_executor_fixture/t0": 13,
+      "/perf_executor_fixture/t9": 26,
+      "/perf_executor_fixture/t8": 26,
+      "/perf_executor_fixture/t3": 2
+    }
+  },
+  "interrupted": {
+    "exit": -9,
+    "receipt_exists": false,
+    "admission": "REJECT_MISSING_RECEIPT",
+    "immediate_old_participant_matches": 12
+  },
+  "motion_authorization": "NONE",
+  "acceptance": false,
+  "fresh_graph": {
+    "other_nodes": [],
+    "fixture_topics": [],
+    "clear": true
+  }
+}
