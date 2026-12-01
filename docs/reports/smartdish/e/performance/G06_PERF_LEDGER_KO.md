@@ -81,3 +81,5 @@ PERF-03/04 shared bottleneck next experiment: official ROS native projection vs 
 PERF-03/04 native projection scoped experiment PASS: 8172f06d21433cadca36ee6f79ce78760a65085f, actual Owner CMake Release compile, 3924 actual CDR field/state equality, Python666.296→native28.046ms (-95.79%), 3 negative bounds, verified receipt. Full archive and actual DDS safety equivalence pending; no production library/authority change. PERF03 L2 FAIL_HOLD.
 
 PERF-03/04 Cycle2 full historical native projection and deterministic safety state negatives added; actual compile/replay pending. No live deployment or gate promotion.
+
+PERF-03/04 Cycle2 full replay PASS: 22da07ddb63e7fdbe0c95611a5464ef244521159, raw331045 verified, selected304990 (541982 hits) exact, 305 state checkpoints, nine negative cases. Receipt verified; actual DDS and native integration still pending, PERF03 FAIL_HOLD. No production changes.
