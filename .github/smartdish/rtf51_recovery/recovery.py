@@ -30,7 +30,7 @@ def verify_red():
     need("Built target rtf80_native_spool" in log,"RED_BUILD_MISSING")
     job=api("actions/jobs/142710078640")
     need(job["run_id"]==RED and job["head_sha"]==CTRL and job["status"]=="completed","RED_JOB_ID")
-    raw=gh("actions/jobs/142710078640/logs")
+    raw=subprocess.check_output(["gh","api","--allow-escape-sequences","repos/"+REPO+"/actions/jobs/142710078640/logs"],timeout=90)
     err=raw.decode("utf-8")
     need("Built target rtf80_native_spool" in err and "failed to initialize logging" in err and "Failed to create log directory '/nonexistent/.ros/log': 13" in err,"UNKNOWN_RED")
     return dict(result="ROS_LOG_DIRECTORY_PERMISSION",red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(raw).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
