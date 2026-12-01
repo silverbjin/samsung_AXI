@@ -49,3 +49,5 @@ PERF-03 IN_PROGRESS: actual installed rclpy spin_once add/remove/guard verified.
 PERF-03 Cycle1 actual component benchmark PASS: original JSON162.955ms -> cached81.754ms, exact sample logical bytes, full source verified; gzip163.293ms, binary experimental30.518ms. Choose cached canonical JSON only, runtime candidate implemented; CI/actual replay/DDS pending. No binary format change. PERF-03 IN_PROGRESS.
 
 PERF-03 Cycle2 encoder scoped PASS: 844af8368090f468e179a303196538d665e0de73, CI46571623900 (10 checks), native probe L0 CI46571623911 success; actual all331045 rows byte equal, 519922730 bytes exact hash, actual DDS 2/2 no drop, receipt independently verified. PERF-03 IN_PROGRESS pending main executor cost and affected negatives/integration; not product performance PASS. No user action now.
+
+PERF-03 Cycle3 isolated executor A/B benchmark candidate, actual archive 5s loaded, remapped topics/51 manifest subscriptions, ABBA, same QoS, no product runtime change. L0/actual DDS pending.
