@@ -8,7 +8,10 @@ ART=15501182305
 DIGEST="60dfdf36a8c37433a527f9cf45ef5a1cebf6040feadd5ebebb19ce6238dac815"
 CTRL="c912f20a8bcc05a318b3263bb45583593d994313"
 PROD="9b2ed56fa19ff732cd4a146842490d87b458dddd"
-REPAIR_BASE="3b51d75114a1a76f04ed284d4f58e65cb6afcd1b"
+REPAIR_BASE="cd4d7c2cd451fb9fae1dfea677128baeebc42b67"
+THIRD_RED=46678414073
+THIRD_ART=15504441568
+THIRD_DIGEST="0dfc90b33879fed7815d7a33f4c72965fc1a4dc8da516eb0c39f175ff7008196"
 SECOND_RED=46677644006
 SECOND_ART=15504065956
 SECOND_DIGEST="2fc399623e7dcc72fb239578801950e8aeba7757f8c7e315de7145eddad87645"
@@ -44,7 +47,14 @@ def verify_red():
     with zipfile.ZipFile(io.BytesIO(b2)) as z:
         need(z.namelist()==["dds.log"] and z.testzip() is None,"SECOND_ZIP")
         need("AMENT_TRACE_SETUP_FILES: unbound variable" in z.read("dds.log").decode(),"SECOND_UNKNOWN_RED")
-    return dict(result="ROS_LOG_DIRECTORY_PERMISSION_AND_AMENT_NOUNSET",second_red=SECOND_RED,second_artifact=SECOND_ART,second_digest=SECOND_DIGEST,repair_base=REPAIR_BASE,red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(raw).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
+    third=api("actions/runs/"+str(THIRD_RED))
+    need(third["head_sha"]=="f900b47f51579d4ec8f25f6a99ef7ad849383b18" and third["head_branch"]=="main" and third["head_repository"]["full_name"]==REPO and third["path"].split("@")[0]==".github/workflows/"+WORK and third["display_title"]=="RTF51 recovery verify" and third["status"]=="completed" and third["conclusion"]=="failure" and third["run_attempt"]==1,"THIRD_RED_ID")
+    a3=api("actions/artifacts/"+str(THIRD_ART));need(a3["workflow_run"]["id"]==THIRD_RED and not a3["expired"] and a3["digest"]=="sha256:"+THIRD_DIGEST,"THIRD_ART_ID")
+    b3=gh("actions/artifacts/"+str(THIRD_ART)+"/zip");need(hashlib.sha256(b3).hexdigest()==THIRD_DIGEST,"THIRD_ART_SHA")
+    with zipfile.ZipFile(io.BytesIO(b3)) as z:
+        need(z.namelist()==["dds.log"] and z.testzip() is None,"THIRD_ZIP")
+        log3=z.read("dds.log").decode();need("Built target rtf80_native_spool" in log3 and 'wait(lambda:(out/"warm").exists(),10)' in log3 and "AssertionError" in log3,"THIRD_UNKNOWN_RED")
+    return dict(result="RTF51_WARMUP_INCOMPLETE_AFTER_ENV_FIXES",third_red=THIRD_RED,third_artifact=THIRD_ART,third_digest=THIRD_DIGEST,second_red=SECOND_RED,second_artifact=SECOND_ART,second_digest=SECOND_DIGEST,repair_base=REPAIR_BASE,red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(raw).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
 def dispatch(phase,pin,parent):
     args=dict(ref="main",inputs=dict(phase=phase,candidate=pin,parent=str(parent)))
     subprocess.run(["gh","api","-X","POST","repos/"+REPO+"/actions/workflows/"+WORK+"/dispatches","--input","-"],input=json.dumps(args),text=True,check=True,timeout=45)
