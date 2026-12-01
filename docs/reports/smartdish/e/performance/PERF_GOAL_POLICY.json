@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "goal_id": "PERF06_NATIVE_OFF_ON",
+  "completion": "STRICT_OFF_ON_PAIR_AND_INDEPENDENT_ORIGINAL_EVIDENCE_PASS",
+  "owner_acceptance": "HOLD",
+  "motion_authorization": "NONE",
+  "current_event": {
+    "run": 46605528977,
+    "sha": "db53b0145246d275f1e12d7bc828c8370c28587e",
+    "artifact_id": 15465464537,
+    "digest": "sha256:7a9e31dbf9b42237f8f48e8d92f88e67efaa3c96e5a51605f759027f500aa277"
+  },
+  "recipes": [
+    {
+      "id": "POSE_ORIGINAL_BRACKET",
+      "candidate_sha": "813572337147a885886e8c3ed089b9da57d219dd",
+      "when": "DISH_RELATIVE_POSE_LIMIT_AND_ORIGINAL_77MS_JOIN_SKEW_WITH_SAME_TICK_ECM_XY_BELOW_LIMIT",
+      "source_change": true,
+      "scope": "CI_ONLY",
+      "max_uses": 1
+    }
+  ],
+  "execution": {
+    "max_ai_calls_per_failure": 1,
+    "max_ai_credits_per_call": 30,
+    "max_changed_trials": 3,
+    "wait_seconds_per_ci": 6500,
+    "no_identical_source_repeat": true,
+    "no_paid_fallback": true,
+    "stop_reasons": [
+      "GOAL_PASS",
+      "OWNER_ACTION_REQUIRED",
+      "FREE_BUDGET_EXHAUSTED",
+      "SAFETY_CONTRACT_APPROVAL_REQUIRED",
+      "NO_NEW_EVIDENCE_BASED_ADMISSIBLE_REPAIR",
+      "PLATFORM_EXECUTION_BLOCKED"
+    ],
+    "next_on_red": "AUTO_ORIGINAL_EVIDENCE_AND_DIAGNOSIS_THEN_SELECT_UNUSED_ADMISSIBLE_RECIPE",
+    "report_each_cycle": true
+  }
+}

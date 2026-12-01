@@ -75,6 +75,13 @@ jobs:
           ref="refs/heads/ci/perf-orch-event-"+str(r["run_id"])+"-1"
           existing=subprocess.check_output(["git","ls-remote","--heads","origin",ref],text=True).strip()
           route="DUPLICATE_HOLD" if existing else r["route"]
+          # The registered goal supervisor owns the new pose candidate. Avoid a
+          # second Copilot call from the legacy product relay.
+          goal=Path("docs/reports/smartdish/e/performance/PERF_GOAL_POLICY.json")
+          if goal.is_file():
+              gp=json.loads(goal.read_text())
+              if any(x["candidate_sha"]==r["source_sha"] for x in gp["recipes"]):
+                  route="GOAL_SUPERVISED"
           # Exactly one recovery for the proven pre-inference log acquisition RED.
           # A generic failed/cancelled AI call never authorizes another call.
           if existing and os.environ["GITHUB_EVENT_NAME"]=="push" and os.environ["GITHUB_REF"]=="refs/heads/feat/smartdish-perf-orchestrator":
@@ -223,7 +230,7 @@ jobs:
           path: dispatch/
   seal:
     needs: [route, claim, diagnose, successor-probe]
-    if: ${{ always() && !cancelled() && needs.route.outputs.route != 'DISPATCH_PROBE_PASS' && needs.route.outputs.route != 'DUPLICATE_HOLD' }}
+    if: ${{ always() && !cancelled() && needs.route.outputs.route != 'DISPATCH_PROBE_PASS' && needs.route.outputs.route != 'DUPLICATE_HOLD' && needs.route.outputs.route != 'GOAL_SUPERVISED' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

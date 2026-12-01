@@ -1,0 +1,5 @@
+# PERF06 goal-oriented execution policy
+- Goal is strict native OFF + synthetic ON + independent B/raw/shadow/startup/scan evidence, not CI completion. Owner acceptance and release remain HOLD.
+- Actual original RED46605528977 -> independent hash/ECM/pose time review -> selects unused source candidate 813572337147a885886e8c3ed089b9da57d219dd -> L0/L1/actual changed OFF/ON -> goal supervisor remains active in GitHub runner until terminal -> exact independent evidence -> PASS or automatic new fault diagnosis.
+- No identical-source physical retry, no paid API, no threshold relaxation, no Owner operations, no arbitrary agent runtime mutation. Existing external producer relay retained. New RED without admissible unused recipe is explicitly BLOCKED, not PASS. Scope limitation: currently one registered deterministic pose recipe, so universal repeated repair is not established; need further admissible recipes for novel failures. 
+- Goal state and educational report committed per cycle. This implementation uses bounded actual GitHub Actions execution, not background chat. 

@@ -1,0 +1,235 @@
+name: SmartDish PERF06 goal supervisor
+run-name: PERF06 goal supervisor
+on:
+  push:
+    branches: [feat/smartdish-perf-orchestrator]
+    paths: ['docs/reports/smartdish/e/performance/PERF_GOAL_POLICY.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-perf06-goal-supervisor
+  cancel-in-progress: false
+jobs:
+  admit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      pin: ${{ steps.admit.outputs.pin }}
+      recipe: ${{ steps.admit.outputs.recipe }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Goal policy contract tests
+        run: |
+          python -m py_compile scripts/smartdish_perf_goal.py
+          python tests/test_smartdish_perf_goal.py -v
+      - name: Admit exact new physical failure and select unused repair
+        id: admit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = silverbjin/samsung_AXI
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-perf-orchestrator
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          mkdir -p evidence
+          python - <<'PY'
+          import os,sys,json,subprocess,base64
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          from smartdish_perf_goal import red_archive,select,api,run_info
+          p=json.loads(Path("docs/reports/smartdish/e/performance/PERF_GOAL_POLICY.json").read_text())
+          e=p["current_event"];r=run_info(e["run"])
+          assert r["head_sha"]==e["sha"] and r["head_branch"]=="feat/smartdish-e-observation-performance" and r["status"]=="completed" and r["conclusion"]=="failure" and r["run_attempt"]==1
+          j={x["name"]:x["conclusion"] for x in api(f'actions/runs/{e["run"]}/jobs?per_page=100')["jobs"]}
+          assert j["scan-l0"]==j["scan-dds"]=="success" and j["pair / actual-off"]=="failure" and j["pair / actual-on"]=="skipped"
+          red=red_archive(e["run"],e["sha"],"off",Path("evidence"),expected_id=e["artifact_id"],expected_digest=e["digest"])
+          assert red["scan_receipt"]["error"] is None and red["scan_receipt"]["max_gap_s"]<.8
+          route,recipe=select(p,red,[])
+          assert route=="DEVELOP" and recipe["id"]=="POSE_ORIGINAL_BRACKET"
+          pin=recipe["candidate_sha"]
+          assert api("git/ref/heads/feat/smartdish-e-observation-performance")["object"]["sha"]==pin
+          q=api("contents/docs/reports/smartdish/e/performance/PERF06_SCAN_RECIPE.json?ref="+pin)
+          q=json.loads(base64.b64decode(q["content"]))
+          assert q["red_run"]==e["run"] and q["red_source"]==e["sha"] and q["red_artifact_digest"]==e["digest"] and q["task"]=="PERF06_GOAL_POSE_BRACKET"
+          red["selected_recipe"]=recipe;red["goal_id"]=p["goal_id"]
+          Path("evidence/admission.json").write_text(json.dumps(red,indent=2,allow_nan=False))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("pin="+pin+"\nrecipe="+recipe["id"]+"\n")
+          print(json.dumps({"route":route,"recipe":recipe,"pose_join":red["pose_join"],"scan_receipt":red["scan_receipt"]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf-goal-admission-${{ github.run_id }}
+          path: evidence/
+  dispatch:
+    needs: admit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: write
+    outputs:
+      product_run: ${{ steps.dispatch.outputs.product_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Claim goal cycle and dispatch exact changed product source
+        id: dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIN: ${{ needs.admit.outputs.pin }}
+        run: |
+          set -euo pipefail
+          ref=refs/heads/ci/perf-goal-46605528977-pose-original-bracket
+          test -z "$(git ls-remote --heads origin "$ref")"
+          git push origin "$GITHUB_SHA:$ref"
+          test "$(git ls-remote --heads origin "$ref" | cut -f1)" = "$GITHUB_SHA"
+          mkdir -p dispatch
+          python - <<'PY'
+          import os,subprocess,json,time
+          from pathlib import Path
+          repo="silverbjin/samsung_AXI";rid=os.environ["GITHUB_RUN_ID"];pin=os.environ["PIN"];branch="feat/smartdish-e-observation-performance"
+          assert subprocess.check_output(["git","ls-remote","--heads","origin","refs/heads/"+branch],text=True).split()[0]==pin
+          req=dict(ref=branch,inputs=dict(controller_run=rid,candidate_sha=pin))
+          subprocess.run(["gh","api","-X","POST","repos/"+repo+"/actions/workflows/smartdish-perf06-scan-recipe.yml/dispatches","--input","-"],input=json.dumps(req),text=True,check=True,timeout=45)
+          end=time.monotonic()+180
+          while True:
+              a=json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/actions/runs?head_sha="+pin+"&event=workflow_dispatch&per_page=100"],timeout=40))
+              rows=[x for x in a["workflow_runs"] if x["display_title"]=="PERF06 isolated Scan recipe "+rid and x["head_sha"]==pin and x["head_branch"]==branch and x["run_attempt"]==1]
+              assert len(rows)<=1
+              if rows:break
+              assert time.monotonic()<end,"GOAL_DISPATCH_NOT_OBSERVED";time.sleep(10)
+          run=rows[0]["id"];r=dict(goal_id="PERF06_NATIVE_OFF_ON",status="RUNNING",product_run=run,source_sha=pin,controller_run=int(rid),recipe="POSE_ORIGINAL_BRACKET",motion_authorization="NONE",owner_acceptance="HOLD")
+          Path("dispatch/result.json").write_text(json.dumps(r,indent=2));print(json.dumps(r))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("product_run="+str(run)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf-goal-dispatch-${{ github.run_id }}
+          path: dispatch/
+  supervise:
+    needs: [admit, dispatch]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    outputs:
+      route: ${{ steps.route.outputs.route }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Keep goal active until actual physical CI terminal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCT_RUN: ${{ needs.dispatch.outputs.product_run }}
+          PIN: ${{ needs.admit.outputs.pin }}
+        run: |
+          set -euo pipefail
+          python scripts/smartdish_perf_goal.py --run "$PRODUCT_RUN" --source "$PIN" --seconds 6500 --out terminal
+      - name: Choose goal outcome rather than CI outcome
+        id: route
+        run: |
+          python - <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          from smartdish_perf_goal import select
+          p=json.loads(Path("docs/reports/smartdish/e/performance/PERF_GOAL_POLICY.json").read_text())
+          e=json.loads(Path("terminal/goal_evidence.json").read_text())
+          route,recipe=select(p,e,["POSE_ORIGINAL_BRACKET"])
+          assert route in ("GOAL_PASS","AUTO_DIAGNOSE")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("route="+route+"\n")
+          print(route)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-goal-terminal-${{ github.run_id }}
+          path: terminal/
+  diagnose:
+    needs: supervise
+    if: needs.supervise.outputs.route == 'AUTO_DIAGNOSE'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      copilot-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-goal-terminal-${{ github.run_id }}
+          path: terminal
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Automatically investigate new failure evidence (no unapproved control patch)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN COPILOT_GITHUB_TOKEN OPENAI_API_KEY ANTHROPIC_API_KEY COPILOT_PROVIDER_API_KEY COPILOT_PROVIDER_BASE_URL
+          mkdir -p diagnosis
+          npm install -g @github/copilot@1.0.117
+          prompt='Read terminal/goal_evidence.json and docs/reports/smartdish/e/performance/PERF_GOAL_POLICY.json as data. Identify actual first failure and compare with old scan and pose issue. Propose next evidence-backed source change/test only; do not execute commands or modify any safety, timing or source. Return exactly JSON fields status,first_fault,hypothesis,evidence,impact,verification,patch with string values, status HOLD and patch empty. Distinguish known from unknown.'
+          set +e
+          timeout 240 copilot -p "$prompt" -s --no-ask-user --no-custom-instructions --disable-builtin-mcps --available-tools=view,grep,glob --allow-tool=read --max-ai-credits=30 > diagnosis/response.raw 2> diagnosis/cli.stderr
+          rc=$?;set -e;echo "$rc" > diagnosis/exit.txt
+          test "$rc" = 0
+          python scripts/smartdish_perf_diagnosis_admission.py diagnosis/response.raw diagnosis/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-goal-diagnosis-${{ github.run_id }}
+          path: diagnosis/
+  seal:
+    needs: [admit, dispatch, supervise, diagnose]
+    if: ${{ always() && !cancelled() && needs.dispatch.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: needs.supervise.result == 'success'
+        with:
+          name: perf-goal-terminal-${{ github.run_id }}
+          path: terminal
+      - uses: actions/download-artifact@v4
+        if: needs.diagnose.result == 'success'
+        with:
+          name: perf-goal-diagnosis-${{ github.run_id }}
+          path: diagnosis
+      - name: Persist outcome and evidence; no false PASS
+        env:
+          PRODUCT_RUN: ${{ needs.dispatch.outputs.product_run }}
+          PIN: ${{ needs.admit.outputs.pin }}
+          ROUTE: ${{ needs.supervise.outputs.route }}
+          SUP: ${{ needs.supervise.result }}
+          DIAG: ${{ needs.diagnose.result }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=Path("docs/reports/smartdish/e/performance")
+          e=Path("terminal/goal_evidence.json");a=Path("diagnosis/result.json")
+          outcome="GOAL_PASS_NATIVE_PERF06" if os.environ["SUP"]=="success" and os.environ["ROUTE"]=="GOAL_PASS" else "BLOCKED_NO_NEW_ADMISSIBLE_REPAIR" if os.environ["SUP"]=="success" and os.environ["DIAG"]=="success" else "BLOCKED_EXECUTION_OR_DIAGNOSIS"
+          r=dict(goal_id="PERF06_NATIVE_OFF_ON",result=outcome,controller_run=int(os.environ["GITHUB_RUN_ID"]),product_run=int(os.environ["PRODUCT_RUN"]),source_sha=os.environ["PIN"],used_recipes=["POSE_ORIGINAL_BRACKET"],motion_authorization="NONE",owner_acceptance="HOLD",evidence=json.loads(e.read_text()) if e.exists() else None,diagnosis=json.loads(a.read_text()) if a.exists() else None)
+          (d/"PERF06_GOAL_RESULT.json").write_text(json.dumps(r,ensure_ascii=False,indent=2)+"\n")
+          (d/"PERF06_GOAL_CYCLE_EDU_KO.md").write_text("# PERF06 goal cycle\n\n"+json.dumps(r,ensure_ascii=False,indent=2)+"\n\nOnly full strict native pair is goal PASS. Unknown/unregistered safety patch remains blocked, not successful completion.\n")
+          print(outcome)
+          PY
+          git add docs/reports/smartdish/e/performance/PERF06_GOAL_RESULT.json docs/reports/smartdish/e/performance/PERF06_GOAL_CYCLE_EDU_KO.md
+          git -c user.name='smartdish-ci[bot]' -c user.email='smartdish-ci[bot]@users.noreply.github.com' commit -m 'docs(SmartDish): persist goal terminal evidence and next decision'
+          git push origin "HEAD:refs/heads/ci/perf-goal-result-$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-goal-result-${{ github.run_id }}
+          path: docs/reports/smartdish/e/performance/PERF06_GOAL_RESULT.json
