@@ -2,6 +2,7 @@
 #include <rclcpp/rclcpp.hpp>
 #include <openssl/sha.h>
 #include <atomic>
+#include <algorithm>
 #include <chrono>
 #include <condition_variable>
 #include <cstdint>
@@ -40,9 +41,9 @@ struct Recorder{
   q.push_back(Row{received,at,ix,std::vector<unsigned char>(b,b+n)});queued_bytes+=n;high=std::max(high,q.size());bytes_high=std::max(bytes_high,queued_bytes);cv.notify_one();
  }
  void write() noexcept {
-  FILE* f=nullptr;try{
+  FILE* f=nullptr;std::vector<char> buf;try{
    int fd=::open((out/"raw.spool").c_str(),O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0600);require(fd>=0,"OPEN");f=fdopen(fd,"wb");if(!f){::close(fd);throw std::runtime_error("FDOPEN");}
-   std::vector<char> buf(1<<20);require(setvbuf(f,buf.data(),_IOFBF,buf.size())==0,"BUFFER");
+   buf.resize(1<<20);require(setvbuf(f,buf.data(),_IOFBF,buf.size())==0,"BUFFER");
    write_all(f,"SDRTF01\n",8);
    for(;;){
     Row r;{std::unique_lock<std::mutex> lk(m);cv.wait(lk,[&]{return done||!q.empty();});if(q.empty()){if(done)break;continue;}r=std::move(q.front());q.pop_front();queued_bytes-=r.bytes.size();}
