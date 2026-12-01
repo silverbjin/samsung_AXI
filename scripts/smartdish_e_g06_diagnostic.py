@@ -141,6 +141,10 @@ def main():
     work=destdir/(".work-"+run);work.mkdir(mode=0o700)
     dest=destdir/("SmartDish_G06_"+run+".zip")
     console=work/"console.log";files={"console.log":console}
+    if a.mode=="localization-probe":
+        for n in ("runtime.json","probe_result.json","map_server.log","manager.log","map_input.json"):
+            files["probe/"+n]=work/n
+    else:files.update(paths(home,run))
     rc=2;child=None;interrupted=[]
     def on_signal(sig,frame):
         interrupted.append(sig)
@@ -153,15 +157,13 @@ def main():
                 raise RuntimeError("ACTUAL_WSL2_TTY_REQUIRED")
             env=os.environ.copy()
             if a.mode=="localization-probe":
-                for n in ("runtime.json","probe_result.json","map_server.log","manager.log","map_input.json"):
-                    files["probe/"+n]=work/n
                 source_map(home,work)
                 save(work/"map_input.json",dict(original_run=ORIGINAL_RUN,original_archive_sha256=ORIGINAL_TAR,map_sha256=MAP_HASHES))
                 # Test only actual map server/manager. No service control of existing product.
                 env.update(ROS_DOMAIN_ID=str(200+os.getpid()%20),ROS_AUTOMATIC_DISCOVERY_RANGE="LOCALHOST")
                 cmd=["bash","-c",'source /opt/ros/jazzy/setup.bash && exec /usr/bin/python3 "$1" internal-probe --out "$2"',"probe",str(Path(__file__).resolve()),str(work)]
             else:
-                files.update(paths(home,run));env.update(SMARTDISH_E_DIAGNOSTIC_RUN_ID=run,SMARTDISH_E_BOOTSTRAP_SHA=PIN,SMARTDISH_E_OWNER_RELEASE_SHA=PIN)
+                env.update(SMARTDISH_E_DIAGNOSTIC_RUN_ID=run,SMARTDISH_E_BOOTSTRAP_SHA=PIN,SMARTDISH_E_OWNER_RELEASE_SHA=PIN)
                 boot=work/"bootstrap.sh"
                 subprocess.run(["curl","-fsSLo",str(boot),RAW+PIN+"/scripts/smartdish_e_product_owner_bootstrap.sh"],check=True)
                 if sha(boot)!=BOOT_SHA:raise RuntimeError("BOOTSTRAP_SHA")

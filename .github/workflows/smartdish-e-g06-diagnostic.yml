@@ -3,8 +3,7 @@ on:
   push:
     branches: [feat/smartdish-e-architecture-refactor]
     paths:
-      - 'scripts/smartdish_e_g06_diagnostic.py'
-      - 'tests/test_smartdish_e_g06_diagnostic.py'
+      - 'docs/reports/smartdish/e/architecture/ARCH_G06_MAP_ONLY_FIXTURE_REQUEST.json'
 permissions:
   contents: read
 jobs:
