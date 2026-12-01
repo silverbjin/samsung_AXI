@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task": "PERF06_SCAN_ISOLATED_INGRESS",
   "scope": "CI_NOMINAL_ONLY",
-  "product_sha": "b7f45a83da18bc282986d326041eec4fba31d557",
+  "product_sha": "db53b0145246d275f1e12d7bc828c8370c28587e",
   "original_run": 46598530813,
   "original_source": "eef14ddc7f058710b84b76f21cf70b96edd7eaff",
   "original_artifact": 15463202120,
@@ -14,5 +14,8 @@
   "next_on_pass": "PERF07_COMPACT_RECIPE_REQUIRED",
   "next_on_fail": "DIAGNOSE_FIRST_FAULT_NO_UNREGISTERED_PATCH",
   "motion_authorization": "NONE",
-  "owner_acceptance": "HOLD"
+  "owner_acceptance": "HOLD",
+  "registration_recovery_of": 46605098493,
+  "registration_run": 46605348205,
+  "failed_product_sha": "b7f45a83da18bc282986d326041eec4fba31d557"
 }

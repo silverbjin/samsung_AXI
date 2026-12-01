@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 6
     outputs:
       pin: ${{ steps.admit.outputs.pin }}
+      claim: ${{ steps.admit.outputs.claim }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,9 +49,26 @@ jobs:
           recipe=api("contents/docs/reports/smartdish/e/performance/PERF06_SCAN_RECIPE.json?ref="+pin)
           r=json.loads(base64.b64decode(recipe["content"]));assert r["task"]==q["task"] and r["red_run"]==q["original_run"] and r["red_artifact"]==q["original_artifact"] and r["max_ai_calls"]==0
           claim="refs/heads/ci/perf-orch-task-scan-"+str(q["original_run"])
-          assert not subprocess.check_output(["git","ls-remote","--heads","origin",claim],text=True).strip()
+          existing=subprocess.check_output(["git","ls-remote","--heads","origin",claim],text=True).strip()
+          if q.get("registration_recovery_of")==46605098493:
+              assert existing.split()[0]=="e66ceca09fe4c24f9ca09425f3cb72a8adaae234"
+              old=api("actions/runs/46605098493");assert old["head_sha"]==existing.split()[0] and old["status"]=="completed" and old["conclusion"]=="failure"
+              j={x["name"]:x for x in api("actions/runs/46605098493/jobs?per_page=100")["jobs"]}
+              assert j["admit"]["conclusion"]=="success" and j["dispatch"]["id"]==142495930931 and j["dispatch"]["conclusion"]=="failure"
+              log=subprocess.check_output(["gh","api","--allow-escape-sequences","repos/silverbjin/samsung_AXI/actions/jobs/142495930931/logs"],timeout=45)
+              assert b"Not Found (HTTP 404)" in log and b"/dispatches" in log
+              rr=api("actions/runs/"+str(q["registration_run"]))
+              assert rr["head_sha"]==pin and rr["status"]=="completed" and rr["conclusion"]=="success" and rr["event"]=="push"
+              jj={x["name"]:x["conclusion"] for x in api("actions/runs/"+str(q["registration_run"])+"/jobs?per_page=100")["jobs"]}
+              assert jj["registration"]=="success" and all(jj[k]=="skipped" for k in ("scan-l0","scan-dds","pair","final","orchestrator-relay"))
+              previous=api("actions/runs?head_sha="+q["failed_product_sha"]+"&event=workflow_dispatch&per_page=100")
+              assert not previous["workflow_runs"]
+              claim+="-registration-recovery"
+              assert not subprocess.check_output(["git","ls-remote","--heads","origin",claim],text=True).strip()
+          else:
+              assert not existing
           (Path("admitted")/"task.json").write_text(json.dumps(q|{"controller_run":int(os.environ["GITHUB_RUN_ID"]),"claim_ref":claim,"result":"SCAN_RECIPE_ADMITTED"},indent=2))
-          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("pin="+pin+"\n")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("pin="+pin+"\nclaim="+claim+"\n")
           PY
       - uses: actions/upload-artifact@v4
         with:
@@ -69,9 +87,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PIN: ${{ needs.admit.outputs.pin }}
+          CLAIM: ${{ needs.admit.outputs.claim }}
         run: |
           set -euo pipefail
-          ref=refs/heads/ci/perf-orch-task-scan-46598530813
+          ref="$CLAIM"
+          [[ "$ref" == refs/heads/ci/perf-orch-task-scan-46598530813 || "$ref" == refs/heads/ci/perf-orch-task-scan-46598530813-registration-recovery ]]
           test -z "$(git ls-remote --heads origin "$ref")"
           git push origin "$GITHUB_SHA:$ref"
           test "$(git ls-remote --heads origin "$ref" | cut -f1)" = "$GITHUB_SHA"

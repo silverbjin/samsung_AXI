@@ -1,0 +1,2 @@
+# Scan task one-time registration recovery
+Actual controller46605098493 failed at dispatch HTTP404 after immutable claim; no product dispatch run. Product registration-only push46605348205 PASS, all ROS/physical/relay jobs skipped. New pin db53b0145246d275f1e12d7bc828c8370c28587e. Require exact historical failed job ID, log404, original claim, no dispatch at old pin, successful registration run and current pin before one recovery claim. No model or physical repetition.
