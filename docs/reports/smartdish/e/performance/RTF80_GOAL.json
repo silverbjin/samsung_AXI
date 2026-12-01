@@ -26,7 +26,7 @@
     "TO_HOME": 0.41502
   },
   "baseline_native_rtf": null,
-  "next": "RTF04_NATIVE_BINARY_SPOOL",
+  "next": "RTF05_06_TF_ORIGINAL_EDGE_AUDIT_AND_RUNTIME_INTEGRATION",
   "motion_authorization": "NONE",
   "owner_acceptance": "HOLD",
   "policy": {
@@ -134,6 +134,39 @@
         "TO_HOME": 202
       },
       "limits": "Received counts over different lifecycle/active windows, not loss rate or publisher completeness; graph/TF query counts inferred, not CPU attribution; do not remove live guard or sample."
+    },
+    "RTF04": {
+      "status": "PASS_SCOPED_NATIVE_DDS_AND_FULL_ARCHIVE_REPLAY_PRODUCT_INTEGRATION_PENDING",
+      "candidate_pin": "d3475f36df8bd678c70b0db10054ecf88b0acd4f",
+      "ci_run": 46628787792,
+      "ci_artifact": 15478601128,
+      "ci_digest": "sha256:92079b9db23ec4a900833ec2b991072ee413c5e9053103303f7c4eb060e7f1f8",
+      "owner_job": "job_66276870f17c",
+      "dds": {
+        "rows_per_trial": 3379,
+        "trials": 4,
+        "all_exact": true,
+        "drop": 0,
+        "median_cpu_per_row_ns": {
+          "python": 548883.8410772418,
+          "native": 206597.23675643682
+        },
+        "receipt_sha": "ca19a41b63ee4ec2bc9fd5cd208cf94f021139fd85c3b105e3d14443f30a3da3"
+      },
+      "replay": {
+        "rows": 407210,
+        "logical_bytes": 640351439,
+        "spool_bytes": 453669104,
+        "canonical_gzip_bytes": 134253397,
+        "logical_sha": "7cfe83023be12f678a30a23071c0e09e3f41f640bb1f112a147d51ac003f4640",
+        "spool_sha": "0aa56a8728d5152185143df2beb4a09671ae5a36617e0e0d5a76cfe89128df52",
+        "materialize_wall_s": 8.87083585
+      },
+      "limitations": [
+        "Isolated domain 227, Clock/Contacts only; not full product 51-topic manifest",
+        "Product startup receipt, bounded finalization, archive size and independent QA integration pending",
+        "No product RTF measurement"
+      ]
     }
   }
 }
