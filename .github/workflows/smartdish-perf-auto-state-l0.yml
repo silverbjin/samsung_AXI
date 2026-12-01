@@ -1,0 +1,30 @@
+name: SmartDish PERF automation state and admission L0
+on:
+  push:
+    branches: [feat/smartdish-e-observation-performance]
+    paths:
+      - 'scripts/smartdish_e_perf_auto_gate.py'
+      - 'scripts/smartdish_ci_agent_patch.py'
+      - 'tests/test_smartdish_e_perf_auto_gate.py'
+      - 'tests/test_smartdish_ci_agent_patch.py'
+      - 'docs/reports/smartdish/e/performance/PERF_AUTO_STATE.json'
+      - '.github/workflows/smartdish-perf-auto-state-l0.yml'
+permissions:
+  contents: read
+jobs:
+  state-l0:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python tests/test_smartdish_ci_agent_patch.py -v
+          python tests/test_smartdish_e_perf_auto_gate.py -v
+          PYTHONPATH=scripts python tests/test_smartdish_e_perf_profile_contract.py -v
+          PYTHONPATH=scripts python - <<'PY'
+          from smartdish_e_perf_auto_gate import next_route
+          r=next_route(".",{"route":"PROFILE"})
+          assert r["route"]=="NEXT_TASK_HOLD" and r["next_task"]=="PERF05_RUNTIME_MANIFEST"
+          print("PERF_AUTO_COMPLETED_TASK_NO_REPEAT_PASS")
+          PY

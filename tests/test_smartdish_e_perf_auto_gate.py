@@ -19,4 +19,16 @@ class Gate(unittest.TestCase):
     def test_unfinished(self):
         self.j[1]["status"]="in_progress"
         with self.assertRaises(ValueError):self.call()
+    def test_completed_task_no_repeat(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);p=root/"docs/reports/smartdish/e/performance/PERF_AUTO_STATE.json";p.parent.mkdir(parents=True)
+            f=root/"scripts/smartdish_e_perf_profile.py";f.parent.mkdir();f.write_text("candidate")
+            state=dict(schema_version=1,source="silverbjin/samsung_AXI",branch=BRANCH,motion_authorization="NONE",
+                completed={"PERF05_PROFILE_CONTRACT":{"result":"PASS_L0_CONTRACT_ONLY","blob_sha256":hashlib.sha256(f.read_bytes()).hexdigest()}},next_task="PERF05_RUNTIME_MANIFEST")
+            p.write_text(json.dumps(state))
+            self.assertEqual(next_route(root,{"route":"PROFILE"})["route"],"NEXT_TASK_HOLD")
+            self.assertEqual(next_route(root,{"route":"DIAGNOSE"})["route"],"DIAGNOSE")
+            f.write_text("drift")
+            with self.assertRaisesRegex(ValueError,"AUTO_COMPLETED_BLOB_DRIFT"):next_route(root,{"route":"PROFILE"})
 if __name__=="__main__":unittest.main()

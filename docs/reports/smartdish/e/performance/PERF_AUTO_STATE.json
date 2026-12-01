@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source": "silverbjin/samsung_AXI",
+  "branch": "feat/smartdish-e-observation-performance",
+  "completed": {
+    "PERF04_NOMINAL_OFF_L2": {
+      "source_sha": "260dacf86495e5ce4f888e145f0a23bd9529cc0f",
+      "run_id": 46586870008,
+      "result": "PASS_NOMINAL_OFF_ONLY"
+    },
+    "PERF05_PROFILE_CONTRACT": {
+      "source_sha": "9a2840b117b22d234af79df8d352caa8ef945afd",
+      "run_id": 46590370745,
+      "result": "PASS_L0_CONTRACT_ONLY",
+      "blob_sha256": "793c5d788e61134905fe99a45f8b462ae1cfcb795c073684e1c804e657a5e4da"
+    }
+  },
+  "next_task": "PERF05_RUNTIME_MANIFEST",
+  "task_status": "READY_NEEDS_TRUSTED_INTEGRATION_SCOPE",
+  "owner_acceptance": "HOLD",
+  "motion_authorization": "NONE",
+  "max_ai_calls_per_run": 2
+}

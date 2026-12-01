@@ -20,7 +20,7 @@ jobs:
       contents: read
       actions: read
     outputs:
-      route: ${{ steps.decide.outputs.route }}
+      route: ${{ steps.green.outputs.route || steps.decide.outputs.route }}
       qa_name: ${{ steps.decide.outputs.qa_name }}
     steps:
       - uses: actions/checkout@v4
@@ -67,12 +67,14 @@ jobs:
           path: qa
       - name: Require strict B, raw, shadow and common gate
         if: steps.decide.outputs.route == 'PROFILE'
+        id: green
         run: |
           PYTHONPATH=scripts python - <<'PY'
-          import json
+          import json,os
           from pathlib import Path
-          from smartdish_e_perf_auto_gate import check_green
-          p=Path("route/receipt.json");p.write_text(json.dumps(check_green("qa",json.loads(p.read_text())),indent=2))
+          from smartdish_e_perf_auto_gate import check_green,next_route
+          p=Path("route/receipt.json");r=next_route(".",check_green("qa",json.loads(p.read_text())));p.write_text(json.dumps(r,indent=2))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("route="+r["route"]+"\n")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
@@ -145,3 +147,42 @@ jobs:
       slot: ${{ needs.candidate-test-first.result == 'success' && 'first' || 'retry' }}
       event_run: ${{ inputs.event_run }}
       event_sha: ${{ inputs.event_sha }}
+
+  finalize:
+    needs: [route,diagnose,develop,candidate-test-first,retry,candidate-test-retry,publish]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Seal every terminal cycle outcome (never promote a gate)
+        env:
+          ROUTE: ${{ needs.route.outputs.route }}
+          ROUTE_RESULT: ${{ needs.route.result }}
+          DIAGNOSE: ${{ needs.diagnose.result }}
+          DEVELOP: ${{ needs.develop.result }}
+          TEST_FIRST: ${{ needs.candidate-test-first.result }}
+          RETRY: ${{ needs.retry.result }}
+          TEST_RETRY: ${{ needs.candidate-test-retry.result }}
+          PUBLISH: ${{ needs.publish.result }}
+          EVENT_RUN: ${{ inputs.event_run }}
+          EVENT_SHA: ${{ inputs.event_sha }}
+        run: |
+          mkdir -p final
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          keys=("ROUTE","ROUTE_RESULT","DIAGNOSE","DEVELOP","TEST_FIRST","RETRY","TEST_RETRY","PUBLISH")
+          stages={k:os.environ[k] for k in keys}
+          status="CANDIDATE_VERIFIED_ONLY" if stages["PUBLISH"]=="success" else "HOLD_NEXT_TRUSTED_TASK" if stages["ROUTE"]=="NEXT_TASK_HOLD" else "HOLD_DIAGNOSIS" if stages["ROUTE"]=="DIAGNOSE" else "HOLD_OR_FAILED"
+          r=dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],event_run=os.environ["EVENT_RUN"],event_sha=os.environ["EVENT_SHA"],stages=stages,result=status,product_acceptance=False,motion_authorization="NONE")
+          Path("final/result.json").write_text(json.dumps(r,indent=2))
+          Path("final/EDU_KO.md").write_text("# PERF 자동 개발 사이클 종료 기록\n\n- WHY: prior CI terminal event.\n- WHAT: route, read-only Copilot, scoped tests, publication.\n- TEST/RESULT: "+status+"\n- Evidence: "+json.dumps(r,ensure_ascii=False)+"\n- LIMIT: candidate evidence does not establish product acceptance or safety authority.\n")
+          print(json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf-auto-final-${{ github.run_id }}
+          path: final/

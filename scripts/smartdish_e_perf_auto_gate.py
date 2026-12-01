@@ -33,3 +33,16 @@ def check_green(root,receipt):
         a=q["archive"] if name=="e_independent_qa.json" else q
         need(a["tar_sha256"]==g["tar_sha256"] and a["internal_files"]==g["internal_files"],"QA_ARCHIVE:"+name)
     return dict(receipt,tar_sha256=g["tar_sha256"],internal_files=g["internal_files"],gate=g["gate"],profile_scope="CONTRACT_ONLY_NOT_RUNTIME")
+
+def next_route(root,receipt):
+    """Never repeat a completed immutable task or infer runtime admission."""
+    root=Path(root);p=root/"docs/reports/smartdish/e/performance/PERF_AUTO_STATE.json"
+    if receipt["route"]!="PROFILE" or not p.exists():return receipt
+    state=json.loads(p.read_text())
+    need(state["schema_version"]==1 and state["branch"]==BRANCH and state["source"]=="silverbjin/samsung_AXI" and state["motion_authorization"]=="NONE","AUTO_STATE_SCOPE")
+    complete=state["completed"].get("PERF05_PROFILE_CONTRACT")
+    if complete:
+        need(complete["result"]=="PASS_L0_CONTRACT_ONLY" and hashlib.sha256((root/"scripts/smartdish_e_perf_profile.py").read_bytes()).hexdigest()==complete["blob_sha256"],"AUTO_COMPLETED_BLOB_DRIFT")
+        need(state["next_task"] in ("PERF05_RUNTIME_MANIFEST","PERF06_INTEGRATION","PERF07_COMPACT","PERF08_OWNER"),"AUTO_TASK_UNKNOWN")
+        return dict(receipt,route="NEXT_TASK_HOLD",next_task=state["next_task"],reason="TRUSTED_TASK_SCOPE_AND_TEST_RECIPE_REQUIRED")
+    return receipt
