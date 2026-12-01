@@ -128,3 +128,11 @@ jobs:
         with:
           name: perf05-l1-perf06-final-${{ github.run_id }}
           path: final/
+
+  orchestrator-relay:
+    needs: final
+    if: ${{ always() && !cancelled() && needs.final.result == 'success' }}
+    permissions:
+      contents: read
+      actions: write
+    uses: ./.github/workflows/smartdish-perf-orchestrator-relay.yml

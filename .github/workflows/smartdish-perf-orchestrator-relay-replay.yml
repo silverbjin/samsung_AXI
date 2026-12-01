@@ -1,0 +1,67 @@
+name: SmartDish PERF producer relay actual terminal replay
+on:
+  push:
+    branches: [feat/smartdish-e-observation-performance]
+    paths: ['docs/reports/smartdish/e/performance/PERF_ORCH_RELAY_REPLAY_REQUEST.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  relay:
+    permissions:
+      contents: read
+      actions: write
+    uses: ./.github/workflows/smartdish-perf-orchestrator-relay.yml
+    with:
+      replay: true
+  verify:
+    needs: relay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf-producer-relay-${{ github.run_id }}
+          path: relay
+      - name: Verify actual dispatched terminal worker and duplicate rejection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p proof
+          python - <<'PY'
+          import json,subprocess,datetime,time,hashlib,zipfile
+          from pathlib import Path
+          r=json.loads(Path("relay/receipt.json").read_text());assert r["replay"] is True and r["event_run"]=="46598530813"
+          repo="silverbjin/samsung_AXI"
+          def api(p):return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p],timeout=40))
+          t=datetime.datetime.fromisoformat(r["dispatched_at"])
+          end=time.monotonic()+300
+          while True:
+              rows=api("actions/workflows/smartdish-perf-orchestrator-worker.yml/runs?branch=feat%2Fsmartdish-perf-orchestrator&event=workflow_dispatch&per_page=30")["workflow_runs"]
+              rows=[x for x in rows if x["head_sha"]==r["target_sha"] and x["display_title"]=="PERF orchestrator terminal "+r["event_run"] and datetime.datetime.fromisoformat(x["created_at"].replace("Z","+00:00"))>=t-datetime.timedelta(seconds=2)]
+              assert len(rows)<=1
+              if rows and rows[0]["status"]=="completed":break
+              assert time.monotonic()<end,"RELAY_WORKER_TIMEOUT"
+              time.sleep(10)
+          run=rows[0];assert run["conclusion"]=="success" and run["event"]=="workflow_dispatch"
+          rid=run["id"]
+          jobs={j["name"]:j["conclusion"] for j in api(f"actions/runs/{rid}/jobs?per_page=100")["jobs"]}
+          assert jobs["route"]=="success" and jobs["claim"]==jobs["diagnose"]==jobs["successor-probe"]==jobs["seal"]=="skipped"
+          arts=[a for a in api(f"actions/runs/{rid}/artifacts?per_page=100")["artifacts"] if a["name"]==f"perf-orch-route-{rid}" and not a["expired"]]
+          assert len(arts)==1
+          a=arts[0];raw=subprocess.check_output(["gh","api",f"repos/{repo}/actions/artifacts/{a['id']}/zip"],timeout=45)
+          assert a["digest"]=="sha256:"+hashlib.sha256(raw).hexdigest()
+          p=Path("proof/worker.zip");p.write_bytes(raw)
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              s=json.loads(z.read("route_selection.json"));assert s["route"]=="DUPLICATE_HOLD" and s["run_id"]==46598530813 and s["motion_authorization"]=="NONE"
+          out=dict(result="ACTUAL_PRODUCER_RELAY_DUPLICATE_PASS",worker_run=rid,worker_source=run["head_sha"],source_event_run=r["event_run"],worker_artifact_id=a["id"],worker_artifact_digest=a["digest"],jobs=jobs,ai_calls=0,motion_authorization="NONE",owner_acceptance="HOLD")
+          Path("proof/result.json").write_text(json.dumps(out,indent=2));print(json.dumps(out))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-producer-relay-proof-${{ github.run_id }}
+          path: proof/
+          if-no-files-found: error

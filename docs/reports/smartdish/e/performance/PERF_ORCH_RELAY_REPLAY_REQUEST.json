@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "scope": "ACTUAL_HISTORICAL_TERMINAL_REPLAY_ONLY",
+  "event_run": 46598530813,
+  "event_sha": "eef14ddc7f058710b84b76f21cf70b96edd7eaff",
+  "controller_sha": "919ccc9f5ed5bd308d3bfc2fe9595df5240868cc",
+  "max_ai_calls": 0,
+  "owner_acceptance": "HOLD",
+  "motion_authorization": "NONE"
+}
