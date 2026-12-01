@@ -1,0 +1,185 @@
+name: SmartDish RTF51 evidence recovery
+run-name: RTF51 recovery ${{ inputs.phase || 'repair' }}
+on:
+  push:
+    branches: [main, infra/smartdish-level5-rtf51-recovery]
+    paths: ['.github/workflows/smartdish-rtf51-recovery.yml','.github/smartdish/rtf51_recovery/**']
+  workflow_dispatch:
+    inputs:
+      phase:
+        type: choice
+        options: [repair,verify,integrate]
+        required: true
+      candidate:
+        type: string
+        required: false
+      parent:
+        type: string
+        required: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  admit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd .github/smartdish/rtf51_recovery
+          python -m py_compile recovery.py smartdish_e_rtf80_product_spool.py test_smartdish_e_rtf80_product_spool.py
+          bash -n verify_fixture.sh
+          python -c 'from recovery import verify_red;print(verify_red())'
+  repair:
+    needs: admit
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.phase == 'repair')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: write
+    concurrency:
+      group: rtf51-red-46666582403
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c912f20a8bcc05a318b3263bb45583593d994313
+          path: controller
+      - name: Evidence driven repair and immutable commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/.github/smartdish/rtf51_recovery"
+          python - <<'PY'
+          from recovery import *
+          v=verify_red()
+          need(head(PB)==PROD and head(REC)==CTRL,"HEAD_DRIFT_OR_ALREADY_REPAIRED")
+          v.update(repair_run=int(os.environ["GITHUB_RUN_ID"]),trusted_main=os.environ["GITHUB_SHA"])
+          p=Path("controller")/D/"RTF51_RECOVERY_RECEIPT.json"
+          p.write_text(json.dumps(v,indent=2)+"\n")
+          (p.parent/"RTF51_RECOVERY_EDU_KO.md").write_text("# RTF51 actual RED recovery\nAuthenticated original artifact; known permission failure. Nonroot HOME and ROS_LOG_DIR isolated, no product change. Verification pending.\n")
+          PY
+          cp .github/smartdish/rtf51_recovery/verify_fixture.sh controller/scripts/smartdish_rtf51_verify_fixture.sh
+          cd controller
+          git add scripts/smartdish_rtf51_verify_fixture.sh docs/reports/smartdish/e/performance/RTF51_RECOVERY_{RECEIPT.json,EDU_KO.md}
+          git -c user.name=smartdish-ci -c user.email=smartdish-ci@users.noreply.github.com commit -m "fix(ci): repair actual RTF51 nonroot ROS logging failure"
+          git push origin HEAD:refs/heads/feat/smartdish-rtf51-recovery-controller
+          sha=$(git rev-parse HEAD)
+          cd ..
+          python -c 'from recovery import dispatch;import os,sys;dispatch("verify",sys.argv[1],os.environ["GITHUB_RUN_ID"])' "$sha"
+  verify:
+    needs: admit
+    if: github.ref == 'refs/heads/main' && inputs.phase == 'verify'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: write
+    concurrency:
+      group: rtf51-verify-${{ inputs.candidate }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate }}
+          path: repair
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 9b2ed56fa19ff732cd4a146842490d87b458dddd
+          path: product
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PIN: ${{ inputs.candidate }}
+          PARENT: ${{ inputs.parent }}
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/.github/smartdish/rtf51_recovery"
+          python - <<'PY'
+          from recovery import *
+          rid=int(os.environ["PARENT"]);p=parent(rid,"repair")
+          need(head(REC)==os.environ["PIN"] and head(PB)==PROD,"VERIFY_HEAD")
+          v=json.loads((Path("repair")/D/"RTF51_RECOVERY_RECEIPT.json").read_text())
+          need(v["repair_run"]==rid and v["trusted_main"]==p["head_sha"] and all(v[k]==x for k,x in verify_red().items()),"REPAIR_RECEIPT")
+          need(Path("repair/scripts/smartdish_rtf51_verify_fixture.sh").read_bytes()==Path(".github/smartdish/rtf51_recovery/verify_fixture.sh").read_bytes(),"REPAIR_DIFF")
+          PY
+          mkdir proof
+          docker run --rm -v "$PWD/product:/src:ro" -v "$PWD/repair/scripts/smartdish_rtf51_verify_fixture.sh:/verify.sh:ro" ros:jazzy-ros-base bash /verify.sh 2>&1 | tee proof/dds.log
+          python - <<'PY'
+          from recovery import *
+          lines=Path("proof/dds.log").read_text().splitlines()
+          rows=[json.loads(x) for x in lines if x.startswith('{"result": "RTF51_ACTUAL_DDS_PASS"')]
+          need(len(rows)==1 and rows[0]["topics"]==51 and rows[0]["rows"]==153 and rows[0]["motion_authorization"]=="NONE","DDS_RECEIPT")
+          v=rows[0];v.update(repair_sha=os.environ["PIN"],product_sha=PROD,run_id=int(os.environ["GITHUB_RUN_ID"]),goal_pass=False)
+          Path("proof/result.json").write_text(json.dumps(v,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtf51-recovered-${{ github.run_id }}
+          path: proof/
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PIN: ${{ inputs.candidate }}
+        run: PYTHONPATH=.github/smartdish/rtf51_recovery python -c 'from recovery import dispatch;import os;dispatch("integrate",os.environ["PIN"],os.environ["GITHUB_RUN_ID"])'
+  integrate:
+    needs: admit
+    if: github.ref == 'refs/heads/main' && inputs.phase == 'integrate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: rtf51-native-product-integration
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 9b2ed56fa19ff732cd4a146842490d87b458dddd
+          path: product
+      - name: Actual automatic successor product integration candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIN: ${{ inputs.candidate }}
+          PARENT: ${{ inputs.parent }}
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/.github/smartdish/rtf51_recovery"
+          python - <<'PY'
+          from recovery import *
+          v=strict_pass(int(os.environ["PARENT"]),os.environ["PIN"])
+          need(head(PB)==PROD and head(REC)==os.environ["PIN"],"INTEGRATION_HEAD_DRIFT")
+          root=Path("product");g=json.loads((root/D/"RTF80_GOAL.json").read_text())
+          need(g["status"]=="ACTIVE" and g["next"]=="RTF51_ACTUAL_DDS_QUALIFICATION" and g["target_native_rtf"]==.8,"GOAL_SCOPE")
+          g["stages"]["RTF04"]["rtf51_recovery"]=v
+          g["next"]="RTF04_NATIVE_PRODUCT_STARTUP_SHUTDOWN_INTEGRATION"
+          (root/D/"RTF80_GOAL.json").write_text(json.dumps(g,indent=2)+"\n")
+          s=json.loads((root/D/"PERF_AUTO_STATE.json").read_text());s["rtf_goal"]=g;s["next_task"]=g["next"];s["task_status"]="RTF80_ACTIVE_PRODUCT_SPOOL_ADAPTER";(root/D/"PERF_AUTO_STATE.json").write_text(json.dumps(s,indent=2)+"\n")
+          (root/D/"RTF51_RECOVERY_PRODUCT_INTEGRATION_EDU_KO.md").write_text("# Actual RTF51 recovery and automatic product successor\n"+json.dumps(v,indent=2)+"\nNative spool product evidence finalizer implemented and L0 tested; live capture/startup/shutdown activation pending. No motion, no final RTF PASS.\n")
+          PY
+          cp .github/smartdish/rtf51_recovery/smartdish_e_rtf80_product_spool.py product/scripts/
+          cp .github/smartdish/rtf51_recovery/test_smartdish_e_rtf80_product_spool.py product/tests/
+          cd product
+          python tests/test_smartdish_e_rtf80_product_spool.py -v
+          python tests/test_smartdish_e_rtf80_spool.py -v
+          git add scripts/smartdish_e_rtf80_product_spool.py tests/test_smartdish_e_rtf80_product_spool.py docs/reports/smartdish/e/performance/{RTF80_GOAL.json,PERF_AUTO_STATE.json,RTF51_RECOVERY_PRODUCT_INTEGRATION_EDU_KO.md}
+          git -c user.name=smartdish-ci -c user.email=smartdish-ci@users.noreply.github.com commit -m "feat(SmartDish): auto-advance recovered RTF51 to product spool evidence integration"
+          git push origin HEAD:refs/heads/feat/smartdish-e-observation-performance

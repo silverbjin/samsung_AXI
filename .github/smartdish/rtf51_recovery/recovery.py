@@ -1,0 +1,61 @@
+"""Scoped RTF51 recovery: authenticated original RED, trusted recipe, immutable receipt.
+Never grants motion or RTF80 acceptance. No AI calls."""
+import hashlib,io,json,os,subprocess,zipfile
+from pathlib import Path
+REPO="silverbjin/samsung_AXI"
+RED=46666582403
+ART=15501182305
+DIGEST="60dfdf36a8c37433a527f9cf45ef5a1cebf6040feadd5ebebb19ce6238dac815"
+CTRL="c912f20a8bcc05a318b3263bb45583593d994313"
+PROD="9b2ed56fa19ff732cd4a146842490d87b458dddd"
+REC="feat/smartdish-rtf51-recovery-controller"
+PB="feat/smartdish-e-observation-performance"
+D=Path("docs/reports/smartdish/e/performance")
+WORK="smartdish-rtf51-recovery.yml"
+def need(v,c):
+    if not v:raise RuntimeError(c)
+def gh(p):return subprocess.check_output(["gh","api","repos/"+REPO+"/"+p],timeout=90)
+def api(p):return json.loads(gh(p))
+def head(b):return api("git/ref/heads/"+b)["object"]["sha"]
+def verify_red():
+    r=api("actions/runs/"+str(RED))
+    need(r["head_sha"]==CTRL and r["head_branch"]=="feat/smartdish-perf-orchestrator" and r["head_repository"]["full_name"]==REPO and r["path"].split("@")[0]==".github/workflows/smartdish-rtf80-continuation.yml" and r["status"]=="completed" and r["conclusion"]=="cancelled" and r["run_attempt"]==1,"RED_ID")
+    a=api("actions/artifacts/"+str(ART))
+    need(a["workflow_run"]["id"]==RED and not a["expired"] and a["digest"]=="sha256:"+DIGEST,"RED_ARTIFACT")
+    b=gh("actions/artifacts/"+str(ART)+"/zip")
+    need(hashlib.sha256(b).hexdigest()==DIGEST,"RED_SHA")
+    with zipfile.ZipFile(io.BytesIO(b)) as z:
+        need(z.namelist()==["rtf51-dds.log"] and z.testzip() is None,"RED_ZIP")
+        log=z.read("rtf51-dds.log").decode()
+    need("Built target rtf80_native_spool" in log,"RED_BUILD_MISSING")
+    job=api("actions/jobs/142710078640")
+    need(job["run_id"]==RED and job["head_sha"]==CTRL and job["status"]=="completed","RED_JOB_ID")
+    raw=subprocess.check_output(["gh","api","--allow-escape-sequences","repos/"+REPO+"/actions/jobs/142710078640/logs"],timeout=90)
+    err=raw.decode("utf-8")
+    need("Built target rtf80_native_spool" in err and "failed to initialize logging" in err and "Failed to create log directory '/nonexistent/.ros/log': 13" in err,"UNKNOWN_RED")
+    return dict(result="ROS_LOG_DIRECTORY_PERMISSION",red=RED,artifact=ART,digest=DIGEST,controller_base=CTRL,product_base=PROD,job_id=142710078640,job_log_sha256=hashlib.sha256(raw).hexdigest(),final_conclusion="cancelled",motion_authorization="NONE",goal_pass=False)
+def dispatch(phase,pin,parent):
+    args=dict(ref="main",inputs=dict(phase=phase,candidate=pin,parent=str(parent)))
+    subprocess.run(["gh","api","-X","POST","repos/"+REPO+"/actions/workflows/"+WORK+"/dispatches","--input","-"],input=json.dumps(args),text=True,check=True,timeout=45)
+def parent(rid,phase):
+    import time
+    deadline=time.monotonic()+180
+    while True:
+        r=api("actions/runs/"+str(rid))
+        need(r["head_branch"]=="main" and r["head_repository"]["full_name"]==REPO and r["path"].split("@")[0]==".github/workflows/"+WORK and r["run_attempt"]==1 and r["display_title"]=="RTF51 recovery "+phase,"PARENT_ID")
+        if r["status"]=="completed":
+            need(r["conclusion"]=="success","PARENT_RED");return r
+        need(time.monotonic()<deadline,"PARENT_WAIT")
+        time.sleep(5)
+def strict_pass(rid,pin):
+    r=parent(rid,"verify")
+    rows=api("actions/runs/"+str(rid)+"/artifacts")["artifacts"]
+    a=[x for x in rows if x["name"]=="rtf51-recovered-"+str(rid)]
+    need(len(a)==1 and not a[0]["expired"],"VERIFY_ARTIFACT")
+    b=gh("actions/artifacts/"+str(a[0]["id"])+"/zip")
+    need("sha256:"+hashlib.sha256(b).hexdigest()==a[0]["digest"],"VERIFY_HASH")
+    with zipfile.ZipFile(io.BytesIO(b)) as z:
+        need(z.testzip() is None and set(z.namelist())=={"result.json","dds.log"},"VERIFY_ZIP")
+        v=json.loads(z.read("result.json"));log=z.read("dds.log").decode()
+    need(v["result"]=="RTF51_ACTUAL_DDS_PASS" and v["rows"]==153 and v["topics"]==51 and v["repair_sha"]==pin and v["product_sha"]==PROD and v["run_id"]==rid and v["goal_pass"] is False and '"result": "RTF51_ACTUAL_DDS_PASS"' in log,"VERIFY_RECEIPT")
+    return dict(run=rid,id=a[0]["id"],digest=a[0]["digest"],repair_sha=pin)
