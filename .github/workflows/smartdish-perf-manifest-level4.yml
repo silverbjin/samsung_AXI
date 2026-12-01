@@ -77,13 +77,7 @@ jobs:
     permissions:
       contents: read
       actions: read
-      copilot-requests: write
-    uses: ./.github/workflows/smartdish-perf-agent-task.yml
-    with:
-      mode: perf_manifest
-      slot: first
-      event_run: '46586870008'
-      event_sha: '260dacf86495e5ce4f888e145f0a23bd9529cc0f'
+    uses: ./.github/workflows/smartdish-perf-manifest-recover.yml
   candidate-test-first:
     needs: develop
     if: needs.develop.outputs.status == 'STATIC_CANDIDATE_ONLY'

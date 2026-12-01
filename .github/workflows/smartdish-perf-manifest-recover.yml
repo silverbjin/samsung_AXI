@@ -1,0 +1,60 @@
+name: SmartDish PERF05 exact manifest response recovery
+on:
+  workflow_call:
+    outputs:
+      status:
+        value: ${{ jobs.recover.outputs.status }}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      status: ${{ steps.recover.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify original run, artifact and unchanged trusted inputs
+        id: recover
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = silverbjin/samsung_AXI
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-e-observation-performance
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          old="0bb8a540d63c582764ad0df4740de0778a416d83"
+          assert subprocess.check_output(["git","rev-parse","HEAD^"],text=True).strip()==old
+          req=json.loads(Path("docs/reports/smartdish/e/performance/PERF_AUTO_MANIFEST_REQUEST.json").read_text())
+          assert req["request_id"]=="perf05-manifest-20261201-recovery-01" and req["max_ai_calls"]==0 and req["recovery_run"]==46595163155
+          api=lambda p:json.loads(subprocess.check_output(["gh","api","repos/silverbjin/samsung_AXI/actions/"+p],timeout=30))
+          r=api("runs/46595163155");assert r["head_sha"]==old and r["status"]=="completed" and r["conclusion"]=="failure"
+          jobs={j["name"]:j for j in api("runs/46595163155/jobs?per_page=100")["jobs"]}
+          assert jobs["route"]["conclusion"]=="success" and jobs["develop / agent"]["conclusion"]=="failure" and jobs["finalizer"]["conclusion"]=="success"
+          arts={a["id"]:a for a in api("runs/46595163155/artifacts")["artifacts"]}
+          assert arts[15460908926]["digest"]=="sha256:c3a9dbba5c00c5dac37fd2486cdc87179f07eeef05ef24e30994ef913abc1664"
+          assert arts[15461595328]["digest"]=="sha256:3ece067d88a103d897eeeda59c603d839468c6fc2a50bd53bf986f791e846493"
+          for p in ("scripts/smartdish_e_perf_runtime_manifest.py","scripts/smartdish_e_perf_runtime_binding.py","scripts/smartdish_e_perf_profile.py","scripts/smartdish_e_perf_runtime_wire.py","scripts/smartdish_ci_agent_patch.py","tests/test_smartdish_e_perf_runtime_manifest.py","scripts/smartdish_a04_no_goal.py","scripts/smartdish_e_product_qa_adapter.py"):
+              assert subprocess.check_output(["git","show",old+":"+p])==Path(p).read_bytes(),p
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15460908926/zip" > "$RUNNER_TEMP/original.zip"
+          python scripts/smartdish_e_perf_manifest_recover.py --zip "$RUNNER_TEMP/original.zip" --out "$RUNNER_TEMP/response.json"
+          python scripts/smartdish_ci_agent_patch.py --root . --response "$RUNNER_TEMP/response.json" --out "$RUNNER_TEMP/repair" --mode perf_manifest --source-sha "$GITHUB_SHA"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"repair/result.json").read_text())
+          assert r["status"]=="STATIC_CANDIDATE_ONLY"
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("status="+r["status"]+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf-auto-patch-${{ github.run_id }}-first
+          path: ${{ runner.temp }}/repair/
