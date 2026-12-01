@@ -1,0 +1,58 @@
+name: SmartDish E ARCH offline replay and G02-06 focused isolation
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - '.github/workflows/smartdish-e-architecture-offline-isolation.yml'
+      - 'tests/test_smartdish_e_arch_evidence_isolation.py'
+      - 'tests/test_smartdish_e_arch_contact_first_review.py'
+      - 'scripts/smartdish_e_arch_contact_first_review.py'
+      - 'scripts/smartdish_e_arch_dish_negative_review.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  focused-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Focused local writer IPC and negative QA contracts
+        run: |
+          set -euo pipefail
+          mkdir -p review
+          git rev-parse HEAD > review/source_sha.txt
+          test "$(cat review/source_sha.txt)" = "$GITHUB_SHA"
+          python -m py_compile scripts/smartdish_e_arch_contact_first_review.py scripts/smartdish_e_arch_dish_negative_review.py
+          python tests/test_smartdish_e_arch_contact_first_review.py -v 2>&1 | tee review/contact_tests.log
+          python tests/test_smartdish_e_arch_evidence_isolation.py -v 2>&1 | tee review/isolation_tests.log
+      - name: Download exact original RED artifact, not a new mission
+        uses: actions/download-artifact@v4
+        with:
+          name: e-arch-dish-negative-46418573879
+          run-id: '46418573879'
+          github-token: ${{ github.token }}
+          path: received
+      - name: Replay original sealed archive and compare local forensic receipt
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' 4f1808f1dad826fd3a76d91c96460ea506885a4a96e45bbbb7b4958bbe8a4767 received/a04-live.tar.gz | sha256sum -c -
+          python -m pip install numpy scipy pandas matplotlib Pillow PyYAML
+          python scripts/smartdish_e_arch_contact_first_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out review/contact_replay.json --source-sha e56715ba08077737344f69ba1e1e09f18da6d1d3 --run-id 46418573879
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          original=json.loads(Path("docs/reports/smartdish/e/architecture/ARCH_G02_05_07_CONTACT_FIRST_REPLAY_RESULT.json").read_text())
+          actual=json.loads(Path("review/contact_replay.json").read_text())
+          assert actual.pop("tar_sha256")=="4f1808f1dad826fd3a76d91c96460ea506885a4a96e45bbbb7b4958bbe8a4767"
+          assert actual.pop("internal_files")==141
+          assert actual==original
+          assert actual["original_dish_gate"]=="FAIL" and actual["release_status"]=="HOLD"
+          print("ORIGINAL_RED_CONTACT_SCOPED_REPLAY_MATCH")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-offline-isolation-${{ github.run_id }}
+          path: review/

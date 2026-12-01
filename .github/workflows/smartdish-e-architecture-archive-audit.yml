@@ -1,0 +1,39 @@
+name: SmartDish E architecture historical archive audit
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'scripts/smartdish_e_arch_archive_inventory.py'
+      - '.github/workflows/smartdish-e-architecture-archive-audit.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  historical-archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify original ZIP and inner TAR hashes without changing history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p arch-audit
+          git rev-parse HEAD > arch-audit/source_sha.txt
+          test "$(cat arch-audit/source_sha.txt)" = "$GITHUB_SHA"
+          for id in 15345378653 15346395100; do
+            curl --fail --silent --show-error --location --max-time 90 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" \
+              -o "$RUNNER_TEMP/$id.zip"
+          done
+          python3 scripts/smartdish_e_arch_archive_inventory.py \
+            "$RUNNER_TEMP/15345378653.zip" "$RUNNER_TEMP/15346395100.zip" \
+            arch-audit/inventory.json | tee arch-audit/test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-historical-inventory-${{ github.run_id }}
+          path: arch-audit/

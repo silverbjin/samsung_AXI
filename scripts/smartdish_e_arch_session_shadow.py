@@ -1,0 +1,174 @@
+"""CI diagnostic children of the real Product Session, no control interfaces.
+The existing live guard stays in charge. Any shadow fault invalidates only this
+diagnostic evidence; independent review checks it separately.
+"""
+import json
+import hashlib
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+from smartdish_e_arch_identity_channel import pair,send,HeartbeatReceiver,MAX_EVENTS
+from smartdish_e_arch_resource_probe import ResourceProbe
+from smartdish_e_arch_online_health import OnlineHealth
+from smartdish_e_arch_preaccept_parent import PreacceptParent
+from smartdish_e_product_mode import AI_TOPICS
+
+COLLECTION=("request","status","nav_goal","nav_result","dish_transfer_request",
+    "dish_transfer_result","capture_request","capture_result","ai_check_request",
+    "stability","staff_confirm","nav_cancel_request","nav_cancel_result")
+DISHES=tuple("smartdish_product_dish_%02d"%i for i in range(3))
+POSES=("waffle_pi",*DISHES)
+OPTIONAL={"/collection/nav_cancel_request","/collection/nav_cancel_result"}
+
+def manifest(sources,ai_enabled=True):
+    if type(ai_enabled) is not bool:raise ValueError("ARCH_MANIFEST_MODE")
+    rows=[]
+    def add(topic,typ,qos):
+        rows.append(dict(topic=topic,type=typ,qos=qos,required=topic not in OPTIONAL and topic not in sources and (ai_enabled or topic not in {"/collection/"+k for k in AI_TOPICS})))
+    for topic,typ,qos in (
+        ("/scan","sensor_msgs/msg/LaserScan","sensor"),
+        ("/odom","nav_msgs/msg/Odometry","sensor"),
+        ("/clock","rosgraph_msgs/msg/Clock","sensor"),
+        ("/amcl_pose","geometry_msgs/msg/PoseWithCovarianceStamped","sensor"),
+        ("/tf","tf2_msgs/msg/TFMessage","sensor"),
+        ("/tf_static","tf2_msgs/msg/TFMessage","transient")):
+        add(topic,typ,qos)
+    for name in POSES:add("/smartdish/product/gz_pose/"+name,"tf2_msgs/msg/TFMessage","sensor")
+    for topic in sorted(sources):add(topic,"ros_gz_interfaces/msg/Contacts","sensor")
+    for key in COLLECTION:add("/collection/"+key,"std_msgs/msg/String","reliable")
+    if len({r["topic"] for r in rows})!=len(rows) or not sources:
+        raise ValueError("ARCH_PRODUCT_MANIFEST")
+    return rows
+
+class SessionShadow:
+    def __init__(self,root,source,run,sources,*,geometry=None,safety=False,negative_case=None,preaccept=False,ai_enabled=True,owner_observation=None):
+        self.root=Path(root).resolve()
+        self.source=source;self.run=run;self.sources=sources
+        self.children={};self.errors=[];self.started_ns=None
+        self.geometry=geometry;self.safety=safety;self.socket=None;self.health=None;self.nav_events=[];self.resource=None
+        self.negative_case=negative_case;self.ai_enabled=ai_enabled;self.owner_observation=owner_observation
+        if owner_observation is not None and (not safety or negative_case is not None or preaccept):raise ValueError("ARCH_OWNER_SHADOW_SCOPE")
+        self.nominal_transition=os.environ.get("SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW")=="1"
+        if self.nominal_transition and (not safety or preaccept or negative_case is not None):raise ValueError("ARCH_NOMINAL_TRANSITION_SCOPE_CONFLICT")
+        self.online=OnlineHealth(source,run) if negative_case=="child_loss" or preaccept else None
+        self.preaccept=PreacceptParent(source,run,lambda row:send(self.socket,row)) if preaccept else None
+    def start(self):
+        self.started_ns=time.monotonic_ns()
+        try:
+            self.root.mkdir(parents=True,exist_ok=False)
+            config=self.root/"manifest.json"
+            config.write_text(json.dumps(manifest(self.sources,self.ai_enabled),indent=2)+"\n")
+            def spawn(name,script,args,pass_fds=()):
+                log=(self.root/(name+".log")).open("x")
+                try:
+                    p=subprocess.Popen([sys.executable,"-u",str(Path(__file__).with_name(script)),*args],
+                        stdout=log,stderr=subprocess.STDOUT,pass_fds=pass_fds)
+                except BaseException:
+                    log.close()
+                    raise
+                self.children[name]=(p,log)
+            spawn("recorder","smartdish_e_arch_recorder_node.py",["--manifest",str(config),
+                "--out",str(self.root/"raw"),"--source-sha",self.source,"--run-id",self.run,"--gzip"])
+            if self.safety:
+                gp=self.root.parent/"static/geometry.json";cp=self.root.parent/"static/contact_sources.json"
+                if json.loads(gp.read_text())!=self.geometry or json.loads(cp.read_text())!=self.sources:
+                    raise ValueError("ARCH_SAFETY_STATIC_SOURCE_DRIFT")
+                cfg=self.root/"safety_config.json"
+                config_data=dict(source_sha=self.source,run_id=self.run,
+                    geometry_path=str(gp),geometry_sha256=hashlib.sha256(gp.read_bytes()).hexdigest(),
+                    contact_sources_path=str(cp),contact_sources_sha256=hashlib.sha256(cp.read_bytes()).hexdigest())
+                if self.owner_observation is not None:config_data["owner_observation"]=self.owner_observation
+                cfg.write_text(json.dumps(config_data,indent=2)+"\n")
+                self.socket,child=pair()
+                try:
+                    spawn("tf","smartdish_e_arch_safety_process.py",["--tf-out",str(self.root/"tf"),
+                        "--safety-out",str(self.root/"safety"),"--config",str(cfg),"--identity-fd",str(child.fileno())]+(["--preaccept-shadow"] if self.preaccept else [])+(["--nominal-transition-shadow"] if self.nominal_transition else []),(child.fileno(),))
+                finally:child.close()
+                self.health=HeartbeatReceiver(self.socket,self.root,self.source,self.run,offer=self.online.offer if self.online else None,prepare_offer=self.preaccept.offer if self.preaccept else None)
+                self.resource=ResourceProbe(self.root,self.source,self.run)
+            else:
+                spawn("tf","smartdish_e_arch_tf_probe_node.py",["--out",str(self.root/"tf"),"--history",
+                    *[v for name in DISHES for v in ("--dish",name)]])
+        except Exception as exc:self.errors.append("START:"+repr(exc))
+    def nav_event(self,kind,body,at,extra,ids=None):
+        if not self.safety:return
+        try:
+            if self.socket is None or len(self.nav_events)>=MAX_EVENTS:raise RuntimeError("ARCH_CHANNEL_NOT_READY_OR_CAPACITY")
+            row=dict(source_sha=self.source,run_id=self.run,seq=len(self.nav_events)+1,kind=kind,
+                steady_ns=round(at*1e9),request_id=body["request_id"],leg=body["leg"],goal_uuid=body["goal_uuid"],**extra)
+            if kind=="accepted":row["loaded_ids"]=list(ids or [])
+            self.nav_events.append(row)
+            if self.preaccept is not None:self.preaccept.nav_event(row)
+            if self.online is not None:self.online.event(row)
+            send(self.socket,row)
+        except Exception as exc:
+            self.errors.append("NAV_EVENT:"+repr(exc))
+            if self.online is not None and self.online.injection is None:
+                self.online.gate.fail("ARCH_HEALTH_EVENT_TRANSPORT",time.monotonic_ns())
+    def additive_tick(self,active,displacement,old_guard):
+        if self.online is None:return None
+        d=self.online.poll()
+        if d["fault"] is not None:return d
+        if (self.online.injection is None and active is not None and active.uuid is not None
+            and active.terminal is None and active.request["leg"]=="TO_TABLE"
+            and d["status"]=="FRESH_SHADOW_ONLY" and displacement>.35):
+            p=self.children["tf"][0]
+            if p.poll() is not None:
+                self.online.gate.fail("ARCH_HEALTH_CHILD_EXIT_BEFORE_INJECTION",time.monotonic_ns())
+                return self.online.poll()
+            # Only this explicitly scoped CI negative case can signal the
+            # read-only observer; no Gazebo, Nav2 or controller signal.
+            self.online.injection=dict(kind="SIGTERM_SAFETY_CHILD_ONLY",pid=p.pid,steady_ns=time.monotonic_ns(),
+                identity=d["identity"],displacement_m=displacement,old_guard=old_guard,pre_fault_health=d)
+            p.send_signal(signal.SIGTERM)
+        return d
+    def close(self):
+        rows={}
+        for name,(p,log) in self.children.items():
+            try:
+                early=p.poll()
+                if early is None:p.send_signal(signal.SIGINT)
+                rows[name]=dict(pid=p.pid,early_exit=early,forced=False)
+            except Exception as exc:self.errors.append(name+":SIGNAL:"+repr(exc))
+        for name,(p,log) in self.children.items():
+            try:
+                row=rows.setdefault(name,dict(pid=p.pid,early_exit=None,forced=False))
+                try:p.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    row["forced"]=True;p.kill();p.wait(timeout=3)
+                row["exit"]=p.returncode
+            except Exception as exc:self.errors.append(name+":WAIT:"+repr(exc))
+            finally:log.close()
+        if self.health is not None:
+            try:
+                h=self.health.close()
+                if not h["stopped"] or h["error"]:self.errors.append("HEALTH_READER:"+str(h))
+            except Exception as exc:self.errors.append("HEALTH_CLOSE:"+repr(exc))
+        if self.preaccept is not None:
+            try:(self.root/"preaccept_parent.json").write_text(json.dumps(self.preaccept.receipt(),indent=2)+"\n")
+            except Exception as exc:self.errors.append("PREACCEPT_CLOSE:"+repr(exc))
+        if self.socket is not None:self.socket.close()
+        if self.online is not None:
+            try:(self.root/"online_health.json").write_text(json.dumps(self.online.receipt(),indent=2)+"\n")
+            except Exception as exc:self.errors.append("ONLINE_HEALTH_RECEIPT:"+repr(exc))
+        if self.resource is not None:
+            try:
+                r=self.resource.close()
+                if not r["stopped"] or r["error"] or not r["samples"]:self.errors.append("RESOURCE_PROBE:"+str(r))
+            except Exception as exc:self.errors.append("RESOURCE_CLOSE:"+repr(exc))
+        if self.safety:
+            try:(self.root/"identity_sent.json").write_text(json.dumps(self.nav_events,indent=2)+"\n")
+            except Exception as exc:self.errors.append("IDENTITY_RECEIPT:"+repr(exc))
+        receipt=dict(scope="REAL_PRODUCT_SHADOW_ONLY_EXISTING_GUARD_UNCHANGED",
+            source_sha=self.source,run_id=self.run,started_ns=self.started_ns,
+            closed_ns=time.monotonic_ns(),children=rows,errors=self.errors,
+            motion_authorization="NONE",status="REVIEW_REQUIRED")
+        try:
+            tmp=self.root/"processes.tmp"
+            tmp.write_text(json.dumps(receipt,indent=2)+"\n")
+            os.replace(tmp,self.root/"processes.json")
+        except Exception as exc:self.errors.append("RECEIPT:"+repr(exc))
+        return receipt

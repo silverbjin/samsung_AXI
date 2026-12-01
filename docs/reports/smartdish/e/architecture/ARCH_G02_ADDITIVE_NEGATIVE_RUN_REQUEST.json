@@ -1,0 +1,12 @@
+{
+  "scope": "CI_GAZEBO_ONLY_ADDITIVE_OBSERVER_LOSS_NEGATIVE",
+  "case": "child_loss",
+  "previous_red_run": 46384414498,
+  "focused_source": "445e8e26d31bc74860e3a9d3909324c2ba8510d1",
+  "focused_run": 46385423966,
+  "hypothesis": "remove two redundant ROS graph queries per active loop; keep original observed time",
+  "existing_live_guard": "UNCHANGED",
+  "motion_authorization": "NONE",
+  "expected_product_mission": "FAIL",
+  "no_safety_limit_or_timeout_change": true
+}

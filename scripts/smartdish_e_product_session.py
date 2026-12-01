@@ -10,6 +10,7 @@ from smartdish_a04_no_goal import run,endpoints
 from smartdish_e_product_boundary import OwnerMailbox,accepted_hook,verify_ready
 from smartdish_e_product_odom import RawOdomTrace,audit,ns
 from smartdish_e_product_pose_diagnostics import first_fault
+from smartdish_e_product_mode import off_ci,OFF_MODEL,no_ai_session
 
 MODEL="CI_DOUBLE_PRODUCT_E"
 # A04 actual qualified configuration; wall-time budget, not a relaxed physical gate.
@@ -91,13 +92,18 @@ def review_waits(trace_root,d_events,request_id):
         out.append(dict(operation=op,wait_s=(b-a)/1e9,request=ends[0]["body"],steady_ns=b,samples=len(rows)))
     return out
 
-def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spin,wait,*,owner=None,ci_fixture=None):
+def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spin,wait,*,owner=None,ci_fixture=None,ai_off=False):
+    if ai_off and owner is None:off_ci(os.environ,container=Path('/.dockerenv').is_file(),fixture=ci_fixture is not None)
     from smartdish_e_product_owner_scope import require_owner,MODEL_VERSION,MODEL_SHA,MODEL_SCOPE,model_receipt,fixture_receipt,FIXTURE_SCOPE,FIXTURE_VERSION,CI_FIXTURE_SCOPE,require_ci_fixture,ci_fixture_receipt
     require(not (owner is not None and ci_fixture is not None),"E_MODEL_SCOPE_CONFLICT")
     if owner is None:require_ci()
-    else:require_owner(owner["pin"],owner["run_id"])
+    else:
+        require_owner(owner["pin"],owner["run_id"])
+        from smartdish_e_product_owner_scope import off_mode
+        require(off_mode() is ai_off and owner.get("off",False) is ai_off and not (ai_off and owner.get("fixture")),"E_OWNER_MODE_MISMATCH")
     if ci_fixture is not None:require_ci_fixture(e["source_sha"],str(e["run_id"]))
-    external=owner if owner is not None else ci_fixture
+    # Owner identity is not AI admission. OFF never selects an external C process.
+    external=None if ai_off else (owner if owner is not None else ci_fixture)
     fixture=ci_fixture is not None or (owner is not None and owner.get("fixture") is True)
     if fixture:
         fixture_sha=os.environ["SMARTDISH_E_FIXTURE_SHA"]
@@ -127,9 +133,13 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     phys.stop.dwell=1.3
     m=e["moving"]={"legs":[],"accepted":[],"transfers":[],"nav_quiescent":False,"scope":"ACTUAL_E_CI_SYNTHETIC_MODEL" if ci_fixture is not None else "ACTUAL_E_CI_DOUBLE" if owner is None else "ACTUAL_E_WSL2_SYNTHETIC_MODEL" if fixture else "ACTUAL_E_OWNER_PRIVATE_MODEL"}
     e["model_scope"]=CI_FIXTURE_SCOPE if ci_fixture is not None else "CI_DOUBLE_NOT_ACTUAL_MODEL" if owner is None else FIXTURE_SCOPE if fixture else MODEL_SCOPE
+    e["ai_enabled"]=not ai_off
+    if ai_off:
+        m["scope"]="ACTUAL_E_OWNER_AI_OFF" if owner is not None else "ACTUAL_E_CI_PRODUCT_AI_OFF";e["model_scope"]=OFF_MODEL
+        if owner is not None:e["owner_acceptance"]="OFF_REVIEW_REQUIRED";e["test4_opened"]=False
     e["private_model_loaded"]=False;e["synthetic_model_loaded"]=False;e["model_performance_pass"]=False
     if fixture:e["owner_acceptance"]="NOT_APPLICABLE_CI_SYNTHETIC" if ci_fixture is not None else "NOT_APPLICABLE_SYNTHETIC";e["test4_opened"]=False
-    d_events=[];dds=[];workers=[];mailbox=OwnerMailbox();runtime=None;witness=None;ui=None;ui_log=None;c_proc=None;c_log=None;c=None
+    d_events=[];dds=[];workers=[];mailbox=OwnerMailbox();runtime=None;witness=None;ui=None;ui_log=None;c_proc=None;c_log=None;c=None;cap=None
     def phase(name,initializing=True):
         row=dict(stage=name,initializing=initializing,steady_s=time.monotonic())
         with (out/"startup_phases.jsonl").open("a") as f:f.write(json.dumps(row)+"\n")
@@ -216,10 +226,64 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 clock_ns=clock[-1] if clock else None,phase=witness.phase if witness is not None else None,
                 recent_executor_timing=list(loop_timing),current_executor_stage=dict(loop_current)))
             raise RuntimeError(reason)
+        # Original verified observation. Reuse for additive diagnostic only;
+        # no second graph query or fabricated later receipt.
+        return dict(graph=g,graph_ok=True,scan_age_s=scan_age,odom_age_s=odom_age,observed_ns=round(now*1e9))
+    arch_shadow=None
+    negative_case=os.environ.get("SMARTDISH_E_ARCH_NEGATIVE_L2")
+    preaccept=os.environ.get("SMARTDISH_E_ARCH_PREACCEPT_L2")=="1"
+    cm_negative=os.environ.get("SMARTDISH_E_ARCH_PRESEND_CM_NEGATIVE")=="1"
+    cm_probe=None
+    physical_negative=os.environ.get("SMARTDISH_E_ARCH_PHYSICAL_NEGATIVE")
+    dish_probe=None
+    if physical_negative is not None:
+        from smartdish_e_arch_dish_negative_probe import admit
+        require(physical_negative=="dish_offset" and admit() and owner is None and ci_fixture is not None and not preaccept and negative_case is None and not cm_negative
+            and os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1" and os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1","ARCH_PHYSICAL_NEGATIVE_SCOPE")
+    if cm_negative:require(preaccept,"ARCH_CM_NEGATIVE_PREACCEPT_REQUIRED")
+    if preaccept:
+        require(negative_case is None and owner is None and ci_fixture is not None
+            and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("CI")=="true" and Path("/.dockerenv").is_file()
+            and not os.environ.get("WSL_DISTRO_NAME") and os.environ.get("ROS_DOMAIN_ID")==("196" if cm_negative else "195")
+            and os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST"
+            and os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1" and os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",
+            "ARCH_PREACCEPT_L2_CI_SCOPE")
+    if negative_case is not None:
+        require(negative_case=="child_loss" and owner is None and ci_fixture is not None
+            and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("CI")=="true" and Path("/.dockerenv").is_file()
+            and not os.environ.get("WSL_DISTRO_NAME") and os.environ.get("ROS_DOMAIN_ID")=="194"
+            and os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST"
+            and os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1" and os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",
+            "ARCH_ADDITIVE_NEGATIVE_CI_SCOPE")
     try:
+        if physical_negative is not None:
+            from smartdish_e_arch_dish_negative_probe import DishNegativeProbe
+            dish_probe=DishNegativeProbe(out)
+        if cm_negative:
+            from lifecycle_msgs.srv import ChangeState
+            from lifecycle_msgs.msg import Transition
+            from smartdish_e_arch_presend_cm_probe import PreSendCmProbe
+            change=cm_node.create_client(ChangeState,"/collision_monitor/change_state")
+            def deactivate_cm():
+                require(change.service_is_ready(),"ARCH_CM_NEGATIVE_SERVICE_NOT_READY")
+                req=ChangeState.Request();req.transition.id=Transition.TRANSITION_DEACTIVATE
+                return change.call_async(req)
+            cm_probe=PreSendCmProbe(deactivate_cm,lambda row:save(out/"presend_cm_negative.json",row))
+        owner_observation=None
+        if owner is not None:
+            from smartdish_e_arch_owner_observation import require_observation
+            owner_observation=require_observation(e["source_sha"],str(e["run_id"]),preaccept=preaccept)
+            require(negative_case is None and physical_negative is None and not cm_negative,"ARCH_OWNER_NEGATIVE_SCOPE")
+        if os.environ.get("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1":
+            require(owner_observation is not None or (owner is None and (ci_fixture is not None or ai_off)),"ARCH_SHADOW_CI_SCOPE")
+            from smartdish_e_arch_session_shadow import SessionShadow
+            arch_shadow=SessionShadow(out/"architecture_shadow",e["source_sha"],str(e["run_id"]),sources,
+                geometry=g,safety=os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",negative_case=negative_case,preaccept=preaccept,ai_enabled=not ai_off,owner_observation=owner_observation)
+            arch_shadow.start()
         phase("D_NODE_BEGIN")
-        d=make_recovery_node(owner_ai_requested=True,nav_timeout_s=NAV_WALL_TIMEOUT_S,require_ui_threshold_receipt=(owner is None or fixture),threshold_audit_dir=out if owner is None or fixture else None)
-        if fixture:d.logic.model_version=FIXTURE_VERSION # explicit test-only identity, not product admission
+        d=make_recovery_node(owner_ai_requested=not ai_off,nav_timeout_s=NAV_WALL_TIMEOUT_S,require_ui_threshold_receipt=(not ai_off and (owner is None or fixture)),threshold_audit_dir=out if not ai_off and (owner is None or fixture) else None)
+        if ai_off:require(d.logic.model_version is None,"E_OFF_D_MODEL_ADMISSION")
+        elif fixture:d.logic.model_version=FIXTURE_VERSION # explicit test-only identity, not product admission
         elif owner is None:d.logic.model_version=MODEL # CI-only explicit separate identity; no product admission mutation.
         else:require(d.logic.model_version==MODEL_VERSION,"E_OWNER_D_MODEL_ADMISSION")
         old_emit=d.logic.emit
@@ -230,13 +294,23 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             d_events.append(row)
             with (out/"d_events.jsonl").open("a") as f:f.write(json.dumps(row)+"\n")
         d.logic.emit=emit
-        phase("C_NODE_BEGIN")
-        if external is None:
+        if not ai_off:phase("C_NODE_BEGIN")
+        if not ai_off and external is None:
             c=make_ci_c(out);require(c.core.predictor is not None and c.core.model_version==MODEL,"C_DOUBLE_NOT_READY")
         phase("A_RUNTIME_BEGIN")
         def goal_gate():
-            return (graph() and cm_lease.send_ready() and time.monotonic()-state["times"].get("odom",0)<=.3 and
+            old=(graph() and cm_lease.send_ready() and time.monotonic()-state["times"].get("odom",0)<=.3 and
                     time.monotonic()-state["times"].get("scan",0)<=.8)
+            if not old or not preaccept:return old
+            p=arch_shadow.preaccept;req=runtime.deferred_goal.request
+            if req is not None:
+                ids=list(runtime.transfer.loaded_ids) if req["leg"]=="TO_RETURN" else []
+                if not p.begin(req,ids):return False
+            decision=p.poll()
+            if cm_probe is not None:
+                return cm_probe.tick(decision,dict(nav_active=runtime.nav.active is not None,
+                    goal_count=e["navigate_to_pose_goals_sent"],stationary=phys.stop.verified(time.monotonic())),graph_snapshot())
+            return decision["ready_shadow"]
         def authorize(req):
             def check():
                 logic=d.logic
@@ -248,13 +322,15 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             cm_active=cm_active,physical=phys,shared_clock=clock,
             goal_ready_wait_s=GOAL_READY_WAIT_S,goal_gate=goal_gate,goal_authorize=authorize)
         e["goal_ready_wait_s"]=GOAL_READY_WAIT_S
+        if preaccept:runtime.nav.before_send=lambda req:arch_shadow.preaccept.dispatch(req,list(runtime.transfer.loaded_ids) if req["leg"]=="TO_RETURN" else [])
         runtime.nav.timeout=float(NAV_WALL_TIMEOUT_S)
         runtime.nav.wait_arrival_within_stop_deadline=True
         e["nav_wall_timeout_s"]={"A":runtime.nav.timeout,"D":d.logic.nav_timeout_s}
         require(runtime.nav.timeout==d.logic.nav_timeout_s,"E_NAV_DEADLINE_DRIFT")
         runtime.nav.evidence_hook=trace.nav
-        phase("CAPTURE_NODE_BEGIN")
-        cap=TrayCaptureNode(parameter_overrides=[Parameter("enabled",value=True),Parameter("evidence_dir",value=str(runtime.root.resolve()))])
+        if not ai_off:
+            phase("CAPTURE_NODE_BEGIN")
+            cap=TrayCaptureNode(parameter_overrides=[Parameter("enabled",value=True),Parameter("evidence_dir",value=str(runtime.root.resolve()))])
         phase("WITNESS_BEGIN")
         from smartdish_e_product_pose_diagnostics import PoseDiagnostics
         pose_diag=PoseDiagnostics(out,dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"]))
@@ -272,7 +348,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         phase("EXECUTOR_CONSTRUCT_BEGIN")
         for child,mb in ((d,mailbox),(c,None),(cap,None)):
             if child is not None:workers.append(ThreadNode(child,mb))
-        if external is not None:
+        if not ai_off and external is not None:
             phase("CI_SYNTHETIC_C_PROCESS_BEGIN" if ci_fixture is not None else "OWNER_C_PROCESS_BEGIN")
             c_log=(out/"owner_c.log").open("w")
             env=os.environ.copy()
@@ -288,6 +364,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 spin()
             require((out/"owner_c_loaded.json").is_file() and valid_model(json.loads((out/"owner_c_loaded.json").read_text())),"E_OWNER_C_NOT_READY")
             e["private_model_loaded"]=not fixture;e["synthetic_model_loaded"]=fixture
+        if ai_off:require(external is None and c is None and c_proc is None and cap is None and c_log is None,"E_OFF_CHILD_CREATED_AT_STARTUP")
         phase("EXECUTOR_START_BEGIN")
         for worker in workers:worker.start()
         phase("INIT_COMPLETE",False)
@@ -306,10 +383,14 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             row=dict(mission="e-product",request_id=req["request_id"],leg=req["leg"],destination_id=req["destination_id"],
                 loaded_entity_ids=ids,status="STARTED",start_sim_ns=clock[-1])
             # Record a moving phase only after the real ActionClient send call succeeds.
-            original_start(req);e["navigate_to_pose_goals_sent"]+=1
+            original_start(req)
+            if preaccept:arch_shadow.preaccept.sent()
+            e["navigate_to_pose_goals_sent"]+=1
             m["legs"].append(row);pose_diag.identity.update(request_id=req["request_id"],leg=req["leg"],goal_uuid=None);witness.begin("e-product_"+req["leg"],ids)
         def nav_event(kind,body,at,extra):
             trace.nav(kind,body,at,extra)
+            if arch_shadow is not None:
+                arch_shadow.nav_event(kind,body,at,extra,m["legs"][-1].get("loaded_entity_ids"))
             if kind=="accepted":
                 m["accepted"].append(dict(body,steady_s=at));pose_diag.identity["goal_uuid"]=body["goal_uuid"]
             if kind=="terminal":m["legs"][-1]["terminal_steady_s"]=at
@@ -328,15 +409,41 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         runtime.nav.start=start;runtime.nav.result=result;runtime.nav.evidence_hook=nav_event
         ui_log=(out/"ui.log").open("w")
         ui_file="smartdish_e_product_ui_ci.py" if owner is None else "smartdish_e_product_owner_ui.py"
-        ui=subprocess.Popen([sys.executable,"-u",str(Path(__file__).with_name(ui_file)),str(out)],stdout=ui_log,stderr=subprocess.STDOUT)
+        ui=subprocess.Popen([sys.executable,"-u",str(Path(__file__).with_name(ui_file)),str(out)]+(["--ai-off"] if ai_off else []),stdout=ui_log,stderr=subprocess.STDOUT)
         deadline=time.monotonic()+650
         while time.monotonic()<deadline:
             require(all(w.error is None for w in workers),"E_CHILD_EXECUTOR_ERROR:"+str([w.error for w in workers]))
             if c_proc is not None:require(c_proc.poll() is None,"E_OWNER_C_EXIT_DURING_MISSION")
+            if cm_probe is not None:cm_probe.poll()
+            if dish_probe is not None:dish_probe.poll()
+            if preaccept:
+                p=arch_shadow.preaccept;dpre=p.poll();dh=arch_shadow.online.poll()
+                if p.gate.phase=="PREPARED" and runtime.deferred_goal.request is None:p.withdraw()
+                if dpre["fault"] or dh["fault"] or arch_shadow.health.error:
+                    reason="ARCH_PREACCEPT_ADDITIVE_OBSERVATION_FAULT"
+                    first_fault(out,reason,dict(source_sha=e["source_sha"],run_id=e["run_id"],preaccept=dpre,health=dh))
+                    raise RuntimeError(reason)
             timed("runtime_step",runtime.step)
             if witness.active:
-                timed("motion_gate",lambda:motion_gate("E_MOVING_SENSOR_OR_GRAPH"))
+                old=timed("motion_gate",lambda:motion_gate("E_MOVING_SENSOR_OR_GRAPH"))
                 timed("witness_sample",witness.sample)
+                if dish_probe is not None:
+                    active=runtime.nav.active
+                    if active is not None and active.uuid is not None and active.terminal is None and active.request["leg"]=="TO_RETURN":
+                        from smartdish_e_arch_dish_negative_probe import NAME
+                        old["existing_motion_gate_and_witness_returned"]=True
+                        ident=dict(source_sha=e["source_sha"],run_id=str(e["run_id"]),request_id=active.request["request_id"],leg=active.request["leg"],goal_uuid=active.uuid)
+                        dish_probe.tick(ident,list(runtime.transfer.loaded_ids),witness.raw[NAME],
+                            runtime.motion["max_m"] if runtime.motion else 0.,old,samples=witness.summary[witness.phase]["samples"])
+                if negative_case is not None:
+                    old["existing_motion_gate_and_witness_returned"]=True
+                    decision=timed("arch_additive_tick",lambda:arch_shadow.additive_tick(runtime.nav.active,runtime.motion["max_m"] if runtime.motion else 0.,old))
+                    if decision is not None and decision["fault"] is not None:
+                        reason="ARCH_ADDITIVE_REQUIRED_SAFETY_OBSERVER_FAULT"
+                        first_fault(out,reason,dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"],
+                            accepted=m["accepted"],legs=m["legs"],old_guard=old,online_decision=decision,
+                            injection=arch_shadow.online.injection))
+                        raise RuntimeError(reason)
             if ui.poll() is not None:
                 require(ui.returncode==0,"E_UI_EXIT:"+str(ui.returncode));break
         else:raise RuntimeError("E_PRODUCT_SESSION_TIMEOUT")
@@ -351,22 +458,26 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         load,unload=[x["body"] for x in transfers]
         require(load["entity_ids"]==unload["entity_ids"] and len(load["entity_ids"])==3 and unload["tray_count"]==0,"E_TRANSFER_IDS")
         m["transfers"]=[x["body"] for x in transfers]
-        capture=events("capture_result");ai=events("stability");staff=events("staff_confirm")
-        require(len(capture)==len(ai)==len(staff)==1 and capture[0]["body"]["status"]=="ACK" and ai[0]["body"]["inference_ok"] is True and staff[0]["body"]["action"]=="APPROVE_CONTINUE","E_CAPTURE_AI_STAFF")
-        capbody=capture[0]["body"];aibody=ai[0]["body"];sb=staff[0]["body"]
-        require(capbody["image_stamp_ns"]>load["event_sim_ns"] and all(capbody[k]==aibody[k] for k in ("capture_id","request_id","transfer_id","stack_id","image_stamp_ns","rgb_sha256")) and sb["capture_id"]==capbody["capture_id"] and sha(out/"c_input.rgb")==capbody["rgb_sha256"],"E_AI_INPUT_CAUSALITY")
-        returns=[r for r in d_events if r["topic"]=="/collection/nav_goal" and r["body"]["leg"]=="TO_RETURN"]
-        require(len(returns)==1 and len([r for r in d_events if r["topic"]=="/collection/nav_goal"])==3,"E_GOAL_COUNT")
-        # UI send records exact monotonic timestamp before publishing. DDS receipt order alone isn't authoritative.
-        ui_events=json.loads((out/"ui_events.json").read_text())
-        approvals=[x for x in ui_events if x["event"]=="staff_confirm" and x["body"]["action"]=="APPROVE_CONTINUE"]
-        require(len(approvals)==1 and ns(approvals[0]["steady_s"])<returns[0]["steady_ns"],"E_GOAL_BEFORE_APPROVAL")
-        capture_dir=runtime.root/"captures"/hashlib.sha256(capbody["capture_id"].encode()).hexdigest()
-        require(sha(capture_dir/"frame.rgb")==capbody["rgb_sha256"] and sha(capture_dir/"receipt.json")==capbody["receipt_sha256"],"E_CAPTURE_RECEIPT")
-        from smartdish_robot.product_contract import canonical_rgb
-        c_receipt=json.loads((out/"c_predictor_receipt.json").read_text())
-        meta=c_receipt["raw_metadata"]
-        require(canonical_rgb(meta["width"],meta["height"],meta["encoding"],meta["step"],(out/"c_input_ros_bytes.bin").read_bytes())==(out/"c_input.rgb").read_bytes(),"E_C_RAW_STRIDE")
+        if ai_off:
+            require(c is None and c_proc is None and cap is None,"E_OFF_CHILD_CREATED")
+            m["mode_review"]=no_ai_session(out,e,dds,d_events,json.loads((out/"ui_events.json").read_text()),json.loads((out/"ui_result.json").read_text()),load["request_id"],owner_off=owner is not None)
+        if not ai_off:
+            capture=events("capture_result");ai=events("stability");staff=events("staff_confirm")
+            require(len(capture)==len(ai)==len(staff)==1 and capture[0]["body"]["status"]=="ACK" and ai[0]["body"]["inference_ok"] is True and staff[0]["body"]["action"]=="APPROVE_CONTINUE","E_CAPTURE_AI_STAFF")
+            capbody=capture[0]["body"];aibody=ai[0]["body"];sb=staff[0]["body"]
+            require(capbody["image_stamp_ns"]>load["event_sim_ns"] and all(capbody[k]==aibody[k] for k in ("capture_id","request_id","transfer_id","stack_id","image_stamp_ns","rgb_sha256")) and sb["capture_id"]==capbody["capture_id"] and sha(out/"c_input.rgb")==capbody["rgb_sha256"],"E_AI_INPUT_CAUSALITY")
+            returns=[r for r in d_events if r["topic"]=="/collection/nav_goal" and r["body"]["leg"]=="TO_RETURN"]
+            require(len(returns)==1 and len([r for r in d_events if r["topic"]=="/collection/nav_goal"])==3,"E_GOAL_COUNT")
+            # UI send records exact monotonic timestamp before publishing. DDS receipt order alone isn't authoritative.
+            ui_events=json.loads((out/"ui_events.json").read_text())
+            approvals=[x for x in ui_events if x["event"]=="staff_confirm" and x["body"]["action"]=="APPROVE_CONTINUE"]
+            require(len(approvals)==1 and ns(approvals[0]["steady_s"])<returns[0]["steady_ns"],"E_GOAL_BEFORE_APPROVAL")
+            capture_dir=runtime.root/"captures"/hashlib.sha256(capbody["capture_id"].encode()).hexdigest()
+            require(sha(capture_dir/"frame.rgb")==capbody["rgb_sha256"] and sha(capture_dir/"receipt.json")==capbody["receipt_sha256"],"E_CAPTURE_RECEIPT")
+            from smartdish_robot.product_contract import canonical_rgb
+            c_receipt=json.loads((out/"c_predictor_receipt.json").read_text())
+            meta=c_receipt["raw_metadata"]
+            require(canonical_rgb(meta["width"],meta["height"],meta["encoding"],meta["step"],(out/"c_input_ros_bytes.bin").read_bytes())==(out/"c_input.rgb").read_bytes(),"E_C_RAW_STRIDE")
         phys.odom_witness=None;trace.close();trace=None
         m["raw_stop_review"]=audit(out/"raw_stop",e["source_sha"],e["run_id"])
         m["wait_review"]=review_waits(out/"raw_stop",d_events,load["request_id"])
@@ -376,7 +487,8 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             arows=[json.loads(x) for x in (runtime.root/"a_runtime_events.jsonl").open()]
             published=[x for x in arows if x["event"]=="dish_transfer_result" and x["body"]["transfer_id"]==w["request"]["transfer_id"]]
             require(len(published)==1 and 0<=ns(published[0]["steady_s"])-w["steady_ns"]<20_000_000_000,"E_TRANSFER_DEADLINE")
-        if external is None:
+        if ai_off:pass
+        elif external is None:
             e["model_scope"]="CI_DOUBLE_NOT_ACTUAL_MODEL";e["private_model_loaded"]=False
         else:
             require(valid_model(c_receipt) and valid_model(json.loads((out/"owner_c_loaded.json").read_text())),"E_OWNER_MODEL_PROVENANCE")
@@ -409,6 +521,15 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 while time.monotonic()<until and not phys.stop.verified(time.monotonic()):runtime.step()
                 m["nav_quiescent"]=phys.stop.verified(time.monotonic())
             except Exception:pass
+        if runtime and preaccept and arch_shadow is not None and arch_shadow.preaccept.gate.phase=="PREPARED":
+            # A has locked/cleared the request. Only a provably undispatched
+            # request may close without a Goal UUID; keep the first failure.
+            try:
+                m["preaccept_failure_withdraw_sent"]=arch_shadow.preaccept.withdraw_failed(str(exc),
+                    nav_active=runtime.nav.active is not None,nav_locked=runtime.nav.locked,
+                    transfer_locked=runtime.transfer.locked,deferred_pending=runtime.deferred_goal.request is not None,
+                    nav_quiescent=m.get("nav_quiescent") is True,goal_count=e["navigate_to_pose_goals_sent"])
+            except Exception as err:m["preaccept_failure_withdraw_error"]=repr(err)
         if runtime and m.get("cancel_drained"):
             # Allow actual DDS cancellation receipt to reach D/UI before teardown.
             until=time.monotonic()+2.
@@ -421,6 +542,13 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 except Exception as err:m["d_failure_observation_error"]=repr(err);break
         raise
     finally:
+        # Negative fixture cleanup never replaces original safety failure.
+        if dish_probe is not None:
+            try:dish_probe.close()
+            except Exception as err:m["dish_negative_cleanup_error"]=repr(err)
+        # Shadow receipts never grant motion or replace the existing first fault.
+        if arch_shadow is not None:
+            m["architecture_shadow"]=arch_shadow.close()
         faulthandler.cancel_dump_traceback_later()
         if not stacks.closed:stacks.close()
         if ui and ui.poll() is None:
@@ -452,10 +580,16 @@ def main():
     p=argparse.ArgumentParser()
     for k in ("out","robot-source","bridge-source","world-source","map","poses","params","observer-plugin"):
         p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--ci-fixture-checkpoint",type=Path)
+    modes=p.add_mutually_exclusive_group()
+    modes.add_argument("--ci-fixture-checkpoint",type=Path)
+    modes.add_argument("--ai-off",action="store_true")
     a=p.parse_args();a.mode="candidate";a.motion=True;a.mission="product"
-    if a.ci_fixture_checkpoint is None:
-        require(not os.environ.get("SMARTDISH_E_CI_SYNTHETIC_L2"),"E_CI_SYNTHETIC_CHECKPOINT_REQUIRED")
+    if a.ai_off:
+        from functools import partial
+        off_ci(os.environ,container=Path("/.dockerenv").is_file())
+        run(a,product_session=partial(session,ai_off=True),ai_off=True)
+    elif a.ci_fixture_checkpoint is None:
+        require(not os.environ.get("SMARTDISH_E_CI_SYNTHETIC_L2") and not os.environ.get("SMARTDISH_E_CI_PRODUCT_OFF"),"E_CI_MODE_CONFLICT")
         run(a,product_session=session)
     else:
         from functools import partial

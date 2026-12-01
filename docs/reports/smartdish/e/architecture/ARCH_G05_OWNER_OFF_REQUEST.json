@@ -1,0 +1,6 @@
+{
+  "scope": "OWNER_OFF_L0_AND_HISTORICAL_QA_REPLAY_ONLY",
+  "base": "c8391ab5a9ead2bba46dc17e0652c4792163cabc",
+  "owner_actual": false,
+  "private_model": false
+}

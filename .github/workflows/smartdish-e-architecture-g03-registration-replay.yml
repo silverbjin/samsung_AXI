@@ -1,0 +1,52 @@
+name: SmartDish G03 original OFF registration boundary replay
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - '.github/workflows/smartdish-e-architecture-g03-registration-replay.yml'
+      - 'scripts/smartdish_e_arch_nominal_registration.py'
+      - 'scripts/smartdish_e_arch_g03_registration_replay.py'
+      - 'tests/test_smartdish_e_arch_nominal_registration.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: scripts:src/smartdish_robot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: L0 focused original pair and existing registration regressions
+        run: |
+          set -euo pipefail
+          mkdir -p review
+          python -m pip install numpy==1.26.4 scipy==1.12.0 pillow==10.2.0 pyyaml==6.0.2 pandas==2.2.3 matplotlib==3.9.2
+          python -m py_compile scripts/smartdish_e_arch_nominal_registration.py scripts/smartdish_e_arch_safety_process.py scripts/smartdish_e_arch_session_shadow.py scripts/smartdish_e_arch_safety_live_review.py scripts/smartdish_e_arch_g03_registration_replay.py
+          python tests/test_smartdish_e_arch_nominal_registration.py -v 2>&1 | tee review/nominal.log
+          python tests/test_smartdish_e_arch_registration_shadow.py -v 2>&1 | tee review/registration.log
+          python tests/test_smartdish_e_arch_registration_handoff.py -v 2>&1 | tee review/preaccept.log
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g03-off-46430062898
+          run-id: '46430062898'
+          github-token: ${{ github.token }}
+          path: original
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g03-off-qa-46430062898
+          run-id: '46430062898'
+          github-token: ${{ github.token }}
+          path: original-qa
+      - name: Verify original RED and replay bounded nominal idle pair
+        run: |
+          python scripts/smartdish_e_arch_g03_registration_replay.py --tar original/a04-live.tar.gz --sidecar original/a04-live.tar.gz.sha256 --qa original-qa --out review/replay.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g03-registration-replay-${{ github.run_id }}
+          path: review/

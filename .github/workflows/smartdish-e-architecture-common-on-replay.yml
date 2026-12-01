@@ -1,0 +1,72 @@
+name: SmartDish E ARCH G02-07 historical ON QA replay
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - '.github/workflows/smartdish-e-architecture-common-on-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  historical-on-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-product-synthetic-46348091315
+          run-id: '46348091315'
+          github-token: ${{ github.token }}
+          path: received
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-product-synthetic-qa-46348091315
+          run-id: '46348091315'
+          github-token: ${{ github.token }}
+          path: previous-qa
+      - name: Replay strict independent QA on historical actual ON archive
+        run: |
+          set -euo pipefail
+          mkdir -p review
+          printf '%s  %s\n' 1eddc303526b9e420effcca8473fa1b589fe64874bab45fdf559eb741d5d80d7 received/a04-live.tar.gz | sha256sum -c -
+          printf '%s  %s\n' 8193e9db091b1476d5b7a13bc08d561774cc2c359dd21b3c86864c78ee1bf6ca previous-qa/e_independent_qa.json | sha256sum -c -
+          python -m pip install numpy scipy pandas matplotlib Pillow PyYAML
+          python scripts/smartdish_e_product_qa_adapter.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo "$GITHUB_WORKSPACE" --out review --source-sha d2ec6f8b89f7bc423724bec13de9b3aa6a536cea --run-id 46348091315 --ci-fixture
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          old=json.loads(Path("previous-qa/e_independent_qa.json").read_text())
+          new=json.loads(Path("review/e_independent_qa.json").read_text())
+          assert old["verdict"]==new["verdict"]=="E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS"
+          assert old["source_sha"]==new["source_sha"] and old["run_id"]==new["run_id"]
+          assert old["archive"]==new["archive"]
+          # JSON equality for exact contracts, with numerical floating round-off
+          # allowed only in continuous values from NumPy/SciPy replay.
+          import math
+          def compare(a,b,path=""):
+              if isinstance(a,dict):
+                  assert isinstance(b,dict) and a.keys()==b.keys(), path
+                  for k in a:compare(a[k],b[k],path+"/"+k)
+              elif isinstance(a,list):
+                  assert isinstance(b,list) and len(a)==len(b), path
+                  for i,(x,y) in enumerate(zip(a,b)):compare(x,y,path+"/"+str(i))
+              elif type(a) is float:
+                  assert type(b) is float and math.isclose(a,b,rel_tol=1e-10,abs_tol=1e-12), (path,a,b)
+              else:assert type(a) is type(b) and a==b, (path,a,b)
+          compare(old,new)
+          print("HISTORICAL_ON_STRICT_QA_REPLAY_MATCH")
+          PY
+          # OFF must reject this original ON archive rather than reinterpret it.
+          if python scripts/smartdish_e_product_qa_adapter.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo "$GITHUB_WORKSPACE" --out rejected --source-sha d2ec6f8b89f7bc423724bec13de9b3aa6a536cea --run-id 46348091315 --ai-off > review/off_scope_rejection.log 2>&1; then
+            echo 'Historical ON was wrongly accepted as OFF'
+            exit 1
+          fi
+          grep -q E_QA_MODE_MISMATCH review/off_scope_rejection.log
+          echo 'HISTORICAL_ON_OFF_SCOPE_REJECT_PASS'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-historical-on-replay-${{ github.run_id }}
+          path: review/

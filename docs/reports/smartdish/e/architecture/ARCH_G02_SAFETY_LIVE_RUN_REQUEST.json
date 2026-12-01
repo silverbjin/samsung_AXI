@@ -1,0 +1,10 @@
+{
+  "purpose": "G02-05-03 DBG02 actual recheck after explicit D+A+raw recorder endpoint gate",
+  "prior_actual_run": 46378040439,
+  "focused_source": "65f64fa89b5ba65a478fe50251f35b3be21306c2",
+  "focused_run": 46380283269,
+  "scope": "G02_ONLY_NOT_G04",
+  "existing_live_guard": "UNCHANGED",
+  "motion_authorization": "NONE",
+  "no_timeout_or_threshold_change": true
+}

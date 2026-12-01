@@ -1,0 +1,60 @@
+name: SmartDish E architecture shadow L0 L1
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'scripts/smartdish_e_arch_observation.py'
+      - 'scripts/smartdish_e_arch_request_transport.py'
+      - 'scripts/smartdish_e_arch_session_shadow.py'
+      - 'tests/smartdish_e_arch_request_transport_dds.py'
+      - 'scripts/smartdish_e_arch_fault_policy.py'
+      - 'scripts/smartdish_e_arch_recorder_node.py'
+      - 'tests/test_smartdish_e_arch_shadow.py'
+      - 'tests/smartdish_e_arch_shadow_dds.py'
+      - '.github/workflows/smartdish-e-architecture-shadow-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shadow-l0:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pure L0 and actual PoseWindow RED fixture
+        run: |
+          mkdir -p arch-l0
+          git rev-parse HEAD > arch-l0/source_sha.txt
+          set -o pipefail
+          python3 tests/test_smartdish_e_arch_shadow.py -v 2>&1 | tee arch-l0/test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-shadow-l0-${{ github.run_id }}
+          path: arch-l0/
+  shadow-l1:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Actual DDS raw TF edge process fixture
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p arch-l1
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git rev-parse HEAD > arch-l1/source_sha.txt
+          test "$(cat arch-l1/source_sha.txt)" = "$GITHUB_SHA"
+          source /opt/ros/jazzy/setup.bash
+          export ROS_DOMAIN_ID=87
+          python3 tests/smartdish_e_arch_shadow_dds.py arch-l1/dds 2>&1 | tee arch-l1/test.log
+          export ROS_DOMAIN_ID=88
+          python3 tests/smartdish_e_arch_request_transport_dds.py arch-l1/request_gate.json 2>&1 | tee arch-l1/request_gate.log
+          export ROS_DOMAIN_ID=89
+          python3 tests/smartdish_e_arch_shadow_dds.py arch-l1/dds-gzip --gzip 2>&1 | tee arch-l1/gzip.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-shadow-l1-${{ github.run_id }}
+          path: arch-l1/

@@ -1,0 +1,57 @@
+name: SmartDish E architecture latest safety shadow
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'scripts/smartdish_e_arch_safety_shadow.py'
+      - 'tests/test_smartdish_e_arch_safety_shadow.py'
+      - '.github/workflows/smartdish-e-architecture-safety-shadow.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  latest-safety-l0:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact existing geometry dependency setup
+        run: python -m pip install numpy==1.26.4 scipy==1.12.0 pillow==10.2.0 pyyaml==6.0.2
+      - name: Current safety fixture coverage
+        run: |
+          set -eo pipefail
+          mkdir -p arch-safety
+          git rev-parse HEAD > arch-safety/source_sha.txt
+          test "$(cat arch-safety/source_sha.txt)" = "$GITHUB_SHA"
+          python tests/test_smartdish_e_arch_safety_shadow.py -v 2>&1 | tee arch-safety/test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-safety-l0-${{ github.run_id }}
+          path: arch-safety/
+  archive-inventory-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: arch-historical-inventory-46363376508
+          run-id: 46363376508
+          github-token: ${{ github.token }}
+          path: audit
+      - name: Review actual config hashes and explicit comparison limit
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path("audit/inventory.json").read_text())
+          assert a["scope"]=="ARCH_G00_HISTORICAL_SYNTHETIC_AND_DOUBLE_NOT_AI_OFF_ON"
+          x,y=a["artifacts"]
+          print("ARCH_INVENTORY_DETAIL="+json.dumps(dict(
+              artifacts=[{k:r[k] for k in ("artifact_id","tar_sha256","internal_files","live_amcl_sensor_model","scope")} for r in (x,y)],
+              identical=a["identical"],different={k:[x["actual_config_hashes"][k],y["actual_config_hashes"][k]] for k in a["different"]},
+              only_synthetic=a["only_synthetic"],only_double=a["only_double"]),sort_keys=True))
+          PY

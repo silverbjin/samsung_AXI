@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 umask 077
 MODE="${1:---run}"
-[[ $# -le 1 && "$MODE" =~ ^--(prepare|preflight|run|integration-test)$ ]] || { echo E_BOOTSTRAP_BAD_MODE; exit 2; }
+[[ $# -le 1 && "$MODE" =~ ^--(prepare|preflight|run|integration-test|off-test)$ ]] || { echo E_BOOTSTRAP_BAD_MODE; exit 2; }
 BOOT_PIN="${SMARTDISH_E_BOOTSTRAP_SHA:-}"
 # A release command must explicitly authorize the exact private execution PIN.
 # Never silently dispatch a historical runner from a newer bootstrap.
@@ -12,7 +12,7 @@ C_PIN=ea0de9ce0c5b9ee1c500421b9de0feea5f68cffc
 RUNTIME_PIN="$BOOT_PIN"
 RAW=https://raw.githubusercontent.com/silverbjin/samsung_AXI
 [[ "$BOOT_PIN" =~ ^[0-9a-f]{40}$ ]] || { echo E_BOOTSTRAP_IMMUTABLE_PIN_REQUIRED;exit 2; }
-if [[ "$MODE" == --run || "$MODE" == --preflight ]]; then
+if [[ "$MODE" != --prepare ]]; then
   [[ "${SMARTDISH_E_OWNER_RELEASE_SHA:-}" == "$BOOT_PIN" ]] || { echo E_BOOTSTRAP_EXPLICIT_OWNER_RELEASE_PIN_REQUIRED;exit 2; }
 fi
 [[ "$EUID" != 0 && -n "${WSL_DISTRO_NAME:-}" && -z "${GITHUB_ACTIONS:-}" && "${CI:-}" != true && -t 0 ]] || { echo E_BOOTSTRAP_WSL2_USER_TTY_REQUIRED;exit 2; }
@@ -25,10 +25,12 @@ grep -qi microsoft /proc/sys/kernel/osrelease || { echo E_BOOTSTRAP_WSL_KERNEL_R
 command -v curl >/dev/null || { echo E_BOOTSTRAP_INSTALL_CURL_FIRST;exit 2; }
 CHECKPOINT="${SMARTDISH_C_V1_CHECKPOINT:-$HOME/smartdish_c_v1_p2_private/c_v1_frozen_head.pt}"
 MODEL_SOURCE="${SMARTDISH_C_V1_MODEL_SOURCE:-}"
+if [[ "$MODE" != --off-test ]]; then
 [[ "$CHECKPOINT" = /* ]] || { echo E_BOOTSTRAP_CHECKPOINT_ABSOLUTE_PATH_REQUIRED;exit 2; }
 case "$(realpath -m "$CHECKPOINT")" in /mnt/*|"$(realpath -m "$HOME/samsung_AXI_e_product_recovery")"/*) echo E_BOOTSTRAP_MODEL_DEST_MUST_BE_PRIVATE_EXT4_OUTSIDE_REPO;exit 2;; esac
+fi
 RUN="$(date -u +%Y%m%dT%H%M%SZ)-$$"
-if [[ ( "$MODE" == --integration-test || "$MODE" == --run ) && -n "${SMARTDISH_E_DIAGNOSTIC_RUN_ID:-}" ]]; then
+if [[ ( "$MODE" == --integration-test || "$MODE" == --run || "$MODE" == --off-test ) && -n "${SMARTDISH_E_DIAGNOSTIC_RUN_ID:-}" ]]; then
   [[ "$SMARTDISH_E_DIAGNOSTIC_RUN_ID" =~ ^[0-9]{8}T[0-9]{6}Z-[0-9]+$ ]] || { echo E_BOOTSTRAP_BAD_DIAGNOSTIC_RUN_ID;exit 2; }
   RUN="$SMARTDISH_E_DIAGNOSTIC_RUN_ID"
 fi
@@ -55,17 +57,21 @@ trap 'exit 143' TERM
 fetch() { curl --fail --silent --show-error --location --retry 2 --connect-timeout 15 --max-time 120 "$RAW/$1/scripts/$2" -o "$TMP/$2"; }
 fetch "$BOOT_PIN" smartdish_e_product_owner_bootstrap.sh
 cmp -s "$(realpath "${BASH_SOURCE[0]}")" "$TMP/smartdish_e_product_owner_bootstrap.sh" || { echo E_BOOTSTRAP_SELF_PIN_MISMATCH;exit 2; }
-fetch "$BOOT_PIN" smartdish_e_product_owner_model_import.py
+if [[ "$MODE" != --off-test ]]; then fetch "$BOOT_PIN" smartdish_e_product_owner_model_import.py; fi
 stage=MODEL
 model_ready=0
-if [[ "$MODE" == --integration-test ]]; then
+if [[ "$MODE" == --off-test ]]; then
+  echo E_BOOTSTRAP_OFF_NO_MODEL_REQUIRED | tee "$OUT/model.log"
+  model_ready=1
+elif [[ "$MODE" == --integration-test ]]; then
   echo E_BOOTSTRAP_SYNTHETIC_MODE_PRIVATE_MODEL_NOT_REQUIRED | tee "$OUT/model.log"
   model_ready=1
 else
 if [[ ! -e "$CHECKPOINT" && ! -L "$CHECKPOINT" && -z "$MODEL_SOURCE" && "$MODE" != --prepare ]]; then
   echo '기존 PC에서 승인된 c_v1_frozen_head.pt 원본을 USB 또는 Windows 로컬 디스크로 이전하십시오.'
   echo '원본의 절대 경로(/mnt/c/... 또는 /mnt/d/...)를 입력하십시오. 빈 입력은 종료합니다.'
-  read -r -p 'Private checkpoint source: ' MODEL_SOURCE </dev/tty
+  printf '%s\n' 'Private checkpoint source: 절대 경로를 입력하고 Enter를 누르십시오.'
+  read -r MODEL_SOURCE </dev/tty
 fi
 MODEL_ARGS=(--dest "$CHECKPOINT")
 if [[ -n "$MODEL_SOURCE" ]]; then MODEL_ARGS+=(--source "$MODEL_SOURCE"); fi
@@ -96,7 +102,8 @@ else INITIAL_CLASS=EXISTING_UNVERIFIED; fi
 echo "E_BOOTSTRAP_ENV_INITIAL=$INITIAL_CLASS" | tee "$OUT/environment.log"
 if (( ${#missing[@]} )); then
   printf 'E_BOOTSTRAP_MISSING_APT=%s\n' "${missing[@]}" | tee "$OUT/missing_apt.log"
-  read -r -p '누락 시스템 패키지 설치 승인 YES-E-INSTALL-DEPS: ' consent </dev/tty
+  printf '%s\n' '누락 시스템 패키지 설치 승인: YES-E-INSTALL-DEPS 를 입력하고 Enter를 누르십시오.'
+  read -r consent </dev/tty
   [[ "$consent" == YES-E-INSTALL-DEPS ]] || { echo E_BOOTSTRAP_SYSTEM_INSTALL_DECLINED;exit 2; }
   sudo apt-get update 2>&1 | tee "$OUT/apt_update.log"
   if ! apt-cache show ros-jazzy-ros-base >/dev/null 2>&1; then
@@ -142,9 +149,12 @@ if [[ -n "${SMARTDISH_E_EXPECT_GPU:-}" ]]; then
 fi
 { hostname; printf 'expected_gpu=%s\n' "${SMARTDISH_E_EXPECT_GPU:-AUTO}"; printenv | grep -E '^(GALLIUM_DRIVER|MESA_D3D12_DEFAULT_ADAPTER_NAME|LIBGL_ALWAYS_SOFTWARE)=' || true; } > "$OUT/gpu_selection.txt"
 stage=C_RUNTIME
+fetch "$BOOT_PIN" smartdish_e_product_owner_once.sh
+if [[ "$MODE" == --off-test ]]; then
+  echo E_BOOTSTRAP_OFF_SKIP_C_RUNTIME
+else
 fetch "$OWNER_PIN" smartdish_e_c_runtime_guard.py
 fetch "$C_PIN" smartdish_c_v1_install_cpu_venv.sh
-fetch "$BOOT_PIN" smartdish_e_product_owner_once.sh
 check_blob() { [[ "$(git hash-object --no-filters "$TMP/$1")" == "$2" ]] || { echo "E_BOOTSTRAP_FILE_BLOB_DRIFT=$1";exit 2; }; }
 check_blob smartdish_e_c_runtime_guard.py f0e08373d887c03c7f7cd3692f39cc26e1bdd92b
 check_blob smartdish_c_v1_install_cpu_venv.sh 39f800d5bbe8844d7d4710767433517987e79ee6
@@ -159,17 +169,18 @@ else
   SMARTDISH_C_PIN="$C_PIN" bash "$TMP/smartdish_c_v1_install_cpu_venv.sh" | tee "$OUT/c_install.log"
   /usr/bin/python3 "$TMP/smartdish_e_c_runtime_guard.py" --c-venv "$VENV" --ros-python /usr/bin/python3 | tee "$OUT/c_guard.log"
 fi
+fi
 stage=READY
 echo E_BOOTSTRAP_ENV_CLASS=READY | tee -a "$OUT/environment.log"
 if [[ "$model_ready" == 0 ]]; then echo E_BOOTSTRAP_RUNTIME_READY_PRIVATE_MODEL_MISSING;exit 2; fi
 # Recheck destination after provisioning; no download or regeneration of private weights.
-if [[ "$MODE" != --integration-test ]]; then
+if [[ "$MODE" != --integration-test && "$MODE" != --off-test ]]; then
   /usr/bin/python3 "$TMP/smartdish_e_product_owner_model_import.py" --dest "$CHECKPOINT" | tee "$OUT/model_final.log"
 fi
 echo E_BOOTSTRAP_ENVIRONMENT_READY
 if [[ "$MODE" == --prepare ]]; then exit 0; fi
 stage=OWNER
-if [[ "$MODE" == --integration-test ]]; then
+if [[ "$MODE" == --integration-test || "$MODE" == --off-test ]]; then
   SMARTDISH_E_SOURCE_SHA="$BOOT_PIN" bash "$TMP/smartdish_e_product_owner_once.sh" "$MODE"
 else
   SMARTDISH_E_SOURCE_SHA="$OWNER_PIN" SMARTDISH_C_V1_CHECKPOINT="$CHECKPOINT" bash "$TMP/smartdish_e_product_owner_once.sh" "$MODE"

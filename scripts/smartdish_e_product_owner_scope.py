@@ -8,15 +8,20 @@ OWNER_VERDICT="E_OWNER_WSL2_PRODUCT_L3_CANDIDATE"
 OWNER_SCOPE="ACTUAL_E_SINGLE_WORLD_OWNER_PRIVATE_MODEL"
 MODEL_SCOPE="OWNER_ACTUAL_PRIVATE_MODEL"
 
+def off_mode():
+    return os.environ.get("SMARTDISH_E_MODEL_MODE")=="off"
+
 def check_identity(env,kernel,tty,pin,run_id):
     if (env.get("CI","").lower()=="true" or env.get("GITHUB_ACTIONS") or
         not env.get("WSL_DISTRO_NAME") or "microsoft" not in kernel.lower() or not tty or not env.get("DISPLAY")):
         raise RuntimeError("E_OWNER_WSL2_TTY_GUI_REQUIRED")
     if (not re.fullmatch("[0-9a-f]{40}",pin) or not re.fullmatch("[0-9]{8}T[0-9]{6}Z-[0-9]+",run_id) or
         env.get("SMARTDISH_E_OWNER_PRODUCT_RUN")!=run_id or env.get("SMARTDISH_E_SOURCE_SHA")!=pin or
-        env.get("GZ_PARTITION")!="smartdish_a04_owner_"+run_id or env.get("SMARTDISH_E_OWNER_CONSENT")!=("YES-E-INTEGRATION-TEST-GO" if env.get("SMARTDISH_E_MODEL_MODE")=="fixture" else "YES-E-PRODUCT-GO")):
+        env.get("GZ_PARTITION")!="smartdish_a04_owner_"+run_id or env.get("SMARTDISH_E_OWNER_CONSENT")!={"private":"YES-E-PRODUCT-GO","fixture":"YES-E-INTEGRATION-TEST-GO","off":"YES-E-OFF-TEST-GO"}.get(env.get("SMARTDISH_E_MODEL_MODE","private"))):
         raise RuntimeError("E_OWNER_SESSION_IDENTITY")
-    if env.get("SMARTDISH_E_MODEL_MODE","private") not in ("private","fixture"):raise RuntimeError("E_OWNER_BAD_MODEL_MODE")
+    if env.get("SMARTDISH_E_MODEL_MODE","private") not in ("private","fixture","off"):raise RuntimeError("E_OWNER_BAD_MODEL_MODE")
+    if env.get("SMARTDISH_E_MODEL_MODE")=="off" and (env.get("SMARTDISH_E_OWNER_RELEASE_SHA")!=pin or any(env.get(k) for k in ("SMARTDISH_E_CI_PRODUCT_OFF","SMARTDISH_E_CI_SYNTHETIC_L2","SMARTDISH_E_FIXTURE_SHA","SMARTDISH_E_C_SITE_PACKAGES","SMARTDISH_C_V1_CHECKPOINT","SMARTDISH_E_ARCH_NEGATIVE_L2","SMARTDISH_E_ARCH_PHYSICAL_NEGATIVE","SMARTDISH_E_ARCH_PREACCEPT_L2","SMARTDISH_E_ARCH_PRESEND_CM_NEGATIVE"))):
+        raise RuntimeError("E_OWNER_OFF_SCOPE_CONFLICT")
     if not re.fullmatch("[0-9]+",env.get("ROS_DOMAIN_ID","")):
         raise RuntimeError("E_OWNER_DOMAIN_REQUIRED")
 
@@ -36,9 +41,9 @@ def model_receipt(d):
             d.get("checkpoint_sha256")==MODEL_SHA and d.get("model_version")==MODEL_VERSION and
             d.get("test4_opened") is False and d.get("general_product_approved") is False)
 
-def owner_request(d):
+def owner_request(d,*,ai_enabled=True):
     return (d.get("schema_version")==2 and d.get("profile")=="OWNER_PRODUCT_RECOVERY" and
-            d.get("table_id")=="T03" and d.get("ai_enabled") is True and
+            d.get("table_id")=="T03" and type(ai_enabled) is bool and d.get("ai_enabled") is ai_enabled and
             type(d.get("table_wait_s")) is int and d["table_wait_s"]==10 and
             type(d.get("dropoff_wait_s")) is int and d["dropoff_wait_s"]==5)
 

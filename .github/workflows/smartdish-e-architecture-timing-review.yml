@@ -1,0 +1,50 @@
+name: SmartDish E ARCH raw timing independent replay
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'scripts/smartdish_e_arch_timing_review.py'
+      - 'tests/test_smartdish_e_arch_timing_review.py'
+      - '.github/workflows/smartdish-e-architecture-timing-review.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  historical-timing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Focused timing tests
+        run: |
+          set -euo pipefail
+          mkdir -p timing
+          git rev-parse HEAD > timing/source_sha.txt
+          test "$(cat timing/source_sha.txt)" = "$GITHUB_SHA"
+          python -m pip install numpy==1.26.4 scipy==1.12.0 pillow==10.2.0 pyyaml==6.0.2 pandas==2.2.3 matplotlib==3.9.2
+          python tests/test_smartdish_e_arch_timing_review.py -v 2>&1 | tee timing/test.log
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-live-shadow-46369996646
+          run-id: 46369996646
+          github-token: ${{ github.token }}
+          path: green
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-safety-live-46375197222
+          run-id: 46375197222
+          github-token: ${{ github.token }}
+          path: red
+      - name: Compare original actual archives (not causal proof)
+        run: |
+          set -euo pipefail
+          python scripts/smartdish_e_arch_timing_review.py --tar green/a04-live.tar.gz --sidecar green/a04-live.tar.gz.sha256 --source-sha 50bed6be70f91d415d18b497f854d18f27488aef --run-id 46369996646 --out timing/green.json
+          python scripts/smartdish_e_arch_timing_review.py --tar red/a04-live.tar.gz --sidecar red/a04-live.tar.gz.sha256 --source-sha 5d30e4fd7646ee8deb9d3e041dec17eda6b84955 --run-id 46375197222 --out timing/red.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-timing-${{ github.run_id }}
+          path: timing/

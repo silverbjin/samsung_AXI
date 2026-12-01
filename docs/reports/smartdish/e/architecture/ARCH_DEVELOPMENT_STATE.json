@@ -1,0 +1,2832 @@
+{
+  "schema_version": 1,
+  "base_sha": "ce5c5b2b9cd7f17a8bb5601bce4a531c829b0b8b",
+  "branch": "feat/smartdish-e-architecture-refactor",
+  "main_at_start": "1d7bbf244143aeb8a9b6c71f9c2605d53ac38b4b",
+  "parent_pr": 66,
+  "ARCH_G00": "SOURCE_AUDIT_AND_HISTORICAL_ARCHIVE_INTEGRITY_PASS_OWNER_RAW_AND_LEGACY_CONFIG_LIMITED",
+  "ARCH_G01": "DESIGN_CANDIDATE",
+  "ARCH_G02": "PASS_COMMON_CORE_OLD_GUARD_RETAINED",
+  "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
+  "ARCH_G04": "PASS_ACTUAL_SYNTHETIC_ON_STRICT_B_RAW_SHADOW_COMMON_MODE",
+  "ARCH_G05": "PASS_RELEASE_CANDIDATE_READY_FOR_OWNER_L3",
+  "ARCH_G06": "G06_01_OFF_DISPATCH_REPAIR_FOCUSED_GREEN_OWNER_RETRY_READY",
+  "release": "G05_TEST_CANDIDATE_FROZEN_MAIN_HOLD",
+  "next": "Owner actual OFF using wrapper PIN 7d4281e72337bedf24b89b2dd4322d3a80fe9ea4 SHA256 87ed99c8e7579db9225540f78e78f8bbea01b5bef26d7c9a74b7066e92bc36e1 and functional candidate 6841b481e7cbe2cc1afcc1cbada4e6d04c773c82. Explicit manual YES-E-OFF-TEST-GO, T03 GUI, submit single ZIP. Prior G05 immutable release and actual REDs preserved. Actual WSL2 full mission not run after repair; synthetic/private remain blocked until OFF QA and visual approval. No timeout/safety/RMW changes or main merge.",
+  "ci": [
+    {
+      "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
+      "run_id": 46362872331,
+      "l0": "PASS_5",
+      "l1": "FAIL_BEFORE_DDS",
+      "first_fault": "GIT_DUBIOUS_OWNERSHIP_EXIT_128",
+      "artifacts": [
+        {
+          "id": 15351381659,
+          "digest": "3bd9726ff70048a7823c20e6dd19a4d09dec6b6dd19902364391863b1fbab497"
+        },
+        {
+          "id": 15350264069,
+          "digest": "fcf8d9386456d416aced2281f0b3a0ba98f885d412c649cece55ce9f889a8fae"
+        }
+      ]
+    },
+    {
+      "source_sha": "64531cc42ded7169dec61f7675093747893ec6e7",
+      "run_id": 46363052887,
+      "l0": "PASS_5",
+      "l1": "PASS_ACTUAL_DDS_SHADOW",
+      "artifacts": [
+        {
+          "id": 15350863766,
+          "digest": "96b8d229968e0036ac6844d8cb90f2145b2cf79e7f8b633a241607fe0d4be19a"
+        },
+        {
+          "id": 15350847961,
+          "digest": "4322468024b23aa7c82531161afe891a5b6540f45213b18cff31c674e18f15e6"
+        }
+      ]
+    },
+    {
+      "source_sha": "73292c4c8e4cadd28b5413e304ba5d509197d7d5",
+      "run_id": 46363376508,
+      "scope": "HISTORICAL_ZIP_TAR_INVENTORY_NOT_QUALIFICATION",
+      "result": "PASS",
+      "inner_files": [
+        119,
+        120
+      ],
+      "static_common_same": 17,
+      "static_common_different": 5,
+      "artifact": {
+        "id": 15350773832,
+        "digest": "d541fb931b59da1f8e672bead9075706c6ea7c781eebcf42c69d3a4d57938a4c"
+      }
+    },
+    {
+      "source_sha": "a7a8d4757c1714d9ccfaffbd5998be11feb6feaf",
+      "run_id": 46363749544,
+      "l0": "PASS_8",
+      "scope": "LATEST_SAFETY_SHADOW_FIXTURE_NOT_LIVE",
+      "inventory_detail": "PASS",
+      "artifact": {
+        "id": 15351108288,
+        "digest": "888d87a0bcb4d2fc892f7c7813be6833e5f50d05b974defa8b525f68bfdabb5e"
+      }
+    },
+    {
+      "source_sha": "8386482c96b3d11a7f5d9fcbd40bb0737ef6d831",
+      "run_id": 46364188649,
+      "l1": "FAIL_OLD_RAW",
+      "artifact": {
+        "id": 15351701410,
+        "digest": "8f83f54ebe85aacbca114a03438823b472ca7b555b4adc26826cd070bdb8cc68"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "b068625d097e605f0d4515c82b10540108f92aef",
+      "run_id": 46364587542,
+      "job_id": 141667203936,
+      "l1": "PASS_SYNTHETIC_DDS_CURRENT_AND_HISTORICAL_TF_SEPARATION",
+      "artifact": {
+        "id": 15351926347,
+        "digest": "9c21bfd645048c564c28c37924d31a5a901ba6816827c04fac92b2fd2661c23d"
+      },
+      "archive_verified": true,
+      "old_age_s": 0.647369776,
+      "new_age_s": 0.080964757,
+      "current_exact": true,
+      "historical_exact": false,
+      "missing_edge_detected": true,
+      "zero_stamp_rejected": true
+    },
+    {
+      "source_sha": "e6ef3e746b09c38207e12fb59ffce4588958e18e",
+      "run_id": 46367038402,
+      "job_id": 141675013537,
+      "scope": "G02_04_ACTUAL_PRODUCT_SHADOW_DIAGNOSTIC",
+      "status": "FAIL",
+      "independent_qa": "FAIL_E_TAR_LIMIT",
+      "first_fault": "E_PRODUCT_SESSION_TIMEOUT_NO_REQUEST_DELIVERED",
+      "artifact": {
+        "id": 15353462071,
+        "digest": "39b669f60e4677b73a43216eb86d757dfdc44bcdf0720a39bcb5e69ddb3ce6a9"
+      },
+      "archive_verified": true,
+      "goal_count": 0
+    },
+    {
+      "source_sha": "e6ef3e746b09c38207e12fb59ffce4588958e18e",
+      "run_id": 46367038314,
+      "job_id": 141675014518,
+      "l1": "PASS_SYNTHETIC_DDS_REGRESSION",
+      "artifact": {
+        "id": 15352976935,
+        "digest": "18bd0a9007dbf5184153d50b6fb06847dcb43461b47aa7577f31cc412f2914fd"
+      }
+    },
+    {
+      "source_sha": "e6ef3e746b09c38207e12fb59ffce4588958e18e",
+      "run_id": 46367043991,
+      "job_id": 141675031002,
+      "l0": "PASS_PRODUCT_RECOVERY_REGRESSION",
+      "artifact": {
+        "id": 15352643264,
+        "digest": "966ad9c5d83591b98eaadd8020c1e4112f0b02df2d3a626b7438c0d7ff77bf24"
+      }
+    },
+    {
+      "source_sha": "a443797d37c2704ebcefe9a263f78c118a44c679",
+      "run_id": 46369740801,
+      "l0": "PASS_7",
+      "l1": "PASS_ACTUAL_DDS_INTENDED_D_DISCOVERY_AND_GZIP_CDR",
+      "jobs": [
+        141683560027,
+        141683559630
+      ],
+      "artifacts": [
+        {
+          "id": 15354395298,
+          "digest": "2b5c355a3d025005cf1da1cd81e8e3d4a42f4fd6641dad42c8beee8281d3ea69"
+        },
+        {
+          "id": 15353563540,
+          "digest": "51c2f66d8f6ff24efae5b023f8cc4121043afc1da8e8d358f081e53ebfca0368"
+        }
+      ],
+      "archive_verified": true
+    },
+    {
+      "source_sha": "50bed6be70f91d415d18b497f854d18f27488aef",
+      "run_id": 46369996646,
+      "job_id": 141684371275,
+      "scope": "G02_04_ACTUAL_RETEST_AFTER_FOCUSED_GREEN",
+      "status": "PASS",
+      "independent_qa": "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS",
+      "observation_qa": "OBSERVATION_INTEGRITY_PASS",
+      "qa_job_id": 141688772991,
+      "artifacts": [
+        {
+          "id": 15354387829,
+          "digest": "b5b569b6dd216e92aaa3d2445767dfe96a915447cc5308ca931eb7c28a3b64e5"
+        },
+        {
+          "id": 15354203202,
+          "digest": "3815e005b55ef3bb84333607a3c68e1febdcdbea8a2f669d8bc2d11795b3fd6f"
+        }
+      ],
+      "tar_sha256": "221300c943274c95a549a3809615ee5eee5955322591576c86e627811bc693b8",
+      "internal_files": 129,
+      "goal_count": 3,
+      "raw_cdr_rows": 506093,
+      "raw_local_dropped": 0,
+      "raw_sha256": "a0c740bbbddfcc902f095b8bf1a17e1a0990a291ba52449aef98648524cde6d9",
+      "archive_verified": true
+    },
+    {
+      "source_sha": "0e09569effa55ec4181f5861ac98d87cdb4b4b20",
+      "run_id": 46372689100,
+      "job_id": 141692969028,
+      "status": "PASS",
+      "l0": "8_REGISTRATION_PLUS_8_EXISTING_SAFETY",
+      "archive_replay": "ACTUAL_ARCHIVE_GEOMETRY_REGISTRATION_SHADOW_PASS",
+      "artifact": {
+        "id": 15354888038,
+        "digest": "a48242ae928ded5de11e75ca09d4bd7d8887566bbedc535cb328ec67d2d5c2b2"
+      },
+      "archive_verified": true,
+      "original_physical_run": 46369996646,
+      "actual_sample_count": 3055,
+      "exact_current": 2927,
+      "tf_pending_recent_original": 128,
+      "maximum_pair_age_s": 0.3822218350001094,
+      "maximum_pair_sim_lag_ns": 150000000,
+      "safety_equivalence": "NOT_PROVEN"
+    },
+    {
+      "source_sha": "a7d7339cd47b39cef16086ee3985de860fe47670",
+      "run_id": 46373305201,
+      "job_id": 141694922626,
+      "status": "PASS",
+      "l1": "15_REAL_DDS_SENSOR_AND_CM_FIXTURE_CASES",
+      "artifact": {
+        "id": 15354963912,
+        "digest": "ee64a956a5ca3a76639880d4ae3121b923e1b2c0ff07e00a05c78785ff7309eb"
+      },
+      "archive_verified": true,
+      "internal_files": 50,
+      "velocity_messages_published": 0,
+      "actual_nav2": false,
+      "safety_equivalence": "NOT_PROVEN"
+    },
+    {
+      "source_sha": "ce5df05de68f2f28cf85dd9eca4983f672375e2f",
+      "run_id": 46374217197,
+      "job_id": 141697838286,
+      "status": "PASS",
+      "l0": "7_IPC_AND_7_RECORDER",
+      "artifact": {
+        "id": 15355766400,
+        "digest": "4af15fc881fe66d3ba4f09282de51ea5bc50d789dbfde04c1354891ccad6e4a3"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "ce5df05de68f2f28cf85dd9eca4983f672375e2f",
+      "run_id": 46374217078,
+      "status": "PASS",
+      "l0": "7",
+      "l1": "ACTUAL_DDS_REQUEST_GATE_AND_RAW_GZIP_REGRESSION",
+      "artifacts": [
+        {
+          "id": 15355846324,
+          "digest": "c36b8ffd439e6cd9903d60d397f70bebb931f94e87e3ae6d08efdd27758ef4b2"
+        },
+        {
+          "id": 15355612359,
+          "digest": "01fcef1f817a76878bf2336c6d3396b319cd322f564003421e4cf684258da528"
+        }
+      ],
+      "archive_verified": true
+    },
+    {
+      "source_sha": "ab861a9d4b7b72c08aac7997962e3e791abdd8d3",
+      "run_id": 46374731147,
+      "job_id": 141699483882,
+      "status": "PASS",
+      "l0": "7_IPC_4_REVIEW_7_RECORDER",
+      "artifact": {
+        "id": 15356096078,
+        "digest": "25c102631bb0055404ed5c38ad8e31b1ff2fb0afed86ea0d49b0b4d823e6a1ec"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "5d30e4fd7646ee8deb9d3e041dec17eda6b84955",
+      "run_id": 46375197222,
+      "job_id": 141700973016,
+      "status": "FAIL",
+      "scope": "ACTUAL_NOMINAL_SAFETY_SHADOW_NO_AUTHORITY",
+      "first_fault": "E_MOVING_SENSOR_OR_GRAPH",
+      "first_predicate": "ODOM_FRESHNESS",
+      "qa_job_id": 141705294503,
+      "artifacts": [
+        {
+          "id": 15356851694,
+          "digest": "4fb254789a78181f88bf2eb539b56ee17aefd565709cd3fb1f3e3d91ada7f021"
+        },
+        {
+          "id": 15356921600,
+          "digest": "4cbd6d3b2afcebdb1ec4ad482265a64611ee6bb1f5b150c14fcfa4bb3d4265ff"
+        }
+      ],
+      "tar_sha256": "39f0d2fa2cfc6ea8112d52e690f288990f0cd6089255ab404a2355bfe5dac302",
+      "internal_files": 136,
+      "archive_verified": true,
+      "old_odom_age_s": 0.301013543,
+      "new_odom_age_s": 0.303065282,
+      "raw_odom_gap_s": 0.299957558,
+      "actual_terminal": "CANCELED",
+      "actual_raw_stop_dwell_s": 1.363472567,
+      "shadow_heartbeat_count": 3136,
+      "raw_rows": 340090,
+      "shadow_rows": 7011,
+      "recorder_drop": 0,
+      "safety_equivalence": "PARTIAL_ACTUAL_ODOM_FAULT_AGREEMENT_NOT_COMPLETE"
+    },
+    {
+      "source_sha": "7907596c56375ce4db699def22e3d61640e1f144",
+      "run_id": 46377645573,
+      "status": "PASS",
+      "l0": "2_OPTIMIZATION_7_RECORDER_8_SAFETY",
+      "actual_red_review": "ACTUAL_ODOM_FAULT_AGREEMENT_AND_EXISTING_CANCEL_PROVEN",
+      "nominal_mission": "FAIL",
+      "lossless_replay": "PASS",
+      "artifact": {
+        "id": 15357485579,
+        "digest": "a760115e479b47c0f3e7756b642a0cd6f92496cbabeeed4cac85d69d89681023"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "7907596c56375ce4db699def22e3d61640e1f144",
+      "run_id": 46377645537,
+      "status": "PASS",
+      "artifacts": [
+        {
+          "id": 15357360905,
+          "digest": "ec6d74ce80617ad7c7459d30699ca10eab0e4514e85d64fcc333fabc0676bf38"
+        },
+        {
+          "id": 15356824232,
+          "digest": "1f4797c6332af6634d2aeaf360b3f8458fed0851205b897f07915e4ab8e261b3"
+        }
+      ],
+      "archive_verified": true
+    },
+    {
+      "source_sha": "7907596c56375ce4db699def22e3d61640e1f144",
+      "run_id": 46377645538,
+      "status": "PASS",
+      "l1": "15_DDS_CASES",
+      "artifact": {
+        "id": 15357017706,
+        "digest": "a5892d36b60f210b1105eaae3c36d84031d7743c0d5f64dbcb9bbbd52d384d8d"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "f655fcddafdf734f36938af6c91949e041dcaab2",
+      "run_id": 46377796020,
+      "status": "PASS",
+      "l0": "3_RESOURCE_PLUS_IPC_REVIEW_RECORDER",
+      "artifact": {
+        "id": 15357520819,
+        "digest": "438feb8bfcd919c4c854685e10d1005fbc8ac5d374f8ac6a5f68f50b485d66c9"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "f655fcddafdf734f36938af6c91949e041dcaab2",
+      "run_id": 46377796008,
+      "status": "PASS",
+      "artifacts": [
+        {
+          "id": 15357211538,
+          "digest": "e03dde3bbb7dc6a93ff6614061383431f96620349b066b586250a70a2935c189"
+        },
+        {
+          "id": 15356978135,
+          "digest": "10b9730707a106f6f1191b52eeb68e676bd9637a959ffdace74472e20b649963"
+        }
+      ],
+      "archive_verified": true
+    },
+    {
+      "source_sha": "cd51505bbc3350aaf7f57300e902e783f80f2b9f",
+      "run_id": 46378040439,
+      "job_id": 141710159195,
+      "status": "FAIL",
+      "scope": "ACTUAL_NOMINAL_SAFETY_SHADOW_DBG01_RESOURCE_DIAGNOSTIC",
+      "actual_mission": "PASS",
+      "independent_b_qa": "PASS",
+      "nominal_shadow_comparison": "PASS",
+      "raw_integrity": "FAIL_MISSING_COLLECTION_REQUEST",
+      "qa_job_id": 141715302592,
+      "artifacts": [
+        {
+          "id": 15357069918,
+          "digest": "a0d58f5fad49c95cb593a222425c1ef1b1ac6ff0f29a7e813b331fe75d7b47e8"
+        },
+        {
+          "id": 15358390982,
+          "digest": "bf665bda4ab880cf26bae784b483c5ab038b4fb71aebb4ec22900278ee413071"
+        }
+      ],
+      "tar_sha256": "04e50d7c43cd5c09b38fa47d8ac165891ade70bcc0f64cc479c60b85b5eec7a7",
+      "internal_files": 140,
+      "actual_shadow_samples": 7705,
+      "actual_shadow_faults": 0,
+      "heartbeat_count": 3854,
+      "raw_rows": 503701,
+      "raw_local_drop": 0,
+      "archive_verified": true,
+      "resource_samples": 443,
+      "safety_equivalence": "NOMINAL_ACCEPTED_TO_STOP_PASS_NOT_FULL_EQUIVALENCE"
+    },
+    {
+      "source_sha": "12aeed349ec0c38da993a0cd998cb35bbff0f74a",
+      "run_id": 46378554899,
+      "status": "PASS",
+      "l0": "3_TIMING",
+      "artifact": {
+        "id": 15356814801,
+        "digest": "09eb1d945876f5f61cdbc0418362a2c802d069fd648a3716261b20c1fcffdbfc"
+      },
+      "archive_verified": true,
+      "scope": "ORIGINAL_RAW_TIMING_DIAGNOSTIC"
+    },
+    {
+      "source_sha": "9d345cb7f8158231d1cdf04aa520060e794213b4",
+      "run_id": 46378956552,
+      "job_id": 141713151557,
+      "status": "PASS",
+      "scope": "ORIGINAL_RED_SAFETY_RECOMPUTATION_NOT_EQUIVALENCE",
+      "artifact": {
+        "id": 15357961509,
+        "digest": "c39796f161641546cc0891e5abd95567c21771fc439fb6a1fd2021e2e4ca1fad"
+      },
+      "archive_verified": true,
+      "active_samples": 6270,
+      "recompute_mismatch": 0,
+      "observed_value_mismatch": 0,
+      "missing_cross_receiver_clock": 5
+    },
+    {
+      "source_sha": "65f64fa89b5ba65a478fe50251f35b3be21306c2",
+      "run_id": 46380283269,
+      "status": "PASS",
+      "l0": "8",
+      "l1": "ACTUAL_DDS_D_A_ONLY_RED_TO_ALL_3_REQUIRED_GREEN_RAW_EXACTLY_ONE",
+      "artifacts": [
+        {
+          "id": 15357898307,
+          "digest": "e4f74a317812bd081905dcb79995ad7c571ec3f2a6ccfb6caeb34aab44f1d39f"
+        },
+        {
+          "id": 15357898428,
+          "digest": "7e2d2c8f88310714d1ff7e8f0f26918563cc2be24cc63b39728e0d17804263ad"
+        }
+      ],
+      "archive_verified": true
+    },
+    {
+      "source_sha": "66ef7a8ac476c2e5edad86d7403ec99f7432b95d",
+      "run_id": 46380538535,
+      "status": "PASS",
+      "scope": "ACTUAL_DBG02_NAMED_REQUIRED_ENDPOINTS",
+      "job_id": 141718309169,
+      "qa_job_id": 141723358616,
+      "actual_mission": "PASS",
+      "independent_b_qa": "PASS",
+      "nominal_shadow_comparison": "PASS",
+      "raw_integrity": "PASS",
+      "raw_request_count": 1,
+      "actual_shadow_samples": 7401,
+      "actual_shadow_faults": 0,
+      "heartbeat_count": 3701,
+      "raw_rows": 483621,
+      "internal_files": 140,
+      "tar_sha256": "00e3f67dad223acde1a12dc309950224b8a8ac4bb73d5c5ba8540b02e6f9cd27",
+      "artifacts": [
+        {
+          "id": 15359310763,
+          "digest": "738f4ed69a176a8830aa56bf847b8500cac6d1f972840d2020c59d7a45f9c6e4"
+        },
+        {
+          "id": 15359001857,
+          "digest": "50ca92fa2cc81a780ba5f699f0609b8e91a6a3871b6522986a3e9c4f0cc6b738"
+        }
+      ],
+      "archive_verified": true,
+      "safety_equivalence": "NOMINAL_ACCEPTED_TO_STOP_PASS_NOT_FULL_EQUIVALENCE"
+    },
+    {
+      "source_sha": "c4a04b7dd4436fc3728146d47a9753ebe6c3eaf1",
+      "run_id": 46380784825,
+      "status": "PASS",
+      "scope": "ACTUAL_HISTORICAL_REQUEST_ORIGIN_AND_MISSING_REPLAY",
+      "artifact": {
+        "id": 15358707321,
+        "digest": "c8c3d2886c52d95bd85c175eaedcafefedcf60a158461b7fd5acab0ded6d33f2"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "d9ec581abeb982d57aaad0ad828a5e8f53a79da4",
+      "run_id": 46381033340,
+      "status": "PASS",
+      "l0": "6_HEALTH_7_IPC",
+      "artifact": {
+        "id": 15358218396,
+        "digest": "c0dbe8586511489a2a8349ee15f3e0c3c457c3db3b6e0a69d90981b07599cacb"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "a55759e2cf1c4f038fb3dd025ad1a165b8031716",
+      "run_id": 46381304853,
+      "status": "PASS",
+      "scope": "ACTUAL_DDS_ACTION_FIXTURE_NO_PHYSICAL",
+      "job_id": 141720803356,
+      "cases": 4,
+      "velocity_publishers": 0,
+      "artifact": {
+        "id": 15358029319,
+        "digest": "c1b3866a1baff877b0e8d7c54e885a03975b9199dc2c51f7408945f8e89daba5"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "92d9b2f0908aa94257b026c7052e6dc8d396c054",
+      "run_id": 46381764890,
+      "status": "PASS",
+      "scope": "HISTORICAL_TRANSIENT_FAULT_DELIVERY_FIX_REPLAY_NOT_LIVE",
+      "missed_old_seq": 6961,
+      "immediate": true,
+      "subsequent_latched_beats": 19,
+      "artifact": {
+        "id": 15359145467,
+        "digest": "261b59d85075adb07db411fac5ad9c293e02ffe9ee315d06396dc14aa5c76afb"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "92d9b2f0908aa94257b026c7052e6dc8d396c054",
+      "run_id": 46381764724,
+      "status": "PASS",
+      "scope": "IPC_REVIEW_RECORDER_RESOURCE_REGRESSION",
+      "artifact": {
+        "id": 15358139648,
+        "digest": "cd404d4825a64264ecc6fcbd71a47be91b992a3d0cf771eee7af7dc0dd02986a"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "70f38c85c5ca585148130bf840445003efbe074c",
+      "run_id": 46383162688,
+      "job_id": 141726869805,
+      "status": "PASS",
+      "scope": "ACTUAL_SAFETY_CHILD_DDS_IPC_NOT_GAZEBO",
+      "cases": 3,
+      "artifact": {
+        "id": 15358873301,
+        "digest": "5153daa09b371a717d58c0922c2cde625ea88df6ae27634fe4cb33adfbd50897"
+      },
+      "archive_verified": true,
+      "odom_delivery_ns": 2558839,
+      "contact_delivery_ns": 2310417,
+      "sticky_beats_each": 7,
+      "child_loss": "HEARTBEAT_EXPIRED"
+    },
+    {
+      "source_sha": "ef217043d116f8a1498a6086cb497b0c40c924aa",
+      "run_id": 46383787138,
+      "status": "PASS",
+      "scope": "ONLINE_HEALTH_5_IPC_HEALTH_RECORDER_REGRESSION",
+      "artifact": {
+        "id": 15359053271,
+        "digest": "8a0fa2b0e41575fbf56a79d85aa03afb36dfd469d22c5016e8222f02c337ef48"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "ef217043d116f8a1498a6086cb497b0c40c924aa",
+      "run_id": 46383787069,
+      "status": "PASS",
+      "scope": "ACTUAL_DDS_ACTION_FIXTURE_4_CASES",
+      "artifact": {
+        "id": 15359317760,
+        "digest": "ede48b6f34a756c94f80c679484676e38314100141099841e24cafda291842f8"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "ef217043d116f8a1498a6086cb497b0c40c924aa",
+      "run_id": 46383787059,
+      "status": "PASS",
+      "scope": "RAW_DDS_REGRESSION",
+      "artifacts": [
+        {
+          "id": 15360011701,
+          "digest": "bc72dfaabd2cb1f3c72347c286fc3cf362dbdebeea8c5b2277c8ee629dcd02fb"
+        },
+        {
+          "id": 15359642899,
+          "digest": "1377394d7504d308f726c206ec5b5d15051e98babb1c539e9d76922057e805f0"
+        }
+      ],
+      "archive_verified": true
+    },
+    {
+      "source_sha": "c83e607745d89be0aa050d3197ab31e0adb5f933",
+      "run_id": 46384096585,
+      "status": "PASS",
+      "scope": "ADDITIVE_REVIEW_AND_ONLINE_HEALTH_REGRESSION",
+      "artifact": {
+        "id": 15359158528,
+        "digest": "fa1035ebb5c38f1cf30ee91012c4b77ae9d415777bde91c6c90b86be05092db5"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "c83e607745d89be0aa050d3197ab31e0adb5f933",
+      "run_id": 46384096785,
+      "status": "PASS",
+      "scope": "RAW_DDS_L0_L1_REGRESSION",
+      "artifacts": [
+        {
+          "id": 15359273346,
+          "digest": "bc667e16598b8014bfa8a03059329f95b706ac8c4638d1fb3a1dc186df869627"
+        },
+        {
+          "id": 15359781988,
+          "digest": "3bf290afe4556049cbe8438fa585c792f5768aa01bc6162f9b3939a18f3480f3"
+        }
+      ],
+      "archive_verified": true
+    },
+    {
+      "source_sha": "c83e607745d89be0aa050d3197ab31e0adb5f933",
+      "run_id": 46384106536,
+      "status": "PASS",
+      "scope": "PRODUCT_RECOVERY_L0",
+      "artifact": {
+        "id": 15359947466,
+        "digest": "0e6633880f386ab2f0d536e4109d2c14c6eeb29717fdafd1393e121196f590fc"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "78975dccfc2fa3e5599922f55bb58a7964fa1d71",
+      "run_id": 46384414498,
+      "job_id": 141731041051,
+      "status": "FAIL",
+      "scope": "ACTUAL_GAZEBO_CHILD_LOSS_ADDITIVE_CANCEL_ONLY",
+      "first_fault": "E_MOVING_SENSOR_OR_GRAPH",
+      "first_predicate": "ODOM_FRESHNESS",
+      "intended_injection": "NOT_RUN",
+      "qa_job_id": 141732904405,
+      "artifact": {
+        "id": 15360292833,
+        "digest": "ad87b7e79639c6d9a87757961378f789b29521d8100fddd9bc6d08c79b5c3a45"
+      },
+      "qa_artifact": {
+        "id": 15360845039,
+        "digest": "789413868cad46b3828407bc54c1c82ed66cca82cac0310e3942e9d4d99dc044"
+      },
+      "tar_sha256": "96c1af8300a4114ae18e5a0b19deb8bc635eb03b3b2577c05ae3db8c58652f1d",
+      "internal_files": 126,
+      "archive_verified": true,
+      "actual_old_odom_age_s": 0.310783545,
+      "shadow_odom_age_s": 0.348947,
+      "raw_odom_gap_s": 0.3604,
+      "actual_terminal": "CANCELED",
+      "shadow_first_fault_seq": 184,
+      "shadow_immediate_fault_beats": 1,
+      "shadow_sticky_heartbeat_count": 14,
+      "raw_rows": 9624,
+      "shadow_history_rows": 215,
+      "old_guard_unchanged": true,
+      "shadow_total_heartbeats": 17,
+      "shadow_recovered_instant_sticky_beats": 13,
+      "shadow_delivery_ns": 8021352,
+      "actual_raw_stop_dwell_s": 1.319383697,
+      "actual_raw_stop_samples": 41
+    },
+    {
+      "source_sha": "9ae6db0c91706d0206ea50a464066d726c1d659c",
+      "run_id": 46384703882,
+      "job_id": 141731999218,
+      "status": "FAIL",
+      "first_fault": "PREACCEPT_SOURCE_WRONG_VERDICT_LITERAL",
+      "request_origin": "PASS",
+      "timing": "PASS",
+      "recompute": "PASS",
+      "artifact": {
+        "id": 15359179938,
+        "digest": "fc01d2af58019afb9cb0f175610ae7991c62ed5594fe8cc025fe74056819ba9e"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "4b96c9dca2bf64f9e43f82f81ec3cff9f5b6ed80",
+      "run_id": 46384993631,
+      "job_id": 141732982663,
+      "status": "PASS",
+      "scope": "DBG02_SEALED_ORIGINAL_PROVENANCE_NOT_PREACCEPT_PASS",
+      "artifact": {
+        "id": 15360278007,
+        "digest": "c8aaf98061d6690319ac84e41c339e01829e6ecc3cd9cdbb285ef6029dbe544e"
+      },
+      "archive_verified": true,
+      "request_origin": "PASS",
+      "timing": "PASS",
+      "recompute": "PASS",
+      "active_samples": 7401,
+      "recompute_mismatch": 0,
+      "value_mismatch": 0,
+      "missing_cross_receiver_clock": 4
+    },
+    {
+      "source_sha": "445e8e26d31bc74860e3a9d3909324c2ba8510d1",
+      "run_id": 46385423966,
+      "job_id": 141734417667,
+      "status": "PASS",
+      "scope": "SINGLE_GRAPH_QUERY_AND_UNCHANGED_AGE_BOUND_FOCUSED_REGRESSION",
+      "artifact": {
+        "id": 15359724776,
+        "digest": "b159c2f16bd84fd7243cae397d9e95207614c8668370ee813dee3f29aa33fdb8"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "f4945c094e022f9db5995ce48cccb3a9942915b6",
+      "run_id": 46385551217,
+      "job_id": 141734853140,
+      "status": "PASS",
+      "scope": "ACTUAL_GAZEBO_OBSERVER_LOSS_ADDITIVE_CANCEL_ONLY",
+      "qa_job_id": 141737228645,
+      "nominal_mission": "FAIL_EXPECTED",
+      "independent_negative_qa": "ACTUAL_GAZEBO_ADDITIVE_OBSERVER_LOSS_CANCEL_PASS",
+      "artifacts": [
+        {
+          "id": 15360946556,
+          "digest": "4a7787bb33aa2394fc03c3d2a07e365f55f2fc72e5d4c27a238c44b0c0ec7d10"
+        },
+        {
+          "id": 15361251030,
+          "digest": "f736be19f4cd54cbffb2fddfa524820e055ef673aad213e38b8309e3dae49c5b"
+        }
+      ],
+      "tar_sha256": "9c8860c9ae966f8cc93584738f0d64c6535422d85484685620bf1d0170e58b41",
+      "internal_files": 126,
+      "archive_verified": true,
+      "goal_uuid": "df4af953535940cc8a33a9d887f1abca",
+      "displacement_m": 0.3500260535996951,
+      "expiry_age_ms": 301.398526,
+      "injection_to_fault_ms": 237.888985,
+      "fault_to_terminal_ms": 61.703209,
+      "raw_stop_dwell_s": 1.454490642,
+      "raw_stop_samples": 31,
+      "actual_terminal": "CANCELED",
+      "old_guard": "UNCHANGED",
+      "safety_equivalence": "NOT_PROVEN"
+    },
+    {
+      "source_sha": "6213634712db18ffb4299d42bd6514830622f42c",
+      "run_id": 46387088288,
+      "job_id": 141740034865,
+      "status": "PASS",
+      "scope": "PREACCEPT_PURE_CONTRACT_L0_NOT_DDS_OR_GAZEBO",
+      "tests": {
+        "preaccept": 9,
+        "safety_regression": 8,
+        "health_regression": 6
+      },
+      "artifact": {
+        "id": 15360264347,
+        "digest": "ef41f8d60a45e1a092963d93217895df5a93c2c38a1f097f53abd5a291aa955b"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "4ad198ec51d1f88a84adec4858bcbbd2ce5547f2",
+      "run_id": 46389245888,
+      "job_id": 141747260371,
+      "status": "PASS",
+      "scope": "ACTUAL_DDS_REQUEST_RECEIPT_ACTION_FIXTURE_NOT_GAZEBO",
+      "cases": 6,
+      "artifact": {
+        "id": 15363140443,
+        "digest": "8b832fb5cb00c7ccc12d10de968a94e239b80d6faab1c937346b955cc09120b9"
+      },
+      "archive_verified": true,
+      "internal_files": 29,
+      "normal_empty": {
+        "uuid": "302785ab70bc450386df0f992e17674f",
+        "terminal": "SUCCEEDED",
+        "stop_dwell_s": 1.301987635,
+        "samples": 33
+      },
+      "normal_loaded": {
+        "uuid": "32eb93004f3747c3bbd660d5e55b9142",
+        "terminal": "SUCCEEDED",
+        "stop_dwell_s": 1.308354236,
+        "samples": 33
+      },
+      "no_send_cases": 3,
+      "late_accept": {
+        "uuid": "28b87c2d1224474499a310011202215f",
+        "send_ns": 151517373012,
+        "fault_ns": 151760312957,
+        "accepted_ns": 151801466954,
+        "terminal_ns": 151842784777,
+        "terminal": "CANCELED",
+        "stop_dwell_s": 1.336285988,
+        "samples": 34
+      },
+      "velocity_messages_published": 0
+    },
+    {
+      "source_sha": "7bd0ac5af0ad548f91f3e32feb744811f03aa972",
+      "run_id": 46389914313,
+      "job_id": 141749486290,
+      "status": "PASS",
+      "scope": "ACTUAL_CHILD_DDS_REQUEST_IPC_FIXTURE_NOT_ACTION_OR_GAZEBO",
+      "cases": 2,
+      "artifact": {
+        "id": 15361494503,
+        "digest": "e0cce82872e7bc329fe32344265cbc676559858745719309ee19b32cd9e75907"
+      },
+      "archive_verified": true,
+      "internal_files": 37,
+      "normal_prepare": {
+        "prepared_receipts": 6,
+        "accepted_heartbeats": 4,
+        "child_exit": 0
+      },
+      "contact_before_accept": {
+        "prepared_receipts": 13,
+        "accepted_heartbeats": 4,
+        "first_fault": "CONTACT_OBSERVATION",
+        "health_seq": 50,
+        "child_exit": 0
+      }
+    },
+    {
+      "source_sha": "7bd0ac5af0ad548f91f3e32feb744811f03aa972",
+      "run_id": 46389914238,
+      "job_id": 141749486191,
+      "status": "PASS",
+      "scope": "LEGACY_ACTUAL_CHILD_DDS_REGRESSION_3_CASES",
+      "artifact": {
+        "id": 15361324020,
+        "digest": "85e7ac9fbffc6ee71354c41b6b36c29e39fc82d04fb0664cf4516f99398a66b8"
+      },
+      "archive_verified": true,
+      "internal_files": 50
+    },
+    {
+      "source_sha": "7bd0ac5af0ad548f91f3e32feb744811f03aa972",
+      "run_id": 46389914251,
+      "job_id": 141749485867,
+      "status": "PASS",
+      "scope": "IPC_L0_REGRESSION",
+      "artifact": {
+        "id": 15362027346,
+        "digest": "acd2be8f0aaf2f1a5602a4068e0c01005892a47160fbb191476d6a7b1013936c"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "e0fd77a073fef3cfe51dc5b8f404115c59851a34",
+      "run_id": 46390447132,
+      "job_id": 141751276972,
+      "status": "FAIL",
+      "scope": "CI_DEPENDENCY_FETCH_BEFORE_TESTS",
+      "first_fault": "APT_KERNEL_MIRROR_HTTPS_CONNECTION_TIMEOUT_EXIT_100",
+      "tests": "SKIPPED",
+      "artifact": {
+        "id": 15363230568,
+        "digest": "cb6fd955aaa4917c119a211ad28670f3d2aa5f87112c8f999ce4c21f74af1fdb"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "e0fd77a073fef3cfe51dc5b8f404115c59851a34",
+      "run_id": 46390447006,
+      "job_id": 141751276525,
+      "status": "PASS",
+      "scope": "LEGACY_CHILD_DDS_3_CASES",
+      "artifact": {
+        "id": 15363236635,
+        "digest": "b9b07193ae151b48ffc63594ea4e7c69bd28206f3628f67c11425229baff9702"
+      },
+      "archive_verified": true,
+      "internal_files": 50
+    },
+    {
+      "source_sha": "e0fd77a073fef3cfe51dc5b8f404115c59851a34",
+      "run_id": 46390447093,
+      "job_id": 141751276258,
+      "status": "PASS",
+      "scope": "IPC_L0_REGRESSION",
+      "artifact": {
+        "id": 15362177531,
+        "digest": "5e57ddc6338e614ae4943c9bb05798f608e74a0f681d76f729071c656b401067"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "8459b12d38a9ac793292e877b1314e56a3ed1cbf",
+      "run_id": 46390960790,
+      "job_id": 141752999847,
+      "status": "PASS",
+      "scope": "EXACT_DISPATCH_RECEIPT_L0_4_AND_ACTUAL_CHILD_DDS_2_NOT_GAZEBO",
+      "artifact": {
+        "id": 15362767382,
+        "digest": "ec4278d69d721767ae17dc248f988ef17ac94b5189858843b5e7c51233a596b9"
+      },
+      "archive_verified": true,
+      "internal_files": 38,
+      "apt_mirror": "https://us.archive.ubuntu.com/ubuntu",
+      "l0_cases": 4,
+      "actual_dds_cases": 2,
+      "normal_prepare": {
+        "prepared_receipts": 7,
+        "accepted_heartbeats": 4,
+        "dispatch_receipt_health_seq": 47
+      },
+      "contact_before_accept": {
+        "prepared_receipts": 13,
+        "accepted_heartbeats": 4,
+        "first_fault": "CONTACT_OBSERVATION",
+        "health_seq": 49,
+        "dispatch_receipt_health_seq": 47
+      },
+      "velocity_messages_published": 0
+    },
+    {
+      "source_sha": "7f3a653d6ba12b2b6f0e95be900d4b3ee45fe109",
+      "run_id": 46392568588,
+      "job_id": 141758411301,
+      "status": "PASS",
+      "scope": "PARENT_5_L0_AND_SOCKET_DEMUX_REGRESSION",
+      "artifact": {
+        "id": 15364956621,
+        "digest": "45c52387088b280fb8230431624247dc1994371ccf59c92a7983b9397ab81299"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "7f3a653d6ba12b2b6f0e95be900d4b3ee45fe109",
+      "run_id": 46392568608,
+      "job_id": 141758411224,
+      "status": "PASS",
+      "scope": "ACTUAL_PREACCEPT_CHILD_DDS_2_CASES",
+      "artifact": {
+        "id": 15364326874,
+        "digest": "3cbeef671a7295f912a8478d24241eda95e4594c0f0c440319ce0ca761b90c9e"
+      },
+      "internal_files": 38,
+      "archive_verified": true
+    },
+    {
+      "source_sha": "7f3a653d6ba12b2b6f0e95be900d4b3ee45fe109",
+      "run_id": 46392568554,
+      "job_id": 141758411267,
+      "status": "PASS",
+      "scope": "LEGACY_ACTUAL_CHILD_DDS_3_CASES",
+      "artifact": {
+        "id": 15364776911,
+        "digest": "ba8aacf2e44f25809fafbd2219b19b13031fde7cb49fa8880f1e8371f1e40ca3"
+      },
+      "internal_files": 50,
+      "archive_verified": true
+    },
+    {
+      "source_sha": "7f3a653d6ba12b2b6f0e95be900d4b3ee45fe109",
+      "run_id": 46392568551,
+      "status": "PASS",
+      "scope": "RAW_RECORDER_L0_L1",
+      "artifacts": [
+        {
+          "id": 15364391775,
+          "digest": "a5cf9810aa5aae3e5ca19c22e33cd5682f8820f905ed9d4f9c2e542d0bf4f6ea"
+        },
+        {
+          "id": 15365706362,
+          "digest": "7a67dbf57ee9029c7ec235605ef78dffd927469410da191b6f6fea6ac315ade3"
+        }
+      ],
+      "archive_verified": true
+    },
+    {
+      "source_sha": "7f3a653d6ba12b2b6f0e95be900d4b3ee45fe109",
+      "run_id": 46392579141,
+      "status": "PASS",
+      "scope": "A_NAVIGATION_EXISTING_L0_L1",
+      "jobs": [
+        141758445130,
+        141758598162
+      ]
+    },
+    {
+      "source_sha": "61db28f83022f6afb36b3deadd086aa186a4b16b",
+      "run_id": 46393250200,
+      "job_id": 141760698047,
+      "status": "PASS",
+      "scope": "PARENT_7_L0_SOCKET_AND_REGRESSION",
+      "artifact": {
+        "id": 15365582185,
+        "digest": "50a7ab768997875625091821883b8415b5e0c157e239bbeca849b31106f727a7"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "61db28f83022f6afb36b3deadd086aa186a4b16b",
+      "run_id": 46393259600,
+      "status": "PASS",
+      "scope": "A_NAV_L0_L1_NO_GOAL",
+      "jobs": [
+        141760729653,
+        141761026720
+      ]
+    },
+    {
+      "source_sha": "61db28f83022f6afb36b3deadd086aa186a4b16b",
+      "run_id": 46393259472,
+      "status": "PASS",
+      "scope": "PRODUCT_RECOVERY_L0",
+      "artifact": {
+        "id": 15364117949,
+        "digest": "3acbe4a15596efa4efd27f31a92f4206584a49d5d5fc8f881845181643c72a2d"
+      }
+    },
+    {
+      "source_sha": "61db28f83022f6afb36b3deadd086aa186a4b16b",
+      "run_id": 46393259450,
+      "status": "PASS",
+      "scope": "A_D_L0_L1_NO_GAZEBO",
+      "jobs": [
+        141760728988,
+        141761097087
+      ]
+    },
+    {
+      "source_sha": "61db28f83022f6afb36b3deadd086aa186a4b16b",
+      "run_id": 46393259390,
+      "status": "PASS",
+      "scope": "MODEL_FREE_A_C_D_L0_L1",
+      "jobs": [
+        141760729033,
+        141761120447
+      ]
+    },
+    {
+      "source_sha": "61db28f83022f6afb36b3deadd086aa186a4b16b",
+      "run_id": 46393259500,
+      "status": "PASS",
+      "scope": "LEGACY_RESTAURANT_S2_MAP02_FULL_COVERAGE_NOT_PRODUCT_MISSION",
+      "jobs": [
+        141760775973,
+        141760974404
+      ],
+      "actual_marker": "RESTAURANT_S2_MAP02_L2_FULL_COVERAGE_PASS"
+    },
+    {
+      "source_sha": "c29c5867060e691ddf4c0da427327066d01c3dc6",
+      "run_id": 46403826494,
+      "job_id": 141796861172,
+      "status": "FAIL",
+      "scope": "ACTUAL_GAZEBO_PREACCEPT_NOMINAL_ADDITIVE_ONLY",
+      "required_reviews": [
+        "existing_B_QA",
+        "raw_DDS_integrity",
+        "accepted_safety_comparison",
+        "preaccept_original_receipt_join"
+      ],
+      "qa_job_id": 141801280993,
+      "first_fault": "ARCH_PREACCEPT_ADDITIVE_OBSERVATION_FAULT",
+      "root_predicate": "ARCH_REGISTRATION_NO_ORIGINAL_PAIR",
+      "actual_goals": [
+        "SUCCEEDED",
+        "SUCCEEDED",
+        "CANCELED"
+      ],
+      "artifacts": [
+        {
+          "id": 15371987568,
+          "digest": "b21b149114e80019d3e8423d673598e4bae3147d06cc6562f1dd479fded0afb9"
+        },
+        {
+          "id": 15371997926,
+          "digest": "de597bc06de9b5960b989166d0314552f5825953106de9f38cf249c1a8f8d3d9"
+        }
+      ],
+      "tar_sha256": "2b6ac9893ef2cb4940e3783fe8382a79eb936755a92a8d7ac968ab83918adf92",
+      "internal_files": 144,
+      "archive_verified": true,
+      "actual_cancel_ms": 47.222945,
+      "actual_stop_dwell_s": 1.402046065,
+      "actual_stop_samples": 36,
+      "lifecycle_ack": 3,
+      "cleanup_exit": 0,
+      "velocity_commands_published": 0
+    },
+    {
+      "source_sha": "5079f4e4d96cc6b4073f2f330029b4d99c64c7cb",
+      "run_id": 46406301968,
+      "job_id": 141805420183,
+      "status": "PASS",
+      "scope": "ORIGINAL_RED_REGISTRATION_HANDOFF_REPLAY_NOT_LIVE",
+      "artifact": {
+        "id": 15371239892,
+        "digest": "97b33174a3dc09a3588ddc3aeca38be653d2e995c7871b7d9efd1c53c0ebbaa3"
+      },
+      "archive_verified": true,
+      "tests": 4,
+      "source_health_seq": 6277,
+      "actual_failure_seq": 6279,
+      "pair_age_s": 0.1243867109999428,
+      "pair_sim_lag_ns": 100000000,
+      "registration_m": 0.02098033112741353
+    },
+    {
+      "source_sha": "5079f4e4d96cc6b4073f2f330029b4d99c64c7cb",
+      "run_id": 46406301955,
+      "job_id": 141805420159,
+      "status": "PASS",
+      "scope": "ACTUAL_PREACCEPT_CHILD_DDS_2_CASES",
+      "artifact": {
+        "id": 15373420150,
+        "digest": "5358d42aa0404b2374c3394440979e6931b9c5a650c094b5a02e4887bac43161"
+      },
+      "archive_verified": true,
+      "internal_files": 38,
+      "normal_seed_seq": 46,
+      "contact_seeded": false
+    },
+    {
+      "source_sha": "5079f4e4d96cc6b4073f2f330029b4d99c64c7cb",
+      "run_id": 46406302046,
+      "job_id": 141805420247,
+      "status": "PASS",
+      "scope": "LEGACY_ACTUAL_CHILD_DDS_3_CASES",
+      "artifact": {
+        "id": 15373115431,
+        "digest": "f61f3ba114f1c1b02110407c3ede72244508d596233c49719f26b8804353e44e"
+      },
+      "archive_verified": true,
+      "internal_files": 50
+    },
+    {
+      "source_sha": "5079f4e4d96cc6b4073f2f330029b4d99c64c7cb",
+      "run_id": 46406301962,
+      "status": "PASS",
+      "scope": "HISTORICAL_RECOMPUTE_REGRESSION",
+      "artifact": {
+        "id": 15372935609,
+        "digest": "f03289d4efca92d83415480048c3e2aa3c3d78c821ca01ee6fe78c30b784a0c0"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "5079f4e4d96cc6b4073f2f330029b4d99c64c7cb",
+      "run_id": 46406302019,
+      "status": "PASS",
+      "scope": "HISTORICAL_REGISTRATION_REPLAY",
+      "artifact": {
+        "id": 15371549660,
+        "digest": "a745c778ea7f13efbe99ca212499f32e3427facdcec692263e052ab8fcbbfde4"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "5079f4e4d96cc6b4073f2f330029b4d99c64c7cb",
+      "run_id": 46406301980,
+      "status": "PASS",
+      "scope": "IPC_FOCUSED_REGRESSION",
+      "artifact": {
+        "id": 15371714624,
+        "digest": "ba92739fc21185c2b25d0678f7c118853a08ecc6ece52a8f430fbd3f9f4cddce"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "d713efaf2009671f00a2239bbed02b3585b7a907",
+      "run_id": 46406789241,
+      "job_id": 141807105654,
+      "status": "FAIL",
+      "scope": "ACTUAL_GAZEBO_PREACCEPT_RETRY_AFTER_ORIGINAL_HANDOFF",
+      "required_reviews": [
+        "actual_three_leg_mission",
+        "B_physical_QA",
+        "raw_DDS_integrity",
+        "accepted_safety",
+        "original_preaccept_and_registration_handoff_recompute"
+      ],
+      "qa_job_id": 141812576318,
+      "first_fault": "ARCH_PREACCEPT_ADDITIVE_OBSERVATION_FAULT",
+      "root_predicate": "INITIAL_PREPARE_EXACT_TF_MISSING",
+      "actual_goals": [
+        "SUCCEEDED",
+        "SUCCEEDED",
+        "NOT_SENT"
+      ],
+      "actual_registration_handoff_seeds": [
+        175,
+        2585
+      ],
+      "first_fault_health_seq": 6830,
+      "artifacts": [
+        {
+          "id": 15373151929,
+          "digest": "922a3919b4c1525a3899aaaa858aad75b56bbba90cf3a15667002d9eade547c9"
+        },
+        {
+          "id": 15372508057,
+          "digest": "f3a1c297cf0f0b1e29b180044e29464be56119dfe5a8fd3e4dab3ddfa92df00e"
+        }
+      ],
+      "tar_sha256": "1d1fb8e84ac11867507d459b99633c2b986946956286ef0fe66afd0356b6eb7e",
+      "internal_files": 144,
+      "archive_verified": true,
+      "actual_goal_count": 2,
+      "velocity_commands_published": 0,
+      "nav_quiescent": true,
+      "d_failure_state": "SAFE_HOLD_UNVERIFIED",
+      "lifecycle_ack": 3,
+      "cleanup_clean": true,
+      "safety_child_exit": 1,
+      "child_phase": "PREPARED",
+      "raw_writer_drop": 0,
+      "heartbeat_lost": 0
+    },
+    {
+      "source_sha": "3b0021beb57babb3fc08594f9bb29aff2d1e3a67",
+      "run_id": 46410652205,
+      "job_id": 141820380626,
+      "status": "PASS",
+      "scope": "INITIAL_TF_L0_5_AND_BOTH_ORIGINAL_RED_REPLAY",
+      "artifact": {
+        "id": 15373529326,
+        "digest": "bc50aa58219905da988d2677e96e7140394af49c60291cbb3c6ddded64fac120"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "3b0021beb57babb3fc08594f9bb29aff2d1e3a67",
+      "run_id": 46410652268,
+      "job_id": 141820381246,
+      "status": "PASS",
+      "scope": "HISTORICAL_REGISTRATION_REPLAY",
+      "artifact": {
+        "id": 15373724215,
+        "digest": "e10ba1f5d2d5cb6aa79b6c63e27c0570815756588a9acd40bfc9ec346f2a5911"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "3b0021beb57babb3fc08594f9bb29aff2d1e3a67",
+      "run_id": 46410652138,
+      "job_id": 141820380502,
+      "status": "PASS",
+      "scope": "IPC_L0_REGRESSION",
+      "artifact": {
+        "id": 15373569638,
+        "digest": "8ff19088e1d66db8feffb531fa65db48746a5c7268b33574483201acabf0c9e6"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "3b0021beb57babb3fc08594f9bb29aff2d1e3a67",
+      "run_id": 46410652088,
+      "job_id": 141820380335,
+      "status": "PASS",
+      "scope": "ACTUAL_DDS_ACTION_6_CASES",
+      "artifact": {
+        "id": 15372584688,
+        "digest": "76eb9d71567598a747bb766b518ecb891601655e614f2b91bc054128d9ebe7e5"
+      },
+      "archive_verified": true,
+      "internal_files": 29
+    },
+    {
+      "source_sha": "3b0021beb57babb3fc08594f9bb29aff2d1e3a67",
+      "run_id": 46410652181,
+      "job_id": 141820380497,
+      "status": "PASS",
+      "scope": "PREACCEPT_L0_23_CASES",
+      "artifact": {
+        "id": 15375015007,
+        "digest": "d4e92043fe5ac4967e457faf914a216f326b0fa3e7fe995745b06dcff73ca8ab"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "3b0021beb57babb3fc08594f9bb29aff2d1e3a67",
+      "run_id": 46410652140,
+      "job_id": 141820380997,
+      "status": "PASS",
+      "scope": "ACTUAL_PREACCEPT_CHILD_DDS_2_CASES",
+      "artifact": {
+        "id": 15373719128,
+        "digest": "b3ae794cfbb0065a5530de20592cb6942ec3eaae19ae32220f1bff556391ed0b"
+      },
+      "archive_verified": true,
+      "internal_files": 38
+    },
+    {
+      "source_sha": "f1daca5f1e225aafda423af983953e477c927518",
+      "run_id": 46411168865,
+      "job_id": 141822156243,
+      "status": "FAIL",
+      "scope": "TEST_SOURCE_SYNTAX_BEFORE_DDS",
+      "first_fault": "SyntaxError unclosed parenthesis line74",
+      "tests": "NOT_RUN",
+      "artifact": {
+        "id": 15374306047,
+        "digest": "892efccd4aa2eae50cd5224ee67eca9624836bb730492f8e6815b99e41a7374d"
+      },
+      "archive_verified": true,
+      "internal_files": 4
+    },
+    {
+      "source_sha": "f1daca5f1e225aafda423af983953e477c927518",
+      "run_id": 46411168912,
+      "job_id": 141822158344,
+      "status": "PASS",
+      "scope": "LEGACY_ACTUAL_CHILD_DDS_3_CASES",
+      "artifact": {
+        "id": 15375080604,
+        "digest": "a3f061c6533a518be07aeba7f4061e320e90d08258dd61f8ad1b25282053f28e"
+      },
+      "archive_verified": true,
+      "internal_files": 50
+    },
+    {
+      "source_sha": "f1daca5f1e225aafda423af983953e477c927518",
+      "run_id": 46411168756,
+      "status": "PASS",
+      "scope": "IPC_FOCUSED",
+      "artifact": {
+        "id": 15375145431,
+        "digest": "c9004fda9fa0f7c9c6fbaa4ecc082f8f3264eefc558f952f2a9814307028421d"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "d70e9303c82342ba0fbadd936d18ecbc5b50a092",
+      "run_id": 46411442572,
+      "job_id": 141823101601,
+      "status": "PASS",
+      "scope": "ACTUAL_PREACCEPT_CHILD_DDS_3_CASES",
+      "artifact": {
+        "id": 15375385511,
+        "digest": "2bd5d6ee6995d1a3a8c803b5243d7b9e6608128d4006296455696427ce886cf1"
+      },
+      "archive_verified": true,
+      "internal_files": 54,
+      "initial_tf_pending": {
+        "pending_seqs": [
+          44,
+          45,
+          46
+        ],
+        "first_ready_seq": 47,
+        "dispatch_seq": 53,
+        "prepare_ns": 458332270850,
+        "dispatch_ns": 458886976795,
+        "first_fault": null,
+        "child_exit": 0
+      }
+    },
+    {
+      "source_sha": "6414ba1d11b0cd1689b0fe44da1cab7216f9aeac",
+      "run_id": 46411760481,
+      "job_id": 141824186155,
+      "status": "PASS",
+      "scope": "ACTUAL_GAZEBO_PREACCEPT_RETRY_INITIAL_TF_READINESS",
+      "required_reviews": [
+        "actual_three_leg_mission",
+        "B_physical_QA",
+        "raw_DDS_integrity",
+        "accepted_safety",
+        "preaccept_original_receipt_recompute"
+      ],
+      "qa_job_id": 141829734267,
+      "actual_verdict": "E_SINGLE_WORLD_CI_SYNTHETIC_L2_PASS",
+      "independent_preaccept": "ACTUAL_GAZEBO_PREACCEPT_NOMINAL_ADDITIVE_PASS",
+      "independent_b": "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS",
+      "raw_integrity": "OBSERVATION_INTEGRITY_PASS",
+      "accepted_safety": "NOMINAL_SHADOW_COMPARISON_PASS",
+      "artifacts": [
+        {
+          "id": 15376086891,
+          "digest": "452f053744330bccd3ccc28d7ccf1e2f7279392c0974e583da5b5b85c0b73ce4"
+        },
+        {
+          "id": 15374273964,
+          "digest": "71d9f6b2c364c657d26846fd1c3e626e4dff930053b8f750825bea052111aca4"
+        }
+      ],
+      "tar_sha256": "98ac2fb88e461a40ec895b1283211fe36491f100adb34b56202f5e02f0cb79c1",
+      "internal_files": 144,
+      "archive_verified": true,
+      "actual_goals": [
+        "SUCCEEDED",
+        "SUCCEEDED",
+        "SUCCEEDED"
+      ],
+      "registration_handoff_seeds": [
+        191,
+        2398,
+        6238
+      ],
+      "initial_pending_receipts": 0,
+      "prepared_receipts": 4,
+      "active_samples": 7784,
+      "exact_current": 7129,
+      "bounded_original": 655,
+      "heartbeats": 3892,
+      "history_rows": 8760,
+      "load_ids": [
+        159,
+        164,
+        169
+      ],
+      "load_elapsed_s": 13.662860547,
+      "unload_elapsed_s": 9.772944521,
+      "c_invocations": 1,
+      "model_scope": "CI_ACTUAL_SYNTHETIC_MODEL_L2_ONLY",
+      "model_performance_pass": false,
+      "actual_stop_dwell_s": [
+        1.388213571,
+        1.316296713,
+        1.324073748
+      ],
+      "lifecycle_ack": 3,
+      "cleanup_exit": 0,
+      "velocity_commands_published": 0,
+      "safety_equivalence": "NOT_PROVEN"
+    },
+    {
+      "source_sha": "5093c59928f6d7ed28e16ed88ea3e7e9c4797d37",
+      "run_id": 46414478137,
+      "job_id": 141833548619,
+      "status": "PASS",
+      "scope": "PARENT_11_L0_AND_IPC_REGRESSION",
+      "artifact": {
+        "id": 15374649753,
+        "digest": "2e9bad523b954772ba9cd3a5bb37cf73b514aa0f66dcce32896ae37d45c98c81"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "5093c59928f6d7ed28e16ed88ea3e7e9c4797d37",
+      "run_id": 46414478200,
+      "job_id": 141833548731,
+      "status": "PASS",
+      "scope": "ACTUAL_PREACCEPT_CHILD_DDS_4_CASES_NOT_GAZEBO",
+      "artifact": {
+        "id": 15375453988,
+        "digest": "29662f25387c9356b01e2f30d7484fc99ee9766407e038e5618a7cbefd4a9cd7"
+      },
+      "archive_verified": true,
+      "internal_files": 71,
+      "undispatched_contact_withdrawal": {
+        "first_child_fault": "CONTACT_OBSERVATION",
+        "health_seq": 48,
+        "first_child_fault_ns": 765069483885,
+        "first_parent_fault_ns": 765071887940,
+        "withdraw_ns": 765272982984,
+        "prepared_receipts": 13,
+        "accepted_heartbeats": 0,
+        "dispatches": 0,
+        "child_exit": 0,
+        "parent_phase": "IDLE",
+        "child_phase": "IDLE",
+        "first_fault_preserved": true
+      }
+    },
+    {
+      "source_sha": "5093c59928f6d7ed28e16ed88ea3e7e9c4797d37",
+      "run_id": 46414478231,
+      "job_id": 141833549139,
+      "status": "PASS",
+      "scope": "LEGACY_ACTUAL_CHILD_DDS_3_CASES",
+      "artifact": {
+        "id": 15375319236,
+        "digest": "0664f68299f139f53deb9a4a0975de23a21f463f851b8a6092d52c9553ef5176"
+      },
+      "archive_verified": true,
+      "internal_files": 50
+    },
+    {
+      "source_sha": "3602f4c4f42326c344fa766e4e4b4ccaa6a1f595",
+      "run_id": 46415461838,
+      "job_id": 141836900126,
+      "status": "PASS",
+      "scope": "CM_PRESEND_ADMISSION_L0_3_AND_IPC_REGRESSION",
+      "artifact": {
+        "id": 15375829393,
+        "digest": "aa60db10b4af90cb9d77c68197b1a218fc5d5a42362d06c73c23e1a28144e7b0"
+      },
+      "archive_verified": true
+    },
+    {
+      "source_sha": "3602f4c4f42326c344fa766e4e4b4ccaa6a1f595",
+      "run_id": 46415461785,
+      "job_id": 141836900082,
+      "status": "PASS",
+      "scope": "ACTUAL_PREACCEPT_CHILD_DDS_4_CASES",
+      "artifact": {
+        "id": 15377010421,
+        "digest": "8e080005027553d5faa1220ba4c5d370306848734807785269dd879d2634598c"
+      },
+      "archive_verified": true,
+      "internal_files": 71
+    },
+    {
+      "source_sha": "3602f4c4f42326c344fa766e4e4b4ccaa6a1f595",
+      "run_id": 46415461796,
+      "job_id": 141836900663,
+      "status": "PASS",
+      "scope": "LEGACY_ACTUAL_CHILD_DDS_3_CASES",
+      "artifact": {
+        "id": 15377190384,
+        "digest": "c12e9d2eac5ae632e86717a8dba2fc79ddf6316c013f6238672facbd78837f6b"
+      },
+      "archive_verified": true,
+      "internal_files": 50
+    },
+    {
+      "source_sha": "3602f4c4f42326c344fa766e4e4b4ccaa6a1f595",
+      "run_id": 46415473180,
+      "job_id": 141836938236,
+      "status": "PASS",
+      "scope": "PRODUCT_RECOVERY_L0",
+      "artifact": {
+        "id": 15377285131,
+        "digest": "33383502ccf4bab32750a238d2e495dfa6e45c2fec757c1345f744f7a3c69d5a"
+      },
+      "archive_verified": true,
+      "internal_files": 6
+    },
+    {
+      "source_sha": "3602f4c4f42326c344fa766e4e4b4ccaa6a1f595",
+      "run_id": 46415473066,
+      "status": "PASS",
+      "scope": "MODEL_FREE_A_C_D_L0_L1"
+    },
+    {
+      "source_sha": "3602f4c4f42326c344fa766e4e4b4ccaa6a1f595",
+      "run_id": 46415472993,
+      "status": "PASS",
+      "scope": "A_NAV_L0_L1"
+    },
+    {
+      "source_sha": "3602f4c4f42326c344fa766e4e4b4ccaa6a1f595",
+      "run_id": 46415472991,
+      "status": "PASS",
+      "scope": "A_D_L0_L1"
+    },
+    {
+      "source_sha": "3602f4c4f42326c344fa766e4e4b4ccaa6a1f595",
+      "run_id": 46415473098,
+      "status": "PARTIAL_L0_PASS_L2_CANCELLED",
+      "scope": "LEGACY_RESTAURANT_SMOKE"
+    },
+    {
+      "source_sha": "4cfc85be38efbb68dff22e6d64b98e2d88ec29cd",
+      "run_id": 46416114592,
+      "job_id": 141839109366,
+      "qa_job_id": 141841480866,
+      "status": "PASS",
+      "scope": "ACTUAL_STATIONARY_CM_LIFECYCLE_NEGATIVE_NOT_MOVING_HAZARD_EQUIVALENCE",
+      "artifacts": [
+        {
+          "id": 15376239099,
+          "digest": "b26fee829110cd1e8fab236c50e725f8808e7e4d7a8ad80af7bfbd0b0385f7e5"
+        },
+        {
+          "id": 15378135425,
+          "digest": "8a5a8ebbc0e91f9943190446f8c469a16296d6901a1dfc7bf3652b9eeb00c8cd"
+        }
+      ],
+      "tar_sha256": "dc8f90900792a3608e43e867483aeac3ea747325c697b7f4f1b3671949804a8d",
+      "internal_files": 130,
+      "archive_verified": true,
+      "actual_cm_state": 2,
+      "old_cm_inactive_observed": true,
+      "actual_goals_sent": 0,
+      "stationary_dwell_s": 1.873888583,
+      "stationary_samples": 33,
+      "first_fault": "E_MOVING_SENSOR_OR_GRAPH",
+      "withdrawal_closed": true
+    },
+    {
+      "source_sha": "f3d1cd8d777437f58cde3f00aa550653664c4a3b",
+      "run_id": 46417969408,
+      "job_id": 141845430576,
+      "status": "PASS",
+      "scope": "FOCUSED_IPC_AND_DISH_NEGATIVE_PROBE_L0",
+      "artifacts": [
+        {
+          "id": 15378101985,
+          "digest": "c87fbf2621ad1d0ef9d24c6b5f425e9dcf9b856f41cca3df61b6c3e431083995"
+        }
+      ],
+      "artifact_bytes_independently_verified": false,
+      "job_log_verified": true
+    },
+    {
+      "source_sha": "e56715ba08077737344f69ba1e1e09f18da6d1d3",
+      "run_id": 46418573879,
+      "job_id": 141847503459,
+      "qa_job_id": 141850859512,
+      "status": "FAIL",
+      "scope": "ACTUAL_LOADED_DISH_NEGATIVE_ORIGINAL",
+      "first_fault": "CONTACT_UNEXPECTED",
+      "qa_failure": "DISH_NEGATIVE_FIRST_FAULT",
+      "artifacts": [
+        {
+          "id": 15377214635,
+          "digest": "59ecb05a53e7188219fa0edacc982cd76ff7e4c9be3a3852473b2e1c5cafa58d"
+        },
+        {
+          "id": 15376969905,
+          "digest": "98108020e30aa185d31bc76105e35c458f18eb8834b43ebb68c7ac66701668cb"
+        }
+      ],
+      "tar_sha256": "4f1808f1dad826fd3a76d91c96460ea506885a4a96e45bbbb7b4958bbe8a4767",
+      "internal_files": 141,
+      "archive_verified": true,
+      "offline_contact_replay": {
+        "result": "ACTUAL_CONTACT_FIRST_OLD_CANCEL_AND_SHADOW_DETECTION_PASS",
+        "source_sha": "e56715ba08077737344f69ba1e1e09f18da6d1d3",
+        "run_id": "46418573879",
+        "scope": "CONTACT_NEGATIVE_ONLY_SHADOW_NOT_AUTHORITY",
+        "original_dish_gate": "FAIL",
+        "nominal_mission": "FAIL_EXPECTED",
+        "release_status": "HOLD",
+        "goal_uuid": "3233e8767b3f4121adbaa91b33881a7e",
+        "first_contact_sim_ns": 95123000000,
+        "contact_rows": 46,
+        "first_raw_cdr_seq": 191096,
+        "shadow_contact": {
+          "seq": 3294,
+          "steady_ns": 380718514554
+        },
+        "postterminal_dish_observation": {
+          "seq": 3295,
+          "steady_ns": 380768614175,
+          "metric": {
+            "center_m": 0.010657795094365381,
+            "z_error_m": 0.14556769058246466,
+            "tilt_rad": 0.0004589238097742356,
+            "edge_bound_m": 0.25566628518454815
+          }
+        },
+        "raw_stop": {
+          "dwell_s": 1.323921061,
+          "samples": 27
+        },
+        "fault_to_terminal_ms": 40.93528,
+        "raw_rows": 193908,
+        "history_rows": 3334
+      }
+    },
+    {
+      "source_sha": "0b47ee80009ca900c4ede7d74f6a461d3f2f71af",
+      "run_id": 46423643831,
+      "job_id": 141864920869,
+      "status": "PASS",
+      "scope": "G02_06_FOCUSED_WRITER_IPC_AND_ORIGINAL_RED_OFFLINE_REPLAY",
+      "focused_tests": 5,
+      "original_dish_gate": "FAIL",
+      "original_replay": "ACTUAL_CONTACT_FIRST_OLD_CANCEL_AND_SHADOW_DETECTION_PASS",
+      "artifacts": [
+        {
+          "id": 15379169336,
+          "digest": "d78b16d165ecdb2c79170cb79e7ade609600ecfe36503bfc6a09ed3d03838478"
+        }
+      ]
+    },
+    {
+      "source_sha": "e9920196be72ed4f078a1ad270be051c0ee9d65a",
+      "run_id": 46424816460,
+      "job_id": 141868954033,
+      "status": "PASS",
+      "scope": "G02_07_MODE_FOCUSED_L0_AND_EXISTING_D_FSM",
+      "new_tests": 5,
+      "existing_d_fsm_tests": 23
+    },
+    {
+      "source_sha": "e9920196be72ed4f078a1ad270be051c0ee9d65a",
+      "run_id": 46424816208,
+      "status": "PASS",
+      "scope": "EXISTING_ARCH_SHADOW_L0_L1_REGRESSION",
+      "jobs": [
+        {
+          "id": 141868953156,
+          "name": "shadow-l1",
+          "conclusion": "success"
+        },
+        {
+          "id": 141868953567,
+          "name": "shadow-l0",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15380696261,
+          "digest": "ab0af21ae81a34c33c5b20e8f987485593e3eba50c8549bbb1097d7e25912de6"
+        },
+        {
+          "id": 15379454705,
+          "digest": "385a0173bf18d158fefa8ca26fe918005f37a1ad0ac8f019a0ffdd17ef10342b"
+        }
+      ]
+    },
+    {
+      "source_sha": "5d31a294235a9268b5e77eebcc00ac94bedf3a4e",
+      "run_id": 46425187127,
+      "job_id": 141870211665,
+      "status": "FAIL",
+      "scope": "L1_OFF_DDS_TK_RECORDER_FIXTURE",
+      "first_fault": "UI_EARLY_EXIT_AFTER_VERIFIED_NORMAL_EXIT",
+      "artifacts": [
+        {
+          "id": 15381251288,
+          "digest": "bcce63c207f7b2f8dd2f7fc7dc9214542ea7aeb022d6f1dd98b111d98ca1f699",
+          "zip_verified": true
+        }
+      ],
+      "raw_rows": 22,
+      "raw_sha256": "3437ba490b2b9a83dda9682542f3a4a6660fefe4ebddeccf6d12284d8359dce3"
+    },
+    {
+      "source_sha": "240847a4e323a6c42ca4c09c674caa0371c20710",
+      "run_id": 46425586088,
+      "job_id": 141871572553,
+      "status": "PASS",
+      "scope": "HISTORICAL_ON_STRICT_QA_REPLAY_AND_OFF_SCOPE_REJECTION",
+      "artifacts": [
+        {
+          "id": 15381206316,
+          "digest": "112db91a568843a38cd2448f27f7e5d03dbcd6a6f701e5bc24571035253391ca",
+          "zip_verified": true
+        }
+      ],
+      "original_run": 46348091315,
+      "original_source": "d2ec6f8b89f7bc423724bec13de9b3aa6a536cea",
+      "tar_sha256": "1eddc303526b9e420effcca8473fa1b589fe64874bab45fdf559eb741d5d80d7",
+      "internal_files": 119
+    },
+    {
+      "source_sha": "4af98ce8cc1bf5139cfb0edd8e011bff4dce6fec",
+      "run_id": 46426852003,
+      "attempt": 1,
+      "job_id": 141875912049,
+      "status": "INFRA_FAILURE",
+      "scope": "OFF_DDS_APT_BEFORE_PRODUCT_TEST",
+      "first_fault": "E_CI_APT_ALL_MIRRORS_FAILED",
+      "exit": 100,
+      "artifacts": [
+        {
+          "id": 15382756109,
+          "digest": "f5cc14f0bb7d6e2bd4ab0b973e233d37a2f0697efaaf5c993a52cf751943ed62",
+          "zip_verified": true
+        }
+      ],
+      "retry_attempt": 2
+    },
+    {
+      "source_sha": "3adfa0844c9466995e00bf353d96e28145f7bf8d",
+      "run_id": 46427495409,
+      "job_id": 141878141945,
+      "status": "PASS",
+      "scope": "COMMON_RUNNER_SYNTAX_AND_HISTORICAL_NOMINAL_SAFETY_REPLAY",
+      "original_run": 46380538535,
+      "original_source": "66ef7a8ac476c2e5edad86d7403ec99f7432b95d",
+      "history_rows": 8369,
+      "heartbeat_count": 3701,
+      "safety_equivalence": "NOT_PROVEN",
+      "tar_sha256": "00e3f67dad223acde1a12dc309950224b8a8ac4bb73d5c5ba8540b02e6f9cd27",
+      "internal_files": 140,
+      "artifacts": [
+        {
+          "id": 15381622878,
+          "digest": "59a53166175b3b5172ccbda928a241568ab0e21ce7b718ca99c7fa2ae0b367be"
+        }
+      ]
+    },
+    {
+      "source_sha": "4af98ce8cc1bf5139cfb0edd8e011bff4dce6fec",
+      "run_id": 46426852003,
+      "attempt": 2,
+      "job_id": 141878385463,
+      "status": "PASS",
+      "scope": "L1_OFF_DDS_TK_RECORDER_FIXTURE",
+      "raw_rows": 38,
+      "raw_sha256": "9825e95b963f90f84c81cbea04d7a036d3840c7041f0712cb3c253e4a334daf0",
+      "ai_events": 0,
+      "artifacts": [
+        {
+          "id": 15382941594,
+          "digest": "770429d1dd30fe6064616e9839ed85822908e20c7257a1e3f167e001ac11322d",
+          "zip_verified": true,
+          "cdr_hashes_verified": 38
+        }
+      ]
+    },
+    {
+      "source_sha": "bb540568c610a84a296e615c1f745bb5d7afec97",
+      "run_id": 46427162592,
+      "job_id": 141877359577,
+      "status": "INFRA_FAILURE",
+      "scope": "UNCHANGED_CORE_REGRESSION_APT_BEFORE_TEST",
+      "first_fault": "APT_NETWORK_EXIT_100",
+      "prior_equivalent_scope_pass": [
+        46426864169,
+        46426864398
+      ]
+    },
+    {
+      "source_sha": "bb540568c610a84a296e615c1f745bb5d7afec97",
+      "run_id": 46427162415,
+      "job_id": 141877177295,
+      "status": "INFRA_FAILURE",
+      "scope": "UNCHANGED_CORE_REGRESSION_APT_BEFORE_TEST",
+      "first_fault": "APT_NETWORK_EXIT_100",
+      "prior_equivalent_scope_pass": [
+        46426864169,
+        46426864398
+      ]
+    },
+    {
+      "source_sha": "c438b57888795244fb12d362cf983938b49fad89",
+      "run_id": 46429281810,
+      "attempt": 1,
+      "status": "INFRA_FAILURE",
+      "scope": "G03_OFF_BEFORE_BUILD_OR_GAZEBO",
+      "first_fault": "APT_INSTALL_FETCH_FAILURE_EXIT_100",
+      "actual_job": 141884387920,
+      "qa_job": 141885134330,
+      "completion_job": 141885436950,
+      "g04": "SKIPPED",
+      "artifacts": [
+        {
+          "id": 15383926941,
+          "digest": "688fd37ce7801599936232cc93a5afc6c53374a2e25b00758655fe44b320faf4",
+          "zip_verified": true
+        },
+        {
+          "id": 15384351852,
+          "digest": "a51c144ce5cd7d485233fafe1dc193d78791c98b6f9b23faaa233ddde0f8c574",
+          "zip_verified": true
+        },
+        {
+          "id": 15382967849,
+          "digest": "9a60558f99145524b4119f1bd6740d8e0053b83c38892943df1952b301d00075",
+          "zip_verified": true
+        }
+      ],
+      "tar_sha256": "2385f2b3fb4800485499db8ba2aad5a366ffb697e14ce9bdb02622a2d13292ac",
+      "internal_files": 7,
+      "completion_next": "ANALYZE_G03_ORIGINAL_RED_ARTIFACT"
+    },
+    {
+      "source_sha": "447e5995046f7d9c8de25cee938aadd58861f7aa",
+      "run_id": 46430062898,
+      "attempt": 1,
+      "job_id": 141887130038,
+      "status": "PASS",
+      "scope": "APT_POLICY_FOCUSED_7_CASES_BEFORE_ACTUAL",
+      "cases": [
+        "download_fail",
+        "update_fail",
+        "third",
+        "trust",
+        "bad_hash",
+        "dependency",
+        "dpkg"
+      ]
+    },
+    {
+      "source_sha": "447e5995046f7d9c8de25cee938aadd58861f7aa",
+      "run_id": 46430062898,
+      "actual_job": 141887191578,
+      "qa_job": 141894136566,
+      "status": "FAIL",
+      "scope": "G03_ACTUAL_OFF_SUCCESS_B_PHYSICAL_QA_PASS_SHADOW_REGISTRATION_FAIL",
+      "first_fault": "ARCH_REGISTRATION_NO_ORIGINAL_PAIR",
+      "leg": "TO_HOME",
+      "actual_mission": "PASS",
+      "b_independent": "PASS",
+      "raw_observation": "PASS",
+      "shadow": "FAIL",
+      "g04": "SKIPPED",
+      "tar_sha256": "0bf0e7435eac7899e6d09ebfa802722c2cb0d341c0573d4e9e3c3f31e5138d01",
+      "internal_files": 126,
+      "artifacts": [
+        {
+          "id": 15385685346,
+          "digest": "603eeb4e088dffa3cb4ef4d2ec9edfc2a4d1b2414722afb632c661fe35ff5d5b",
+          "zip_verified": false
+        },
+        {
+          "id": 15385745420,
+          "digest": "9b8eaaefdc13570c19785f0478df3f6ce48a3c1c6775d8bc4d67e20b9b07b1ae",
+          "zip_verified": true
+        }
+      ]
+    },
+    {
+      "source_sha": "6e4726927aaf0410ed07ba14cb029d84b9d66881",
+      "run_id": 46441170721,
+      "job_id": 141926275594,
+      "status": "PASS",
+      "scope": "G03_ORIGINAL_RED_NOMINAL_TRANSITION_REPLAY_NOT_LIVE_GREEN",
+      "original_run": 46430062898,
+      "history_rows": 8489,
+      "candidate_faults": 0,
+      "original_shadow": "FAIL",
+      "tests": 17,
+      "artifacts": [
+        {
+          "id": 15387884388,
+          "digest": "694cab620b9bc59befad8548e11950a75097b92ca27fcb174a525f8362bad469",
+          "zip_verified": true
+        }
+      ]
+    },
+    {
+      "source_sha": "a8580810da8660ecbe427a582b054ad5fb2e56c8",
+      "run_id": 46441674146,
+      "job_id": 141928085374,
+      "status": "PASS",
+      "scope": "G03_NOMINAL_TRANSITION_ACTUAL_CHILD_DDS_IPC_FIXTURE_NOT_GAZEBO",
+      "history_rows": 71,
+      "heartbeats": 11,
+      "pending": 2,
+      "child_exit": 0,
+      "velocity_messages_published": 0,
+      "motion_authorization": "NONE",
+      "artifacts": [
+        {
+          "id": 15389771983,
+          "digest": "b52e988336ad58dda72b52d12754b6a6a7ede2aa56d9ea8483fa982a19205571",
+          "zip_verified": true,
+          "internal_files": 19,
+          "result_sha256": "e2abab26db3f4b59860e0b31e418de4217b93d61c6c021aa5f75fe8fe6306873"
+        }
+      ]
+    },
+    {
+      "source_sha": "9234b90efc2dddfcb24f8323bb907070b652ed0c",
+      "run_id": 46442758191,
+      "attempt": 1,
+      "job_id": 141931916979,
+      "status": "PASS",
+      "scope": "G03_OFF_INHERITED_PHYSICS_CHANGED_SHADOW_L1_PASS",
+      "original_source_sha": "447e5995046f7d9c8de25cee938aadd58861f7aa",
+      "original_run": 46430062898,
+      "original_shadow": "FAIL",
+      "changed_observer_scope": "NO_MOTION_AUTHORITY",
+      "dds_run_id": 46441674146,
+      "replay_run_id": 46441170721,
+      "changed_files": 35,
+      "static_hashes": 20,
+      "artifacts": [
+        {
+          "id": 15390740967,
+          "digest": "e0564a412ef83b139d976c2a5ea9cb8ae1b3fa586cd7edaf4d562b73b7dab7c6",
+          "zip_verified": true,
+          "gate_json_sha256": "3f94c292099840cefb21d51a0a891dff18f3cb89eb8a600f311fb5b199a12e03"
+        }
+      ]
+    },
+    {
+      "source_sha": "9234b90efc2dddfcb24f8323bb907070b652ed0c",
+      "run_id": 46442758191,
+      "attempt": 1,
+      "status": "INFRA_FAILURE",
+      "scope": "G04_ON_APT_DOWNLOAD_BEFORE_SESSION",
+      "first_fault": "APT_DOWNLOAD_ONLY_TIMEOUT_EXIT_124_MISCLASSIFIED_NONNETWORK",
+      "job_id": 141932394260,
+      "qa_job_id": 141940520576,
+      "actual_mission": "NOT_RUN",
+      "ai_inference": "NOT_RUN",
+      "b_qa": "NOT_RUN_NO_SESSION",
+      "agent_job_id": 141941032417,
+      "agent_status": "FAILED_JOB_LOG_ACQUISITION_BEFORE_COPILOT",
+      "tar_sha256": "52e0413e0ecce787e9c21f466e2bb2d64243ea8312353eaa8b7d73c63ca1e0e5",
+      "internal_files": 5,
+      "artifacts": [
+        {
+          "id": 15391282582,
+          "digest": "aef64999d371d603b26c4eefdd18c87b4f6ebf2a56e2075b5131b87666035d6e",
+          "zip_verified": true
+        },
+        {
+          "id": 15391552254,
+          "digest": "f70bfc2eb11f39366e5e5433739e4ac453539da3e0272d60278ddc0017de0daf",
+          "zip_verified": false
+        }
+      ]
+    },
+    {
+      "source_sha": "3f87527d294b10252549a47380735b509e0fd835",
+      "run_id": 46445703214,
+      "attempt": 1,
+      "job_id": 141942416188,
+      "status": "PASS",
+      "scope": "APT_POLICY_10_CASES_BOUNDED_DOWNLOAD_EXIT124",
+      "tests": 10,
+      "download_timeout_failover": "PASS",
+      "unknown_timeout_failclosed": "PASS",
+      "hash_timeout_failclosed": "PASS"
+    },
+    {
+      "source_sha": "3f87527d294b10252549a47380735b509e0fd835",
+      "run_id": 46445703214,
+      "attempt": 1,
+      "job_id": 141942484791,
+      "status": "PASS",
+      "scope": "G03_OFF_INHERITED_PHYSICS_CHANGED_SHADOW_L1_PASS_WITH_INFRA_ONLY_DELTA",
+      "original_run": 46430062898,
+      "original_shadow": "FAIL",
+      "changed_files": 39,
+      "artifacts": [
+        {
+          "id": 15391737389,
+          "digest": "5e6e44815ad7e65714a0160abf27b119f04c4c33a0f47dafc3440f9bc0782b7d",
+          "zip_verified": true,
+          "gate_json_sha256": "4ba539648b29b6a48481d9f065ef9ae273d0f3168b3969389964cadbed73e45e"
+        }
+      ]
+    },
+    {
+      "source_sha": "3f87527d294b10252549a47380735b509e0fd835",
+      "run_id": 46445703214,
+      "attempt": 1,
+      "job_id": 141942815231,
+      "status": "FAIL",
+      "scope": "G04_ACTUAL_NAV_STARTUP_NO_GOAL",
+      "first_fault": "E_NAV_STARTUP_DISCOVERY_TIMEOUT",
+      "apt_actual": "PASS_AFTER_MIRROR_FAILOVER",
+      "amcl_initial_pose_logged": true,
+      "remaining_missing": "amcl",
+      "startup_calls": 0,
+      "navigate_goals": 0,
+      "actual_inference": "NOT_RUN",
+      "lifecycle_ack": 3,
+      "cleanup": "PASS",
+      "tar_sha256": "eb402dee0c8ac3c96f36b2a4195dfea2a6d88319e864417739cb047bcebe93c4",
+      "internal_files": 68,
+      "artifacts": [
+        {
+          "id": 15393181990,
+          "digest": "9d55ea1448b4674a4fa60abb7f7ce11a6252b74441fe2ab427b1921820c5fee1",
+          "zip_verified": true
+        }
+      ],
+      "agent_status": "LOG_ACQUISITION_FAIL_BEFORE_INFERENCE"
+    },
+    {
+      "source_sha": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+      "run_id": 46450821263,
+      "attempt": 1,
+      "job_id": 141960555294,
+      "status": "PASS",
+      "scope": "APT_POLICY_10_CASES_REGRESSION",
+      "tests": 10
+    },
+    {
+      "source_sha": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+      "run_id": 46450821263,
+      "attempt": 1,
+      "job_id": 141960555790,
+      "status": "PASS",
+      "scope": "AMCL_STARTUP_L0_AND_ACTUAL_DDS_FIXTURE_NOT_ACTUAL_AMCL",
+      "l0_tests": 6,
+      "state_probes": 1,
+      "update_calls": 1,
+      "actual_pose_callback_fixture": true,
+      "ack_alone_not_ready": true,
+      "artifacts": [
+        {
+          "id": 15392228587,
+          "digest": "d22fa89670ed6ff794e951cfe9a7542cd2244ab150f3ea4cdad529046c284be8",
+          "zip_verified": true
+        }
+      ]
+    },
+    {
+      "source_sha": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+      "run_id": 46450821263,
+      "attempt": 1,
+      "job_id": 141960871482,
+      "status": "PASS",
+      "scope": "G03_INHERITED_ACTUAL_OFF_WITH_STARTUP_BOUNDARY_CHANGE",
+      "original_shadow": "FAIL",
+      "changed_files": 45,
+      "artifacts": [
+        {
+          "id": 15392833233,
+          "digest": "20417ef26b38a972349161b3f168fa86c4b45e8be50ca2306b9a5da62c032cb3",
+          "zip_verified": true,
+          "gate_json_sha256": "0d30487a2305126ff50ebe465d5d27c1d28fcc2fbfc729a31b6a6f0f25f2dffa"
+        }
+      ]
+    },
+    {
+      "source_sha": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+      "run_id": 46450821263,
+      "attempt": 1,
+      "job_id": 141961252902,
+      "qa_job_id": 141976889707,
+      "status": "PASS",
+      "scope": "G04_ACTUAL_CI_SYNTHETIC_ON_STRICT_B_RAW_SHADOW_AND_COMMON_MODE",
+      "artifacts": [
+        {
+          "id": 15395662556,
+          "zip_sha256": "47413b6cc36ea9be1f59ad71686cb06e86a6a36551cd3617f478e0c8df7d0f23",
+          "tar_sha256": "f5af6809deeacf7df81333bd632df1d006ecbfdc2abe60ceef4a3870978ad30f",
+          "internal_files": 144,
+          "verified": true
+        },
+        {
+          "id": 15395024580,
+          "zip_sha256": "c3afbea4685dfb9ed986a99f1271c906f6a408957d17ef2dc0a59c5d788b94d3",
+          "verified": true,
+          "mode_gate_sha256": "4bded7ebe9838eecf57427a41b4a9fc3ab15249ffd658550fe55e3947afee370",
+          "b_sha256": "46ab7d294bc0efb492af64a7fd7873e0000f41a813de21763c347eabe2d8f8d5",
+          "raw_sha256": "e77f113c2e7379d96fcbf22027b30608f6fd0b52c696d4dbc58220222275f969",
+          "shadow_sha256": "bc0f642869a8337c0e3e3f86177fa87eb0742031c77c47a5c471635dc356b141"
+        },
+        {
+          "id": 15396681637,
+          "zip_sha256": "5ea3be12f1deeba51661c09c55701ee7f2caaf4a0623262feb21bc949c3bc0a2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "source_sha": "c8391ab5a9ead2bba46dc17e0652c4792163cabc",
+      "run_id": 46528999434,
+      "job_id": 142237576230,
+      "status": "PASS",
+      "scope": "G05_CORE_EVIDENCE_AGGREGATE_ORIGINAL_TARS_AND_QA",
+      "artifacts": [
+        {
+          "id": 15431415331,
+          "digest": "0dbf64a33cf1e40ca34cb638f9d9b90059eed7492d178ce20b0852455487ab51",
+          "zip_verified": true,
+          "manifest_sha256": "d296aae4150d2f4e21134a60bbc1512c0a214f3f7017866a772e1878a8d14f2f"
+        }
+      ],
+      "legacy_identical_blobs": 99
+    },
+    {
+      "source_sha": "c8391ab5a9ead2bba46dc17e0652c4792163cabc",
+      "functional_pin": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+      "run_id": 46528999434,
+      "job_id": 142237575847,
+      "status": "INFRA_FAILURE",
+      "scope": "G05_LEGACY_BEFORE_BUILD",
+      "first_fault": "GIT_DUBIOUS_OWNERSHIP_EXIT128",
+      "apt": "PASS",
+      "smoke": "NOT_RUN",
+      "artifacts": [
+        {
+          "id": 15431280598,
+          "digest": "73e33dfce5476d1a2b21ac6177c6dcd921fe94411261c41791638ab2ed5c5987",
+          "zip_verified": true,
+          "internal_files": 6
+        }
+      ]
+    },
+    {
+      "source_sha": "c8391ab5a9ead2bba46dc17e0652c4792163cabc",
+      "run_id": 46529008045,
+      "job_id": 142237757884,
+      "status": "CANCELLED",
+      "scope": "BROAD_LEGACY_WORKFLOW_NOT_PASS",
+      "observed_completed_smoke_step": "SUCCESS",
+      "actual_smoke_log": "RESTAURANT_CI_L2_GAZEBO_SENSORS_PASS_NO_GOAL",
+      "artifacts": [],
+      "sealed_evidence": "MISSING_AFTER_CANCEL"
+    },
+    {
+      "source_sha": "1faff52c8ca31851c7579f5756d64df116b61aca",
+      "run_id": 46529707504,
+      "job_id": 142240072782,
+      "status": "PASS",
+      "scope": "OWNER_OFF_AND_EXISTING_MODE_L0",
+      "new_tests": 6,
+      "existing_tests": 20,
+      "existing_subtests": 6
+    },
+    {
+      "source_sha": "1faff52c8ca31851c7579f5756d64df116b61aca",
+      "run_id": 46529707504,
+      "job_id": 142240073145,
+      "status": "PASS",
+      "scope": "HISTORICAL_STRICT_B_OFF_ON_REPLAY_AND_CI_AS_OWNER_REJECT",
+      "verdict": "G05_HISTORICAL_OFF_ON_STRICT_QA_REPLAY_MATCH",
+      "artifacts": [
+        {
+          "id": 15431605581,
+          "digest": "23686b5a8b4ca00d3510f969e108632ee9a90522ef7513ecdb7563a15380cfed",
+          "zip_verified": true
+        },
+        {
+          "id": 15429884140,
+          "digest": "544fa659a8f10d08c530a0d221915618e27c33ae9a0ba284291bcb86f18bd872",
+          "zip_verified": true,
+          "off_qa_sha256": "2383c8afa419476327d0df6fb9878cdd7bf462b932d86c94063a1edc1c01bfed",
+          "on_qa_sha256": "3452ca734856901094375431d5b7f0fba7268c5faeb6e30522c87ddb8d2c25e9",
+          "reject": "E_OFF_VERDICT_SCOPE"
+        }
+      ]
+    },
+    {
+      "source_sha": "7dd4a5bd34ceeefdb031cb7ea1fd96cca8eb5ae6",
+      "functional_pin": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+      "run_id": 46530022907,
+      "job_id": 142241178490,
+      "status": "PASS",
+      "scope": "LEGACY_REAL_GAZEBO_NO_GOAL_SMOKE_ONLY",
+      "verdict": "LEGACY_NO_GOAL_SMOKE_PASS",
+      "artifacts": [
+        {
+          "id": 15430804193,
+          "digest": "e81ebd601ec6e5b1735ba3a2d060df006d9305c3c12e51fb940f71932cf216a3",
+          "zip_verified": true,
+          "internal_files": 12
+        }
+      ],
+      "original_infra_red_run": 46528999434,
+      "full_legacy_mission": "NOT_RERUN"
+    },
+    {
+      "source_sha": "abf69a6d5a54d461b7fd22793e5c43c37b5750c2",
+      "run_id": 46531886160,
+      "attempt": 1,
+      "status": "PASS",
+      "scope": "G05_OWNER_OBSERVATION_ADMISSION_L0_ORIGINAL_ON_EXACT_REPLAY_CI_DDS_IPC",
+      "jobs": {
+        "focused": 142247661985,
+        "replay": 142247661601,
+        "dds": 142247662363
+      },
+      "l0_tests": 7,
+      "existing_tests": 26,
+      "existing_subtests": 6,
+      "artifacts": [
+        {
+          "id": 15433255925,
+          "digest": "cf16673dcc0388f29e2683f49c02f84e5f3c5aeda67df377361996a74609dd9d",
+          "zip_verified": true,
+          "internal_files": 19,
+          "result_sha256": "2866c548d628df75991f35068f1c3f8c690693d12ad5c892a2b37999a864295f"
+        },
+        {
+          "id": 15433161054,
+          "digest": "36882663daf29f5e94a05e40bef16a7c6c3bd7cb65453a76a8d40db85b95f7fa",
+          "zip_verified": true,
+          "original_qa_bytes_match": true,
+          "ci_as_owner": "HOLD"
+        },
+        {
+          "id": 15432342150,
+          "digest": "a37ab83436eda76c8e8c1200068cf6d620b2ddc05eecaa4413e1fe107d0f566c",
+          "zip_verified": true
+        }
+      ],
+      "owner_actual": "NOT_RUN"
+    },
+    {
+      "source_sha": "abf69a6d5a54d461b7fd22793e5c43c37b5750c2",
+      "run_id": 46531886228,
+      "job_id": 142247662246,
+      "status": "PASS",
+      "scope": "EXISTING_SAFETY_IPC_L0_REGRESSION"
+    },
+    {
+      "source_sha": "abf69a6d5a54d461b7fd22793e5c43c37b5750c2",
+      "run_id": 46531886087,
+      "job_id": 142247660717,
+      "status": "PASS",
+      "scope": "EXISTING_PREACCEPT_DDS_CHILD_FIXTURE_REGRESSION"
+    },
+    {
+      "source_sha": "46face8766d32bbdb25edde067cc7fded7b5a790",
+      "run_id": 46532372638,
+      "job_id": 142249380889,
+      "status": "PASS",
+      "scope": "G05_ACTUAL_GIT_SHALLOW_HISTORY_SHELL_DOMAIN_MANIFEST_FIXTURE",
+      "focused_tests": 3,
+      "contract_tests": 33,
+      "subtests": 42,
+      "artifacts": [
+        {
+          "id": 15432502864,
+          "digest": "36fa769f5183c25a7480fc3742e51f494c99cb8276acce8cfbea3877f441f570",
+          "zip_verified": true,
+          "internal_files": 2
+        }
+      ]
+    },
+    {
+      "source_sha": "be7d79cc0a4a62958ee0d7554095cc250a44c9b5",
+      "functional_pin": "46face8766d32bbdb25edde067cc7fded7b5a790",
+      "run_id": 46532843109,
+      "attempt": 1,
+      "job_id": 142251414926,
+      "gui_job_id": 142250991204,
+      "status": "PASS",
+      "scope": "FINAL_RELEASE_CANDIDATE_NOT_OWNER_ACCEPTANCE",
+      "artifacts": [
+        {
+          "artifact_id": 15433282063,
+          "zip_sha256": "bc9266a9ce9852f1c4aab4cd5a6b506ef999827d87a7ace8df82b05ef4f3b639",
+          "manifest_sha256": "7f33b5aeddd40d6b5fd83bd789bc8754ee191e72c625f9909b5cd7163e53b15f",
+          "zip_crc_verified": true,
+          "internal_hash_verified": true
+        },
+        {
+          "artifact_id": 15432433490,
+          "zip_sha256": "58617bee80197a63c2b8f35b0ef967457c7aac83e307283becb22f651f256496",
+          "receipt_sha256": "49c50b0b83787569b6d7d5cb34b819f004458a55afabfca3b013f6436f77d538",
+          "scope": "ACTUAL_TK_WIDGET_FIXTURE_NOT_WSL2_OR_DDS",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "source_sha": "c462f6b69574ddc8824b456a27222e223644e69c",
+      "run_id": 46543720398,
+      "status": "PASS",
+      "scope": "G06_DIAGNOSTIC_BUNDLE_3_L0_CASES"
+    },
+    {
+      "source_sha": "e4c270c21fee0751cd8dd9358f6f955024691fe6",
+      "run_id": 46543892006,
+      "job_id": 142289399987,
+      "status": "FAIL",
+      "scope": "BUNDLE_EARLY_FAILURE_MISSING_QA_LIST",
+      "first_fault": "AssertionError owner/qa.tar.gz not found in []"
+    },
+    {
+      "source_sha": "e4c270c21fee0751cd8dd9358f6f955024691fe6",
+      "run_id": 46543892006,
+      "job_id": 142289399668,
+      "status": "PASS",
+      "scope": "ACTUAL_JAZZY_MAP_SERVER_MANAGER_SYNTHETIC_MAP_CLOCK_FIXTURE_NOT_OWNER",
+      "map_received": true,
+      "map_state": "active",
+      "manager_active": true,
+      "elapsed_s": 4.418021044999996,
+      "child_exit": [
+        0,
+        0
+      ],
+      "artifacts": [
+        {
+          "id": 15436884072,
+          "digest": "f313da08d2eb69915aa3487a7b6ac5c93a541fac6e7f1a39dc3330519f5c073e",
+          "zip_verified": true
+        }
+      ]
+    },
+    {
+      "source_sha": "5620b1bb1177122725b4d2e013ab2ccc2d1be77f",
+      "run_id": 46544031217,
+      "job_id": 142289892029,
+      "status": "PASS",
+      "scope": "SINGLE_DIAGNOSTIC_BUNDLE_L0_4_CASES",
+      "tests": 4,
+      "script_sha256": "ba67d72be9e710c86ce5c99bdecd863be4502dadd953c1412291ebd5aadceb9d",
+      "probe_function_unchanged": true
+    },
+    {
+      "source_sha": "e9d6aab7a8b6753c2ccadfd47ef3dbd9fef40d2e",
+      "run_id": 46546804622,
+      "job_id": 142299579701,
+      "status": "FAIL",
+      "scope": "FOCUSED_TEST_FIXTURE_ERROR_ON_STDOUT_ATTRIBUTE",
+      "first_fault": "AttributeError: types.SimpleNamespace has no attribute STDOUT",
+      "owner_off_regression": "PASS",
+      "product_source_changed": false
+    },
+    {
+      "source_sha": "6841b481e7cbe2cc1afcc1cbada4e6d04c773c82",
+      "run_id": 46546907444,
+      "job_id": 142299940566,
+      "status": "PASS",
+      "scope": "G06_OWNER_OFF_EXACT_SOURCE_DISPATCH_FIXTURE_AND_EXISTING_CONTRACTS",
+      "focused_tests": 5,
+      "existing_tests": 36,
+      "subtests": 42,
+      "artifacts": [
+        {
+          "id": 15438234997,
+          "digest": "d2418c606e5e9b3c1bb84bb958dbfa6e29f314ad81155ee796af511ba2d54a40",
+          "zip_verified": true
+        }
+      ],
+      "bootstrap_sha256": "110ce98d63e4a8d35f74b742a843b60e53c15cd76a6f0ae94061282cfd0b8c3e",
+      "session_sha256": "816f89c51fb5b40866c8c2bc34b23d3468ba03cc896b3d21fbe8763d5c3c2456",
+      "actual_owner": "NOT_RUN"
+    },
+    {
+      "source_sha": "7d4281e72337bedf24b89b2dd4322d3a80fe9ea4",
+      "run_id": 46547103825,
+      "job_id": 142300639015,
+      "status": "PASS",
+      "scope": "G06_SINGLE_ZIP_AND_ACTUAL_PARTIAL_PROMPT_CHILD_FIXTURE",
+      "tests": 6,
+      "script_sha256": "87ed99c8e7579db9225540f78e78f8bbea01b5bef26d7c9a74b7066e92bc36e1"
+    }
+  ],
+  "historical_config_diff": {
+    "scope": "HISTORICAL_CI_SYNTHETIC_VS_COLD_DOUBLE_NOT_AI_OFF_ON",
+    "files": 5,
+    "raw_archives_verified": true,
+    "observed": "Workspace paths, run/stack IDs, dependent content hashes; generated launch source text changes only workspace paths",
+    "new_product_mode_comparison": "G03_G04_COMMON_MODE_REGRESSION_PASS"
+  },
+  "g02_04_result": {
+    "source_sha": "50bed6be70f91d415d18b497f854d18f27488aef",
+    "run_id": 46369996646,
+    "complete": true,
+    "scope": "CI_ACTUAL_PRODUCT_SHADOW_NOT_G04",
+    "safety_equivalence": "NOT_PROVEN",
+    "original_dds_control_events_match": true,
+    "shadow_pose_raw_missing_pre_mission": 10,
+    "shadow_pose_raw_missing_active_motion": 0,
+    "all_control_guards_unchanged": true
+  },
+  "safety_evidence_scope_reaudit": {
+    "scope": "READ_ONLY_DURING_ACTIVE_FIXED_CI",
+    "active_run": 46411760481,
+    "dds_input_cases": 15,
+    "dds_input_internal_files": 50,
+    "action_fixture_cases": 4,
+    "nominal_accepted_samples": 7401,
+    "nominal_exact": 6744,
+    "nominal_bounded_original_pairs": 657,
+    "nominal_internal_files": 140,
+    "negative_observer_loss_internal_files": 126,
+    "negative_observer_loss_stop_dwell_s": 1.454490642,
+    "preaccept_child_cases": 3,
+    "safety_equivalence": "NOT_PROVEN",
+    "report": "docs/reports/smartdish/e/architecture/ARCH_G02_05_SAFETY_EVIDENCE_SCOPE_REAUDIT_EDU_KO.md"
+  },
+  "development_policy": {
+    "version": 2,
+    "adopted_on": "2026-11-30",
+    "kind": "INHERIT_BASELINE_EVIDENCE_AND_CHANGE_IMPACT",
+    "spec": "docs/plans/product_recovery/architecture/SMARTDISH_ARCHITECTURE_DEVELOPMENT_SPEC_KO.md",
+    "impact_contract": "docs/plans/product_recovery/architecture/SMARTDISH_CHANGE_IMPACT_VERIFICATION_KO.md",
+    "previous_spec_sha": "e56715ba08077737344f69ba1e1e09f18da6d1d3",
+    "scope": "ARCH_G02_TO_G06",
+    "safety_contract_changed": false,
+    "release_approval_changed": false
+  },
+  "g02_exit": {
+    "scope": "V2_COMMON_CORE_AND_OBSERVATION_ONLY_NOT_AUTHORITY",
+    "source_sha": "4b757ed22772b5ac148aaf714434c581b5662a67",
+    "old_guard_retained": true,
+    "safety_equivalence": "NOT_PROVEN",
+    "not_adopted": [
+      "independent_live_safety_authority",
+      "historical_join_waiver",
+      "additive_preaccept_or_online_fault_authority_in_product"
+    ],
+    "original_dish_negative": "FAIL_CONTACT_FIRST_NOT_DISH_ONLY",
+    "required_followup": [
+      "G03/G04 actual physics strict B plus recorder and nominal comparison",
+      "same source/config manifests",
+      "G05 release evidence",
+      "G06 Owner"
+    ]
+  },
+  "ci_agent_bridge": {
+    "status": "COPILOT_FREE_PROBE_END_TO_END_AUTO_COMMIT_AND_GREEN_PASS",
+    "original_connector": "404_ACTION_NOT_FOUND_BEFORE_INVOCATION",
+    "provider": "GITHUB_COPILOT_CLI_FREE",
+    "provider_pin": "306c6a196a99dcc6582530c396a19d2672d5e9ec",
+    "trigger": "TRUSTED_FEATURE_BRANCH_JOB_COMPLETION",
+    "admission_secret": "SMARTDISH_CODEX_API_KEY",
+    "enable_variable": "SMARTDISH_CI_AGENT_ENABLED",
+    "write_scope": "ISOLATED_CHECKOUT_STATIC_CANDIDATE_ARTIFACT_ONLY",
+    "main": "HOLD",
+    "active_physical_run_unchanged": 46430062898,
+    "probe": {
+      "source_sha": "9dd91a1891d48bdfe803885c560830227807e80d",
+      "run_id": 46431486572,
+      "attempt": 1,
+      "gate_job": 141892139950,
+      "admission_job": 141892225357,
+      "gate_tests": 7,
+      "expected_red": true,
+      "admission": "BLOCKED_SECRET_NOT_CONFIGURED",
+      "agent": "SKIPPED",
+      "validate": "SKIPPED",
+      "artifact_id": 15382664989,
+      "zip_sha256": "b47fe6b90b7caaee86b9c01f1d9c9ed43e7293c4dc9d6aefd737730f6f7e9b0d",
+      "zip_verified": true
+    },
+    "next": "Actual product automatic publication disabled; next develop original RED archive evidence replay and scope-specific verifier, then evaluate bounded repair candidate. Pin verified CLI 1.0.117 for next run; no paid fallback.",
+    "owner_confirmed_free_and_no_paid_overage": true,
+    "paid_provider_enabled": false,
+    "credential": "ephemeral_GITHUB_TOKEN",
+    "credit_limit_kind": "SOFT_30_ACCOUNT_PAID_OVERAGE_DISABLED",
+    "max_invocations_per_attempt": 1,
+    "actual_retry_admission": "FIRST_ATTEMPT_ONLY",
+    "previous_codex_probe": {
+      "source_sha": "9dd91a1891d48bdfe803885c560830227807e80d",
+      "run_id": 46431486572,
+      "attempt": 1,
+      "gate_job": 141892139950,
+      "admission_job": 141892225357,
+      "gate_tests": 7,
+      "expected_red": true,
+      "admission": "BLOCKED_SECRET_NOT_CONFIGURED",
+      "agent": "SKIPPED",
+      "validate": "SKIPPED",
+      "artifact_id": 15382664989,
+      "zip_sha256": "b47fe6b90b7caaee86b9c01f1d9c9ed43e7293c4dc9d6aefd737730f6f7e9b0d",
+      "zip_verified": true
+    },
+    "copilot_probe": {
+      "source_sha": "a00800a1988e570b5c08fdfa244c88bde6023434",
+      "run_id": 46438138263,
+      "attempt": 1,
+      "cli_version": "1.0.117",
+      "gate_job": 141915572856,
+      "admission_job": 141915665868,
+      "agent_job": 141915766323,
+      "validate_job": 141916214836,
+      "status": "PASS",
+      "model_invocations": 1,
+      "auth": "GITHUB_TOKEN",
+      "response": "PATCH",
+      "patch_status": "PROBE_PATCH_PASS",
+      "patch_sha256": "eb148732863e861c6dcbee1ebb3855cea96fb893920337d3ec616bbf4cac8f27",
+      "artifacts": [
+        {
+          "id": 15388076937,
+          "digest": "78327aa0eafc72d19ec4cbc9620c5a154790d337b9913ee24155826c4e900ae5",
+          "zip_verified": true
+        },
+        {
+          "id": 15388856534,
+          "digest": "112b9ef8295af638eb17d49e816adbbe9900e31b89f638539b31fcfb290b67cc",
+          "zip_verified": true
+        }
+      ]
+    },
+    "publication_probe": {
+      "source_sha": "a00800a1988e570b5c08fdfa244c88bde6023434",
+      "workflow_sha": "cad6ea0615418b0b4c6183a50489126dbf0e415d",
+      "run_id": 46438758208,
+      "status": "PASS",
+      "publish_job": 141917765939,
+      "verify_job": 141917934609,
+      "branch": "ci/agent-probe-46438138263",
+      "candidate_sha": "ff5b27f3575ac1c39eb9496748d5ce6f5d3f5781",
+      "scope": "PROBE_ONLY_NOT_PRODUCT",
+      "additional_ai_invocations": 0,
+      "artifacts": [
+        {
+          "id": 15388662255,
+          "digest": "3dd68afbe12bf7bfe1547e8f5de9735326e82df76575cc930cb3ba273a375580",
+          "zip_verified": true
+        },
+        {
+          "id": 15387836950,
+          "digest": "338ca686e1bf8e09967080a15b492648c0955f9a275ebf894f5be20eb15ef8b7",
+          "zip_verified": true
+        }
+      ]
+    }
+  },
+  "g03_original": {
+    "run_id": 46430062898,
+    "source_sha": "447e5995046f7d9c8de25cee938aadd58861f7aa",
+    "actual_artifact_id": 15385685346,
+    "zip_sha256": "603eeb4e088dffa3cb4ef4d2ec9edfc2a4d1b2414722afb632c661fe35ff5d5b",
+    "tar_sha256": "0bf0e7435eac7899e6d09ebfa802722c2cb0d341c0573d4e9e3c3f31e5138d01",
+    "internal_files": 126,
+    "verified": true,
+    "original_shadow": "FAIL",
+    "first_fault_seq": 5930,
+    "prior_idle_seq": 5929,
+    "next_exact_seq": 5931,
+    "original_actual_mission": "PASS",
+    "original_b": "PASS"
+  },
+  "g04_final": {
+    "source_sha": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+    "run_id": 46450821263,
+    "attempt": 1,
+    "actual_job": 141961252902,
+    "qa_job": 141976889707,
+    "completion_job": 141977600277,
+    "verdict": "E_SINGLE_WORLD_CI_SYNTHETIC_L2_PASS",
+    "b_verdict": "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS",
+    "raw_verdict": "OBSERVATION_INTEGRITY_PASS",
+    "shadow_verdict": "NOMINAL_SHADOW_COMPARISON_PASS",
+    "pair_verdict": "G03_G04_COMMON_MODE_REGRESSION_PASS",
+    "actual_artifact": {
+      "id": 15395662556,
+      "zip_sha256": "47413b6cc36ea9be1f59ad71686cb06e86a6a36551cd3617f478e0c8df7d0f23",
+      "tar_sha256": "f5af6809deeacf7df81333bd632df1d006ecbfdc2abe60ceef4a3870978ad30f",
+      "internal_files": 144,
+      "verified": true
+    },
+    "qa_artifact": {
+      "id": 15395024580,
+      "zip_sha256": "c3afbea4685dfb9ed986a99f1271c906f6a408957d17ef2dc0a59c5d788b94d3",
+      "verified": true,
+      "mode_gate_sha256": "4bded7ebe9838eecf57427a41b4a9fc3ab15249ffd658550fe55e3947afee370",
+      "b_sha256": "46ab7d294bc0efb492af64a7fd7873e0000f41a813de21763c347eabe2d8f8d5",
+      "raw_sha256": "e77f113c2e7379d96fcbf22027b30608f6fd0b52c696d4dbc58220222275f969",
+      "shadow_sha256": "bc0f642869a8337c0e3e3f86177fa87eb0742031c77c47a5c471635dc356b141"
+    },
+    "continuation_artifact": {
+      "id": 15396681637,
+      "zip_sha256": "5ea3be12f1deeba51661c09c55701ee7f2caaf4a0623262feb21bc949c3bc0a2",
+      "verified": true
+    },
+    "raw_dds_rows": 488818,
+    "safety_history_rows": 8466,
+    "heartbeat_count": 3721,
+    "goals": 3,
+    "raw_stop_s": [
+      1.31670783,
+      1.313590021,
+      1.310522927
+    ],
+    "transfer_ids": [
+      159,
+      164,
+      169
+    ],
+    "transfer_s": [
+      13.82412222,
+      10.168203432
+    ],
+    "clearance_m": [
+      0.29712541119835145,
+      0.39290196592815513,
+      0.36587180227082605
+    ],
+    "model_scope": "CI_ACTUAL_SYNTHETIC_MODEL_L2_ONLY",
+    "private_model_loaded": false,
+    "checkpoint_sha256": "8d9b0eb4933a6c7f186c192e0612a02974dce3f7aeca7b90e33821151e5cbd79",
+    "rgb_sha256": "903ad35861e82e45c8ae63ba42ad4242f8566266f3f9cdb59a062f75cc633c92",
+    "inference_count": 1,
+    "staff_test_approval_count": 1,
+    "nominal_handoff_legs": [
+      "TO_RETURN",
+      "TO_HOME"
+    ],
+    "amcl_update_calls": 0,
+    "amcl_recovery_actual_trigger": "NOT_EXERCISED",
+    "lifecycle_ack": 3,
+    "clean_exit": true,
+    "safety_equivalence": "NOT_PROVEN",
+    "owner": "NOT_RUN"
+  },
+  "g05_release": {
+    "result": "G05_RELEASE_CANDIDATE_READY_FOR_OWNER_L3",
+    "functional_pin": "46face8766d32bbdb25edde067cc7fded7b5a790",
+    "functional_tree": "22c149024bf8ae986c602696bec38b343b19fb1f",
+    "g04_physical_pin": "57fecd5a055db4c3e8cc410ecea3c49be6a41abd",
+    "validation_sha": "be7d79cc0a4a62958ee0d7554095cc250a44c9b5",
+    "run_id": 46532843109,
+    "attempt": 1,
+    "gui_job": 142250991204,
+    "release_job": 142251414926,
+    "bootstrap_sha256": "23ed3bb6adf3d99d1136f63f550aabdb8e04d7a000192b3715f9f0ab77427fa3",
+    "manifest": {
+      "artifact_id": 15433282063,
+      "zip_sha256": "bc9266a9ce9852f1c4aab4cd5a6b506ef999827d87a7ace8df82b05ef4f3b639",
+      "manifest_sha256": "7f33b5aeddd40d6b5fd83bd789bc8754ee191e72c625f9909b5cd7163e53b15f",
+      "zip_crc_verified": true,
+      "internal_hash_verified": true
+    },
+    "gui": {
+      "artifact_id": 15432433490,
+      "zip_sha256": "58617bee80197a63c2b8f35b0ef967457c7aac83e307283becb22f651f256496",
+      "receipt_sha256": "49c50b0b83787569b6d7d5cb34b819f004458a55afabfca3b013f6436f77d538",
+      "scope": "ACTUAL_TK_WIDGET_FIXTURE_NOT_WSL2_OR_DDS",
+      "verified": true
+    },
+    "reviewed_runtime_delta": 18,
+    "legacy_blobs": 99,
+    "required_next": [
+      "Owner OFF actual WSL2 GUI and sealed strict B/raw/shadow/manifest",
+      "Owner synthetic ON actual WSL2 GUI and same host common manifest",
+      "Separate private checkpoint admission, actual private ON and user approval"
+    ],
+    "release_scope": "OWNER_TEST_CANDIDATE_ONLY",
+    "owner_l3": "NOT_RUN",
+    "main": "HOLD",
+    "main_observed": "1d7bbf244143aeb8a9b6c71f9c2605d53ac38b4b",
+    "motion_authorization": "NONE",
+    "safety_equivalence": "NOT_PROVEN",
+    "limitations": [
+      "Historical OFF shadow RED preserved; changed boundary replay/DDS qualification only",
+      "Original dish negative RED preserved; independent live safety authority not adopted",
+      "AMCL fallback actual trigger not exercised",
+      "Owner WSL2, private checkpoint and model quality unverified",
+      "Product Copilot job-log collection issue remains separate"
+    ]
+  },
+  "g06": {
+    "functional_pin": "46face8766d32bbdb25edde067cc7fded7b5a790",
+    "release_validation_run": 46532843109,
+    "stage": "G06-01",
+    "actual_owner": "ATTEMPTED_ORIGINAL_OFF_INTERRUPTED_MAP_ONLY_DIAGNOSTIC_PASS",
+    "remote_access": "SENTINELX_NO_CONNECTED_HOST",
+    "owner_visual": "NOT_RUN",
+    "off": "HOLD_REPAIRED_CANDIDATE_AWAITING_ACTUAL_OFF",
+    "synthetic": "NOT_RUN_BLOCKED_OFF_REVIEW",
+    "private": "NOT_RUN_BLOCKED_SYNTHETIC_REVIEW",
+    "main": "HOLD",
+    "expected_artifacts": [
+      "single SmartDish_G06_<run>.zip with manifest and same-run original archives+sidecars, QA if produced, console"
+    ],
+    "original": {
+      "source_sha": "46face8766d32bbdb25edde067cc7fded7b5a790",
+      "bootstrap_run": "20261201T000356Z-570",
+      "owner_run": "20261201T000400Z-678",
+      "bootstrap_sha256": "6195c314ba5c5170978cfe4020104bd22e81ed33de2a12efae295119708dacc1",
+      "actual_sha256": "70472cece4967de30e88382e8defb4492eee526e7b120e5fd1a9ef06bd0dcfb5",
+      "internal_files": [
+        6,
+        59
+      ],
+      "verified": true,
+      "first_observed_fault": "/map_server/change_state response timeout",
+      "missing": [
+        "map",
+        "amcl",
+        "tf"
+      ],
+      "startup_calls": 0,
+      "goals": 0,
+      "velocity_commands": 0,
+      "exit_code": 130,
+      "supervisor_signal": 2,
+      "supervisor_clean": false,
+      "remaining": 0,
+      "qa": "NOT_RUN",
+      "root_cause": "DDS_RESPONSE_FAILURE_MECHANISM_UNPROVEN"
+    },
+    "diagnostic": {
+      "pin": "5620b1bb1177122725b4d2e013ab2ccc2d1be77f",
+      "sha256": "ba67d72be9e710c86ce5c99bdecd863be4502dadd953c1412291ebd5aadceb9d",
+      "mode": "localization-probe",
+      "bundle": "$HOME/SmartDish_Diagnostics/SmartDish_G06_<run>.zip",
+      "ci_map_fixture": "PASS",
+      "ci_bundle": "PASS",
+      "owner_probe": "PASS_MAP_ONLY_WITH_ONE_RECOVERED_READ_ONLY_QUERY_TIMEOUT",
+      "functional_pin_unchanged": true
+    },
+    "owner_probe": {
+      "run_id": "20261201T002057Z-3075",
+      "source_sha": "46face8766d32bbdb25edde067cc7fded7b5a790",
+      "diagnostic_pin": "5620b1bb1177122725b4d2e013ab2ccc2d1be77f",
+      "zip_sha256": "a8be36ee673ed312ba3226975bc89994cc2cce08df786034b388a07cd781261f",
+      "crc_verified": true,
+      "internal_files_verified": 6,
+      "missing": [],
+      "scope": "MAP_ONLY_NOT_PRODUCT_ACCEPTANCE",
+      "original_archive_sha256": "70472cece4967de30e88382e8defb4492eee526e7b120e5fd1a9ef06bd0dcfb5",
+      "rmw": "rmw_fastrtps_cpp",
+      "domain": 215,
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "synthetic_clock": true,
+      "map": {
+        "width": 516,
+        "height": 466,
+        "resolution": 0.019999999552965164,
+        "received_s": 2.504916243000025
+      },
+      "map_active_observed_s": 3.318332334000047,
+      "manager_first_query_timeout_s": 7.3694976360000055,
+      "manager_active_observed_s": 7.372168348000059,
+      "manager_success_latency_s": 0.0026707120000537543,
+      "query_timeout_count": 1,
+      "elapsed_s": 7.547166739999966,
+      "child_exit": [
+        0,
+        0
+      ],
+      "exit_code": 0,
+      "root_cause": "UNPROVEN_READ_ONLY_QUERY_TIMEOUT_NOT_SAME_AS_LIFECYCLE_CHANGE_STATE_RESPONSE_ERROR",
+      "motion_authorization": "NONE"
+    },
+    "retry_red": {
+      "run_id": "20261201T002639Z-3147",
+      "source_sha": "46face8766d32bbdb25edde067cc7fded7b5a790",
+      "zip_sha256": "d73ed00d45c11a0ba066f7838bffc8378d467d33868f0cbfccdb6eddc5757872",
+      "bootstrap_sha256": "473a9aef90274875a881cfd2064d57bcd27f382e87ba8865af2e50d84e4391ea",
+      "actual_sha256": "b4954ea64dfe368740c1c61868c03de9aea41fbb5be59f63a2823646462b5598",
+      "zip_crc_verified": true,
+      "internal_files": [
+        6,
+        112
+      ],
+      "first_fault": "KeyError('SMARTDISH_E_C_SITE_PACKAGES')",
+      "startup": "STARTUP_ACK",
+      "startup_calls": 1,
+      "amcl_update_calls": 0,
+      "goals": 0,
+      "velocity_commands": 0,
+      "raw_received": 2351,
+      "raw_dropped": 0,
+      "shadow_rows": 42,
+      "shadow_dropped": 0,
+      "exit_code": 1,
+      "elapsed_s": 43.344141144000105,
+      "lifecycle_ack": 3,
+      "cleanup": "PASS",
+      "remaining": 0,
+      "qa": "NOT_RUN"
+    },
+    "repair_candidate": {
+      "functional_pin": "6841b481e7cbe2cc1afcc1cbada4e6d04c773c82",
+      "bootstrap_sha256": "110ce98d63e4a8d35f74b742a843b60e53c15cd76a6f0ae94061282cfd0b8c3e",
+      "scope": "OWNER_OFF_DISPATCH_AND_PROMPT_ONLY",
+      "ci_run": 46546907444,
+      "status": "FOCUSED_PASS_READY_FOR_OWNER_OFF",
+      "original_release_pin": "46face8766d32bbdb25edde067cc7fded7b5a790",
+      "wrapper_pin": "7d4281e72337bedf24b89b2dd4322d3a80fe9ea4",
+      "wrapper_sha256": "87ed99c8e7579db9225540f78e78f8bbea01b5bef26d7c9a74b7066e92bc36e1"
+    }
+  }
+}

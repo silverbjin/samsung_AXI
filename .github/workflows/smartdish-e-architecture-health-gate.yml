@@ -1,0 +1,29 @@
+name: SmartDish E ARCH online health candidate L0
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'scripts/smartdish_e_arch_health_gate.py'
+      - 'tests/test_smartdish_e_arch_health_gate.py'
+      - '.github/workflows/smartdish-e-architecture-health-gate.yml'
+permissions:
+  contents: read
+jobs:
+  health-l0:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Actual local IPC and sticky candidate checks
+        run: |
+          set -euo pipefail
+          mkdir -p health
+          git rev-parse HEAD > health/source_sha.txt
+          test "$(cat health/source_sha.txt)" = "$GITHUB_SHA"
+          python3 tests/test_smartdish_e_arch_health_gate.py -v 2>&1 | tee health/test.log
+          python3 tests/test_smartdish_e_arch_identity_channel.py -v 2>&1 | tee health/ipc_regression.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-health-gate-${{ github.run_id }}
+          path: health/

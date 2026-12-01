@@ -152,7 +152,12 @@ def shutdown_managers(node,proc,rclpy,manager_clients,detail):
             result[name]="POST_SHUTDOWN_STATE_UNPROVEN"
     return result
 
-def run(a, *, product_session=None,owner=None,ci_fixture=False):
+def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
+    if ai_off:
+        from smartdish_e_product_mode import off_ci,OFF_SCOPE,OFF_VERDICT,OWNER_OFF_SCOPE,OWNER_OFF_VERDICT
+        if owner is None:off_ci(os.environ,container=Path('/.dockerenv').is_file(),fixture=ci_fixture)
+        else:require(not ci_fixture and owner.get("off") is True,"E_OWNER_OFF_SCOPE")
+        require(product_session is not None,"E_OFF_PRODUCT_SESSION_REQUIRED")
     require(not (ci_fixture and owner is not None),"E_CI_SYNTHETIC_OWNER_CONFLICT")
     if owner is None:
         require(os.environ.get("CI")=="true" and os.environ.get("GITHUB_ACTIONS")=="true" and
@@ -161,6 +166,8 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False):
         from smartdish_e_product_owner_scope import require_owner,OWNER_VERDICT,OWNER_SCOPE,FIXTURE_VERDICT,FIXTURE_SESSION
         require(product_session is not None,"E_OWNER_PRODUCT_SESSION_REQUIRED")
         require_owner(owner["pin"],owner["run_id"])
+        from smartdish_e_product_owner_scope import off_mode
+        require(off_mode() is ai_off and owner.get("off",False) is ai_off and not (ai_off and owner.get("fixture")),"E_OWNER_MODE_MISMATCH")
         if owner.get("fixture"):OWNER_VERDICT,OWNER_SCOPE=FIXTURE_VERDICT,FIXTURE_SESSION
     if ci_fixture:
         from smartdish_e_product_owner_scope import require_ci_fixture,CI_FIXTURE_SESSION,CI_FIXTURE_VERDICT
@@ -168,6 +175,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False):
         require(product_session is not None,"E_CI_SYNTHETIC_PRODUCT_SESSION_REQUIRED")
     product_scope=CI_FIXTURE_SESSION if ci_fixture else "ACTUAL_E_SINGLE_WORLD_CI_C_PREDICTOR_DOUBLE" if owner is None else OWNER_SCOPE
     product_verdict=CI_FIXTURE_VERDICT if ci_fixture else "E_SINGLE_WORLD_CI_DOUBLE_L2_PASS" if owner is None else OWNER_VERDICT
+    if ai_off:product_scope,product_verdict=(OWNER_OFF_SCOPE,OWNER_OFF_VERDICT) if owner is not None else (OFF_SCOPE,OFF_VERDICT)
     if product_session is not None:require(a.motion and a.mode=="candidate" and a.mission=="product","E_PRODUCT_SCOPE")
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     evidence={"scope":"ACTUAL_NAV2_COMPUTE_PATH_ONLY_NO_MOTION","mode":a.mode,
@@ -297,12 +305,17 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False):
             # navigation manager only after the base/localization and graph are
             # observable; do not issue individual lifecycle transitions.
             from nav2_msgs.srv import ManageLifecycleNodes
-            from std_srvs.srv import Trigger
+            from std_srvs.srv import Trigger,Empty
+            from smartdish_e_product_startup_amcl import StartupAmclUpdate
             from smartdish_a04_launch_overlay import NAV_MANAGED_NODES
             from smartdish_e_product_manager_gate import explicit_navigation_start
             nav_manage,nav_active=manager_clients["lifecycle_manager_navigation"]
             deadline=time.monotonic()+200.
             required_services={"/"+n+"/"+verb for n in NAV_MANAGED_NODES for verb in ("change_state","get_state")}
+            amcl_state=node.create_client(GetState,"/amcl/get_state")
+            amcl_nomotion=node.create_client(Empty,"/request_nomotion_update")
+            amcl_update_receipt={}
+            amcl_update=StartupAmclUpdate(amcl_update_receipt)
             def base_flags():
                 return dict(clock=len(clock)>=3,scan=state["scan"]>=3,odom=state["odom"]>=3,
                     amcl=state["amcl"] is not None,map=state["map"] is not None,
@@ -314,10 +327,16 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False):
                 flags=base_flags()
                 flags.update({n:n in service_names for n in sorted(required_services)})
                 flags.update(nav_manage=nav_manage.service_is_ready(),nav_active=nav_active.service_is_ready())
+                now=time.monotonic()
+                amcl_update.tick(flags,now,deadline,
+                    fresh=now-state["times"].get("scan",0)<=.8 and now-state["times"].get("odom",0)<=.3 and not evidence["motion_authorized"] and state["cmd_nonzero"]==0 and phys.stop.verified(now),
+                    probe_ready=amcl_state.service_is_ready(),update_ready=amcl_nomotion.service_is_ready(),
+                    probe=lambda:amcl_state.call_async(GetState.Request()),update=lambda:amcl_nomotion.call_async(Empty.Request()))
                 return flags
             control={"policy":"E_EXPLICIT_NAV_STARTUP_ONCE","managed_nodes":list(NAV_MANAGED_NODES),
                      "source_sha":evidence["source_sha"],"run_id":evidence["run_id"]}
             evidence["navigation_startup_control"]=control
+            control["amcl_nomotion_update"]=amcl_update_receipt
             def inactive_probe(seconds):
                 return manager_response(node,proc,rclpy,nav_active,Trigger.Request(),seconds,spin=spin)
             def startup_once(seconds):

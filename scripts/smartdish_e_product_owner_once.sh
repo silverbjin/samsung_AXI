@@ -2,14 +2,20 @@
 # Exact-SHA WSL2 Owner product candidate. No CI spoofing, no automatic staff approval, no torch install.
 set -Eeuo pipefail
 MODE="${1:---run}"
-[[ $# -le 1 && "$MODE" =~ ^--(preflight|run|integration-test)$ ]] || { echo E_OWNER_BAD_MODE; exit 2; }
+[[ $# -le 1 && "$MODE" =~ ^--(preflight|run|integration-test|off-test)$ ]] || { echo E_OWNER_BAD_MODE; exit 2; }
 PIN="${SMARTDISH_E_SOURCE_SHA:-}"
 L2_PIN=28dd5150b96ae842bebab1cd2ee1a3ce78cc4a33
 UP_PIN=45633014a14e8f438495b532a723e4ad45cbbd31
 CHECKPOINT="${SMARTDISH_C_V1_CHECKPOINT:-}"
 [[ "$PIN" =~ ^[0-9a-f]{40}$ ]] || { echo E_OWNER_PIN_REQUIRED; exit 2; }
+[[ "${SMARTDISH_E_OWNER_RELEASE_SHA:-}" == "$PIN" ]] || { echo E_OWNER_EXPLICIT_RELEASE_PIN_REQUIRED;exit 2; }
 export SMARTDISH_E_MODEL_MODE=private
-if [[ "$MODE" == --integration-test ]]; then
+if [[ "$MODE" == --off-test ]]; then
+  [[ "${SMARTDISH_E_OWNER_RELEASE_SHA:-}" == "$PIN" ]] || { echo E_OWNER_OFF_EXPLICIT_RELEASE_PIN_REQUIRED;exit 2; }
+  export SMARTDISH_E_MODEL_MODE=off
+  CHECKPOINT=""
+  unset SMARTDISH_C_V1_CHECKPOINT SMARTDISH_E_C_SITE_PACKAGES SMARTDISH_E_FIXTURE_SHA
+elif [[ "$MODE" == --integration-test ]]; then
   export SMARTDISH_E_MODEL_MODE=fixture
 else
   [[ "$CHECKPOINT" = /* && -f "$CHECKPOINT" && ! -L "$CHECKPOINT" ]] || { echo E_OWNER_PRIVATE_CHECKPOINT_REQUIRED;exit 2; }
@@ -20,7 +26,7 @@ grep -qi microsoft /proc/sys/kernel/osrelease || { echo E_OWNER_WSL_KERNEL_REQUI
 [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]] || { echo E_OWNER_UBUNTU_2404_REQUIRED; exit 2; }
 WORK="$HOME/samsung_AXI_e_product_recovery/$PIN"
 case "$(realpath -m "$WORK")" in /mnt/*) echo E_OWNER_EXT4_REQUIRED;exit 2;; esac
-if [[ "$MODE" != --integration-test ]]; then
+if [[ "$MODE" != --integration-test && "$MODE" != --off-test ]]; then
   case "$(realpath "$CHECKPOINT")" in "$(realpath -m "$WORK")"/*) echo E_OWNER_MODEL_MUST_STAY_OUTSIDE_REPO;exit 2;; esac
 fi
 REPO=https://github.com/silverbjin/samsung_AXI.git
@@ -30,14 +36,15 @@ if [[ ! -e "$WORK" ]]; then
   mkdir -p "$WORK"
   git -C "$WORK" init -q
   git -C "$WORK" remote add origin "$REPO"
-  git -C "$WORK" fetch -q --depth 64 origin "$PIN"
+  git -C "$WORK" fetch -q --no-tags origin "$PIN"
   git -C "$WORK" checkout -q --detach FETCH_HEAD
 fi
 [[ -d "$WORK/.git" && "$(git -C "$WORK" remote get-url origin)" == "$REPO" ]] || { echo E_OWNER_REPO_ORIGIN;exit 2; }
 [[ "$(git -C "$WORK" rev-parse HEAD)" == "$PIN" && -z "$(git -C "$WORK" status --porcelain --untracked-files=no)" ]] || { echo E_OWNER_PIN_DRIFT_NO_RESET;exit 2; }
-git -C "$WORK" merge-base --is-ancestor "$L2_PIN" "$PIN" || { echo E_OWNER_L2_PIN_NOT_ANCESTOR;exit 2; }
 cd "$WORK"
 cmp -s "$RUNNER" scripts/smartdish_e_product_owner_once.sh || { echo E_OWNER_RUNNER_BYTES_MISMATCH;exit 2; }
+source scripts/smartdish_e_owner_pin_history.sh
+smartdish_owner_history "$WORK" "$PIN" "$L2_PIN"
 echo "E_OWNER_SOURCE_SHA=$PIN"
 echo "E_OWNER_CI_L2_BASELINE=$L2_PIN"
 RUN="$(date -u +%Y%m%dT%H%M%SZ)-$$"
@@ -51,7 +58,7 @@ mkdir -p "$(dirname "$EVD")";mkdir "$EVD";mkdir "$ROOT"
 printf '%s\n' "$PIN" > "$ROOT/source_sha.txt"
 printf '%s\n' "$UP_PIN" > "$ROOT/upstream_sha.txt"
 export SMARTDISH_E_SOURCE_SHA="$PIN" SMARTDISH_E_OWNER_PRODUCT_RUN="$RUN"
-export ROS_DOMAIN_ID="$((80+$$%100))" GZ_PARTITION="smartdish_a04_owner_$RUN"
+export ROS_DOMAIN_ID="$((80+$$%100))" GZ_PARTITION="smartdish_a04_owner_$RUN" ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 export RESTAURANT_ROOT="$WORK" TURTLEBOT3_MODEL=waffle_pi PYTHONNOUSERSITE=1
 unset PYTHONOPTIMIZE
 STARTED=0
@@ -71,12 +78,17 @@ finish() {
   echo "E_OWNER_EVIDENCE=$EVD/a04-live.tar.gz"
   cat "$EVD/a04-live.tar.gz.sha256"
   if [[ "$MODE" != --preflight && "$rc" == 0 ]]; then
-    QA_MODE=--owner
-    [[ "$MODE" != --integration-test ]] || QA_MODE=--fixture
-    /usr/bin/python3 scripts/smartdish_e_product_qa_adapter.py "$QA_MODE" --tar "$EVD/a04-live.tar.gz" \
+    /usr/bin/python3 scripts/smartdish_e_arch_owner_review.py --mode "$SMARTDISH_E_MODEL_MODE" --tar "$EVD/a04-live.tar.gz" \
       --sidecar "$EVD/a04-live.tar.gz.sha256" --repo "$WORK" --out "$EVD/qa" --source-sha "$PIN" --run-id "$RUN" 2>&1 | tee "$EVD/qa_console.log"
-    if [[ $? != 0 ]]; then echo E_OWNER_PHYSICAL_QA_HOLD; exit 3; fi
-    if [[ "$MODE" == --integration-test ]]; then echo E_WSL2_SYNTHETIC_INTEGRATION_CANDIDATE_REVIEW_REQUIRED; else echo E_OWNER_WSL2_PRODUCT_L3_CANDIDATE_REVIEW_REQUIRED; fi
+    qrc=${PIPESTATUS[0]}
+    mkdir -p "$EVD/qa"
+    cp "$EVD/qa_console.log" "$EVD/qa/qa_console.log" || { echo E_OWNER_QA_LOG_COPY_FAILED;exit 3; }
+    if ! (cd "$EVD/qa" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS) ||
+       ! tar -C "$EVD" -czf "$EVD/qa.tar.gz.tmp" qa || ! mv "$EVD/qa.tar.gz.tmp" "$EVD/qa.tar.gz" ||
+       ! sha256sum "$EVD/qa.tar.gz" > "$EVD/qa.tar.gz.sha256"; then echo E_OWNER_QA_ARCHIVE_FAILED;exit 3;fi
+    echo "E_OWNER_QA_ARCHIVE=$EVD/qa.tar.gz"
+    if [[ "$qrc" != 0 ]]; then echo E_OWNER_INDEPENDENT_QA_HOLD; exit 3; fi
+    if [[ "$MODE" == --off-test ]]; then echo E_OWNER_WSL2_AI_OFF_CANDIDATE_REVIEW_REQUIRED; elif [[ "$MODE" == --integration-test ]]; then echo E_WSL2_SYNTHETIC_INTEGRATION_CANDIDATE_REVIEW_REQUIRED; else echo E_OWNER_WSL2_PRODUCT_L3_CANDIDATE_REVIEW_REQUIRED; fi
     echo "E_OWNER_QA=$EVD/qa/e_independent_qa.json"
   fi
   exit "$rc"
@@ -84,7 +96,7 @@ finish() {
 trap finish EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-if [[ "$MODE" == --integration-test ]]; then
+if [[ "$MODE" != --preflight ]]; then
   glxinfo -B > "$ROOT/renderer.log" 2>&1 || { echo E_OWNER_RENDERER_UNAVAILABLE;exit 2; }
   grep -Eq 'Accelerated:[[:space:]]+yes' "$ROOT/renderer.log" || { echo E_OWNER_GPU_ACCELERATION_UNPROVEN;exit 2; }
   if grep -Eiq 'OpenGL renderer string:.*(llvmpipe|softpipe|swrast|software rasterizer)' "$ROOT/renderer.log"; then echo E_OWNER_SOFTWARE_RENDERER_BLOCKED;exit 2; fi
@@ -105,6 +117,9 @@ for cmd in colcon cmake g++ make flock ros2; do command -v "$cmd" >/dev/null || 
 for pkg in ros_gz_sim ros_gz_bridge nav2_bringup nav2_msgs robot_state_publisher; do
   ros2 pkg prefix "$pkg" >/dev/null || { echo "E_OWNER_ROS_PACKAGE_MISSING=$pkg";exit 2; }
 done
+if [[ "$MODE" == --off-test ]]; then
+  echo E_OWNER_OFF_SKIP_C_RUNTIME_AND_MODEL
+else
 C_VENV="$HOME/.venvs/smartdish-c-v1-py312-cpu"
 [[ -x "$C_VENV/bin/python" ]] || { echo E_OWNER_EXISTING_C_VENV_REQUIRED;exit 2; }
 exec 8>"$HOME/.venvs/.smartdish-c-v1.install.lock"
@@ -117,6 +132,7 @@ if [[ "$MODE" == --integration-test ]]; then
   export SMARTDISH_E_FIXTURE_SHA="$(sha256sum "$CHECKPOINT" | cut -d' ' -f1)"
 else
   /usr/bin/python3 scripts/smartdish_e_owner_model_preflight.py --checkpoint "$CHECKPOINT" --report "$ROOT/model_preflight.json"
+fi
 fi
 UP="$WORK/src/upstream/turtlebot3_simulations"
 if [[ ! -e "$UP" ]]; then
@@ -144,21 +160,34 @@ set -u
 ROBOT="$(ros2 pkg prefix turtlebot3_gazebo)/share/turtlebot3_gazebo/models/turtlebot3_waffle_pi/model.sdf"
 PARAMS="$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml"
 [[ -f "$ROBOT" && -f "$PARAMS" && -f "$PLUGIN" ]] || { echo E_OWNER_RUNTIME_FILES_MISSING;exit 2; }
+LC_ALL=C dpkg-query -W -f='${Package}\t${Version}\n' | LC_ALL=C sort > "$ROOT/owner_packages.tsv"
+cp "$ROBOT" "$ROOT/owner_robot_source.sdf"
+cp "$PARAMS" "$ROOT/owner_nav2_source.yaml"
+/usr/bin/python3 scripts/smartdish_e_arch_owner_manifest.py --root "$ROOT" --repo "$WORK" --source-sha "$PIN" --run-id "$RUN" --mode "$SMARTDISH_E_MODEL_MODE" --observer "$PLUGIN"
 echo E_OWNER_PRODUCT_PREFLIGHT_PASS_NO_GOAL
 if [[ "$MODE" == --preflight ]]; then exit 0; fi
-echo '실제 WSL2 Gazebo 단일 세션을 시작합니다. UI에서 임계값 적용, T03 수거 시작, 신규 RGB 확인 및 직원 승인을 직접 수행하십시오.'
 CONSENT=YES-E-PRODUCT-GO
+MODEL_ARGS=(--checkpoint "$CHECKPOINT")
+if [[ "$MODE" == --off-test ]]; then
+  CONSENT=YES-E-OFF-TEST-GO
+  MODEL_ARGS=(--ai-off)
+  echo 'Owner AI OFF 실제 통합 검수: T03 수거 시작을 수동으로 수행하십시오. C 모델과 AI 승인은 사용하지 않습니다.'
+else
+  echo '실제 WSL2 Gazebo 단일 세션을 시작합니다. UI에서 임계값 적용, T03 수거 시작, 신규 RGB 확인 및 직원 승인을 직접 수행하십시오.'
+fi
 if [[ "$MODE" == --integration-test ]]; then
   CONSENT=YES-E-INTEGRATION-TEST-GO
   echo '합성 모델 통합 검수 전용: 실제 AI 품질/Owner L3 인수 불가.'
 fi
-read -r -p "$CONSENT 입력: " consent </dev/tty
+printf '\n실행 승인 대기: %s 를 입력하고 Enter를 누르십시오.\n' "$CONSENT"
+read -r consent </dev/tty
 [[ "$consent" == "$CONSENT" ]] || { echo E_OWNER_CONSENT_DENIED;exit 2; }
 export SMARTDISH_E_OWNER_CONSENT="$consent"
+export SMARTDISH_E_ARCH_OWNER_OBSERVATION=1 SMARTDISH_E_ARCH_LIVE_SHADOW=1 SMARTDISH_E_ARCH_SAFETY_SHADOW=1 SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW=1
 STARTED=1
 /usr/bin/python3 -u scripts/smartdish_e_product_supervisor.py --owner \
   --phase "$ROOT/session/startup_phase.json" --report "$ROOT/supervisor.json" -- \
-  /usr/bin/python3 -u scripts/smartdish_e_product_owner.py --pin "$PIN" --run-id "$RUN" --checkpoint "$CHECKPOINT" \
+  /usr/bin/python3 -u scripts/smartdish_e_product_owner.py --pin "$PIN" --run-id "$RUN" "${MODEL_ARGS[@]}" \
   --out "$ROOT/session" --observer-plugin "$PLUGIN" --robot-source "$ROBOT" \
   --bridge-source src/restaurant_bringup/config/bridge.yaml --world-source src/restaurant_world/worlds/restaurant.sdf \
   --map maps/restaurant_map.yaml --poses src/smartdish_robot/config/table_poses.yaml --params "$PARAMS" 2>&1 | tee "$ROOT/console.log"

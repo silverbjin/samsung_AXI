@@ -1,0 +1,214 @@
+name: SmartDish isolated CI repair agent
+on:
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
+      failed_stage:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+  copilot-requests: write
+jobs:
+  admission:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      admitted: ${{ steps.check.outputs.admitted }}
+    steps:
+      - name: Trusted feature branch and credential readiness
+        id: check
+        env:
+          MODE: ${{ inputs.mode }}
+          STAGE: ${{ inputs.failed_stage }}
+          PROVIDER: copilot_free
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          test "$GITHUB_REPOSITORY" = silverbjin/samsung_AXI
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-e-architecture-refactor
+          test "$GITHUB_EVENT_NAME" = push
+          case "$MODE:$STAGE" in
+            probe:PROBE|actual:APT_POLICY|actual:G03|actual:G04) ;;
+            *) exit 2;;
+          esac
+          status=READY
+          test "$PROVIDER" = copilot_free
+          # Owner confirmed free plan and paid overage disabled. No paid fallback.
+          if [[ "$MODE" == actual && "$GITHUB_RUN_ATTEMPT" != 1 ]]; then status=HOLD_DUPLICATE_ATTEMPT; fi
+          admitted=false
+          if [[ "$status" == READY ]]; then admitted=true; fi
+          printf 'admitted=%s\n' "$admitted" >> "$GITHUB_OUTPUT"
+          printf '{"status":"%s","source_sha":"%s","run_id":"%s","mode":"%s","stage":"%s"}\n' "$status" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$MODE" "$STAGE" > receipt/admission.json
+          cat receipt/admission.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-agent-admission-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/
+  agent:
+    needs: admission
+    if: ${{ needs.admission.outputs.admitted == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+      copilot-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Acquire exact completed job logs, no write token
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+          STAGE: ${{ inputs.failed_stage }}
+        run: |
+          set -euo pipefail
+          mkdir -p .ci-agent
+          python - <<'PY'
+          import json,os,subprocess,sys,re
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          from smartdish_ci_agent_patch import ACTUAL,PROBE
+          mode=os.environ["MODE"];stage=os.environ["STAGE"]
+          data=dict(mode=mode,stage=stage,source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],allowed_paths=sorted(PROBE if mode=="probe" else ACTUAL))
+          if mode=="probe":
+              data["first_fault"]="fixture expects add(2,3)==5, currently returns -1"
+          else:
+              names={"APT_POLICY":["apt-policy"],"G03":["actual-off","independent-qa"],"G04":["actual-on","independent-on-qa"]}[stage]
+              base="repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions"
+              api=lambda path:subprocess.check_output(["gh","api",path],timeout=45)
+              jobs=json.loads(api(base+"/runs/"+data["run_id"]+"/attempts/"+data["attempt"]+"/jobs?per_page=100"))["jobs"]
+              red=[j for j in jobs if j["name"] in names and j["conclusion"]=="failure"]
+              if not red:raise SystemExit("AGENT_NO_TERMINAL_FAILED_JOB")
+              data["failed_jobs"]=[]
+              for j in red:
+                  raw=api(base+"/jobs/"+str(j["id"])+"/logs")
+                  # Keep the first and last bounded portions, strip ANSI/control bytes.
+                  raw=raw[:150000]+b"\n[TRUNCATED IF LONG]\n"+raw[-150000:] if len(raw)>300000 else raw
+                  log=raw.decode("utf-8",errors="replace")
+                  log=re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]","",log)
+                  log=re.sub(r"(?:sk-(?:proj-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})","[REDACTED]",log)
+                  log="".join(c for c in log if c in "\n\t" or ord(c)>=32)
+                  path=".ci-agent/job-"+str(j["id"])+".log"
+                  Path(path).write_text(log)
+                  data["failed_jobs"].append(dict(id=j["id"],name=j["name"],log=path))
+          Path(".ci-agent/context.json").write_text(json.dumps(data,indent=2)+"\n")
+          PY
+      - name: Acquire original G03 archive
+        if: ${{ inputs.mode == 'actual' && inputs.failed_stage == 'G03' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g03-off-${{ github.run_id }}
+          path: .ci-agent/original
+      - name: Acquire original G04 archive
+        if: ${{ inputs.mode == 'actual' && inputs.failed_stage == 'G04' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g04-on-${{ github.run_id }}
+          path: .ci-agent/original
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install CLI and verify supported flags before inference
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/copilot"
+          version="$(npm view @github/copilot version)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          npm install -g "@github/copilot@$version"
+          copilot --version | tee "$RUNNER_TEMP/copilot/version.txt"
+          copilot --help > "$RUNNER_TEMP/copilot/help.txt"
+          for f in --max-ai-credits --available-tools --allow-tool --no-ask-user --no-custom-instructions --disable-builtin-mcps; do
+            grep -Fq -- "$f" "$RUNNER_TEMP/copilot/help.txt"
+          done
+      - name: Free Copilot token authentication and read-only patch proposal (one invocation)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          # Do not inherit another AI provider or long-lived credentials.
+          unset GH_TOKEN COPILOT_GITHUB_TOKEN OPENAI_API_KEY ANTHROPIC_API_KEY COPILOT_PROVIDER_API_KEY COPILOT_PROVIDER_BASE_URL
+          out="$RUNNER_TEMP/copilot"
+          prompt="$(cat .github/ci-agent/repair-prompt.md)"
+          prompt="$prompt
+          Output only one JSON object conforming to this schema (no prose or fences):
+          $(cat .github/ci-agent/response.schema.json)
+          Context:
+          $(cat .ci-agent/context.json)"
+          if [[ "$MODE" == probe ]]; then
+            prompt="$prompt
+          Exact fixture contents at tests/fixtures/smartdish_ci_agent_probe.py:
+          $(cat tests/fixtures/smartdish_ci_agent_probe.py)"
+          fi
+          # 30 is the documented minimum SOFT credit limit, not a hard billing
+          # cap. The owner's account-level zero paid overage is required.
+          set +e
+          timeout 240 copilot -p "$prompt" -s --no-ask-user --no-custom-instructions --disable-builtin-mcps --available-tools=view,grep,glob --allow-tool=read --max-ai-credits=30 > "$out/response.raw" 2> "$out/cli.stderr"
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$out/exit.txt"
+          if [[ "$rc" != 0 ]]; then
+            echo COPILOT_FREE_CALL_HOLD
+            exit "$rc"
+          fi
+          python - "$out" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);raw=(p/"response.raw").read_bytes()
+          assert len(raw)<=60000,"COPILOT_RESPONSE_SIZE"
+          data=json.loads(raw)
+          assert type(data) is dict,"COPILOT_RESPONSE_JSON"
+          (p/"response.json").write_text(json.dumps(data,ensure_ascii=False)+"\n")
+          print("COPILOT_FREE_TOKEN_AND_JSON_RESPONSE_PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-agent-copilot-response-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/copilot/
+          if-no-files-found: warn
+  validate:
+    needs: agent
+    if: ${{ needs.agent.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      status: ${{ steps.patch.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-agent-copilot-response-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/copilot-response
+      - name: Apply proposed patch to fresh checkout and run trusted static gate
+        id: patch
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          python scripts/smartdish_ci_agent_patch.py --root . --response "$RUNNER_TEMP/copilot-response/response.json" --out "$RUNNER_TEMP/repair" --mode "$MODE" --source-sha "$GITHUB_SHA"
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          data=json.loads((Path(os.environ["RUNNER_TEMP"])/"repair/result.json").read_text())
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("status="+data["status"]+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-agent-patch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/repair/

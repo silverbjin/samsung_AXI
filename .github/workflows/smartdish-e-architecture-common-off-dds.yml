@@ -1,0 +1,41 @@
+name: SmartDish E ARCH G02-07 common OFF DDS fixture
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - '.github/workflows/smartdish-e-architecture-common-off-dds.yml'
+      - 'tests/smartdish_e_product_off_dds.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  off-dds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      ROS_DOMAIN_ID: '198'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      GZ_PARTITION: smartdish_a04_e_fixture_${{ github.run_id }}
+      SMARTDISH_E_CI_PRODUCT_OFF: '1'
+      SMARTDISH_E_ARCH_LIVE_SHADOW: '1'
+      SMARTDISH_CI_APT_MIRROR_ORDER: us_first
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build only existing D package and run actual DDS Tk fixture
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p evidence
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          SMARTDISH_CI_APT_LOG_DIR=evidence/apt bash scripts/smartdish_e_ci_apt.sh python3-colcon-common-extensions python3-tk python3-yaml python3-pil xvfb xauth
+          source /opt/ros/jazzy/setup.bash
+          colcon build --packages-select smartdish_service 2>&1 | tee evidence/build.log
+          source install/setup.bash
+          xvfb-run -a python3 -u tests/smartdish_e_product_off_dds.py evidence/off 2>&1 | tee evidence/test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-off-dds-${{ github.run_id }}
+          path: evidence/

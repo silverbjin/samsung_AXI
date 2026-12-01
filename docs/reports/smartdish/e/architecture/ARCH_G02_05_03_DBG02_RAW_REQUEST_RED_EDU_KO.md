@@ -1,0 +1,20 @@
+# ARCH-G02-05-03 DBG02 — nominal B + safety GREEN / raw request RED
+## WHAT / WHY / AS-IS
+Source cd51505bbc3350aaf7f57300e902e783f80f2b9f, actual run 46378040439, job 141710159195 PASS; independent job 141715302592 FAIL overall. Actual B physical QA and nominal shadow identity/heartbeat comparison PASS. Raw observation integrity failed ARCH_LIVE_REQUIRED_TOPICS:['/collection/request']. Original ZIP 15357069918 SHA a0d58f5fad49c95cb593a222425c1ef1b1ac6ff0f29a7e813b331fe75d7b47e8; TAR 04e50d7c43cd5c09b38fa47d8ac165891ade70bcc0f64cc479c60b85b5eec7a7 exact 140 hashes. QA ZIP 15358390982 SHA bf665bda4ab880cf26bae784b483c5ab038b4fb71aebb4ec22900278ee413071. Preserve overall RED, no waiver.
+## Actual partial successes
+3 actual SUCCEEDED UUIDs 2f1d6d7944424cfc8a2263ad36505ed6 / be7fd431715c4584841ff451ea64f2bc / 59620e5c83ec46fcad5632e8ca5ac217. Actual Odom displacement 5.284649/6.520937/2.280723m, AMCL .023283/.012651/.257304m, stop dwell 1.307072/1.326796/1.331428s, B strict PASS, actual synthetic C/GUI/transfer and clean shutdown. Independent active shadow 1737/3375/2593 samples, exact current 1602/3082/2374, recent original pending 135/293/219, no candidate faults. Max Odom age .163144/.187859/.179290s, Scan .396265/.530720/.425830s, original pair age .243914/.286798/.254186s and lag max50ms. Heartbeat 3854, max receipt age .112414s, max receipt gap .186072s. 9 identity events, 1135 CM requests/1134 responses. Raw writer 503701/503701, derived 8666/8666, local drop0. Resource 443 samples, cgroup cpu.max 'max 100000', observed nr_throttled delta0; recorder approx .48 core average, safety process .42-.51 core, parent .55-.59 core, observed Gazebo ruby process .90-1.00 core in active windows. No previous RED telemetry so no causal claim. Local original CDR joins: all active Scan/Odom/Pose exact, 1 TO_HOME clock sample missing in independent recorder, no value mismatch. Safety equivalence remains incomplete (pre-accept, actual negative physics, new guard cancel/stop, authority switch).
+## PROBLEM / EVIDENCE / ROOT CAUSE
+Actual UI request_transport_before_click at 321.138332095 and request_transport_at_publish at 321.144267934 each ready=true matched=2, only /smartdish_mission_manager and /smartdish_navigation_adapter. Raw recorder absent from DDS subscription graph at publish. Actual UI request 673591be2b09496e881c1e3a33d5d965 at 321.147815006, A collection_dds receives matching body, D mission completes. Recorder manifest and ready file contain /collection/request, but no raw request. Existing gate requires D only plus all *currently visible* matched endpoints; accepts D+A before recorder discovery. This establishes gate hole, not exact discovery latency cause. Volatile request is not guaranteed to replay on later subscription. No retransmission or fabricated request.
+## TO-BE / HOW
+```mermaid
+flowchart LR
+ U[CI Tk UI] --> G{D + A + Raw recorder exact matched endpoints?}
+ G -->|no| W[Do not click yet]
+ G -->|yes| P[Publish single original request]
+ P --> D[D FSM]
+ P --> A[A observer]
+ P --> R[Raw CDR recorder]
+```
+Require explicit named D/A/recorder endpoint once each in CI shadow mode, reliable/volatile String and exact matched count. Non-shadow gate unchanged, no Owner UI or existing control/timeout/physical/QA change. Pure L0 checks missing, duplicate, incompatible, wrong namespace and count. Actual DDS fixture reproduces D+A-only accepted previous gate and raw miss, waits for actual raw subscriber and demonstrates exactly one original payload after all-required discovery. No replay of early message, no authority switch. CI pending. 
+## LIMITATION / LESSON
+DDS graph readiness is necessary but not receipt proof; original strict per-session raw request still required. If focused green, one new actual run based on concrete named-endpoint correction. No G03 or user acceptance yet.

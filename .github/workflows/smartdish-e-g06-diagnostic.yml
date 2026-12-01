@@ -1,0 +1,53 @@
+name: SmartDish G06 single diagnostic bundle focused
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'docs/reports/smartdish/e/architecture/ARCH_G06_MAP_ONLY_FIXTURE_REQUEST.json'
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m py_compile scripts/smartdish_e_g06_diagnostic.py
+          python3 tests/test_smartdish_e_g06_diagnostic.py -v
+
+  actual-localization-fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      ROS_DOMAIN_ID: '218'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      SMARTDISH_CI_APT_MIRROR_ORDER: us_first
+      SMARTDISH_CI_APT_LOG_DIR: proof/apt
+    steps:
+      - uses: actions/checkout@v4
+      - name: Actual installed map server and lifecycle manager (not Owner)
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p proof
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          bash scripts/smartdish_e_ci_apt.sh ros-jazzy-nav2-map-server ros-jazzy-nav2-lifecycle-manager
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("proof")
+          (p/"localization.pgm").write_bytes(b"P5\n516 466\n255\n"+bytes([254])*(516*466))
+          (p/"localization.yaml").write_text("image: localization.pgm\nmode: trinary\nresolution: 0.02\norigin: [-2.56,-2.46,0]\nnegate: 0\noccupied_thresh: 0.65\nfree_thresh: 0.196\n")
+          PY
+          python3 scripts/smartdish_e_g06_diagnostic.py internal-probe --out "$PWD/proof"
+          cat proof/probe_result.json
+          sha256sum scripts/smartdish_e_g06_diagnostic.py > proof/script.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g06-localization-fixture-${{ github.run_id }}
+          path: proof/

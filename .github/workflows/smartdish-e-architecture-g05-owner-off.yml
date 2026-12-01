@@ -1,0 +1,88 @@
+name: SmartDish G05 Owner OFF admission and historical mode QA replay
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'docs/reports/smartdish/e/architecture/ARCH_G05_OWNER_OFF_REQUEST.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  owner-l0:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Owner admission and existing private/fixture/mode regression
+        run: |
+          set -euo pipefail
+          mkdir -p proof
+          python -m pip install pytest
+          bash -n scripts/smartdish_e_product_owner_bootstrap.sh
+          bash -n scripts/smartdish_e_product_owner_once.sh
+          python -m py_compile scripts/smartdish_e_product_owner_scope.py scripts/smartdish_e_product_mode.py scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_session.py scripts/smartdish_e_product_owner.py scripts/smartdish_e_product_owner_ui.py scripts/smartdish_e_product_owner_off_ui.py scripts/smartdish_e_product_qa_adapter.py
+          python tests/test_smartdish_e_product_owner_off.py -v 2>&1 | tee proof/owner-off.log
+          python -m pytest -q tests/test_smartdish_e_product_owner_scope.py tests/test_smartdish_e_product_owner_bootstrap.py tests/test_smartdish_e_product_mode.py 2>&1 | tee proof/existing-owner-mode.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g05-owner-off-l0-${{ github.run_id }}
+          path: proof/
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g03-off-46430062898
+          run-id: '46430062898'
+          github-token: ${{ github.token }}
+          path: off
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g03-off-qa-46430062898
+          run-id: '46430062898'
+          github-token: ${{ github.token }}
+          path: old-off
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g04-on-46450821263
+          run-id: '46450821263'
+          github-token: ${{ github.token }}
+          path: on
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g04-on-qa-46450821263
+          run-id: '46450821263'
+          github-token: ${{ github.token }}
+          path: old-on
+      - name: Existing strict physical QA both modes (no physics rerun)
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==1.26.4 scipy==1.12.0 pillow==10.2.0 pyyaml==6.0.2 pandas==2.2.3 matplotlib==3.9.2
+          python scripts/smartdish_e_product_qa_adapter.py --ai-off --tar off/a04-live.tar.gz --sidecar off/a04-live.tar.gz.sha256 --repo . --out proof/off --source-sha 447e5995046f7d9c8de25cee938aadd58861f7aa --run-id 46430062898
+          python scripts/smartdish_e_product_qa_adapter.py --ci-fixture --tar on/a04-live.tar.gz --sidecar on/a04-live.tar.gz.sha256 --repo . --out proof/on --source-sha 57fecd5a055db4c3e8cc410ecea3c49be6a41abd --run-id 46450821263
+          python - <<'PY'
+          import hashlib,json,math
+          from pathlib import Path
+          def compare(a,b):
+              if type(a) is float and type(b) is float:return math.isclose(a,b,rel_tol=1e-10,abs_tol=1e-12)
+              if type(a) is not type(b):return False
+              if isinstance(a,dict):return a.keys()==b.keys() and all(compare(a[k],b[k]) for k in a)
+              if isinstance(a,list):return len(a)==len(b) and all(compare(x,y) for x,y in zip(a,b))
+              return a==b
+          for mode,sha in (("off","207b9be00b2db14a9d351be478de3dc6f127dce74530186fc241199c992d8d74"),("on","46ab7d294bc0efb492af64a7fd7873e0000f41a813de21763c347eabe2d8f8d5")):
+              a=Path("old-"+mode+"/e_independent_qa.json").read_bytes()
+              assert hashlib.sha256(a).hexdigest()==sha
+              assert compare(json.loads(a),json.loads(Path("proof/"+mode+"/e_independent_qa.json").read_text())),mode
+          print("G05_HISTORICAL_OFF_ON_STRICT_QA_REPLAY_MATCH")
+          PY
+          # Local Owner scope must never accept the original CI OFF archive.
+          if python scripts/smartdish_e_product_qa_adapter.py --owner-off --tar off/a04-live.tar.gz --sidecar off/a04-live.tar.gz.sha256 --repo . --out proof/reject --source-sha 447e5995046f7d9c8de25cee938aadd58861f7aa --run-id 46430062898 > proof/reject.log 2>&1; then exit 1; fi
+          grep -Fq E_OFF_VERDICT_SCOPE proof/reject.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g05-owner-off-replay-${{ github.run_id }}
+          path: proof/

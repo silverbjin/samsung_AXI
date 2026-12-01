@@ -1,0 +1,2 @@
+# G02-05-05 — 요청 단위 pre-accept 후보 계약
+기존 실제 원본 pre-accept 공백 및 G02-05-04 Gazebo additive GREEN 유지. UUID가 없는 source/run/request/leg 및 적재 ID로 준비; 실제 unbound snapshot의 기존 안전 판정 및 정확 TF 증거를 재계산. 원래 Odom/Scan/Pose/CM 수신 시각과 기존 한계로 가장 빠른 유효 기한을 계산하며 heartbeat로 연장하지 않음. Goal 발송 후보 및 실제 UUID 수락 전이, 늦은 수락 시 결함 유지 및 실제 UUID 보존. 모션 권한 NONE, 기존 A/CM/Witness 변경 없음. 현재 순수 L0 계약 구현이며 실제 DDS prepare/receipt 및 실제 late-cancel 연결은 미완료. CI 실행 결과 확인 후 기록.

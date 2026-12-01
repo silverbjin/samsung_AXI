@@ -1,0 +1,45 @@
+name: SmartDish E ARCH sticky fault heartbeat delivery
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'scripts/smartdish_e_arch_fault_latch.py'
+      - 'scripts/smartdish_e_arch_fault_delivery_replay.py'
+      - 'tests/test_smartdish_e_arch_fault_latch.py'
+      - '.github/workflows/smartdish-e-architecture-fault-delivery.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fault-delivery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Focused real IPC and reviewer regression
+        run: |
+          set -euo pipefail
+          mkdir -p delivery
+          git rev-parse HEAD > delivery/source_sha.txt
+          test "$(cat delivery/source_sha.txt)" = "$GITHUB_SHA"
+          python -m pip install numpy==1.26.4 scipy==1.12.0 pillow==10.2.0 pyyaml==6.0.2 pandas==2.2.3 matplotlib==3.9.2
+          python -m py_compile scripts/smartdish_e_arch_safety_process.py scripts/smartdish_e_arch_safety_live_review.py
+          python tests/test_smartdish_e_arch_fault_latch.py -v 2>&1 | tee delivery/test.log
+          python tests/test_smartdish_e_arch_safety_live_review.py -v 2>&1 | tee delivery/reviewer.log
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-safety-live-46375197222
+          run-id: 46375197222
+          github-token: ${{ github.token }}
+          path: original
+      - name: Reproduce actual transient fault missed by periodic heartbeat
+        run: |
+          python scripts/smartdish_e_arch_fault_delivery_replay.py --tar original/a04-live.tar.gz --sidecar original/a04-live.tar.gz.sha256 --out delivery/replay.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-fault-delivery-${{ github.run_id }}
+          path: delivery/

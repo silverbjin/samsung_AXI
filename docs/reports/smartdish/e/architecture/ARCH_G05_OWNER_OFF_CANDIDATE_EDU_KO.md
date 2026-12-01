@@ -1,0 +1,7 @@
+# G05 — Owner AI OFF 실행 경계 후보 구현
+## WHAT/WHY
+G06 OFF→synthetic→private 순서의 OFF entry가 기존 CI 전용 scope에 제한되었다. Owner 실 실행은 승인 전 수행하지 않으며, 기존 WSL2 신원 및 수동 입력과 별도 consent를 보존한다.
+## HOW
+기존 bootstrap/once에 --off-test 명시 mode 추가. immutable release SHA와 WSL2 GUI/TTY, 별도 YES-E-OFF-TEST-GO, 모델/CI 충돌 차단. OFF에서는 private checkpoint import·C venv 설치/검수·C 모델 사전검수 모두 skip, 기존 A·D 공통 세션/안전 Guard/지도/물리 기준 그대로. 기존 ON private/fixture 기본 동작 보존. 수동 Owner OFF UI는 기존 RecoveryView 재사용, C param/capture/image 구독 및 자동 클릭 없음, 정상 1회 T03 request AI OFF 10/5, 안전 ABORT 가능(실패 세션만). 별도 Owner OFF verdict와 strict B adapter, CI OFF를 Owner로 인정 금지, 실제 Owner 결과는 REVIEW_REQUIRED, no private access. 새 mode is changed local admission/dispatch and runtime UI boundary; no existing physical rerun unless changed proof gap. Existing observer child admission CI-only retained; Owner observation scope requires separate explicit review before final freeze.
+## TEST
+새 L0 6 cases and existing Owner/private/fixture/mode tests; original actual OFF and ON strict B replay and original CI OFF→Owner reject. No actual WSL2 or physical launch, no private model, no paid provider. Candidate only pending tests. G05 original evidence aggregate Run46528999434 Job142237576230 PASS, ZIP15431415331 direct SHA256 0dbf64a33cf1e40ca34cb638f9d9b90059eed7492d178ce20b0852455487ab51 and manifest d296aae4150d2f4e21134a60bbc1512c0a214f3f7017866a772e1878a8d14f2f verified. Legacy no-goal job142237575847 still active. No G05 release or user command until all required checks.

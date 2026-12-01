@@ -1,0 +1,62 @@
+name: SmartDish E ARCH preaccept real DDS request and action
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'tests/smartdish_e_arch_preaccept_dds.py'
+      - 'scripts/smartdish_e_arch_preaccept.py'
+      - '.github/workflows/smartdish-e-architecture-preaccept-dds.yml'
+permissions:
+  contents: read
+jobs:
+  real-action:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      SMARTDISH_E_ARCH_PREACCEPT_FIXTURE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare real action message dependencies
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p preaccept-fixture
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git rev-parse HEAD > preaccept-fixture/source_sha.txt
+          test "$(cat preaccept-fixture/source_sha.txt)" = "$GITHUB_SHA"
+          SMARTDISH_CI_APT_LOG_DIR=preaccept-fixture/apt bash scripts/smartdish_e_ci_apt.sh python3-numpy python3-scipy python3-pil python3-yaml ros-jazzy-nav2-msgs ros-jazzy-nav-msgs ros-jazzy-ros-gz-interfaces ros-jazzy-sensor-msgs ros-jazzy-tf2-ros ros-jazzy-tf2-msgs ros-jazzy-lifecycle-msgs
+      - name: Actual isolated ActionClient and ActionServer cases
+        shell: bash
+        run: |
+          set -Eeo pipefail
+          source /opt/ros/jazzy/setup.bash
+          cases=(normal_empty normal_loaded stale_before_send missing_receipt late_accept wrong_request)
+          failed=0
+          for i in "${!cases[@]}"; do
+            export ROS_DOMAIN_ID=$((200+i))
+            c="${cases[$i]}"
+            if ! timeout --signal=TERM --kill-after=3s 30s python3 -u tests/smartdish_e_arch_preaccept_dds.py "$c" "preaccept-fixture/$c" 2>&1 | tee "preaccept-fixture/$c.log"; then failed=1; fi
+          done
+          test "$failed" = 0
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          p=Path("preaccept-fixture");r=[json.loads(x.read_text()) for x in p.glob("*/result.json")]
+          assert len(r)==6 and all(x["verdict"]=="ARCH_PREACCEPT_DDS_ACTION_PASS" and x["source_sha"]==os.environ["GITHUB_SHA"] and x["run_id"]==os.environ["GITHUB_RUN_ID"] and x["velocity_messages_published"]==0 for x in r)
+          (p/"aggregate.json").write_text(json.dumps(r,indent=2)+"\n")
+          PY
+      - name: Preserve raw fixture evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p preaccept-fixture
+          cd preaccept-fixture
+          find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-preaccept-dds-${{ github.run_id }}
+          path: preaccept-fixture/

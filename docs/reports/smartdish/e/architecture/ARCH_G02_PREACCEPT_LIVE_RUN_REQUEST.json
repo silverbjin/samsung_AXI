@@ -1,0 +1,17 @@
+{
+  "scope": "CI_SYNTHETIC_ACTUAL_GAZEBO_PREACCEPT_ADDITIVE_NOMINAL",
+  "prior_red_run": 46406789241,
+  "focused_source": "d70e9303c82342ba0fbadd936d18ecbc5b50a092",
+  "focused_run": 46411442572,
+  "regression_runs": [
+    46410652205,
+    46410652088,
+    46410652140,
+    46411168912,
+    46411168756
+  ],
+  "hypothesis": "Initial exact TF extrapolation missing before first ready receipt while stationary means no-send preparation pending within existing DeferredGoal budget; new exact receipt required; all post-ready faults sticky",
+  "existing_live_guard": "UNCHANGED",
+  "motion_authorization": "NONE",
+  "no_safety_limit_or_timeout_change": true
+}

@@ -1,0 +1,25 @@
+# G02 v2 final impact closure / current actual CI PIN
+Functional candidate and workflow PIN c438b57888795244fb12d362cf983938b49fad89. CI Run [46429281810](https://github.com/silverbjin/samsung_AXI/actions/runs/46429281810), attempt1, actual-off job141884387920. Observed in_progress, conclusion null. G03/G04 not yet PASS. Review per-job and separate sealed archives.
+## Predicate decisions (old guard retained, no new authority)
+All original values in SMARTDISH_FAULT_POLICY_KO.md remain unchanged. Source-level equality of Witness, ProductRuntime, CM lease, pose window, physical operations and B validator recorded in ARCH_G02_07_INFRA_RETRY_AND_COMMON_RUNNER_GREEN_EDU_KO.md. Product session adds observation processes; runtime timing/config equivalence must still be established by G03/G04. A prior PASS is not a fresh candidate runtime PASS.
+| Original predicate | Prior proof / change scope | Current decision |
+|---|---|---|
+| E_MOVING_SENSOR_OR_GRAPH / E_BEFORE_GOAL_SENSOR_STALE | actual nominal46380538535, stationary CM46416114592, DDS input46373305201 | old gate unchanged, preaccept opt-in forbidden in OFF and not set in ON; actual nominal candidate G03/G04 |
+| ProductRuntime.preflight/arrival, clock, AMCL, movement | historical A physical45972717341, E ON46348091315, actual nominal46380538535 | A core unchanged; B strict actual mode proof required |
+| exact UUID terminal / raw postterminal dwell | actual observer loss46385551217, contact-first46418573879, Action46381304853 | existing handle/dwell maintained; new normal run exact three UUID and raw stops |
+| RAW_ROBOT_POSE_STALE / RAW_DISH_POSE_STALE / NONFINITE_RAW_POSE / POSE_EPOCH_REVERSED | existing Witness source unchanged, DDS input46373305201 | original safety owner retained; shadow predicate fixture scope only, no independent authority |
+| CONTACT_UNEXPECTED / UNIDENTIFIED | contact-first actual46418573879 exact cancel and raw dwell; B original contact/ECM | old guard actual contact response scoped PASS; candidate nominal contact strict B |
+| ACTUAL_MOVING_CLEARANCE | existing geometry and Witness unchanged, actual nominal46380538535 | old guard preserved; actual nominal G03/G04 B geometry |
+| ACTUAL_MOVING_REGISTRATION | actual nominal46380538535 and historical registration replay46410652268 | old TF registration maintained, no historical bypass; candidate actual nominal |
+| ACTUAL_ROBOT_TILT / ACTUAL_VELOCITY_LIMIT | existing Witness unchanged; DDS inputs fixture46373305201 and actual nominal46380538535 | keep original checks, B actual candidate raw pose and velocity |
+| DISH_RELATIVE_POSE_LIMIT | existing old predicate unchanged; original dish-only gate46418573879 FAIL because contact first, later dish candidate fault after terminal | isolated dish-only new-path equivalence NOT_PROVEN, NOT_ADOPTED; do not relabel original RED; nominal loaded pose B strict |
+| E_PENDING_ROBOT_POSE_STALE / E_POSE_QUEUE_OVERFLOW / E_POSE_PENDING_GAP / E_POSE_QUEUE_SELECTION/ORDER | historical join still MIXED, focused writer IPC46423643831 | no suppression or evidence-only reassignment in live path |
+| ROBOT_POSE_GAP / DISH_POSE_GAP / DISH_POSE_SKEW / POSE_TF_SYNC_GAP / MOVING_POSE_COVERAGE | original Witness/B unchanged, raw replay46380538535 | mixed retained, candidate actual strict coverage |
+| disk/serialization/archive failure | focused writer/thread/socket and original RED replay46423643831, actual OFF DDS raw38 rows46426852003 attempt2 | no new evidence bypass; incomplete evidence remains FAIL/HOLD |
+| LOAD/UNLOAD/CAPTURE/AI hard fail, staff timeout | D FSM23/23, mode5/5, actual OFF DDS L1, historical ON strict B replay | D unchanged; OFF zero AI, ON actual synthetic + staff, common physical receipts required |
+| GUI/server exit failure | actual OFF DDS GUI exit, original ON QA replay, historical nominal safety replay | mode L1 passes; G03/G04 actual child exit, supervisor and archive cleanup mandatory |
+Unknown/expired heartbeat/identity mismatch: original guard still authoritative, shadow nominal comparison must pass; independent observer/authority activation NOT_ADOPTED and no motion authorization issued. Required candidate physical gates not waived.
+## R1–R10 follow-up
+R1 legacy scope and smoke evidence G05; R2 common core source/mode L0/L1 pass, actual mode pair G03/G04; R3 old authority scope above; R4 focused isolation pass/no bypass; R5 physical receipts G03/G04; R6 C actual synthetic G04 only, private G06; R7 D approval and OFF absence G03/G04; R8 strict B both modes; R9 actual child exits; R10 immutable provenance and Owner L3. G02 scope closure not full product or safety equivalence. G03/G04 gate outcomes must be read from actual CI. No main merge.
+## Event chain
+Native job completion dependencies operate without polling; success auto-starts next preimplemented stage, failure records next.json and RED artifacts. Connector event-source discovery returned 404; no external AI source-editing agent callback, no hourly automation. No user approval requested for ordinary development.

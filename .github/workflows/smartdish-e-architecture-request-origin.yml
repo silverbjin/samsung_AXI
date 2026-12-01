@@ -1,0 +1,50 @@
+name: SmartDish E ARCH original request identity replay
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'scripts/smartdish_e_arch_request_origin_review.py'
+      - 'tests/test_smartdish_e_arch_request_origin_review.py'
+      - '.github/workflows/smartdish-e-architecture-request-origin.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  request-origin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Focused CDR String test
+        run: |
+          mkdir -p origin
+          git rev-parse HEAD > origin/source_sha.txt
+          test "$(cat origin/source_sha.txt)" = "$GITHUB_SHA"
+          python -m pip install numpy==1.26.4 scipy==1.12.0 pillow==10.2.0 pyyaml==6.0.2 pandas==2.2.3 matplotlib==3.9.2
+          set -o pipefail
+          python tests/test_smartdish_e_arch_request_origin_review.py -v 2>&1 | tee origin/test.log
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-live-shadow-46369996646
+          run-id: 46369996646
+          github-token: ${{ github.token }}
+          path: green
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-safety-live-46378040439
+          run-id: 46378040439
+          github-token: ${{ github.token }}
+          path: red
+      - name: Actual GREEN exact original and actual RED missing request
+        run: |
+          set -euo pipefail
+          python scripts/smartdish_e_arch_request_origin_review.py --tar green/a04-live.tar.gz --sidecar green/a04-live.tar.gz.sha256 --source-sha 50bed6be70f91d415d18b497f854d18f27488aef --run-id 46369996646 --out origin/green.json
+          python scripts/smartdish_e_arch_request_origin_review.py --tar red/a04-live.tar.gz --sidecar red/a04-live.tar.gz.sha256 --source-sha cd51505bbc3350aaf7f57300e902e783f80f2b9f --run-id 46378040439 --expected-missing --out origin/red.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-request-origin-${{ github.run_id }}
+          path: origin/

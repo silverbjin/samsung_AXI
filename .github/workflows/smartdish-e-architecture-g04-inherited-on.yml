@@ -1,0 +1,242 @@
+name: SmartDish G04 actual synthetic ON after scoped G03 inheritance
+on:
+  push:
+    branches: [feat/smartdish-e-architecture-refactor]
+    paths:
+      - 'docs/reports/smartdish/e/architecture/ARCH_G04_RUN_REQUEST.json'
+permissions:
+  contents: read
+  actions: read
+  copilot-requests: write
+jobs:
+  apt-policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bounded acquisition failover regression including exit124
+        run: |
+          bash -n scripts/smartdish_e_ci_apt_policy.sh
+          bash tests/test_smartdish_e_ci_apt_policy.sh
+  startup-amcl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      ROS_DOMAIN_ID: '215'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+    steps:
+      - uses: actions/checkout@v4
+      - name: L0 and actual DDS startup localization boundary
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p startup-proof
+          source /opt/ros/jazzy/setup.bash
+          python3 -m py_compile scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_startup_amcl.py
+          python3 tests/test_smartdish_e_product_startup_amcl.py -v 2>&1 | tee startup-proof/l0.log
+          timeout 25s python3 tests/smartdish_e_startup_amcl_dds.py | tee startup-proof/dds.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g04-startup-amcl-proof-${{ github.run_id }}
+          path: startup-proof/
+  g03-inheritance:
+    needs: [apt-policy, startup-amcl]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: scripts:src/smartdish_robot
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Read exact approved evidence request
+        id: req
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads(Path("docs/reports/smartdish/e/architecture/ARCH_G04_RUN_REQUEST.json").read_text())
+          assert d["scope"]=="G04_SYNTHETIC_ON_AFTER_G03_INHERITANCE" and type(d["dds_run_id"]) is int
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("dds_run="+str(d["dds_run_id"])+"\n")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g03-off-46430062898
+          run-id: '46430062898'
+          github-token: ${{ github.token }}
+          path: original
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g03-off-qa-46430062898
+          run-id: '46430062898'
+          github-token: ${{ github.token }}
+          path: original-qa
+      - uses: actions/download-artifact@v4
+        with:
+          name: g03-registration-replay-46441170721
+          run-id: '46441170721'
+          github-token: ${{ github.token }}
+          path: replay
+      - uses: actions/download-artifact@v4
+        with:
+          name: g03-nominal-dds-${{ steps.req.outputs.dds_run }}
+          run-id: ${{ steps.req.outputs.dds_run }}
+          github-token: ${{ github.token }}
+          path: dds
+      - name: Strict inherited OFF evidence admission (no Gazebo)
+        run: |
+          mkdir -p gate
+          python -m pip install numpy==1.26.4 scipy==1.12.0 pillow==10.2.0 pyyaml==6.0.2 pandas==2.2.3 matplotlib==3.9.2
+          python scripts/smartdish_e_arch_g03_inherit_gate.py --mode OFF --tar original/a04-live.tar.gz --sidecar original/a04-live.tar.gz.sha256 --qa original-qa --repo . --request docs/reports/smartdish/e/architecture/ARCH_G04_RUN_REQUEST.json --replay replay/replay.json --dds dds --out gate/mode_gate.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-arch-g03-inherited-gate-${{ github.run_id }}
+          path: gate/
+  actual-on:
+    needs: g03-inheritance
+    outputs:
+      session_started: ${{ steps.classify.outputs.session_started }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      SMARTDISH_E_CI_SYNTHETIC_L2: '1'
+      SMARTDISH_E_ARCH_LIVE_SHADOW: '1'
+      SMARTDISH_E_ARCH_SAFETY_SHADOW: '1'
+      SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW: '1'
+      SMARTDISH_CI_APT_MIRROR_ORDER: us_first
+      ROS_DOMAIN_ID: '199'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      GZ_PARTITION: smartdish_a04_e_${{ github.run_id }}_on
+      PYTHONNOUSERSITE: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      QT_QPA_PLATFORM: xcb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g03-inherited-gate-${{ github.run_id }}
+          path: off-gate
+      - name: Resume G04 only after verified G03 completion
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          g=json.loads(Path("off-gate/mode_gate.json").read_text())
+          assert g["gate"]=="G03_OFF_INHERITED_PHYSICS_CHANGED_SHADOW_L1_PASS"
+          assert g["candidate_sha"]==os.environ["GITHUB_SHA"] and g["original_shadow"]=="FAIL"
+          PY
+          mkdir -p generated/a04_live
+          bash scripts/smartdish_e_ci_synthetic_l2.sh 2>&1 | tee generated/a04_live/console.log
+      - name: Classify actual session boundary without weakening QA
+        if: always()
+        id: classify
+        shell: bash
+        run: |
+          started=false
+          if test -d generated/a04_live/session; then started=true; fi
+          echo "session_started=$started" >> "$GITHUB_OUTPUT"
+      - name: Archive actual evidence even on RED
+        if: always()
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/a04_live
+          (cd generated/a04_live && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          tar -C generated -czf generated/a04-live.tar.gz a04_live
+          sha256sum generated/a04-live.tar.gz > generated/a04-live.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-arch-g04-on-${{ github.run_id }}
+          path: |
+            generated/a04-live.tar.gz
+            generated/a04-live.tar.gz.sha256
+          if-no-files-found: error
+  independent-on-qa:
+    env:
+      PYTHONPATH: scripts:src/smartdish_robot
+    needs: actual-on
+    if: ${{ always() && needs.actual-on.result != 'skipped' && needs.actual-on.result != 'cancelled' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g04-on-${{ github.run_id }}
+          path: received
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-arch-g03-inherited-gate-${{ github.run_id }}
+          path: off-gate
+      - name: Strict B physical QA and synthetic ON scope
+        run: |
+          python -m pip install numpy==1.26.4 scipy==1.12.0 pillow==10.2.0 pyyaml==6.0.2 pandas==2.2.3 matplotlib==3.9.2
+          python scripts/smartdish_e_product_qa_adapter.py --ci-fixture --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --out qa --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent raw recorder integrity
+        if: always()
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_live_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/arch_shadow_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent safety shadow comparison
+        if: always()
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_safety_live_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --b-qa qa/e_independent_qa.json --out qa/arch_safety_live_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Verify paired OFF/ON common configuration and G04 completion
+        run: |
+          python scripts/smartdish_e_arch_g03_inherit_gate.py --mode ON --off-gate off-gate/mode_gate.json --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --qa qa --out qa/mode_gate.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-arch-g04-on-qa-${{ github.run_id }}
+          path: qa/
+  completion:
+    needs: [apt-policy, startup-amcl, g03-inheritance, actual-on, independent-on-qa]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    outputs:
+      failed_stage: ${{ steps.state.outputs.failed_stage }}
+    steps:
+      - name: Save exact continuation
+        id: state
+        env:
+          APT_POLICY: ${{ needs.apt-policy.result }}
+          STARTUP_AMCL: ${{ needs.startup-amcl.result }}
+          SESSION_STARTED: ${{ needs.actual-on.outputs.session_started }}
+          OFF_INHERIT: ${{ needs.g03-inheritance.result }}
+          ON_RUN: ${{ needs.actual-on.result }}
+          ON_QA: ${{ needs.independent-on-qa.result }}
+        run: |
+          mkdir -p continuation
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          r={k:os.environ[k] for k in ("APT_POLICY","STARTUP_AMCL","OFF_INHERIT","ON_RUN","ON_QA")}
+          stage="NONE" if all(x=="success" for x in r.values()) else "APT_POLICY" if r["APT_POLICY"]!="success" else "STARTUP_AMCL" if r["STARTUP_AMCL"]!="success" else "G03_INHERIT" if r["OFF_INHERIT"]!="success" else "G04_PRE_SESSION" if os.environ["SESSION_STARTED"]!="true" else "G04"
+          next_step={"NONE":"REVIEW_G03_G04_ARTIFACTS_FOR_G05","APT_POLICY":"ANALYZE_APT_POLICY_RED","STARTUP_AMCL":"ANALYZE_STARTUP_AMCL_FOCUSED_RED","G03_INHERIT":"ANALYZE_INHERITANCE_RED_NO_ON_MISSION","G04_PRE_SESSION":"ANALYZE_PRE_SESSION_ORIGINAL_RED_NO_AI_CALL","G04":"ANALYZE_G04_ORIGINAL_RED_ARTIFACT"}[stage]
+          Path("continuation/next.json").write_text(json.dumps(dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],jobs=r,next=next_step,release="HOLD_NO_MAIN_MERGE"),indent=2)+"\n")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("failed_stage="+stage+"\n")
+          print(next_step)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e-arch-g04-continuation-${{ github.run_id }}
+          path: continuation/
+  ai-repair:
+    needs: completion
+    if: ${{ always() && needs.completion.result == 'success' && needs.completion.outputs.failed_stage == 'G04' }}
+    uses: ./.github/workflows/smartdish-ci-agent-repair.yml
+    with:
+      mode: actual
+      failed_stage: G04
