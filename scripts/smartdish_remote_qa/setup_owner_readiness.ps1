@@ -64,7 +64,8 @@ function Get-Verdict($Rows) {
     if ($map.ContainsKey('linux_uid') -and $map.linux_uid.stdout -notmatch '^[1-9][0-9]*$') { $reasons += 'NONROOT_UNPROVEN' }
     if ($map.ContainsKey('linux_release') -and ($map.linux_release.stdout -notmatch '(?m)^ID=ubuntu\s*$' -or $map.linux_release.stdout -notmatch '(?m)^VERSION_ID="?24\.04"?\s*$')) { $reasons += 'UBUNTU_2404_UNPROVEN' }
     if ($map.ContainsKey('renderer_d3d12') -and ($map.renderer_d3d12.stdout -notmatch '(?im)^\s*Accelerated:\s*yes' -or $map.renderer_d3d12.stdout -match '(?i)llvmpipe|softpipe|swrast|software rasterizer' -or $map.renderer_d3d12.stdout -notmatch '(?i)RTX\s*3060')) { $reasons += 'RENDERER_TARGET_UNPROVEN' }
-    if ($map.ContainsKey('gazebo_version') -and $map.gazebo_version.stdout -notmatch '(?m)^8\.\d+\.\d+\s* -and $map.gpu_inventory.stdout -notmatch '(?i)RTX\s*3060') { $reasons += 'GPU_TARGET_UNPROVEN' }
+    if ($map.ContainsKey('gazebo_version') -and $map.gazebo_version.stdout -notmatch '(?m)^8\.\d+\.\d+\s*$') { $reasons += 'HARMONIC_UNPROVEN' }
+    if ($map.ContainsKey('gpu_inventory') -and $map.gpu_inventory.stdout -notmatch '(?i)RTX\s*3060') { $reasons += 'GPU_TARGET_UNPROVEN' }
     return [ordered]@{status=$(if($reasons.Count -eq 0){'READINESS_MEASURED_REVIEW_REQUIRED'}else{'READINESS_HOLD'});reasons=$reasons}
 }
 if ($SelfTest) {
@@ -112,60 +113,6 @@ New-Item -ItemType Directory -Force -Path $root | Out-Null
 $run = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '-' + [Guid]::NewGuid().ToString('N')
 $receipt = [ordered]@{
     schema=2;renderer_scope='DEFAULT_RECORDED_D3D12_PROCESS_LOCAL_ONLY';scope='SMARTDISH_RQ01_READINESS_ONLY';run_id=$run;host=$env:COMPUTERNAME;distro='Ubuntu-24.04';
-    script_sha256=(Get-FileHash -Algorithm SHA256 -LiteralPath $PSCommandPath).Hash.ToLowerInvariant();
-    captured_utc=[DateTime]::UtcNow.ToString('o');result=$v.status;reasons=$v.reasons;
-    motion_authorization='NONE';acceptance=$false;configuration_changed=$false;probes=$rows
-}
-$file = Join-Path $root ($run+'.json')
-$json = $receipt | ConvertTo-Json -Depth 8
-[IO.File]::WriteAllText($file,$json,[Text.UTF8Encoding]::new($false))
-Write-Output ('SMARTDISH_RQ01_RECEIPT='+$file)
-Write-Output ('SMARTDISH_RQ01_SHA256='+(Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash.ToLowerInvariant())
-Write-Output ('SMARTDISH_RQ01_RESULT='+$v.status)
-Write-Output $json
-if ($v.status -eq 'READINESS_HOLD') { exit 3 }
-) { $reasons += 'HARMONIC_UNPROVEN' }
-    if ($map.ContainsKey('gpu_inventory') -and $map.gpu_inventory.stdout -notmatch '(?i)RTX\s*3060') { $reasons += 'GPU_TARGET_UNPROVEN' }
-    return [ordered]@{status=$(if($reasons.Count -eq 0){'READINESS_MEASURED_REVIEW_REQUIRED'}else{'READINESS_HOLD'});reasons=$reasons}
-}
-if ($SelfTest) {
-    if (-not (Test-Target 'desktop-edhhfag') -or (Test-Target 'DESKTOP-4B51LPI')) { throw 'HOST_GUARD_TEST' }
-    $probes = @(Get-FixedProbes)
-    if ($probes.Count -ne 15 -or @($probes.name | Sort-Object -Unique).Count -ne 15) { throw 'PROBE_COUNT_TEST' }
-    foreach($p in $probes) {
-        if ($p.arguments -match '[;&|<>]' -or $p.arguments -match '(?i)\b(sudo|root|shutdown|terminate|kill|systemctl|powershell|bash)\b') { throw 'PROBE_BOUNDARY_TEST' }
-    }
-    $v = Get-Verdict @()
-    if ($v.status -ne 'READINESS_HOLD' -or $v.reasons.Count -ne 7) { throw 'MISSING_EVIDENCE_TEST' }
-    $rows = @(
-        @{name='linux_kernel';status='MEASURED';stdout='6.6.87.2-microsoft-standard-WSL2'},
-        @{name='linux_uid';status='MEASURED';stdout='1000'},
-        @{name='linux_release';status='MEASURED';stdout=('ID=ubuntu'+[Environment]::NewLine+'VERSION_ID="24.04"')},
-        @{name='ros_packages';status='MEASURED';stdout='fixture'},
-        @{name='renderer';status='MEASURED';stdout=('Accelerated: yes'+[Environment]::NewLine+'OpenGL renderer string: D3D12 (NVIDIA GeForce RTX 3060)')},
-        @{name='gpu_inventory';status='MEASURED';stdout='NVIDIA GeForce RTX 3060'},
-        @{name='linux_disk';status='MEASURED';stdout='fixture'}
-    )
-    if ((Get-Verdict $rows).status -ne 'READINESS_MEASURED_REVIEW_REQUIRED') { throw 'NOMINAL_TEST' }
-    $rows[1].stdout='0'
-    if ((Get-Verdict $rows).status -ne 'READINESS_HOLD') { throw 'ROOT_TEST' }
-    $rows[1].stdout='1000'; $rows[4].stdout='Accelerated: yes llvmpipe'
-    if ((Get-Verdict $rows).status -ne 'READINESS_HOLD') { throw 'SOFTWARE_RENDERER_TEST' }
-    Write-Output 'SMARTDISH_RQ01_SELFTEST_PASS'
-    exit 0
-}
-if (-not (Test-Target $env:COMPUTERNAME)) { throw "SMARTDISH_RQ01_WRONG_HOST expected=$ExpectedHost actual=$env:COMPUTERNAME" }
-$rows = @()
-foreach($p in (Get-FixedProbes)) {
-    $rows += Invoke-FixedProbe $p
-    if ($p.name -eq 'wsl_inventory' -and ($rows[-1].status -ne 'MEASURED' -or $rows[-1].stdout -notmatch 'Ubuntu-24\.04')) { break }
-}
-$v = Get-Verdict $rows
-$root = Join-Path $env:LOCALAPPDATA 'SentinelX\workspace\SmartDishRemoteQA'
-New-Item -ItemType Directory -Force -Path $root | Out-Null
-$run = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '-' + [Guid]::NewGuid().ToString('N')
-$receipt = [ordered]@{
-    schema=1;scope='SMARTDISH_RQ01_READINESS_ONLY';run_id=$run;host=$env:COMPUTERNAME;distro='Ubuntu-24.04';
     script_sha256=(Get-FileHash -Algorithm SHA256 -LiteralPath $PSCommandPath).Hash.ToLowerInvariant();
     captured_utc=[DateTime]::UtcNow.ToString('o');result=$v.status;reasons=$v.reasons;
     motion_authorization='NONE';acceptance=$false;configuration_changed=$false;probes=$rows

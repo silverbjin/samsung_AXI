@@ -27,3 +27,5 @@ PERF-02 v2 CI final: a51a32d90b8d5e4c4cac3103dc739956f1fa859f, [Run46560863742](
 RQ-01 L0 CI SUCCESS: [Run46563438557](https://github.com/silverbjin/samsung_AXI/actions/runs/46563438557), Job142356410557, source b43c86b4819e906cceacd65125e803932deec9c8. Raw SHA and Windows CRLF checkout hash reconciled in report. Actual target connection/readiness still HOLD; no config or product execution change.
 
 RQ-01 actual target connected; original receipt recovered + hash, two HOLD causes isolated via read-only remote probes. ROS vendor Harmonic 8.15.0 and process-local D3D12 RTX3060 confirmed. v2 readiness correction pending CI/actual repeat. No system settings changed. PERF-02 HOLD.
+
+RQ-01 v2 first CI FAIL (46566354647), script generation escaping defect; corrected from v1, no actual deployment. Reverify Windows CI first.
