@@ -10,6 +10,8 @@ on:
       - 'scripts/smartdish_e_arch_observation.py'
       - 'scripts/smartdish_e_arch_safety_writer.py'
       - 'scripts/smartdish_e_arch_session_shadow.py'
+      - 'scripts/smartdish_e_perf_owner_baseline.sh'
+      - 'tests/test_smartdish_e_perf_owner_scope.py'
       - '.github/workflows/smartdish-e-perf-probe.yml'
 permissions:
   contents: read
@@ -22,4 +24,13 @@ jobs:
           python3 -m py_compile scripts/smartdish_e_perf_probe.py scripts/smartdish_e_perf_probe_fixture.py scripts/smartdish_e_arch_session_shadow.py
           python3 tests/test_smartdish_e_perf_probe.py -v
           python3 tests/test_smartdish_e_perf_queue.py -v
+          python3 tests/test_smartdish_e_perf_owner_scope.py -v
+          bash -n scripts/smartdish_e_perf_owner_baseline.sh
+          set +e
+          bash scripts/smartdish_e_perf_owner_baseline.sh aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb </dev/null > /tmp/perf-owner-refusal.log 2>&1
+          rc=$?
+          set -e
+          test "$rc" = 2
+          grep -x PERF_OWNER_WSL2_TTY_GUI_REQUIRED /tmp/perf-owner-refusal.log
+          sha256sum scripts/smartdish_e_perf_owner_baseline.sh scripts/smartdish_e_product_owner_bootstrap.sh
           sha256sum scripts/smartdish_e_perf_probe.py scripts/smartdish_e_perf_probe_fixture.py scripts/smartdish_e_arch_resource_probe.py
