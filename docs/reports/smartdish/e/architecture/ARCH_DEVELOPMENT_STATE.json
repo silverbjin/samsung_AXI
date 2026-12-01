@@ -10,9 +10,9 @@
   "ARCH_G03": "PASS_INHERITED_ACTUAL_OFF_STRICT_B_AND_CHANGED_SHADOW_REPLAY_L1",
   "ARCH_G04": "PASS_ACTUAL_SYNTHETIC_ON_STRICT_B_RAW_SHADOW_COMMON_MODE",
   "ARCH_G05": "PASS_RELEASE_CANDIDATE_READY_FOR_OWNER_L3",
-  "ARCH_G06": "G06_01_OWNER_OFF_INTERRUPTED_LOCALIZATION_SERVICE_RED_DIAGNOSTIC_REQUESTED",
+  "ARCH_G06": "G06_01_OWNER_OFF_RED_AWAITING_FOCUSED_LOCALIZATION_PROBE",
   "release": "G05_TEST_CANDIDATE_FROZEN_MAIN_HOLD",
-  "next": "Verify corrected 4-case bundle L0. Original actual map-only fixture Run46543892006 Job142289399668 remains in progress; probe code unchanged by missing-list fix. No duplicate actual fixture. Owner G06 OFF HOLD.",
+  "next": "Owner run exact diagnostic pin localization-probe on DESKTOP-EDHHFAG; one ZIP only. Original map archive remains on host. Analyze real RMW/service and manager state before deciding next change; no blind product retry. G05 functional PIN unchanged. Owner OFF HOLD, synthetic/private blocked.",
   "ci": [
     {
       "source_sha": "e96e2fe2b108647cb0ee5487fa244fc9ef703e08",
@@ -2334,6 +2334,38 @@
       "status": "FAIL",
       "scope": "BUNDLE_EARLY_FAILURE_MISSING_QA_LIST",
       "first_fault": "AssertionError owner/qa.tar.gz not found in []"
+    },
+    {
+      "source_sha": "e4c270c21fee0751cd8dd9358f6f955024691fe6",
+      "run_id": 46543892006,
+      "job_id": 142289399668,
+      "status": "PASS",
+      "scope": "ACTUAL_JAZZY_MAP_SERVER_MANAGER_SYNTHETIC_MAP_CLOCK_FIXTURE_NOT_OWNER",
+      "map_received": true,
+      "map_state": "active",
+      "manager_active": true,
+      "elapsed_s": 4.418021044999996,
+      "child_exit": [
+        0,
+        0
+      ],
+      "artifacts": [
+        {
+          "id": 15436884072,
+          "digest": "f313da08d2eb69915aa3487a7b6ac5c93a541fac6e7f1a39dc3330519f5c073e",
+          "zip_verified": true
+        }
+      ]
+    },
+    {
+      "source_sha": "5620b1bb1177122725b4d2e013ab2ccc2d1be77f",
+      "run_id": 46544031217,
+      "job_id": 142289892029,
+      "status": "PASS",
+      "scope": "SINGLE_DIAGNOSTIC_BUNDLE_L0_4_CASES",
+      "tests": 4,
+      "script_sha256": "ba67d72be9e710c86ce5c99bdecd863be4502dadd953c1412291ebd5aadceb9d",
+      "probe_function_unchanged": true
     }
   ],
   "historical_config_diff": {
@@ -2679,6 +2711,16 @@
       "remaining": 0,
       "qa": "NOT_RUN",
       "root_cause": "DDS_RESPONSE_FAILURE_MECHANISM_UNPROVEN"
+    },
+    "diagnostic": {
+      "pin": "5620b1bb1177122725b4d2e013ab2ccc2d1be77f",
+      "sha256": "ba67d72be9e710c86ce5c99bdecd863be4502dadd953c1412291ebd5aadceb9d",
+      "mode": "localization-probe",
+      "bundle": "$HOME/SmartDish_Diagnostics/SmartDish_G06_<run>.zip",
+      "ci_map_fixture": "PASS",
+      "ci_bundle": "PASS",
+      "owner_probe": "NOT_RUN",
+      "functional_pin_unchanged": true
     }
   }
 }
