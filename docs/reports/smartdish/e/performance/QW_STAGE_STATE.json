@@ -79,12 +79,9 @@
     }
   ],
   "next": {
-    "task": "QW02_JOIN_EVENT_UI_CI_AND_PRIOR_AB_THEN_ACTUAL_OWNER_RTF",
-    "status": "DISPATCHED",
-    "source": "b8639ce56ee85fa0c57689ed5128ea6c49e2a7d1",
-    "ci_run": 46846143131,
-    "job": "job_05cb127a777d",
-    "scope": "CI_CONTRACT_REAL_DDS_TK_THEN_ACTUAL_GUI_OFF",
+    "task": "QW02_EVENT_UI_ACTUAL_OWNER_RTF",
+    "status": "READY",
+    "source": "f5b5c415d73469df7f39ab71d2535c2f476f836e",
     "goal_pass": false,
     "product_acceptance": false
   },
@@ -556,8 +553,8 @@
     "plan": "docs/plans/SMARTDISH_QW02_REMEDIATION_KO.md",
     "stages": {
       "R01": "HOLD_REMOTE_DISPATCH_BLOCKED",
-      "R02": "EVENT_UI_CI_DISPATCHED_ACTUAL_PRODUCT_RTF_PENDING",
-      "R03": "ACTUAL_PRODUCT_FRONT_REMOVAL_DISPATCHED",
+      "R02": "EVENT_UI_CI_PASS_PRODUCT_RUN_READY_PRIOR_POLLING_RED",
+      "R03": "FRONT_OFF_ACTUAL_RTF_42_26_SHUTDOWN_RED",
       "R04": "SUPERSEDED_FRONT_REMOVAL",
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_ACTUAL_PASS_320X280_CANDIDATE_PENDING",
@@ -677,7 +674,7 @@
     },
     "actual_product_comparison": {
       "job": "job_05cb127a777d",
-      "status": "DISPATCHED",
+      "status": "TERMINAL_A_METRIC_VALID_SHUTDOWN_RED_B_SAFETY_RED",
       "review_source": "dedbea134631cbd3a522b580fa707a9fafdff9aa",
       "arms": [
         {
@@ -692,19 +689,78 @@
       "scope": "REAL_GUI_OFF_NATIVE_RTF_MATCHED_UI_CONTRAST_TRAY_640_UNCHANGED",
       "historical_baseline": 0.3950076101562048,
       "goal_pass": false,
-      "product_acceptance": false
+      "product_acceptance": false,
+      "results": [
+        {
+          "arm": "FRONT_ONLY",
+          "source": "3ab41464e3cedad6a123deeb3add4b3376a9435f",
+          "run": "20261202T084247Z-459470",
+          "archive_sha256": "8b626bc61f1fadc27621a1473cae90e4d8bc47630f571f7992f2e3c49e0f35ae",
+          "indexed_files": 143,
+          "rtf": {
+            "TO_TABLE": 0.5182987827872593,
+            "TO_RETURN": 0.3134131853967859,
+            "TO_HOME": 0.5294223680535642,
+            "ALL_ACTIVE": 0.4225805776624887
+          },
+          "first_error": "ECM_TICK_TRUNCATED_OR_OVERFLOW",
+          "metric_valid": true,
+          "product_acceptance": false
+        },
+        {
+          "arm": "FRONT_PLUS_UI",
+          "source": "b30d579cf46958c8cd3f231249820f970dee043b",
+          "run": "20261202T085239Z-459471",
+          "indexed_files": 145,
+          "first_error": "E_MOVING_SENSOR_OR_GRAPH",
+          "graph_ok": true,
+          "odom_age_s": 0.38903914000547957,
+          "odom_limit_s": 0.3,
+          "scan_age_s": 0.2752458010072587,
+          "scan_limit_s": 0.8,
+          "nav_success": 1,
+          "nav_cancel": 1,
+          "stop_verified": 2,
+          "partial_rtf": {
+            "TO_TABLE": 0.4802405880280432,
+            "TO_RETURN_CANCELED": 0.28335635537816645
+          },
+          "metric_valid": false,
+          "ui_metrics": {
+            "loops": 14954,
+            "spins": 74770,
+            "wall_s": 218.04091700300341,
+            "cpu_s": 37.801691131999995,
+            "events": 1080
+          },
+          "shadow_first_fault": null,
+          "product_acceptance": false
+        }
+      ]
     },
     "event_ui": {
       "scope": "ACTUAL_OWNER_OFF_UI_SOURCE",
       "policy": "TK_FILE_EVENT_ROS_BLOCKING_EXECUTOR_V2",
-      "status": "COMPONENT_AND_REAL_DDS_TK_CI_DISPATCHED",
+      "status": "CI_JOBS_SUCCESS_ACTUAL_DDS_TK_LOG_VERIFIED",
       "prior_ab_job": "job_05cb127a777d",
-      "live_test": "PENDING_CI_AND_PRIOR_AB_TERMINAL_NO_OVERLAP",
+      "live_test": "READY_DISTINCT_EVENT_UI_CANDIDATE",
       "source": "f5b5c415d73469df7f39ab71d2535c2f476f836e",
       "ci_source": "b8639ce56ee85fa0c57689ed5128ea6c49e2a7d1",
       "ci_run": 46846143131,
       "ci_branch": "feat/smartdish-qw02-event-ui-qualification",
-      "prior_ab_status": "RUNNING_STARTED_AT_NULL"
+      "prior_ab_status": "TERMINAL",
+      "ci_jobs": [
+        143338801036,
+        143338947066,
+        143339285674
+      ],
+      "dds_tk": {
+        "received": 4,
+        "rendered": 3,
+        "duplicate_skips": 1,
+        "file_wakeups": 1,
+        "goal_count": 0
+      }
     }
   }
 }
