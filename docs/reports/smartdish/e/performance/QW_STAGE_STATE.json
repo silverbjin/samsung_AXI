@@ -650,7 +650,15 @@
         143326745206,
         143326846746,
         143326922969
-      ]
+      ],
+      "log_evidence": {
+        "job": 143326745206,
+        "tests": 15,
+        "synthetic_events": 1000,
+        "legacy_s": 2.6685138670000015,
+        "candidate_s": 0.015150913000070432,
+        "scope": "CI_SYNTHETIC_IO_NOT_PRODUCT_RTF"
+      }
     },
     "contract_change_policy": {
       "required": [
