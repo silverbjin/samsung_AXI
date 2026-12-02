@@ -1,0 +1,12 @@
+# Default-branch dispatch registration only. The product branch contains actual CI.
+name: SmartDish RTF04 native product protocol
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  default-branch-deny:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          echo "RTF04/05 actual product qualification must be dispatched at the registered product branch, never main"
+          exit 2
