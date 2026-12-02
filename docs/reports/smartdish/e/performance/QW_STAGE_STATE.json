@@ -15,7 +15,7 @@
     },
     "verdict": "SHUTDOWN_RED"
   },
-  "stage": "QW04",
+  "stage": "QW05",
   "decision": "CI_GREEN_LOCAL_ECM_TRUNCATED_SHUTDOWN_RED_RTF_NOT_MET",
   "policy": {
     "repeat_drift_max_pp": 3,
@@ -79,7 +79,7 @@
     }
   ],
   "next": {
-    "task": "QW04_06_JOIN_CHAIN",
+    "task": "QW05_06_JOIN_RUNNING_CHAIN",
     "status": "DISPATCHED",
     "candidate_source": "cd8caed9397c8230d2128fc52b94b07eef09212f",
     "ci_source": "505c49d06ae154bb3997d537342561f8ac7edee7",
@@ -88,7 +88,8 @@
     "attempt": 1,
     "scope": "SEQUENTIAL_COMPONENT_ONLY_NO_MOTION",
     "goal_pass": false,
-    "product_acceptance": false
+    "product_acceptance": false,
+    "current_job": 143297512740
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -102,8 +103,8 @@
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
     "QW02": "HEADLESS_RETENTION_CANDIDATE_GUI_HOLD_DEFERRED",
     "QW03": "COMPONENT_CI_PASS_15_DDS_ARTIFACT_VERIFIED",
-    "QW04": "COMPONENT_CI_DISPATCHED",
-    "QW05": "AUTO_AFTER_QW04_PASS",
+    "QW04": "COMPONENT_CI_PASS_15_DDS_ARTIFACT_VERIFIED",
+    "QW05": "AUTO_DISPATCHED_AFTER_QW04_PASS",
     "QW06": "ACTUAL_ARCHIVE_OFFLINE_CANDIDATE_PASS_CI_CONTRACT_PENDING_AFTER_QW05",
     "QW07": "PENDING"
   },
@@ -416,6 +417,23 @@
     "loaded_max_dish_tilt_rad": 0.00004202449510510669,
     "decision": "ACTUAL_ARCHIVE_OFFLINE_CANDIDATE_PASS_NOT_LIVE",
     "goal_pass": false,
+    "product_acceptance": false
+  },
+  "qw04_component": {
+    "candidate_source": "f76338c198ee3098fefbb9f3289fe905abc55f47",
+    "ci_source": "505c49d06ae154bb3997d537342561f8ac7edee7",
+    "run": 46833731351,
+    "attempt": 1,
+    "jobs": [
+      143296895992,
+      143297012219
+    ],
+    "dds_cases": 15,
+    "projection_decoded": 292,
+    "artifact_id": 15581018029,
+    "artifact_sha256": "d7ed8dcf23e284772b7c109ceb5d78be1699e5acad1442c50030550b53182ecc",
+    "internal_verified": 53,
+    "scope": "PERSISTENT_SINGLE_THREADED_DDS_FIXTURE_ONLY",
     "product_acceptance": false
   }
 }
