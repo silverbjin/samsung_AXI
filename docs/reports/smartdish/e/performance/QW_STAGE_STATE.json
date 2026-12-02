@@ -80,12 +80,14 @@
   ],
   "next": {
     "task": "QW02_JOIN_EVENT_UI_ACTUAL_OWNER_RTF",
-    "status": "DISPATCHED",
+    "status": "RUNNING_ACTUAL_CONFIRMED",
     "source": "f5b5c415d73469df7f39ab71d2535c2f476f836e",
     "job": "job_d656823125ba",
     "scope": "REAL_GUI_OFF_EVENT_UI_FRONT_REMOVED_TRAY_640",
     "goal_pass": false,
-    "product_acceptance": false
+    "product_acceptance": false,
+    "run": "20261202T091803Z-51433",
+    "reviewer": "scripts/smartdish_qw02_event_ui_rtf_join.py"
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -745,7 +747,7 @@
       "policy": "TK_FILE_EVENT_ROS_BLOCKING_EXECUTOR_V2",
       "status": "CI_ARTIFACTS_INDEPENDENTLY_VERIFIED_PASS",
       "prior_ab_job": "job_05cb127a777d",
-      "live_test": "DISPATCHED",
+      "live_test": "ACTUAL_EXECUTION_IN_PROGRESS",
       "source": "f5b5c415d73469df7f39ab71d2535c2f476f836e",
       "ci_source": "b8639ce56ee85fa0c57689ed5128ea6c49e2a7d1",
       "ci_run": 46846143131,
@@ -783,14 +785,20 @@
       ],
       "last_observation": {
         "job": "job_d656823125ba",
-        "status": "running",
-        "started_at": null,
-        "output_empty": true,
+        "status": "ACTUAL_PRODUCT_EXECUTION_CONFIRMED",
+        "run": "20261202T091803Z-51433",
+        "source": "f5b5c415d73469df7f39ab71d2535c2f476f836e",
         "host": "DESKTOP-EDHHFAG",
-        "host_operational": true,
-        "agent_version": "0.23.60",
-        "scope": "DISPATCH_RECEIPT_ONLY_NOT_EXECUTION_PROOF"
-      }
+        "actual_start_utc": "2026-12-02T09:18:03Z",
+        "consent_entered": true,
+        "nav_success": 1,
+        "stop_verified": 1,
+        "active_leg": "TO_RETURN",
+        "ui_journal_lines_observed": 1424,
+        "first_error": null,
+        "scope": "LIVE_PARTIAL_NOT_TERMINAL"
+      },
+      "join_reviewer": "scripts/smartdish_qw02_event_ui_rtf_join.py"
     }
   }
 }
