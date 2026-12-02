@@ -187,8 +187,8 @@ if [[ "${SMARTDISH_E_SENTINELX_DEV_OFF:-0}" != 0 ]]; then
      "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" == 1 &&
      "${SMARTDISH_E_RTF05_OFFLINE_TF:-0}" == 1 &&
      "${SMARTDISH_E_RTF06_TF_INGRESS:-0}" == 1 &&
-     "${SMARTDISH_E_RTF07_PASSIVE_RVIZ:-0}" == 1 &&
-     "${SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT:-0}" == 0 ]] || { echo E_SENTINELX_DEV_OFF_SCOPE; exit 2; }
+     "${SMARTDISH_E_RTF07_PASSIVE_RVIZ:-0}" == 1 ]] || { echo E_SENTINELX_DEV_OFF_SCOPE; exit 2; }
+  PYTHONPATH="$WORK/scripts" /usr/bin/python3 -c 'from smartdish_e_sentinelx_off_profile import profile; import os; print("E_SENTINELX_OFF_PROFILE="+profile(os.environ))' || { echo E_SENTINELX_DEV_OFF_SCOPE; exit 2; }
   echo 'E_SENTINELX_DEV_OFF_DELEGATED_TTY; final_owner_acceptance=HOLD'
 fi
 printf '\n실행 승인 대기: %s 를 입력하고 Enter를 누르십시오.\n' "$CONSENT"

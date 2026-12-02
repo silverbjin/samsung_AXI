@@ -29,14 +29,17 @@ def run(out):
     from smartdish_e_product_owner_scope import require_owner,off_mode
     require_owner(os.environ["SMARTDISH_E_SOURCE_SHA"],os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"])
     if not off_mode():raise RuntimeError("E_OWNER_OFF_UI_SCOPE")
+    delegated_profile=None
     flag=os.environ.get("SMARTDISH_E_SENTINELX_DEV_OFF","0")
     delegated=flag=="1"
     if flag not in ("0","1"):raise RuntimeError("E_SENTINELX_DEV_OFF_SCOPE")
     if delegated:
         import socket
         required=("SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER","SMARTDISH_E_RTF05_OFFLINE_TF","SMARTDISH_E_RTF06_TF_INGRESS","SMARTDISH_E_RTF07_PASSIVE_RVIZ")
-        if os.geteuid()==0 or socket.gethostname().lower()!="desktop-edhhfag" or any(os.environ.get(k)!="1" for k in required) or os.environ.get("SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT","0")!="0" or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST":
+        if os.geteuid()==0 or socket.gethostname().lower()!="desktop-edhhfag" or any(os.environ.get(k)!="1" for k in required) or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST":
             raise RuntimeError("E_SENTINELX_DEV_OFF_SCOPE")
+        from smartdish_e_sentinelx_off_profile import profile
+        delegated_profile=profile(os.environ)
         from smartdish_e_arch_request_transport import snapshot
     import tkinter as tk
     import rclpy
@@ -87,7 +90,7 @@ def run(out):
                 if str(view.start_button.cget("state"))=="normal":
                     gate=snapshot(node,pubs["request"],require_shadow=True)
                     if gate["ready"]:
-                        record("sentinelx_dev_off_start",dict(scope="SENTINELX_DEV_OFF",source_sha=os.environ["SMARTDISH_E_SOURCE_SHA"],run_id=os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"],table_id="T03",ai_enabled=False,owner_acceptance="HOLD",transport=gate))
+                        record("sentinelx_dev_off_start",dict(scope="SENTINELX_DEV_OFF",source_sha=os.environ["SMARTDISH_E_SOURCE_SHA"],run_id=os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"],table_id="T03",ai_enabled=False,owner_acceptance="HOLD",transport=gate,execution_profile=delegated_profile))
                         invoked=True
                         view.start_button.invoke()
                         if not view.request_id:raise RuntimeError("E_SENTINELX_DEV_OFF_START_MISSING")

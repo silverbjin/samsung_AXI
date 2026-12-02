@@ -50,6 +50,15 @@ class T(unittest.TestCase):
             self.assertEqual(check()["owner_acceptance"],"REVIEW_REQUIRED")
             for u,r,ev in [(ui[1:],result,e),(ui,result|{"automatic_click":False},e),(ui,result,e|{"run_id":"wrong"}),(ui[:1]+[ui[1]|{"body":{"ready":False}}]+ui[2:],result,e),(ui+[ui[0]],result,e)]:
                 with self.assertRaises(ValueError):check(u,r,ev)
+    def test_delegated_profile_scope(self):
+        from smartdish_e_sentinelx_off_profile import profile,D,QW,PROFILE_FLAG
+        e={k:"1" for k in ("SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER","SMARTDISH_E_RTF05_OFFLINE_TF","SMARTDISH_E_RTF06_TF_INGRESS","SMARTDISH_E_RTF07_PASSIVE_RVIZ")}
+        self.assertEqual(profile(e),D)
+        with self.assertRaises(RuntimeError):profile(e|{"SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT":"1"})
+        q=e|{PROFILE_FLAG:QW,"SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT":"1","SMARTDISH_E_QW02_RVIZ_FPS":"10"}
+        self.assertEqual(profile(q),QW)
+        for k,v in ((PROFILE_FLAG,"ANY"),("SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT","0"),("SMARTDISH_E_QW02_RVIZ_FPS","30"),("SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER","0")):
+            with self.assertRaises(RuntimeError):profile(q|{k:v})
     def test_release_pin_refused_before_platform(self):
         for file,envname in [("smartdish_e_product_owner_bootstrap.sh","SMARTDISH_E_BOOTSTRAP_SHA"),("smartdish_e_product_owner_once.sh","SMARTDISH_E_SOURCE_SHA")]:
             r=subprocess.run(["bash",str(ROOT/"scripts"/file),"--off-test"],env=os.environ|{envname:PIN,"SMARTDISH_E_OWNER_RELEASE_SHA":"b"*40},capture_output=True,text=True)

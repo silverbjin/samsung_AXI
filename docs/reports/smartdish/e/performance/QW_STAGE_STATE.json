@@ -79,12 +79,8 @@
     }
   ],
   "next": {
-    "task": "QW07_JOIN_PRODUCT_REGRESSION_AND_PREPARE_OWNER_RTF",
-    "status": "CI_DISPATCHED_OWNER_TTY_REQUIRED",
-    "ci_source": "d8ae04925d2266530fc873cf4339825f8035ecf9",
-    "ci_branch": "feat/smartdish-rtf-qw07-product-qualification",
-    "ci_run": 46835249992,
-    "scope": "QW03_05_CI_ACTUAL_OFF_QW06_NOT_ACTIVE",
+    "task": "QW07_LOCAL_NATIVE_CONTACT_ACTUAL_OFF",
+    "status": "READY_LOCAL_ADMISSION_AND_DISPATCH",
     "goal_pass": false,
     "product_acceptance": false
   },
@@ -103,7 +99,7 @@
     "QW04": "COMPONENT_CI_PASS_15_DDS_ARTIFACT_VERIFIED",
     "QW05": "COMPONENT_CI_PASS_ARTIFACT_VERIFIED",
     "QW06": "OFFLINE_ARCHIVE_AND_COMPONENT_CI_PASS_NOT_LIVE",
-    "QW07": "PRODUCT_CI_REGISTERED_OWNER_RTF_NOT_RUN"
+    "QW07": "CI_RED_LOCAL_DIAGNOSTIC_PROFILE_PREPARED"
   },
   "shutdown": "RED_GAZEBO_SEGFAULT_AND_TRUNCATED_LAST_TICK",
   "motion_authorization": "DELEGATED_DEV_OFF_ONLY_FINAL_OWNER_HOLD",
@@ -490,5 +486,39 @@
     ],
     "steps": 10000,
     "negative": 5
+  },
+  "qw07_ci_red": {
+    "run": 46835249992,
+    "source": "d8ae04925d2266530fc873cf4339825f8035ecf9",
+    "artifact": 15582082964,
+    "zip_sha256": "c6a7c82ca0c1533365fd4e3aab478db29a413fd613f41fb17e88eec09c270c14",
+    "archive_sha256": "6282a4e92e41328be12b0137fe6723a0e445e2aa1009b0432779cb2dc32ffd17",
+    "internal_verified": 131,
+    "first_error": "E_MOVING_SENSOR_OR_GRAPH",
+    "faults": [
+      "ODOM_FRESHNESS",
+      "ACTUAL_VELOCITY_LIMIT"
+    ],
+    "odom_age_s": 0.317649,
+    "original_odom_receive_gap_s": 0.365186572,
+    "first_fault_seq": 134,
+    "accepted_to_cancel_s": 2.365828148,
+    "projection_decoded": 1906,
+    "projection_failed": 0,
+    "stop_verified": true,
+    "cleanup": true,
+    "decision": "CI_RED_RAW_ODOM_AND_SHADOW_GAP_NO_CAUSAL_ATTRIBUTION"
+  },
+  "delegation": {
+    "policy": "QW07_OFF_SIMULATION_NAMED_PROFILE",
+    "authorized_date": "2026-12-02",
+    "user_scope": "test and acceptance execution delegated",
+    "profiles": [
+      "RTF07_D",
+      "QW03_05_NATIVE"
+    ],
+    "owner_acceptance": "HOLD_UNTIL_EVIDENCE",
+    "safety_limits_unchanged": true,
+    "tool_access_controls_unchanged": true
   }
 }
