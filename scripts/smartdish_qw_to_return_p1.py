@@ -123,13 +123,14 @@ def pose_check(path,pair_path,lo,hi,loaded):
                 max_dish_zerr_m=max_zerr,malformed_after_window=bad_after,
                 scope="STATIC_ECM_SUPPORT_AND_POSE_NOT_FINAL_B_QA")
 
-def arm(name,d,source,world,robot,dishes):
+def arm(name,d,source,world,robot,dishes,*,pose_transport=True,probe=None):
     d.mkdir();need(idle(),"OTHER_SIM_PRESENT")
     loaded=name.endswith("LOADED")
     w=ET.parse(world);obs=[x for x in w.getroot().iter("plugin") if x.get("name")=="smartdish::A04Observer"]
     need(len(obs)==1 and sha(Path(obs[0].get("filename")))==PLUGIN_SHA,"OBSERVER_SHA")
     need(obs[0].findtext("pose_transport_diagnostics")=="true","OBSERVER_POLICY")
     obs[0].find("output").text=str(d/"ecm")
+    if not pose_transport:obs[0].find("pose_transport_diagnostics").text="false"
     wf=d/"world.sdf";w.write(wf,encoding="utf-8",xml_declaration=True)
     env=os.environ.copy();env.update(GZ_PARTITION="qw_payload_"+str(os.getpid())+"_"+name,
        GALLIUM_DRIVER="d3d12",MESA_D3D12_DEFAULT_ADAPTER_NAME="NVIDIA",ROS_DOMAIN_ID="179",ROS_AUTOMATIC_DISCOVERY_RANGE="LOCALHOST")
@@ -140,7 +141,7 @@ def arm(name,d,source,world,robot,dishes):
     env["GZ_SIM_RESOURCE_PATH"]=str(Path(share.strip())/"models")+":"+env.get("GZ_SIM_RESOURCE_PATH","")
     r=dict(arm=name,loaded=loaded,source_sha=source,runtime_sha=RUNTIME,source_world_sha=WORLD_SHA,
            source_robot_sha=ROBOT_SHA,observer_sha=PLUGIN_SHA,dish_shas=list(DISH_SHAS) if loaded else [],
-           pose=POSE,gui=True,goal_count=0,motion_authorization="NONE",product_acceptance=False)
+           pose=POSE,gui=True,pose_transport_diagnostics=pose_transport,goal_count=0,motion_authorization="NONE",product_acceptance=False)
     p=q=t=None;rows=[]
     with (d/"sim.log").open("w") as log,(d/"stats.jsonl").open("w") as stats:
         try:
@@ -161,7 +162,10 @@ def arm(name,d,source,world,robot,dishes):
             rc,v=call(["gz","topic","-l"],env,5);(d/"topics.txt").write_text(v)
             need(rc==0 and all(x in v.splitlines() for x in ("/scan","/camera/image_raw","/smartdish/tray/image_raw")),"SENSOR_TOPICS")
             wait_sim(rows,p,q,10)
-            a,b=wait_sim(rows,p,q,20.2)
+            if probe is not None:probe.start(p.pid,d/"thread_samples.jsonl")
+            try:a,b=wait_sim(rows,p,q,20.2)
+            finally:
+                if probe is not None:r["thread_probe"]=probe.finish()
             m=window(rows,a["steady_ns"],b["steady_ns"])
             need(m["samples"]>=80 and m["sim_ns"]>=20*NS and .95<=m["native_real_to_steady"]<=1.05,"METRIC_COVERAGE")
             r["rtf"]=m;r["sim_bounds"]=[a["sim_ns"],b["sim_ns"]]

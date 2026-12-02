@@ -148,3 +148,5 @@
 - 2026-11-27 | **C19 actual safe main release verified:** [PR #60](https://github.com/silverbjin/samsung_AXI/pull/60) MERGED SHA `c997e7e7ad884928dd7fffbd01c0e28ffcfd0f6b`, [L0 74 PASS/L1 3-package #45922997619](https://github.com/silverbjin/samsung_AXI/actions/runs/45922997619); research [Draft #58](https://github.com/silverbjin/samsung_AXI/pull/58) CLOSED NOT_MERGED, history preserved; C20 [#59](https://github.com/silverbjin/samsung_AXI/issues/59) OPEN NOT APPROVED. [최종 인수 원장](reports/acceptance/SMARTDISH_C17_C19_SAFE_RELEASE_20261127_KO.md). AI OFF remains E L3 PASS, no new WSL2, Test sealed.
 
 - 2026-12-02 · QW P2 · [스케줄러 읽기 전용 계측](reports/tasks/2026-12-02_QW_P2_SCHEDSTAT.md) · 로컬 단위 검수 완료 / WSL2 미실행
+
+- 2026-12-02 · QW P2 · [정지 GUI 분리 검수](reports/tasks/2026-12-02_QW_P2_ISOLATION_FIXTURE.md) · CI 및 실제 검수 대기
