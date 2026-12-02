@@ -1,0 +1,2 @@
+# QW02-R01/R02 — 실제 UI 독립 진단 실행기
+기존 QW01 실제 GUI/Nav2 read-only launch 및 동일 SDF/params를 재사용. RViz 10fps 고정, no motion bridge/goal, RecoveryView 실제 Tk UI를 사용하되 request/staff publishers 자체를 생성하지 않음. UI OFF/ON ABBA 이후 persistent executor 후보 비교. 실제 D 상태 트래픽 없는 idle fixture 한계 명시. UI polling .01s/5 spin 그대로 유지하고 executor만 독립 변수. CPU time/loops/spins와 native RTF 기록; UI 이벤트 기록 I/O 및 active UI rendering은 후속 R02 실제 제품 검수. 이전 제품 runtime 및 승인 계약 변경 없음. 카메라 job이 끝나고 잔존 0 확인 전에는 실행 금지. 실제 결과 아직 미확보.

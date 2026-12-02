@@ -79,8 +79,10 @@
     }
   ],
   "next": {
-    "task": "QW02_R_CAMERA_SCREEN_DISPATCH",
-    "status": "READY",
+    "task": "QW02_R_CAMERA_SCREEN_JOIN_THEN_UI",
+    "status": "DISPATCHED",
+    "source": "3e98624a52b1f6ba1daf633cb1ab76d30e917c59",
+    "job": "job_8b58698e9be7",
     "goal_pass": false,
     "product_acceptance": false
   },
@@ -551,8 +553,8 @@
   "qw02_remediation": {
     "plan": "docs/plans/SMARTDISH_QW02_REMEDIATION_KO.md",
     "stages": {
-      "R01": "READY",
-      "R02": "PENDING",
+      "R01": "HARNESS_IMPLEMENTED",
+      "R02": "PERSISTENT_EXECUTOR_FIXTURE_IMPLEMENTED",
       "R03": "SDF_CANDIDATE_IMPLEMENTED",
       "R04": "SUPERSEDED_FRONT_REMOVAL",
       "R05": "READY",
@@ -594,7 +596,17 @@
         "PRODUCT_CANDIDATE",
         "BASELINE_B"
       ],
-      "status": "READY"
+      "status": "DISPATCHED",
+      "job": "job_8b58698e9be7",
+      "source": "3e98624a52b1f6ba1daf633cb1ab76d30e917c59"
+    },
+    "ui_screen": {
+      "scope": "REAL_TK_RECOVERY_VIEW_IDLE_NO_GOAL_READ_ONLY",
+      "stages": [
+        "R01",
+        "R02"
+      ],
+      "status": "READY_WAIT_FOR_CAMERA_JOB_TO_FINISH"
     }
   }
 }
