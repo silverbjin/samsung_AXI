@@ -329,7 +329,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         runtime=ProductRuntime(node,target,scene,static,out/"product_receipts",e["source_sha"],
             accepted_hook=lambda rid,leg,uid:accepted_hook(mailbox,d,rid,leg,uid),
             cm_active=cm_active,physical=phys,shared_clock=clock,
-            goal_ready_wait_s=GOAL_READY_WAIT_S,goal_gate=goal_gate,goal_authorize=authorize,scan_input=state.get("_scan_sync"))
+            goal_ready_wait_s=GOAL_READY_WAIT_S,goal_gate=goal_gate,goal_authorize=authorize,scan_input=state.get("_scan_sync"),camera_phase=state.get("_qw08_phase"))
         e["goal_ready_wait_s"]=GOAL_READY_WAIT_S
         if preaccept:runtime.nav.before_send=lambda req:arch_shadow.preaccept.dispatch(req,list(runtime.transfer.loaded_ids) if req["leg"]=="TO_RETURN" else [])
         runtime.nav.timeout=float(timing.nav_wall_s)

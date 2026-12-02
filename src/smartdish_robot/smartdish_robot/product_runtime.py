@@ -18,7 +18,7 @@ from .product_goal_gate import DeferredGoal
 class ProductRuntime:
     def __init__(self,node,poses,scene,world_dir,evidence_dir,source_sha,
                  *,accepted_hook,cm_active,transfer_timeout=20.,physical=None,shared_clock=None,
-                 goal_ready_wait_s=0.,goal_gate=lambda:True,goal_authorize=lambda _:True,scan_input=None):
+                 goal_ready_wait_s=0.,goal_gate=lambda:True,goal_authorize=lambda _:True,scan_input=None,camera_phase=None):
         from rclpy.qos import QoSProfile,ReliabilityPolicy,DurabilityPolicy,qos_profile_sensor_data
         from rosgraph_msgs.msg import Clock
         from nav_msgs.msg import Odometry
@@ -31,7 +31,7 @@ class ProductRuntime:
         self.physics=physical if physical is not None else PhysicalOperations()
         self.clock=shared_clock if shared_clock is not None else deque(maxlen=4096)
         self.odom_xy=None;self.odom_n=0;self.odom_at=None;self.scan_n=0;self.scan_at=None
-        self.scan_input=scan_input
+        self.scan_input=scan_input;self.camera_phase=camera_phase
         self.amcl=None;self.amcl_at=None;self.motion=None;self.pending=None;self.armed=False
         self.clock_fault=False;self.current_request_id=None;self.nav_fault_logged=False
         self.closed_requests=set()
@@ -111,7 +111,7 @@ class ProductRuntime:
         home=resolve_pose(self.poses,"HOME")
         require(math.dist(self.amcl,(home.x,home.y))<=.8,"START_NOT_HOME")
         require(self.node.count_publishers("/smartdish/tray/image_raw")==1 and
-                self.physics.cache.select(0,time.monotonic()) is not None,"TRAY_RGB_NOT_READY")
+                (self.camera_phase.ready(self.physics) if self.camera_phase is not None else self.physics.cache.select(0,time.monotonic()) is not None),"TRAY_RGB_NOT_READY")
         receipt=self.transfer.arm_verified()
         self.armed=True;self.event("READY",receipt)
         return receipt
@@ -233,10 +233,17 @@ class ProductRuntime:
         self.advance_goal()
         if self.pending is not None:
             req=self.pending;self.pending=None
-            try:self.publish("dish_transfer_result",self.transfer.run(req))
+            try:
+                deadline=time.monotonic()+self.transfer.timeout
+                ack=self.transfer.run(req)
+                if self.camera_phase is not None and req["operation"]=="LOAD" and ack["status"]=="ACK":
+                    self.camera_phase.capture(self,ack,deadline)
+                    require(time.monotonic()<deadline,"QW08_TRANSFER_DEADLINE")
+                self.publish("dish_transfer_result",ack)
             except (ContractError,OSError,RuntimeError,ValueError) as exc:
                 self.transfer.locked=True
                 self.event("TRANSFER_UNVERIFIED_NO_ACK",{"reason":str(exc)})
+                if self.camera_phase is not None:raise
 
 def make_product_runtime(*,approved=False,poses,scene,world_dir,evidence_dir,source_sha,
                          accepted_hook,cm_active,transfer_timeout=20.):

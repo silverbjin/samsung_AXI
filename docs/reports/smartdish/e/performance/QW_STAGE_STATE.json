@@ -80,7 +80,7 @@
   ],
   "next": {
     "task": "QW02_R08_640X480_TRIGGER_RUNTIME_QUALIFICATION",
-    "status": "READY_PHASE_AWARE_RUNTIME_IMPLEMENTATION",
+    "status": "PHASE_RUNTIME_CI_PENDING",
     "product_acceptance": false
   },
   "orchestrator": {
@@ -558,7 +558,7 @@
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_FIXTURE_ACTUAL_PASS_320_DEFERRED",
       "R07": "PENDING",
-      "R08": "640_COMPONENT_AND_SENSOR_RETAINED_BASELINE_JOIN_PASS_RUNTIME_WIRING_PENDING",
+      "R08": "PHASE_AWARE_OFF_RUNTIME_CANDIDATE_CI_PENDING",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -902,6 +902,21 @@
       "scope": "COMPONENT_BASELINE_POLICY_ONLY_NOT_LIVE",
       "goal_pass": false,
       "product_acceptance": false
+    },
+    "r08_runtime_candidate": {
+      "parent": "8014afbd27615fb29bfb62a0b80652bb92f4d9ed",
+      "mode_flag": "SMARTDISH_E_QW08_CAMERA_MODE",
+      "arms": [
+        "BASELINE",
+        "TRIGGERED"
+      ],
+      "scope": "OPT_IN_DELEGATED_OWNER_OFF_DIAGNOSTIC",
+      "startup": "TRIGGER_TRANSPORT_NOT_SYNTHETIC_RGB",
+      "capture": "COMMITTED_LOAD_ACK_BEFORE_PUBLISH_WITHIN_EXISTING_DEADLINE",
+      "observer": "INDEPENDENT_DDS_EXECUTOR_REPORTED_LOSS_ONLY",
+      "native_observer_pending": true,
+      "product_acceptance": false,
+      "goal_pass": false
     }
   },
   "branch_management": {

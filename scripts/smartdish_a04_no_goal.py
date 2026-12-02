@@ -185,7 +185,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
     if product_session is not None:
         evidence["scope"]=product_scope
         evidence["private_model_loaded"]=False;evidence["synthetic_model_loaded"]=False
-    proc=node=None;log=None;initialized=False;clock=deque(maxlen=4096);manager_clients={};scan_receiver=None;tf_ingress=None
+    proc=node=None;log=None;qw08=None;initialized=False;clock=deque(maxlen=4096);manager_clients={};scan_receiver=None;tf_ingress=None
     import rclpy
     from rclpy.qos import QoSProfile,ReliabilityPolicy,DurabilityPolicy,qos_profile_sensor_data
     from rclpy.parameter import Parameter
@@ -214,6 +214,11 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
         if product_session is not None:
             from smartdish_qw02_camera_policy import verify_product_sensor_baseline
             evidence["front_camera_policy"]=verify_product_sensor_baseline(robot)
+        from smartdish_qw08_runtime import mode as qw08_mode,overlay as qw08_overlay
+        camera_mode=qw08_mode(os.environ,owner,ai_off)
+        if camera_mode is not None:
+            require(product_session is not None,"QW08_PRODUCT_REQUIRED")
+            evidence["qw08_camera"]=qw08_overlay(robot,bridge,camera_mode)
         sources=None
         if a.motion:
             from smartdish_a04_motion import instrument,moving_params,localization_map
@@ -263,6 +268,9 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
         rclpy.init(domain_id=int(os.environ["ROS_DOMAIN_ID"]));initialized=True
         node=rclpy.create_node("smartdish_navigation_adapter" if product_session is not None else "smartdish_a04_no_goal",parameter_overrides=[Parameter("use_sim_time",value=True)])
         phys.attach(node,clock)
+        if camera_mode is not None:
+            from smartdish_qw08_runtime import Phase
+            qw08=Phase(camera_mode,out,evidence["source_sha"],evidence["run_id"],node)
         if a.motion:manager_clients=make_manager_clients(node,("lifecycle_manager_navigation","lifecycle_manager_localization","a04_clearance_lifecycle"))
         qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)
         latched=QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -326,11 +334,13 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
         def tf_ready():
             if tf_ingress is not None:check(tf_ingress)
             return all(buffer.can_transform("map",n,Time()) for n in ("odom","base_footprint","base_link"))
+        def camera_ready():
+            return qw08.ready(phys) if qw08 is not None else phys.cache.select(0,time.monotonic()) is not None
         def ready():
             return (len(clock)>=3 and state["scan"]>=3 and state["odom"]>=3 and state["amcl"] is not None and
                     state["map"] is not None and (not a.motion or state.get("clearance_map") is not None) and len(state["footprints"])==2 and tf_ready() and
                     phys.fresh_pose(ROBOT) and phys.stop.verified(time.monotonic()) and
-                    phys.cache.select(0,time.monotonic()) is not None and action.server_is_ready())
+                    camera_ready() and action.server_is_ready())
         if product_session is not None:
             # Keep the original 200 s aggregate startup budget. Start the
             # navigation manager only after the base/localization and graph are
@@ -352,7 +362,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
                     amcl=state["amcl"] is not None,map=state["map"] is not None,
                     clearance=state.get("clearance_map") is not None,tf=tf_ready(),
                     pose=bool(phys.fresh_pose(ROBOT)),stop=phys.stop.verified(time.monotonic()),
-                    rgb=phys.cache.select(0,time.monotonic()) is not None)
+                    **({"trigger_transport":camera_ready()} if camera_mode=="TRIGGERED" else {"rgb":camera_ready()}))
             def discovery():
                 service_names={n for n,_ in node.get_service_names_and_types()}
                 flags=base_flags()
@@ -485,10 +495,16 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
         require(FIXTURE in models and ROBOT in models and not any(n.startswith("smartdish_product_dish_") for n in models),"INITIAL_ENTITIES")
         evidence["initial_entities"]={"fixture_id":models[FIXTURE],"robot_id":models[ROBOT],"tray_dynamic_count":0}
         wait(ready,10,"FRESH_PREPATH")
-        frame=phys.cache.select(0,time.monotonic())
-        (out/"tray.rgb").write_bytes(frame.rgb)
-        Image.frombytes("RGB",(640,480),frame.rgb).save(out/"tray.png")
-        evidence["rgb"]={"stamp_ns":frame.stamp_ns,"frame_id":frame.frame_id,"rgb_sha256":sha(out/"tray.rgb"),"png_sha256":sha(out/"tray.png")}
+        if camera_mode=="TRIGGERED":
+            require(qw08.ready(phys),"QW08_STARTUP_TRANSPORT")
+            evidence["qw08_startup"]=dict(scope="TRANSPORT_ONLY_NO_RGB_FRAME",sim_ns=clock[-1],
+                image_publishers=node.count_publishers("/smartdish/tray/image_raw"),trigger_subscribers=qw08.pub.get_subscription_count(),
+                observer_received_frames=len(qw08.observer.frames))
+        else:
+            frame=phys.cache.select(0,time.monotonic())
+            (out/"tray.rgb").write_bytes(frame.rgb)
+            Image.frombytes("RGB",(640,480),frame.rgb).save(out/"tray.png")
+            evidence["rgb"]={"stamp_ns":frame.stamp_ns,"frame_id":frame.frame_id,"rgb_sha256":sha(out/"tray.rgb"),"png_sha256":sha(out/"tray.png")}
         for topic,m,expected in (("/map",state["map"],loc_grid),("/a04/clearance_map" if a.motion else "/map",state.get("clearance_map",state["map"]),grid)):
             require(m.header.frame_id=="map" and (m.info.height,m.info.width)==expected.shape,"LIVE_MAP_SHAPE_"+topic)
             actual=np.array(m.data).reshape(expected.shape);require(np.array_equal(actual,expected),"LIVE_MAP_PIXEL_DRIFT_"+topic)
@@ -608,6 +624,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
                 evidence["scope"]="ACTUAL_CI_MOTION_ONLY_NOT_PRODUCT_INTEGRATION"
                 evidence["verdict"]="ACTUAL_A_MOTION_DIAGNOSTIC_COMPLETE"
             else:
+                if qw08 is not None:state["_qw08_phase"]=qw08
                 product_session(node,out,phys,g,sources,buffer,state,clock,evidence,scene,static,target,spin,wait)
                 evidence["scope"]=product_scope
                 evidence["verdict"]="ACTUAL_E_MISSION_COMPLETE_PENDING_SHUTDOWN"
@@ -672,6 +689,12 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
                 require(tr["thread_joined"] and tr["error"] is None and tr["health_fault"] is None,"RTF06_INGRESS_SHUTDOWN")
             except Exception as exc:
                 evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
+        if qw08 is not None:
+            try:
+                evidence["qw08_observer"]=qw08.close()
+                require(evidence["qw08_observer"]["reported_lost"]==0 and evidence["qw08_observer"]["error"] is None,"QW08_OBSERVER_LOSS")
+            except Exception as exc:
+                evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
         if node:node.destroy_node()
         if initialized and rclpy.ok():rclpy.shutdown()
         if log:log.close()
@@ -702,7 +725,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
                         from smartdish_e_product_pose_diagnostics import transport_summary
                         evidence["pose_transport_review"]=transport_summary(out/"ecm_pose_transport.tsv")
                         require(evidence["pose_transport_review"]["robot_rows"]>0 and not evidence["pose_transport_review"]["errors"],"E_TRANSPORT_DIAGNOSTICS_INCOMPLETE")
-                        evidence["verdict"]=product_verdict
+                        evidence["verdict"]="E_QW08_DIAGNOSTIC_COMPLETE_NOT_ACCEPTANCE" if qw08 is not None else product_verdict
                         evidence["moving"]["verdict"]=evidence["verdict"]
                         evidence["clearance_gate"]="E_ACTUAL_CI_CANDIDATE_MAP_CLEARANCE_PASS" if owner is None else "E_ACTUAL_OWNER_CANDIDATE_MAP_CLEARANCE_PASS"
                     else:
@@ -713,7 +736,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
                 if evidence.get("first_error") is None:
                     evidence["first_error"]=repr(exc);evidence["verdict"]="FAIL"
         save(out/"evidence.json",evidence)
-    require(evidence["verdict"]==(product_verdict if product_session is not None else "ACTUAL_A_MOTION_DIAGNOSTIC_COMPLETE" if a.motion else "ACTUAL_NO_GOAL_DIAGNOSTIC_COMPLETE"),evidence["first_error"])
+    require(evidence["verdict"]==(("E_QW08_DIAGNOSTIC_COMPLETE_NOT_ACCEPTANCE" if qw08 is not None else product_verdict) if product_session is not None else "ACTUAL_A_MOTION_DIAGNOSTIC_COMPLETE" if a.motion else "ACTUAL_NO_GOAL_DIAGNOSTIC_COMPLETE"),evidence["first_error"])
 def main():
     p=argparse.ArgumentParser()
     for k in ("out","robot-source","bridge-source","world-source","map","poses","params"):
