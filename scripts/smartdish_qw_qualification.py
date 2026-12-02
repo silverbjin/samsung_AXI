@@ -22,7 +22,9 @@ def main():
     for p in paths:
         assert p.is_file(),p
         cmd=[sys.executable,"-m","unittest","discover","-s",str(p.parent),"-p",p.name,"-v"]
-        x=subprocess.run(cmd,cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        # Historical infrastructure tests import the exact candidate runtime and spawn children.
+        env=os.environ.copy();env["PYTHONPATH"]=str(ROOT/"scripts");env["PYTHONNOUSERSITE"]="1"
+        x=subprocess.run(cmd,cwd=ROOT,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         (out/(p.name+".log")).write_text(x.stdout);print(x.stdout,flush=True)
         results.append(dict(path=str(p.relative_to(ROOT)),exit=x.returncode))
     report=dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],profile=profile,request_id=r["request_id"],results=results,component_pass=all(x["exit"]==0 for x in results),scope="COMPONENT_REGRESSION_ONLY",product_acceptance=False,goal_pass=False)
