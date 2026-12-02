@@ -191,8 +191,24 @@
         "source": "f5fceb24b074992cb623b1f11f577e7d0405e7c0"
       },
       "product_protocol": {
-        "status": "CANDIDATE_PENDING_ACTUAL_DDS",
-        "scope": "ISOLATED_PRODUCT_PROTOCOL_NOT_OWNER",
+        "status": "PASS_ACTUAL_ISOLATED_PRODUCT_PROTOCOL",
+        "source": "fa12450e97d2048bd726841fd4a29b5bbe319b49",
+        "ci_run": 46777225748,
+        "artifact": 15555965596,
+        "digest": "sha256:9a7b275638a130f94a75c8e78329b6f04b13179dcbb51c0548ea2350bf75e283",
+        "topics": 51,
+        "rows": 153,
+        "drop": 0,
+        "raw_exact": true,
+        "startup_data": true,
+        "clean_shutdown": true,
+        "motion_authorization": "NONE"
+      },
+      "owner_wiring": {
+        "status": "OPT_IN_CANDIDATE_PENDING_CI_AND_OWNER_QUALIFICATION",
+        "default_enabled": false,
+        "post_session_conversion": true,
+        "archive_parts_max_bytes": 134217728,
         "motion_authorization": "NONE"
       }
     },

@@ -200,6 +200,15 @@ if [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT:-0}" == 1 ]]; then
 elif [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT:-0}" != 0 ]]; then
   echo RTF80_NATIVE_FLAG_INVALID;exit 2
 fi
+if [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" == 1 ]]; then
+  [[ "$MODE" == --off-test ]] || { echo RTF04_NATIVE_OFF_ONLY;exit 2; }
+  mkdir "$ROOT/native_recorder"
+  cmake -S tests/rtf80_native_spool -B "$STATE/rtf04_native" -DCMAKE_BUILD_TYPE=Release > "$ROOT/native_recorder/build.log" 2>&1
+  cmake --build "$STATE/rtf04_native" --target rtf04_native_protocol -j2 >> "$ROOT/native_recorder/build.log" 2>&1
+  cp "$STATE/rtf04_native/rtf04_native_protocol" "$ROOT/native_recorder/rtf04_native_protocol"
+elif [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" != 0 ]]; then
+  echo RTF04_NATIVE_FLAG_INVALID;exit 2
+fi
 STARTED=1
 /usr/bin/python3 -u scripts/smartdish_e_product_supervisor.py --owner \
   --phase "$ROOT/session/startup_phase.json" --report "$ROOT/supervisor.json" -- \
@@ -207,3 +216,8 @@ STARTED=1
   --out "$ROOT/session" --observer-plugin "$PLUGIN" --robot-source "$ROBOT" \
   --bridge-source src/restaurant_bringup/config/bridge.yaml --world-source src/restaurant_world/worlds/restaurant.sdf \
   --map maps/restaurant_map.yaml --poses src/smartdish_robot/config/table_poses.yaml --params "$PARAMS" 2>&1 | tee "$ROOT/console.log"
+if [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" == 1 ]]; then
+  # The supervisor has joined the complete product session and all owned
+  # processes. No conversion or compression competes with moving control.
+  /usr/bin/python3 scripts/smartdish_e_rtf04_owner_native.py --root "$ROOT" --repo "$WORK" --source-sha "$PIN" --run-id "$RUN" | tee "$ROOT/native_recorder/finalize.log"
+fi

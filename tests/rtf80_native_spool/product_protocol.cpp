@@ -1,7 +1,8 @@
-// RTF04 native product-protocol candidate. CI isolated domain 229 only.
+// RTF04 native product-protocol candidate. CI fixture or explicit Owner OFF.
 // No publishers, service clients, actions, or control authority.
 #include "recorder_core.hpp"
 #include <map>
+#include <cctype>
 #include <regex>
 #include <iomanip>
 #include <sstream>
@@ -32,10 +33,20 @@ static std::map<std::string,std::pair<std::string,std::string>> expected(){
 }
 int main(int argc,char** argv){
  try{
-  require(getuid()!=0&&env("ROS_DOMAIN_ID")=="229"&&env("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST"&&env("SMARTDISH_RTF04_PROTOCOL_FIXTURE")=="1"&&env("GITHUB_ACTIONS")=="true"&&env("CI")=="true"&&fs::exists("/.dockerenv")&&env("WSL_DISTRO_NAME").empty()&&env("SMARTDISH_E_OWNER_CONSENT").empty(),"RTF04_FIXTURE_SCOPE");
-  require(argc==157,"RTF04_ARGUMENTS");
+  require(getuid()!=0&&env("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST","RTF04_LOCAL_SCOPE");
+  bool fixture=env("SMARTDISH_RTF04_PROTOCOL_FIXTURE")=="1";
+  bool owner=env("SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER")=="1";
+  require(fixture!=owner&&argc==157,"RTF04_MODE");
   fs::path out=argv[1];std::string source=argv[2],run=argv[3];
-  require(std::regex_match(source,std::regex("[0-9a-f]{40}"))&&std::regex_match(run,std::regex("[0-9]+"))&&source==env("GITHUB_SHA")&&run==env("GITHUB_RUN_ID"),"RTF04_ID");
+  require(std::regex_match(source,std::regex("[0-9a-f]{40}")),"RTF04_SOURCE");
+  if(fixture){
+   require(env("ROS_DOMAIN_ID")=="229"&&env("GITHUB_ACTIONS")=="true"&&env("CI")=="true"&&fs::exists("/.dockerenv")&&env("WSL_DISTRO_NAME").empty()&&env("SMARTDISH_E_OWNER_CONSENT").empty()&&std::regex_match(run,std::regex("[0-9]+"))&&source==env("GITHUB_SHA")&&run==env("GITHUB_RUN_ID"),"RTF04_FIXTURE_SCOPE");
+  }else{
+   std::ifstream k("/proc/sys/kernel/osrelease");std::string kernel;std::getline(k,kernel);
+   std::transform(kernel.begin(),kernel.end(),kernel.begin(),[](unsigned char c){return std::tolower(c);});
+   const auto domain=env("ROS_DOMAIN_ID");
+   require(!fs::exists("/.dockerenv")&&env("GITHUB_ACTIONS").empty()&&env("CI")!="true"&&!env("WSL_DISTRO_NAME").empty()&&kernel.find("microsoft")!=std::string::npos&&std::regex_match(domain,std::regex("[0-9]{2,3}"))&&std::stoi(domain)>=80&&std::stoi(domain)<=179&&std::regex_match(run,std::regex("[0-9]{8}T[0-9]{6}Z-[0-9]+"))&&env("SMARTDISH_E_MODEL_MODE")=="off"&&env("SMARTDISH_E_OWNER_CONSENT")=="YES-E-OFF-TEST-GO"&&env("SMARTDISH_E_SOURCE_SHA")==source&&env("SMARTDISH_E_OWNER_RELEASE_SHA")==source&&env("SMARTDISH_E_OWNER_PRODUCT_RUN")==run&&env("SMARTDISH_E_SESSION_TOKEN")=="smartdish-e-owner-"+run&&env("GZ_PARTITION")=="smartdish_a04_owner_"+run&&env("SMARTDISH_E_RTF80_MEASURE")=="1"&&env("SMARTDISH_E_ARCH_OBSERVATION_STARTUP_GATE")=="1"&&env("SMARTDISH_E_ARCH_OWNER_OBSERVATION")=="1"&&env("SMARTDISH_E_CI_PRODUCT_OFF").empty()&&env("SMARTDISH_E_CI_SYNTHETIC_L2").empty(),"RTF04_OWNER_SCOPE");
+  }
   require(fs::is_directory(out)&&!fs::is_symlink(out)&&!fs::exists(out/"raw.spool")&&!fs::exists(out/"ready.json")&&!fs::exists(out/"native_receipt.json"),"RTF04_OUTPUT");
   auto want=expected();std::set<std::string> names;std::vector<Topic> ts;size_t contacts=0;
   for(int i=4;i<argc;i+=3){
@@ -47,7 +58,7 @@ int main(int argc,char** argv){
   }
   require(ts.size()==51&&contacts==28&&want.empty(),"RTF04_MANIFEST");
   const std::string identity="\"source_sha\":\""+source+"\",\"run_id\":\""+run+"\",\"motion_authorization\":\"NONE\"";
-  const std::string scope="\"scope\":\"RTF04_ISOLATED_PRODUCT_PROTOCOL\",";
+  const std::string scope=std::string("\"scope\":\"")+(fixture?"RTF04_ISOLATED_PRODUCT_PROTOCOL":"OWNER_NATIVE_RAW_SPOOL_CANDIDATE")+"\",";
   rclcpp::init(0,nullptr);auto node=std::make_shared<rclcpp::Node>("smartdish_e_rtf04_native_protocol");
   rclcpp::executors::SingleThreadedExecutor ex;ex.add_node(node);Recorder rec(ts,out);
   std::map<std::string,std::pair<U,U>> seen;std::vector<rclcpp::GenericSubscription::SharedPtr> subs;

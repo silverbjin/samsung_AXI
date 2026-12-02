@@ -2,7 +2,7 @@ name: SmartDish RTF04 native product protocol
 on:
   push:
     branches: [feat/smartdish-e-observation-performance]
-    paths: ['tests/rtf80_native_spool/**','tests/smartdish_e_rtf04_product_protocol_dds.py','scripts/smartdish_e_rtf80_native_lifecycle.py','scripts/smartdish_e_rtf80_product_spool.py','.github/workflows/smartdish-rtf04-product-protocol.yml']
+    paths: ['tests/rtf80_native_spool/**','tests/smartdish_e_rtf04_product_protocol_dds.py','scripts/smartdish_e_rtf80_native_lifecycle.py','scripts/smartdish_e_rtf80_product_spool.py','scripts/smartdish_e_rtf04_owner_native.py','scripts/smartdish_e_arch_session_shadow.py','scripts/smartdish_e_product_owner_once.sh','scripts/smartdish_e_arch_owner_review.py','tests/test_smartdish_e_rtf04_owner_native.py','.github/workflows/smartdish-rtf04-product-protocol.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,9 @@ jobs:
           python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_native_lifecycle.py' -v
           python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_product_spool.py' -v
           python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_spool.py' -v
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf04_owner_native.py' -v
+          python -m py_compile scripts/smartdish_e_arch_session_shadow.py scripts/smartdish_e_arch_owner_review.py
+          bash -n scripts/smartdish_e_product_owner_once.sh
           mkdir proof
           docker run --rm -e GITHUB_SHA -e GITHUB_RUN_ID -e GITHUB_ACTIONS=true -e CI=true -v "$PWD:/src:ro" -v "$PWD/proof:/proof" ros:jazzy-ros-base bash -c '
             set -eo pipefail

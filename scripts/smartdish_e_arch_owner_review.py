@@ -24,6 +24,11 @@ def run(a):
             stage="RAW";raw=raw_review(root,a.source_sha,a.run_id)|identity;save(a.out/"arch_shadow_review.json",raw)
             if raw["result"]!="OBSERVATION_INTEGRITY_PASS":raise ValueError("OWNER_RAW_HOLD")
             result["stages"][stage]="PASS"
+            stage="NATIVE_RAW"
+            from smartdish_e_rtf04_owner_native import audit as native_audit
+            nr=native_audit(root,a.repo,a.source_sha,a.run_id,a.mode)
+            if nr is not None:save(a.out/"rtf04_native_archive_review.json",nr)
+            result["stages"][stage]="PASS" if nr is not None else "NOT_REQUESTED"
             stage="SHADOW";s=audit(root,a.source_sha,a.run_id,b,owner_mode=a.mode)|identity;save(a.out/"arch_safety_live_review.json",s)
             if s["result"]!="NOMINAL_SHADOW_COMPARISON_PASS":raise ValueError("OWNER_SHADOW_HOLD")
             result["stages"][stage]="PASS"

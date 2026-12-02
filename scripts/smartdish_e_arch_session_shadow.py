@@ -82,8 +82,24 @@ class SessionShadow:
                     log.close()
                     raise
                 self.children[name]=(p,log)
-            spawn("recorder","smartdish_e_arch_recorder_node.py",["--manifest",str(config),
-                "--out",str(self.root/"raw"),"--source-sha",self.source,"--run-id",self.run,"--gzip"])
+            from smartdish_e_rtf04_owner_native import requested as recorder_requested,admit as admit_recorder
+            if recorder_requested(os.environ):
+                if self.owner_observation is None or self.ai_enabled or not self.safety or not self.nominal_transition or self.preaccept or self.negative_case is not None:
+                    raise ValueError("RTF04_NATIVE_SESSION_SCOPE")
+                from smartdish_e_rtf80_native_lifecycle import NativeChild
+                rows=manifest(self.sources,False);root=self.root.parent.parent;repo=Path(__file__).resolve().parents[1]
+                binary=admit_recorder(root,repo,self.source,self.run,self.owner_observation,rows)
+                raw=self.root/"raw"
+                command=[str(binary),str(raw),self.source,self.run,*[v for x in rows for v in (x["topic"],x["type"],x["qos"])]]
+                child=NativeChild(raw,rows,self.source,self.run,command)
+                child.start()
+                # Existing common close path signals both observer children
+                # once, joins both and records exit evidence. Conversion runs
+                # only after the entire product supervisor has exited cleanly.
+                self.children["recorder"]=(child.proc,child.log)
+            else:
+                spawn("recorder","smartdish_e_arch_recorder_node.py",["--manifest",str(config),
+                    "--out",str(self.root/"raw"),"--source-sha",self.source,"--run-id",self.run,"--gzip"])
             if self.safety:
                 gp=self.root.parent/"static/geometry.json";cp=self.root.parent/"static/contact_sources.json"
                 if json.loads(gp.read_text())!=self.geometry or json.loads(cp.read_text())!=self.sources:
