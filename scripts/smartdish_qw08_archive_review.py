@@ -47,9 +47,13 @@ def review(root,pin,run):
     from smartdish_e_product_mode import no_ai_session
     from smartdish_b_product_evidence_qa import service_review
     import yaml
-    p=root/"session";e=js(p/"evidence.json");c=js(p/"qw08_capture.json")
-    need(e["source_sha"]==c["source_sha"]==pin and e["run_id"]==c["run_id"]==run and e["ai_enabled"] is False,"IDENTITY")
-    need(e["navigate_to_pose_goals_sent"]==3 and e["velocity_commands_published"]==0 and e["moving"]["nav_quiescent"] is True,"MISSION")
+    p=root/"session";e=js(p/"evidence.json")
+    need(e["source_sha"]==pin and e["run_id"]==run,"IDENTITY")
+    if e.get("navigate_to_pose_goals_sent")!=3 or not e.get("moving",{}).get("nav_quiescent"):
+        raise ValueError("QW08_QA_MISSION_INCOMPLETE: "+str(e.get("first_error")))
+    c=js(p/"qw08_capture.json")
+    need(c["source_sha"]==pin and c["run_id"]==run and e["ai_enabled"] is False,"IDENTITY")
+    need(e["velocity_commands_published"]==0,"DIRECT_VELOCITY")
     kind=e["qw08_camera"]["tray_mode"];need(kind==c["mode"] and kind in ("BASELINE","TRIGGERED"),"MODE")
     need(e["verdict"]=="E_QW08_DIAGNOSTIC_COMPLETE_NOT_ACCEPTANCE" and e["first_error"] is None or e["verdict"]=="FAIL" and "ECM_TICK_TRUNCATED_OR_OVERFLOW" in str(e["first_error"]),"UNRELATED_RED")
     need(e["stationary"]["stop_verified"] is True and e["stationary"]["cmd_nonzero_count"]==0,"START_STOP")

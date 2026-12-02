@@ -18,3 +18,7 @@
 - PIN `3461c0101cd02f262f8d5e0748c6eff09a51e049`, CI [46894670104](https://github.com/silverbjin/samsung_AXI/actions/runs/46894670104): 21/21 tests, 3/3 jobs, 3/3 ZIP SHA256/CRC/content 독립 JOIN. WSL2 6 source compile, 10 R08 tests PASS. 원격 PowerShell CRLF/인용부호 오류는 Python 직접 argv 전달로 해결. 기존 제품 프로세스 없음 확인.
 - SentinelX job `job_64b83790847e` 접수, 첫 TRIGGERED run `20261202T134650Z-1159550`. 실제 원격 state.json RUNNING, Owner 원본 증거 디렉터리 생성 확인. 아직 실제 startup_phase 및 주행/trigger/RTF 증거 없음. 새 job 중복 실행 금지. 원본 결과 JOIN 전 성공 판정 금지.
 - BAAB route는 각 arm 원본 archive 검수 이후 다음 arm 진입. 안전/증거/환경 불일치 시 HOLD; 기존 ECM 종료 RED는 명시적 진단 범위에 한함. 독립 최종 B QA 및 Owner 인수 HOLD.
+
+## Cycle 5 — 첫 실제 실행 RED 및 원인 수정
+- 실제 run `20261202T134650Z-1159550`, SentinelX terminal exit2 / Owner exit1. 실제 ros_gz_bridge의 Bool→Boolean bridge 생성 확인, 그러나 동기 `gz topic -i` 2초 timeout으로 READY 실패. 주행 goal 0, trigger 0, image 0. 원본 archive SHA256 `68452bc7d7a9ae5b32afdfb948456aa4d7671420e0c0e6017db382be7d2ddbb2`, observer 18 rows/no loss, joined, cleanup exit0/forced false. 기존 reviewer는 capture 미존재를 먼저 보고했으므로 첫 실제 오류를 우선 보고하도록 변경.
+- 해결: A executor에서 blocking GZ discovery 제거. 기존 startup budget 유지, 비차단 read-only child 최대 3회, attempt 8s 및 bounded cleanup, 실제 GZ subscriber Boolean 확인. 단순 timeout 완화가 아니라 STOP/센서 callback 실행을 방해하지 않는 구조로 변경. Trigger 미발행, 안전 조건 불변. CI/실제 재검수 전 PASS 아님.

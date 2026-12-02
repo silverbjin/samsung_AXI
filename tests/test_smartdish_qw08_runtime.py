@@ -45,4 +45,32 @@ class Tests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,"STOP_OR_AUTHORITY"):guard(r,"r")
         r,a=self.fixture();r.nav.active=object()
         with self.assertRaisesRegex(RuntimeError,"STOP_OR_AUTHORITY"):guard(r,"r")
+    def test_nonblocking_discovery(self):
+        class Proc:
+            rc=None
+            def poll(self):return self.rc
+            def terminate(self):self.rc=-15
+            def kill(self):self.rc=-9
+        now=[0.];calls=[]
+        def spawn(args,**kw):
+            p=Proc();calls.append(p)
+            kw["stdout"].write("Publishers [Address, Message Type]:\\nSubscribers [Address, Message Type]:\\n tcp://local gz.msgs.Boolean\\n".replace("\\n","\n"));kw["stdout"].flush()
+            return p
+        with tempfile.TemporaryDirectory() as d:
+            p=TriggerDiscovery(Path(d),spawn,lambda:now[0])
+            self.assertFalse(p.poll());self.assertFalse(p.poll());self.assertEqual(len(calls),1)
+            now[0]=8.;self.assertFalse(p.poll());self.assertEqual(calls[0].rc,-15)
+            self.assertFalse(p.poll());self.assertFalse(p.poll());self.assertEqual(len(calls),2)
+            calls[1].rc=0;self.assertTrue(p.poll());self.assertTrue(p.poll())
+            self.assertEqual(p.attempts,2);self.assertTrue((Path(d)/"qw08_trigger_topic.txt").is_file())
+    def test_publisher_only_does_not_pass(self):
+        class Proc:
+            def poll(self):return 0
+        def spawn(args,**kw):
+            kw["stdout"].write("Publishers gz.msgs.Boolean\nSubscribers [Address, Message Type]:\n");kw["stdout"].flush()
+            return Proc()
+        with tempfile.TemporaryDirectory() as d:
+            p=TriggerDiscovery(Path(d),spawn)
+            for i in range(6):self.assertFalse(p.poll())
+            with self.assertRaisesRegex(RuntimeError,"EXHAUSTED"):p.poll()
 if __name__=="__main__":unittest.main()

@@ -79,10 +79,8 @@
     }
   ],
   "next": {
-    "task": "QW02_R08_JOIN_ACTUAL_MATCHED_ROUTE",
-    "status": "SENTINELX_JOB_RUNNING",
-    "source_sha": "3461c0101cd02f262f8d5e0748c6eff09a51e049",
-    "job": "job_64b83790847e",
+    "task": "QW02_R08_RETRY_MATCHED_ROUTE_AFTER_DISCOVERY_CI",
+    "status": "DISCOVERY_FIX_CI_PENDING",
     "product_acceptance": false
   },
   "orchestrator": {
@@ -560,7 +558,7 @@
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_FIXTURE_ACTUAL_PASS_320_DEFERRED",
       "R07": "PENDING",
-      "R08": "ACTUAL_MATCHED_ROUTE_DISPATCHED_AWAIT_TERMINAL_JOIN",
+      "R08": "TRIGGER_DISCOVERY_PRE_GOAL_RED_FIXED_NONBLOCKING_CI_PENDING",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -1002,11 +1000,32 @@
         "owner_root_exists": true,
         "startup_phase": null
       },
-      "status": "DISPATCHED_OWNER_ROOT_CREATED_NO_MOTION_EVIDENCE_YET",
+      "status": "TERMINAL_HOLD_BEFORE_GOAL",
       "attempts": 1,
       "completed_arms": 0,
       "product_acceptance": false,
-      "goal_pass": false
+      "goal_pass": false,
+      "terminal": {
+        "job": "job_64b83790847e",
+        "exit": 2,
+        "owner_run_exit": 1,
+        "run_id": "20261202T134650Z-1159550",
+        "goals": 0,
+        "first_error": "TimeoutExpired(['gz', 'topic', '-i', '-t', '/smartdish/tray/trigger'], 2)",
+        "archive_sha256": "68452bc7d7a9ae5b32afdfb948456aa4d7671420e0c0e6017db382be7d2ddbb2",
+        "observer_frames": 0,
+        "observer_lost": 0,
+        "observer_rows": 18,
+        "observer_sha256": "c469261f69e5c5d3f9905613d7beb40b82ead5de911f65093f0a4afc61657582",
+        "cleanup": {
+          "exit": 0,
+          "forced": false
+        },
+        "actual_bridge_created": true,
+        "scope": "PRE_GOAL_RED_NO_RTF",
+        "product_acceptance": false,
+        "goal_pass": false
+      }
     }
   },
   "branch_management": {

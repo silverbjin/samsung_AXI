@@ -105,6 +105,51 @@ class Observer:
         self.executor.shutdown();self.node.destroy_node();self.file.close()
         return dict(scope="INDEPENDENT_DDS_RECEIVE_ONLY",joined=True,error=self.error,reported_lost=self.lost,
                     frames=len(self.frames),rows=self.sequence,trace_sha256=sha(self.out/"qw08_observer.jsonl"))
+class TriggerDiscovery:
+    """Bounded read-only GZ endpoint discovery without blocking A/STOP callbacks."""
+    def __init__(self,out,spawn=subprocess.Popen,now=time.monotonic):
+        self.out=out;self.spawn=spawn;self.now=now
+        self.proc=None;self.log=None;self.path=None;self.attempts=0
+        self.proven=False;self.started=None;self.terminated=False;self.killed=False
+    def poll(self):
+        if self.proven:return True
+        if self.proc is None:
+            need(self.attempts<3,"GZ_TRIGGER_DISCOVERY_EXHAUSTED")
+            self.attempts+=1;self.path=self.out/("qw08_trigger_discovery_%d.txt"%self.attempts)
+            self.log=self.path.open("x")
+            self.started=self.now();self.terminated=False;self.killed=False
+            try:self.proc=self.spawn(["gz","topic","-i","-t",TRIGGER],stdout=self.log,stderr=subprocess.STDOUT,start_new_session=True)
+            except BaseException:
+                self.log.close();self.log=None;raise
+            return False
+        rc=self.proc.poll()
+        if rc is None:
+            age=self.now()-self.started
+            if age>=8 and not self.terminated:self.proc.terminate();self.terminated=True
+            if age>=10 and not self.killed:self.proc.kill();self.killed=True
+            need(age<12,"GZ_TRIGGER_DISCOVERY_CHILD_UNJOINED")
+            return False
+        self.log.close();self.log=None;self.proc=None
+        raw=self.path.read_text(errors="replace")
+        # A publisher advertisement alone is not proof of a GZ subscriber.
+        subscribers=raw.partition("Subscribers")[2]
+        self.proven=rc==0 and not self.terminated and "gz.msgs.Boolean" in subscribers
+        with (self.out/"qw08_trigger_discovery.jsonl").open("a") as f:
+            f.write(json.dumps(dict(attempt=self.attempts,exit=rc,terminated=self.terminated,
+                        sha256=sha(self.path),subscriber_proven=self.proven))+"\n")
+        if self.proven:
+            with (self.out/"qw08_trigger_topic.txt").open("x") as f:f.write(raw)
+        return self.proven
+    def close(self):
+        if self.proc is not None:
+            try:
+                if self.proc.poll() is None:
+                    self.proc.terminate()
+                    try:self.proc.wait(timeout=2)
+                    except subprocess.TimeoutExpired:self.proc.kill();self.proc.wait(timeout=2)
+            finally:
+                if self.log is not None:self.log.close()
+            self.proc=None;self.log=None
 class Phase:
     def __init__(self,kind,out,source,run,node):
         from std_msgs.msg import Bool
@@ -112,18 +157,13 @@ class Phase:
         self.kind=kind;self.out=out;self.source=source;self.run=run;self.node=node
         self.observer=Observer(out);self.Bool=Bool;self.done=None;self.attempted=False
         self.pub=node.create_publisher(Bool,TRIGGER,QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE)) if kind=="TRIGGERED" else None
-        self.gz_proven=False
+        self.discovery=TriggerDiscovery(out) if kind=="TRIGGERED" else None
     def ready(self,physics):
         if not self.observer.ready() or self.node.count_publishers(IMAGE)!=1:return False
         if self.kind=="BASELINE":return physics.cache.select(0,time.monotonic()) is not None
         if self.observer.frames or physics.cache.frames:raise RuntimeError("QW08_UNSOLICITED_STARTUP_FRAME")
         if self.pub.get_subscription_count()!=1 or self.node.count_publishers(TRIGGER)!=1:return False
-        if not self.gz_proven:
-            result=subprocess.run(["gz","topic","-i","-t",TRIGGER],capture_output=True,text=True,timeout=2)
-            if result.returncode or "gz.msgs.Boolean" not in result.stdout or "Subscribers" not in result.stdout:return False
-            (self.out/"qw08_trigger_topic.txt").write_text(result.stdout)
-            self.gz_proven=True
-        return self.gz_proven
+        return self.discovery.poll()
     def capture(self,runtime,ack,deadline):
         if self.done is not None:
             need(self.done["load_receipt_sha256"]==ack["receipt_sha256"],"DUPLICATE_LOAD")
@@ -158,4 +198,9 @@ class Phase:
                 with (self.out/"qw08_capture.json").open("x") as f:json.dump(self.done,f,indent=2)
                 return
         raise RuntimeError("QW08_FRESH_FRAME_TIMEOUT")
-    def close(self):return self.observer.close()
+    def close(self):
+        try:
+            if self.discovery is not None:self.discovery.close()
+        finally:
+            result=self.observer.close()
+        return result
