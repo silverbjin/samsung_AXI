@@ -23,11 +23,14 @@ git -C "$UP" fetch -q --depth 1 origin "$UP_PIN"
 git -C "$UP" checkout -q --detach FETCH_HEAD
 test "$(git -C "$UP" rev-parse HEAD)" = "$UP_PIN"
 printf '%s\n' "$UP_PIN" > "$EVD/upstream_sha.txt"
-SMARTDISH_CI_APT_LOG_DIR="$EVD/apt" bash scripts/smartdish_e_ci_apt.sh git cmake g++ make ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor ros-jazzy-gz-transport-vendor ros-jazzy-gz-msgs-vendor python3-colcon-common-extensions python3-pytest python3-yaml python3-pil python3-numpy python3-scipy xvfb xauth mesa-utils ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-navigation2 ros-jazzy-robot-state-publisher ros-jazzy-tf2-ros python3-tk python3.12-venv
+# The signed mirror helper intentionally changes the disposable container's
+# Ubuntu source URLs. Invoke it exactly once; include optional deps up front.
+apt_extra=()
 if [[ "${SMARTDISH_E_RTF04_CI_NATIVE_RECORDER:-0}" == 1 ]]; then
   [[ "$MODE" == OFF ]] || exit 2
-  SMARTDISH_CI_APT_LOG_DIR="$EVD/apt_native" bash scripts/smartdish_e_ci_apt.sh libssl-dev
+  apt_extra+=(libssl-dev)
 fi
+SMARTDISH_CI_APT_LOG_DIR="$EVD/apt" bash scripts/smartdish_e_ci_apt.sh git cmake g++ make ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor ros-jazzy-gz-transport-vendor ros-jazzy-gz-msgs-vendor python3-colcon-common-extensions python3-pytest python3-yaml python3-pil python3-numpy python3-scipy xvfb xauth mesa-utils ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-navigation2 ros-jazzy-robot-state-publisher ros-jazzy-tf2-ros python3-tk python3.12-venv "${apt_extra[@]}"
 dpkg-query -W -f='${binary:Package}\t${Version}\n' | LC_ALL=C sort > "$EVD/ci_fixture_packages.tsv"
 set +u
 source /opt/ros/jazzy/setup.bash

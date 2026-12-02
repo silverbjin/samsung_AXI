@@ -5,5 +5,8 @@
   "owner_acceptance": "HOLD",
   "paid_ai": false,
   "control_contract": "existing PERF06 OFF scan/pose/startup/contact gates unchanged",
-  "goal_pass": false
+  "goal_pass": false,
+  "cycle": 2,
+  "previous_red": 46778605943,
+  "hypothesis": "second invocation of signed apt mirror helper sees rewritten sources; acquire libssl-dev in first transaction"
 }
