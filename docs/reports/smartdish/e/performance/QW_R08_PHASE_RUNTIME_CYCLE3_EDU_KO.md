@@ -26,3 +26,7 @@
 ### Cycle 5 재검수 dispatch
 - 수정 PIN `25ec874b54dd4428dcdc1ea6061be38146a01e3b`, CI [46895733875](https://github.com/silverbjin/samsung_AXI/actions/runs/46895733875): 23/23 tests, 3/3 jobs, 3/3 ZIP SHA256/CRC/content 독립 JOIN. WSL2 신규 runtime 6/6 tests, changed source compile 2 PASS.
 - 첫 RED job terminal 및 실제 원본 보존 후 SentinelX retry `job_a8a79d2e9046` 접수, 첫 TRIGGERED run `20261202T135132Z-1177450`, 실제 원격 state RUNNING 및 Owner evidence root 생성. 아직 전체 runtime/RTF/독립 B QA 미완료. 중복 dispatch 금지.
+
+## Cycle 6 — 실제 Trigger 전체 미션 및 원본 QA 복구
+- 실제 retry `job_a8a79d2e9046`, run `20261202T135132Z-1177450`: Nav/STOP 3/3, 640×480 RGB 1장, load event 85.725s, frame 85.767s(sim), DDS observer 0 reported loss, 정상 cleanup. 기존 ECM RED 유지. archive SHA256 f1e735a5d18fb3739e02f7e473dbe7cd868af79274b2ee940299cb3c465c655f.
+- QA E_TAR_LIMIT 원인: raw.spool 556728737 bytes >400MB 기존 per-member limit. 총 확장 746422380 bytes <1GB. R08 전용 intake에서 exact raw.spool만 최대 800MB, 다른 파일 400MB 및 전체 1GB/3000개/경로·타입·전체 index 제약 유지. streaming SHA256 사용. 기존 성공 주행 재실행 대신 원본 archive 재검수. 최종 B QA 불변.

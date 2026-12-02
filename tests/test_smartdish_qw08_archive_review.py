@@ -34,4 +34,21 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"OBSERVER"):camera_trace(rows,r,c,t,l,n,k)
         rows,r,c,t,l,n,k=self.trace();t["sim_ns"]=52
         with self.assertRaisesRegex(ValueError,"TRIGGER_CAUSALITY"):camera_trace(rows,r,c,t,l,n,k)
+    def test_scoped_intake_integrity(self):
+        import tempfile,tarfile,hashlib,io
+        from smartdish_qw08_archive_review import intake_qw08
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);a=p/"x.tar.gz";raw=b"original evidence"
+            def make(index,extra=None):
+                with tarfile.open(a,"w:gz") as t:
+                    for n,data in [("a04_live/session/architecture_shadow/raw/raw.spool",raw),("a04_live/SHA256SUMS",index)]+([extra] if extra else []):
+                        m=tarfile.TarInfo(n);m.size=len(data);t.addfile(m,io.BytesIO(data))
+                (p/"side").write_text(hashlib.sha256(a.read_bytes()).hexdigest())
+            index=(hashlib.sha256(raw).hexdigest()+"  ./session/architecture_shadow/raw/raw.spool\n").encode()
+            make(index);r,receipt=intake_qw08(a,p/"side",p/"ok")
+            self.assertEqual(receipt["raw_spool_bytes"],len(raw))
+            make(index,("a04_live/../escape",b"bad"))
+            with self.assertRaisesRegex(ValueError,"TAR_MEMBER"):intake_qw08(a,p/"side",p/"bad")
+            make(b"0"*64+b"  ./session/architecture_shadow/raw/raw.spool\n")
+            with self.assertRaisesRegex(ValueError,"INTERNAL_SHA"):intake_qw08(a,p/"side",p/"bad_hash")
 if __name__=="__main__":unittest.main()

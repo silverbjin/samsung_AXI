@@ -124,11 +124,46 @@ def review(root,pin,run):
     return dict(source_sha=pin,run_id=run,mode=kind,fingerprint=matched,rtf=metric["windows"],camera=camera,
          stop=stop["verdict"],first_error=e["first_error"],scope="INDEPENDENT_R08_DIAGNOSTIC_NOT_FINAL_B_QA",
          native_gz_source_coverage=False,product_acceptance=False,goal_pass=False)
+RAW_SPOOL="a04_live/session/architecture_shadow/raw/raw.spool"
+def intake_qw08(tar,sidecar,dst):
+    """Scoped R08 archive intake: only exact native spool gets a larger member cap.
+    Keep total/count/path/type/index guards. Stream all file hashes, never buffer spool."""
+    import tarfile,shutil
+    from pathlib import PurePosixPath
+    def safe(n):
+        return bool(n and not PurePosixPath(n).is_absolute() and
+                    all(v not in ("",".","..") for v in n.split("/")) and
+                    chr(92) not in n and ":" not in n)
+    digest=sha(tar);need(Path(sidecar).read_text().split()[0]==digest,"TAR_SHA")
+    seen=set();total=0;raw_size=0
+    with tarfile.open(tar,"r:gz") as archive:
+        for m in archive:
+            need(safe(m.name) and m.name not in seen and (m.isfile() or m.isdir()) and not m.issparse(),"TAR_MEMBER")
+            need(m.name.split("/")[0]=="a04_live","TAR_ROOT")
+            seen.add(m.name);total+=m.size
+            cap=800_000_000 if m.name==RAW_SPOOL and m.isfile() else 400_000_000
+            need(total<1_000_000_000 and len(seen)<3000 and 0<=m.size<=cap,"TAR_LIMIT")
+            p=Path(dst)/m.name
+            if m.isdir():p.mkdir(parents=True,exist_ok=True)
+            else:
+                p.parent.mkdir(parents=True,exist_ok=True)
+                with p.open("xb") as f:shutil.copyfileobj(archive.extractfile(m),f,1024*1024)
+                need(p.stat().st_size==m.size,"TAR_SIZE")
+                if m.name==RAW_SPOOL:raw_size=m.size
+    root=Path(dst)/"a04_live";index={}
+    for line in (root/"SHA256SUMS").read_text().splitlines():
+        h,n=line.split("  ",1);n=n.removeprefix("./")
+        need(safe(n) and n not in index and re.fullmatch("[0-9a-f]{64}",h),"INDEX")
+        need(sha(root/n)==h,"INTERNAL_SHA");index[n]=h
+    actual={x.relative_to(root).as_posix() for x in root.rglob("*") if x.is_file()}-{"SHA256SUMS"}
+    need(set(index)==actual,"INDEX_SET")
+    return root,dict(tar_sha256=digest,internal_files=len(index),expanded_bytes=total,raw_spool_bytes=raw_size,
+                     intake_scope="QW08_EXACT_NATIVE_SPOOL_CAP_STREAMED_HASHES")
 def archive(pin,run):
-    from smartdish_e_product_qa_adapter import intake
+    need(re.fullmatch("[0-9a-f]{40}",pin) and re.fullmatch("[0-9]{8}T[0-9]{6}Z-[0-9]+",run),"ARCHIVE_ID")
     root=Path.home()/".local/state/smartdish-e-product"/pin/"runs"/run
     with tempfile.TemporaryDirectory(prefix="qw08-qa-") as d:
-        extracted,identity=intake(root/"a04-live.tar.gz",root/"a04-live.tar.gz.sha256",d)
+        extracted,identity=intake_qw08(root/"a04-live.tar.gz",root/"a04-live.tar.gz.sha256",d)
         return review(extracted,pin,run)|identity
 def compare(arms):
     need(len(arms) in (2,4) and [a["mode"] for a in arms]==["TRIGGERED","BASELINE","BASELINE","TRIGGERED"][:len(arms)],"ORDER")
