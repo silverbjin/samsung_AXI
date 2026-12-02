@@ -103,7 +103,17 @@ def terminal(pin,rid):
             with z.open(entries[0]) as f:
                 for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
             need(h.hexdigest()==decision["proof"]["tar_sha256"],"RTF05_TAR_HASH")
-        decision["off_artifact"]=om;decision["route"]="GREEN_RTF06_REGISTRATION_REQUIRED"
+        decision["off_artifact"]=om
+        perf=json.loads((Path(D)/"RTF80_STAGE_PERFORMANCE_LEDGER.json").read_text())
+        need(perf["goal"]=="OWNER_OFF_RTF80" and perf["status"]=="ACTIVE" and perf["goal_pass"] is False and perf["motion_authorization"]=="NONE" and perf["policy"]["stage_measurement_required"] is True,"STAGE_PERFORMANCE_SCOPE")
+        for stage in ("RTF04","RTF05"):
+            item=perf["stages"][stage]
+            need(item["ci"]["status"]=="PASS" and item["local_diagnostic"]["status"].startswith("PASS_") and item["local_diagnostic"]["summary_sha256"] and item["full_product"]["status"]=="WAITING_REQUIRED_OWNER_CONSENT" and item["full_product"]["native_rtf_delta"] is None,"STAGE_PERFORMANCE_RECORD:"+stage)
+        need(perf["stages"]["RTF05"]["ci"]["source"]==pin and perf["stages"]["RTF05"]["ci"]["run"]==rid,"STAGE_PERFORMANCE_SOURCE")
+        decision["stage_performance"]={stage:perf["stages"][stage] for stage in ("RTF04","RTF05")}
+        decision["route"]="GREEN_RTF06_REGISTRATION_REQUIRED"
+        decision["full_product_attribution"]="HOLD_MATCHED_OWNER_GUI_AB"
+        decision["rtf06_performance_requirement"]="MATCHED_SENTINELX_LOCAL_MEASUREMENT_AND_OWNER_AB;NO_GOAL_PASS_ON_FIXTURE"
     else:
         decision["route"]="ACTIVE_BLOCKED_UNREGISTERED_RTF05_RED"
         try:
