@@ -79,15 +79,11 @@
     }
   ],
   "next": {
-    "task": "QW02_R02_JOIN_UI_FIRST_CI",
-    "status": "DISPATCHED",
-    "source": "455f89a671358ed8545eb428e97bb049360700c8",
-    "ci_run": 46842608404,
-    "ci_branch": "feat/smartdish-qw02-ui-priority-qualification",
-    "scope": "UI_THEN_CAMERA_320_COMPONENT_ONLY",
-    "parallel_hold": "R01_REMOTE_DISPATCH_BLOCKED_NO_APPROVAL_INTERFACE",
+    "task": "QW02_PRODUCT_FRONT_ONLY_THEN_UI_ACTUAL_RTF",
+    "status": "READY",
     "goal_pass": false,
-    "product_acceptance": false
+    "product_acceptance": false,
+    "scope": "EXISTING_AUTHORIZED_ACTUAL_GUI_OFF_PRODUCT_NOT_BLOCKED_UI_FIXTURE"
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -557,13 +553,13 @@
     "plan": "docs/plans/SMARTDISH_QW02_REMEDIATION_KO.md",
     "stages": {
       "R01": "HOLD_REMOTE_DISPATCH_BLOCKED",
-      "R02": "PRODUCT_OFF_UI_CANDIDATE_CI_REGISTERED",
+      "R02": "COMPONENT_CI_JOBS_PASS_OWNER_RTF_REQUIRED",
       "R03": "IMPLEMENTED_HEADLESS_CEILING_GUI_PENDING",
       "R04": "SUPERSEDED_FRONT_REMOVAL",
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_ACTUAL_PASS_320X280_CANDIDATE_PENDING",
       "R07": "PENDING",
-      "R08": "UPDATED_320X280_PHASE_CONTRACT_PENDING_CI_RUNTIME_NOT_ACTIVE",
+      "R08": "320X280_COMPONENT_CI_JOBS_PASS_RUNTIME_NOT_ACTIVE",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -641,12 +637,30 @@
     },
     "ui_priority_ci": {
       "task": "QW02_R02_JOIN_UI_FIRST_CI",
-      "status": "DISPATCHED",
+      "status": "JOBS_SUCCESS_ARTIFACT_JOIN_PENDING",
       "source": "455f89a671358ed8545eb428e97bb049360700c8",
       "ci_run": 46842608404,
       "ci_branch": "feat/smartdish-qw02-ui-priority-qualification",
       "scope": "UI_THEN_CAMERA_320_COMPONENT_ONLY",
       "parallel_hold": "R01_REMOTE_DISPATCH_BLOCKED_NO_APPROVAL_INTERFACE",
+      "goal_pass": false,
+      "product_acceptance": false,
+      "jobs": [
+        143326745206,
+        143326846746,
+        143326922969
+      ]
+    },
+    "contract_change_policy": {
+      "required": [
+        "source_commit",
+        "component_CI",
+        "actual_owner_gui_off_RTF",
+        "matched_factor_comparison",
+        "independent_QA",
+        "education_report_commit"
+      ],
+      "diagnostic_red_allowed_for_metric_only": true,
       "goal_pass": false,
       "product_acceptance": false
     }
