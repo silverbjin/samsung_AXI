@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "goal": "OWNER_OFF_RTF80",
+  "status": "ACTIVE",
+  "owner_acceptance": "HOLD",
+  "policy": {
+    "stage_measurement_required": true,
+    "matched_native_full_product_required_for_attribution": true,
+    "diagnostic_scope_separate": true,
+    "one_factor_at_a_time": true,
+    "no_concurrent_local_experiments": true,
+    "no_paid_ai": true,
+    "no_automatic_owner_consent": true
+  },
+  "host": "DESKTOP-EDHHFAG",
+  "windows": [
+    "ALL_ACTIVE",
+    "TO_TABLE",
+    "TO_RETURN",
+    "TO_HOME"
+  ],
+  "rtf_metric": "native_sim_delta/native_real_delta_unpaused",
+  "stages": {
+    "RTF04": {
+      "ci": {
+        "run": 46783003988,
+        "source": "c64477fe378084a1c8b88101498360eeec51125d",
+        "status": "PASS"
+      },
+      "local_diagnostic": {
+        "source": "2aa72891a1105c5b78d576c6874ebb7680ccbc5b",
+        "job": "job_8cfde3157b61",
+        "status": "RUNNING",
+        "scope": "NO_ROBOT_CONCURRENT_ARCHIVED_DDS"
+      },
+      "full_product": {
+        "status": "WAITING_REQUIRED_OWNER_CONSENT",
+        "native_rtf_delta": null
+      }
+    },
+    "RTF05": {
+      "ci": {
+        "run": 46786968314,
+        "source": "f3185b76aeff48799aa8ce24219bb2774b199073",
+        "status": "PASS",
+        "qa_artifact": 15560580912,
+        "digest": "sha256:e0234010c2dc02ba132a768ef8cf517b5a94f0be2822d188f8120c3704432c5e"
+      },
+      "local_diagnostic": {
+        "status": "QUEUED_AFTER_RTF04_LOCAL_EXPERIMENT"
+      },
+      "full_product": {
+        "status": "NOT_MEASURED",
+        "native_rtf_delta": null
+      }
+    },
+    "RTF06": {
+      "status": "PENDING_PRODUCT_INTEGRATION",
+      "local_diagnostic": "REUSE_PRIOR_ISOLATED_DDS_PASS_THEN_NEW_MATCHED_MEASUREMENT"
+    },
+    "RTF07": {
+      "status": "PENDING_MATCHED_AB"
+    },
+    "RTF08": {
+      "status": "OWNER_HOLD"
+    }
+  },
+  "motion_authorization": "NONE",
+  "goal_pass": false
+}
