@@ -208,16 +208,12 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
         phys=PhysicalOperations()
         static=out/"static"
         robot,bridge=phys.prepare(static,static/"overlay/robot.sdf",yaml.safe_load((static/"overlay/bridge.yaml").read_text()))
-        # E product only: the user retired the unused 30Hz forward camera.
-        # Preserve the original generated robot and leave all links/geometry intact.
+        # Current Owner contract: preserve every original product sensor.
+        # Historical FRONT_OFF archives remain immutable. Trigger activation is
+        # a separate R08 qualification, not silently enabled in this baseline.
         if product_session is not None:
-            from smartdish_qw02_camera_policy import write as camera_overlay
-            original=static/"transfer_robot.front_original.sdf"
-            original.write_bytes(robot.read_bytes())
-            candidate=static/"transfer_robot.front_candidate.sdf"
-            camera_overlay(original,candidate,"FRONT_OFF")
-            candidate.replace(robot)
-            evidence["front_camera_policy"]=dict(policy="FRONT_RGB_30HZ_REMOVED_V1",original_sha256=sha(original),candidate_sha256=sha(robot),scope="E_PRODUCT_GENERATED_SDF_ONLY")
+            from smartdish_qw02_camera_policy import verify_product_sensor_baseline
+            evidence["front_camera_policy"]=verify_product_sensor_baseline(robot)
         sources=None
         if a.motion:
             from smartdish_a04_motion import instrument,moving_params,localization_map

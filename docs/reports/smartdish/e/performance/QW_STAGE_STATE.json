@@ -80,7 +80,7 @@
   ],
   "next": {
     "task": "QW02_R08_640X480_TRIGGER_RUNTIME_QUALIFICATION",
-    "status": "READY_RUNTIME_IMPLEMENTATION",
+    "status": "BASELINE_SENSOR_RESTORE_CI_PENDING",
     "product_acceptance": false
   },
   "orchestrator": {
@@ -558,7 +558,7 @@
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_FIXTURE_ACTUAL_PASS_320_DEFERRED",
       "R07": "PENDING",
-      "R08": "640X480_COMPONENT_CI_JOIN_PASS_RUNTIME_WIRING_PENDING",
+      "R08": "640_COMPONENT_JOIN_PASS_SENSOR_RETAINED_BASELINE_CANDIDATE_CI_PENDING",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -853,6 +853,21 @@
         }
       ],
       "scope": "COMPONENT_CAMERA_CONTRACT_AND_EXISTING_DDS_TK",
+      "product_acceptance": false,
+      "goal_pass": false
+    },
+    "r08_runtime_audit": {
+      "source": "d1e30c8073a26475f6a8257dc5e19cbb59cd8bd0",
+      "front_camera_original": "FRONT_OFF_ACTUAL_E_RUNNER",
+      "decision": "RESTORE_ALL_PRODUCT_SENSORS_BEFORE_MATCHED_640_TRIGGER_CONTRAST",
+      "startup_dependencies": [
+        "smartdish_a04_no_goal.ready/base_flags",
+        "smartdish_a04_no_goal.tray.rgb/png",
+        "ProductRuntime.arm_verified",
+        "smartdish_b_product_evidence_qa.no_goal",
+        "smartdish_e_product_qa_adapter.review_startup"
+      ],
+      "runtime_trigger_active": false,
       "product_acceptance": false,
       "goal_pass": false
     }

@@ -45,3 +45,22 @@ def write(source,dest,mode):
 # This pure admission is not a camera transport publisher.
 def permit_trigger(phase,at_table,stop_verified,nav_active):
     return phase in ("LOADING","CAPTURING") and at_table is True and stop_verified is True and nav_active is False
+
+
+def verify_product_sensor_baseline(source):
+    """Read-only current Owner product baseline; never rewrite installed/generated SDF."""
+    import hashlib
+    raw=source.read_bytes()
+    root=ET.fromstring(raw)
+    validated=prepare(root,"BASELINE")
+    need(ET.tostring(validated)==ET.tostring(root),"QW02_BASELINE_TREE_DRIFT")
+    for name in (FRONT,TRAY):
+        camera=one(root,name)[1].find("camera")
+        need(camera.find("triggered") is None and camera.find("trigger_topic") is None,
+             "QW02_BASELINE_ALREADY_TRIGGERED")
+    digest=hashlib.sha256(raw).hexdigest()
+    need(source.read_bytes()==raw,"QW02_BASELINE_SOURCE_DRIFT")
+    return dict(policy="FRONT_RGB_30HZ_RETAINED_V2",original_sha256=digest,
+                candidate_sha256=digest,scope="E_PRODUCT_GENERATED_SDF_ONLY",
+                tray_mode="BASELINE_640",width=640,height=480,
+                sensor_names=[s.get("name") for _,s in sensors(root)])

@@ -30,6 +30,24 @@ class Tests(unittest.TestCase):
         tray.find("camera").remove(tray.find("camera/triggered"))
         tray.find("camera").remove(tray.find("camera/trigger_topic"))
         self.assertEqual(ET.tostring(candidate),ET.tostring(base))
+    def test_product_baseline_read_only(self):
+        import tempfile,hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"robot.sdf"
+            path.write_text(XML)
+            original=path.read_bytes()
+            receipt=verify_product_sensor_baseline(path)
+            self.assertEqual(receipt["policy"],"FRONT_RGB_30HZ_RETAINED_V2")
+            self.assertEqual(receipt["original_sha256"],hashlib.sha256(original).hexdigest())
+            self.assertEqual(receipt["original_sha256"],receipt["candidate_sha256"])
+            self.assertEqual(receipt["sensor_names"],[s.get("name") for _,s in sensors(ET.fromstring(original))])
+            self.assertEqual(path.read_bytes(),original)
+            path.write_bytes(ET.tostring(prepare(ET.fromstring(XML),"FRONT_OFF")))
+            with self.assertRaisesRegex(ValueError,"CAMERA_IDENTITY"):
+                verify_product_sensor_baseline(path)
+            path.write_bytes(ET.tostring(prepare(ET.fromstring(XML),"TRAY_TRIGGERED")))
+            with self.assertRaisesRegex(ValueError,"ALREADY_TRIGGERED"):
+                verify_product_sensor_baseline(path)
     def test_admission(self):
         for p in ("IDLE","TO_TABLE","TO_RETURN","TO_HOME","WAIT_LOADING","UNLOADING"):
             self.assertFalse(permit_trigger(p,True,True,False))
