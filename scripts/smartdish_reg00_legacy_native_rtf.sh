@@ -39,6 +39,7 @@ from pathlib import Path
 root,out=map(Path,sys.argv[1:3]);mode=sys.argv[3];pin=os.environ["SMARTDISH_E_EXPECTED_SHA"]
 before=set((root/"generated/smartdish_e").glob("*"))
 stop=threading.Event()
+monitor=[]
 def stats():
     p=None
     try:
@@ -52,6 +53,8 @@ def stats():
         else:return
         with (out/"native_stats.stderr").open("w") as err,(out/"native_stats.jsonl").open("w") as f:
             p=subprocess.Popen(["stdbuf","-oL","gz","topic","-e","-t","/world/restaurant/stats","--json-output"],stdout=subprocess.PIPE,stderr=err,text=True)
+            monitor.append(p)
+            if stop.is_set():p.terminate()
             buf="";dec=json.JSONDecoder()
             for line in p.stdout:
                 if stop.is_set():break
@@ -114,7 +117,7 @@ if os.path.basename(sys.argv[0]) == 'smartdish_ui' and os.environ.get('REG00_DEL
     ws=list(walk(self));cs=[w for w in ws if isinstance(w,tk.Canvas)];bs=[w for w in ws if isinstance(w,tk.Button) and w.cget('text')=='선택 테이블로 회수 시작'];ais=[w for w in ws if isinstance(w,tk.Checkbutton) and 'AI 검사' in w.cget('text')]
     assert len(cs)==len(bs)==len(ais)==1 and ais[0].cget('state')=='disabled'
     c=cs[0];ids=[i for i in c.find_all() if c.type(i)=='rectangle' and c.itemcget(i,'fill')=='#ffe0ad'];assert len(ids)==1
-    x1,y1,x2,y2=c.coords(ids[0]);c.event_generate('<Button-1>',x=int((x1+x2)/2),y=int((y1+y2)/2));self.update_idletasks()
+    x1,y1,x2,y2=c.coords(ids[0]);c.event_generate('<Motion>',x=int((x1+x2)/2),y=int((y1+y2)/2));c.event_generate('<Button-1>',x=int((x1+x2)/2),y=int((y1+y2)/2));self.update_idletasks()
     assert c.itemcget(ids[0],'fill')=='#f9a64d' and bs[0].cget('state')=='normal'
     print('REG00_DELEGATED_T03_GUI_INVOKE',flush=True);bs[0].invoke()
    except Exception as e:print('REG00_GUI_DELEGATION_HOLD',repr(e),flush=True)
@@ -142,7 +145,10 @@ if os.path.basename(sys.argv[0]) == 'smartdish_ui' and os.environ.get('REG00_DEL
                 os.kill(pid,signal.SIGTERM)
             _,status=os.waitpid(pid,0);rc=os.waitstatus_to_exitcode(status);os.close(fd)
 finally:
-    stop.set();t.join(timeout=6);review(rc)
+    stop.set()
+    for p in monitor:
+        if p.poll() is None:p.terminate()
+    t.join(timeout=8);review(rc)
 sys.exit(rc)
 PY
 /usr/bin/python3 -u "$D/operator.py" "$ROOT" "$D" "$MODE"
