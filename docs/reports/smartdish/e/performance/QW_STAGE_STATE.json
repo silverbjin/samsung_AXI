@@ -80,12 +80,15 @@
   ],
   "next": {
     "task": "P1_STATIONARY_EMPTY_LOADED_MATCHED",
-    "status": "CLAIMED_FIXTURE_IMPLEMENTED_PREFLIGHT_PENDING",
+    "status": "SENTINELX_JOB_RUNNING",
     "claim": {
       "id": "P1_AFTER_P0_39b351e",
       "parent_head": "39b351ef215a624a465a07ab224926547e42cbc5",
       "scope": "GUI_STATIONARY_NO_GOAL_BAAB"
     },
+    "source_sha": "72f660d20bea98d4ff57dbacf289123d42807d35",
+    "job": "job_fbddcd55483c",
+    "state_path": "~/.local/state/smartdish-rtf-stage-evidence/qw-to-return-p1-72f660d20bea98d4ff57dbacf289123d42807d35/state.json",
     "product_acceptance": false
   },
   "orchestrator": {
@@ -94,7 +97,7 @@
     "qw_automatic_route": "LOCAL_BOUNDED_ROUTE_ACTUAL_PASS_3_ARMS_2_TRANSITIONS; CHATGPT_SCHEDULED_RECONCILIATION_CREATED_NOT_YET_END_TO_END_VERIFIED; INSTANT_SENTINELX_WEBHOOK_UNAVAILABLE",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
     "next_ci": "QW03_06_COMPONENT_CHAIN_COMPLETE",
-    "performance_route": "R08_JOIN_COMPLETE; P0_COMPLETE; P1_READY_FIXTURE_IMPLEMENTATION"
+    "performance_route": "P1_BOUNDED_SEQUENTIAL_BAAB_SENTINELX; JOIN_EXISTING_JOB_BEFORE_NEW_SIM"
   },
   "stages": {
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
@@ -1505,7 +1508,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P1_FIXTURE_IMPLEMENTED_PREFLIGHT_PENDING",
+    "status": "P1_GUI_BAAB_RUNNING",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1538,6 +1541,28 @@
       "scope": "OFFLINE_ONLY",
       "report": "docs/reports/smartdish/e/performance/QW_TO_RETURN_P0_ARCHIVE_EDU_KO.md",
       "summary": "docs/reports/smartdish/e/performance/QW_TO_RETURN_P0_SUMMARY.json",
+      "product_acceptance": false
+    },
+    "p1": {
+      "source_sha": "72f660d20bea98d4ff57dbacf289123d42807d35",
+      "job": "job_fbddcd55483c",
+      "state_path": "~/.local/state/smartdish-rtf-stage-evidence/qw-to-return-p1-72f660d20bea98d4ff57dbacf289123d42807d35/state.json",
+      "preflight": {
+        "unit_tests": 4,
+        "archive_input_hashes": "PASS",
+        "idle": "PASS",
+        "owner_lock": "AVAILABLE"
+      },
+      "arms": [
+        "B1_LOADED",
+        "A1_EMPTY",
+        "A2_EMPTY",
+        "B2_LOADED"
+      ],
+      "warmup_sim_s": 10,
+      "measurement_min_sim_s": 20,
+      "samples_min": 80,
+      "scope": "GUI_NO_NAV_NO_MOTION_BRIDGE_DIAGNOSTIC",
       "product_acceptance": false
     }
   }
