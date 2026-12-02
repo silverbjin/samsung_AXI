@@ -1,7 +1,7 @@
 name: SmartDish RTF05 runtime continuation
 on:
   push:
-    branches: [main, infra/smartdish-rtf05-runtime-resume]
+    branches: [main, infra/smartdish-rtf05-runtime-resume, infra/smartdish-rtf05-publish-repair]
     paths: ['.github/smartdish/rtf80_continue/rtf05_runtime_recipe.json','.github/smartdish/rtf80_continue/rtf05_resume.py','.github/workflows/smartdish-rtf05-runtime-resume.yml','.github/workflows/smartdish-rtf04-product-protocol.yml']
   workflow_run:
     workflows: ['SmartDish RTF04 native product protocol']
@@ -49,7 +49,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 6c90c9dac0672ae5b5485dfe203ae073e85d9874
+          ref: 0c7969c2210c2f58830e7418d50e4b0df8f0df5f
           path: product
           persist-credentials: false
       - run: |
@@ -73,7 +73,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 6c90c9dac0672ae5b5485dfe203ae073e85d9874
+          ref: 0c7969c2210c2f58830e7418d50e4b0df8f0df5f
           path: product
           persist-credentials: true
       - id: publish

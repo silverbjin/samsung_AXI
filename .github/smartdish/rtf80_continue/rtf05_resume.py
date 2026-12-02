@@ -18,16 +18,17 @@ def transform(path,old):
 def apply(root):
     root=Path(root);need(git(root,"rev-parse","HEAD")==BASE,"RECIPE_BASE")
     for p in RECIPE["changes"]:
+        need(not p.startswith(".github/workflows/"),"RECIPE_NO_WORKFLOW_WRITES")
         f=root/p;f.write_text(transform(p,f.read_text()))
     for p,s in RECIPE["add"].items():
         f=root/p;need(not f.exists(),"RECIPE_DEST");f.write_text(s)
 def prior():
     r=api("actions/runs/"+str(RECIPE["prior_run"]))
     need(r["status"]=="completed" and r["conclusion"]=="success" and r["head_branch"]=="main","PRIOR_RUN")
-    b,m=artifact(RECIPE["prior_run"],"rtf05-verified-"+BASE,2_000_000)
+    b,m=artifact(RECIPE["prior_run"],"rtf05-verified-"+RECIPE["prior_base"],2_000_000)
     need(m["id"]==RECIPE["prior_artifact"] and m["digest"]==RECIPE["prior_digest"],"PRIOR_ARTIFACT")
     z=zip_json(b,"verified.json")
-    need(z["candidate"]==BASE and z["result"]=="RTF05_AUTO_SUCCESSOR_INDEPENDENT_REPLAY_PASS" and z["goal_pass"] is False and z["motion_authorization"]=="NONE","PRIOR_RESULT")
+    need(z["candidate"]==RECIPE["prior_base"] and z["result"]=="RTF05_AUTO_SUCCESSOR_INDEPENDENT_REPLAY_PASS" and z["goal_pass"] is False and z["motion_authorization"]=="NONE","PRIOR_RESULT")
     return m
 def validate_candidate(pin):
     r=json.loads(raw(REG,pin));c=api("git/commits/"+pin)
