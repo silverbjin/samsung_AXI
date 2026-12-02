@@ -1,0 +1,1208 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-02",
+  "total": 133,
+  "source": "GitHub branch and PR snapshots; exact head identity only",
+  "delete_allowed": false,
+  "tag_verification": "NOT_AVAILABLE_FROM_CONNECTED_ACTIONS",
+  "artifact_retention": "NOT_AUDITED_FOR_ALL_BRANCHES",
+  "branches": [
+    {
+      "branch": "analysis/smartdish-rtf05-preaudit-20261202",
+      "head": "be032eafffe85bfb6697ed26e6d615be97be9387",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "analysis/smartdish-rtf07-owner-validation-plan",
+      "head": "16c3e8c7166043fcc902a0194476edfe40d392f6",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "analysis/smartdish-rtf-regression-reg00",
+      "head": "21613b6f6f2317f28f58fc26d0244ecfc23600e6",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "analysis/smartdish-rtf-stage-performance-20261202",
+      "head": "3568d69c76ebe815a8081d65c7fa7d85e503a6ee",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/agent-probe-46438138263",
+      "head": "ff5b27f3575ac1c39eb9496748d5ce6f5d3f5781",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-agent-46590370745",
+      "head": "9a2840b117b22d234af79df8d352caa8ef945afd",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-goal-46605528977-pose-original-bracket",
+      "head": "babca4220b7771f60167b7bcc7a9db884e609971",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-goal-result-46608212659",
+      "head": "92a62297c92360b28d52030be1d1597482563d7b",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-manifest-46595736940",
+      "head": "085ee3787e7597108c71a3caa984ec34d0b1e3bc",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-orch-audit-46600602666",
+      "head": "f9176aacdf707a7fa9c24e160d508c7d7ee25659",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-orch-audit-46600976646",
+      "head": "9271fd84fcd70673e8738b27829727ff7471a233",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-orch-audit-46607023109",
+      "head": "beac8631ad853188fb7b8674ab0d4e862d2cc6a0",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-orch-event-46598530813-1-precall-recovery",
+      "head": "105c33e92b57e8fa141ff2aedb32428e9dc85c5b",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-orch-event-46598530813-1",
+      "head": "3c39485da4f715b62433d1c4ac36c0b16382cd88",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-orch-event-46605528977-1",
+      "head": "6bb04244b3d430bf9b031714270da846e4112920",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-orch-task-scan-46598530813-registration-recovery",
+      "head": "6bb04244b3d430bf9b031714270da846e4112920",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-orch-task-scan-46598530813",
+      "head": "e66ceca09fe4c24f9ca09425f3cb72a8adaae234",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-watchdog-fixture-checkpoint-46613282245",
+      "head": "c742d33d1839aaf117a973da5e263cda3a73c878",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-watchdog-fixture-checkpoint-75001",
+      "head": "ac1e20746cbb3942a762c86c6c16c4932fbef356",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-watchdog-fixture-complete-46613282245",
+      "head": "c742d33d1839aaf117a973da5e263cda3a73c878",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/perf-watchdog-fixture-restart-46613344207-1",
+      "head": "c742d33d1839aaf117a973da5e263cda3a73c878",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "ci/rtf80-next-46630446386-1",
+      "head": "c912f20a8bcc05a318b3263bb45583593d994313",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "diagnostics/samsungaxi-gpu-llvmpipe-20261119",
+      "head": "4aecbf7f7560810822dc34f6f0d2b2fdeed9e97a",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "docs/owner-gui-l3-acceptance-20261120",
+      "head": "391e3b2c7cc0bd1b9f0f73022312e740091276c8",
+      "merged_pr": 17,
+      "merge_sha": "b478e8508d60e74e701f347e54b8ba0ec1724cbc",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "docs/s5-live-l3-field-acceptance-20261120",
+      "head": "a6dde4ea26e43763e4ccc1c5026f244442f4630b",
+      "merged_pr": 21,
+      "merge_sha": "25ae7963f36405cbc3dd6ab7aa78e12efea54231",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "docs/s6-single-canonical-owner-entry-20261123",
+      "head": "b9e148d9773742646e81308c136c506a5578bdc0",
+      "merged_pr": 33,
+      "merge_sha": "2c66ce96e980f39f1ec990ac28571cf2fba2baa3",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "docs/s6-vision-on-demand-mvp-20261123",
+      "head": "31fb40a8f8ce669f26a0c98e22ec8866301caf6b",
+      "merged_pr": 28,
+      "merge_sha": "502a4bcf478f4035337468922e2aa436912390a6",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "docs/s7-instructor-student-lab-20261123",
+      "head": "f586bf4332abc5af17449d91531181612c4f3636",
+      "merged_pr": 34,
+      "merge_sha": "b4c753214eed8c8a367425dd868cfb7818c7fce8",
+      "merge_target": "feature/s7-startup-dishes-negative-teaching-20261123",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "docs/smartdish-c19-final-release-20261127",
+      "head": "207f5979d927da638213497206fd886970ed793c",
+      "merged_pr": 61,
+      "merge_sha": "ed59fa22bb53d1590ba10eef8f7982fcf44e7d29",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "docs/smartdish-c-to-d-ai-on-handoff-20261127",
+      "head": "17672c9f9a11aa38f3d8841ffde7c1897d9ffc6c",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 62,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "docs/smartdish-e-product-contract-v1-1-1",
+      "head": "fa34608cc4863f3f64e5066274ff8199ee451fda",
+      "merged_pr": 71,
+      "merge_sha": "4523ac3de4194c63b99e3cc1647d61da4033fdca",
+      "merge_target": "integration/smartdish-product-recovery",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "docs/smartdish-product-recovery-specs-20261127",
+      "head": "fa1f77c8b724245da268d14feaf03473c85e909c",
+      "merged_pr": 65,
+      "merge_sha": "1d7bbf244143aeb8a9b6c71f9c2605d53ac38b4b",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/owner-gui-one-shot-20261120",
+      "head": "e6985a9222bdbd6d47f160f766ab774ccb43a845",
+      "merged_pr": 12,
+      "merge_sha": "e1495bfbe0e8641275fc045a20fc661c1fae89e5",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-a14-physics-evidence",
+      "head": "ea68e96710b62e982308fe740afeeba6081fd551",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 51,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "feat/smartdish-a16-independent-layouts",
+      "head": "87b65e3ab70cc4cf281b28c9069b156733115390",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 53,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "feat/smartdish-a17-cleanup-root-cause",
+      "head": "942ad5f7921dc245ad9361cab29732e67d22c51b",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 55,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "feat/smartdish-a17-production-adoption",
+      "head": "4969446c83cd3f8fa4338265975a34f5b88dab69",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 56,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "feat/smartdish-a18-crossed-layouts",
+      "head": "adcf695fafacae8cf33238971570d812463e0ed1",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 56,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "feat/smartdish-a-platform-sync",
+      "head": "ce0ee73f219295905d5ceb7f6f5f8e5507bb0d71",
+      "merged_pr": 49,
+      "merge_sha": "16b812801e239b0d281860e10806e322a9f331d1",
+      "merge_target": "feat/smartdish-a14-physics-evidence",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-a-product-collection",
+      "head": "159ccb50d118c9f29b36d8afb8de6c29d9c3f01a",
+      "merged_pr": 67,
+      "merge_sha": "ba39f0939b06ed4151e85ed678f8415140bb50bb",
+      "merge_target": "integration/smartdish-product-recovery",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-a-robot",
+      "head": "ac4658995178e75c04d357ccc09f9b5373dfb61b",
+      "merged_pr": 40,
+      "merge_sha": "b1e01434d30548d63225d31801aab14bfcf7f594",
+      "merge_target": "integration/smartdish-mvp-20261209",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-a-tray-camera",
+      "head": "8e5081e0722b786f68b61ed2d41b5f9301012dc7",
+      "merged_pr": 45,
+      "merge_sha": "63e147289e307e0b9900ca365e9c4557c5921804",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-b-a16-qa04",
+      "head": "7bb1ffa8936083c3e33106068790da617c9b255d",
+      "merged_pr": 52,
+      "merge_sha": "f05e663ac0aaf843c544c905ddcc2a0791f741ac",
+      "merge_target": "feat/smartdish-b-real-dataset",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-b-dataset",
+      "head": "7650911e1fe798765c6b7ebab7583d420192fef6",
+      "merged_pr": 42,
+      "merge_sha": "1c79869f29fe53fd68fee6a2058271122966751c",
+      "merge_target": "integration/smartdish-mvp-20261209",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-b-platform-sync",
+      "head": "78a733f1a08256d23a0dd1bc6955d12e0edd2173",
+      "merged_pr": 50,
+      "merge_sha": "e44a3ac5441b65c0d9e4e89bc70d775a95705c4c",
+      "merge_target": "feat/smartdish-b-real-dataset",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-b-product-evidence-qa",
+      "head": "6bd4544114807e6f9d5327dfb6856a6684ee658f",
+      "merged_pr": 68,
+      "merge_sha": "79e9acb186e4635334aec309f1e2afcb7cde8911",
+      "merge_target": "integration/smartdish-product-recovery",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-b-qa05-diversity",
+      "head": "4198a3c73b310b7ee512fc154696f4c544789f5a",
+      "merged_pr": 54,
+      "merge_sha": "7bb1ffa8936083c3e33106068790da617c9b255d",
+      "merge_target": "feat/smartdish-b-a16-qa04",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-b-qa06-final",
+      "head": "d23576e1db068507fa76defb176a0fc6ea7d97c1",
+      "merged_pr": 57,
+      "merge_sha": "4198a3c73b310b7ee512fc154696f4c544789f5a",
+      "merge_target": "feat/smartdish-b-qa05-diversity",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-b-real-dataset",
+      "head": "f05e663ac0aaf843c544c905ddcc2a0791f741ac",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 46,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "feat/smartdish-c17-c19-safe-release",
+      "head": "9f6d4dd205266af9b9e3ca0e0f6fdbd43849c94d",
+      "merged_pr": 60,
+      "merge_sha": "c997e7e7ad884928dd7fffbd01c0e28ffcfd0f6b",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-c-dataset-v1-pilot",
+      "head": "ea0de9ce0c5b9ee1c500421b9de0feea5f68cffc",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-c-platform-next",
+      "head": "b8ef3998973a5e33b67ddd5c5b63c3c89b837840",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-c-product-inference",
+      "head": "d7ac84e4b80a3231b9720cfa92833e7ee304acdd",
+      "merged_pr": 69,
+      "merge_sha": "4526471e6e1962ad14e1948fe48143430278e446",
+      "merge_target": "integration/smartdish-product-recovery",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-c-stability",
+      "head": "271e4017e18ff2c74819ea173ae41e816ec6e480",
+      "merged_pr": 43,
+      "merge_sha": "88356b8d93cf65df7944ec6668c128deac20c46f",
+      "merge_target": "integration/smartdish-mvp-20261209",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-d-ai-on-contract-only",
+      "head": "b0b4fec30ea52b2c535d8c93c5a0f3f41b19a8d8",
+      "merged_pr": 63,
+      "merge_sha": "a64f54145762c88fd83ce237f4d494f4f0bb33f5",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-d-platform-next",
+      "head": "b8ef3998973a5e33b67ddd5c5b63c3c89b837840",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-d-product-fsm",
+      "head": "1c4c919b4d1fe130bb132225a23b96f85d831f9e",
+      "merged_pr": 70,
+      "merge_sha": "b8ee145dc0a2329310b92a4e096d9b692576e009",
+      "merge_target": "integration/smartdish-product-recovery",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-d-service",
+      "head": "fc8cca152ca669376294c840bec014c0b14fba3d",
+      "merged_pr": 41,
+      "merge_sha": "3713839ca04297f6176182825b6fd9d017f59b7b",
+      "merge_target": "integration/smartdish-mvp-20261209",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feat/smartdish-e-architecture-refactor",
+      "head": "e171058db9f754c659d026c075f29b93eb436b58",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 73,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "feat/smartdish-e-observation-performance",
+      "head": "f3185b76aeff48799aa8ce24219bb2774b199073",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 94,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "feat/smartdish-e-v1-owner-ai-integration",
+      "head": "753cbb24c5a3d684461793731ee27fc540abd086",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 64,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "feat/smartdish-perf-orchestrator",
+      "head": "c912f20a8bcc05a318b3263bb45583593d994313",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-qw02-event-ui-qualification",
+      "head": "b8639ce56ee85fa0c57689ed5128ea6c49e2a7d1",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-qw02-r08-contract-qualification",
+      "head": "612961ae8d09100ee74ab9afd28a0778b7dc4867",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-qw02-ui-priority-qualification",
+      "head": "455f89a671358ed8545eb428e97bb049360700c8",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-rtf06-tf-ingress-product",
+      "head": "f20172ee8f37de987e27db4f579f1cc46edbce53",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-rtf07-owner-gui-stability",
+      "head": "ee53130aa8cc469e8650a20ca51b4d6e92b05fe0",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-rtf07-sentinelx-dev-off",
+      "head": "cce938f5999eac39b6d0f3d17f5b6eea07361ae1",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-rtf51-recovery-controller",
+      "head": "aa4c04832f9d19de0e6e86aaca349e109e465c4d",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-rtf-qw02-qualification",
+      "head": "ec5a9f01f147697b1865c13ef419bb0da7461f13",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-rtf-qw03-qualification",
+      "head": "7117069a7e376dc31e68f0a9b92a29e4a62d5191",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-rtf-qw04-06-qualification",
+      "head": "505c49d06ae154bb3997d537342561f8ac7edee7",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-rtf-qw07-product-qualification",
+      "head": "d8ae04925d2266530fc873cf4339825f8035ecf9",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feat/smartdish-rtf-qw-recovery",
+      "head": "d55028aae32e0cd8ea2a3899fa75947a24dff425",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 94,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "feature/owner-wsl2-one-shot-20261119",
+      "head": "9373a30926df922bfb7660138ae80e4208a100ee",
+      "merged_pr": 1,
+      "merge_sha": "f211d043bd3e503015dd2babac6596e08db8ef86",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feature/p0-s1-finalize-20261119",
+      "head": "3beb04483ea57bdded06178f99cf70dce542d910",
+      "merged_pr": 4,
+      "merge_sha": "c124d3d83f323c56a0cc14497314a0e3e5af437d",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feature/s1-wsl2-perf-s2-ready-20261119",
+      "head": "14c1fa5325c414bb1718a6e956fff27a27169c50",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feature/s2-map02-ci-survey-20261119",
+      "head": "bbe1be83dc26598865c5e2cafcd237c1a3b7a74f",
+      "merged_pr": 7,
+      "merge_sha": "39213564bb108e59d11796171afd521b191bdd66",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feature/s2-map03-coverage-20261120",
+      "head": "10e80cc39cb3fa2618256784facdeefbc70f317f",
+      "merged_pr": 13,
+      "merge_sha": "10e80cc39cb3fa2618256784facdeefbc70f317f",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feature/s2-map-01-real-gazebo-20261119",
+      "head": "0ed197d9bcfcff74868798d6afd7f18d5db21ecd",
+      "merged_pr": 5,
+      "merge_sha": "344dacbd47760c32898dffdc6ad43ec21cb9f0c5",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feature/s5-live01-integrated-20261120",
+      "head": "f8cdbe2e0e4aa20a833997912afc9783921c8311",
+      "merged_pr": 18,
+      "merge_sha": "a24a77b8c7ded14627742c9e1865f161c9167e20",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feature/s5-perf01-rtf-profile-rgbd2-20261120",
+      "head": "ee09270fe60232bbcfac364b8e026f08a9ca7dab",
+      "merged_pr": 22,
+      "merge_sha": "4b4bbf614e75ec43f733ecec065b51a540fc07b7",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feature/s6-00-camera-01-20261123",
+      "head": "ca6781cb32975cdde0951d1a3284e097ae245123",
+      "merged_pr": 29,
+      "merge_sha": "e7ebbd33e877c12c23f54d798d1cfcc180829fb9",
+      "merge_target": "feature/s6-vision-flow-20261123",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feature/s6-vision-flow-20261123",
+      "head": "937fbf025cefec01489c40bc5104c39e3d4709be",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "feature/s7-startup-dishes-negative-teaching-20261123",
+      "head": "a1a4f51e115de223b7c770a8d89aa3fb0bdd25e8",
+      "merged_pr": 35,
+      "merge_sha": "2dd7f968dd3d24e2afb48e0917ef8c9d054ac894",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "feature/samsungaxi-compact-evidence-20261119",
+      "head": "c492df14d8f44871c99fdf797ec8ba58160d3d1d",
+      "merged_pr": 3,
+      "merge_sha": "e424b2971b79bd77d4de3312b27152201bb0ea9e",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "fix/s2-ci-02-apt-https-20261119",
+      "head": "518318bb75ee63f833517175bdca8d284cd0a2c3",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "fix/s5-owner-nonblocking-approval-20261120",
+      "head": "bf9152ab2e5ce267887a2c11fd649a93403c784f",
+      "merged_pr": 20,
+      "merge_sha": "25b16482555960f6d9e8a210b6c4a30250da0425",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "fix/s5-owner-run-id-preflight-20261120",
+      "head": "96bb6fc127fa45216a877f94ab82ff0ad3a3a8b5",
+      "merged_pr": 19,
+      "merge_sha": "0021c9425233118e30b398fac752ecc0050b7123",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "fix/s5-perf01-nav-abort-field-parity-20261120",
+      "head": "0df899d84c8f4fe62f876a6a67473ed3ee72a87f",
+      "merged_pr": 23,
+      "merge_sha": "4050214fee1a4820b9d9cbc68221915cd00c479c",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "fix/s5-perf01-s3-action-contract-20261120",
+      "head": "9f276a58aebaebc3ffa5f1a052c2434f49c092f4",
+      "merged_pr": 24,
+      "merge_sha": "2c0ff206ca2685695500aec971922c0418748e37",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "fix/s5-rgbd2-github-oneblock-20261123",
+      "head": "5e20f4e47078057b405190f5bca5061e363f5c8c",
+      "merged_pr": 27,
+      "merge_sha": "06af2ccf460728548ad553128cf3a6c336ba57d6",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "fix/s6-nav2-controlplane-stability-20261123",
+      "head": "9d161989c4fa3c426e633bb7f48e9ff5029c7810",
+      "merged_pr": 32,
+      "merge_sha": "9567cc09000c167a69a730dd2e4a40b6ff8717bb",
+      "merge_target": "release/s6-wslg-gui-reaccept-20261123",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "fix/s6-wslg-gui-opengl-cycle01-20261123",
+      "head": "611ac7b9edf5aa275dc4dbbde86530a573165a77",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "fix/shared-platform-p0",
+      "head": "22b302be53bd5115bc1af35f305db5cbc68ebc49",
+      "merged_pr": 48,
+      "merge_sha": "b8ef3998973a5e33b67ddd5c5b63c3c89b837840",
+      "merge_target": "platform/smartdish-stable",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-level5-recovery-v2-plan",
+      "head": "1f20c21eee7d8d139c3a0c8888b048af3ed25ce9",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "infra/smartdish-level5-rtf51-recovery",
+      "head": "b867afa13b1d82b752f5bee3cdfe82d7ac5f1009",
+      "merged_pr": 78,
+      "merge_sha": "1606b6d739fa9ef1c0a888a1875f7bd87a367429",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-level5-rtf51-recovery-v2",
+      "head": "04610eafadefd851049853b67731a99350bda54c",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "infra/smartdish-perf-event-registration",
+      "head": "6829f47c0c2ed0bd8096d53adc74d11293e5645d",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 74,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "infra/smartdish-perf-watchdog-trigger",
+      "head": "be81bb41b4ab608769a5f3cad377772241b33135",
+      "merged_pr": 75,
+      "merge_sha": "fee3bda328898cb1700c4ccebab2fa391f2206d0",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-product-ci-mvp-freeze",
+      "head": "f7ca2caaacd6b5333c850a52d6613abe96bc8319",
+      "merged_pr": 86,
+      "merge_sha": "2f16dc899117a2b62662580e889a2cf4818f7b6c",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-product-ci-safe-directory",
+      "head": "c5fc937f7545ff2e3ab0cb4e5524e13d72e5a5a3",
+      "merged_pr": 87,
+      "merge_sha": "36314826031e58a69741f37d51f70dc2fdbb216c",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-rtf05-publish-repair",
+      "head": "6035acea8de86bda1efd90859f744f6c744f52bc",
+      "merged_pr": 90,
+      "merge_sha": "d860b62ad6df213163722eb5a54fa0d736786368",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-rtf05-runtime-resume",
+      "head": "6b5f31ef0c9a3d19f61f55380d4aba3ba3d66f50",
+      "merged_pr": 89,
+      "merge_sha": "cb6ace16ae4c9dd486181d3edfcf47dacef75fb5",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-rtf06-stage-evidence",
+      "head": "c898be97eaa957c7636592eb28865e9a77cdb178",
+      "merged_pr": 92,
+      "merge_sha": "e1272dded82efd023be7d3acb3d4b5217895aab6",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-rtf07-gui-evidence",
+      "head": "a06d48ffeb2f73e074907bafe7e9f9c32099944e",
+      "merged_pr": 93,
+      "merge_sha": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-rtf51-recovery-cycle2",
+      "head": "a441a4715f16d8089bf41fc4026e8932b4a6c11e",
+      "merged_pr": 79,
+      "merge_sha": "f900b47f51579d4ec8f25f6a99ef7ad849383b18",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-rtf51-recovery-cycle3",
+      "head": "b46629ce35f8b569357d970048c082d218847bed",
+      "merged_pr": 80,
+      "merge_sha": "15facb2f9b49e4def6f44827ddfbf6ecc927f213",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-rtf51-recovery-cycle4",
+      "head": "64bef9575726e754fdef934d3aaf3a68acca7c75",
+      "merged_pr": 81,
+      "merge_sha": "2a219e15c428888dd1edd1f935a2cabb6fb0a5a7",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-rtf51-recovery-cycle5",
+      "head": "83f6ea0b7d1ceff271490a713fac82bd33028395",
+      "merged_pr": 82,
+      "merge_sha": "f26d1bfb0415256d50c62520b4f638ce4c3270ef",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-rtf51-recovery-cycle6",
+      "head": "2f927656a554f0d646bca3dc434f78a353c6c0f2",
+      "merged_pr": 84,
+      "merge_sha": "0a6cbb4da1f2174b3806ca846e77ef8a1ea4b014",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-rtf51-recovery-transport",
+      "head": "8d7a4555bff71fb11d2524c52495e3e6c9a706bc",
+      "merged_pr": 83,
+      "merge_sha": "dde505905689015c331c35cbd0f77e2eb6462054",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-rtf80-stage-continuation",
+      "head": "cfb51f9aad693b37c14117bcc1fa2c8c6581acf0",
+      "merged_pr": 88,
+      "merge_sha": "504af2e84e389ef5a09fa762555e7be28fc3466f",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-rtf80-stage-performance-contract",
+      "head": "19462b607300fd44f7cb4a29f68e6f29b4acc779",
+      "merged_pr": 91,
+      "merge_sha": "3f0673918cde4e9e08a9e95968a7293b0096f2bb",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-rtf80-watchdog",
+      "head": "7bbd369a101073fac4bea0666fc165424d67d0a2",
+      "merged_pr": 77,
+      "merge_sha": "1b3dff20f38267fc630051d8284d8ce85714fe73",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "infra/smartdish-watchdog-missed-event",
+      "head": "a5df1ac207200d3619f43986a7560a4fbb67b474",
+      "merged_pr": 76,
+      "merge_sha": "3157bf64a7904bc9459116ef2022085db006a353",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "integration/smartdish-mvp-20261209",
+      "head": "88ab0fa184f30b20bf789e9700cb98c0ae84df22",
+      "merged_pr": 44,
+      "merge_sha": "cc66b66a16ffc8020498d973ebe31a5c4ca439e0",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "integration/smartdish-platform-next",
+      "head": "6651055ea8d6d7d26375f9d288f75546c3d0d3fa",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 47,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "integration/smartdish-product-recovery",
+      "head": "ce5c5b2b9cd7f17a8bb5601bce4a531c829b0b8b",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 72,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "main",
+      "head": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": 74,
+      "disposition": "KEEP_ACTIVE_OR_PR_DEPENDENCY"
+    },
+    {
+      "branch": "maps/s2-map02-44551726313",
+      "head": "b2ccd28dd6e0b43552b6047878507b3a93f2c688",
+      "merged_pr": 8,
+      "merge_sha": "d4fd5f19095d807e5ecee0d6e21a855733557b79",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "maps/s2-map02-release-tooling-20261120",
+      "head": "a7f52cf2eb40e9e5437b991cf80dd5bc626dc756",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "maps/s2-map03-release-20261120",
+      "head": "2d813a83d2cbe5c91385a3d18b376ac2d864fa96",
+      "merged_pr": 14,
+      "merge_sha": "35912f6c98aea6c0d9b0d760cfad863ea62fe450",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "owner/s3-gui-auto-initialpose-20261120",
+      "head": "51e5582fc27d553cfd6d01a2f3a600e43d029b4f",
+      "merged_pr": 15,
+      "merge_sha": "542eb6ec2a56d93c64d7fc144887bbc063b3bb05",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "owner/wslg-rtf-gpu-20261120",
+      "head": "c27d5c2515e9cb8f02de99caea76221aff399f03",
+      "merged_pr": 16,
+      "merge_sha": "a64b86c82f6b73d9a1cba5c808d5748acb351139",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "platform/smartdish-stable",
+      "head": "b8ef3998973a5e33b67ddd5c5b63c3c89b837840",
+      "merged_pr": null,
+      "merge_sha": null,
+      "merge_target": null,
+      "open_pr_dependency": null,
+      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+    },
+    {
+      "branch": "release/s6-vision-l3-owner-20261123",
+      "head": "2699fd720a80746cd8d87509ad809858847f9c19",
+      "merged_pr": 30,
+      "merge_sha": "344c242a00b716ec12bac72f5acd51d2592bd8ca",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "release/s6-wslg-gui-reaccept-20261123",
+      "head": "a972af7906456f456c9fccf3f91978dbac7c7cfd",
+      "merged_pr": 31,
+      "merge_sha": "2699fd720a80746cd8d87509ad809858847f9c19",
+      "merge_target": "release/s6-vision-l3-owner-20261123",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "s3/amcl-nav2-20261120",
+      "head": "9068a87974f74f1a13d00cbe127216e6d4069b43",
+      "merged_pr": 9,
+      "merge_sha": "2e0b145983b621a3061cca5085fa5b88c87332f7",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "s3/nav-delivery-20261120",
+      "head": "e61815bcd9d9640295de8b31e974f2e9c692cd6f",
+      "merged_pr": 10,
+      "merge_sha": "e2e7cf04e281866fec123629d0b90a1191359c22",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "s4/menu-safety-20261120",
+      "head": "626a3cd347d03d3c71079647d6dab47212749af9",
+      "merged_pr": 11,
+      "merge_sha": "88fa583fd42a69a04cc1e63191ed00e0ec746bff",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "s5/costmap-scan-only-20261123",
+      "head": "e5460e072cc6f99491c5c23ffded77e114d95845",
+      "merged_pr": 25,
+      "merge_sha": "5bbae37c5764e38d977fdc0b9305d62b5915f881",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    },
+    {
+      "branch": "s5/perf-stop-fix-20261123",
+      "head": "655677571aa907f0624640c3b71cc8edc43a1f53",
+      "merged_pr": 26,
+      "merge_sha": "91b6670b773b18ab1b0fff5f40f81d888f495513",
+      "merge_target": "main",
+      "open_pr_dependency": null,
+      "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
+    }
+  ]
+}

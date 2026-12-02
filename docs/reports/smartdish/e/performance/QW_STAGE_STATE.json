@@ -552,13 +552,13 @@
     "plan": "docs/plans/SMARTDISH_QW02_REMEDIATION_KO.md",
     "stages": {
       "R01": "HOLD_REMOTE_DISPATCH_BLOCKED",
-      "R02": "EVENT_UI_ACTUAL_OWNER_RTF_DISPATCHED",
-      "R03": "FRONT_OFF_ACTUAL_RTF_42_26_SHUTDOWN_RED",
+      "R02": "EVENT_UI_ACTUAL_DIAGNOSTIC_JOIN_PASS_46_51_SHUTDOWN_RED",
+      "R03": "FRONT_REMOVAL_ACTUAL_DIAGNOSTIC_42_26_SHUTDOWN_RED",
       "R04": "SUPERSEDED_FRONT_REMOVAL",
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_ACTUAL_PASS_320X280_CANDIDATE_PENDING",
       "R07": "PENDING",
-      "R08": "320X280_COMPONENT_CI_JOBS_PASS_RUNTIME_NOT_ACTIVE",
+      "R08": "320X280_COMPONENT_PASS_RUNTIME_640_FIRST_PENDING",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -824,5 +824,59 @@
         "product_acceptance": false
       }
     }
+  },
+  "branch_management": {
+    "schema": 1,
+    "active_branch": "feat/smartdish-rtf-qw-recovery",
+    "base_pr": 94,
+    "stack": [
+      94,
+      73,
+      72,
+      66
+    ],
+    "main_pin": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
+    "previous_qw_pin": "d55028aae32e0cd8ea2a3899fa75947a24dff425",
+    "main_sync_candidate": "integration/smartdish-qw-main-sync",
+    "main_sync_status": "PREPARE_SEPARATE_CANDIDATE",
+    "qualification_workflow": ".github/workflows/smartdish-qw-qualification.yml",
+    "inventory": "docs/reports/smartdish/e/performance/QW_BRANCH_ARCHIVE_INVENTORY.json",
+    "retirement": "AUDIT_ONLY_NO_DELETE_WITHOUT_DURABLE_TAG_AND_EVIDENCE",
+    "product_acceptance": false,
+    "goal_pass": false
+  },
+  "completion_matrix": {
+    "component_pass": [
+      "QW03",
+      "QW04",
+      "QW05",
+      "QW06_OFFLINE_ONLY",
+      "R02_EVENT_UI_DDS_TK",
+      "R06_TRIGGER_640_FIXTURE",
+      "R08_320_PURE_CONTRACT"
+    ],
+    "actual_diagnostic_pass": [
+      "R03_FRONT_REMOVAL_ALL_ACTIVE_42_26",
+      "R02_EVENT_UI_ALL_ACTIVE_46_51"
+    ],
+    "open": [
+      "QW01_STRICT_DRIFT",
+      "QW02_SHUTDOWN_ECM",
+      "R01_UI_FIXTURE_HOLD",
+      "R05_GUI_CAMERA_CONTRAST",
+      "R06_320_ACTUAL_TRIGGER",
+      "R07_BRIDGE",
+      "R08_PHASE_RUNTIME_640_THEN_320",
+      "R09_RVIZ",
+      "R10_PRODUCT_RTF80",
+      "QW06_LIVE",
+      "AI_ON_OWNER",
+      "INDEPENDENT_B_FINAL_QA"
+    ],
+    "superseded": [
+      "R04_FRONT_RATE"
+    ],
+    "product_acceptance": false,
+    "goal_pass": false
   }
 }
