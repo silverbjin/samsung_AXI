@@ -51,10 +51,11 @@ def run(out):
     out=Path(out);rclpy.init();node=Node("smartdish_ui")
     root=tk.Tk();qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)
     pubs={k:node.create_publisher(String,"/collection/"+k,qos) for k in ("request","staff_confirm")}
-    events=[]
-    def record(event,body):
-        events.append(dict(event=event,steady_s=time.monotonic(),body=body))
-        (out/"ui_events.json").write_text(json.dumps(events,indent=2)+"\n")
+    from smartdish_e_qw02_ui_journal import UiJournal
+    from smartdish_e_arch_safety_executor import PersistentSafetyExecutor
+    journal=UiJournal(out)
+    events=journal.events
+    record=journal.record
     def send(topic,body):
         if topic=="request" and owner_request(body,ai_enabled=False):
             if delegated:
@@ -81,10 +82,14 @@ def run(out):
     root.protocol("WM_DELETE_WINDOW",close)
     result=result_for(events,view.state,delegated);deadline=time.monotonic()+700
     invoked=False
+    executor=None
+    loops=spins=0;start=time.monotonic();cpu=time.process_time()
     try:
+        executor=PersistentSafetyExecutor(node)
         while time.monotonic()<deadline:
-            root.update()
-            for _ in range(5):rclpy.spin_once(node,timeout_sec=0)
+            root.update();loops+=1
+            for _ in range(5):
+                executor.spin_once(timeout_sec=0);spins+=1
             if delegated and not invoked and not view.request_id and view.ready and view.state=="IDLE":
                 view.select()
                 if str(view.start_button.cget("state"))=="normal":
@@ -100,6 +105,16 @@ def run(out):
                 result=result_for(events,view.state,delegated)|dict(state=view.state,window_closed=closed);break
             time.sleep(.01)
     finally:
-        (out/"ui_result.json").write_text(json.dumps(result,indent=2)+"\n")
-        root.destroy();node.destroy_node();rclpy.shutdown()
+        try:
+            journal.close()
+            (out/"ui_loop_metrics.json").write_text(json.dumps(dict(policy="PERSISTENT_EXECUTOR_APPEND_JOURNAL_V1",loops=loops,spins=spins,wall_s=time.monotonic()-start,cpu_s=time.process_time()-cpu,events=len(events)),indent=2)+"\n")
+            (out/"ui_result.json").write_text(json.dumps(result,indent=2)+"\n")
+        finally:
+            try:
+                if executor is not None:executor.close()
+            finally:
+                try:root.destroy()
+                finally:
+                    try:node.destroy_node()
+                    finally:rclpy.shutdown()
     if not result["completed"]:raise RuntimeError("E_OWNER_OFF_UI_NOT_COMPLETE:"+str(result))
