@@ -80,14 +80,16 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "P3_RUNTIME_COMPONENT_CI_PENDING",
+    "status": "P3_NO_GOAL_DISPATCH_CLAIMED",
     "claim": {
-      "id": "P3_RUNTIME_LOCK_FIX_4b883d2",
-      "parent_head": "4b883d2c84c48be67e842d69405de6d416cc632a",
-      "scope": "NO_GOAL_ONLY_INHERITED_OWNER_LOCK"
+      "id": "P3_NO_GOAL_9a1be2d_300001",
+      "parent_head": "9a1be2da35e263856728f5965dc40436a360cd73",
+      "scope": "ONE_ACTUAL_WSL2_GUI_NO_GOAL",
+      "run_id": "20261202T234646Z-300001"
     },
-    "product_acceptance": false,
-    "next_after_ci": "JOIN_EXACT_PIN_CI_THEN_ACTUAL_WSL2_NO_GOAL"
+    "source_sha": "9a1be2da35e263856728f5965dc40436a360cd73",
+    "ci_run": 46997346232,
+    "product_acceptance": false
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1748,14 +1750,55 @@
         }
       },
       "runtime": {
-        "status": "PINNED_NO_GOAL_RUNTIME_AND_ROUTE_SEQUENCE_IMPLEMENTED_CI_PENDING",
+        "status": "COMPONENT_CI_JOINED_READY_ACTUAL_NO_GOAL",
         "scope": "ACTUAL_NO_GOAL_FIRST; ROUTE_MOTION_HARD_BLOCKED",
         "parent_head": "73bdda38a77018ef32a8aacab0701ff820bc0a00",
         "tests_expected": 10,
         "report": "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_RUNTIME_EDU_KO.md",
         "product_acceptance": false,
         "prior_component_ci": 46997156181,
-        "first_review_fix": "SUPERVISOR_POPEN_CLOSE_FDS_WOULD_DROP_OWNER_LOCK_FD"
+        "first_review_fix": "SUPERVISOR_POPEN_CLOSE_FDS_WOULD_DROP_OWNER_LOCK_FD",
+        "source_sha": "9a1be2da35e263856728f5965dc40436a360cd73",
+        "ci": {
+          "source_sha": "9a1be2da35e263856728f5965dc40436a360cd73",
+          "run_id": 46997346232,
+          "jobs": {
+            "contract": 143880245717,
+            "dds_tk": 143880438523,
+            "terminal": 143880919907
+          },
+          "conclusion": "success",
+          "modules": 18,
+          "runtime_tests": 10,
+          "artifacts": [
+            {
+              "id": 15668720901,
+              "sha256": "02682571a560cc2cbca9c85405b045af8b9749554db76d168b2ac6d464dce33c",
+              "members": 1
+            },
+            {
+              "id": 15668640995,
+              "sha256": "2b3a2c5f2b10d08248f624a9019630cb7182148811b3291683e2cbd0bcebdbf2",
+              "members": 1
+            },
+            {
+              "id": 15668111022,
+              "sha256": "31af5dc5d5903243d3d7d0b457e5b43aafb618286fbcb4ce5c541e248e43810c",
+              "members": 19
+            }
+          ],
+          "zip_sha256_crc_internal": "PASS",
+          "product_acceptance": false
+        },
+        "owner_run": {
+          "run_id": "20261202T234646Z-300001",
+          "scope": "GUI_NO_GOAL_ONLY",
+          "status": "CLAIMED_BEFORE_DISPATCH",
+          "source_sha": "9a1be2da35e263856728f5965dc40436a360cd73",
+          "raw_archive": "~/.local/state/smartdish-e-product/9a1be2da35e263856728f5965dc40436a360cd73/runs/20261202T234646Z-300001/a04-live.tar.gz",
+          "terminal_state": "~/.local/state/smartdish-rtf-stage-evidence/qw07-native-20261202T234646Z-300001/terminal_receipt.json",
+          "motion_authorized": false
+        }
       }
     }
   }
