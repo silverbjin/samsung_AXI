@@ -572,7 +572,31 @@
       "merge_sha": null,
       "merge_target": null,
       "open_pr_dependency": null,
-      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+      "disposition": "RETAIN_QUALIFICATION_PIN_UNTIL_DURABLE_ARTIFACT_AND_TAG_CUSTODY",
+      "qualification_run": 46846143131,
+      "artifacts": [
+        {
+          "id": 15587685872,
+          "name": "qw02-event-ui-terminal-46846143131",
+          "expired": false,
+          "expires_at": "2027-03-02T08:57:11Z",
+          "digest": "sha256:723234d8193c3c45a0da9fcdad90d1875452421f6003df4388261fb046fd841e"
+        },
+        {
+          "id": 15586611935,
+          "name": "qw02-event-ui-dds-tk-46846143131",
+          "expired": false,
+          "expires_at": "2027-03-02T08:57:11Z",
+          "digest": "sha256:a42ee08d5a00231f519ac9c6dfabb474519715daf993c7b54fabb664a1e7027e"
+        },
+        {
+          "id": 15586289389,
+          "name": "qw02-event-ui-contract-46846143131",
+          "expired": false,
+          "expires_at": "2027-03-02T08:57:11Z",
+          "digest": "sha256:494dc127ab4de16673a2f9c4e6d1a2a8f7965628c2ea9c85260843e1d9d8fa12"
+        }
+      ]
     },
     {
       "branch": "feat/smartdish-qw02-r08-contract-qualification",
@@ -581,7 +605,17 @@
       "merge_sha": null,
       "merge_target": null,
       "open_pr_dependency": null,
-      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+      "disposition": "RETAIN_QUALIFICATION_PIN_UNTIL_DURABLE_ARTIFACT_AND_TAG_CUSTODY",
+      "qualification_run": 46842010592,
+      "artifacts": [
+        {
+          "id": 15583598670,
+          "name": "qw02-r08-contract-46842010592",
+          "expired": false,
+          "expires_at": "2027-03-02T08:31:06Z",
+          "digest": "sha256:42782c8782e094964205b2f86285d514911204ab885e96551b488988e7e569e2"
+        }
+      ]
     },
     {
       "branch": "feat/smartdish-qw02-ui-priority-qualification",
@@ -590,7 +624,31 @@
       "merge_sha": null,
       "merge_target": null,
       "open_pr_dependency": null,
-      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+      "disposition": "RETAIN_QUALIFICATION_PIN_UNTIL_DURABLE_ARTIFACT_AND_TAG_CUSTODY",
+      "qualification_run": 46842608404,
+      "artifacts": [
+        {
+          "id": 15585825115,
+          "name": "qw02-ui-contract-46842608404",
+          "expired": false,
+          "expires_at": "2027-03-02T08:34:55Z",
+          "digest": "sha256:608b03bf4f9eb8abd86ab4f1cf6d46c95adcf6be7f7338be74e7e73df22b2631"
+        },
+        {
+          "id": 15585526353,
+          "name": "qw02-camera-320-contract-46842608404",
+          "expired": false,
+          "expires_at": "2027-03-02T08:34:55Z",
+          "digest": "sha256:c091ce7997b33ae6bd3fdf332472a2fd882facbfb3d1ce2fa1af2985b897eca6"
+        },
+        {
+          "id": 15585064277,
+          "name": "qw02-ui-priority-terminal-46842608404",
+          "expired": false,
+          "expires_at": "2027-03-02T08:34:55Z",
+          "digest": "sha256:c9f1bf9b0a164a9ec30517638be15d519d1a9e0b0ea2adb648b360cb37136b82"
+        }
+      ]
     },
     {
       "branch": "feat/smartdish-rtf06-tf-ingress-product",
@@ -635,7 +693,38 @@
       "merge_sha": null,
       "merge_target": null,
       "open_pr_dependency": null,
-      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+      "disposition": "RETAIN_QUALIFICATION_PIN_UNTIL_DURABLE_ARTIFACT_AND_TAG_CUSTODY",
+      "qualification_run": 46820469263,
+      "artifacts": [
+        {
+          "id": 15576130732,
+          "name": "rtf04-native-off-46820469263",
+          "expired": false,
+          "expires_at": "2027-03-02T05:53:46Z",
+          "digest": "sha256:37ea8a06083ec48b34475eb7a0ce6944938ef83b28487b5e5570038d7bce8307"
+        },
+        {
+          "id": 15575907085,
+          "name": "rtf04-terminal-46820469263",
+          "expired": false,
+          "expires_at": "2027-03-02T05:53:46Z",
+          "digest": "sha256:132d2a00da81469eb7597393e6d509d4d35b8ef799e978c83efea712d507b8ba"
+        },
+        {
+          "id": 15575393078,
+          "name": "rtf04-native-off-qa-46820469263",
+          "expired": false,
+          "expires_at": "2027-03-02T05:53:46Z",
+          "digest": "sha256:f87f567d78d33dec95f1dea603d668ca41b11abf5e8b49d533f0297478942797"
+        },
+        {
+          "id": 15574792777,
+          "name": "rtf04-product-protocol-46820469263",
+          "expired": false,
+          "expires_at": "2027-03-02T05:53:46Z",
+          "digest": "sha256:7401117b7db3f36e7114b91f082a91ead1b838d4666381e47250fe237be9da65"
+        }
+      ]
     },
     {
       "branch": "feat/smartdish-rtf-qw03-qualification",
@@ -644,7 +733,24 @@
       "merge_sha": null,
       "merge_target": null,
       "open_pr_dependency": null,
-      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+      "disposition": "RETAIN_QUALIFICATION_PIN_UNTIL_DURABLE_ARTIFACT_AND_TAG_CUSTODY",
+      "qualification_run": 46832794958,
+      "artifacts": [
+        {
+          "id": 15581031884,
+          "name": "qw03-native-safety-input-dds-46832794958",
+          "expired": false,
+          "expires_at": "2027-03-02T07:27:29Z",
+          "digest": "sha256:ac4d449bccca6b829344c163f8687f19cfdcf5d33793be4d5883260163d83e56"
+        },
+        {
+          "id": 15580387766,
+          "name": "qw03-terminal-46832794958",
+          "expired": false,
+          "expires_at": "2027-03-02T07:27:29Z",
+          "digest": "sha256:a5540d3dad1690e779e7ebc4671b7b631e06e34600aa1ae3893f03c14bd7d41c"
+        }
+      ]
     },
     {
       "branch": "feat/smartdish-rtf-qw04-06-qualification",
@@ -653,7 +759,38 @@
       "merge_sha": null,
       "merge_target": null,
       "open_pr_dependency": null,
-      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+      "disposition": "RETAIN_QUALIFICATION_PIN_UNTIL_DURABLE_ARTIFACT_AND_TAG_CUSTODY",
+      "qualification_run": 46833731351,
+      "artifacts": [
+        {
+          "id": 15581761528,
+          "name": "qw06-offline-contract-46833731351",
+          "expired": false,
+          "expires_at": "2027-03-02T07:34:14Z",
+          "digest": "sha256:7c881ac1a110096d833ebc7f927a7e5ef0b63b5a491678fdf68111adbd0ac08e"
+        },
+        {
+          "id": 15581517263,
+          "name": "qw04-06-terminal-46833731351",
+          "expired": false,
+          "expires_at": "2027-03-02T07:34:14Z",
+          "digest": "sha256:d5fadc467a9a52f1cd6c37daf7edf8849d76867ca8d0d57721d384bd7d3f05df"
+        },
+        {
+          "id": 15581018029,
+          "name": "qw04-native-safety-input-dds-46833731351",
+          "expired": false,
+          "expires_at": "2027-03-02T07:34:14Z",
+          "digest": "sha256:d7ed8dcf23e284772b7c109ceb5d78be1699e5acad1442c50030550b53182ecc"
+        },
+        {
+          "id": 15580593721,
+          "name": "qw05-exact-step-46833731351",
+          "expired": false,
+          "expires_at": "2027-03-02T07:34:14Z",
+          "digest": "sha256:5a12c014c8656ba1d23de5b39615f2bae7f46b1b8d91adb5c6e144f6ccff04fe"
+        }
+      ]
     },
     {
       "branch": "feat/smartdish-rtf-qw07-product-qualification",
@@ -662,7 +799,31 @@
       "merge_sha": null,
       "merge_target": null,
       "open_pr_dependency": null,
-      "disposition": "KEEP_UNTIL_UNIQUE_COMMITS_AND_EVIDENCE_REVIEW"
+      "disposition": "RETAIN_QUALIFICATION_PIN_UNTIL_DURABLE_ARTIFACT_AND_TAG_CUSTODY",
+      "qualification_run": 46835249992,
+      "artifacts": [
+        {
+          "id": 15583050134,
+          "name": "qw07-terminal-46835249992",
+          "expired": false,
+          "expires_at": "2027-03-02T07:45:18Z",
+          "digest": "sha256:94cf9909b4d25186bc98e7cbd8ad30c2b577ea92b0be10346bc03b57ca8d9c8a"
+        },
+        {
+          "id": 15582760499,
+          "name": "qw07-native-off-qa-46835249992",
+          "expired": false,
+          "expires_at": "2027-03-02T07:45:18Z",
+          "digest": "sha256:02af19b8dd5a6288121b4c41ef5e342d4c6501ed9dadbd6234d8c709d8632f42"
+        },
+        {
+          "id": 15582082964,
+          "name": "qw07-native-off-46835249992",
+          "expired": false,
+          "expires_at": "2027-03-02T07:45:18Z",
+          "digest": "sha256:c6a7c82ca0c1533365fd4e3aab478db29a413fd613f41fb17e88eec09c270c14"
+        }
+      ]
     },
     {
       "branch": "feat/smartdish-rtf-qw-recovery",
@@ -1204,5 +1365,7 @@
       "open_pr_dependency": null,
       "disposition": "MERGED_PR_HEAD_MATCH_EVIDENCE_AUDIT_REQUIRED"
     }
-  ]
+  ],
+  "qualification_artifacts_checked": 20,
+  "durable_retention_note": "GitHub artifacts expire March 2 2027; metadata verification is not backup; do not delete branch. 72 non-active exact merged PR heads are archive audit candidates, 15 active/dependency retained, 46 initially other including seven qualification refs; no deletion authorization until actual custody."
 }

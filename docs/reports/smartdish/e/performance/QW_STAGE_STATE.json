@@ -838,12 +838,30 @@
     "main_pin": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
     "previous_qw_pin": "d55028aae32e0cd8ea2a3899fa75947a24dff425",
     "main_sync_candidate": "integration/smartdish-qw-main-sync",
-    "main_sync_status": "PREPARE_SEPARATE_CANDIDATE",
+    "main_sync_status": "R01_RED_IMPORT_PATH_R02_DISPATCHED",
     "qualification_workflow": ".github/workflows/smartdish-qw-qualification.yml",
     "inventory": "docs/reports/smartdish/e/performance/QW_BRANCH_ARCHIVE_INVENTORY.json",
     "retirement": "AUDIT_ONLY_NO_DELETE_WITHOUT_DURABLE_TAG_AND_EVIDENCE",
     "product_acceptance": false,
-    "goal_pass": false
+    "goal_pass": false,
+    "candidate_pin": "152ba42dc50806694007bfffac5f1901538d5a1e",
+    "candidate_merge_pin": "4412a970bbfd41fe92eb9a406957fd9c51781dcf",
+    "ci": {
+      "red_run": 46875957961,
+      "retry_run": 46876277034,
+      "red_cause": "MAIN_INFRA_TEST_IMPORT_PATH",
+      "scope": "COMPONENT_DDS_TK_REGRESSION_ONLY",
+      "product_acceptance": false
+    },
+    "archive_counts": {
+      "total": 133,
+      "merged_candidates": 72,
+      "active_dependency": 15,
+      "other_unverified": 39,
+      "qualification_retained": 7,
+      "artifacts_checked": 20
+    },
+    "next": "JOIN_MAIN_SYNC_R02_CI_THEN_REVIEW_SAFE_CANDIDATE_PROMOTION"
   },
   "completion_matrix": {
     "component_pass": [
