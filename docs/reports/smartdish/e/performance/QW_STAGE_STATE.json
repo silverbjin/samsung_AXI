@@ -79,7 +79,7 @@
     }
   ],
   "next": {
-    "task": "QW02_R01_R03_R06_REGISTER_SCREENING",
+    "task": "QW02_R_CAMERA_SCREEN_DISPATCH",
     "status": "READY",
     "goal_pass": false,
     "product_acceptance": false
@@ -582,6 +582,19 @@
         "TO_HOME": 0.5408374235641753
       },
       "scope": "DIAGNOSTIC_RED_NOT_ACCEPTANCE"
+    },
+    "camera_screen": {
+      "scope": "HEADLESS_SINGLE_ROBOT_NO_GOAL_SCREENING",
+      "arms": [
+        "BASELINE_A",
+        "FRONT_OFF",
+        "TRAY_OFF",
+        "TRAY_2HZ",
+        "TRAY_TRIGGERED",
+        "PRODUCT_CANDIDATE",
+        "BASELINE_B"
+      ],
+      "status": "READY"
     }
   }
 }
