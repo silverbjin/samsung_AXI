@@ -181,6 +181,12 @@
         "id": 15552521885,
         "digest": "sha256:c224f8f6170547689dcab4f5a2c0d3d63dfe36e6344e46953901ca9bcf7f4c97",
         "repair_sha": "aa4c04832f9d19de0e6e86aaca349e109e465c4d"
+      },
+      "lifecycle_candidate": {
+        "status": "IMPLEMENTED_PENDING_INDEPENDENT_L0",
+        "qualification_run": 46774945678,
+        "base": "2b370157d5587ede206165b9c3241801b39adaa5",
+        "motion_authorization": "NONE"
       }
     },
     "RTF06": {
