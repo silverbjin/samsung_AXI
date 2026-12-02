@@ -79,11 +79,9 @@
     }
   ],
   "next": {
-    "task": "QW02_GUI_STACK_SHUTDOWN_DISCRIMINATOR",
-    "status": "DISPATCHED",
-    "source": "ce6324faeaa2fe6507baddc22039fe19230e5931",
-    "job": "job_0f1b165b38ea",
-    "scope": "NO_GOAL_GUI_NAV2_READ_ONLY_BRIDGE",
+    "task": "QW02_GUI_SERVER_CONTROL_ONLY",
+    "status": "READY",
+    "scope": "SAME_NO_GOAL_GUI_STACK_CANDIDATE_ONLY",
     "product_acceptance": false,
     "goal_pass": false
   },
@@ -187,5 +185,22 @@
       "ack": true
     },
     "decision": "BOTH_CLEAN_NO_CAUSAL_DISCRIMINATION"
+  },
+  "gui_shutdown_baseline": {
+    "source": "ce6324faeaa2fe6507baddc22039fe19230e5931",
+    "job": "job_0f1b165b38ea",
+    "output": "qw02-gui-shutdown-20261202T061749Z",
+    "result_sha256": "e1d0fe3241b58a8bd9cce41010bf29c1c36ec0d67200dbc484a5ba6977726fa5",
+    "ecm_sha256": "546484d360a55e411ab87e4e7a3409dab1ee1c4344a1e303b003a29c3f69d2db",
+    "launch_log_sha256": "bcdbc94b6d30ee99f47936c53c00f27b0e1a4a2ef737fb0f29cb9ada1d664e11",
+    "rows": 26232,
+    "malformed": 1,
+    "gaps": 0,
+    "lifecycle_ack": 3,
+    "crash": true,
+    "remaining_before_scoped_cleanup": 1,
+    "post_cleanup_no_sim": true,
+    "candidate": "NOT_RUN_DUE_TO_RESIDUAL",
+    "decision": "ORIGINAL_GAZEBO_CRASH_AND_ECM_TAIL_REPRODUCED_WITHOUT_MISSION"
   }
 }

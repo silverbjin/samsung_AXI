@@ -21,7 +21,10 @@ def main():
         h,n=l.split(maxsplit=1);n=n.removeprefix("./")
         if n.startswith("session/static/"):assert sha(ORIG/n)==h,n
     out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=False);results=[]
-    for idx,arm in enumerate(("LAUNCH_OWNED","SERVER_CONTROL")):
+    arms=("LAUNCH_OWNED","SERVER_CONTROL") if len(sys.argv)==2 else (sys.argv[2],)
+    if len(sys.argv)>3 or any(a not in ("LAUNCH_OWNED","SERVER_CONTROL") for a in arms):raise SystemExit("ARM_SCOPE")
+    for arm in arms:
+        idx=("LAUNCH_OWNED","SERVER_CONTROL").index(arm)
         d=out/arm;d.mkdir();st=d/"static";original=ORIG/"session/static"
         shutil.copytree(original,st,ignore=shutil.ignore_patterns("__pycache__"))
         for f in (st/"launch_overlay").glob("*.py"):f.write_text(f.read_text().replace(str(original),str(st)))
@@ -40,7 +43,7 @@ def main():
                 deadline=time.monotonic()+65
                 while time.monotonic()<deadline:
                     if p.poll() is not None:raise RuntimeError("EARLY_LAUNCH_EXIT")
-                    rc,v=call(["ros2","lifecycle","get","/amcl"],env,5)
+                    rc,v=call(["ros2","lifecycle","get","--no-daemon","/amcl"],env,5)
                     if "active [3]" in v:break
                     time.sleep(1)
                 else:raise RuntimeError("AMCL_INACTIVE")
@@ -49,7 +52,7 @@ def main():
                     (d/(name+"_"+str(cmd)+".txt")).write_text(v)
                     return rc==0 and "success=True" in v
                 if not lifecycle("lifecycle_manager_navigation",0):raise RuntimeError("NAV_START")
-                rc,v=call(["ros2","lifecycle","get","/controller_server"],env,5)
+                rc,v=call(["ros2","lifecycle","get","--no-daemon","/controller_server"],env,5)
                 if "active [3]" not in v:raise RuntimeError("NAV_INACTIVE")
                 time.sleep(5)
                 for name in ("lifecycle_manager_navigation","lifecycle_manager_localization","a04_clearance_lifecycle"):
