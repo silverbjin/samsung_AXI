@@ -37,12 +37,27 @@ class T(unittest.TestCase):
             with self.assertRaises(ValueError):no_ai_session(p,e,dds,events,ui,result|{"automatic_click":True},d["request_id"],owner_off=True)
             with self.assertRaises(ValueError):no_ai_session(p,e,dds+[dict(topic="stability",body={})],events,ui,result,d["request_id"],owner_off=True)
             self.assertFalse(result_for([],"COMPLETED")["completed"]);self.assertFalse(result_for(ui,"ABORTED")["completed"])
+    def test_delegated_off_evidence(self):
+        d=req();e=dict(ai_enabled=False,model_scope=OFF_MODEL,private_model_loaded=False,synthetic_model_loaded=False,model_performance_pass=False,source_sha=PIN,run_id=RUN)
+        mark=dict(scope="SENTINELX_DEV_OFF",source_sha=PIN,run_id=RUN,table_id="T03",ai_enabled=False,owner_acceptance="HOLD",transport=dict(ready=True))
+        ui=[dict(event="sentinelx_dev_off_start",steady_s=1,body=mark),dict(event="request_transport_at_publish",steady_s=2,body=dict(ready=True)),dict(event="request",steady_s=3,body=d)]
+        result=result_for(ui,"COMPLETED",True)
+        dds=[dict(topic="request",body=d)];events=[dict(topic="/collection/status",body=dict(request_id=d["request_id"],state="COMPLETED"))]
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)
+            def check(u=ui,r=result,ev=e):return no_ai_session(p,ev,dds,events,u,r,d["request_id"],owner_off=True)
+            self.assertEqual(check()["operator_scope"],"SENTINELX_DEV_OFF")
+            self.assertEqual(check()["owner_acceptance"],"REVIEW_REQUIRED")
+            for u,r,ev in [(ui[1:],result,e),(ui,result|{"automatic_click":False},e),(ui,result,e|{"run_id":"wrong"}),(ui[:1]+[ui[1]|{"body":{"ready":False}}]+ui[2:],result,e),(ui+[ui[0]],result,e)]:
+                with self.assertRaises(ValueError):check(u,r,ev)
     def test_release_pin_refused_before_platform(self):
         for file,envname in [("smartdish_e_product_owner_bootstrap.sh","SMARTDISH_E_BOOTSTRAP_SHA"),("smartdish_e_product_owner_once.sh","SMARTDISH_E_SOURCE_SHA")]:
             r=subprocess.run(["bash",str(ROOT/"scripts"/file),"--off-test"],env=os.environ|{envname:PIN,"SMARTDISH_E_OWNER_RELEASE_SHA":"b"*40},capture_output=True,text=True)
             self.assertEqual(r.returncode,2);self.assertIn("EXPLICIT",r.stdout)
-    def test_owner_ui_has_no_automatic_click_or_ai_subscriber(self):
+    def test_owner_ui_has_only_one_scoped_start_and_no_ai_subscriber(self):
         src=(ROOT/"scripts/smartdish_e_product_owner_off_ui.py").read_text();tree=ast.parse(src)
-        self.assertFalse(any(isinstance(x,ast.Call) and isinstance(x.func,ast.Attribute) and x.func.attr=="invoke" for x in ast.walk(tree)))
+        calls=[x for x in ast.walk(tree) if isinstance(x,ast.Call) and isinstance(x.func,ast.Attribute) and x.func.attr=="invoke"]
+        self.assertEqual(len(calls),1);self.assertEqual(ast.unparse(calls[0]),"view.start_button.invoke()")
+        self.assertIn("if delegated and not invoked",src)
         self.assertNotIn("AsyncParameterClient",src);self.assertNotIn("image_raw",src);self.assertNotIn("APPROVE_CONTINUE",src)
 if __name__=="__main__":unittest.main()

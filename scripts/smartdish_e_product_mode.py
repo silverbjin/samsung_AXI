@@ -46,8 +46,9 @@ def no_ai_session(p, evidence, dds, d_events, ui, ui_result, request_id, *, owne
     result=dict(scope=OFF_MODEL,ai_enabled=False,requests=1,ai_dds_events=0,ai_artifacts=0)
     if owner_off:
         result["owner_off"]=True
-        result["operator_scope"]=ui_result.get("operator_scope","MANUAL_OWNER")
-        result["owner_acceptance"]="REVIEW_REQUIRED"
+        if ui_result.get("automatic_click") is True:
+            result["operator_scope"]="SENTINELX_DEV_OFF"
+            result["owner_acceptance"]="REVIEW_REQUIRED"
     return result
 
 def audit_mode(e,ai_off,*,owner_off=False):
