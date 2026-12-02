@@ -1,0 +1,35 @@
+name: SmartDish E synthetic CPU model file and inference L0
+on:
+  push:
+    branches: [integration/smartdish-product-recovery]
+    paths:
+      - 'scripts/smartdish_e_product_fixture_model.py'
+      - 'scripts/smartdish_e_product_owner_scope.py'
+      - 'tests/test_smartdish_e_product_fixture_torch.py'
+      - '.github/workflows/smartdish-e-synthetic-model-l0.yml'
+permissions:
+  contents: read
+jobs:
+  fixture-torch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact C CPU pins in isolated venv
+        run: |
+          set -Eeuo pipefail
+          python3 -m venv /tmp/e-fixture-venv
+          /tmp/e-fixture-venv/bin/python -m pip install --only-binary=:all: pytest numpy==1.26.4 Pillow==10.2.0
+          /tmp/e-fixture-venv/bin/python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.5.1 torchvision==0.20.1
+          /tmp/e-fixture-venv/bin/python -m pip check
+      - name: Actual synthetic file create load and CPU inference; no private weights
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/e_fixture_l0
+          git rev-parse HEAD > generated/e_fixture_l0/source_sha.txt
+          /tmp/e-fixture-venv/bin/python -m pytest -q tests/test_smartdish_e_product_fixture_torch.py --junitxml=generated/e_fixture_l0/test.xml 2>&1 | tee generated/e_fixture_l0/test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-fixture-torch-${{ github.run_id }}
+          path: generated/e_fixture_l0/

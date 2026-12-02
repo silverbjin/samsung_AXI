@@ -1,0 +1,43 @@
+name: SmartDish E historical support scope forensic audit
+on:
+  push:
+    branches: [integration/smartdish-product-recovery]
+    paths:
+      - 'scripts/smartdish_e_ci_support_scope_audit.py'
+      - '.github/workflows/smartdish-e-product-support-scope-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  forensic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46348091290
+          name: e-product-session-46348091290-cold-3
+          path: received
+      - name: Audit pinned historical RED without acceptance
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/e_support_scope
+          git rev-parse HEAD > generated/e_support_scope/source_sha.txt
+          python -m pip install numpy scipy pandas matplotlib Pillow PyYAML
+          python -m py_compile scripts/smartdish_e_ci_support_scope_audit.py
+          python scripts/smartdish_e_ci_support_scope_audit.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --out generated/e_support_scope | tee generated/e_support_scope/audit.log
+      - name: Index diagnostic evidence
+        if: always()
+        run: |
+          mkdir -p generated/e_support_scope
+          cd generated/e_support_scope
+          find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-support-scope-hold-${{ github.run_id }}
+          path: generated/e_support_scope/
+          if-no-files-found: error

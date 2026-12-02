@@ -1,0 +1,112 @@
+name: SmartDish E actual Gazebo stress DBG38
+on:
+  # Owner-approved separate robustness track. Keep manual gate and historical FAIL.
+  # E source changes no longer launch automatic timing-only stress repeats.
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build one dependency image from pinned official ROS image
+        shell: bash
+        run: bash scripts/smartdish_e_ci_runtime.sh prepare
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: e-product-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: generated/e_ci_runtime_bundle/
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-product-runtime-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: generated/e_ci_runtime_evidence/
+          if-no-files-found: warn
+
+  stress:
+    needs: prepare-runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: recover
+            slot: 1
+          - profile: block
+            slot: 2
+    env:
+      SMARTDISH_E_COLD_SLOT: '${{ matrix.slot }}'
+      SMARTDISH_E_STRESS_PROFILE: '${{ matrix.profile }}'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-product-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: received_runtime
+      - name: Real single-world stress with expected outcomes
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/a04_live
+          set +e
+          bash scripts/smartdish_e_ci_runtime.sh cold 2>&1 | tee generated/a04_live/cold_console.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > generated/a04_live/stress_outer_exit.txt
+          if [[ "$SMARTDISH_E_STRESS_PROFILE" == recover ]]; then test "$rc" = 0; else test "$rc" = 1; fi
+      - name: Archive all evidence
+        if: always()
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/a04_live
+          sudo chown -R "$(id -u):$(id -g)" generated/a04_live
+          (cd generated/a04_live && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          tar -C generated -czf generated/a04-live.tar.gz a04_live
+          sha256sum generated/a04-live.tar.gz > generated/a04-live.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-gazebo-stress-${{ github.run_id }}-${{ matrix.profile }}
+          path: |
+            generated/a04-live.tar.gz
+            generated/a04-live.tar.gz.sha256
+          if-no-files-found: error
+  independent-qa:
+    needs: stress
+    if: ${{ always() && needs.stress.result != 'skipped' && needs.stress.result != 'cancelled' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [recover, block]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: e-gazebo-stress-${{ github.run_id }}-${{ matrix.profile }}
+          path: received
+      - name: Independent raw stress review
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p qa
+          python3 scripts/smartdish_e_ci_gazebo_stress.py --review received/a04-live.tar.gz received/a04-live.tar.gz.sha256 '${{ matrix.profile }}' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee qa/stress.json
+          if [[ '${{ matrix.profile }}' == recover ]]; then
+            python -m pip install numpy scipy pandas matplotlib Pillow PyYAML
+            python scripts/smartdish_e_product_qa_adapter.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --out qa --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-gazebo-stress-qa-${{ github.run_id }}-${{ matrix.profile }}
+          path: qa/
+          if-no-files-found: error

@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "repository": "silverbjin/samsung_AXI",
+  "branch": "integration/smartdish-product-recovery",
+  "pr": 66,
+  "current_dbg": 43,
+  "phase": "E_PROD_08_OWNER_SYNTHETIC_RED_TF_JOIN_AND_SHUTDOWN",
+  "last_successful_feature_sha": "e2afd5200e4addf3517e349394570dfd2964b2c3",
+  "current_feature_sha": "4a32ac019406a2b496efc5b386e9e79c3a76aa65",
+  "product_runtime_unchanged_from": "050b820f9a9dee19a90287ab47832de62858a711",
+  "latest_remote_head_at_audit": "5c633169e868fb95a884ccdf36be4d71612a221a",
+  "head_note": "Only A product postmission evidence verifier/test/replay/docs changed from actual synthetic L2 PASS d2ec6f8; historical original cold3 remains RED. No physical runtime changes.",
+  "required_ci": [],
+  "processed_events": [
+    {
+      "event_key": "silverbjin/samsung_AXI:050b820f9a9dee19a90287ab47832de62858a711:46319616702:1:37",
+      "conclusion": "failure",
+      "artifact_id": 15332793307,
+      "artifact_integrity": "ZIP SHA256 and internal 1/1 index verified; source_sha.txt empty; no DDS execution",
+      "first_fault": "GIT_DUBIOUS_OWNERSHIP_EXIT_128"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:7bea92f7edeed6395e18cc91ee55c0f093985711:46327228620:1:37",
+      "conclusion": "success",
+      "artifact_id": 15336805379,
+      "artifact_integrity": "ZIP SHA256 d965a7e2a81f3408507306c359e86a6ae5db14ec61bee1944ce08f63be827430; exact 165/165 internal hashes; independent raw 6 recovery+7 fail-closed; child exits zero",
+      "scope": "isolated actual Jazzy DDS fixture; not physical Gazebo, network packet shaping, or actual /clock discontinuity"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332005715:1:38",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15338851174,
+        15339075855
+      ],
+      "first_fault": "E_MOVING_SENSOR_OR_GRAPH; E_STRESS_SHUTDOWN"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:17dab54e486d760d8db6faedc7cc6e1951825f65:46332005605:1:38",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15338149176
+      ],
+      "first_fault": "E_MOVING_SENSOR_OR_GRAPH"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:47dc213a903cf7df515dae5ca5a7561150d733d1:46336688412:1:38",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15340966446,
+        15340029234
+      ],
+      "first_fault": "WORLD_NOT_QUIESCENT; E_STRESS_BLOCK_NOT_OBSERVED"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:47dc213a903cf7df515dae5ca5a7561150d733d1:46336688389:1:38",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15340224675
+      ],
+      "first_fault": "E_LAUNCH_CHILD_EXIT_UNPROVEN"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338953362:1:38",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15341375464
+      ],
+      "artifact_integrity": "ZIP SHA256 79b2de83dea03e488cb6f3375f523bd7801db2523726906c03f25350be4a30c4, 2/2 internal hashes",
+      "first_fault": "R3 L0 synthetic observation end 13.15 < final delay end 13.156001",
+      "actual_R2_block_raw_replay": "PASS new QA, 73 independent/1 product, max gap 1.813878717 s, 7 intervals"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338953111:1:38",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15341064715,
+        15341109672
+      ],
+      "first_fault": "E_MOVING_SENSOR_OR_GRAPH; block independent QA PASS"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:38da496345c08a6acd39ab1738a9ca75afca3327:46338953108:1:38",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15340939193,
+        15341422803,
+        15342370605
+      ],
+      "first_fault": "E_MOVING_SENSOR_OR_GRAPH; RESTAURANT_SCENE_NOT_OBSERVED; cold2 PASS"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:75ca7e651f2570268cd7d1a0b3b14bc0c59d9328:46339257680:1:38",
+      "conclusion": "success",
+      "artifact_ids": [
+        15341312308
+      ],
+      "first_fault": null
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:e2afd5200e4addf3517e349394570dfd2964b2c3:46341019147:1:38",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15341892900
+      ],
+      "first_fault": "AttributeError fixture missing deferred_goal; 23 pass 1 fail; SHA verified 2/2"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:e2afd5200e4addf3517e349394570dfd2964b2c3:46341019152:1:38",
+      "conclusion": "success",
+      "scope": "actual ordinary single-world 3/3 and independent QA 3/3, aggregate PASS"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:e2afd5200e4addf3517e349394570dfd2964b2c3:46341019123:1:38",
+      "conclusion": "failure",
+      "artifact_id": 15341999549,
+      "scope": "block and independent QA PASS; recover FAIL; 108/108 indexed hashes",
+      "first_fault": "E_MOVING_SENSOR_OR_GRAPH, Odom age 304.232761ms, CM active, CPU PSI some avg10 65.47–66.29% near fault"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:fde75feff41b8ca6c8a985073e8c9b977d7999af:46341162063:1:38",
+      "conclusion": "success",
+      "scope": "test-only HEAD fde75fe L0 160/160"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:657362b75e0b6e1baf0685fcf2aed7b4943f2b01:46346907266:1:39",
+      "conclusion": "success",
+      "artifact_id": 15344218705,
+      "scope": "24+140 L0 tests, baseline RED reproduced"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:657362b75e0b6e1baf0685fcf2aed7b4943f2b01:46346907330:1:40",
+      "conclusion": "success",
+      "artifact_id": 15344835868,
+      "artifact_integrity": "ZIP 58fd127099e3a314b2473d084c79ca695a2cc64489fa9e1974691cc87d274768,16/16 index",
+      "scope": "actual installed A/C/D 31 records, actual CPU synthetic ResNet18 DDS L1, exact RGB, 1 inference, C exit0; no Gazebo or Owner claim"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:ae2f5a82b16262b664f736b55a94f0258bc056dc:46347401085:1:42",
+      "conclusion": "success",
+      "scope": "24+144=168 tests PASS, new private/synthetic archive mode negative tests and early failure"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:d2ec6f8b89f7bc423724bec13de9b3aa6a536cea:46348091315:1:40",
+      "conclusion": "success",
+      "artifact_ids": [
+        15345378653,
+        15344814347
+      ],
+      "scope": "actual Gazebo actual synthetic CPU and independent physical QA PASS",
+      "artifact_integrity": "119/119 inner + ZIP/TAR, 3 UUIDs, real inference, no private"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:d2ec6f8b89f7bc423724bec13de9b3aa6a536cea:46348091290:1:43",
+      "conclusion": "failure",
+      "artifact_ids": [
+        15345578150,
+        15345797937,
+        15346395100,
+        15345234886,
+        15346176874
+      ],
+      "scope": "actual 3/3, independent 2/3; slot3 POSITIVE_SUPPORT, 7 missing loaded tray pairs of 67262, 360/360 inner hashes"
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:4a32ac019406a2b496efc5b386e9e79c3a76aa65:46351861557:1:43",
+      "conclusion": "success",
+      "artifact_id": 15346257944,
+      "artifact_integrity": "ZIP d8387b43cea02a08181f3562810d5346a5d7288c38f73437dbd63af422fa7cd2; 15/15 internal hashes",
+      "scope": "8/8 targeted tests, actual archived RED reproduced old A PASS/new A FAIL/B FAIL, original synthetic GREEN A/B PASS. Not a new physical qualification."
+    },
+    {
+      "event_key": "silverbjin/samsung_AXI:3bbc501da096974107cfa3f70f135a9a5a0a8ede:46355474960:1:43",
+      "conclusion": "success",
+      "artifact_id": 15348546258,
+      "artifact_integrity": "ZIP d03670c3cd66db9283be0458736601dd559eb7959c539e042c8ea48a2447a5c9; exact 11/11 internal hashes",
+      "scope": "forensic historical cold3 exact strict POSITIVE_SUPPORT RED reproduced, remaining original assertions completed; diagnostic HOLD only, no acceptance"
+    }
+  ],
+  "first_failure_code": "E_PENDING_ROBOT_POSE_STALE",
+  "root_cause": "Oldest queued original pose age 504.816ms while waiting for exact TF; latest raw pose age 65.669ms and 21/21 transport/DDS joined. Specific TF edge and causal mechanism unproven; secondary RViz abort/Gazebo segfault during shutdown.",
+  "debug_cycle": 4,
+  "patch": "R4 guarded read-only scene retry within unchanged deadline; CI-only llvmpipe two threads, passive resource witness.; corrected resource JSONL serializer and added round-trip L0",
+  "last_education_report": "docs/reports/smartdish/e/E_PROD_08_OWNER_SYNTHETIC_20261130_TF_QUEUE_RED_EDU_KO.md",
+  "next_action": "Bounded TF edge join and GUI/server shutdown boundary diagnosis. No timing-only retries, environment stabilization, additional physics research, private model run or main merge. Preserve verified owner failure and safety gates.",
+  "user_intervention_required": false,
+  "execution_limit": "No connected persistent host; no verified CI completion event-to-agent binding. Chat API checks only; no 1h automation.",
+  "release_status": "OWNER_SYNTHETIC_FAIL_PRIVATE_L3_HOLD",
+  "last_updated_at": "2026-11-30T04:48:05Z",
+  "last_updated_at_note": "Resolve actual commit and run timestamps at next remote audit.",
+  "previous_feature_sha": "bd936c70338f483a96ba5132deea78383d53b146",
+  "scope_policy": {
+    "owner_approved": "2026-11-30",
+    "environment": "RECORD_ONLY_OUTSIDE_E",
+    "stress_recover": "FAIL_DEFERRED_ROBUSTNESS",
+    "safety_contract": "UNCHANGED",
+    "final_owner": "HOLD_UNTIL_ACTUAL_REVIEW_AND_APPROVAL",
+    "retry": "First failure classification; new causal evidence required; repeat only changed boundary; no timing-only unbounded loops",
+    "strict_cold_aggregate": "SEPARATE_RESEARCH_NONBLOCKING_OWNER_SYNTHETIC_CANDIDATE",
+    "per_session_physical_qa": "UNCHANGED_STRICT_FAIL_CLOSED",
+    "scope_decision": "OWNER_APPROVED_PRODUCT_INTEGRATION_AND_ADDITIONAL_PHYSICS_RESEARCH_SEPARATION_20261130"
+  },
+  "dbg_status": {
+    "37": "PASS_ISOLATED_ACTUAL_DDS",
+    "38": "ORDINARY_L2_PASS_STRESS_RECOVER_FAIL_DEFERRED",
+    "39": "CI_INSTALLED_PARITY_PASS_OWNER_PENDING",
+    "40": "ACTUAL_CI_SYNTHETIC_L2_AND_INDEPENDENT_QA_PASS_OWNER_PENDING",
+    "41": "CI_GUI_3_OF_3_AND_63_CHILD_AUDITS_PASS_OWNER_GUI_PENDING",
+    "42": "ARCHIVE_MODE_JOIN_L0_PASS_OWNER_PENDING",
+    "43": "OWNER_SYNTHETIC_ACTUAL_FAIL_PRESERVE_CI_PASS"
+  },
+  "owner_candidate": {
+    "pin": "4a32ac019406a2b496efc5b386e9e79c3a76aa65",
+    "mode": "--integration-test",
+    "wrapper_blob": "40afa5ca9a86d53a879f4c11e76080a9a419e702",
+    "actual_synthetic_baseline": "d2ec6f8b89f7bc423724bec13de9b3aa6a536cea",
+    "actual_synthetic_ci": 46348091315,
+    "strict_replay_ci": 46351861557,
+    "actual_owner": "FAIL",
+    "private_l3": "HOLD",
+    "owner_run": "20261130T051544Z-4516",
+    "owner_archive_sha256": "59cff1a72da8893ea171266d6cb6a1c700a217d1ed9a125e58371a2719e84ae3"
+  }
+}

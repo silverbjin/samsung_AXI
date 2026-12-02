@@ -1,0 +1,98 @@
+name: SmartDish E actual Jazzy DDS fault recovery L1
+on:
+  push:
+    branches: [integration/smartdish-product-recovery]
+    paths:
+      - 'scripts/smartdish_e_product_dds_fault_l1.py'
+      - 'scripts/smartdish_e_product_final_stop.py'
+      - 'scripts/smartdish_e_product_manager_gate.py'
+      - 'scripts/smartdish_e_ci_apt.sh'
+      - 'src/smartdish_robot/smartdish_robot/product_contract.py'
+      - 'src/smartdish_robot/smartdish_robot/product_physics.py'
+      - '.github/workflows/smartdish-e-product-dds-fault-l1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-dds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      SMARTDISH_E_DDS_TEST_ONLY: '1'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare evidence and actual Jazzy dependencies
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/e_dds_fault_l1
+          # Checkout uses a temporary HOME; trust only this Actions workspace for this command.
+          git -c "safe.directory=$GITHUB_WORKSPACE" rev-parse HEAD | tee generated/e_dds_fault_l1/source_sha.txt
+          test "$(cat generated/e_dds_fault_l1/source_sha.txt)" = "$GITHUB_SHA"
+          SMARTDISH_CI_APT_LOG_DIR=generated/e_dds_fault_l1/apt bash scripts/smartdish_e_ci_apt.sh python3-colcon-common-extensions ros-jazzy-nav-msgs ros-jazzy-sensor-msgs ros-jazzy-tf2-msgs python3-pil
+      - name: Build A package and execute isolated DDS fault cases
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          colcon build --packages-select smartdish_robot 2>&1 | tee generated/e_dds_fault_l1/build.log
+          set +u
+          source install/setup.bash
+          set -u
+          python3 - <<'PY' | tee generated/e_dds_fault_l1/installed_modules.json
+          import hashlib,inspect,json
+          from pathlib import Path
+          from smartdish_robot import product_contract,product_physics
+          rows=[]
+          for m in (product_contract,product_physics):
+              p=Path(inspect.getfile(m));src=Path("src/smartdish_robot/smartdish_robot")/p.name
+              assert p.read_bytes()==src.read_bytes(),p
+              rows.append(dict(path=str(p),sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+          print(json.dumps(rows))
+          PY
+          python3 -m py_compile scripts/smartdish_e_product_dds_fault_l1.py
+          cases=(normal gap_recovery executor_200ms executor_550ms executor_mid_gap publisher_stop persistent_gaps duplicate reverse_header nonfinite moving short_dwell cpu_io)
+          failed=0
+          for i in "${!cases[@]}"; do
+            case="${cases[$i]}"
+            export ROS_DOMAIN_ID=$((201+i))
+            if timeout --signal=TERM --kill-after=5s 35s python3 -u scripts/smartdish_e_product_dds_fault_l1.py "$case" "generated/e_dds_fault_l1/$case" 2>&1 | tee "generated/e_dds_fault_l1/$case.log"; then
+              echo "E_DDS_CASE_EXECUTED=$case"
+            else
+              failed=1
+            fi
+          done
+          test "$failed" = 0
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          from sys import path
+          path.insert(0,"scripts")
+          from smartdish_e_product_dds_fault_l1 import CASES
+          root=Path("generated/e_dds_fault_l1")
+          rows=[json.loads((root/c/"verdict.json").read_text()) for c in CASES]
+          assert all(r["verdict"]=="E_DDS_FAULT_CASE_PASS" and r["source_sha"]==os.environ["GITHUB_SHA"] and r["run_id"]==os.environ["GITHUB_RUN_ID"] for r in rows)
+          assert [r["case"] for r in rows]==list(CASES)
+          assert len({r["domain_id"] for r in rows})==len(CASES)
+          (root/"aggregate.json").write_text(json.dumps(rows,indent=2)+"\n")
+          print("E_ACTUAL_DDS_FAULT_RECOVERY_L1_PASS",len(rows))
+          PY
+      - name: Evidence digest on RED and GREEN
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p generated/e_dds_fault_l1
+          cd generated/e_dds_fault_l1
+          find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-dds-fault-l1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: generated/e_dds_fault_l1/
+          if-no-files-found: error
