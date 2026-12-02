@@ -16,7 +16,7 @@
     "verdict": "SHUTDOWN_RED"
   },
   "stage": "QW02_REMEDIATION",
-  "decision": "OWNER_FREEZE_ECM_EXPANSION_CONTINUE_UI_JOIN_CAMERA_PRODUCT",
+  "decision": "EVENT_UI_JOIN_PASS_ECM_FROZEN_CAMERA_INTEGRATION_NEXT",
   "policy": {
     "repeat_drift_max_pp": 3,
     "minimum_effect_pp": 3,
@@ -79,15 +79,10 @@
     }
   ],
   "next": {
-    "task": "QW02_JOIN_EVENT_UI_ACTUAL_OWNER_RTF",
-    "status": "TERMINAL_JOIN_PENDING",
-    "source": "f5b5c415d73469df7f39ab71d2535c2f476f836e",
-    "job": "job_d656823125ba",
-    "scope": "REAL_GUI_OFF_EVENT_UI_FRONT_REMOVED_TRAY_640",
+    "task": "QW02_R08_ACTIVATE_320X280_RETAIN_PRODUCT_SENSORS",
+    "status": "READY_IMPLEMENTATION",
     "goal_pass": false,
-    "product_acceptance": false,
-    "run": "20261202T091803Z-51433",
-    "reviewer": "scripts/smartdish_qw02_event_ui_rtf_join.py"
+    "product_acceptance": false
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -748,7 +743,7 @@
       "policy": "TK_FILE_EVENT_ROS_BLOCKING_EXECUTOR_V2",
       "status": "CI_ARTIFACTS_INDEPENDENTLY_VERIFIED_PASS",
       "prior_ab_job": "job_05cb127a777d",
-      "live_test": "TERMINAL_ARCHIVE_HASH_VERIFIED_INDEPENDENT_JOIN_PENDING",
+      "live_test": "INDEPENDENT_JOIN_PASS_DIAGNOSTIC",
       "source": "f5b5c415d73469df7f39ab71d2535c2f476f836e",
       "ci_source": "b8639ce56ee85fa0c57689ed5128ea6c49e2a7d1",
       "ci_run": 46846143131,
@@ -818,6 +813,16 @@
           "TO_HOME": 0.5967830482125693
         },
         "scope": "DIAGNOSTIC_NOT_ACCEPTANCE"
+      },
+      "join_result": {
+        "job": "job_4a80c4253165",
+        "review_pin": "96bb79f6a7a3eef40488ca3a4255cdd7d285a1fb",
+        "indexed_files": 145,
+        "exit": 0,
+        "cpu_core_fraction": 0.012173794856838244,
+        "historical_polling_core_fraction": 0.17336971267406334,
+        "comparison_scope": "NOT_MATCHED_CAUSAL",
+        "product_acceptance": false
       }
     }
   }
