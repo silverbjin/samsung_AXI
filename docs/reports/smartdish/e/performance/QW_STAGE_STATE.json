@@ -79,8 +79,10 @@
     }
   ],
   "next": {
-    "task": "QW02_ROBOT_ONLY_PINNED_OVERLAY",
-    "status": "READY",
+    "task": "QW02_JOIN_ROBOT_ONLY_PINNED_OVERLAY",
+    "status": "DISPATCHED",
+    "source": "60bd281b1453c65c251723f155d3bb067ea09bff",
+    "job": "job_c636fa1dfd91",
     "scope": "NO_GOAL_NO_BRIDGE_NO_NAV2_DIAGNOSTIC",
     "product_acceptance": false,
     "goal_pass": false
