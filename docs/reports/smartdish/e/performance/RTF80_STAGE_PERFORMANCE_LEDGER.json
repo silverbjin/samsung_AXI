@@ -52,7 +52,7 @@
         "full_product_rtf_delta": null
       },
       "full_product": {
-        "status": "WAITING_REQUIRED_OWNER_CONSENT",
+        "status": "A_DIAGNOSTIC_ONLY_SHUTDOWN_RED_B_NOT_RUN",
         "native_rtf_delta": null
       }
     },
@@ -87,21 +87,91 @@
         "full_product_rtf_delta": null
       },
       "full_product": {
-        "status": "WAITING_REQUIRED_OWNER_CONSENT",
+        "status": "C_NOT_RUN_OWNER_A_SHUTDOWN_RED",
         "native_rtf_delta": null
       }
     },
     "RTF06": {
-      "status": "PENDING_PRODUCT_INTEGRATION",
-      "local_diagnostic": "REQUIRED_MATCHED_ON_OFF_AFTER_PRODUCT_INTEGRATION"
+      "status": "PRODUCT_CANDIDATE_CI_RUNNING",
+      "ci": {
+        "source": "f20172ee8f37de987e27db4f579f1cc46edbce53",
+        "run": 46793488727,
+        "status": "PROTOCOL_PASS_ACTUAL_OFF_RUNNING"
+      },
+      "local_diagnostic": {
+        "status": "PASS_EXACT_ARCHIVED_TF_QUERY_LATENCY_RTF_CEILING",
+        "job": "job_fa064b45147c",
+        "source": "58c55727dd6610187b94aac778c3c8f1460128b7",
+        "product_source": "f20172ee8f37de987e27db4f579f1cc46edbce53",
+        "scope": "ARCHIVED_TF_DDS_FIXED_CALLER_CADENCE_NO_ROBOT_NOT_PRODUCT",
+        "summary_sha256": "3d89cf548d80addb236919256c418410ba6d8e4833a489c69f8dbbee24980f1d",
+        "queries_per_trial": 122,
+        "medians": {
+          "legacy": {
+            "latency_median_ms": 99.879374,
+            "latency_p95_ms": 100.899366,
+            "cpu_ns": 883952782.5,
+            "native_rtf": 0.9999958633642245
+          },
+          "isolated": {
+            "latency_median_ms": 1.368371,
+            "latency_p95_ms": 1.7200065,
+            "cpu_ns": 442779230.5,
+            "native_rtf": 1.0000025615260562
+          }
+        },
+        "latency_reduction_pct": 98.62997639532662,
+        "rtf_delta_pp": 0.0006698161831630856,
+        "limitations": [
+          "fixed 50ms caller spin cadence, serialized query wait",
+          "legacy replay takes about 9.65s vs isolated about 4.83s; no matched wall-load CPU or RTF attribution",
+          "no product motion; native RTF ceiling"
+        ],
+        "full_product_rtf_delta": null
+      },
+      "full_product": {
+        "status": "NOT_MEASURED",
+        "native_rtf_delta": null
+      }
     },
     "RTF07": {
-      "status": "PENDING_MATCHED_AB"
+      "status": "HOLD_RTF06_ACTUAL_CI_AND_OWNER_SHUTDOWN_RECOVERY",
+      "required": [
+        "GUI clean shutdown reproduced and fixed without relaxing child audit",
+        "same-pin A/B/C/D one factor each; native RTF per leg and strict B",
+        "repeat valid matched pairs and assess overhead"
+      ]
     },
     "RTF08": {
       "status": "OWNER_HOLD"
     }
   },
   "motion_authorization": "NONE",
-  "goal_pass": false
+  "goal_pass": false,
+  "owner_a_diagnostic": {
+    "source": "f3185b76aeff48799aa8ce24219bb2774b199073",
+    "run": "20261202T015656Z-17385",
+    "archive_sha256": "47771ceffebd11664806012b9bda1e3551d2eb881591a38cbe99a5ace6dd76ab",
+    "native_probe_sha256": "1ab346a09df3ba2b1d91fefe4d19e9fe1ab26276be8ab8f2aeb1db7ecc40238a",
+    "native_rtf": {
+      "ALL_ACTIVE": 0.33318761809162933,
+      "TO_TABLE": 0.422863984966599,
+      "TO_RETURN": 0.25047844413114795,
+      "TO_HOME": 0.4051360696385725
+    },
+    "nav": "3/3_SUCCEEDED",
+    "transfer": "LOAD_UNLOAD_ACK",
+    "lifecycle": "3/3_ACK",
+    "raw_rows": 499422,
+    "safety_rows": 11362,
+    "drop": 0,
+    "verdict": "FAIL",
+    "first_error": "E_LAUNCH_CHILD_EXIT_UNPROVEN",
+    "faults": [
+      "Gazebo segmentation fault",
+      "RViz -6"
+    ],
+    "strict_b": "NOT_RUN",
+    "motion_authorization": "NONE"
+  }
 }
