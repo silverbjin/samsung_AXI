@@ -79,13 +79,11 @@
     }
   ],
   "next": {
-    "task": "QW02_JOIN_SCOPED_D3D12CORE_RETENTION",
-    "status": "DISPATCHED",
-    "source": "4325e93b1df6d6f40da3372281ec924c070f01ce",
-    "job": "job_95789af62918",
-    "scope": "ALL_SENSORS_RETAINED_TWO_SEQUENTIAL_HEADLESS_CANDIDATES",
-    "goal_pass": false,
-    "product_acceptance": false
+    "task": "QW02_JOIN_GUI_SCOPED_RETENTION",
+    "status": "READY",
+    "scope": "NO_GOAL_GUI_NAV2_PASSIVE_RVIZ_10FPS",
+    "product_acceptance": false,
+    "goal_pass": false
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -319,5 +317,15 @@
     "ecm_gaps": 0,
     "stack": "__nptl_deallocate_tsd -> unknown destructor; SensorsPrivate::Stop joins faulting thread",
     "decision": "D3D12_CORE_UNLOAD_HYPOTHESIS_NOT_YET_PROVEN"
+  },
+  "retention_result": {
+    "job": "job_95789af62918",
+    "source": "4325e93b1df6d6f40da3372281ec924c070f01ce",
+    "result_sha256": "28dbb824b099bbf30c5c2264089981174d87c356456336f4f687a96ba5078ade",
+    "arms": 2,
+    "ecm_rows": 13998,
+    "bad": 0,
+    "gaps": 0,
+    "decision": "HEADLESS_SENSOR_PRESERVING_CANDIDATE"
   }
 }

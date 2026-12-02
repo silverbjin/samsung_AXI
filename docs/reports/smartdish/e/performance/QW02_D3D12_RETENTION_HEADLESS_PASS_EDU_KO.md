@@ -1,0 +1,3 @@
+# QW02 — D3D12 retention 후보 검수
+
+SentinelX job job_95789af62918, 26.04초. 원본 센서 전부 유지, 서버 한정 LD_PRELOAD, 실제 scan 360 및 RGB 640x480 두 종류 2/2 확인. ECM 6812+7186=13998행, 잘림/누락 0, 서버 exit0 2/2. 결과 SHA256 28dbb824b099bbf30c5c2264089981174d87c356456336f4f687a96ba5078ade. 기존 반복 SIGSEGV와 달리 정상 종료. 원인 라이브러리의 조기 unload 가설을 지지하되 정확한 fault 주소 mapping 미확정. GUI/제품/RTF 합격 아님. 다음은 원본 world.launch.py의 서버 Include에만 scoped environment 적용한 복사본, 기존 Nav2·GUI·passive RViz 10fps, GZ_TO_ROS 전용 bridge, 실제 무주행 검수. 원본 및 제품 변경 없음. 서버 preload mapping 확인, 비서버 상속 금지, lifecycle ACK, strict child audit, ECM 보존. 기존 종료 방식 그대로 우선 검증.
