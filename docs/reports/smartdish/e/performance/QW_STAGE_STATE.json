@@ -79,10 +79,8 @@
     }
   ],
   "next": {
-    "task": "QW02_JOIN_REAL_PRODUCT_CONTRACT_AB",
-    "status": "DISPATCHED",
-    "job": "job_05cb127a777d",
-    "source": "dedbea134631cbd3a522b580fa707a9fafdff9aa",
+    "task": "QW02_EVENT_UI_COMPONENT_CI_AND_PRIOR_AB_JOIN",
+    "status": "READY",
     "goal_pass": false,
     "product_acceptance": false
   },
@@ -554,7 +552,7 @@
     "plan": "docs/plans/SMARTDISH_QW02_REMEDIATION_KO.md",
     "stages": {
       "R01": "HOLD_REMOTE_DISPATCH_BLOCKED",
-      "R02": "ACTUAL_PRODUCT_COMPARISON_DISPATCHED",
+      "R02": "EVENT_DRIVEN_OWNER_OFF_IMPLEMENTED_COMPONENT_CI_PENDING",
       "R03": "ACTUAL_PRODUCT_FRONT_REMOVAL_DISPATCHED",
       "R04": "SUPERSEDED_FRONT_REMOVAL",
       "R05": "HEADLESS_CEILING_GUI_PENDING",
@@ -691,6 +689,13 @@
       "historical_baseline": 0.3950076101562048,
       "goal_pass": false,
       "product_acceptance": false
+    },
+    "event_ui": {
+      "scope": "ACTUAL_OWNER_OFF_UI_SOURCE",
+      "policy": "TK_FILE_EVENT_ROS_BLOCKING_EXECUTOR_V2",
+      "status": "IMPLEMENTED",
+      "prior_ab_job": "job_05cb127a777d",
+      "live_test": "PENDING_PRIOR_JOB_TERMINAL_NO_OVERLAP"
     }
   }
 }

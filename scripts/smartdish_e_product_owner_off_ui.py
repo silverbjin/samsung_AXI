@@ -52,7 +52,9 @@ def run(out):
     root=tk.Tk();qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)
     pubs={k:node.create_publisher(String,"/collection/"+k,qos) for k in ("request","staff_confirm")}
     from smartdish_e_qw02_ui_journal import UiJournal
-    from smartdish_e_arch_safety_executor import PersistentSafetyExecutor
+    from smartdish_e_qw02_ui_event_bridge import EventMailbox,render_key
+    from rclpy.executors import SingleThreadedExecutor
+    import threading
     journal=UiJournal(out)
     events=journal.events
     record=journal.record
@@ -69,50 +71,92 @@ def run(out):
     view=view_type()(root,read_layout(Path(get_package_share_directory("smartdish_service"))/"config/ui_layout.yaml"),send,no_threshold,False)
     root.title("SmartDish — Owner AI OFF 통합 검수")
     view.settings.set("AI OFF · 모델 미로드 · SentinelX 개발 검수" if delegated else "AI OFF · 모델 미로드 · 수동 시작")
+    mailbox=EventMailbox()
     def status(m):
-        d=json.loads(m.data);view.on_status(d)
-        if d.get("request_id")==view.request_id:record("status",d)
+        mailbox.post(json.loads(m.data))
     sub=node.create_subscription(String,"/collection/status",status,qos)
     closed=False
+    invoked=False
+    finished=False
+    fatal=None
+    rendered=0;duplicates=0;last_key=None
+    result=result_for(events,view.state,delegated)
+    start=time.monotonic();cpu=time.process_time()
+    executor=SingleThreadedExecutor(context=node.context)
+    worker=None;deadline_id=None;handler_installed=False;added=False
+    stopping=threading.Event()
+    def finish(error=None):
+        nonlocal finished,fatal,result
+        if finished:return
+        finished=True
+        if error is not None:fatal=str(error)
+        result=result_for(events,view.state,delegated)|dict(state=view.state,window_closed=closed)
+        if fatal:result=result|dict(completed=False,event_error=fatal)
+        root.quit()
     def close():
         nonlocal closed
         if view.request_id:view.staff("ABORT")
         else:closed=True
         record("operator_window_close",dict(state=view.state))
-    root.protocol("WM_DELETE_WINDOW",close)
-    result=result_for(events,view.state,delegated);deadline=time.monotonic()+700
-    invoked=False
-    executor=None
-    loops=spins=0;start=time.monotonic();cpu=time.process_time()
-    try:
-        executor=PersistentSafetyExecutor(node)
-        while time.monotonic()<deadline:
-            root.update();loops+=1
-            for _ in range(5):
-                executor.spin_once(timeout_sec=0);spins+=1
-            if delegated and not invoked and not view.request_id and view.ready and view.state=="IDLE":
-                view.select()
-                if str(view.start_button.cget("state"))=="normal":
-                    gate=snapshot(node,pubs["request"],require_shadow=True)
-                    if gate["ready"]:
-                        record("sentinelx_dev_off_start",dict(scope="SENTINELX_DEV_OFF",source_sha=os.environ["SMARTDISH_E_SOURCE_SHA"],run_id=os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"],table_id="T03",ai_enabled=False,owner_acceptance="HOLD",transport=gate,execution_profile=delegated_profile))
-                        invoked=True
-                        view.start_button.invoke()
-                        if not view.request_id:raise RuntimeError("E_SENTINELX_DEV_OFF_START_MISSING")
-            if view.state=="COMPLETED":
-                result=result_for(events,view.state,delegated);break
-            if closed or view.state in ("ERROR","ABORTED","SAFE_HOLD","SAFE_HOLD_UNVERIFIED","CANCELED"):
-                result=result_for(events,view.state,delegated)|dict(state=view.state,window_closed=closed);break
-            time.sleep(.01)
-    finally:
+        if closed:finish()
+    def callback_error(kind,value,tb):
+        finish(str(value))
+    def apply(d):
+        nonlocal invoked,last_key,rendered,duplicates
+        if finished:return
+        key=render_key(d)
+        if key!=last_key:
+            view.on_status(d);last_key=key;rendered+=1
+        else:duplicates+=1
+        if d.get("request_id")==view.request_id:record("status",d)
+        # READY is advertised by the actual D status callback. No periodic UI poll.
+        if delegated and not invoked and not view.request_id and view.ready and view.state=="IDLE":
+            if not view.selected:view.select()
+            if str(view.start_button.cget("state"))=="normal":
+                gate=snapshot(node,pubs["request"],require_shadow=True)
+                if gate["ready"]:
+                    record("sentinelx_dev_off_start",dict(scope="SENTINELX_DEV_OFF",source_sha=os.environ["SMARTDISH_E_SOURCE_SHA"],run_id=os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"],table_id="T03",ai_enabled=False,owner_acceptance="HOLD",transport=gate,execution_profile=delegated_profile))
+                    invoked=True
+                    view.start_button.invoke()
+                    if not view.request_id:raise RuntimeError("E_SENTINELX_DEV_OFF_START_MISSING")
+        if view.state=="COMPLETED" or view.state in ("ERROR","ABORTED","SAFE_HOLD","SAFE_HOLD_UNVERIFIED","CANCELED"):finish()
+    def ready_fd(fd,mask):
+        try:mailbox.drain(apply)
+        except Exception as exc:finish(exc)
+    def ros_worker():
         try:
+            executor.spin()
+            if not stopping.is_set():mailbox.fail("UI_ROS_EXECUTOR_EARLY_EXIT")
+        except Exception as exc:
+            if not stopping.is_set():mailbox.fail(exc)
+    root.protocol("WM_DELETE_WINDOW",close)
+    root.report_callback_exception=callback_error
+    try:
+        # Tk's native file event support on WSL/Linux, no after polling fallback.
+        root.createfilehandler(mailbox.rx,tk.READABLE,ready_fd);handler_installed=True
+        if not executor.add_node(node):raise RuntimeError("UI_EXECUTOR_ADD")
+        added=True
+        worker=threading.Thread(target=ros_worker,name="smartdish-ui-ros",daemon=True);worker.start()
+        deadline_id=root.after(700000,lambda:finish("E_OWNER_OFF_UI_DEADLINE"))
+        root.mainloop()
+        if not finished:finish("E_OWNER_OFF_UI_MAINLOOP_EARLY_EXIT")
+    finally:
+        stopping.set()
+        try:
+            if not executor.shutdown(timeout_sec=2):raise RuntimeError("UI_EXECUTOR_SHUTDOWN")
+            if worker is not None:
+                worker.join(timeout=2)
+                if worker.is_alive():raise RuntimeError("UI_EXECUTOR_JOIN")
+            if added:executor.remove_node(node)
+            # Any undelivered callbacks after terminal are counted, never hidden.
+            if deadline_id is not None:root.after_cancel(deadline_id)
+            if handler_installed:root.deletefilehandler(mailbox.rx)
             journal.close()
-            (out/"ui_loop_metrics.json").write_text(json.dumps(dict(policy="PERSISTENT_EXECUTOR_APPEND_JOURNAL_V1",loops=loops,spins=spins,wall_s=time.monotonic()-start,cpu_s=time.process_time()-cpu,events=len(events)),indent=2)+"\n")
+            (out/"ui_loop_metrics.json").write_text(json.dumps(dict(policy="TK_FILE_EVENT_ROS_BLOCKING_EXECUTOR_V2",status_posted=mailbox.posted,status_delivered=mailbox.delivered,status_pending=mailbox.queue.qsize(),file_wakeups=mailbox.wakeups,rendered=rendered,duplicate_render_skips=duplicates,wall_s=time.monotonic()-start,cpu_s=time.process_time()-cpu,events=len(events)),indent=2)+"\n")
             (out/"ui_result.json").write_text(json.dumps(result,indent=2)+"\n")
         finally:
-            try:
-                if executor is not None:executor.close()
-            finally:
+            if worker is None or not worker.is_alive():
+                mailbox.close()
                 try:root.destroy()
                 finally:
                     try:node.destroy_node()
