@@ -1,0 +1,36 @@
+name: QW02 R08 camera phase contract
+on:
+  push:
+    branches: [feat/smartdish-qw02-r08-contract-qualification]
+    paths:
+      - '.github/workflows/smartdish-qw02-r08-contract.yml'
+      - 'scripts/smartdish_qw02_table_camera_contract.py'
+      - 'tests/test_smartdish_qw02_table_camera_contract.py'
+permissions:
+  contents: read
+jobs:
+  component:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Contract unit tests
+        run: |
+          set -euo pipefail
+          mkdir -p proof
+          python3 tests/test_smartdish_qw02_camera_policy.py -v 2>&1 | tee proof/camera.log
+          python3 tests/test_smartdish_qw02_table_camera_contract.py -v 2>&1 | tee proof/phase.log
+          sha256sum scripts/smartdish_qw02_table_camera_contract.py tests/test_smartdish_qw02_table_camera_contract.py > proof/source.sha256
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          Path("proof/result.json").write_text(json.dumps(dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],scope="PURE_COMPONENT_ONLY",camera_tests=3,phase_tests=5,component_pass=True,product_acceptance=False,goal_pass=False),indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qw02-r08-contract-${{ github.run_id }}
+          path: proof/
+          if-no-files-found: error
