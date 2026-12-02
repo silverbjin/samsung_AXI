@@ -82,9 +82,9 @@
     "task": "QW03_JOIN_EVIDENCE_THEN_QW04",
     "status": "DISPATCHED",
     "candidate_source": "87b7b850a0b710aa2e07b801fbd1d90c8b200004",
-    "ci_source": "21afdc87138110df6efbb5e6f1ae820fdea82577",
+    "ci_source": "7117069a7e376dc31e68f0a9b92a29e4a62d5191",
     "ci_branch": "feat/smartdish-rtf-qw03-qualification",
-    "ci_run": 46832571794,
+    "ci_run": 46832794958,
     "attempt": 1,
     "scope": "ISOLATED_CONTACT_ADMISSION_AND_DDS_NO_MOTION",
     "goal_pass": false,
@@ -95,7 +95,7 @@
     "existing_route": "RTF07_FIXED_SOURCE_TERMINAL",
     "qw_automatic_route": "LOCAL_BOUNDED_ROUTE_ACTUAL_PASS_3_ARMS_2_TRANSITIONS; CHATGPT_SCHEDULED_RECONCILIATION_CREATED_NOT_YET_END_TO_END_VERIFIED; INSTANT_SENTINELX_WEBHOOK_UNAVAILABLE",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
-    "next_ci": "QW03_ONLY_RUN_46832571794",
+    "next_ci": "QW03_ONLY_RUN_46832794958",
     "performance_route": "SEQUENTIAL_QW03_FIRST_IMMUTABLE_COMPONENT_CI"
   },
   "stages": {
@@ -357,5 +357,22 @@
     "mp_pi_batch_size": 2000,
     "candidate_batch_size": 1500,
     "speed_accel_caps_unchanged": true
-  }
+  },
+  "qw03_ci_cycles": [
+    {
+      "run": 46832571794,
+      "attempt": 1,
+      "source": "21afdc87138110df6efbb5e6f1ae820fdea82577",
+      "admission_job": 143293024991,
+      "terminal_job": 143293084006,
+      "conclusion": "failure",
+      "dds": "skipped",
+      "first_error": "fatal: bad object 87b7b850a0b710aa2e07b801fbd1d90c8b200004",
+      "exit": 128,
+      "terminal_artifact": 15579718921,
+      "terminal_zip_sha256": "e4f01b8c46d9f791c271a203ce0f9d3aa547a0dddcd608f8d6796640979763c2",
+      "zip_crc_verified": true,
+      "decision": "CHECKOUT_DEPTH_HARNESS_ONLY"
+    }
+  ]
 }
