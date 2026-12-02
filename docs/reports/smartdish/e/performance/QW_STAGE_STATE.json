@@ -80,7 +80,9 @@
   ],
   "next": {
     "task": "QW02_GUI_STACK_SHUTDOWN_DISCRIMINATOR",
-    "status": "READY",
+    "status": "DISPATCHED",
+    "source": "ce6324faeaa2fe6507baddc22039fe19230e5931",
+    "job": "job_0f1b165b38ea",
     "scope": "NO_GOAL_GUI_NAV2_READ_ONLY_BRIDGE",
     "product_acceptance": false,
     "goal_pass": false
@@ -150,8 +152,19 @@
         15575393078,
         15575907085
       ],
-      "artifact_integrity": "API_DIGEST_METADATA_ONLY",
-      "terminal": "QW02_JOIN_SENTINELX_ACTUAL_OFF_RECEIPT"
+      "artifact_integrity": "PROTOCOL_QA_TERMINAL_ZIP_SHA256_AND_CRC_VERIFIED; ACTUAL_OFF_ZIP_METADATA_AND_INDEPENDENT_CI_TAR_REVIEW_ONLY",
+      "terminal": "QW02_JOIN_SENTINELX_ACTUAL_OFF_RECEIPT",
+      "verified_archive_receipts": {
+        "protocol_rows": 153,
+        "protocol_dropped": 0,
+        "qa_verdict": "E_INDEPENDENT_CI_PRODUCT_AI_OFF_PHYSICAL_QA_PASS",
+        "mode_gate": "G03_OFF_PASS",
+        "native_review": "RTF04_NATIVE_ARCHIVE_PARITY_PASS",
+        "tf_evidence": "RTF05_ACTUAL_OFF_TF_EVIDENCE_PARITY_PASS",
+        "tf_ingress": "RTF06_ACTUAL_OFF_TF_INGRESS_PASS",
+        "ci_tar_sha256": "c43133f2b39610ba88bad2c6ffe1d9936cb5fd49aa4094df57f16e977ace6392",
+        "ci_internal_files": 148
+      }
     }
   },
   "shutdown_discriminator": {
