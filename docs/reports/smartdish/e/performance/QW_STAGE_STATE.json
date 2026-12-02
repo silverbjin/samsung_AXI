@@ -79,8 +79,12 @@
     }
   ],
   "next": {
-    "task": "QW07_REGISTER_CHANGED_PRODUCT_CI_AND_JOIN_LOCAL_BUILD",
-    "status": "READY",
+    "task": "QW07_JOIN_PRODUCT_REGRESSION_AND_PREPARE_OWNER_RTF",
+    "status": "CI_DISPATCHED_OWNER_TTY_REQUIRED",
+    "ci_source": "d8ae04925d2266530fc873cf4339825f8035ecf9",
+    "ci_branch": "feat/smartdish-rtf-qw07-product-qualification",
+    "ci_run": 46835249992,
+    "scope": "QW03_05_CI_ACTUAL_OFF_QW06_NOT_ACTIVE",
     "goal_pass": false,
     "product_acceptance": false
   },
@@ -99,7 +103,7 @@
     "QW04": "COMPONENT_CI_PASS_15_DDS_ARTIFACT_VERIFIED",
     "QW05": "COMPONENT_CI_PASS_ARTIFACT_VERIFIED",
     "QW06": "OFFLINE_ARCHIVE_AND_COMPONENT_CI_PASS_NOT_LIVE",
-    "QW07": "PENDING"
+    "QW07": "PRODUCT_CI_REGISTERED_OWNER_RTF_NOT_RUN"
   },
   "shutdown": "RED_GAZEBO_SEGFAULT_AND_TRUNCATED_LAST_TICK",
   "motion_authorization": "DELEGATED_DEV_OFF_ONLY_FINAL_OWNER_HOLD",
@@ -471,6 +475,20 @@
     "job": "job_312fb75caaa3",
     "source": "505c49d06ae154bb3997d537342561f8ac7edee7",
     "scope": "LOCAL_COMPILER_COMPONENT_ONLY_NO_GAZEBO_NO_MOTION",
-    "status": "DISPATCHED"
+    "status": "PASS",
+    "duration_s": 27.29,
+    "result_sha256": "25dc69f39bcd2a000c96d6a956da7a32a9dac021f99a5253ab4cc351d02f30de",
+    "observer_sha256": "df95ec71cff44796860605c29f22a046169852aa09dbbc7606cb5a6b3e39767d",
+    "projection_sha256": "9fd0c3d9461ef5168394e4730f8f24b597d15973a61af45f66e9eaa5674e648e",
+    "legacy_seconds": [
+      0.229791,
+      0.238666
+    ],
+    "candidate_seconds": [
+      0.12709,
+      0.133215
+    ],
+    "steps": 10000,
+    "negative": 5
   }
 }
