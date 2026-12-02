@@ -24,7 +24,8 @@ def main():
         env=os.environ.copy();env.update(GZ_PARTITION="qw02_robot_"+str(os.getpid())+"_"+arm,GALLIUM_DRIVER="d3d12",MESA_D3D12_DEFAULT_ADAPTER_NAME="NVIDIA",ROS_DOMAIN_ID="179",ROS_AUTOMATIC_DISCOVERY_RANGE="LOCALHOST")
         for k in ("LIBGL_ALWAYS_SOFTWARE","LIBGL_ALWAYS_INDIRECT","MESA_LOADER_DRIVER_OVERRIDE"):env.pop(k,None)
         rc,share=call(["ros2","pkg","prefix","--share","turtlebot3_gazebo"],env)
-        assert rc==0
+        (d/"resource_lookup.txt").write_text(share)
+        if rc or not Path(share.strip()).is_dir():raise RuntimeError("PINNED_TURTLEBOT3_INSTALL_NOT_SOURCED")
         env["GZ_SIM_RESOURCE_PATH"]=str(Path(share.strip())/"models")+":"+env.get("GZ_SIM_RESOURCE_PATH","")
         r=dict(arm=arm,source_sha=PIN,original_run=RUN,world_sha=sha(f),robot_sha=sha(robot),goal_count=0,motion_bridge=False,product_acceptance=False)
         p=None

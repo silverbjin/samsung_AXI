@@ -79,10 +79,8 @@
     }
   ],
   "next": {
-    "task": "QW02_JOIN_ROBOT_ONLY_POSE_TRANSPORT_CONTRAST",
-    "status": "DISPATCHED",
-    "source": "26bea2cd7767c5ee73e7e9c2afcaa742de1b3da3",
-    "job": "job_9760a613ee6b",
+    "task": "QW02_ROBOT_ONLY_PINNED_OVERLAY",
+    "status": "READY",
     "scope": "NO_GOAL_NO_BRIDGE_NO_NAV2_DIAGNOSTIC",
     "product_acceptance": false,
     "goal_pass": false
@@ -240,5 +238,13 @@
     "remaining_before_cleanup": 1,
     "post_cleanup_no_sim": true,
     "decision": "SERVER_CONTROL_NOT_A_FIX"
+  },
+  "robot_contrast_admission": {
+    "source": "26bea2cd7767c5ee73e7e9c2afcaa742de1b3da3",
+    "job": "job_9760a613ee6b",
+    "exit": 1,
+    "first_error": "TURTLEBOT3_PACKAGE_NOT_FOUND_BEFORE_SIMULATION",
+    "verified_overlay": "/home/jinho/.local/state/smartdish-e-product/9962ca105c3ddb2310d91b2ffc688b0aee8e9869/install/local_setup.bash",
+    "decision": "HARNESS_ENVIRONMENT_ONLY"
   }
 }
