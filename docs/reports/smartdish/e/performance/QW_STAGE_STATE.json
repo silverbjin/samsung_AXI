@@ -79,11 +79,15 @@
     }
   ],
   "next": {
-    "task": "QW02_R08_COMPONENT_CI_THEN_RUNTIME_DESIGN",
-    "status": "READY",
+    "task": "QW02_R08_JOIN_COMPONENT_CI",
+    "status": "DISPATCHED",
+    "source": "612961ae8d09100ee74ab9afd28a0778b7dc4867",
+    "ci_run": 46842010592,
+    "ci_branch": "feat/smartdish-qw02-r08-contract-qualification",
+    "scope": "PURE_COMPONENT_ONLY",
+    "parallel_hold": "R01_REMOTE_DISPATCH_BLOCKED_NO_JOB",
     "goal_pass": false,
-    "product_acceptance": false,
-    "parallel_hold": "R01_REMOTE_DISPATCH_BLOCKED_NO_RETRY_OR_REROUTE"
+    "product_acceptance": false
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -559,7 +563,7 @@
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "ACTUAL_HARMONIC_TRIGGER_PASS_2_OF_2_PHASE_QA_PENDING",
       "R07": "PENDING",
-      "R08": "PHASE_TRACE_CONTRACT_IMPLEMENTED_UNIT_CI_PENDING_NO_RUNTIME",
+      "R08": "PHASE_TRACE_CONTRACT_CI_DISPATCHED_RUNTIME_NOT_ACTIVE",
       "R09": "PENDING",
       "R10": "PENDING"
     },
