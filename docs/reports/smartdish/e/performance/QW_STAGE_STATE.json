@@ -80,7 +80,7 @@
   ],
   "next": {
     "task": "QW02_R08_640X480_TRIGGER_RUNTIME_QUALIFICATION",
-    "status": "BASELINE_SENSOR_RESTORE_CI_PENDING",
+    "status": "READY_PHASE_AWARE_RUNTIME_IMPLEMENTATION",
     "product_acceptance": false
   },
   "orchestrator": {
@@ -558,7 +558,7 @@
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_FIXTURE_ACTUAL_PASS_320_DEFERRED",
       "R07": "PENDING",
-      "R08": "640_COMPONENT_JOIN_PASS_SENSOR_RETAINED_BASELINE_CANDIDATE_CI_PENDING",
+      "R08": "640_COMPONENT_AND_SENSOR_RETAINED_BASELINE_JOIN_PASS_RUNTIME_WIRING_PENDING",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -870,6 +870,38 @@
       "runtime_trigger_active": false,
       "product_acceptance": false,
       "goal_pass": false
+    },
+    "r08_sensor_retained_baseline": {
+      "source_sha": "ad35cd1d22494430448d623f41855f692fcefeff",
+      "run": 46889589188,
+      "jobs": {
+        "contract": 143489733386,
+        "dds_tk": 143489883253,
+        "terminal": 143490284788
+      },
+      "tests": 11,
+      "modules": 2,
+      "join": "PASS_ZIP_SHA256_CRC_CONTENT",
+      "artifacts": [
+        {
+          "id": 15608143165,
+          "sha256": "3a3a43a5b745164418990b35677440ad5381e7492d0e5e962a1e6824a64adf1e",
+          "files": 3
+        },
+        {
+          "id": 15607824959,
+          "sha256": "5486209ed3268589babcf8af9265bd0bd44c3c433d88c07fce4a57ba85ba5dd7",
+          "files": 1
+        },
+        {
+          "id": 15607684936,
+          "sha256": "52cdbb4fffe62a9b7ba8a93276ed5a2817c6550a93f40f02b62e3e11235dd831",
+          "files": 1
+        }
+      ],
+      "scope": "COMPONENT_BASELINE_POLICY_ONLY_NOT_LIVE",
+      "goal_pass": false,
+      "product_acceptance": false
     }
   },
   "branch_management": {
@@ -1006,7 +1038,8 @@
       "R02_EVENT_UI_DDS_TK",
       "R06_TRIGGER_640_FIXTURE",
       "R08_320_PURE_CONTRACT",
-      "R08_640_CAMERA_CONTRACT_AND_SDF_ONLY"
+      "R08_640_CAMERA_CONTRACT_AND_SDF_ONLY",
+      "R08_640_SENSOR_RETAINED_BASELINE_POLICY"
     ],
     "actual_diagnostic_pass": [
       "R03_FRONT_REMOVAL_ALL_ACTIVE_42_26",

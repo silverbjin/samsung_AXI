@@ -12,3 +12,9 @@
 - 실제 E runner는 이제 생성된 SDF를 읽기 전용 검증하고, 전방 RGB 30Hz/트레이 RGB 5Hz 640×480/GPU LiDAR 10Hz 조건을 검사한다. 원본 SDF hash 불변 및 FRONT_OFF/이미 trigger 적용된 baseline 거부 테스트 추가.
 - 아직 실제 Trigger 활성화하지 않음. startup은 실제 RGB frame에 의존하므로 별도 phase-aware 계약과 독립 B 검수 필요. 이때 기존 RGB startup evidence를 가짜 값으로 대체하지 않는다. 센서 보존 baseline과 triggered 동일 조건 대조 필수.
 - SentinelX DESKTOP-EDHHFAG ping PASS, Free active slot 1/1. 기존 scheduled reconciliation 조회 API는 404; 자동 재개 end-to-end 입증되지 않음. 새 권한/유료 서비스 요청 없음.
+
+### Cycle 2 종료 JOIN
+
+- Source `ad35cd1d22494430448d623f41855f692fcefeff`, CI [46889589188](https://github.com/silverbjin/samsung_AXI/actions/runs/46889589188): 3/3 jobs, 11/11 tests.
+- Artifact 3개 직접 다운로드, ZIP SHA-256/CRC 및 내부 source/run/profile/result 확인. DDS/Tk 4 received, 3 rendered, 1 duplicate skip, 1 wakeup, 0 goals.
+- 전방/트레이/LiDAR 보존 baseline 정책 검수 PASS. 실제 Gazebo 제품 RTF 측정 및 trigger 런타임 연결은 아직 미실행. 기존 RED 증거 및 최종 HOLD 유지.
