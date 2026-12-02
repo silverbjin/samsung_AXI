@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "stage": "RTF07_D_ACTUAL_OWNER_NATIVE_RTF_REVIEW",
+  "policy": "SENTINELX_DEV_OFF",
+  "source_sha": "7e158a1c115da46caaf59174f2ad6b962f623517",
+  "branch": "feat/smartdish-rtf07-sentinelx-dev-off",
+  "prior_product_ci": 46796247357,
+  "prior_product_sha": "ee53130aa8cc469e8650a20ca51b4d6e92b05fe0",
+  "local_l0": {
+    "syntax": "PASS",
+    "unittest": 18,
+    "host": "DESKTOP-EDHHFAG"
+  },
+  "job_id": "job_d403bbbd1af4",
+  "run_id": "20261202T033127Z-22946",
+  "observed_phase": "BUILD_IN_PROGRESS",
+  "goal_pass": false,
+  "owner_acceptance": "HOLD",
+  "automatic_final_acceptance": false,
+  "scope": "GAZEBO_GUI_AI_OFF_D_ONLY",
+  "next": "REVIEW_EXACT_RUN_TERMINAL_QA_NATIVE_RTF",
+  "limitations": [
+    "New source actual product CI not yet verified",
+    "SentinelX dispatch direct connected tool, not verified GitHub event callback",
+    "No actual T03 request or terminal QA yet observed",
+    "No duplicate run"
+  ]
+}
