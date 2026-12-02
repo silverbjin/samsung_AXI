@@ -80,8 +80,8 @@
       }
     }
   },
-  "next_task": "RTF04_NATIVE_PRODUCT_STARTUP_SHUTDOWN_INTEGRATION",
-  "task_status": "RTF80_ACTIVE_PRODUCT_SPOOL_ADAPTER",
+  "next_task": "RTF05_OFFLINE_TF_EVIDENCE_PRODUCT_INTEGRATION",
+  "task_status": "RTF80_ACTIVE_RTF05_OFFLINE_CANDIDATE",
   "owner_acceptance": "HOLD",
   "motion_authorization": "NONE",
   "max_ai_calls_per_run": 2,
@@ -272,7 +272,7 @@
       "TO_HOME": 0.41502
     },
     "baseline_native_rtf": null,
-    "next": "RTF04_NATIVE_PRODUCT_STARTUP_SHUTDOWN_INTEGRATION",
+    "next": "RTF05_OFFLINE_TF_EVIDENCE_PRODUCT_INTEGRATION",
     "motion_authorization": "NONE",
     "owner_acceptance": "HOLD",
     "policy": {
@@ -382,7 +382,7 @@
         "limits": "Received counts over different lifecycle/active windows, not loss rate or publisher completeness; graph/TF query counts inferred, not CPU attribution; do not remove live guard or sample."
       },
       "RTF04": {
-        "status": "PASS_SCOPED_NATIVE_DDS_AND_FULL_ARCHIVE_REPLAY_PRODUCT_INTEGRATION_PENDING",
+        "status": "PASS_ACTUAL_CI_OFF_STRICT_QA_OWNER_HOLD",
         "candidate_pin": "d3475f36df8bd678c70b0db10054ecf88b0acd4f",
         "ci_run": 46628787792,
         "ci_artifact": 15478601128,
@@ -427,6 +427,96 @@
           "id": 15552521885,
           "digest": "sha256:c224f8f6170547689dcab4f5a2c0d3d63dfe36e6344e46953901ca9bcf7f4c97",
           "repair_sha": "aa4c04832f9d19de0e6e86aaca349e109e465c4d"
+        },
+        "lifecycle_candidate": {
+          "status": "PASS_INDEPENDENT_L0",
+          "qualification_run": 46774945678,
+          "base": "2b370157d5587ede206165b9c3241801b39adaa5",
+          "motion_authorization": "NONE",
+          "verify_run": 46776256689,
+          "source": "f5fceb24b074992cb623b1f11f577e7d0405e7c0"
+        },
+        "product_protocol": {
+          "status": "PASS_ACTUAL_ISOLATED_PRODUCT_PROTOCOL",
+          "source": "fa12450e97d2048bd726841fd4a29b5bbe319b49",
+          "ci_run": 46777225748,
+          "artifact": 15555965596,
+          "digest": "sha256:9a7b275638a130f94a75c8e78329b6f04b13179dcbb51c0548ea2350bf75e283",
+          "topics": 51,
+          "rows": 153,
+          "drop": 0,
+          "raw_exact": true,
+          "startup_data": true,
+          "clean_shutdown": true,
+          "motion_authorization": "NONE"
+        },
+        "owner_wiring": {
+          "status": "PASS_SCOPED_DDS_L0_OWNER_ACTUAL_PENDING",
+          "default_enabled": false,
+          "post_session_conversion": true,
+          "archive_parts_max_bytes": 134217728,
+          "motion_authorization": "NONE",
+          "source": "62badc32fbaf86cb47a51f6adc4c66d96060326d",
+          "ci_run": 46777786690,
+          "artifact": 15553923723,
+          "digest": "sha256:6f35a7d93038dfe8dab583f7c4085fccf4ea250a27dcc12db2f4462aead7ceb6"
+        },
+        "ci_off": {
+          "status": "PASS_ACTUAL_CI_OFF_STRICT_QA",
+          "source_sha": "c64477fe378084a1c8b88101498360eeec51125d",
+          "run_id": 46783003988,
+          "terminal_artifact": {
+            "id": 15558453470,
+            "digest": "sha256:fb40f85453673c9deb982b03e3a935eeab0b05e3363ae43b265a3b4123207fed",
+            "name": "rtf04-terminal-46783003988"
+          },
+          "qa_artifact": {
+            "id": 15558323665,
+            "digest": "sha256:fe0f3410d9ddfcc29772db666823563de829db266ade433924ef3a0bf1694cb3",
+            "name": "rtf04-native-off-qa-46783003988"
+          },
+          "off_artifact": {
+            "id": 15558527888,
+            "digest": "sha256:d5af763987236f9383452a0b025bad2d12a542b5765ea407f0212bb81c59c9a5",
+            "name": "rtf04-native-off-46783003988"
+          },
+          "proof": {
+            "tar_sha256": "9f2b627ca6d00a683eaaed38c8c67ab3cb0fec6512fd617237f251debb584427",
+            "internal_files": 146,
+            "qa": {
+              "e_independent_qa.json": "E_INDEPENDENT_CI_PRODUCT_AI_OFF_PHYSICAL_QA_PASS",
+              "arch_shadow_review.json": "OBSERVATION_INTEGRITY_PASS",
+              "arch_safety_live_review.json": "NOMINAL_SHADOW_COMPARISON_PASS",
+              "mode_gate.json": "G03_OFF_PASS",
+              "startup_review.json": "PERF06_OBSERVER_STARTUP_ORIGINAL_PASS",
+              "scan_ingress_review.json": "PERF06_ACTUAL_SCAN_INGRESS_PASS",
+              "native_archive_review.json": "RTF04_NATIVE_ARCHIVE_PARITY_PASS"
+            }
+          },
+          "goal_pass": false,
+          "owner_acceptance": "HOLD",
+          "motion_authorization": "NONE",
+          "controller_run": 46785287847,
+          "controller_sha": "504af2e84e389ef5a09fa762555e7be28fc3466f",
+          "historical_replay": {
+            "result": "RTF05_OFFLINE_TF_RECONSTRUCTION_PASS",
+            "source_sha": "447e5995046f7d9c8de25cee938aadd58861f7aa",
+            "run_id": "46430062898",
+            "safety_rows": 8489,
+            "tf_rows": 4245,
+            "logical_sha256": "6c6460798858cf01f04b317e9eea8db322d64835e0f85eccf4fec0595d5ca71f",
+            "history_sha256": "59c76824900c62bf3f9168c3ce4658ad97d5d826e984e06dd35025194e1c39b6",
+            "snapshot_sha256": "267e218ea11d60731635ad713d276d4670901029f00d337cfaea980d17fd2f30",
+            "motion_authorization": "NONE",
+            "runtime_activation": false,
+            "goal_pass": false,
+            "original_artifact": {
+              "id": 15385685346,
+              "digest": "sha256:603eeb4e088dffa3cb4ef4d2ec9edfc2a4d1b2414722afb632c661fe35ff5d5b",
+              "name": "e-arch-g03-off-46430062898"
+            }
+          },
+          "successor": "RTF05_OFFLINE_TF_EVIDENCE_CANDIDATE"
         }
       },
       "RTF06": {
@@ -455,6 +545,29 @@
           "motion_authorization": "NONE",
           "duration_s": 2.74
         }
+      },
+      "RTF05": {
+        "status": "OFFLINE_RECONSTRUCTION_CANDIDATE_PENDING_INDEPENDENT_VERIFY",
+        "historical": {
+          "result": "RTF05_OFFLINE_TF_RECONSTRUCTION_PASS",
+          "source_sha": "447e5995046f7d9c8de25cee938aadd58861f7aa",
+          "run_id": "46430062898",
+          "safety_rows": 8489,
+          "tf_rows": 4245,
+          "logical_sha256": "6c6460798858cf01f04b317e9eea8db322d64835e0f85eccf4fec0595d5ca71f",
+          "history_sha256": "59c76824900c62bf3f9168c3ce4658ad97d5d826e984e06dd35025194e1c39b6",
+          "snapshot_sha256": "267e218ea11d60731635ad713d276d4670901029f00d337cfaea980d17fd2f30",
+          "motion_authorization": "NONE",
+          "runtime_activation": false,
+          "goal_pass": false,
+          "original_artifact": {
+            "id": 15385685346,
+            "digest": "sha256:603eeb4e088dffa3cb4ef4d2ec9edfc2a4d1b2414722afb632c661fe35ff5d5b",
+            "name": "e-arch-g03-off-46430062898"
+          }
+        },
+        "scope": "OFFLINE_ONLY",
+        "motion_authorization": "NONE"
       }
     }
   }
