@@ -23,6 +23,10 @@ fi
 [[ "$(git -C "$ROOT" rev-parse HEAD)" == "$PIN" && "$(git -C "$ROOT" remote get-url origin)" == https://github.com/silverbjin/samsung_AXI.git && -z "$(git -C "$ROOT" status --porcelain --untracked-files=no)" ]] || { echo REG00_PIN_OR_DIRTY_HOLD; exit 2; }
 unset LIBGL_ALWAYS_SOFTWARE LIBGL_ALWAYS_INDIRECT MESA_LOADER_DRIVER_OVERRIDE
 export GALLIUM_DRIVER=d3d12 MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
+# Scoped WSLg profile: default Qt failed before motion, wayland/Ogre failed;
+# XCB/GLX with no WAYLAND_DISPLAY survived a bounded no-motion probe.
+export QT_QPA_PLATFORM=xcb QT_XCB_GL_INTEGRATION=xcb_glx
+unset WAYLAND_DISPLAY
 export SMARTDISH_E_EXPECTED_SHA="$PIN" ROS_DOMAIN_ID=196 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 export GZ_PARTITION="smartdish_reg00_$(date -u +%Y%m%dT%H%M%SZ)-$$"
 set +u
@@ -32,6 +36,7 @@ D="$BASE/$(date -u +%Y%m%dT%H%M%SZ)-$$"
 mkdir "$D"
 glxinfo -B > "$D/gpu.txt"
 grep -Fq NVIDIA "$D/gpu.txt" || { echo REG00_GPU_HOLD; exit 2; }
+printf "QT_QPA_PLATFORM=%s\nQT_XCB_GL_INTEGRATION=%s\nWAYLAND_DISPLAY=unset\nGALLIUM_DRIVER=%s\n" "$QT_QPA_PLATFORM" "$QT_XCB_GL_INTEGRATION" "$GALLIUM_DRIVER" > "$D/profile.txt"
 echo "REG00_EVIDENCE=$D"
 cat > "$D/operator.py" <<'PY'
 import os,sys,subprocess,threading,time,json,pty,select,errno,signal,re
