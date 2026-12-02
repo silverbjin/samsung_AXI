@@ -80,7 +80,7 @@
   ],
   "next": {
     "task": "QW02_R08_640X480_TRIGGER_RUNTIME_QUALIFICATION",
-    "status": "PHASE_RUNTIME_CI_PENDING",
+    "status": "R08_ARCHIVE_REVIEW_AND_MATCHED_ROUTE_CI_PENDING",
     "product_acceptance": false
   },
   "orchestrator": {
@@ -558,7 +558,7 @@
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_FIXTURE_ACTUAL_PASS_320_DEFERRED",
       "R07": "PENDING",
-      "R08": "PHASE_AWARE_OFF_RUNTIME_CANDIDATE_CI_PENDING",
+      "R08": "PHASE_RUNTIME_COMPONENT_JOIN_PASS_ARCHIVE_REVIEW_CI_PENDING",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -916,7 +916,37 @@
       "observer": "INDEPENDENT_DDS_EXECUTOR_REPORTED_LOSS_ONLY",
       "native_observer_pending": true,
       "product_acceptance": false,
-      "goal_pass": false
+      "goal_pass": false,
+      "ci": {
+        "source_sha": "3aae4c64ef6fb6959160a75a86becbedd3a7387c",
+        "run": 46893685110,
+        "jobs": {
+          "contract": 143504245649,
+          "dds_tk": 143504377320,
+          "terminal": 143504757973
+        },
+        "tests": 15,
+        "modules": 3,
+        "join": "PASS_SHA256_CRC_CONTENT",
+        "artifacts": [
+          {
+            "id": 15611635470,
+            "sha256": "e7933085774a8bec63e13e44a3335fe421f3687e840dcb308fe9eb4433369c9a"
+          },
+          {
+            "id": 15611245702,
+            "sha256": "957a20ce837afe9c74178e10bac59c8adfb24cfdb8952133afb05f716a0f3aae"
+          },
+          {
+            "id": 15610116716,
+            "sha256": "4201637554df42176793b83a73c6c18d5592da1db717f282d81ec43cb8575091"
+          }
+        ],
+        "a_navigation": 46893694646,
+        "ad_contract": 46893694650,
+        "ai_model_free": 46893694639,
+        "product_acceptance": false
+      }
     }
   },
   "branch_management": {
@@ -1054,7 +1084,8 @@
       "R06_TRIGGER_640_FIXTURE",
       "R08_320_PURE_CONTRACT",
       "R08_640_CAMERA_CONTRACT_AND_SDF_ONLY",
-      "R08_640_SENSOR_RETAINED_BASELINE_POLICY"
+      "R08_640_SENSOR_RETAINED_BASELINE_POLICY",
+      "R08_PHASE_AWARE_RUNTIME_WIRING_COMPONENT"
     ],
     "actual_diagnostic_pass": [
       "R03_FRONT_REMOVAL_ALL_ACTIVE_42_26",

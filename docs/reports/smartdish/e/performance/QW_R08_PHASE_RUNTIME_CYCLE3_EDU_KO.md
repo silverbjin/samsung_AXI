@@ -5,3 +5,11 @@
 - A의 실제 LOAD journal, Nav2 도착 UUID, T03, STOP, CM, 실패/취소 여부를 재검증. 기존 20초 transfer deadline 안에 fresh RGB를 수신하고 독립 DDS observer SHA 일치 후 ACK; 오류 시 기존 fail-closed 경로로 전파. 새 cmd_vel/AI/서비스 토픽 없음.
 - 640×480 RGB 원본 및 독립 DDS 관측 trace 보존. DDS reported loss와 관측 coverage 검수는 native GZ 전체 발행 무손실 보증이 아님. 원본 GZ 관측 및 archive 독립 리뷰/동일 조건 비교는 후속 과제.
 - 실제 E runtime/RTF 미검증; 일반 인수 verdict를 진단 후보로 제한. ECM RED 유지, 최종 인수 HOLD.
+
+## Cycle 3 CI 종료 JOIN
+- 3aae4c64ef6fb6959160a75a86becbedd3a7387c, run 46893685110: 15/15, 3/3 jobs, ZIP 3/3 SHA256/CRC 및 source/run/result 직접 검증. A Nav L0/L1, A+D 및 모델 없는 AI CI도 SUCCESS.
+
+## Cycle 4 — 독립 증거와 비교 실행 후보
+- 기존 intake 원본 TAR/sidecar/full index 검증, raw stop, 실제 LOAD/UNLOAD 서비스 로그와 journal, capture 이전/이후 순서, 독립 DDS 관측, RTF native/steady 시계 재검산을 결합. native Gazebo 전체 발행 완전성 및 최종 B QA는 여전히 미완료.
+- 동일 PIN/센서/설정/렌더러/패키지/지도/observer 바이너리 비교. BAAB 순서, 각 arm 독립 리뷰 후 다음 arm, 안전 실패 또는 불일치 시 중지. 2회는 비교 진단만, 4회 drift≤3%p 및 ALL_ACTIVE 효과≥3%p 평가. 기존 RTF80 및 최종 인수 기준 완화 없음.
+- 실제 WSL2 실행 전 CI 및 SentinelX admission 필요. 기존 ECM RED는 원본 보존, 해당 RED에서만 metric 진단 허용. 새 제어 권한 없음.

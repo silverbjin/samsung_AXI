@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Bounded R08 actual OFF contrast using existing approved QW07 launcher.
+Stops on failed independent review. Does not grant final product acceptance."""
+import datetime,json,os,re,subprocess,sys
+from pathlib import Path
+from smartdish_qw08_archive_review import archive,compare
+from smartdish_qw02_auto_sensor_route import idle
+def main():
+    if len(sys.argv)!=2 or not re.fullmatch("[0-9a-f]{40}",sys.argv[1]):raise SystemExit("PIN")
+    pin=sys.argv[1];repo=Path(__file__).resolve().parents[1]
+    if subprocess.check_output(["git","-C",str(repo),"rev-parse","HEAD"],text=True).strip()!=pin:raise SystemExit("PIN_DRIFT")
+    if not idle() or os.geteuid()==0 or os.uname().nodename.lower()!="desktop-edhhfag" or not os.environ.get("WSL_DISTRO_NAME"):raise SystemExit("HOST_OR_BUSY")
+    state=Path.home()/".local/state/smartdish-rtf-stage-evidence"/("qw08-contrast-"+datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
+    state.mkdir(parents=True,exist_ok=False);arms=[];attempts=[]
+    def save(status,**kw):
+        row=dict(source_sha=pin,status=status,attempts=attempts,arms=arms,goal_pass=False,owner_acceptance="HOLD",product_acceptance=False,**kw)
+        tmp=state/"state.tmp";tmp.write_text(json.dumps(row,indent=2,allow_nan=False)+"\n");tmp.replace(state/"state.json")
+    for i,kind in enumerate(("TRIGGERED","BASELINE","BASELINE","TRIGGERED")):
+        if not idle():save("HOLD_BUSY");return 2
+        run=datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")+"-"+str(os.getpid()*10+i)
+        attempt=dict(run_id=run,mode=kind);attempts.append(attempt);save("RUNNING")
+        print("QW08_DISPATCH",kind,pin,run,str(state),flush=True)
+        env=os.environ|{"SMARTDISH_E_QW08_CAMERA_MODE":kind}
+        proc=subprocess.run([sys.executable,str(repo/"scripts/smartdish_qw07_sentinelx_native.py"),pin,run],env=env,cwd=repo)
+        attempt["exit"]=proc.returncode
+        if not idle():save("HOLD_RESIDUAL");return 2
+        try:
+            review=archive(pin,run);arms.append(review);attempt["review"]="PASS_DIAGNOSTIC"
+            result=compare(arms) if len(arms) in (2,4) else None
+            if len(arms)==3 and arms[-1]["fingerprint"]!=arms[0]["fingerprint"]:raise ValueError("NOT_MATCHED")
+            save("JOINED",comparison=result)
+            print("QW08_JOIN",json.dumps(dict(run=run,mode=kind,rtf=review["rtf"],camera=review["camera"],first_error=review["first_error"],comparison=result)),flush=True)
+        except Exception as exc:
+            attempt["review"]="HOLD";attempt["error"]=repr(exc);save("HOLD_REVIEW")
+            print("QW08_HOLD",run,repr(exc),flush=True);return 2
+    save("TERMINAL_DIAGNOSTIC",comparison=compare(arms))
+    print("QW08_TERMINAL",str(state),flush=True);return 0
+if __name__=="__main__":sys.exit(main())

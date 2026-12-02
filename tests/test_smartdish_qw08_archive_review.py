@@ -1,0 +1,37 @@
+import copy,sys,unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+from smartdish_qw08_archive_review import compare,camera_trace,LEGS
+class Tests(unittest.TestCase):
+    def arms(self):
+        return [dict(source_sha="a"*40,run_id=str(i),mode=mode,fingerprint={"same":True},rtf={k:{"native_rtf":v} for k in (*LEGS,"ALL_ACTIVE")}) for i,(mode,v) in enumerate((("TRIGGERED",.82),("BASELINE",.70),("BASELINE",.71),("TRIGGERED",.83)))]
+    def test_pair_not_pass(self):
+        self.assertEqual(compare(self.arms()[:2])["result"],"PAIR_ONLY_REPEAT_REQUIRED")
+    def test_replicated(self):
+        r=compare(self.arms());self.assertEqual(r["result"],"REPLICATED_EFFECT_DIAGNOSTIC");self.assertTrue(r["rtf80_diagnostic"]);self.assertFalse(r["goal_pass"])
+    def test_unmatched(self):
+        a=self.arms();a[1]["fingerprint"]={"same":False}
+        with self.assertRaisesRegex(ValueError,"NOT_MATCHED"):compare(a)
+    def test_drift(self):
+        a=self.arms();a[2]["rtf"]["ALL_ACTIVE"]["native_rtf"]=.75
+        self.assertEqual(compare(a)["result"],"HOLD_DRIFT_OR_EFFECT")
+    def trace(self):
+        n=1_000_000_000
+        nav=[dict(steady_ns=x*n) for x in (2,3,4,6,7,8,9,10,11)]
+        legs=[dict(leg=k,start_sim_ns=a,end_sim_ns=b) for k,a,b in zip(LEGS,(20,60,90),(40,80,110))]
+        c=dict(request_id="r",transfer_id="t",stack_id="s",arrival_uuid="g",load_event_ns=45,load_receipt_sha256="a"*64,stamp_ns=51,rgb_sha256="b"*64)
+        t={k:c[k] for k in ("request_id","transfer_id","stack_id","arrival_uuid","load_event_ns","load_receipt_sha256")}|dict(phase="POST_LOAD",destination="T03",sim_ns=50,steady_ns=5*n)
+        rows=[dict(kind="heartbeat",steady_ns=i*n,sim_ns=i*10,image_publishers=1,clock_publishers=1,lost=0) for i in range(1,13)]
+        rows.append(dict(kind="frame",steady_ns=5*n+10,sim_ns=51,width=640,height=480,bytes=921600,frame_id="smartdish_tray_optical",rgb_sha256="b"*64))
+        rows.sort(key=lambda x:x["steady_ns"])
+        for i,r in enumerate(rows,1):r["seq"]=i
+        receipt=dict(scope="INDEPENDENT_DDS_RECEIVE_ONLY",joined=True,error=None,reported_lost=0,rows=len(rows),frames=1)
+        return rows,receipt,c,t,legs,nav,"TRIGGERED"
+    def test_camera(self):
+        self.assertEqual(camera_trace(*self.trace())["frames"],1)
+    def test_camera_loss_and_unexpected(self):
+        rows,r,c,t,l,n,k=self.trace();r["reported_lost"]=1
+        with self.assertRaisesRegex(ValueError,"OBSERVER"):camera_trace(rows,r,c,t,l,n,k)
+        rows,r,c,t,l,n,k=self.trace();t["sim_ns"]=52
+        with self.assertRaisesRegex(ValueError,"TRIGGER_CAUSALITY"):camera_trace(rows,r,c,t,l,n,k)
+if __name__=="__main__":unittest.main()
