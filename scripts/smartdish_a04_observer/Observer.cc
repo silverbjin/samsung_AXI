@@ -23,15 +23,14 @@
 #include <gz/sim/components/Collision.hh>
 #include <gz/sim/components/ContactSensorData.hh>
 #include <sdf/Element.hh>
+#include "ContactPairs.hh"
 namespace smartdish {
 class A04Observer final : public gz::sim::System,
  public gz::sim::ISystemConfigure, public gz::sim::ISystemPostUpdate {
   using Entity=gz::sim::Entity;
   using ECM=gz::sim::EntityComponentManager;
-  using Pair=std::pair<uint64_t,uint64_t>;
-  using Names=std::pair<std::string,std::string>;
   std::ofstream ticks, identities;
-  std::map<Pair,Names> known;
+  ContactPairs contactPairs;
   std::array<std::string,4> models{{"waffle_pi","smartdish_product_dish_00","smartdish_product_dish_01","smartdish_product_dish_02"}};
   uint64_t rows=0;
   bool invalid=false;
@@ -95,23 +94,19 @@ class A04Observer final : public gz::sim::System,
       }
       return true;
     });
-    uint64_t components=0;std::set<Pair> observed;
+    uint64_t components=0;contactPairs.begin();
     ecm.Each<Collision,ContactSensorData>([&](const Entity &,const Collision*,const ContactSensorData *d){
       ++components;
       for(const auto &c:d->Data().contact()){
-        auto a=c.collision1().id(),b=c.collision2().id();
-        std::string na=c.collision1().name(),nb=c.collision2().name();
-        if(a>b){std::swap(a,b);std::swap(na,nb);}
-        Pair key{a,b};Names names{na,nb};
-        if(!a||!b||na.empty()||nb.empty()||na.find_first_of("\t\r\n")!=std::string::npos||nb.find_first_of("\t\r\n")!=std::string::npos){invalid=true;return false;}
-        auto [it,fresh]=known.emplace(key,names);
-        if(fresh){identities<<a<<'\t'<<b<<'\t'<<na<<'\t'<<nb<<'\n';identities.flush();}
-        else if(it->second!=names){invalid=true;return false;}
-        observed.insert(key);
+        if(!contactPairs.add(c.collision1().id(),c.collision2().id(),c.collision1().name(),c.collision2().name(),
+          [&](uint64_t a,uint64_t b,const std::string &na,const std::string &nb){
+            identities<<a<<'\t'<<b<<'\t'<<na<<'\t'<<nb<<'\n';identities.flush();
+          })){invalid=true;return false;}
       }
       return true;
     });
     if(invalid){ticks<<"INVALID_IDENTITY\n";ticks.flush();return;}
+    const auto &observed=contactPairs.finish();
     ticks<<ns<<'\t'<<info.iterations<<'\t'<<dt<<'\t'<<components<<'\t'<<observed.size()<<'\t';
     bool first=true;for(auto [a,b]:observed){if(!first)ticks<<';';first=false;ticks<<a<<':'<<b;}
     if(first)ticks<<'-';
