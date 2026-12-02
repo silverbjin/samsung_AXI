@@ -80,10 +80,13 @@
   ],
   "next": {
     "task": "QW02_JOIN_GUI_SCOPED_RETENTION",
-    "status": "READY",
+    "status": "HOLD_REMOTE_DISPATCH_BLOCKED",
+    "source": "6ebd03df0e1292225c1332e5bce3e6cf43308cd0",
+    "job": null,
     "scope": "NO_GOAL_GUI_NAV2_PASSIVE_RVIZ_10FPS",
     "product_acceptance": false,
-    "goal_pass": false
+    "goal_pass": false,
+    "blocker": "Remote execution request blocked by tool safety check; no dispatch receipt; no rerouting or permission expansion."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
