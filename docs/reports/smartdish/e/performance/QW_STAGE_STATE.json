@@ -79,12 +79,14 @@
     }
   ],
   "next": {
-    "task": "QW02_R08_JOIN_RESUMED_MATCHED_ROUTE",
-    "status": "SENTINELX_JOB_RUNNING",
-    "source_sha": "25ec874b54dd4428dcdc1ea6061be38146a01e3b",
-    "reviewer_sha": "3d95ebbd2c5387c4428bb6b67a3b6f6b853a6f60",
-    "job": "job_c63258c44c73",
-    "after_terminal_join": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
+    "task": "P0_ARCHIVE_TRANSITION_RTF_AND_CONTACT_ANALYSIS",
+    "status": "CLAIMED_READ_ONLY",
+    "claim": {
+      "id": "P0_R08_job_c63258c44c73",
+      "parent_head": "4577604aad9c6f0bde462c7d8a3820b48b110f11",
+      "consumed_job": "job_c63258c44c73",
+      "scope": "OFFLINE_ONLY_NO_SIMULATION"
+    },
     "product_acceptance": false
   },
   "orchestrator": {
@@ -93,7 +95,7 @@
     "qw_automatic_route": "LOCAL_BOUNDED_ROUTE_ACTUAL_PASS_3_ARMS_2_TRANSITIONS; CHATGPT_SCHEDULED_RECONCILIATION_CREATED_NOT_YET_END_TO_END_VERIFIED; INSTANT_SENTINELX_WEBHOOK_UNAVAILABLE",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
     "next_ci": "QW03_06_COMPONENT_CHAIN_COMPLETE",
-    "performance_route": "QW08_REUSE_B1_A1_JOINED_A2_B2_BOUNDED_ROUTE; JOIN_EXISTING_JOB_BEFORE_NEW_DISPATCH; NEXT_PRIORITY_QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_AFTER_R08_TERMINAL_JOIN"
+    "performance_route": "R08_TERMINAL_JOINED; P0_OFFLINE_CLAIMED"
   },
   "stages": {
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
@@ -562,7 +564,7 @@
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_FIXTURE_ACTUAL_PASS_320_DEFERRED",
       "R07": "PENDING",
-      "R08": "MATCHED_PAIR_JOIN_PASS_REPEAT_A2_RUNNING",
+      "R08": "BAAB_TERMINAL_JOINED_HOLD_NO_EFFECT",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -1270,7 +1272,7 @@
       },
       "job": "job_c63258c44c73",
       "state_path": "/home/jinho/.local/state/smartdish-rtf-stage-evidence/qw08-contrast-20261202T145929Z/state.json",
-      "status": "B1_A1_REUSED_JOINED_A2_DISPATCHED",
+      "status": "TERMINAL_JOINED_DIAGNOSTIC_HOLD",
       "completed_arms": 2,
       "reused_runs": [
         "20261202T135132Z-1177450",
@@ -1281,7 +1283,59 @@
         "run_id": "20261202T145934Z-1232082"
       },
       "product_acceptance": false,
-      "goal_pass": false
+      "goal_pass": false,
+      "terminal_join": {
+        "job": "job_c63258c44c73",
+        "source_sha": "25ec874b54dd4428dcdc1ea6061be38146a01e3b",
+        "reviewer_sha": "3d95ebbd2c5387c4428bb6b67a3b6f6b853a6f60",
+        "finished_at": "2026-12-02T15:16:27.132814+00:00",
+        "wrapper_exit": 0,
+        "duration_s": 1018.08,
+        "scope": "MATCHED_DIAGNOSTIC_NOT_PRODUCT_ACCEPTANCE",
+        "result": "HOLD_DRIFT_OR_EFFECT",
+        "archive_hashes_recomputed": true,
+        "independent_stop_pass": 4,
+        "internal_files": 600,
+        "native_gz_source_coverage": false,
+        "arms": [
+          {
+            "run_id": "20261202T135132Z-1177450",
+            "mode": "TRIGGERED",
+            "sha256": "f1e735a5d18fb3739e02f7e473dbe7cd868af79274b2ee940299cb3c465c655f",
+            "rtf": 0.4589040976586407,
+            "indexed_files": 151
+          },
+          {
+            "run_id": "20261202T144034Z-1208411",
+            "mode": "BASELINE",
+            "sha256": "177495a0163908a16753735fbd32ee00d4d4a3080a853ad127cb65fed7ac1b3f",
+            "rtf": 0.4608720353378483,
+            "indexed_files": 150
+          },
+          {
+            "run_id": "20261202T145934Z-1232082",
+            "mode": "BASELINE",
+            "sha256": "fdbf6d5bbab87101c14d1377d36a3f24caafe1e62268bf7d1a97ba00da321bbc",
+            "rtf": 0.4579005603062286,
+            "indexed_files": 148
+          },
+          {
+            "run_id": "20261202T150755Z-1232083",
+            "mode": "TRIGGERED",
+            "sha256": "4ee23f53a56faded8843224d3189af790e4be5d00856d7c6771a850ea2dd45a0",
+            "rtf": 0.45583229227480876,
+            "indexed_files": 151
+          }
+        ],
+        "delta_pp": -0.20181028553136748,
+        "drift_pp": 0.3071805383831949,
+        "product_activation": false,
+        "goal_pass": false,
+        "product_acceptance": false,
+        "shutdown_red": true,
+        "prior_head": "4577604aad9c6f0bde462c7d8a3820b48b110f11",
+        "owner_lock_available": true
+      }
     }
   },
   "branch_management": {
@@ -1452,7 +1506,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "QUEUED_AFTER_R08_COMPARISON_TERMINAL_JOIN",
+    "status": "P0_CLAIMED_READ_ONLY",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
