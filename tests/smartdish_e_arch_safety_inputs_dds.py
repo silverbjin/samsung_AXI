@@ -96,14 +96,19 @@ def main(case,out):
         h.collision2.name="waffle_pi::wheel_left_link::wheel_left_collision"
         h.collision1.id=7;h.collision2.id=127;ct.contacts=[h];pubs["/arch_fixture/contact"].publish(ct)
         if inj=="cm_inactive":cm_state[0]=2
+    from smartdish_e_arch_safety_executor import PersistentSafetyExecutor
+    executor=None
     def spin_for(seconds):
         end=time.monotonic()+seconds
         while time.monotonic()<end:
-            for n in nodes:rclpy.spin_once(n,timeout_sec=0.)
+            for n in nodes:
+                if n is obs and executor is not None:executor.spin_once(timeout_sec=0.)
+                else:rclpy.spin_once(n,timeout_sec=0.)
             time.sleep(.001)
     def cycle(injected=False):
         send(injected);spin_for(.05);return collector.snapshot()
     try:
+        executor=PersistentSafetyExecutor(obs)
         until=time.monotonic()+10
         while time.monotonic()<until:
             # Before discovery, do not advance the fixture source.
@@ -129,7 +134,7 @@ def main(case,out):
         need(not any("/navigate_to_pose/_action/" in n for n,_ in obs.get_service_names_and_types()),"ARCH_FIXTURE_ACTION_PRESENT")
         report=dict(case=case,source_sha=source,run_id=run,scope="ACTUAL_DDS_FIXTURE_NOT_ACTUAL_ROBOT_OR_GAZEBO",
             baseline=baseline,final=final,fixture_publish_calls=counter,velocity_messages_published=0,
-            result="ARCH_SAFETY_INPUT_DDS_CASE_PASS")
+            result="ARCH_SAFETY_INPUT_DDS_CASE_PASS",observer_executor="PERSISTENT_SINGLE_THREADED")
         if projection is not None:
             receipt=projection.receipt(source,run,collector.state.contact_counts)
             need(receipt["complete"],"ARCH_FIXTURE_PROJECTION_RECEIPT")
@@ -138,6 +143,9 @@ def main(case,out):
         print("ARCH_SAFETY_INPUT_DDS_CASE_PASS",case)
     finally:
         if last is not None:(out/"last_snapshot.json").write_text(json.dumps(last,indent=2,allow_nan=False)+"\n")
-        for n in reversed(nodes):n.destroy_node()
-        rclpy.shutdown()
+        try:
+            if executor is not None:executor.close()
+        finally:
+            for n in reversed(nodes):n.destroy_node()
+            rclpy.shutdown()
 if __name__=="__main__":main(sys.argv[1],sys.argv[2])

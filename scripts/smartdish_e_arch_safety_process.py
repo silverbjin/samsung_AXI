@@ -101,11 +101,14 @@ def main():
                 if row["kind"]=="accepted":
                     if pre.accepted(row,t):seed=pre.handoff_registration(row,t,observer.registration)
                 elif row["kind"]=="stop_verified":pre.close(row,t);seed=None
+    from smartdish_e_arch_safety_executor import PersistentSafetyExecutor
+    executor=None
     try:
+        executor=PersistentSafetyExecutor(node)
         (a.tf_out/"ready.json").write_text(json.dumps(dict(scope="SHADOW",robot="waffle_pi",safety_inputs=True)))
         while not stop:
             drain()
-            rclpy.spin_once(node,timeout_sec=.02)
+            executor.spin_once(timeout_sec=.02)
             now=time.monotonic()
             if now-last<.05:continue
             row=observer.snapshot();last=now
@@ -145,17 +148,25 @@ def main():
                 last_beat=now;last_id=row["identity"]
         drain()
     finally:
-        r=writer.close()
-        (a.safety_out/"identity_events.json").write_text(json.dumps(inbox.receipt(),indent=2)+"\n")
-        (a.safety_out/"heartbeat_sent.json").write_text(json.dumps(dict(source_sha=source,run_id=run,
-            sent=sent,lost=lost,immediate_fault_beats=immediate_fault_beats,**latch.fields(),motion_authorization="NONE"),indent=2)+"\n")
-        (a.safety_out/"cm_lease.json").write_text(json.dumps(list(observer.cm_rows),indent=2)+"\n")
-        if pre is not None:(a.safety_out/"preaccept_events.json").write_text(json.dumps(pre.receipt(),indent=2)+"\n")
-        projection_complete=True
-        if projection is not None:
-            pr=projection.receipt(source,run,observer.state.contact_counts)
-            (a.safety_out/"contact_projection_receipt.json").write_text(json.dumps(pr,indent=2)+"\n")
-            projection_complete=pr["complete"]
-        node.destroy_node();rclpy.shutdown();sock.close()
+        try:
+            r=writer.close()
+            (a.safety_out/"identity_events.json").write_text(json.dumps(inbox.receipt(),indent=2)+"\n")
+            (a.safety_out/"heartbeat_sent.json").write_text(json.dumps(dict(source_sha=source,run_id=run,
+                sent=sent,lost=lost,immediate_fault_beats=immediate_fault_beats,**latch.fields(),motion_authorization="NONE"),indent=2)+"\n")
+            (a.safety_out/"cm_lease.json").write_text(json.dumps(list(observer.cm_rows),indent=2)+"\n")
+            if pre is not None:(a.safety_out/"preaccept_events.json").write_text(json.dumps(pre.receipt(),indent=2)+"\n")
+            projection_complete=True
+            if projection is not None:
+                pr=projection.receipt(source,run,observer.state.contact_counts)
+                (a.safety_out/"contact_projection_receipt.json").write_text(json.dumps(pr,indent=2)+"\n")
+                projection_complete=pr["complete"]
+        finally:
+            try:
+                if executor is not None:executor.close()
+            finally:
+                try:node.destroy_node()
+                finally:
+                    try:rclpy.shutdown()
+                    finally:sock.close()
     return 0 if projection_complete and r["complete"] and not inbox.fault and inbox.active is None and lost==0 and (pre is None or (pre.phase=="IDLE" and pre.lost==0)) else 1
 if __name__=="__main__":raise SystemExit(main())

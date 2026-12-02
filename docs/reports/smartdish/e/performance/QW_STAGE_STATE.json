@@ -15,7 +15,7 @@
     },
     "verdict": "SHUTDOWN_RED"
   },
-  "stage": "QW03",
+  "stage": "QW04",
   "decision": "CI_GREEN_LOCAL_ECM_TRUNCATED_SHUTDOWN_RED_RTF_NOT_MET",
   "policy": {
     "repeat_drift_max_pp": 3,
@@ -79,7 +79,7 @@
     }
   ],
   "next": {
-    "task": "QW04_IMPLEMENT_PERSISTENT_SAFETY_EXECUTOR",
+    "task": "QW05_IMPLEMENT_EXACT_STEP_CONTACT_HOTPATH",
     "status": "READY",
     "goal_pass": false,
     "product_acceptance": false
@@ -96,7 +96,7 @@
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
     "QW02": "HEADLESS_RETENTION_CANDIDATE_GUI_HOLD_DEFERRED",
     "QW03": "CANDIDATE_IMPLEMENTED_VALIDATION_PENDING",
-    "QW04": "PENDING",
+    "QW04": "CANDIDATE_IMPLEMENTED_VALIDATION_PENDING",
     "QW05": "PENDING",
     "QW06": "PENDING",
     "QW07": "PENDING"

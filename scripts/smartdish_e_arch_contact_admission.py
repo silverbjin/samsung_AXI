@@ -7,7 +7,7 @@ OWNER_FLAG="SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT"
 LIBRARY="libsmartdish_perf_projection.so"
 FILES=("tests/perf_native_projection/projection.cpp","tests/perf_native_projection/CMakeLists.txt",
        "scripts/smartdish_e_arch_contact_projection.py","scripts/smartdish_e_arch_contact_admission.py",
-       "scripts/smartdish_e_arch_safety_inputs.py","scripts/smartdish_e_arch_safety_process.py",
+       "scripts/smartdish_e_arch_safety_inputs.py","scripts/smartdish_e_arch_safety_process.py","scripts/smartdish_e_arch_safety_executor.py",
        "scripts/smartdish_e_arch_session_shadow.py","scripts/smartdish_e_arch_registration_shadow.py")
 FORBIDDEN=("WSL_DISTRO_NAME","SMARTDISH_E_ARCH_OWNER_OBSERVATION","SMARTDISH_E_ARCH_PREACCEPT_L2",
            "SMARTDISH_E_ARCH_PREACCEPT_CHILD_FIXTURE","SMARTDISH_E_ARCH_PROCESS_FIXTURE",
