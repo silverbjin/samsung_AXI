@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "goal": "OWNER_OFF_RTF80",
+  "status": "ACTIVE",
+  "goal_pass": false,
+  "owner_acceptance": "HOLD",
+  "baseline": {
+    "product_source": "7e158a1c115da46caaf59174f2ad6b962f623517",
+    "run": "20261202T033127Z-22946",
+    "native_rtf": {
+      "ALL_ACTIVE": 0.339999548,
+      "TO_TABLE": 0.408249518,
+      "TO_RETURN": 0.257985268,
+      "TO_HOME": 0.417793753
+    },
+    "verdict": "SHUTDOWN_RED"
+  },
+  "stage": "QW01",
+  "decision": "DIRECTIONAL_RVIZ_EFFECT_REPLICATED_PRECISE_ATTRIBUTION_HOLD",
+  "policy": {
+    "repeat_drift_max_pp": 3,
+    "minimum_effect_pp": 3,
+    "one_factor_at_a_time": true,
+    "stage_full_product_required": true,
+    "paid_ai": false,
+    "final_owner_only": true
+  },
+  "diagnostics": [
+    {
+      "order": "ABBA",
+      "source": "08ff9912694263d3caec061066590e48e54e5f97",
+      "job": "job_4ae32b48b74f",
+      "result_sha256": "0002b7832fd492690064648f4b34d7ec6b724cb5962cfda0032de32f13878e92",
+      "on": [
+        0.5774272918971645,
+        0.6229011846328018
+      ],
+      "off": [
+        0.8683985529893518,
+        0.844340446806192
+      ],
+      "observed_delta_pp": 25.620526163278875,
+      "drift_pp": 4.547389273563729,
+      "status": "HOLD"
+    },
+    {
+      "order": "BAAB",
+      "source": "402118a298b9a9375c1cc253f3f712ee630a11cf",
+      "job": "job_539784a0986b",
+      "result_sha256": "03fc4d63a608ec2d1c130b5b3f7ca057ca4c017784ee76f532fff2fa591ae35f",
+      "on": [
+        0.5522129935338502,
+        0.5186159365030868
+      ],
+      "off": [
+        0.8760738262335428,
+        0.860744259375724
+      ],
+      "observed_delta_pp": 33.299457778616485,
+      "drift_pp": 3.359705703076343,
+      "status": "HOLD"
+    }
+  ],
+  "next": {
+    "task": "QW01_RVIZ_30_VS_10_FPS",
+    "source": "fe0f02d7cb0c3b8fc94a0871343a3d1bb01beb61",
+    "job": "job_000388539e53",
+    "status": "DISPATCHED",
+    "full_product_rtf_delta": null
+  },
+  "orchestrator": {
+    "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
+    "existing_route": "RTF07_FIXED_SOURCE_TERMINAL",
+    "qw_automatic_route": "NOT_REGISTERED",
+    "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
+    "next_ci": "REGISTER_PROVEN_QW02_CANDIDATE_AFTER_DIAGNOSTIC"
+  },
+  "stages": {
+    "QW01": "ACTIVE_DIAGNOSTIC",
+    "QW02": "PENDING_CANDIDATE",
+    "QW03": "PENDING",
+    "QW04": "PENDING",
+    "QW05": "PENDING",
+    "QW06": "PENDING",
+    "QW07": "PENDING"
+  },
+  "shutdown": "RED_GAZEBO_SEGFAULT",
+  "motion_authorization": "NONE_DIAGNOSTIC"
+}
