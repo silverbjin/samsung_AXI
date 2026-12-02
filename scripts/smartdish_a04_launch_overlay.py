@@ -59,7 +59,8 @@ def patch_navigation_autostart(source):
     result="".join(lines);ast.parse(result)
     return result
 
-def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False,passive_rviz=False):
+def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False,passive_rviz=False,rviz_fps=30):
+    if rviz_fps!=30 and not passive_rviz:raise ValueError("QW02_RVIZ_REQUIRES_PASSIVE")
     from ament_index_python.packages import get_package_share_directory
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
     nav=Path(get_package_share_directory("nav2_bringup"))/"launch"
@@ -91,7 +92,7 @@ def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False,pas
     rviz_receipt=None
     if passive_rviz:
         from smartdish_e_rtf07_passive_rviz import prepare
-        rviz_receipt=prepare(nav.parent/"rviz/nav2_default_view.rviz",out)
+        rviz_receipt=prepare(nav.parent/"rviz/nav2_default_view.rviz",out,fps=rviz_fps)
         anchor="launch_arguments={'use_sim_time':'true'}.items()"
         if patched["restaurant"].count(anchor)!=1:raise RuntimeError("RTF07_RVIZ_LAUNCH_DRIFT")
         patched["restaurant"]=patched["restaurant"].replace(anchor,"launch_arguments={'use_sim_time':'true','rviz_config':"+repr(str(out/"passive.rviz"))+"}.items()")

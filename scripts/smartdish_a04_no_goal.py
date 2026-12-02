@@ -234,11 +234,13 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
                         map_sha256=sha(map_path.parent/cfg["image"]),params_sha256=sha(params),
                         map_static_screen=audit["original" if a.mode=="original" else "candidate"])
         log=(out/"launch.log").open("w")
-        from smartdish_e_rtf07_passive_rviz import requested,admit
+        from smartdish_e_rtf07_passive_rviz import requested,admit,frame_rate
         passive=requested(os.environ)
         if passive:admit(owner,product=product_session is not None,ai_off=ai_off)
         evidence["passive_rviz_requested"]=passive
-        launch_file,launch_manifest=prepare_launch_overlay(static/"launch_overlay",map_path if a.motion else None,explicit_nav_start=product_session is not None,passive_rviz=passive)
+        fps=frame_rate(os.environ)
+        if fps==10:evidence["qw02_rviz_fps"]=fps
+        launch_file,launch_manifest=prepare_launch_overlay(static/"launch_overlay",map_path if a.motion else None,explicit_nav_start=product_session is not None,passive_rviz=passive,rviz_fps=fps)
         evidence["launch_overlay"]=launch_manifest
         cmd=["ros2","launch",str(launch_file),"gui:=false" if owner is None else "gui:=true",
              "robot_sdf:="+str(robot),"world_file:="+str(static/"world.sdf"),"bridge_config:="+str(bridgefile),
