@@ -35,6 +35,14 @@ def main():
             # warm-up messages are discarded and the recorder captures from startup.
             time.sleep(1.0)
             need(all(p.get_subscription_count()==1 for p in pubs.values()) and child.proc.poll() is None,"DISCOVERY_STABILITY")
+            # The existing CI UI requires exactly one recorder endpoint with
+            # this product graph identity. Check actual DDS, not just counts.
+            from smartdish_e_arch_request_transport import RECORDER
+            endpoints=node.get_subscriptions_info_by_topic("/collection/request")
+            need(len(endpoints)==1 and endpoints[0].node_name==RECORDER and endpoints[0].node_namespace=="/"
+                 and endpoints[0].topic_type=="std_msgs/msg/String"
+                 and endpoints[0].qos_profile.reliability==ReliabilityPolicy.RELIABLE
+                 and endpoints[0].qos_profile.durability==DurabilityPolicy.VOLATILE,"PRODUCT_REQUEST_RECORDER_ENDPOINT")
             # All original product topics, including optional AI topics, carry synthetic
             # samples ONLY in isolated domain 229. This is not an OFF mission.
             for _ in range(3):
@@ -68,7 +76,7 @@ def main():
             for line in f:
                 digest.update(line);count+=1;x=json.loads(line);need(base64.b64decode(x["cdr_base64"])==wire[x["topic"]],"CANONICAL_BYTES")
         need(count==153 and digest.hexdigest()==receipt["raw_sha256"] and receipt["recorder_integrity"]=="COMPLETE","CANONICAL_HASH")
-        result=dict(result="RTF04_ACTUAL_NATIVE_PRODUCT_PROTOCOL_PASS",scope="ISOLATED_PRODUCT_PROTOCOL_NOT_OWNER",topics=51,rows=153,drop=0,raw_exact=True,startup_data=True,clean_shutdown=True,source_sha=source,run_id=run,motion_authorization="NONE",goal_pass=False)
+        result=dict(result="RTF04_ACTUAL_NATIVE_PRODUCT_PROTOCOL_PASS",scope="ISOLATED_PRODUCT_PROTOCOL_NOT_OWNER",topics=51,rows=153,drop=0,raw_exact=True,startup_data=True,clean_shutdown=True,request_recorder_endpoint=True,source_sha=source,run_id=run,motion_authorization="NONE",goal_pass=False)
         (root.parent/"result.json").write_text(json.dumps(result,indent=2)+"\n");print(json.dumps(result),flush=True)
     finally:node.destroy_node();rclpy.shutdown()
 if __name__=="__main__":main()

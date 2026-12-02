@@ -112,6 +112,19 @@ def post_session(root,repo,source,run,*,ci=False):
     result=finalize(raw,rows,source,run,child_exit=0,forced=False,scope=CI_SCOPE if ci else SCOPE)
     parts=split_spool(raw,result["native_spool_sha256"])
     return dict(scope=CI_SCOPE if ci else SCOPE,source_sha=source,run_id=run,parts=len(parts["pieces"]),spool_sha256=parts["spool_sha256"],motion_authorization="NONE")
+def preserve_ci_red(root,repo,source,run):
+    """Lossless custody ONLY for a sealed failed CI capture; no finalization."""
+    exact_ci_root(root,source,run,session=False)
+    root=Path(root);raw=root/"session/architecture_shadow/raw"
+    need(not (raw/"receipt.json").exists() and not (raw/"raw_dds.jsonl.gz").exists(),"RTF04_RED_CANONICAL_EXISTS")
+    verify(root,repo,source,run,ci=True)
+    n=js(raw/"native_receipt.json");p=js(root/"session/architecture_shadow/processes.json");s=js(root/"supervisor.json")
+    need(s["process_exit"]!=0 and s["cleanup"]["clean"] is True and not s["cleanup"]["remaining"],"RTF04_RED_SCOPE")
+    need(p["source_sha"]==source and p["run_id"]==run and not p["errors"] and p["children"]["recorder"]["exit"]==0 and p["children"]["recorder"]["forced"] is False,"RTF04_RED_CHILD")
+    need(n["scope"]==CI_SCOPE and n["source_sha"]==source and n["run_id"]==run and n["motion_authorization"]=="NONE" and n["complete"] is True and n["writer_stopped"] is True and n["received"]==n["written"]>0 and n["dropped"]==0,"RTF04_RED_RECEIPT")
+    parts=split_spool(raw,n["spool_sha256"])
+    result=dict(scope="FAILED_CI_CAPTURE_CUSTODY_ONLY",source_sha=source,run_id=run,parts=len(parts["pieces"]),spool_sha256=parts["spool_sha256"],motion_authorization="NONE",product_pass=False)
+    save(raw/"red_custody.json",result);return result
 def audit(root,repo,source,run,mode,*,ci=False):
     root=Path(root);raw=root/"session/architecture_shadow/raw"
     declared=(root/"native_recorder/manifest.json").exists()

@@ -65,7 +65,7 @@ int main(int argc,char** argv){
   require(ts.size()==51&&contacts==28&&want.empty(),"RTF04_MANIFEST");
   const std::string identity="\"source_sha\":\""+source+"\",\"run_id\":\""+run+"\",\"motion_authorization\":\"NONE\"";
   const std::string scope=std::string("\"scope\":\"")+(fixture?"RTF04_ISOLATED_PRODUCT_PROTOCOL":ci_off?"CI_OFF_NATIVE_RAW_SPOOL_CANDIDATE":"OWNER_NATIVE_RAW_SPOOL_CANDIDATE")+"\",";
-  rclcpp::init(0,nullptr);auto node=std::make_shared<rclcpp::Node>("smartdish_e_rtf04_native_protocol");
+  rclcpp::init(0,nullptr);auto node=std::make_shared<rclcpp::Node>("smartdish_e_arch_shadow_recorder");
   rclcpp::executors::SingleThreadedExecutor ex;ex.add_node(node);Recorder rec(ts,out);
   std::map<std::string,std::pair<U,U>> seen;std::vector<rclcpp::GenericSubscription::SharedPtr> subs;
   for(size_t i=0;i<ts.size();++i){

@@ -6,7 +6,7 @@
   "paid_ai": false,
   "control_contract": "existing PERF06 OFF scan/pose/startup/contact gates unchanged",
   "goal_pass": false,
-  "cycle": 2,
-  "previous_red": 46778605943,
-  "hypothesis": "second invocation of signed apt mirror helper sees rewritten sources; acquire libssl-dev in first transaction"
+  "cycle": 3,
+  "previous_red": 46780173875,
+  "hypothesis": "native recorder replaced legacy required request DDS node identity; preserve endpoint and verify actual graph; split sealed RED capture without product promotion"
 }

@@ -216,12 +216,16 @@
         "digest": "sha256:6f35a7d93038dfe8dab583f7c4085fccf4ea250a27dcc12db2f4462aead7ceb6"
       },
       "ci_off": {
-        "status": "REPAIR_REQUIRED_PRE_RUNTIME_APT_SOURCE_DRIFT",
-        "failed_run": 46778605943,
-        "failed_source": "feb1681091ca13a39eaee2ea63774f59bd04b32e",
-        "artifact": 15554599510,
-        "digest": "sha256:04fffed96a70acd7bd92b327f92b428aa31e3b8e34c0e90860b85a2e4074cbef",
-        "repair": "SINGLE_SIGNED_APT_ACQUISITION",
+        "status": "REPAIR_REQUIRED_REQUEST_RECORDER_IDENTITY_AND_RED_CUSTODY",
+        "failed_run": 46780173875,
+        "failed_source": "2faef5b21baabac555d8da11f2a437ecfb3ae806",
+        "artifact": 15555804611,
+        "digest": "sha256:6df739366e2e2872adcdee27413971e6c593592eb770ea55b939f418a9d9c061",
+        "native_received": 535500,
+        "native_dropped": 0,
+        "nav_goals": 0,
+        "spool_bytes": 506425756,
+        "repair": "PRESERVE_PRODUCT_DDS_NODE_IDENTITY_AND_SEALED_RED_CUSTODY",
         "motion_authorization": "NONE"
       }
     },

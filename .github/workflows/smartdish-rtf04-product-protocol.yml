@@ -104,6 +104,19 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           bash scripts/smartdish_e_ci_synthetic_l2.sh 2>&1 | tee generated/a04_live/console.log
+      - name: Preserve sealed RED spool without promoting failed mission
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=generated/a04_live
+          if [[ -f "$root/session/architecture_shadow/raw/native_receipt.json" && -f "$root/session/architecture_shadow/raw/raw.spool" && -f "$root/supervisor.json" ]]; then
+            PYTHONPATH=scripts python3 - <<'PY'
+          import os,json
+          from smartdish_e_rtf04_owner_native import preserve_ci_red
+          print(json.dumps(preserve_ci_red("generated/a04_live",os.environ["GITHUB_WORKSPACE"],os.environ["GITHUB_SHA"],os.environ["GITHUB_RUN_ID"])))
+          PY
+          fi
       - name: Archive actual evidence even on RED
         if: always()
         shell: bash
@@ -179,3 +192,31 @@ jobs:
         with:
           name: rtf04-native-off-qa-${{ github.run_id }}
           path: qa/
+  terminal:
+    needs: [protocol, actual-off, independent-qa]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Seal terminal decision without manual chat polling
+        env:
+          PROTOCOL: ${{ needs.protocol.result }}
+          OFF: ${{ needs.actual-off.result }}
+          QA: ${{ needs.independent-qa.result }}
+        run: |
+          mkdir -p terminal
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          jobs={k:os.environ[k] for k in ("PROTOCOL","OFF","QA")}
+          green=all(v=="success" for v in jobs.values())
+          next_task="RTF05_OFFLINE_TF_EVIDENCE_PREPARE" if green else "RTF04_ANALYZE_FIRST_RED_ORIGINAL_EVIDENCE"
+          result=dict(schema=1,source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],jobs=jobs,rtf04_ci_pass=green,next_task=next_task,goal_pass=False,owner_acceptance="HOLD",motion_authorization="NONE",automatic_runtime_patch=False)
+          Path("terminal/result.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtf04-terminal-${{ github.run_id }}
+          path: terminal/
+          if-no-files-found: error
