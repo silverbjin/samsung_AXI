@@ -65,19 +65,35 @@
         "digest": "sha256:e0234010c2dc02ba132a768ef8cf517b5a94f0be2822d188f8120c3704432c5e"
       },
       "local_diagnostic": {
-        "status": "RUNNING",
+        "status": "PASS_EXACT_TF_PARITY_RTF_CEILING",
         "job": "job_19a0a0c2cea1",
         "source": "2ca832b92080f81652ca59662db64a92fd2f4177",
-        "scope": "NO_ROBOT_GAZEBO_ARCHIVED_SAFETY_WRITER_ABBA_NOT_PRODUCT"
+        "product_source": "f3185b76aeff48799aa8ce24219bb2774b199073",
+        "scope": "NO_ROBOT_GAZEBO_ARCHIVED_SAFETY_WRITER_ABBA_NOT_PRODUCT",
+        "summary_sha256": "d88fa690157bbf69e26b9b8bcf5ef3288f836b6e9748dd79531bb7aa41c3adb4",
+        "medians": {
+          "legacy": {
+            "rtf": 1.000005611166118,
+            "cpu_per_row_ns": 744962.9923469387
+          },
+          "offline": {
+            "rtf": 0.9999413395941615,
+            "cpu_per_row_ns": 609678.8418367347
+          }
+        },
+        "rtf_delta_pp": -0.0064271571956431295,
+        "cpu_reduction_pct": 18.159848462271057,
+        "rows": 196,
+        "full_product_rtf_delta": null
       },
       "full_product": {
-        "status": "NOT_MEASURED",
+        "status": "WAITING_REQUIRED_OWNER_CONSENT",
         "native_rtf_delta": null
       }
     },
     "RTF06": {
       "status": "PENDING_PRODUCT_INTEGRATION",
-      "local_diagnostic": "REUSE_PRIOR_ISOLATED_DDS_PASS_THEN_NEW_MATCHED_MEASUREMENT"
+      "local_diagnostic": "REQUIRED_MATCHED_ON_OFF_AFTER_PRODUCT_INTEGRATION"
     },
     "RTF07": {
       "status": "PENDING_MATCHED_AB"
