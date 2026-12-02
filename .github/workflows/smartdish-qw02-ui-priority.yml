@@ -1,0 +1,72 @@
+name: SmartDish QW02 UI priority and camera resolution contracts
+on:
+  push:
+    branches: [feat/smartdish-qw02-ui-priority-qualification]
+    paths:
+      - '.github/workflows/smartdish-qw02-ui-priority.yml'
+permissions:
+  contents: read
+jobs:
+  ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: UI evidence and executor contract
+        run: |
+          set -euo pipefail
+          mkdir -p proof
+          python3 -m py_compile scripts/smartdish_e_product_owner_off_ui.py scripts/smartdish_e_qw02_ui_journal.py
+          python3 tests/test_smartdish_e_qw02_ui_journal.py -v 2>&1 | tee proof/journal.log
+          python3 tests/test_smartdish_e_arch_safety_executor.py -v 2>&1 | tee proof/executor.log
+          python3 tests/test_smartdish_e_product_owner_off.py -v 2>&1 | tee proof/owner_off.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qw02-ui-contract-${{ github.run_id }}
+          path: proof/
+          if-no-files-found: error
+  camera:
+    needs: ui
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 320x280 candidate contracts
+        run: |
+          set -euo pipefail
+          mkdir -p proof
+          python3 tests/test_smartdish_qw02_camera_policy.py -v 2>&1 | tee proof/camera.log
+          python3 tests/test_smartdish_qw02_table_camera_contract.py -v 2>&1 | tee proof/phase.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qw02-camera-320-contract-${{ github.run_id }}
+          path: proof/
+          if-no-files-found: error
+  terminal:
+    needs: [ui,camera]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          UI: ${{ needs.ui.result }}
+          CAMERA: ${{ needs.camera.result }}
+        run: |
+          mkdir -p terminal
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          jobs={k:os.environ[k] for k in ("UI","CAMERA")}
+          first=next((k for k,v in jobs.items() if v!="success"),None)
+          Path("terminal/result.json").write_text(json.dumps(dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],jobs=jobs,first_red=first,scope="COMPONENT_ONLY",next_task="JOIN_UI_CAMERA_COMPONENTS" if first is None else "ANALYZE_"+first,goal_pass=False,product_acceptance=False),indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw02-ui-priority-terminal-${{ github.run_id }}
+          path: terminal/
+          if-no-files-found: error
