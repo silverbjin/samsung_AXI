@@ -79,16 +79,10 @@
     }
   ],
   "next": {
-    "task": "P1_STATIONARY_EMPTY_LOADED_MATCHED",
-    "status": "SENTINELX_JOB_RUNNING",
-    "claim": {
-      "id": "P1_AFTER_P0_39b351e",
-      "parent_head": "39b351ef215a624a465a07ab224926547e42cbc5",
-      "scope": "GUI_STATIONARY_NO_GOAL_BAAB"
-    },
-    "source_sha": "72f660d20bea98d4ff57dbacf289123d42807d35",
-    "job": "job_fbddcd55483c",
-    "state_path": "~/.local/state/smartdish-rtf-stage-evidence/qw-to-return-p1-72f660d20bea98d4ff57dbacf289123d42807d35/state.json",
+    "task": "P2_PHYSICS_VS_OBSERVATION_THREAD_ISOLATION",
+    "status": "READY_FIXTURE_IMPLEMENTATION",
+    "source_sha": "c3eed4455af577d66e7d124181bdf9bd5ecf497a",
+    "prior_job": "job_fbddcd55483c",
     "product_acceptance": false
   },
   "orchestrator": {
@@ -97,7 +91,7 @@
     "qw_automatic_route": "LOCAL_BOUNDED_ROUTE_ACTUAL_PASS_3_ARMS_2_TRANSITIONS; CHATGPT_SCHEDULED_RECONCILIATION_CREATED_NOT_YET_END_TO_END_VERIFIED; INSTANT_SENTINELX_WEBHOOK_UNAVAILABLE",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
     "next_ci": "QW03_06_COMPONENT_CHAIN_COMPLETE",
-    "performance_route": "P1_BOUNDED_SEQUENTIAL_BAAB_SENTINELX; JOIN_EXISTING_JOB_BEFORE_NEW_SIM"
+    "performance_route": "P1_JOINED_HOLD_DRIFT; P2_CHANGED_DIAGNOSTIC_THREAD_AND_OBSERVER_ISOLATION"
   },
   "stages": {
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
@@ -1508,7 +1502,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P1_GUI_BAAB_RUNNING",
+    "status": "P1_JOINED_HOLD_DRIFT_P2_READY_INSTRUMENTATION",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1563,7 +1557,65 @@
       "measurement_min_sim_s": 20,
       "samples_min": 80,
       "scope": "GUI_NO_NAV_NO_MOTION_BRIDGE_DIAGNOSTIC",
-      "product_acceptance": false
+      "product_acceptance": false,
+      "terminal_join": {
+        "status": "TERMINAL_JOINED_DIAGNOSTIC_HOLD_DRIFT",
+        "source_sha": "72f660d20bea98d4ff57dbacf289123d42807d35",
+        "reviewer_sha": "c3eed4455af577d66e7d124181bdf9bd5ecf497a",
+        "job": "job_fbddcd55483c",
+        "finished_at": "2026-12-02T23:08:48.376805+00:00",
+        "duration_s": 199.26,
+        "exit": 0,
+        "state_sha256": "939ecc2afb24fa425fb21bbf219e1036f7118da136544a57b7511526d50cbd5c",
+        "independent_review": "PASS_STATIC_METRIC_SCOPE_ONLY",
+        "independent_tests": 3,
+        "verified_files": 42,
+        "ecm_steps": 80904,
+        "normalized_world_sha256": "e8778a786cb8617739f8bcfc9c0424b9ee3f56fc93b39974b535fd0bca051f8a",
+        "arms": [
+          {
+            "arm": "B1_LOADED",
+            "rtf": 0.8344678342244601,
+            "native_samples": 242,
+            "ecm_steps": 20233,
+            "files": 12,
+            "shutdown_clean": false,
+            "static_physics_pass": true
+          },
+          {
+            "arm": "A1_EMPTY",
+            "rtf": 0.999656765770254,
+            "native_samples": 202,
+            "ecm_steps": 20218,
+            "files": 9,
+            "shutdown_clean": false,
+            "static_physics_pass": true
+          },
+          {
+            "arm": "A2_EMPTY",
+            "rtf": 0.9991831354664978,
+            "native_samples": 202,
+            "ecm_steps": 20204,
+            "files": 9,
+            "shutdown_clean": false,
+            "static_physics_pass": true
+          },
+          {
+            "arm": "B2_LOADED",
+            "rtf": 0.75344400826473,
+            "native_samples": 268,
+            "ecm_steps": 20249,
+            "files": 12,
+            "shutdown_clean": false,
+            "static_physics_pass": true
+          }
+        ],
+        "empty_minus_loaded_pp": 20.546402937378083,
+        "drift_pp": 8.102382595973012,
+        "decision": "HOLD_DRIFT_OR_EFFECT",
+        "shutdown_red": true,
+        "product_acceptance": false
+      }
     }
   }
 }
