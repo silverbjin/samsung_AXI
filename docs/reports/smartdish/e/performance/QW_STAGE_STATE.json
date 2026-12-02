@@ -80,12 +80,9 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "CLAIMED_ROUTE_GATE_PREFLIGHT_PENDING",
-    "claim": {
-      "id": "P3_AFTER_P2_2de95f3",
-      "parent_head": "2de95f38a3d437af74c572476993f3d2899797c8",
-      "scope": "OFFLINE_ROUTE_MATCH_GATE_NO_MOTION"
-    },
+    "status": "READY_DIAGNOSTIC_RUNTIME_ADMISSION_IMPLEMENTATION",
+    "prior_claim": "P3_AFTER_P2_2de95f3",
+    "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
     "product_acceptance": false
   },
   "orchestrator": {
@@ -1505,7 +1502,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_ROUTE_GATE_IMPLEMENTED_PREFLIGHT_PENDING",
+    "status": "P3_ROUTE_GATE_PASS_RUNTIME_ADMISSION_IMPLEMENTATION",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1675,6 +1672,22 @@
         "solver_function_attribution": "UNKNOWN",
         "owner_lock_available": true
       }
+    },
+    "p3": {
+      "status": "ROUTE_GATE_AND_REFERENCE_PASS_RUNTIME_NOT_RUN",
+      "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
+      "tests_pass": 7,
+      "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
+      "reference_file": "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_REFERENCE.json",
+      "reference_scope": "R08_LOADED_REFERENCE_ONLY_NOT_P3_ARM",
+      "reference_run": "20261202T144034Z-1208411",
+      "reference_length_m": 6.972570514910359,
+      "matching_limits": {
+        "endpoint_m": 0.1,
+        "resampled_m": 0.25,
+        "length_relative": 0.05
+      },
+      "product_acceptance": false
     }
   }
 }
