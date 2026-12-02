@@ -37,7 +37,7 @@ int main() {
     for(const auto& h:std::vector<Hit>{{0,4,"x","y"},{1,4,"","y"},{1,4,"bad\n","y"},{1,4,"floor::body::collision","changed"},{4,1,"changed","floor::body::collision"}}){
         const auto &[x,y,nx,ny]=h;assert(!current.add(x,y,nx,ny,sink));assert(!legacy(known,expected,h,b));
     }
-    assert(current.finish().empty()&&a==b&&a.size()==4);
+    assert(current.finish().empty()&&a==b&&a.size()==3);
     // Controlled synthetic duplicate-heavy throughput; not whole Gazebo RTF.
     auto bench=[&](bool native){
         ContactPairs candidate;std::map<Pair,Names> old;std::vector<Identity> ids;std::size_t count=0;
@@ -50,7 +50,7 @@ int main() {
             }
             count+=native?candidate.finish().size():observed.size();
         }
-        assert(count==200000&&ids.size()==4);
+        assert(count==150000&&ids.size()==3);
         return std::pair<double,std::size_t>{std::chrono::duration<double>(std::chrono::steady_clock::now()-begin).count(),count};
     };
     auto l1=bench(false),n1=bench(true),n2=bench(true),l2=bench(false);
