@@ -33,14 +33,20 @@ static std::map<std::string,std::pair<std::string,std::string>> expected(){
 }
 int main(int argc,char** argv){
  try{
-  require(getuid()!=0&&env("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST","RTF04_LOCAL_SCOPE");
+  require(env("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST","RTF04_LOCAL_SCOPE");
   bool fixture=env("SMARTDISH_RTF04_PROTOCOL_FIXTURE")=="1";
   bool owner=env("SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER")=="1";
-  require(fixture!=owner&&argc==157,"RTF04_MODE");
+  bool ci_off=env("SMARTDISH_E_RTF04_CI_NATIVE_RECORDER")=="1";
+  require(int(fixture)+int(owner)+int(ci_off)==1&&argc==157,"RTF04_MODE");
+  require(ci_off||getuid()!=0,"RTF04_NONROOT_SCOPE");
   fs::path out=argv[1];std::string source=argv[2],run=argv[3];
   require(std::regex_match(source,std::regex("[0-9a-f]{40}")),"RTF04_SOURCE");
   if(fixture){
    require(env("ROS_DOMAIN_ID")=="229"&&env("GITHUB_ACTIONS")=="true"&&env("CI")=="true"&&fs::exists("/.dockerenv")&&env("WSL_DISTRO_NAME").empty()&&env("SMARTDISH_E_OWNER_CONSENT").empty()&&std::regex_match(run,std::regex("[0-9]+"))&&source==env("GITHUB_SHA")&&run==env("GITHUB_RUN_ID"),"RTF04_FIXTURE_SCOPE");
+  }else if(ci_off){
+   std::string attempt=env("GITHUB_RUN_ATTEMPT");if(attempt.empty())attempt="1";
+   require(fs::exists("/.dockerenv")&&env("GITHUB_ACTIONS")=="true"&&env("CI")=="true"&&env("WSL_DISTRO_NAME").empty()&&env("SMARTDISH_E_OWNER_CONSENT").empty()&&env("ROS_DOMAIN_ID")=="198"&&env("SMARTDISH_E_CI_PRODUCT_OFF")=="1"&&env("SMARTDISH_E_CI_SYNTHETIC_L2").empty()&&std::regex_match(run,std::regex("[0-9]+"))&&source==env("GITHUB_SHA")&&run==env("GITHUB_RUN_ID")&&env("GZ_PARTITION")=="smartdish_a04_e_"+run+"_off"&&env("SMARTDISH_E_SESSION_TOKEN")=="smartdish-e-"+run+"-"+attempt&&env("SMARTDISH_E_ARCH_OBSERVATION_STARTUP_GATE")=="1"&&env("SMARTDISH_E_ARCH_CONTACT_NATIVE")=="1"&&env("SMARTDISH_E_ARCH_LIVE_SHADOW")=="1"&&env("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1"&&env("SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW")=="1","RTF04_CI_PRODUCT_SCOPE");
+   for(auto flag:{"SMARTDISH_E_ARCH_NEGATIVE_L2","SMARTDISH_E_ARCH_PHYSICAL_NEGATIVE","SMARTDISH_E_ARCH_PRESEND_CM_NEGATIVE","SMARTDISH_E_ARCH_PREACCEPT_L2","SMARTDISH_E_COLD_SLOT"})require(env(flag).empty(),"RTF04_CI_SCOPE_CONFLICT");
   }else{
    std::ifstream k("/proc/sys/kernel/osrelease");std::string kernel;std::getline(k,kernel);
    std::transform(kernel.begin(),kernel.end(),kernel.begin(),[](unsigned char c){return std::tolower(c);});
@@ -58,7 +64,7 @@ int main(int argc,char** argv){
   }
   require(ts.size()==51&&contacts==28&&want.empty(),"RTF04_MANIFEST");
   const std::string identity="\"source_sha\":\""+source+"\",\"run_id\":\""+run+"\",\"motion_authorization\":\"NONE\"";
-  const std::string scope=std::string("\"scope\":\"")+(fixture?"RTF04_ISOLATED_PRODUCT_PROTOCOL":"OWNER_NATIVE_RAW_SPOOL_CANDIDATE")+"\",";
+  const std::string scope=std::string("\"scope\":\"")+(fixture?"RTF04_ISOLATED_PRODUCT_PROTOCOL":ci_off?"CI_OFF_NATIVE_RAW_SPOOL_CANDIDATE":"OWNER_NATIVE_RAW_SPOOL_CANDIDATE")+"\",";
   rclcpp::init(0,nullptr);auto node=std::make_shared<rclcpp::Node>("smartdish_e_rtf04_native_protocol");
   rclcpp::executors::SingleThreadedExecutor ex;ex.add_node(node);Recorder rec(ts,out);
   std::map<std::string,std::pair<U,U>> seen;std::vector<rclcpp::GenericSubscription::SharedPtr> subs;
@@ -78,7 +84,7 @@ int main(int argc,char** argv){
    ex.spin_once(std::chrono::milliseconds(20));U now=clock_ns(CLOCK_MONOTONIC);
    if(fs::exists(out.parent_path()/"startup_admitted.json"))startup_done=true;
    if(!startup_done&&now-last>=100000000ULL){
-    last=now;std::ostringstream s;s<<std::fixed<<std::setprecision(9)<<"{"<<identity<<",\"kind\":\"RAW\",\"steady_s\":"<<double(now)/1e9<<",\"dropped\":"<<rec.dropped<<",\"writer_error\":"<<(rec.error?"\"NATIVE_WRITER\"":"null")<<",\"topics\":{";
+    last=now;std::ostringstream s;s<<std::fixed<<std::setprecision(17)<<"{"<<identity<<",\"kind\":\"RAW\",\"steady_s\":"<<double(now)/1e9<<",\"dropped\":"<<rec.dropped<<",\"writer_error\":"<<(rec.error?"\"NATIVE_WRITER\"":"null")<<",\"topics\":{";
     bool f=true;for(const auto& x:seen){if(!f)s<<",";f=false;s<<"\""<<x.first<<"\":{\"count\":"<<x.second.first<<",\"at\":"<<double(x.second.second)/1e9<<"}";}s<<"}}";atomic_text(out/"startup_data.json",s.str());
    }
   }

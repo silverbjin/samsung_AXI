@@ -5,7 +5,7 @@ from pathlib import Path
 from smartdish_e_rtf80_manifest import compile_fixture
 from smartdish_e_rtf80_spool import records,sha,materialize,need
 def finalize(root,manifest,source,run,*,child_exit,forced,scope="OWNER_NATIVE_RAW_SPOOL_CANDIDATE"):
-    need(scope in ("OWNER_NATIVE_RAW_SPOOL_CANDIDATE","RTF04_ISOLATED_PRODUCT_PROTOCOL"),"NATIVE_SCOPE")
+    need(scope in ("OWNER_NATIVE_RAW_SPOOL_CANDIDATE","RTF04_ISOLATED_PRODUCT_PROTOCOL","CI_OFF_NATIVE_RAW_SPOOL_CANDIDATE"),"NATIVE_SCOPE")
     root=Path(root)
     need(re.fullmatch("[0-9a-f]{40}",source) is not None and isinstance(run,str) and bool(run),"NATIVE_ID")
     need(type(child_exit) is int and child_exit==0 and forced is False,"NATIVE_CHILD_EXIT")

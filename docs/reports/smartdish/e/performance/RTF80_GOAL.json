@@ -205,10 +205,19 @@
         "motion_authorization": "NONE"
       },
       "owner_wiring": {
-        "status": "OPT_IN_CANDIDATE_PENDING_CI_AND_OWNER_QUALIFICATION",
+        "status": "PASS_SCOPED_DDS_L0_OWNER_ACTUAL_PENDING",
         "default_enabled": false,
         "post_session_conversion": true,
         "archive_parts_max_bytes": 134217728,
+        "motion_authorization": "NONE",
+        "source": "62badc32fbaf86cb47a51f6adc4c66d96060326d",
+        "ci_run": 46777786690,
+        "artifact": 15553923723,
+        "digest": "sha256:6f35a7d93038dfe8dab583f7c4085fccf4ea250a27dcc12db2f4462aead7ceb6"
+      },
+      "ci_off": {
+        "status": "REGISTERED_ACTUAL_PRODUCT_QUALIFICATION",
+        "scope": "CI_OFF_NOT_OWNER",
         "motion_authorization": "NONE"
       }
     },

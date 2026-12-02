@@ -53,9 +53,14 @@ def main():
         finally:
             receipt=child.close()
         nr=json.loads((root/"native_receipt.json").read_text());need(nr["scope"]=="RTF04_ISOLATED_PRODUCT_PROTOCOL" and nr["written"]==nr["received"]==153 and nr["dropped"]==0 and nr["writer_stopped"] is True,"NATIVE_RECEIPT")
-        got=collections.defaultdict(list)
+        got=collections.defaultdict(list);prefix={}
         with (root/"raw.spool").open("rb") as f:
-            for _,t,y,b,at in records(f,153):got[t].append(b)
+            for _,t,y,b,at in records(f,153):
+                got[t].append(b)
+                received=at/1e9
+                if t in row["topics"] and received<=row["steady_s"]:
+                    prefix[t]=dict(count=prefix.get(t,{}).get("count",0)+1,at=received)
+        need(prefix==row["topics"],"STARTUP_EXACT_ORIGINAL_PREFIX")
         wire={t:b+(b"\x00"*3 if next(x["type"] for x in rows if x["topic"]==t)=="std_msgs/msg/String" else b"") for t,b in expected.items()}
         need(set(got)==set(wire) and all(got[t]==[b]*3 for t,b in wire.items()),"WIRE_PARITY")
         digest=hashlib.sha256();count=0

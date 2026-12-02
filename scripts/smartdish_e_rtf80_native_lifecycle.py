@@ -11,7 +11,7 @@ class NativeChild:
     def __init__(self, root, manifest, source, run, command, *, startup_timeout=10., shutdown_timeout=15., scope="OWNER_NATIVE_RAW_SPOOL_CANDIDATE"):
         if not re.fullmatch("[0-9a-f]{40}",source) or not isinstance(run,str) or not run:
             raise ValueError("NATIVE_LIFECYCLE_ID")
-        if scope not in ("OWNER_NATIVE_RAW_SPOOL_CANDIDATE","RTF04_ISOLATED_PRODUCT_PROTOCOL"):raise ValueError("NATIVE_SCOPE")
+        if scope not in ("OWNER_NATIVE_RAW_SPOOL_CANDIDATE","RTF04_ISOLATED_PRODUCT_PROTOCOL","CI_OFF_NATIVE_RAW_SPOOL_CANDIDATE"):raise ValueError("NATIVE_SCOPE")
         self.scope=scope;self.rows=manifest;self.expected=sorted(x["original"] for x in compile_fixture(manifest))
         self.root=Path(root);self.source=source;self.run=run;self.command=tuple(command)
         if not self.command or not Path(self.command[0]).is_absolute() or not 0<startup_timeout<=30 or not 0<shutdown_timeout<=30:

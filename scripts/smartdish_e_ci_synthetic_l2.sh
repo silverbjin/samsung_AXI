@@ -24,6 +24,10 @@ git -C "$UP" checkout -q --detach FETCH_HEAD
 test "$(git -C "$UP" rev-parse HEAD)" = "$UP_PIN"
 printf '%s\n' "$UP_PIN" > "$EVD/upstream_sha.txt"
 SMARTDISH_CI_APT_LOG_DIR="$EVD/apt" bash scripts/smartdish_e_ci_apt.sh git cmake g++ make ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor ros-jazzy-gz-transport-vendor ros-jazzy-gz-msgs-vendor python3-colcon-common-extensions python3-pytest python3-yaml python3-pil python3-numpy python3-scipy xvfb xauth mesa-utils ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-navigation2 ros-jazzy-robot-state-publisher ros-jazzy-tf2-ros python3-tk python3.12-venv
+if [[ "${SMARTDISH_E_RTF04_CI_NATIVE_RECORDER:-0}" == 1 ]]; then
+  [[ "$MODE" == OFF ]] || exit 2
+  SMARTDISH_CI_APT_LOG_DIR="$EVD/apt_native" bash scripts/smartdish_e_ci_apt.sh libssl-dev
+fi
 dpkg-query -W -f='${binary:Package}\t${Version}\n' | LC_ALL=C sort > "$EVD/ci_fixture_packages.tsv"
 set +u
 source /opt/ros/jazzy/setup.bash
@@ -36,6 +40,12 @@ if [[ "${SMARTDISH_E_ARCH_CONTACT_NATIVE:-0}" == 1 ]]; then
   cmake -S tests/perf_native_projection -B /tmp/a04-contact-projection -DCMAKE_BUILD_TYPE=Release -DCMAKE_LIBRARY_OUTPUT_DIRECTORY="$PWD/$EVD/contact_projection" 2>&1 | tee "$EVD/contact_projection/configure.log"
   cmake --build /tmp/a04-contact-projection --parallel 2 2>&1 | tee "$EVD/contact_projection/build.log"
   /usr/bin/python3 scripts/smartdish_e_arch_contact_admission.py --root "$EVD" --repo "$GITHUB_WORKSPACE" --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+fi
+if [[ "${SMARTDISH_E_RTF04_CI_NATIVE_RECORDER:-0}" == 1 ]]; then
+  mkdir "$EVD/native_recorder"
+  cmake -S tests/rtf80_native_spool -B /tmp/rtf04-native -DCMAKE_BUILD_TYPE=Release > "$EVD/native_recorder/build.log" 2>&1
+  cmake --build /tmp/rtf04-native --target rtf04_native_protocol -j2 >> "$EVD/native_recorder/build.log" 2>&1
+  cp /tmp/rtf04-native/rtf04_native_protocol "$EVD/native_recorder/rtf04_native_protocol"
 fi
 colcon build --packages-up-to restaurant_world restaurant_bringup smartdish_robot smartdish_ai smartdish_service 2>&1 | tee "$EVD/build.log"
 set +u
@@ -83,3 +93,6 @@ cleanup() {
 }
 trap cleanup EXIT
 xvfb-run -a -s '-screen 0 1280x720x24' /usr/bin/python3 -u scripts/smartdish_e_product_supervisor.py --phase "$EVD/session/startup_phase.json" --report "$EVD/supervisor.json" -- /usr/bin/python3 -u scripts/smartdish_e_product_session.py "${MODE_ARGS[@]}" --observer-plugin /tmp/a04-observer/libsmartdish_a04_observer.so --out "$EVD/session" --robot-source "$ROBOT" --bridge-source src/restaurant_bringup/config/bridge.yaml --world-source src/restaurant_world/worlds/restaurant.sdf --map maps/restaurant_map.yaml --poses src/smartdish_robot/config/table_poses.yaml --params "$PARAMS"
+if [[ "${SMARTDISH_E_RTF04_CI_NATIVE_RECORDER:-0}" == 1 ]]; then
+  /usr/bin/python3 scripts/smartdish_e_rtf04_owner_native.py --ci-off --root "$EVD" --repo "$GITHUB_WORKSPACE" --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" | tee "$EVD/native_recorder/finalize.log"
+fi

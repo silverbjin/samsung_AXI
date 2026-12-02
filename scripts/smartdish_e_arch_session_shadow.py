@@ -82,16 +82,17 @@ class SessionShadow:
                     log.close()
                     raise
                 self.children[name]=(p,log)
-            from smartdish_e_rtf04_owner_native import requested as recorder_requested,admit as admit_recorder
-            if recorder_requested(os.environ):
-                if self.owner_observation is None or self.ai_enabled or not self.safety or not self.nominal_transition or self.preaccept or self.negative_case is not None:
+            from smartdish_e_rtf04_owner_native import requested as recorder_requested,ci_requested,admit as admit_recorder,admit_ci,CI_SCOPE,SCOPE
+            owner_rec=recorder_requested(os.environ);ci_rec=ci_requested(os.environ)
+            if owner_rec or ci_rec:
+                if owner_rec==ci_rec or (self.owner_observation is not None)!=owner_rec or self.ai_enabled or not self.safety or not self.nominal_transition or self.preaccept or self.negative_case is not None:
                     raise ValueError("RTF04_NATIVE_SESSION_SCOPE")
                 from smartdish_e_rtf80_native_lifecycle import NativeChild
                 rows=manifest(self.sources,False);root=self.root.parent.parent;repo=Path(__file__).resolve().parents[1]
-                binary=admit_recorder(root,repo,self.source,self.run,self.owner_observation,rows)
+                binary=admit_ci(root,repo,self.source,self.run,rows) if ci_rec else admit_recorder(root,repo,self.source,self.run,self.owner_observation,rows)
                 raw=self.root/"raw"
                 command=[str(binary),str(raw),self.source,self.run,*[v for x in rows for v in (x["topic"],x["type"],x["qos"])]]
-                child=NativeChild(raw,rows,self.source,self.run,command)
+                child=NativeChild(raw,rows,self.source,self.run,command,scope=CI_SCOPE if ci_rec else SCOPE)
                 child.start()
                 # Existing common close path signals both observer children
                 # once, joins both and records exit evidence. Conversion runs

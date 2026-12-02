@@ -1,0 +1,9 @@
+{
+  "scope": "RTF04_NATIVE_RECORDER_CI_OFF_L2",
+  "prior_protocol_run": 46777786690,
+  "prior_source": "62badc32fbaf86cb47a51f6adc4c66d96060326d",
+  "owner_acceptance": "HOLD",
+  "paid_ai": false,
+  "control_contract": "existing PERF06 OFF scan/pose/startup/contact gates unchanged",
+  "goal_pass": false
+}
