@@ -79,9 +79,9 @@
     }
   ],
   "next": {
-    "task": "QW02_RENDER_TEARDOWN_STACKTRACE_AND_SENSOR_PRESERVING_FIX",
+    "task": "QW02_JOIN_RENDER_GDB_STACK",
     "status": "READY",
-    "scope": "PRESERVE_ALL_REQUIRED_PRODUCT_SENSORS; BOUNDED_NO_GOAL_DIAGNOSTIC",
+    "scope": "ALL_REQUIRED_SENSORS_NO_GOAL_GDB",
     "goal_pass": false,
     "product_acceptance": false
   },
