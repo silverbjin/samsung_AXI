@@ -28,10 +28,28 @@
         "status": "PASS"
       },
       "local_diagnostic": {
-        "source": "2aa72891a1105c5b78d576c6874ebb7680ccbc5b",
+        "status": "PASS_CDR_PARITY_RTF_CEILING",
+        "host": "DESKTOP-EDHHFAG",
         "job": "job_8cfde3157b61",
-        "status": "RUNNING",
-        "scope": "NO_ROBOT_CONCURRENT_ARCHIVED_DDS"
+        "source": "2aa72891a1105c5b78d576c6874ebb7680ccbc5b",
+        "scope": "NO_ROBOT_GAZEBO_CONCURRENT_ARCHIVED_DDS_NOT_PRODUCT",
+        "summary_sha256": "f65d97323826934e4bc02f0eee43c2cf2b5a2f705ff12131e8517913cbf3903b",
+        "medians": {
+          "python": {
+            "rtf": 0.9999999751553417,
+            "cpu_per_row_ns": 879857.6902025178
+          },
+          "native": {
+            "rtf": 1.0000010122598677,
+            "cpu_per_row_ns": 214833.05966064587
+          }
+        },
+        "rtf_delta_pp": 0.00010371045260360034,
+        "cpu_reduction_pct": 75.58320373250389,
+        "rows": 3654,
+        "active_topics": 12,
+        "subscriptions": 51,
+        "full_product_rtf_delta": null
       },
       "full_product": {
         "status": "WAITING_REQUIRED_OWNER_CONSENT",
@@ -47,7 +65,10 @@
         "digest": "sha256:e0234010c2dc02ba132a768ef8cf517b5a94f0be2822d188f8120c3704432c5e"
       },
       "local_diagnostic": {
-        "status": "QUEUED_AFTER_RTF04_LOCAL_EXPERIMENT"
+        "status": "RUNNING",
+        "job": "job_19a0a0c2cea1",
+        "source": "2ca832b92080f81652ca59662db64a92fd2f4177",
+        "scope": "NO_ROBOT_GAZEBO_ARCHIVED_SAFETY_WRITER_ABBA_NOT_PRODUCT"
       },
       "full_product": {
         "status": "NOT_MEASURED",
