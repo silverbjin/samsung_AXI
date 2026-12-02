@@ -16,7 +16,7 @@
     "verdict": "SHUTDOWN_RED"
   },
   "stage": "QW02_REMEDIATION",
-  "decision": "EVENT_UI_JOIN_PASS_ECM_FROZEN_CAMERA_INTEGRATION_NEXT",
+  "decision": "OWNER_RETAIN_640X480_DEFER_RESOLUTION_CHANGE",
   "policy": {
     "repeat_drift_max_pp": 3,
     "minimum_effect_pp": 3,
@@ -79,9 +79,8 @@
     }
   ],
   "next": {
-    "task": "QW02_R08_ACTIVATE_320X280_RETAIN_PRODUCT_SENSORS",
+    "task": "QW02_R08_640X480_TRIGGER_RUNTIME_QUALIFICATION",
     "status": "READY_IMPLEMENTATION",
-    "goal_pass": false,
     "product_acceptance": false
   },
   "orchestrator": {
@@ -563,7 +562,7 @@
       "R09": "PENDING",
       "R10": "PENDING"
     },
-    "camera_policy": "RETAIN_PRODUCT_SENSORS_320X280_CANDIDATE",
+    "camera_policy": "RETAIN_PRODUCT_SENSORS_640X480",
     "product_activation": false,
     "prior_qw07_result": {
       "job": "job_9cb03355c54f",
@@ -626,13 +625,13 @@
       "status": "HOLD_REMOTE_DISPATCH_BLOCKED_NO_JOB"
     },
     "camera_resolution": {
-      "width": 320,
-      "height": 280,
-      "packed_rgb_bytes": 268800,
+      "width": 640,
+      "height": 480,
+      "packed_rgb_bytes": 921600,
       "prior_width": 640,
       "prior_height": 480,
       "prior_bytes": 921600,
-      "policy": "PRODUCT_CANDIDATE_ONLY_RUNTIME_NOT_ACTIVE",
+      "policy": "OWNER_FIXED_640X480_320X280_DEFERRED",
       "historical_evidence_preserved": true
     },
     "ui_priority_ci": {
