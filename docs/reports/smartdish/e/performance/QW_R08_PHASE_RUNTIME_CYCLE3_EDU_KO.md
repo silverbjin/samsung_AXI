@@ -30,3 +30,8 @@
 ## Cycle 6 — 실제 Trigger 전체 미션 및 원본 QA 복구
 - 실제 retry `job_a8a79d2e9046`, run `20261202T135132Z-1177450`: Nav/STOP 3/3, 640×480 RGB 1장, load event 85.725s, frame 85.767s(sim), DDS observer 0 reported loss, 정상 cleanup. 기존 ECM RED 유지. archive SHA256 f1e735a5d18fb3739e02f7e473dbe7cd868af79274b2ee940299cb3c465c655f.
 - QA E_TAR_LIMIT 원인: raw.spool 556728737 bytes >400MB 기존 per-member limit. 총 확장 746422380 bytes <1GB. R08 전용 intake에서 exact raw.spool만 최대 800MB, 다른 파일 400MB 및 전체 1GB/3000개/경로·타입·전체 index 제약 유지. streaming SHA256 사용. 기존 성공 주행 재실행 대신 원본 archive 재검수. 최종 B QA 불변.
+
+### Cycle 6 independent JOIN and comparison resume
+- Reviewer `9e452fd4a843c82d76bd8ae3eecee62897f6cb50`: original TAR sidecar + 151 indexed file hashes PASS, raw STOP replay PASS, actual LOAD/UNLOAD + RGB identity + DDS coverage PASS; TO_TABLE 59.2162%, TO_RETURN 33.7972%, TO_HOME 58.4195%, ALL_ACTIVE 45.8904%. No final B QA, ECM RED retained.
+- Found session-specific absolute BT path in actual Nav2 YAML. Verify original YAML SHA and both BT SHA before normalizing only that path to BT content SHA; prevents false mismatch between runs without hiding config changes.
+- Resume route reuses original TRIGGERED B1 via fresh independent review; runtime pin stays 25ec874b54dd4428dcdc1ea6061be38146a01e3b. Reviewer changes allowlist and clean checkout enforced. Remaining A1/A2/B2 proceed only after each original archive JOIN; no repeat of successful B1.

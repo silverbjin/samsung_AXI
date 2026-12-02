@@ -41,6 +41,19 @@ def camera_trace(rows,receipt,capture,trigger,legs,nav,kind):
     return dict(frames=len(frames),nav_frames=counts,post_load_frame_stamp=c["sim_ns"],
                 observer_scope="DDS_RECEIVE_COVERAGE_NOT_NATIVE_PUBLICATION_COMPLETENESS",
                 native_gz_source_coverage=False)
+def normalized_params(static,e,pin,run):
+    """Normalize only the proven session-specific BT path; hash actual BT content."""
+    import yaml
+    path=static/"live_nav2.yaml";policy=e["nav_recovery_policy"]
+    need(sha(path)==e["params_sha256"],"PARAMS_SHA")
+    config=yaml.safe_load(path.read_text())
+    params=config["bt_navigator"]["ros__parameters"]
+    actual=params["default_nav_to_pose_bt_xml"]
+    expected=Path.home()/".local/state/smartdish-e-product"/pin/"runs"/run/"a04_live/session/static/nav_recovery.safe.xml"
+    need(actual==policy["generated_path"]==str(expected),"BT_PATH")
+    need(sha(static/"nav_recovery.safe.xml")==policy["generated_sha256"] and sha(static/"nav_recovery.original.xml")==policy["original_sha256"],"BT_SHA")
+    params["default_nav_to_pose_bt_xml"]="SHA256:"+policy["generated_sha256"]
+    return hashlib.sha256(json.dumps(config,sort_keys=True,allow_nan=False).encode()).hexdigest()
 def review(root,pin,run):
     from smartdish_e_product_qa_adapter import wait_review
     from smartdish_e_product_odom import audit,ns
@@ -117,7 +130,7 @@ def review(root,pin,run):
     def digest(x):return hashlib.sha256(x).hexdigest()
     matched=dict(host=(root/"host.txt").read_text().strip(),renderer=renderer[0],
          packages=sha(root/"owner_packages.tsv"),robot=digest(ET.tostring(final)),world=digest(ET.tostring(world)),
-         bridge=digest(json.dumps(bridge,sort_keys=True).encode()),params=e["params_sha256"],map=e["map_sha256"],
+         bridge=digest(json.dumps(bridge,sort_keys=True).encode()),params=normalized_params(p/"static",e,pin,run),map=e["map_sha256"],
          localization=e["localization_map_sha256"],observer=e["observer_plugin_sha256"],rviz_fps=e.get("qw02_rviz_fps"),
          perf_profile=e["perf_runtime_manifest"]["profile_contract"]["profile"])
     need(matched["rviz_fps"]==10 and matched["perf_profile"]=="ACCEPT","MATCHED_PROFILE")

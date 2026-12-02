@@ -79,10 +79,10 @@
     }
   ],
   "next": {
-    "task": "QW02_R08_JOIN_DISCOVERY_FIX_ACTUAL_MATCHED_ROUTE",
-    "status": "READ_ONLY_ARCHIVE_REVIEW_RETRY",
+    "task": "QW02_R08_RESUME_MATCHED_ROUTE_WITH_ORIGINAL_TRIGGER_ARM",
+    "status": "REVIEWER_CI_PENDING",
     "source_sha": "25ec874b54dd4428dcdc1ea6061be38146a01e3b",
-    "job": "job_a8a79d2e9046",
+    "first_run": "20261202T135132Z-1177450",
     "product_acceptance": false
   },
   "orchestrator": {
@@ -560,7 +560,7 @@
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_FIXTURE_ACTUAL_PASS_320_DEFERRED",
       "R07": "PENDING",
-      "R08": "ACTUAL_TRIGGER_FUNCTIONAL_SUCCESS_ECM_RED_INDEPENDENT_JOIN_PENDING",
+      "R08": "TRIGGER_ACTUAL_DIAGNOSTIC_JOIN_PASS_BASELINE_PENDING",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -1101,7 +1101,26 @@
           "exit": 0,
           "forced": false
         },
-        "scope": "LIVE_FUNCTIONAL_DIAGNOSTIC_NOT_ACCEPTANCE"
+        "scope": "LIVE_FUNCTIONAL_DIAGNOSTIC_NOT_ACCEPTANCE",
+        "independent_join": {
+          "reviewer_sha": "9e452fd4a843c82d76bd8ae3eecee62897f6cb50",
+          "internal_files": 151,
+          "archive_hash_verified": true,
+          "raw_stop": "RAW_STOP_DWELL_REPLAY_PASS",
+          "nav_frames": [
+            0,
+            0,
+            0
+          ],
+          "dds_frames": 1,
+          "rtf": {
+            "TO_TABLE": 0.5921622742368935,
+            "TO_RETURN": 0.3379720937584938,
+            "TO_HOME": 0.5841954214830956,
+            "ALL_ACTIVE": 0.4589040976586407
+          },
+          "scope": "INDEPENDENT_DIAGNOSTIC_NOT_FINAL_B_QA"
+        }
       }
     }
   },
@@ -1247,7 +1266,8 @@
     ],
     "actual_diagnostic_pass": [
       "R03_FRONT_REMOVAL_ALL_ACTIVE_42_26",
-      "R02_EVENT_UI_ALL_ACTIVE_46_51"
+      "R02_EVENT_UI_ALL_ACTIVE_46_51",
+      "R08_TRIGGER_640_DDS_ONE_FRAME_ALL_LEGS_ZERO_RTF_45_89_ECM_RED"
     ],
     "open": [
       "QW01_STRICT_DRIFT",

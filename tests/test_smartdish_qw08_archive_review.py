@@ -51,4 +51,18 @@ class Tests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"TAR_MEMBER"):intake_qw08(a,p/"side",p/"bad")
             make(b"0"*64+b"  ./session/architecture_shadow/raw/raw.spool\n")
             with self.assertRaisesRegex(ValueError,"INTERNAL_SHA"):intake_qw08(a,p/"side",p/"bad_hash")
+    def test_params_normalize_only_verified_bt(self):
+        import tempfile,hashlib,yaml
+        from smartdish_qw08_archive_review import normalized_params
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);pin="a"*40;run="20261202T000000Z-1"
+            original=p/"nav_recovery.original.xml";original.write_text("original")
+            bt=p/"nav_recovery.safe.xml";bt.write_text("safe")
+            sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+            dest=Path.home()/".local/state/smartdish-e-product"/pin/"runs"/run/"a04_live/session/static/nav_recovery.safe.xml"
+            f=p/"live_nav2.yaml";f.write_text(yaml.safe_dump({"bt_navigator":{"ros__parameters":{"default_nav_to_pose_bt_xml":str(dest),"other":1}}}))
+            e={"params_sha256":sha(f),"nav_recovery_policy":{"generated_path":str(dest),"generated_sha256":sha(bt),"original_sha256":sha(original)}}
+            self.assertEqual(len(normalized_params(p,e,pin,run)),64)
+            bt.write_text("tampered")
+            with self.assertRaisesRegex(ValueError,"BT_SHA"):normalized_params(p,e,pin,run)
 if __name__=="__main__":unittest.main()
