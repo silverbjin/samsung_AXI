@@ -15,7 +15,7 @@
     },
     "verdict": "SHUTDOWN_RED"
   },
-  "stage": "QW07",
+  "stage": "QW02_REMEDIATION",
   "decision": "CI_GREEN_LOCAL_ECM_TRUNCATED_SHUTDOWN_RED_RTF_NOT_MET",
   "policy": {
     "repeat_drift_max_pp": 3,
@@ -79,11 +79,8 @@
     }
   ],
   "next": {
-    "task": "QW07_JOIN_LOCAL_NATIVE_CONTACT_ACTUAL_OFF",
-    "status": "DISPATCHED",
-    "source": "ac4e9726aa7483c735bbbd45af4612b78b250a0f",
-    "job": "job_9cb03355c54f",
-    "scope": "DELEGATED_QW03_05_NATIVE_GUI_OFF_ACTUAL_PRODUCT_DIAGNOSTIC",
+    "task": "QW02_R01_R03_R06_REGISTER_SCREENING",
+    "status": "READY",
     "goal_pass": false,
     "product_acceptance": false
   },
@@ -97,12 +94,12 @@
   },
   "stages": {
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
-    "QW02": "HEADLESS_RETENTION_CANDIDATE_GUI_HOLD_DEFERRED",
+    "QW02": "REOPENED_UI_CAMERA_PERFORMANCE_GAPS",
     "QW03": "COMPONENT_CI_PASS_15_DDS_ARTIFACT_VERIFIED",
     "QW04": "COMPONENT_CI_PASS_15_DDS_ARTIFACT_VERIFIED",
     "QW05": "COMPONENT_CI_PASS_ARTIFACT_VERIFIED",
     "QW06": "OFFLINE_ARCHIVE_AND_COMPONENT_CI_PASS_NOT_LIVE",
-    "QW07": "CI_RED_NEW_OWNER_ACTUAL_RTF_DISPATCHED"
+    "QW07": "ACTUAL_DIAGNOSTIC_RTF_39_50_SHUTDOWN_RED"
   },
   "shutdown": "RED_GAZEBO_SEGFAULT_AND_TRUNCATED_LAST_TICK",
   "motion_authorization": "DELEGATED_DEV_OFF_ONLY_FINAL_OWNER_HOLD",
@@ -530,6 +527,61 @@
       "files": 6,
       "exit": 0,
       "status": "PASS"
+    }
+  },
+  "qw07_local": {
+    "job": "job_9cb03355c54f",
+    "source": "ac4e9726aa7483c735bbbd45af4612b78b250a0f",
+    "run": "20261202T080124Z-41912",
+    "exit": 1,
+    "duration_s": 614.3,
+    "first_error": "ECM_TICK_TRUNCATED_OR_OVERFLOW",
+    "archive_sidecar_sha256": "26b7b748e6673c01ccf26e82462a3e1a9f5c1f89acb9e65cf1408ba6913b74cf",
+    "nav_success": 3,
+    "stop_verified": 3,
+    "ui_completed": true,
+    "native_rtf": {
+      "ALL_ACTIVE": 0.3950076101562048,
+      "TO_TABLE": 0.49805812776719105,
+      "TO_RETURN": 0.2809776619685167,
+      "TO_HOME": 0.5408374235641753
+    },
+    "scope": "DIAGNOSTIC_RED_NOT_ACCEPTANCE"
+  },
+  "qw02_remediation": {
+    "plan": "docs/plans/SMARTDISH_QW02_REMEDIATION_KO.md",
+    "stages": {
+      "R01": "READY",
+      "R02": "PENDING",
+      "R03": "SDF_CANDIDATE_IMPLEMENTED",
+      "R04": "SUPERSEDED_FRONT_REMOVAL",
+      "R05": "READY",
+      "R06": "TRIGGER_SDF_CANDIDATE_IMPLEMENTED",
+      "R07": "PENDING",
+      "R08": "BLOCKED_STARTUP_AND_LOAD_CONTRACT_PENDING",
+      "R09": "PENDING",
+      "R10": "PENDING"
+    },
+    "camera_policy": "FRONT_REMOVED_TRAY_TABLE_ONLY",
+    "product_activation": false,
+    "prior_qw07_result": {
+      "job": "job_9cb03355c54f",
+      "source": "ac4e9726aa7483c735bbbd45af4612b78b250a0f",
+      "run": "20261202T080124Z-41912",
+      "exit": 1,
+      "duration_s": 614.3,
+      "first_error": "ECM_TICK_TRUNCATED_OR_OVERFLOW",
+      "archive_sidecar_sha256": "26b7b748e6673c01ccf26e82462a3e1a9f5c1f89acb9e65cf1408ba6913b74cf",
+      "nav_success": 3,
+      "stop_verified": 3,
+      "ui_completed": true,
+      "native_rtf": {
+        "ALL_ACTIVE": 0.3950076101562048,
+        "TO_TABLE": 0.49805812776719105,
+        "TO_RETURN": 0.2809776619685167,
+        "TO_HOME": 0.5408374235641753
+      },
+      "scope": "DIAGNOSTIC_RED_NOT_ACCEPTANCE"
     }
   }
 }
