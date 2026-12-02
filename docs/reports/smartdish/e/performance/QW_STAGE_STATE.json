@@ -79,10 +79,8 @@
     }
   ],
   "next": {
-    "task": "QW02_R_CAMERA_SCREEN_JOIN_THEN_UI",
-    "status": "DISPATCHED",
-    "source": "3e98624a52b1f6ba1daf633cb1ab76d30e917c59",
-    "job": "job_8b58698e9be7",
+    "task": "QW02_R01_R02_UI_SCREEN_DISPATCH",
+    "status": "READY",
     "goal_pass": false,
     "product_acceptance": false
   },
@@ -555,12 +553,12 @@
     "stages": {
       "R01": "HARNESS_IMPLEMENTED",
       "R02": "PERSISTENT_EXECUTOR_FIXTURE_IMPLEMENTED",
-      "R03": "PRODUCT_GENERATED_SDF_FRONT_REMOVAL_IMPLEMENTED_LIVE_QA_PENDING",
+      "R03": "IMPLEMENTED_HEADLESS_CEILING_GUI_PENDING",
       "R04": "SUPERSEDED_FRONT_REMOVAL",
-      "R05": "READY",
-      "R06": "TRIGGER_SDF_CANDIDATE_IMPLEMENTED",
+      "R05": "HEADLESS_CEILING_GUI_PENDING",
+      "R06": "ACTUAL_HARMONIC_TRIGGER_PASS_2_OF_2_PHASE_QA_PENDING",
       "R07": "PENDING",
-      "R08": "BLOCKED_STARTUP_AND_LOAD_CONTRACT_PENDING",
+      "R08": "TRIGGER_SUPPORTED_STARTUP_LOAD_QA_CONTRACT_PENDING",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -596,9 +594,26 @@
         "PRODUCT_CANDIDATE",
         "BASELINE_B"
       ],
-      "status": "DISPATCHED",
+      "status": "COMPLETE_METRIC_CEILING_TRIGGER_PASS_SHUTDOWN_RED",
       "job": "job_8b58698e9be7",
-      "source": "3e98624a52b1f6ba1daf633cb1ab76d30e917c59"
+      "source": "3e98624a52b1f6ba1daf633cb1ab76d30e917c59",
+      "receipt": {
+        "sha256": "6170d07b0032017ae3a73b36eb88fb44cd69227d456315256f9c7c2b2f7ee6c5",
+        "verified_files": 23,
+        "rtf": [
+          0.9993373523851833,
+          1.0000000063141943,
+          0.9992920933951511,
+          0.9999999951979781,
+          1.0000087375700282,
+          0.9999999878777677,
+          0.9998872353572319
+        ],
+        "baseline_drift_pp": 0.05498829720486098,
+        "trigger_pass": 2,
+        "shutdown_red": 7,
+        "scope": "HEADLESS_CEILING_DIAGNOSTIC"
+      }
     },
     "ui_screen": {
       "scope": "REAL_TK_RECOVERY_VIEW_IDLE_NO_GOAL_READ_ONLY",
