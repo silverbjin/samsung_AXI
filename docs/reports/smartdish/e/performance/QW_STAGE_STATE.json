@@ -15,8 +15,8 @@
     },
     "verdict": "SHUTDOWN_RED"
   },
-  "stage": "QW01",
-  "decision": "DIRECTIONAL_RVIZ_EFFECT_REPLICATED_PRECISE_ATTRIBUTION_HOLD",
+  "stage": "QW02",
+  "decision": "DISPLAY_EFFECT_DIRECTION_REPLICATED_EXPLORATORY_PRODUCT_CANDIDATE",
   "policy": {
     "repeat_drift_max_pp": 3,
     "minimum_effect_pp": 3,
@@ -59,31 +59,59 @@
       "observed_delta_pp": 33.299457778616485,
       "drift_pp": 3.359705703076343,
       "status": "HOLD"
+    },
+    {
+      "order": "ABBA_30_10_FPS",
+      "source": "fe0f02d7cb0c3b8fc94a0871343a3d1bb01beb61",
+      "job": "job_000388539e53",
+      "result_sha256": "f90b0b8d49241857e7058b4227bff75a9908e1bef2930d81127c6479e75fc402",
+      "fps30": [
+        0.6119159644105261,
+        0.6607507291062665
+      ],
+      "fps10": [
+        0.7241999315973527,
+        0.7524482531416531
+      ],
+      "observed_delta_pp": 10.19907456111066,
+      "drift_pp": 4.883476469574044,
+      "status": "HOLD"
     }
   ],
   "next": {
-    "task": "QW01_RVIZ_30_VS_10_FPS",
-    "source": "fe0f02d7cb0c3b8fc94a0871343a3d1bb01beb61",
-    "job": "job_000388539e53",
+    "task": "QW02_JOIN_CI_AND_LOCAL_ACTUAL_OFF",
+    "source": "9962ca105c3ddb2310d91b2ffc688b0aee8e9869",
+    "job": "job_68fb5f84d596",
+    "run": "20261202T055219Z-34639",
     "status": "DISPATCHED",
+    "local_l0": "9/9_PASS_SYNTAX_PASS",
+    "ci": {
+      "source": "ec5a9f01f147697b1865c13ef419bb0da7461f13",
+      "branch": "feat/smartdish-rtf-qw02-qualification",
+      "run": 46820469263,
+      "source_difference": "WORKFLOW_ONLY",
+      "protocol": "PASS",
+      "actual_off": "IN_PROGRESS",
+      "scope": "DEFAULT_30FPS_CI_REGRESSION_NOT_OWNER_10FPS"
+    },
     "full_product_rtf_delta": null
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
     "existing_route": "RTF07_FIXED_SOURCE_TERMINAL",
-    "qw_automatic_route": "NOT_REGISTERED",
+    "qw_automatic_route": "EXISTING_PRODUCT_CI_TERMINAL_ROUTE_REGISTERED_QW02_NO_AUTONOMOUS_REMOTE_BRIDGE",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
-    "next_ci": "REGISTER_PROVEN_QW02_CANDIDATE_AFTER_DIAGNOSTIC"
+    "next_ci": "QW02_JOIN_SENTINELX_ACTUAL_OFF_RECEIPT_OR_ANALYZE_CI_RED"
   },
   "stages": {
-    "QW01": "ACTIVE_DIAGNOSTIC",
-    "QW02": "PENDING_CANDIDATE",
+    "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
+    "QW02": "PRODUCT_CANDIDATE_QUALIFYING",
     "QW03": "PENDING",
     "QW04": "PENDING",
     "QW05": "PENDING",
     "QW06": "PENDING",
     "QW07": "PENDING"
   },
-  "shutdown": "RED_GAZEBO_SEGFAULT",
-  "motion_authorization": "NONE_DIAGNOSTIC"
+  "shutdown": "PRIOR_DIAGNOSTIC_RED_CURRENT_MISSION_PENDING",
+  "motion_authorization": "DELEGATED_DEV_OFF_ONLY_FINAL_OWNER_HOLD"
 }
