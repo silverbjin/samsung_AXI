@@ -13,3 +13,8 @@
 - 기존 intake 원본 TAR/sidecar/full index 검증, raw stop, 실제 LOAD/UNLOAD 서비스 로그와 journal, capture 이전/이후 순서, 독립 DDS 관측, RTF native/steady 시계 재검산을 결합. native Gazebo 전체 발행 완전성 및 최종 B QA는 여전히 미완료.
 - 동일 PIN/센서/설정/렌더러/패키지/지도/observer 바이너리 비교. BAAB 순서, 각 arm 독립 리뷰 후 다음 arm, 안전 실패 또는 불일치 시 중지. 2회는 비교 진단만, 4회 drift≤3%p 및 ALL_ACTIVE 효과≥3%p 평가. 기존 RTF80 및 최종 인수 기준 완화 없음.
 - 실제 WSL2 실행 전 CI 및 SentinelX admission 필요. 기존 ECM RED는 원본 보존, 해당 RED에서만 metric 진단 허용. 새 제어 권한 없음.
+
+### Cycle 4 CI 및 실제 WSL2 dispatch
+- PIN `3461c0101cd02f262f8d5e0748c6eff09a51e049`, CI [46894670104](https://github.com/silverbjin/samsung_AXI/actions/runs/46894670104): 21/21 tests, 3/3 jobs, 3/3 ZIP SHA256/CRC/content 독립 JOIN. WSL2 6 source compile, 10 R08 tests PASS. 원격 PowerShell CRLF/인용부호 오류는 Python 직접 argv 전달로 해결. 기존 제품 프로세스 없음 확인.
+- SentinelX job `job_64b83790847e` 접수, 첫 TRIGGERED run `20261202T134650Z-1159550`. 실제 원격 state.json RUNNING, Owner 원본 증거 디렉터리 생성 확인. 아직 실제 startup_phase 및 주행/trigger/RTF 증거 없음. 새 job 중복 실행 금지. 원본 결과 JOIN 전 성공 판정 금지.
+- BAAB route는 각 arm 원본 archive 검수 이후 다음 arm 진입. 안전/증거/환경 불일치 시 HOLD; 기존 ECM 종료 RED는 명시적 진단 범위에 한함. 독립 최종 B QA 및 Owner 인수 HOLD.

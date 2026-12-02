@@ -79,8 +79,10 @@
     }
   ],
   "next": {
-    "task": "QW02_R08_640X480_TRIGGER_RUNTIME_QUALIFICATION",
-    "status": "R08_ARCHIVE_REVIEW_AND_MATCHED_ROUTE_CI_PENDING",
+    "task": "QW02_R08_JOIN_ACTUAL_MATCHED_ROUTE",
+    "status": "SENTINELX_JOB_RUNNING",
+    "source_sha": "3461c0101cd02f262f8d5e0748c6eff09a51e049",
+    "job": "job_64b83790847e",
     "product_acceptance": false
   },
   "orchestrator": {
@@ -89,7 +91,7 @@
     "qw_automatic_route": "LOCAL_BOUNDED_ROUTE_ACTUAL_PASS_3_ARMS_2_TRANSITIONS; CHATGPT_SCHEDULED_RECONCILIATION_CREATED_NOT_YET_END_TO_END_VERIFIED; INSTANT_SENTINELX_WEBHOOK_UNAVAILABLE",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
     "next_ci": "QW03_06_COMPONENT_CHAIN_COMPLETE",
-    "performance_route": "OWNER_GUI_ACTUAL_OFF_NEW_AUTHORIZED_PROFILE_RUNNING; JOIN_EXACT_RECEIPT_AND_MEASURE"
+    "performance_route": "QW08_MATCHED_ROUTE_DISPATCHED_DIRECT_SENTINELX_JOB; JOIN_EXACT_TERMINAL_STATE_BEFORE_NEW_DISPATCH"
   },
   "stages": {
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
@@ -558,7 +560,7 @@
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_FIXTURE_ACTUAL_PASS_320_DEFERRED",
       "R07": "PENDING",
-      "R08": "PHASE_RUNTIME_COMPONENT_JOIN_PASS_ARCHIVE_REVIEW_CI_PENDING",
+      "R08": "ACTUAL_MATCHED_ROUTE_DISPATCHED_AWAIT_TERMINAL_JOIN",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -947,6 +949,64 @@
         "ai_model_free": 46893694639,
         "product_acceptance": false
       }
+    },
+    "r08_matched_route": {
+      "source_sha": "3461c0101cd02f262f8d5e0748c6eff09a51e049",
+      "scope": "OWNER_GUI_OFF_DIAGNOSTIC_BAAB",
+      "ci": {
+        "run": 46894670104,
+        "jobs": {
+          "contract": 143507725024,
+          "dds_tk": 143507852518,
+          "terminal": 143508292120
+        },
+        "tests": 21,
+        "modules": 4,
+        "join": "PASS_SHA256_CRC_CONTENT",
+        "artifacts": [
+          {
+            "id": 15611796418,
+            "sha256": "0c7d9d695983031db4339fef01c5db966f3ea72db7f42cd9eafd4e588120d0b0",
+            "files": 5
+          },
+          {
+            "id": 15610062493,
+            "sha256": "69c13d5a79deb419ab33e2f41def0ae8d69b92842acb8fa1a995d0cbced518bd",
+            "files": 1
+          },
+          {
+            "id": 15609773091,
+            "sha256": "7e59f1318219b2d55a6caf04516cc39c7c126cedf5089910b040898fae2d2b74",
+            "files": 1
+          }
+        ]
+      },
+      "local_preflight": {
+        "host": "DESKTOP-EDHHFAG",
+        "source_compile": 6,
+        "tests": 10,
+        "status": "PASS",
+        "idle_screen": "NO_MATCH",
+        "transport_red": [
+          "CRLF_PIPEFAIL",
+          "POWERSHELL_BASH_QUOTING"
+        ],
+        "recovered": "DIRECT_PYTHON_SUBPROCESS_ARGV_NO_SHELL"
+      },
+      "job": "job_64b83790847e",
+      "route": "scripts/smartdish_qw08_matched_route.py",
+      "state_path": "/home/jinho/.local/state/smartdish-rtf-stage-evidence/qw08-contrast-20261202T134650Z/state.json",
+      "first_attempt": {
+        "mode": "TRIGGERED",
+        "run_id": "20261202T134650Z-1159550",
+        "owner_root_exists": true,
+        "startup_phase": null
+      },
+      "status": "DISPATCHED_OWNER_ROOT_CREATED_NO_MOTION_EVIDENCE_YET",
+      "attempts": 1,
+      "completed_arms": 0,
+      "product_acceptance": false,
+      "goal_pass": false
     }
   },
   "branch_management": {
@@ -1085,7 +1145,8 @@
       "R08_320_PURE_CONTRACT",
       "R08_640_CAMERA_CONTRACT_AND_SDF_ONLY",
       "R08_640_SENSOR_RETAINED_BASELINE_POLICY",
-      "R08_PHASE_AWARE_RUNTIME_WIRING_COMPONENT"
+      "R08_PHASE_AWARE_RUNTIME_WIRING_COMPONENT",
+      "R08_MATCHED_ARCHIVE_REVIEW_COMPONENT"
     ],
     "actual_diagnostic_pass": [
       "R03_FRONT_REMOVAL_ALL_ACTIVE_42_26",
