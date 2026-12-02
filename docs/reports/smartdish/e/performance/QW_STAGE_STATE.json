@@ -80,14 +80,13 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "P3_ADMISSION_COMPONENT_CI_PENDING",
-    "claim": {
-      "id": "P3_ADMISSION_5d1a7c1",
-      "parent_head": "5d1a7c160732f4a4377d3a0f5ec1c3c97681ade5",
-      "scope": "OFFLINE_READ_ONLY_NO_MOTION"
-    },
+    "status": "READY_PINNED_DIAGNOSTIC_RUNTIME_IMPLEMENTATION",
+    "prior_claim": "P3_ADMISSION_5d1a7c1",
+    "admission_pin": "15d2d2a70c53768006b23792c5257ca972515852",
+    "ci_run": 46995659131,
+    "scope": "P3_ONLY_PRESERVE_EXISTING_MOTION_AUTHORITY",
     "product_acceptance": false,
-    "next_after_ci": "JOIN_COMPONENT_CI_THEN_IMPLEMENT_PINNED_DIAGNOSTIC_RUNTIME"
+    "next_action": "Implement separate matched-route diagnostic runtime with existing safety and consent, then native regression and actual no-goal preflight; no motion until explicit live admission and owner lock."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1693,13 +1692,59 @@
       },
       "product_acceptance": false,
       "admission_preflight": {
-        "status": "LOCAL_UNIT_PASS_CI_PENDING",
+        "status": "PASS_COMPONENT_CI_AND_ACTUAL_ORIGINAL_PREFLIGHT_NO_MOTION",
         "scope": "READ_ONLY_NO_MOTION",
         "tests_pass": 8,
         "owner_acceptance": "HOLD",
         "product_acceptance": false,
         "gate_parent": "5d1a7c160732f4a4377d3a0f5ec1c3c97681ade5",
-        "report": "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_ADMISSION_EDU_KO.md"
+        "report": "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_ADMISSION_EDU_KO.md",
+        "source_sha": "15d2d2a70c53768006b23792c5257ca972515852",
+        "ci": {
+          "run_id": 46995659131,
+          "conclusion": "success",
+          "jobs": {
+            "contract": 143874214683,
+            "dds_tk": 143874342143,
+            "terminal": 143874848760
+          },
+          "modules": 17,
+          "p3_tests": 15,
+          "artifacts": [
+            {
+              "id": 15667033725,
+              "sha256": "8dd502480b49cd688949e13c9b28ef1215df3ff518db4c08fe6751975417f6e3",
+              "members": 1
+            },
+            {
+              "id": 15665789591,
+              "sha256": "0a3899a4aea46b536bbee0b4d9b681b66262097c416c77251fa1667ef239c7a5",
+              "members": 1
+            },
+            {
+              "id": 15665084752,
+              "sha256": "9e5b08fcbabb96b861c193666c23c0497a6bd43ca76e7fb4f3fb7e24e9d1e39d",
+              "members": 18
+            }
+          ],
+          "zip_sha_crc_and_payload_review": "PASS",
+          "scope": "REGRESSION_NOT_PRODUCT_ACCEPTANCE"
+        },
+        "actual_preflight": {
+          "host": "DESKTOP-EDHHFAG",
+          "script_receipt": "script_job_dad302efab4246f891e257e144928af9",
+          "execution": "WINDOWS_SENTINELX_PYTHON_READ_ONLY_WSL_ORIGINAL_UNC",
+          "verdict": "PRECONDITIONS_VERIFIED_NO_MOTION",
+          "p2_source": "254960ecdc68a4dd5184025c78f657247e562bba",
+          "p2_job": "job_2ae0a5e35998",
+          "p2_state_sha256": "e7bfa394bdd5de650f42bb05fd88e197a8b1d18324f8b6124345007f5d4d7366",
+          "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
+          "ledger_sha256": "d5b85ad2f50e98bcd5af13399f053c3324d409987c973aae9e7573b774b0e542",
+          "source_sha256": "e5960477bc5932f4407014a6b70367ea64f346ac2a62e076392f96b1692fa8cf",
+          "motion_authorized": false,
+          "goal_pass": false,
+          "product_acceptance": false
+        }
       }
     }
   }
