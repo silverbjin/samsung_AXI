@@ -5,7 +5,7 @@ FRONT="camera"
 TRAY="smartdish_tray_rgb"
 TRIGGER="/smartdish/tray/trigger"
 PRODUCT_WIDTH,PRODUCT_HEIGHT=320,280
-MODES=("BASELINE","FRONT_OFF","TRAY_OFF","TRAY_2HZ","TRAY_TRIGGERED","PRODUCT_CANDIDATE")
+MODES=("BASELINE","FRONT_OFF","TRAY_OFF","TRAY_2HZ","TRAY_TRIGGERED","PRODUCT_CANDIDATE","TRAY_320_RETAIN_SENSORS")
 def need(ok,code):
     if not ok:raise ValueError(code)
 def sensors(root):
@@ -33,6 +33,9 @@ def prepare(root,mode):
         if mode=="PRODUCT_CANDIDATE":
             cam.find("image/width").text=str(PRODUCT_WIDTH)
             cam.find("image/height").text=str(PRODUCT_HEIGHT)
+    if mode=="TRAY_320_RETAIN_SENSORS":
+        tray.find("camera/image/width").text=str(PRODUCT_WIDTH)
+        tray.find("camera/image/height").text=str(PRODUCT_HEIGHT)
     return root
 def write(source,dest,mode):
     need(not dest.exists(),"QW02_OUTPUT_EXISTS")
