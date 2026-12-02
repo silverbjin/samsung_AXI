@@ -22,3 +22,7 @@
 ## Cycle 5 — 첫 실제 실행 RED 및 원인 수정
 - 실제 run `20261202T134650Z-1159550`, SentinelX terminal exit2 / Owner exit1. 실제 ros_gz_bridge의 Bool→Boolean bridge 생성 확인, 그러나 동기 `gz topic -i` 2초 timeout으로 READY 실패. 주행 goal 0, trigger 0, image 0. 원본 archive SHA256 `68452bc7d7a9ae5b32afdfb948456aa4d7671420e0c0e6017db382be7d2ddbb2`, observer 18 rows/no loss, joined, cleanup exit0/forced false. 기존 reviewer는 capture 미존재를 먼저 보고했으므로 첫 실제 오류를 우선 보고하도록 변경.
 - 해결: A executor에서 blocking GZ discovery 제거. 기존 startup budget 유지, 비차단 read-only child 최대 3회, attempt 8s 및 bounded cleanup, 실제 GZ subscriber Boolean 확인. 단순 timeout 완화가 아니라 STOP/센서 callback 실행을 방해하지 않는 구조로 변경. Trigger 미발행, 안전 조건 불변. CI/실제 재검수 전 PASS 아님.
+
+### Cycle 5 재검수 dispatch
+- 수정 PIN `25ec874b54dd4428dcdc1ea6061be38146a01e3b`, CI [46895733875](https://github.com/silverbjin/samsung_AXI/actions/runs/46895733875): 23/23 tests, 3/3 jobs, 3/3 ZIP SHA256/CRC/content 독립 JOIN. WSL2 신규 runtime 6/6 tests, changed source compile 2 PASS.
+- 첫 RED job terminal 및 실제 원본 보존 후 SentinelX retry `job_a8a79d2e9046` 접수, 첫 TRIGGERED run `20261202T135132Z-1177450`, 실제 원격 state RUNNING 및 Owner evidence root 생성. 아직 전체 runtime/RTF/독립 B QA 미완료. 중복 dispatch 금지.
