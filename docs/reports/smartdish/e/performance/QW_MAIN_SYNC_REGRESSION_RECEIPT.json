@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "source_sha": "152ba42dc50806694007bfffac5f1901538d5a1e",
+  "run_id": 46876277034,
+  "prior_red_run": 46875957961,
+  "jobs": {
+    "contract": 143443175920,
+    "dds_tk": 143443305929,
+    "terminal": 143443650396
+  },
+  "test_modules": 16,
+  "tests_passed": 92,
+  "dds_tk": {
+    "received": 4,
+    "rendered": 3,
+    "duplicate_skips": 1,
+    "file_wakeups": 1
+  },
+  "artifacts": [
+    {
+      "id": 15600506523,
+      "sha256": "3813560e90e565eb33e17f1df4e2270e28d01febf7bd9a55ef75344ff1f0cca1",
+      "files": 17
+    },
+    {
+      "id": 15600283977,
+      "sha256": "b05e6b45487f16b31dab47ecb10eddd997a0347e01d8a43f8cd02e51e311a934",
+      "files": 1
+    },
+    {
+      "id": 15598629466,
+      "sha256": "b8c3b950f21f7d51c9fabab604255bbd205d01f7eca80abf9b6308d4acea2260",
+      "files": 1
+    }
+  ],
+  "artifact_sha256_and_crc_verified": true,
+  "scope": "INFRA_COMPONENT_AND_REAL_DDS_TK_REGRESSION_NOT_PRODUCT_ACCEPTANCE",
+  "goal_pass": false,
+  "product_acceptance": false
+}

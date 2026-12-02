@@ -1,0 +1,787 @@
+name: SmartDish trusted product qualification and RTF04 resume
+run-name: SmartDish product ${{ inputs.phase || 'qualify' }} ${{ inputs.candidate || '2b370157d5587ede206165b9c3241801b39adaa5' }}
+on:
+  push:
+    branches: [main, infra/smartdish-product-ci-mvp-freeze, infra/smartdish-product-ci-safe-directory]
+    paths: ['.github/workflows/smartdish-product-qualification.yml','.github/smartdish/rtf04_resume/**']
+  workflow_dispatch:
+    inputs:
+      phase:
+        type: choice
+        options: [qualify, verify]
+        default: qualify
+      candidate:
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: smartdish-trusted-product-qualification-${{ github.ref }}-${{ inputs.phase || 'qualify' }}
+  cancel-in-progress: false
+jobs:
+  admit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      phase: ${{ steps.gate.outputs.phase }}
+      candidate: ${{ steps.gate.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PHASE: ${{ inputs.phase || 'qualify' }}
+          CANDIDATE: ${{ inputs.candidate || '2b370157d5587ede206165b9c3241801b39adaa5' }}
+        run: |
+          set -euo pipefail
+          python .github/smartdish/rtf04_resume/gate.py
+  candidate_l0:
+    needs: admit
+    if: startsWith(github.ref, 'refs/heads/infra/smartdish-product-ci-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          path: product
+          persist-credentials: false
+      - name: Validate static successor template with product dependencies
+        run: |
+          set -euo pipefail
+          python -m compileall -q trusted/.github/smartdish/rtf04_resume
+          cp trusted/.github/smartdish/rtf04_resume/native_lifecycle.py product/scripts/smartdish_e_rtf80_native_lifecycle.py
+          cp trusted/.github/smartdish/rtf04_resume/test_native_lifecycle.py product/tests/test_smartdish_e_rtf80_native_lifecycle.py
+          cd product
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_native_lifecycle.py' -v
+  mvp_l0-static:
+    if: needs.admit.outputs.phase == 'qualify' && github.ref == 'refs/heads/main'
+    needs: admit
+    name: L0 / syntax and isolated contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Confirm exact product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+      - name: Install static test prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-pytest python3-yaml libxml2-utils
+      - name: Validate tracked source
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python3 -m compileall -q scripts src tests
+          bash -n scripts/*.sh
+          xmllint --noout src/restaurant_world/worlds/restaurant.sdf
+          python3 -m pytest -q tests/test_static_contract.py tests/test_ros_setup_nounset.py tests/test_owner_wsl2_once.py tests/test_evidence_bundle.py tests/test_perf_profile.py tests/test_samsungaxi_hw_probe.py tests/test_s2_map_contract.py tests/test_s2_map02_contract.py tests/test_s2_map02_gt_pose.py
+          echo 'RESTAURANT_CI_L0_STATIC_PASS'
+
+  mvp_l1-l2-simulation:
+    if: needs.admit.outputs.phase == 'qualify' && github.ref == 'refs/heads/main'
+    name: L1 build + L2 real Gazebo no-goal smoke
+    needs: [admit, mvp_l0-static]
+    runs-on: ubuntu-24.04
+    # Preinstalled ROS 2 Jazzy: avoid unstable bare-metal setup-ros apt mirrors.
+    container:
+      image: ros:jazzy-ros-base-noble
+    timeout-minutes: 40
+    env:
+      ROS_DISTRO: jazzy
+      ROS_DOMAIN_ID: '68'
+      GZ_PARTITION: restaurant_ci_${{ github.run_id }}_${{ github.run_attempt }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+    steps:
+      - name: Ensure Git checkout supports immutable source proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v git >/dev/null; then apt-get update -qq && apt-get install -y --no-install-recommends git; fi
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Confirm exact product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+      - name: Install official ROS 2 / Gazebo Harmonic runtime
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          bash scripts/smartdish_e_ci_apt.sh \
+            git python3-colcon-common-extensions python3-yaml xvfb xauth mesa-utils \
+            ros-jazzy-ros-base ros-jazzy-ros-gz ros-jazzy-ros-gz-image \
+            ros-jazzy-nav2-bringup ros-jazzy-navigation2 ros-jazzy-slam-toolbox \
+            ros-jazzy-robot-state-publisher ros-jazzy-tf2-ros
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          ros2 pkg prefix ros_gz_sim
+          ros2 pkg prefix nav2_bringup
+          gz sim --version
+      - name: Checkout pinned official ROBOTIS Waffle Pi source (read-only)
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p src/upstream
+          git clone --quiet --depth 1 --branch jazzy \
+            https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git \
+            src/upstream/turtlebot3_simulations
+          PIN='45633014a14e8f438495b532a723e4ad45cbbd31'
+          if [[ $(git -C src/upstream/turtlebot3_simulations rev-parse HEAD) != "$PIN" ]]; then
+            git -C src/upstream/turtlebot3_simulations fetch --quiet --depth 1 origin "$PIN"
+            git -C src/upstream/turtlebot3_simulations checkout --quiet --detach "$PIN"
+          fi
+          test "$(git -C src/upstream/turtlebot3_simulations rev-parse HEAD)" = "$PIN"
+          echo "RESTAURANT_CI_ROBOTIS_PIN=$PIN"
+      - name: L1 / compile and ROS package discovery
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          colcon build --event-handlers console_direct+ \
+            --packages-up-to restaurant_world restaurant_bringup restaurant_delivery
+          set +u
+          source install/setup.bash
+          set -u
+          for pkg in turtlebot3_gazebo restaurant_world restaurant_bringup restaurant_delivery; do
+            ros2 pkg prefix "$pkg"
+          done
+          ROBOTIS_SDF="$(ros2 pkg prefix turtlebot3_gazebo)/share/turtlebot3_gazebo/models/turtlebot3_waffle_pi/model.sdf"
+          python3 scripts/prepare_waffle_rgbd.py --source "$ROBOTIS_SDF" --out generated/waffle_pi_rgbd.sdf
+          NAV2_PARAMS="$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml"
+          python3 scripts/prepare_nav2_params.py --source "$NAV2_PARAMS" --out generated/nav2_params.yaml
+          python3 scripts/ci_check_generated.py
+          echo 'RESTAURANT_CI_L1_BUILD_PASS'
+      - name: L2 / headless Gazebo actual ROS sensor messages (NO GOAL)
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          set +u
+          source install/setup.bash
+          set -u
+          mkdir -p logs
+          xvfb-run -a -s '-screen 0 1280x720x24' \
+            timeout --signal=INT --kill-after=10s 240s \
+            python3 scripts/ci_gazebo_smoke.py \
+              --robot-sdf "$PWD/generated/waffle_pi_rgbd.sdf" \
+              --log "$PWD/logs/ci-gazebo.log" \
+              --wait-seconds 180
+      - name: S2 / actual Gazebo SLAM Toolbox map save + reload (NO NAV GOAL)
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          set +u
+          source install/setup.bash
+          set -u
+          mkdir -p logs generated/s2_maps
+          xvfb-run -a -s '-screen 0 1280x720x24' \
+            timeout --signal=INT --kill-after=12s 300s \
+            python3 scripts/ci_s2_map_smoke.py \
+              --robot-sdf "$PWD/generated/waffle_pi_rgbd.sdf" \
+              --map-prefix "$PWD/generated/s2_maps/restaurant_map" \
+              --log "$PWD/logs/ci-s2-gazebo.log"
+      - name: S2-MAP-02 / real restaurant lidar survey and map quality
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          set +u
+          source install/setup.bash
+          set -u
+          mkdir -p logs generated/s2_full
+          xvfb-run -a -s '-screen 0 1280x720x24' \
+            timeout --signal=INT --kill-after=15s 990s \
+            python3 scripts/ci_s2_map02.py \
+              --robot-sdf "$PWD/generated/waffle_pi_rgbd.sdf" \
+              --map-prefix "$PWD/generated/s2_full/restaurant_map" \
+              --log "$PWD/logs/ci-s2-map02.log"
+          cp logs/ci-s2-map02-summary.txt generated/s2_full/ci-s2-map02-summary.txt
+      - name: Upload S2-MAP-02 real map and quality evidence
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: restaurant-s2-map02-full-${{ github.run_id }}
+          path: generated/s2_full/
+          if-no-files-found: error
+          retention-days: 5
+
+      - name: Upload S2 actual map and compact evidence (success only)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: restaurant-s2-real-map-${{ github.run_id }}
+          path: |
+            generated/s2_maps/restaurant_map.yaml
+            generated/s2_maps/restaurant_map.pgm
+            logs/ci-s2-summary.txt
+            logs/ci-s2-map02-summary.txt
+          if-no-files-found: error
+          retention-days: 5
+
+      - name: Upload compact failure evidence only
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: restaurant-ci-first-failure-${{ github.run_id }}
+          path: |
+            logs/ci-gazebo-summary.txt
+            logs/ci-s2-summary.txt
+          if-no-files-found: ignore
+          retention-days: 5
+
+  a_l0-contract:
+    if: needs.admit.outputs.phase == 'qualify' && github.ref == 'refs/heads/main'
+    needs: admit
+    name: L0 / JSON contract and fail-closed map poses
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Confirm exact product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+      - name: Install isolated Python prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-yaml python3-pytest
+      - name: Test A contract, package shape and original map custody
+        run: |
+          set -Eeuo pipefail
+          python3 -m compileall -q src/smartdish_robot scripts/smartdish_a_wsl2_l3.py tests/test_smartdish_a_contract.py tests/test_smartdish_a_package.py tests/test_smartdish_a_wsl2_l3.py
+          bash -n scripts/smartdish_a_wsl2_one_shot.sh
+          bash -n scripts/smartdish_a_wsl2_bootstrap.sh
+          bash scripts/smartdish_a_wsl2_one_shot.sh --help
+          bash scripts/smartdish_a_wsl2_bootstrap.sh --help
+          python3 -m pytest -q tests/test_smartdish_a_contract.py tests/test_smartdish_a_package.py tests/test_smartdish_a_tty.py tests/test_smartdish_a_wsl2_l3.py tests/test_smartdish_a_bootstrap.py
+          echo SMARTDISH_A_L0_CONTRACT_PASS
+
+  a_l1-ros:
+    if: needs.admit.outputs.phase == 'qualify' && github.ref == 'refs/heads/main'
+    name: L1 / ROS Jazzy ament build and node discovery (NO GOAL)
+    needs: [admit, a_l0-contract]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container:
+      image: ros:jazzy-ros-base-noble
+    steps:
+      - name: Ensure Git checkout supports immutable source proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v git >/dev/null; then apt-get update -qq && apt-get install -y --no-install-recommends git; fi
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Confirm exact product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+      - name: Official packages for existing Nav2 commander
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          bash scripts/smartdish_e_ci_apt.sh \
+            python3-colcon-common-extensions python3-yaml \
+            ros-jazzy-navigation2 ros-jazzy-nav2-bringup \
+            ros-jazzy-nav-msgs ros-jazzy-sensor-msgs ros-jazzy-geometry-msgs
+      - name: Build A-only overlay, validate console entry (NO GOAL)
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          colcon build --event-handlers console_direct+ --packages-select smartdish_robot
+          set +u
+          source install/setup.bash
+          set -u
+          ros2 pkg prefix smartdish_robot
+          ros2 pkg executables smartdish_robot | grep 'smartdish_robot navigation_adapter'
+          python3 - <<'PY'
+          from smartdish_robot.contract import parse_goal
+          from smartdish_robot.navigation_adapter import NavigationAdapter, JSON_QOS
+          assert parse_goal('{"request_id":"A1","leg":"TO_TABLE","destination_id":"T03"}').leg == 'TO_TABLE'
+          print("SMARTDISH_A_L1_BUILD_NO_GOAL_PASS")
+          PY
+
+  d_l0-contract:
+    if: needs.admit.outputs.phase == 'qualify' && github.ref == 'refs/heads/main'
+    needs: admit
+    name: D L0 / Python FSM + UI pixel contract (MOCK_ONLY)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Confirm exact product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+      - name: Dependencies and tests
+        run: |
+          set -Eeuo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-pytest python3-yaml
+          python3 -m compileall -q src/smartdish_service tests/test_smartdish_d_service.py tests/test_smartdish_d_ui.py
+          bash -n scripts/smartdish_d_wsl2_one_shot.sh
+          python3 -m pytest -q tests/test_smartdish_d_service.py tests/test_smartdish_d_ui.py tests/test_smartdish_d_runner.py tests/test_s7_scene.py tests/test_s7_negative.py
+          echo SMARTDISH_D05_RUNNER_FIXTURES_PASS_NO_GOAL
+          echo SMARTDISH_D_L0_CONTRACT_PASS_MOCK_ONLY
+
+  d_l1-ros-build:
+    if: needs.admit.outputs.phase == 'qualify' && github.ref == 'refs/heads/main'
+    name: D L1 / ROS Jazzy ament build + manager no-goal smoke
+    needs: [admit, d_l0-contract]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: ros:jazzy-ros-base-noble
+    env:
+      ROS_DOMAIN_ID: '86'
+      RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+    steps:
+      - name: Ensure Git checkout supports immutable source proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v git >/dev/null; then apt-get update -qq && apt-get install -y --no-install-recommends git; fi
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Confirm exact product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+      - name: Install toolchain and build D package without touching S7
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          bash scripts/smartdish_e_ci_apt.sh python3-colcon-common-extensions python3-yaml python3-tk python3-pytest git
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          colcon build --packages-select smartdish_service --symlink-install
+          set +u
+          source install/setup.bash
+          set -u
+          ros2 pkg executables smartdish_service | grep 'smartdish_manager'
+          ros2 pkg executables smartdish_service | grep 'smartdish_ui'
+          python3 - <<'PY'
+          from smartdish_service.mission_manager import MissionManager
+          m=MissionManager()
+          assert m.state == 'IDLE'
+          print('SMARTDISH_D_L1_ROS_PACKAGE_IMPORT_PASS_NO_GOAL')
+          import rclpy
+          from rclpy.clock import Clock, ClockType
+          rclpy.init()
+          n = rclpy.create_node('smartdish_d_l1_steady_timer_probe')
+          timer = n.create_timer(0.2, lambda: None,
+                                 clock=Clock(clock_type=ClockType.STEADY_TIME))
+          n.destroy_timer(timer)
+          n.destroy_node()
+          rclpy.shutdown()
+          print('SMARTDISH_D_L1_STEADY_TIMER_API_PASS_NO_GOAL')
+          PY
+
+      - name: Real Jazzy D05 runner pinned to this workflow commit (NO_GOAL)
+        if: ${{ false }} # PR-equivalent scope; never run push-only publisher/runner
+        shell: bash
+        env:
+          SMARTDISH_D_SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -Eeuo pipefail
+          # Freeze an immutable local bare remote at THIS CI commit.
+          # The public feature branch can advance while jobs are queued.
+          git init --bare -q /tmp/smartdish_d_ci_remote.git
+          git -c safe.directory="$GITHUB_WORKSPACE" push -q \
+            /tmp/smartdish_d_ci_remote.git "$GITHUB_SHA:refs/heads/feat/smartdish-d-service"
+          export SMARTDISH_D_TEST_MODE=1
+          export SMARTDISH_D_TEST_REPO_URL=file:///tmp/smartdish_d_ci_remote.git
+          export SMARTDISH_D_TEST_WORKDIR=/tmp/smartdish_d_ci_worktree
+          export SMARTDISH_D_TEST_STATE_DIR=/tmp/smartdish_d_ci_state
+          export SMARTDISH_D_TEST_ROS_SETUP=/opt/ros/jazzy/setup.bash
+          bash scripts/smartdish_d_wsl2_one_shot.sh --verify
+          echo SMARTDISH_D05_L1_PINNED_COMMIT_REAL_ROS_PASS_NO_GOAL
+
+  dai_l0-aion:
+    if: needs.admit.outputs.phase == 'qualify' && github.ref == 'refs/heads/main'
+    needs: admit
+    name: D-AION L0 / synthetic admission, FSM, C unknown + E AI OFF regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Confirm exact product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+      - name: Install pure-Python dependencies and validate (NO_GOAL)
+        run: |
+          set -Eeuo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-pytest python3-yaml python3-pil python3-numpy
+          python3 -m pytest -q tests/test_smartdish_d_aion.py tests/test_smartdish_d_service.py tests/test_smartdish_d_ui.py tests/test_smartdish_e_contract.py tests/test_c17_product_model_admission.py tests/test_c_stability.py
+          echo D_AION_L0_PASS_CONTRACT_ONLY_NO_GOAL
+
+  dai_l1-aion:
+    if: needs.admit.outputs.phase == 'qualify' && github.ref == 'refs/heads/main'
+    name: D-AION L1 / Jazzy D+C+A build and model-less ROS contract
+    runs-on: ubuntu-24.04
+    needs: [admit, dai_l0-aion]
+    timeout-minutes: 20
+    container:
+      image: ros:jazzy-ros-base-noble
+    env:
+      ROS_DOMAIN_ID: '189'
+    steps:
+      - name: Ensure Git checkout supports immutable source proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v git >/dev/null; then apt-get update -qq && apt-get install -y --no-install-recommends git; fi
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Confirm exact product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+      - name: Build existing service/C/A packages without Nav2 or models
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-yaml python3-numpy python3-pytest
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          colcon build --packages-select smartdish_service smartdish_ai smartdish_robot --symlink-install
+          set +u
+          source install/setup.bash
+          set -u
+          ros2 pkg executables smartdish_service | grep smartdish_manager
+          ros2 pkg executables smartdish_service | grep smartdish_ui
+          ros2 pkg executables smartdish_ai | grep stability_inference
+          echo D_AION_L1_BUILD_PASS_NO_GOAL
+          test -f scripts/smartdish_d_aion_ros_probe.py
+          timeout 35s python3 scripts/smartdish_d_aion_ros_probe.py
+          echo D_AION_L1_MODEL_LESS_DDS_PASS_NO_GOAL
+
+  e_l0-ad-contract:
+    if: needs.admit.outputs.phase == 'qualify' && github.ref == 'refs/heads/main'
+    needs: admit
+    name: E A+D L0 Python contract (MOCK_ONLY)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Confirm exact product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+      - name: Python and syntax contracts; no Nav2 fabricated PASS
+        run: |
+          set -Eeuo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-pytest python3-yaml python3-pil python3-numpy
+          python3 -m py_compile scripts/smartdish_e_live_witness.py
+          bash -n scripts/smartdish_e_wsl2_one_shot.sh
+          bash -n scripts/smartdish_e_wsl2_bootstrap.sh
+          python3 -m pytest -q \
+            tests/test_smartdish_a_contract.py tests/test_smartdish_a_package.py \
+            tests/test_smartdish_d_service.py tests/test_smartdish_d_ui.py \
+            tests/test_smartdish_e_contract.py tests/test_b_dataset.py \
+            tests/test_c_stability.py tests/test_s7_scene.py tests/test_s7_negative.py
+          echo SMARTDISH_E_ABCD_L0_CONTRACT_ONLY_PASS_NO_GAZEBO
+
+  e_l1-ros-packages:
+    if: needs.admit.outputs.phase == 'qualify' && github.ref == 'refs/heads/main'
+    name: E A+D L1 ROS Jazzy build and interface (NO_GOAL)
+    needs: [admit, e_l0-ad-contract]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container:
+      image: ros:jazzy-ros-base-noble
+    steps:
+      - name: Ensure Git checkout supports immutable source proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v git >/dev/null; then apt-get update -qq && apt-get install -y --no-install-recommends git; fi
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Confirm exact product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+      - name: Install official Nav2 and minimal build toolchain
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          bash scripts/smartdish_e_ci_apt.sh \
+            python3-colcon-common-extensions python3-yaml python3-tk \
+            ros-jazzy-navigation2 ros-jazzy-nav2-bringup \
+            ros-jazzy-nav-msgs ros-jazzy-sensor-msgs ros-jazzy-geometry-msgs
+      - name: Build A and D from same tree; verify ROS entry points
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          colcon build --event-handlers console_direct+ \
+            --packages-select smartdish_robot smartdish_service smartdish_ai
+          set +u
+          source install/setup.bash
+          set -u
+          ros2 pkg executables smartdish_robot | grep -Fx 'smartdish_robot navigation_adapter'
+          ros2 pkg executables smartdish_service | grep -Fx 'smartdish_service smartdish_manager'
+          ros2 pkg executables smartdish_service | grep -Fx 'smartdish_service smartdish_ui'
+          ros2 pkg executables smartdish_ai | grep -Fx 'smartdish_ai stability_inference_node'
+          python3 - <<'PY'
+          from smartdish_robot.contract import parse_goal
+          from smartdish_service.mission_manager import MissionManager
+          assert parse_goal('{"request_id":"E-1","leg":"TO_TABLE","destination_id":"T03"}').leg == "TO_TABLE"
+          manager=MissionManager(ai_available=False)
+          assert manager.handle_request({"request_id":"E-1","table_id":"T03","table_wait_s":10,"dropoff_wait_s":5,"ai_enabled":False})
+          assert manager.drain()[-1][1]["destination_id"] == "T03"
+          print("SMARTDISH_E_AD_L1_ROS_BUILD_NO_GOAL_PASS")
+          PY
+
+  eai_e-l0:
+    if: needs.admit.outputs.phase == 'qualify' && github.ref == 'refs/heads/main'
+    needs: admit
+    name: E AI integration L0 / thresholds, owner rights scope, C17, D/E AI OFF
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Confirm exact product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+      - name: Python contract and safe synthetic regression (no data/model/Goals)
+        run: |
+          set -Eeuo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-pytest python3-yaml python3-pil python3-numpy
+          python3 -m compileall -q src/smartdish_ai/smartdish_ai src/smartdish_service/smartdish_service
+          bash -n scripts/smartdish_e_owner_aion.sh
+          python3 -m py_compile scripts/smartdish_e_c_runtime_guard.py scripts/smartdish_e_installed_origin.py scripts/smartdish_e_ci_station_nav_probe.py
+          # Expected failure has non-zero exit; do NOT lose it to pipefail.
+          if owner_out="$(env -u SMARTDISH_E_SOURCE_SHA bash scripts/smartdish_e_owner_aion.sh --preflight 2>&1)"; then
+            echo E_OWNER_BOOTSTRAP_FAIL_OPEN >&2
+            exit 2
+          fi
+          echo "$owner_out" | grep -Fq E_OWNER_AION_BLOCKED=SOURCE_PIN_REQUIRED
+          echo E_OWNER_UNPINNED_BOOTSTRAP_REJECTED_PASS
+          python3 -m pytest -q \
+            tests/test_smartdish_e_aion_thresholds.py \
+            tests/test_smartdish_e_aion_owner_loader.py \
+            tests/test_smartdish_e_owner_fsm.py \
+            tests/test_smartdish_e_aion_ui_control.py \
+            tests/test_smartdish_e_owner_preflight.py \
+            tests/test_smartdish_e_c_runtime_contract.py \
+            tests/test_smartdish_d_aion.py \
+            tests/test_smartdish_d_service.py \
+            tests/test_smartdish_d_ui.py \
+            tests/test_smartdish_e_contract.py \
+            tests/test_c17_product_model_admission.py \
+            tests/test_c_stability.py
+          echo E_OWNER_AION_L0_PASS_PERFORMANCE_WAIVED_NO_NAV2
+
+  eai_e-l1:
+    if: needs.admit.outputs.phase == 'qualify' && github.ref == 'refs/heads/main'
+    name: E AI integration L1 / Jazzy 3pkgs + DDS owner threshold runtime
+    runs-on: ubuntu-24.04
+    needs: [admit, eai_e-l0]
+    timeout-minutes: 20
+    container:
+      image: ros:jazzy-ros-base-noble
+    env:
+      ROS_DOMAIN_ID: "188"
+    steps:
+      - name: Ensure Git checkout supports immutable source proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v git >/dev/null; then apt-get update -qq && apt-get install -y --no-install-recommends git; fi
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Confirm exact product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "2b370157d5587ede206165b9c3241801b39adaa5"
+      - name: Build C+D+A and verify owner-only DDS without weights/Goal
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          bash scripts/smartdish_e_ci_apt.sh \
+            python3-colcon-common-extensions python3-yaml python3-numpy python3-pytest python3-tk
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          colcon build --packages-select smartdish_ai smartdish_service smartdish_robot --symlink-install
+          set +u
+          source install/setup.bash
+          set -u
+          /usr/bin/python3 scripts/smartdish_e_installed_origin.py --root "$PWD" --pin "$(git -c safe.directory="$PWD" rev-parse HEAD)" --install-base "$PWD/install" --packages smartdish_ai smartdish_service smartdish_robot
+          ros2 pkg executables smartdish_service | grep -F "smartdish_service smartdish_manager"
+          ros2 pkg executables smartdish_service | grep -F "smartdish_service smartdish_ui"
+          ros2 pkg executables smartdish_ai | grep -F "smartdish_ai stability_inference_node"
+          python3 -m py_compile src/smartdish_service/launch/smartdish_e_owner_aion.launch.py
+          ros2 launch smartdish_service smartdish_e_owner_aion.launch.py --show-args
+          # A manually invoked owner AI ON launch without verified C venv
+          # must fail before any node starts. Never accept UNKNOWN as model PASS.
+          if launch_out="$(timeout 12s ros2 launch smartdish_service smartdish_e_owner_aion.launch.py \
+                owner_gazebo_integration:=true ai_available:=true \
+                model_path:=/private/missing-model.pt 2>&1)"; then
+            echo E_OWNER_DIRECT_LAUNCH_FAIL_OPEN >&2
+            exit 2
+          fi
+          echo "$launch_out" | grep -F E_OWNER_C_RUNTIME_CONTRACT_NOT_VERIFIED
+          echo E_OWNER_DIRECT_LAUNCH_GUARD_PASS_NO_GOAL
+          # C with explicit Owner model and nonexistent weights must exit
+          # nonzero rather than announce STABILITY_READY (model-less fallback).
+          if model_out="$(timeout 12s ros2 run smartdish_ai stability_inference_node \
+                --ros-args -p owner_gazebo_integration:=true \
+                -p model_path:=/private/missing-model.pt 2>&1)"; then
+            echo E_OWNER_C_MODEL_FAIL_OPEN >&2
+            exit 2
+          fi
+          echo "$model_out" | grep -F E_OWNER_C_MODEL_LOAD_FAILED
+          if echo "$model_out" | grep -Fq C_STABILITY_READY; then
+            echo E_OWNER_C_FALSE_READY >&2
+            exit 2
+          fi
+          echo E_OWNER_C_MODEL_REQUIRED_FAIL_CLOSED_PASS
+          echo E_OWNER_AION_L1_3PKGS_BUILD_PASS
+          timeout 45s python3 scripts/smartdish_e_owner_aion_ros_probe.py
+          echo E_OWNER_AION_L1_DDS_PARAMETER_ACK_PASS_NO_NAV2
+
+  freeze_resume:
+    needs: [admit, mvp_l0-static, mvp_l1-l2-simulation, a_l0-contract, a_l1-ros, d_l0-contract, d_l1-ros-build, dai_l0-aion, dai_l1-aion, e_l0-ad-contract, e_l1-ros-packages, eai_e-l0, eai_e-l1]
+    if: github.ref == 'refs/heads/main' && needs.admit.outputs.phase == 'qualify'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b370157d5587ede206165b9c3241801b39adaa5
+          path: product
+      - name: Freeze MVP and apply registered RTF04 candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python trusted/.github/smartdish/rtf04_resume/publish.py
+  verify_rtf04:
+    needs: admit
+    if: github.ref == 'refs/heads/main' && needs.admit.outputs.phase == 'verify'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.admit.outputs.candidate }}
+          persist-credentials: false
+      - name: Independent RTF04 L0 subprocess and evidence verification
+        env:
+          PIN: ${{ needs.admit.outputs.candidate }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_native_lifecycle.py' -v
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_product_spool.py' -v
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_spool.py' -v
+          echo RTF04_NATIVE_LIFECYCLE_L0_PASS_NOT_PRODUCT_ACTIVATION

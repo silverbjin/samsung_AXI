@@ -838,7 +838,7 @@
     "main_pin": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
     "previous_qw_pin": "d55028aae32e0cd8ea2a3899fa75947a24dff425",
     "main_sync_candidate": "integration/smartdish-qw-main-sync",
-    "main_sync_status": "R01_RED_IMPORT_PATH_R02_DISPATCHED",
+    "main_sync_status": "CANDIDATE_REGRESSION_PASS_PROMOTING_TO_ACTIVE_QW",
     "qualification_workflow": ".github/workflows/smartdish-qw-qualification.yml",
     "inventory": "docs/reports/smartdish/e/performance/QW_BRANCH_ARCHIVE_INVENTORY.json",
     "retirement": "AUDIT_ONLY_NO_DELETE_WITHOUT_DURABLE_TAG_AND_EVIDENCE",
@@ -850,8 +850,44 @@
       "red_run": 46875957961,
       "retry_run": 46876277034,
       "red_cause": "MAIN_INFRA_TEST_IMPORT_PATH",
-      "scope": "COMPONENT_DDS_TK_REGRESSION_ONLY",
-      "product_acceptance": false
+      "scope": "INFRA_COMPONENT_AND_REAL_DDS_TK_REGRESSION_NOT_PRODUCT_ACCEPTANCE",
+      "product_acceptance": false,
+      "schema": 1,
+      "source_sha": "152ba42dc50806694007bfffac5f1901538d5a1e",
+      "run_id": 46876277034,
+      "prior_red_run": 46875957961,
+      "jobs": {
+        "contract": 143443175920,
+        "dds_tk": 143443305929,
+        "terminal": 143443650396
+      },
+      "test_modules": 16,
+      "tests_passed": 92,
+      "dds_tk": {
+        "received": 4,
+        "rendered": 3,
+        "duplicate_skips": 1,
+        "file_wakeups": 1
+      },
+      "artifacts": [
+        {
+          "id": 15600506523,
+          "sha256": "3813560e90e565eb33e17f1df4e2270e28d01febf7bd9a55ef75344ff1f0cca1",
+          "files": 17
+        },
+        {
+          "id": 15600283977,
+          "sha256": "b05e6b45487f16b31dab47ecb10eddd997a0347e01d8a43f8cd02e51e311a934",
+          "files": 1
+        },
+        {
+          "id": 15598629466,
+          "sha256": "b8c3b950f21f7d51c9fabab604255bbd205d01f7eca80abf9b6308d4acea2260",
+          "files": 1
+        }
+      ],
+      "artifact_sha256_and_crc_verified": true,
+      "goal_pass": false
     },
     "archive_counts": {
       "total": 133,
@@ -861,7 +897,14 @@
       "qualification_retained": 7,
       "artifacts_checked": 20
     },
-    "next": "JOIN_MAIN_SYNC_R02_CI_THEN_REVIEW_SAFE_CANDIDATE_PROMOTION"
+    "next": "JOIN_ACTIVE_QW_COMMON_QUALIFICATION",
+    "promotion": {
+      "active_parent": "6377f0815795b2492c70147f1e14e5b2f31c3802",
+      "candidate_parent": "152ba42dc50806694007bfffac5f1901538d5a1e",
+      "main_parent": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
+      "scope": "INFRA_AND_CI_ONLY_NO_PRODUCT_RUNTIME_CHANGE",
+      "main_unchanged": true
+    }
   },
   "completion_matrix": {
     "component_pass": [

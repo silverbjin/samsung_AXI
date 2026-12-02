@@ -9,7 +9,15 @@ concurrency:
   group: rtf04-product-protocol-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  default-branch-deny:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          echo 'RTF04/05 actual product qualification must be dispatched at the registered product branch, never main'
+          exit 2
   protocol:
+    if: github.ref_name != 'main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
@@ -228,7 +236,7 @@ jobs:
           path: qa/
   terminal:
     needs: [protocol, actual-off, independent-qa]
-    if: ${{ always() }}
+    if: ${{ always() && github.ref_name != 'main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
