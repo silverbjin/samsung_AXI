@@ -99,9 +99,35 @@
         "status": "PROTOCOL_PASS_ACTUAL_OFF_RUNNING"
       },
       "local_diagnostic": {
-        "status": "RUNNING",
+        "status": "PASS_EXACT_ARCHIVED_TF_QUERY_LATENCY_RTF_CEILING",
         "job": "job_fa064b45147c",
-        "source": "58c55727dd6610187b94aac778c3c8f1460128b7"
+        "source": "58c55727dd6610187b94aac778c3c8f1460128b7",
+        "product_source": "f20172ee8f37de987e27db4f579f1cc46edbce53",
+        "scope": "ARCHIVED_TF_DDS_FIXED_CALLER_CADENCE_NO_ROBOT_NOT_PRODUCT",
+        "summary_sha256": "3d89cf548d80addb236919256c418410ba6d8e4833a489c69f8dbbee24980f1d",
+        "queries_per_trial": 122,
+        "medians": {
+          "legacy": {
+            "latency_median_ms": 99.879374,
+            "latency_p95_ms": 100.899366,
+            "cpu_ns": 883952782.5,
+            "native_rtf": 0.9999958633642245
+          },
+          "isolated": {
+            "latency_median_ms": 1.368371,
+            "latency_p95_ms": 1.7200065,
+            "cpu_ns": 442779230.5,
+            "native_rtf": 1.0000025615260562
+          }
+        },
+        "latency_reduction_pct": 98.62997639532662,
+        "rtf_delta_pp": 0.0006698161831630856,
+        "limitations": [
+          "fixed 50ms caller spin cadence, serialized query wait",
+          "legacy replay takes about 9.65s vs isolated about 4.83s; no matched wall-load CPU or RTF attribution",
+          "no product motion; native RTF ceiling"
+        ],
+        "full_product_rtf_delta": null
       },
       "full_product": {
         "status": "NOT_MEASURED",
@@ -109,7 +135,12 @@
       }
     },
     "RTF07": {
-      "status": "PENDING_MATCHED_AB"
+      "status": "HOLD_RTF06_ACTUAL_CI_AND_OWNER_SHUTDOWN_RECOVERY",
+      "required": [
+        "GUI clean shutdown reproduced and fixed without relaxing child audit",
+        "same-pin A/B/C/D one factor each; native RTF per leg and strict B",
+        "repeat valid matched pairs and assess overhead"
+      ]
     },
     "RTF08": {
       "status": "OWNER_HOLD"

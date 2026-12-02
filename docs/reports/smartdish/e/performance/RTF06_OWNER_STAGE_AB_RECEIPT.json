@@ -1,0 +1,133 @@
+{
+  "source_sha": "f20172ee8f37de987e27db4f579f1cc46edbce53",
+  "archive_sha256": "47771ceffebd11664806012b9bda1e3551d2eb881591a38cbe99a5ace6dd76ab",
+  "scope": "ARCHIVED_TF_DDS_FIXED_CALLER_CADENCE_NO_ROBOT_NOT_PRODUCT",
+  "results": [
+    {
+      "mode": "legacy",
+      "queries": 122,
+      "exact": true,
+      "latency_median_ms": 99.8885375,
+      "latency_p95_ms": 100.899959,
+      "latency_max_ms": 101.426067,
+      "cpu_ns": 884926792,
+      "rtf": {
+        "native_rtf": 0.9999934906631615,
+        "steady_rtf": 0.9999708609382381,
+        "native_real_to_steady": 0.9999773701277711,
+        "sim_ns": 9649000000,
+        "real_ns": 9649062809,
+        "wall_ns": 9649281171,
+        "samples": 97,
+        "start_ns": 80688126651128,
+        "end_ns": 80697877097746,
+        "covered_start_ns": 80688225164989,
+        "covered_end_ns": 80697874446160
+      },
+      "workload_sha256": "a9d146431e6146cab09298551022ce8d7034b8221255e4c3bdb2e98dd9606e6a",
+      "world_sha256": "8223078fe7870145aea7372b6be19b501d96f31bd83ee37ceb03f8d0fbf2e450",
+      "scope": "ARCHIVED_TF_DDS_FIXED_CALLER_CADENCE_NO_ROBOT_NOT_PRODUCT",
+      "motion_authorization": "NONE"
+    },
+    {
+      "mode": "isolated",
+      "queries": 122,
+      "exact": true,
+      "latency_median_ms": 1.3489485,
+      "latency_p95_ms": 1.700913,
+      "latency_max_ms": 1.857349,
+      "cpu_ns": 436036962,
+      "rtf": {
+        "native_rtf": 1.0000001731207588,
+        "steady_rtf": 1.0000226871993112,
+        "native_real_to_steady": 1.0000225140746546,
+        "sim_ns": 4829000000,
+        "real_ns": 4828999164,
+        "wall_ns": 4828890446,
+        "samples": 49,
+        "start_ns": 80702772537256,
+        "end_ns": 80707754725615,
+        "covered_start_ns": 80702865173479,
+        "covered_end_ns": 80707694063925
+      },
+      "workload_sha256": "a9d146431e6146cab09298551022ce8d7034b8221255e4c3bdb2e98dd9606e6a",
+      "world_sha256": "8223078fe7870145aea7372b6be19b501d96f31bd83ee37ceb03f8d0fbf2e450",
+      "scope": "ARCHIVED_TF_DDS_FIXED_CALLER_CADENCE_NO_ROBOT_NOT_PRODUCT",
+      "motion_authorization": "NONE"
+    },
+    {
+      "mode": "isolated",
+      "queries": 122,
+      "exact": true,
+      "latency_median_ms": 1.3877935,
+      "latency_p95_ms": 1.7391,
+      "latency_max_ms": 3.164925,
+      "cpu_ns": 449521499,
+      "rtf": {
+        "native_rtf": 1.0000049499313532,
+        "steady_rtf": 1.0000086995167905,
+        "native_real_to_steady": 1.000003749566877,
+        "sim_ns": 4831000000,
+        "real_ns": 4830976087,
+        "wall_ns": 4830957973,
+        "samples": 49,
+        "start_ns": 80712671129074,
+        "end_ns": 80717653291351,
+        "covered_start_ns": 80712764181354,
+        "covered_end_ns": 80717595139327
+      },
+      "workload_sha256": "a9d146431e6146cab09298551022ce8d7034b8221255e4c3bdb2e98dd9606e6a",
+      "world_sha256": "8223078fe7870145aea7372b6be19b501d96f31bd83ee37ceb03f8d0fbf2e450",
+      "scope": "ARCHIVED_TF_DDS_FIXED_CALLER_CADENCE_NO_ROBOT_NOT_PRODUCT",
+      "motion_authorization": "NONE"
+    },
+    {
+      "mode": "legacy",
+      "queries": 122,
+      "exact": true,
+      "latency_median_ms": 99.8702105,
+      "latency_p95_ms": 100.898773,
+      "latency_max_ms": 101.324944,
+      "cpu_ns": 882978773,
+      "rtf": {
+        "native_rtf": 0.9999982360652876,
+        "steady_rtf": 0.999912486104948,
+        "native_real_to_steady": 0.9999142498884027,
+        "sim_ns": 9650000000,
+        "real_ns": 9650017022,
+        "wall_ns": 9650844583,
+        "samples": 97,
+        "start_ns": 80722648946621,
+        "end_ns": 80732400581489,
+        "covered_start_ns": 80722649764805,
+        "covered_end_ns": 80732300609388
+      },
+      "workload_sha256": "a9d146431e6146cab09298551022ce8d7034b8221255e4c3bdb2e98dd9606e6a",
+      "world_sha256": "8223078fe7870145aea7372b6be19b501d96f31bd83ee37ceb03f8d0fbf2e450",
+      "scope": "ARCHIVED_TF_DDS_FIXED_CALLER_CADENCE_NO_ROBOT_NOT_PRODUCT",
+      "motion_authorization": "NONE"
+    }
+  ],
+  "medians": {
+    "legacy": {
+      "latency_median_ms": 99.879374,
+      "latency_p95_ms": 100.899366,
+      "cpu_ns": 883952782.5,
+      "native_rtf": 0.9999958633642245
+    },
+    "isolated": {
+      "latency_median_ms": 1.368371,
+      "latency_p95_ms": 1.7200065,
+      "cpu_ns": 442779230.5,
+      "native_rtf": 1.0000025615260562
+    }
+  },
+  "latency_reduction_pct": 98.62997639532662,
+  "rtf_delta_pp": 0.0006698161831630856,
+  "goal_pass": false,
+  "owner_acceptance": "HOLD",
+  "motion_authorization": "NONE",
+  "job": "job_fa064b45147c",
+  "host": "DESKTOP-EDHHFAG",
+  "local_summary_sha256": "3d89cf548d80addb236919256c418410ba6d8e4833a489c69f8dbbee24980f1d"
+}

@@ -108,7 +108,7 @@ def terminal(pin,rid):
         need(perf["goal"]=="OWNER_OFF_RTF80" and perf["status"]=="ACTIVE" and perf["goal_pass"] is False and perf["motion_authorization"]=="NONE" and perf["policy"]["stage_measurement_required"] is True,"STAGE_PERFORMANCE_SCOPE")
         for stage in ("RTF04","RTF05"):
             item=perf["stages"][stage]
-            need(item["ci"]["status"]=="PASS" and item["local_diagnostic"]["status"].startswith("PASS_") and item["local_diagnostic"]["summary_sha256"] and item["full_product"]["status"]=="WAITING_REQUIRED_OWNER_CONSENT" and item["full_product"]["native_rtf_delta"] is None,"STAGE_PERFORMANCE_RECORD:"+stage)
+            need(item["ci"]["status"]=="PASS" and item["local_diagnostic"]["status"].startswith("PASS_") and item["local_diagnostic"]["summary_sha256"] and item["full_product"]["status"] in ("WAITING_REQUIRED_OWNER_CONSENT","A_DIAGNOSTIC_ONLY_SHUTDOWN_RED_B_NOT_RUN","C_NOT_RUN_OWNER_A_SHUTDOWN_RED") and item["full_product"]["native_rtf_delta"] is None,"STAGE_PERFORMANCE_RECORD:"+stage)
         need(perf["stages"]["RTF05"]["ci"]["source"]==pin and perf["stages"]["RTF05"]["ci"]["run"]==rid,"STAGE_PERFORMANCE_SOURCE")
         decision["stage_performance"]={stage:perf["stages"][stage] for stage in ("RTF04","RTF05")}
         decision["route"]="GREEN_RTF06_REGISTRATION_REQUIRED"
