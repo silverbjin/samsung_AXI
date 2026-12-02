@@ -79,11 +79,9 @@
     }
   ],
   "next": {
-    "task": "QW02_JOIN_GUI_SERVER_CONTROL_TYPED_GET_STATE",
-    "status": "DISPATCHED",
-    "source": "78ef028cfd90866ca2bf24c89319f16510f87b92",
-    "job": "job_200f9cdd1b74",
-    "scope": "NO_GOAL_GUI_CANDIDATE_ADMISSION_REPAIR_ONLY",
+    "task": "QW02_ROBOT_ONLY_POSE_TRANSPORT_CONTRAST",
+    "status": "READY",
+    "scope": "NO_GOAL_NO_BRIDGE_NO_NAV2_DIAGNOSTIC",
     "product_acceptance": false,
     "goal_pass": false
   },
@@ -221,5 +219,24 @@
     "ecm_gaps": 0,
     "remaining": 0,
     "decision": "HARNESS_ACTIVE_CHECK_FALSE_NEGATIVE_CANDIDATE_NOT_RUN"
+  },
+  "gui_server_control_result": {
+    "source": "78ef028cfd90866ca2bf24c89319f16510f87b92",
+    "job": "job_200f9cdd1b74",
+    "output": "qw02-gui-get-state-20261202T062343Z",
+    "results_sha256": "c01a3a6d388c9e8faf4c04cbb4aa2245bfcf02c333011f66bdb29091b5ef63c8",
+    "ecm_sha256": "fe19eae24cbf8baec64f29aad85bc6b155cd2aae61754c2a1266eafc0851f80b",
+    "launch_sha256": "76dbf91d87e04e3b64da1bfdc2ff3b39f05cd37a13359fbdb30224e36ee72b8f",
+    "typed_active": true,
+    "lifecycle_ack": 3,
+    "server_control_ack": true,
+    "server_exit": 139,
+    "crash": true,
+    "ecm_rows": 29564,
+    "ecm_bad": 1,
+    "ecm_gaps": 0,
+    "remaining_before_cleanup": 1,
+    "post_cleanup_no_sim": true,
+    "decision": "SERVER_CONTROL_NOT_A_FIX"
   }
 }
