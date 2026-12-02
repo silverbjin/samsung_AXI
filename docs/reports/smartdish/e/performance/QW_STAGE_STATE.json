@@ -79,11 +79,15 @@
     }
   ],
   "next": {
-    "task": "QW02_R02_UI_COMPONENT_CI_REGISTER",
-    "status": "READY",
+    "task": "QW02_R02_JOIN_UI_FIRST_CI",
+    "status": "DISPATCHED",
+    "source": "455f89a671358ed8545eb428e97bb049360700c8",
+    "ci_run": 46842608404,
+    "ci_branch": "feat/smartdish-qw02-ui-priority-qualification",
+    "scope": "UI_THEN_CAMERA_320_COMPONENT_ONLY",
+    "parallel_hold": "R01_REMOTE_DISPATCH_BLOCKED_NO_APPROVAL_INTERFACE",
     "goal_pass": false,
-    "product_acceptance": false,
-    "parallel_hold": "R01_REMOTE_DISPATCH_BLOCKED_NO_APPROVAL_INTERFACE"
+    "product_acceptance": false
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -553,7 +557,7 @@
     "plan": "docs/plans/SMARTDISH_QW02_REMEDIATION_KO.md",
     "stages": {
       "R01": "HOLD_REMOTE_DISPATCH_BLOCKED",
-      "R02": "PRODUCT_OFF_UI_EXECUTOR_APPEND_JOURNAL_CANDIDATE_IMPLEMENTED",
+      "R02": "PRODUCT_OFF_UI_CANDIDATE_CI_REGISTERED",
       "R03": "IMPLEMENTED_HEADLESS_CEILING_GUI_PENDING",
       "R04": "SUPERSEDED_FRONT_REMOVAL",
       "R05": "HEADLESS_CEILING_GUI_PENDING",
@@ -634,6 +638,17 @@
       "prior_bytes": 921600,
       "policy": "PRODUCT_CANDIDATE_ONLY_RUNTIME_NOT_ACTIVE",
       "historical_evidence_preserved": true
+    },
+    "ui_priority_ci": {
+      "task": "QW02_R02_JOIN_UI_FIRST_CI",
+      "status": "DISPATCHED",
+      "source": "455f89a671358ed8545eb428e97bb049360700c8",
+      "ci_run": 46842608404,
+      "ci_branch": "feat/smartdish-qw02-ui-priority-qualification",
+      "scope": "UI_THEN_CAMERA_320_COMPONENT_ONLY",
+      "parallel_hold": "R01_REMOTE_DISPATCH_BLOCKED_NO_APPROVAL_INTERFACE",
+      "goal_pass": false,
+      "product_acceptance": false
     }
   }
 }
