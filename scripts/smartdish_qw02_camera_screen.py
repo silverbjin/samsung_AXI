@@ -3,7 +3,7 @@
 import base64,json,os,signal,subprocess,sys,threading,time
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from smartdish_qw02_camera_policy import write,TRIGGER
+from smartdish_qw02_camera_policy import write,TRIGGER,PRODUCT_WIDTH,PRODUCT_HEIGHT
 from smartdish_qw02_shutdown_discriminator import sha,call,finish,audit
 from smartdish_qw02_auto_sensor_route import idle,PIN,RUN,ROOT
 from smartdish_e_rtf80_gate import window
@@ -30,7 +30,7 @@ def quiet_frame(d,env,name,seconds=4):
         except subprocess.TimeoutExpired:elapsed=True
         finally:finish(p)
     return elapsed and (d/(name+".json")).stat().st_size==0
-def trigger_test(d,env):
+def trigger_test(d,env,width=640,height=480):
     assert quiet_frame(d,env,"quiet_before"),"UNTRIGGERED_FRAME_BEFORE"
     f=d/"trigger_frame.json"
     with f.open("w") as log:
@@ -44,9 +44,9 @@ def trigger_test(d,env):
             p.wait(timeout=10)
             if p.returncode:raise RuntimeError("TRIGGER_RECEIVE")
         finally:finish(p)
-    x=json.loads(f.read_text());assert x["width"]==640 and x["height"]==480 and len(base64.b64decode(x["data"],validate=True))==921600
+    x=json.loads(f.read_text());assert x["width"]==width and x["height"]==height and len(base64.b64decode(x["data"],validate=True))==width*height*3
     assert quiet_frame(d,env,"quiet_after"),"UNTRIGGERED_FRAME_AFTER"
-    return dict(quiet_before=True,triggered_frame_sha256=sha(f),quiet_after=True,width=640,height=480,bytes=921600)
+    return dict(quiet_before=True,triggered_frame_sha256=sha(f),quiet_after=True,width=width,height=height,bytes=width*height*3)
 def arm(name,d,st):
     d.mkdir();assert idle(),"OTHER_SIM"
     mode="BASELINE" if name.startswith("BASELINE") else name
@@ -80,7 +80,7 @@ def arm(name,d,st):
             assert rc==0 and "/scan" in v.splitlines(),"SCAN_TOPIC"
             if mode in ("FRONT_OFF","PRODUCT_CANDIDATE"):assert "/camera/image_raw" not in v.splitlines(),"FRONT_PRESENT"
             if mode=="TRAY_OFF":assert TRAY not in v.splitlines(),"TRAY_PRESENT"
-            if mode in ("TRAY_TRIGGERED","PRODUCT_CANDIDATE"):r["trigger"]=trigger_test(d,env)
+            if mode in ("TRAY_TRIGGERED","PRODUCT_CANDIDATE"):r["trigger"]=trigger_test(d,env,*( (PRODUCT_WIDTH,PRODUCT_HEIGHT) if mode=="PRODUCT_CANDIDATE" else (640,480)))
             q=subprocess.Popen(["stdbuf","-oL","gz","topic","-e","-t","/world/restaurant/stats","--json-output"],env=env,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,start_new_session=True)
             t=threading.Thread(target=capture_stats,args=(q,rows,stats),daemon=True);t.start()
             time.sleep(5);lo=time.monotonic_ns();time.sleep(12);hi=time.monotonic_ns()

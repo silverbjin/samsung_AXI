@@ -9,6 +9,8 @@ class Tests(unittest.TestCase):
         self.assertEqual([x.get("name") for _,x in sensors(r)],["hls_lfcd_lds","tb3_imu","smartdish_tray_rgb"])
         t=one(r,TRAY)[1];self.assertEqual(t.findtext("camera/triggered"),"true");self.assertEqual(t.findtext("camera/trigger_topic"),TRIGGER)
         self.assertEqual(t.findtext("update_rate"),"5")
+        self.assertEqual((t.findtext("camera/image/width"),t.findtext("camera/image/height")),("320","280"))
+        t.find("camera/image/width").text="640";t.find("camera/image/height").text="480"
         t.find("camera").remove(t.find("camera/triggered"));t.find("camera").remove(t.find("camera/trigger_topic"))
         self.assertEqual(ET.tostring(r),ET.tostring(prepare(base,"FRONT_OFF")))
         self.assertEqual(ET.tostring(base),ET.tostring(ET.fromstring(XML)))

@@ -56,7 +56,7 @@ def review(window,legs,triggers,frames,monitor):
     for f in frames:
         ts=stamp(f["sim_ns"]);tid=f["trigger_id"]
         need(tid in by and tid not in seen and by[tid]<ts<window.return_start_ns and ts>last,"FRAME_WINDOW_OR_DUPLICATE")
-        need(f["frame_id"]=="smartdish_tray_optical" and (f["width"],f["height"],f["bytes"])==(640,480,921600) and digest(f["rgb_sha256"]),"FRAME")
+        need(f["frame_id"]=="smartdish_tray_optical" and (f["width"],f["height"],f["bytes"])==(320,280,268800) and digest(f["rgb_sha256"]),"FRAME")
         need(not any(x["start_sim_ns"]<=ts<=x["end_sim_ns"] for x in legs),"FRAME_DURING_NAV")
         seen.add(tid);last=ts;fresh+=int(ts>window.load_event_ns)
     need(fresh>=1,"NO_FRESH_POST_LOAD")

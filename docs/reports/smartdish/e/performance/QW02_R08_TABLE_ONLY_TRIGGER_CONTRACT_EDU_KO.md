@@ -3,3 +3,6 @@
 
 ## R08 phase trace verifier 구현
 Actual Harmonic trigger fixture 2/2 PASS. 신규 순수 계약 검수기는 실제 T03 도착 UUID/정지 시점, LOAD start/event, TO_RETURN 시작을 bind하고, 3 leg 성공/STOP 및 전체 연속 image observer coverage/drop/count receipt를 요구. Trigger와 frame은 1:1 ID, strict sim time, phase/stop/nav/transfer identity, 640x480 canonical RGB SHA, post-LOAD fresh frame을 확인하며 주행/idle/반납 window의 frame을 허용하지 않음. 테스트 5개 및 negative subcases. 현재 runtime trigger publisher, monitor, independent raw trace reconstruction은 미구현; monitor receipt 자체의 독립 검증이 선행되어야 하므로 이 함수만으로 제품 인수 금지. R01 UI remote dispatch tool safety check 차단, job 없음; 재시도 또는 우회 없이 독립 source/CI 작업 진행. 실제 RTF 효과 미측정.
+
+## 해상도 변경 후보
+사용자 확정 320×280 RGB; 268800 bytes/frame, 640×480의 921600 bytes 대비 70.8333% 감소. PRODUCT_CANDIDATE SDF만 새 해상도, FRONT_OFF 및 기존 baseline/640 trigger 진단은 유지. R08 trace verifier 신규 해상도 엄격 검사, 640 width reject. 실측 640x480 trigger 결과는 과거 증거로 유지. 현재 실제 제품의 A/B/C/D frame contract는 640×480, 새 해상도 runtime 적용은 미완료. 종횡비 변경과 모델 입력 전처리/화각/실제 PNG/stride 검수 필요. 동일 headless ceiling 시험 반복하지 않음. 

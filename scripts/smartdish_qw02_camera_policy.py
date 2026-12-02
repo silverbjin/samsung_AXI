@@ -4,6 +4,7 @@ from xml.etree import ElementTree as ET
 FRONT="camera"
 TRAY="smartdish_tray_rgb"
 TRIGGER="/smartdish/tray/trigger"
+PRODUCT_WIDTH,PRODUCT_HEIGHT=320,280
 MODES=("BASELINE","FRONT_OFF","TRAY_OFF","TRAY_2HZ","TRAY_TRIGGERED","PRODUCT_CANDIDATE")
 def need(ok,code):
     if not ok:raise ValueError(code)
@@ -29,6 +30,9 @@ def prepare(root,mode):
         need(cam.find("triggered") is None and cam.find("trigger_topic") is None,"QW02_TRIGGER_ALREADY_PRESENT")
         ET.SubElement(cam,"triggered").text="true"
         ET.SubElement(cam,"trigger_topic").text=TRIGGER
+        if mode=="PRODUCT_CANDIDATE":
+            cam.find("image/width").text=str(PRODUCT_WIDTH)
+            cam.find("image/height").text=str(PRODUCT_HEIGHT)
     return root
 def write(source,dest,mode):
     need(not dest.exists(),"QW02_OUTPUT_EXISTS")

@@ -557,9 +557,9 @@
       "R03": "IMPLEMENTED_HEADLESS_CEILING_GUI_PENDING",
       "R04": "SUPERSEDED_FRONT_REMOVAL",
       "R05": "HEADLESS_CEILING_GUI_PENDING",
-      "R06": "ACTUAL_HARMONIC_TRIGGER_PASS_2_OF_2_PHASE_QA_PENDING",
+      "R06": "TRIGGER_640_ACTUAL_PASS_320X280_CANDIDATE_PENDING",
       "R07": "PENDING",
-      "R08": "PURE_CONTRACT_CI_SUCCESS_ARTIFACT_JOIN_PENDING_RUNTIME_NOT_ACTIVE",
+      "R08": "UPDATED_320X280_PHASE_CONTRACT_PENDING_CI_RUNTIME_NOT_ACTIVE",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -624,6 +624,16 @@
         "R02"
       ],
       "status": "HOLD_REMOTE_DISPATCH_BLOCKED_NO_JOB"
+    },
+    "camera_resolution": {
+      "width": 320,
+      "height": 280,
+      "packed_rgb_bytes": 268800,
+      "prior_width": 640,
+      "prior_height": 480,
+      "prior_bytes": 921600,
+      "policy": "PRODUCT_CANDIDATE_ONLY_RUNTIME_NOT_ACTIVE",
+      "historical_evidence_preserved": true
     }
   }
 }
