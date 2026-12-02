@@ -3,6 +3,14 @@
 set -Eeuo pipefail
 MODE="${1:---run}"
 [[ $# -le 1 && "$MODE" =~ ^--(preflight|run|integration-test|off-test)$ ]] || { echo E_OWNER_BAD_MODE; exit 2; }
+P3="${SMARTDISH_QW_P3_PHASE:-}"
+if [[ -n "$P3" ]]; then
+  [[ "$P3" == NO_GOAL && "$MODE" == --off-test && -z "${SMARTDISH_QW_P3_ARM:-}" ]] || { echo P3_RUNTIME_SCOPE_DENIED;exit 2; }
+  LOCK="$HOME/.local/state/smartdish-rtf-stage-evidence/delegated-d.lock"
+  [[ -f "$LOCK" && ! -L "$LOCK" ]] || { echo P3_OWNER_LOCK_MISSING;exit 2; }
+  exec 7<"$LOCK"
+  flock -n -x 7 || { echo P3_OWNER_LOCK_BUSY;exit 2; }
+fi
 PIN="${SMARTDISH_E_SOURCE_SHA:-}"
 L2_PIN=28dd5150b96ae842bebab1cd2ee1a3ce78cc4a33
 UP_PIN=45633014a14e8f438495b532a723e4ad45cbbd31
@@ -77,7 +85,7 @@ finish() {
   fi
   echo "E_OWNER_EVIDENCE=$EVD/a04-live.tar.gz"
   cat "$EVD/a04-live.tar.gz.sha256"
-  if [[ "$MODE" != --preflight && "$rc" == 0 ]]; then
+  if [[ "$MODE" != --preflight && "$rc" == 0 && -z "$P3" ]]; then
     /usr/bin/python3 scripts/smartdish_e_arch_owner_review.py --mode "$SMARTDISH_E_MODEL_MODE" --tar "$EVD/a04-live.tar.gz" \
       --sidecar "$EVD/a04-live.tar.gz.sha256" --repo "$WORK" --out "$EVD/qa" --source-sha "$PIN" --run-id "$RUN" 2>&1 | tee "$EVD/qa_console.log"
     qrc=${PIPESTATUS[0]}
@@ -220,6 +228,9 @@ if [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" == 1 ]]; then
   cp "$STATE/rtf04_native/rtf04_native_protocol" "$ROOT/native_recorder/rtf04_native_protocol"
 elif [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" != 0 ]]; then
   echo RTF04_NATIVE_FLAG_INVALID;exit 2
+fi
+if [[ -n "$P3" ]]; then
+  /usr/bin/python3 -c 'import sys;sys.path.insert(0,"scripts");from smartdish_qw02_auto_sensor_route import idle;sys.exit(0 if idle() else 2)' || { echo P3_OTHER_SIM_PRESENT;exit 2; }
 fi
 STARTED=1
 /usr/bin/python3 -u scripts/smartdish_e_product_supervisor.py --owner \

@@ -1,5 +1,5 @@
 """WSL2 actual private-model product candidate using the shared accepted E runner."""
-import argparse,functools
+import argparse,functools,os
 from pathlib import Path
 from smartdish_e_product_owner_scope import require_owner,fixture_mode,off_mode
 def main():
@@ -16,5 +16,10 @@ def main():
     from smartdish_e_product_session import session
     owner=dict(pin=a.pin,run_id=a.run_id,checkpoint=str(a.checkpoint) if a.checkpoint is not None else None,fixture=fixture_mode(),off=a.ai_off)
     a.mode="candidate";a.motion=True;a.mission="product"
-    run(a,product_session=functools.partial(session,owner=owner,ai_off=a.ai_off),owner=owner,ai_off=a.ai_off)
+    from smartdish_qw_to_return_p3_runtime import requested,session as p3_session,validate_scope
+    if requested(os.environ) is not None:
+        validate_scope(os.environ,owner,a.ai_off)
+        run(a,product_session=functools.partial(p3_session,owner=owner),owner=owner,ai_off=True,p3_no_goal=True)
+    else:
+        run(a,product_session=functools.partial(session,owner=owner,ai_off=a.ai_off),owner=owner,ai_off=a.ai_off)
 if __name__=="__main__":main()

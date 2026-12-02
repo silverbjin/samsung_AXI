@@ -152,7 +152,11 @@ def shutdown_managers(node,proc,rclpy,manager_clients,detail):
             result[name]="POST_SHUTDOWN_STATE_UNPROVEN"
     return result
 
-def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
+def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_no_goal=False):
+    if p3_no_goal:
+        from smartdish_qw_to_return_p3_runtime import validate_scope
+        require(product_session is not None and not ci_fixture,"P3_RUNTIME_SCOPE")
+        validate_scope(os.environ,owner,ai_off)
     if ai_off:
         from smartdish_e_product_mode import off_ci,OFF_SCOPE,OFF_VERDICT,OWNER_OFF_SCOPE,OWNER_OFF_VERDICT
         if owner is None:off_ci(os.environ,container=Path('/.dockerenv').is_file(),fixture=ci_fixture)
@@ -176,6 +180,9 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
     product_scope=CI_FIXTURE_SESSION if ci_fixture else "ACTUAL_E_SINGLE_WORLD_CI_C_PREDICTOR_DOUBLE" if owner is None else OWNER_SCOPE
     product_verdict=CI_FIXTURE_VERDICT if ci_fixture else "E_SINGLE_WORLD_CI_DOUBLE_L2_PASS" if owner is None else OWNER_VERDICT
     if ai_off:product_scope,product_verdict=(OWNER_OFF_SCOPE,OWNER_OFF_VERDICT) if owner is not None else (OFF_SCOPE,OFF_VERDICT)
+    if p3_no_goal:
+        from smartdish_qw_to_return_p3_runtime import SCOPE
+        product_scope=SCOPE;product_verdict="P3_ACTUAL_NO_GOAL_COMPLETE_NOT_ACCEPTANCE"
     if product_session is not None:require(a.motion and a.mode=="candidate" and a.mission=="product","E_PRODUCT_SCOPE")
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     evidence={"scope":"ACTUAL_NAV2_COMPUTE_PATH_ONLY_NO_MOTION","mode":a.mode,
@@ -698,7 +705,23 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
         if node:node.destroy_node()
         if initialized and rclpy.ok():rclpy.shutdown()
         if log:log.close()
-        if product_session is not None and "moving" in evidence and evidence["verdict"]=="FAIL":
+        if p3_no_goal:
+            # No product verdict or synthetic moving ECM result. Preserve all
+            # original shutdown errors; independently review the raw archive.
+            evidence["product_acceptance"]=False;evidence["goal_pass"]=False
+            evidence["owner_acceptance"]="HOLD"
+            if evidence["verdict"]=="ACTUAL_E_MISSION_COMPLETE_PENDING_SHUTDOWN":
+                try:
+                    require(evidence["navigate_to_pose_goals_sent"]==0 and evidence["motion_authorized"] is False and evidence["moving"]["nav_quiescent"] is True,"P3_NO_GOAL_FINAL")
+                    require(len(evidence.get("lifecycle_shutdown",{}))==3 and all(v=="ACK" for v in evidence["lifecycle_shutdown"].values()),"P3_LIFECYCLE_SHUTDOWN")
+                    require(evidence.get("quiescence",{}).get("paused") and evidence["quiescence"].get("clock_quiescent") and evidence["launch_child_review"]["pass"],"P3_SHUTDOWN_RED")
+                    from smartdish_qw02_shutdown_discriminator import audit as audit_ecm
+                    evidence["p3_ecm_audit"]=audit_ecm(out/"ecm_ticks.tsv")
+                    require(evidence["p3_ecm_audit"]["bad"]==0 and evidence["p3_ecm_audit"]["gaps"]==0,"P3_ECM_SHUTDOWN_RED")
+                    evidence["verdict"]=product_verdict
+                except Exception as exc:
+                    evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
+        elif product_session is not None and "moving" in evidence and evidence["verdict"]=="FAIL":
             # RED raw evidence is more valuable than spending the session budget
             # replaying a mission already known to be incomplete. Never claim PASS.
             evidence["moving"]["ecm_review"]={"pass":False,"scope":"RED_RAW_ECM_RETAINED_OFFLINE_REVIEW_REQUIRED",

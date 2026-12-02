@@ -80,13 +80,14 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "READY_PINNED_DIAGNOSTIC_RUNTIME_IMPLEMENTATION",
-    "prior_claim": "P3_ADMISSION_5d1a7c1",
-    "admission_pin": "15d2d2a70c53768006b23792c5257ca972515852",
-    "ci_run": 46995659131,
-    "scope": "P3_ONLY_PRESERVE_EXISTING_MOTION_AUTHORITY",
+    "status": "P3_RUNTIME_COMPONENT_CI_PENDING",
+    "claim": {
+      "id": "P3_RUNTIME_73bdda3",
+      "parent_head": "73bdda38a77018ef32a8aacab0701ff820bc0a00",
+      "scope": "NO_GOAL_RUNTIME_AND_ROUTE_SEQUENCE"
+    },
     "product_acceptance": false,
-    "next_action": "Implement separate matched-route diagnostic runtime with existing safety and consent, then native regression and actual no-goal preflight; no motion until explicit live admission and owner lock."
+    "next_after_ci": "JOIN_NATIVE_CI_THEN_ACTUAL_WSL2_NO_GOAL"
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1745,6 +1746,14 @@
           "goal_pass": false,
           "product_acceptance": false
         }
+      },
+      "runtime": {
+        "status": "PINNED_NO_GOAL_RUNTIME_AND_ROUTE_SEQUENCE_IMPLEMENTED_CI_PENDING",
+        "scope": "ACTUAL_NO_GOAL_FIRST; ROUTE_MOTION_HARD_BLOCKED",
+        "parent_head": "73bdda38a77018ef32a8aacab0701ff820bc0a00",
+        "tests_expected": 8,
+        "report": "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_RUNTIME_EDU_KO.md",
+        "product_acceptance": false
       }
     }
   }
