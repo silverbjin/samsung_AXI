@@ -26,7 +26,7 @@
     "TO_HOME": 0.41502
   },
   "baseline_native_rtf": null,
-  "next": "RTF06_TF_INGRESS_PRODUCT_INTEGRATION",
+  "next": "RTF07_MATCHED_LOCAL_PERFORMANCE_AB",
   "motion_authorization": "NONE",
   "owner_acceptance": "HOLD",
   "policy": {
@@ -274,7 +274,7 @@
       }
     },
     "RTF06": {
-      "status": "PRODUCT_INGRESS_CANDIDATE_PENDING_CI",
+      "status": "PASS_ACTUAL_CI_OFF_OWNER_AB_HOLD",
       "scope": "INDEPENDENT_RECORDER_TF_REPLAY_NOT_MAIN_BUFFER_RECEIPT",
       "source_run": "20261201T094853Z-4956",
       "rows": 407210,
@@ -298,6 +298,12 @@
         "error": null,
         "motion_authorization": "NONE",
         "duration_s": 2.74
+      },
+      "ci_off": {
+        "status": "PASS",
+        "run": 46793488727,
+        "source": "f20172ee8f37de987e27db4f579f1cc46edbce53",
+        "terminal_run": 46795175467
       }
     },
     "RTF05": {
@@ -346,6 +352,9 @@
         "terminal_run": 46790962734,
         "terminal_artifact": 15561658448
       }
+    },
+    "RTF07": {
+      "status": "PASSIVE_RVIZ_CANDIDATE_PENDING_CI_AND_OWNER_GUI"
     }
   },
   "owner_baseline_diagnostic": {

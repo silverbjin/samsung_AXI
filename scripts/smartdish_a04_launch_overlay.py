@@ -59,7 +59,7 @@ def patch_navigation_autostart(source):
     result="".join(lines);ast.parse(result)
     return result
 
-def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False):
+def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False,passive_rviz=False):
     from ament_index_python.packages import get_package_share_directory
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
     nav=Path(get_package_share_directory("nav2_bringup"))/"launch"
@@ -88,6 +88,13 @@ def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False):
             "        Node(package='nav2_lifecycle_manager',executable='lifecycle_manager',name='a04_clearance_lifecycle',\n"
             "             parameters=[{'use_sim_time':False,'autostart':True,'node_names':['a04_clearance_map_server']}],output='screen'),\n")
         patched["restaurant"]="from launch_ros.actions import Node\n"+patched["restaurant"].replace(anchor,extra)
+    rviz_receipt=None
+    if passive_rviz:
+        from smartdish_e_rtf07_passive_rviz import prepare
+        rviz_receipt=prepare(nav.parent/"rviz/nav2_default_view.rviz",out)
+        anchor="launch_arguments={'use_sim_time':'true'}.items()"
+        if patched["restaurant"].count(anchor)!=1:raise RuntimeError("RTF07_RVIZ_LAUNCH_DRIFT")
+        patched["restaurant"]=patched["restaurant"].replace(anchor,"launch_arguments={'use_sim_time':'true','rviz_config':"+repr(str(out/"passive.rviz"))+"}.items()")
     manifest={}
     for k in originals:
         ast.parse(patched[k])
@@ -96,5 +103,6 @@ def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False):
         (out/(k+".diff")).write_text("".join(difflib.unified_diff(sources[k].splitlines(True),patched[k].splitlines(True),fromfile=str(originals[k]),tofile=str(generated[k]))))
         manifest[k]={"installed_path":str(originals[k]),"source_sha256":sha256(sources[k].encode()).hexdigest(),"generated_sha256":sha256(patched[k].encode()).hexdigest()}
         if originals[k].read_text()!=sources[k]:raise RuntimeError("INSTALLED_SOURCE_MUTATED")
+    if rviz_receipt is not None:manifest["passive_rviz"]=rviz_receipt
     (out/"launch_overlay_manifest.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
     return generated["restaurant"],manifest

@@ -2,7 +2,7 @@ name: SmartDish RTF04 native product protocol
 on:
   workflow_dispatch:
   push:
-    branches: [feat/smartdish-rtf06-tf-ingress-product]
+    branches: [feat/smartdish-rtf06-tf-ingress-product, feat/smartdish-rtf07-owner-gui-stability]
 permissions:
   contents: read
 concurrency:
@@ -43,6 +43,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_smartdish_e_rtf04_owner_native.py' -v
           python -m unittest discover -s tests -p 'test_smartdish_e_rtf05*.py' -v
           python -m unittest discover -s tests -p 'test_smartdish_e_rtf06*.py' -v
+          python -m pip install PyYAML
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf07*.py' -v
           python -m py_compile scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_session.py
           python -m py_compile scripts/smartdish_e_arch_session_shadow.py scripts/smartdish_e_arch_owner_review.py
           bash -n scripts/smartdish_e_product_owner_once.sh scripts/smartdish_e_ci_synthetic_l2.sh
