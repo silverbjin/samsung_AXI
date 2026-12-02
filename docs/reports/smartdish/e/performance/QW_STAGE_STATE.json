@@ -743,7 +743,7 @@
     "event_ui": {
       "scope": "ACTUAL_OWNER_OFF_UI_SOURCE",
       "policy": "TK_FILE_EVENT_ROS_BLOCKING_EXECUTOR_V2",
-      "status": "CI_JOBS_SUCCESS_ACTUAL_DDS_TK_LOG_VERIFIED",
+      "status": "CI_ARTIFACTS_INDEPENDENTLY_VERIFIED_PASS",
       "prior_ab_job": "job_05cb127a777d",
       "live_test": "DISPATCHED",
       "source": "f5b5c415d73469df7f39ab71d2535c2f476f836e",
@@ -763,7 +763,34 @@
         "file_wakeups": 1,
         "goal_count": 0
       },
-      "job": "job_d656823125ba"
+      "job": "job_d656823125ba",
+      "artifacts": [
+        {
+          "id": 15587685872,
+          "sha256": "723234d8193c3c45a0da9fcdad90d1875452421f6003df4388261fb046fd841e",
+          "files": 1
+        },
+        {
+          "id": 15586611935,
+          "sha256": "a42ee08d5a00231f519ac9c6dfabb474519715daf993c7b54fabb664a1e7027e",
+          "files": 1
+        },
+        {
+          "id": 15586289389,
+          "sha256": "494dc127ab4de16673a2f9c4e6d1a2a8f7965628c2ea9c85260843e1d9d8fa12",
+          "files": 3
+        }
+      ],
+      "last_observation": {
+        "job": "job_d656823125ba",
+        "status": "running",
+        "started_at": null,
+        "output_empty": true,
+        "host": "DESKTOP-EDHHFAG",
+        "host_operational": true,
+        "agent_version": "0.23.60",
+        "scope": "DISPATCH_RECEIPT_ONLY_NOT_EXECUTION_PROOF"
+      }
     }
   }
 }
