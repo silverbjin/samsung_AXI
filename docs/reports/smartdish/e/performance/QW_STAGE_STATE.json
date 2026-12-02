@@ -80,7 +80,7 @@
   ],
   "next": {
     "task": "QW02_R08_640X480_TRIGGER_RUNTIME_QUALIFICATION",
-    "status": "COMPONENT_CANDIDATE_CI_PENDING",
+    "status": "READY_RUNTIME_IMPLEMENTATION",
     "product_acceptance": false
   },
   "orchestrator": {
@@ -558,7 +558,7 @@
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_FIXTURE_ACTUAL_PASS_320_DEFERRED",
       "R07": "PENDING",
-      "R08": "640X480_CONTRACT_CANDIDATE_CI_PENDING_RUNTIME_NOT_ACTIVE",
+      "R08": "640X480_COMPONENT_CI_JOIN_PASS_RUNTIME_WIRING_PENDING",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -823,6 +823,38 @@
         "comparison_scope": "NOT_MATCHED_CAUSAL",
         "product_acceptance": false
       }
+    },
+    "r08_640_component": {
+      "source_sha": "cfa8eee67b8f41f2b05e95acdd4a08ebe4896cb4",
+      "run": 46888493876,
+      "jobs": {
+        "contract": 143485887763,
+        "dds_tk": 143486018120,
+        "terminal": 143486448877
+      },
+      "tests": 10,
+      "modules": 2,
+      "join": "PASS_ZIP_SHA256_CRC_CONTENT",
+      "artifacts": [
+        {
+          "id": 15608077331,
+          "sha256": "b04a5ac00f3b369ce3adf6e04bd7a711f9d2a6dfc8c22365753a4249f50c61f4",
+          "files": 1
+        },
+        {
+          "id": 15607748201,
+          "sha256": "8a84475014f46b2edc3204764f9d97247a102cef21a0bd57b21a82b2022a6a35",
+          "files": 3
+        },
+        {
+          "id": 15607383530,
+          "sha256": "48d5e43c8e51d0e4957afb2b1dc24db02edabad3bdb9fa24310f530722c39d33",
+          "files": 1
+        }
+      ],
+      "scope": "COMPONENT_CAMERA_CONTRACT_AND_EXISTING_DDS_TK",
+      "product_acceptance": false,
+      "goal_pass": false
     }
   },
   "branch_management": {
@@ -958,7 +990,8 @@
       "QW06_OFFLINE_ONLY",
       "R02_EVENT_UI_DDS_TK",
       "R06_TRIGGER_640_FIXTURE",
-      "R08_320_PURE_CONTRACT"
+      "R08_320_PURE_CONTRACT",
+      "R08_640_CAMERA_CONTRACT_AND_SDF_ONLY"
     ],
     "actual_diagnostic_pass": [
       "R03_FRONT_REMOVAL_ALL_ACTIVE_42_26",
