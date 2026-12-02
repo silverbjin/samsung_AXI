@@ -15,3 +15,6 @@ Each changed executable contract requires actual product RTF, comparison and rep
 
 ## 최신 사용자 지시 — 제품 센서 보존 및 ECM 개발 동결
 이 절은 앞선 FRONT_OFF 제품 활성화 지시보다 우선한다. 진단용 전방 센서 제거는 최종 제품에 반영하지 않는다. 기존 제품 센서 및 안전 계약을 보존하고 트레이 RGB 320×280 후보를 실제 GUI AI OFF 제품에 통합한다. 해상도 단독 효과는 동일 센서/주파수/UI/미션 조건의 640×480 대조군과 비교한다. Trigger 변경은 별도 요인으로 검증한다. ECM 종료 근본 원인 추가 개발은 동결하며 기존 RED 증거 및 최종 인수 HOLD를 유지한다. 이벤트 UI 독립 JOIN job_4a80c4253165 성공, 145개 파일 검증, 제품 인수 아님. 다음 작업은 실제 카메라 실행 경로 활성화 및 독립 검수이다.
+
+## 2026-12-02 최신 지시 — R08 우선 적용
+640×480 RGB, packed 921600 bytes 유지. 320×280 보류, 전방 RGB/LiDAR/IMU/Contact/물리/안전 계약 유지. TRAY_TRIGGERED만 동일 baseline과 비교한다. 320×280 증거는 역사적 명시 옵션으로 보존한다. ProductRuntime.arm_verified 상시 RGB 의존 및 startup/B QA를 phase-aware 계약으로 검증한 후 후보에서만 활성화한다. 검증된 LOAD 후 trigger, fresh RGB, no-frame 구간, UUID/transfer/stack 결합 필수. AI OFF에 C/AI/capture 요청 토픽을 추가하지 않는다. 최종 인수 HOLD.

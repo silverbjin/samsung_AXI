@@ -1,4 +1,4 @@
-"""R08 pure camera phase contract; no transport, no motion and no runtime activation."""
+"""R08 phase trace contract; 640x480 qualification, historical 320x280 review."""
 import re
 from dataclasses import dataclass
 LEGS=("TO_TABLE","TO_RETURN","TO_HOME")
@@ -27,11 +27,13 @@ class LoadWindow:
 def trigger_allowed(*,phase,destination,at_table,stop_verified,nav_active,transfer_verified):
     return (phase in ("LOADING","CAPTURING") and destination=="T03" and at_table is True
             and stop_verified is True and nav_active is False and transfer_verified is True)
-def review(window,legs,triggers,frames,monitor):
+def review(window,legs,triggers,frames,monitor,*,resolution=(640,480)):
     """Inputs must be independently recorded originals, not reconstructed phase labels.
     monitor certifies continuous image observation, including no-frame intervals;
     integration must provide real observer receipt and verify its source hash.
     """
+    need(resolution in ((640,480),(320,280)),"RESOLUTION_POLICY")
+    width,height=resolution
     window.verify()
     need([x["leg"] for x in legs]==list(LEGS),"LEGS")
     prev=0
@@ -56,8 +58,8 @@ def review(window,legs,triggers,frames,monitor):
     for f in frames:
         ts=stamp(f["sim_ns"]);tid=f["trigger_id"]
         need(tid in by and tid not in seen and by[tid]<ts<window.return_start_ns and ts>last,"FRAME_WINDOW_OR_DUPLICATE")
-        need(f["frame_id"]=="smartdish_tray_optical" and (f["width"],f["height"],f["bytes"])==(320,280,268800) and digest(f["rgb_sha256"]),"FRAME")
+        need(f["frame_id"]=="smartdish_tray_optical" and (f["width"],f["height"],f["bytes"])==(width,height,width*height*3) and digest(f["rgb_sha256"]),"FRAME")
         need(not any(x["start_sim_ns"]<=ts<=x["end_sim_ns"] for x in legs),"FRAME_DURING_NAV")
         seen.add(tid);last=ts;fresh+=int(ts>window.load_event_ns)
     need(fresh>=1,"NO_FRESH_POST_LOAD")
-    return dict(scope="PHASE_TRACE_CONTRACT_ONLY",triggers=len(triggers),frames=len(frames),post_load_frames=fresh,nav_frames=0,product_acceptance=False)
+    return dict(scope="PHASE_TRACE_CONTRACT_ONLY",triggers=len(triggers),frames=len(frames),post_load_frames=fresh,nav_frames=0,width=width,height=height,product_acceptance=False)

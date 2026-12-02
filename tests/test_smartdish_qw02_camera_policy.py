@@ -19,6 +19,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(one(prepare(b,"TRAY_2HZ"),TRAY)[1].findtext("update_rate"),"2")
         self.assertEqual(len(sensors(prepare(b,"TRAY_OFF"))),3)
         self.assertEqual(one(prepare(b,"TRAY_TRIGGERED"),FRONT)[1].findtext("update_rate"),"30")
+    def test_trigger_640_only_changes_trigger_fields(self):
+        base=ET.fromstring(XML)
+        candidate=prepare(base,"TRAY_TRIGGERED")
+        tray=one(candidate,TRAY)[1]
+        self.assertEqual((tray.findtext("camera/image/width"),tray.findtext("camera/image/height")),("640","480"))
+        self.assertEqual(tray.findtext("update_rate"),"5")
+        self.assertEqual(tray.findtext("camera/triggered"),"true")
+        self.assertEqual(tray.findtext("camera/trigger_topic"),TRIGGER)
+        tray.find("camera").remove(tray.find("camera/triggered"))
+        tray.find("camera").remove(tray.find("camera/trigger_topic"))
+        self.assertEqual(ET.tostring(candidate),ET.tostring(base))
     def test_admission(self):
         for p in ("IDLE","TO_TABLE","TO_RETURN","TO_HOME","WAIT_LOADING","UNLOADING"):
             self.assertFalse(permit_trigger(p,True,True,False))
