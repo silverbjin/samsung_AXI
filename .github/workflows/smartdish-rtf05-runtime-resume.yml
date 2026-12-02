@@ -1,0 +1,118 @@
+name: SmartDish RTF05 runtime continuation
+on:
+  push:
+    branches: [main, infra/smartdish-rtf05-runtime-resume]
+    paths: ['.github/smartdish/rtf80_continue/rtf05_runtime_recipe.json','.github/smartdish/rtf80_continue/rtf05_resume.py','.github/workflows/smartdish-rtf05-runtime-resume.yml','.github/workflows/smartdish-rtf04-product-protocol.yml']
+  workflow_run:
+    workflows: ['SmartDish RTF04 native product protocol']
+    branches: [feat/smartdish-e-observation-performance]
+    types: [completed]
+  schedule:
+    - cron: '12,27,42,57 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-rtf05-runtime-continuation
+  cancel-in-progress: false
+jobs:
+  route:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      route: ${{ steps.route.outputs.route }}
+      candidate: ${{ steps.route.outputs.candidate }}
+      run_id: ${{ steps.route.outputs.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: route
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/smartdish/rtf80_continue/rtf05_resume.py route
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: rtf05-runtime-route-${{ github.run_id }}
+          path: rtf05-route.json
+  candidate:
+    needs: route
+    if: github.ref != 'refs/heads/main' || needs.route.outputs.route == 'PUBLISH'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 6c90c9dac0672ae5b5485dfe203ae073e85d9874
+          path: product
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          python .github/smartdish/rtf80_continue/rtf05_resume.py apply product
+          python -m unittest discover -s product/tests -p 'test_smartdish_e_rtf05*.py' -v
+          python -m compileall -q product/scripts/smartdish_e_rtf05_runtime.py product/scripts/smartdish_e_arch_safety_process.py product/scripts/smartdish_e_arch_session_shadow.py product/scripts/smartdish_e_arch_owner_review.py
+  publish:
+    needs: [route,candidate]
+    if: github.ref == 'refs/heads/main' && needs.route.outputs.route == 'PUBLISH'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      candidate: ${{ steps.publish.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 6c90c9dac0672ae5b5485dfe203ae073e85d9874
+          path: product
+          persist-credentials: true
+      - id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/smartdish/rtf80_continue/rtf05_resume.py publish product
+  dispatch:
+    needs: [route,publish]
+    if: ${{ always() && github.ref == 'refs/heads/main' && (needs.publish.result == 'success' || needs.route.outputs.route == 'DISPATCH') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PIN: ${{ needs.publish.outputs.candidate || needs.route.outputs.candidate }}
+        run: python .github/smartdish/rtf80_continue/rtf05_resume.py dispatch "$PIN"
+  terminal:
+    needs: route
+    if: needs.route.outputs.route == 'TERMINAL'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PIN: ${{ needs.route.outputs.candidate }}
+          RUN: ${{ needs.route.outputs.run_id }}
+        run: python .github/smartdish/rtf80_continue/rtf05_resume.py terminal "$PIN" "$RUN"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtf05-runtime-terminal-${{ github.run_id }}
+          path: rtf05-terminal/
+          if-no-files-found: warn
