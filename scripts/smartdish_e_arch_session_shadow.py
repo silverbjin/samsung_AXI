@@ -48,7 +48,7 @@ class SessionShadow:
         self.root=Path(root).resolve()
         self.source=source;self.run=run;self.sources=sources
         self.children={};self.errors=[];self.started_ns=None
-        self.geometry=geometry;self.safety=safety;self.socket=None;self.health=None;self.nav_events=[];self.resource=None
+        self.geometry=geometry;self.safety=safety;self.socket=None;self.health=None;self.nav_events=[];self.resource=None;self.perf=None
         self.negative_case=negative_case;self.ai_enabled=ai_enabled;self.owner_observation=owner_observation
         if owner_observation is not None and (not safety or negative_case is not None or preaccept):raise ValueError("ARCH_OWNER_SHADOW_SCOPE")
         self.nominal_transition=os.environ.get("SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW")=="1"
@@ -58,6 +58,18 @@ class SessionShadow:
     def start(self):
         self.started_ns=time.monotonic_ns()
         try:
+            from smartdish_e_arch_contact_admission import requested,admit,verify,seal_owner
+            native=None
+            if requested(os.environ):
+                if not self.safety or self.preaccept or self.negative_case is not None or not self.nominal_transition:
+                    raise ValueError("ARCH_CONTACT_PROJECTION_SESSION_SCOPE")
+                owner_native=self.owner_observation is not None
+                root=self.root.parent.parent;repo=Path(__file__).resolve().parents[1]
+                if owner_native:
+                    if self.ai_enabled or self.owner_observation["mode"]!="off":raise ValueError("RTF80_NATIVE_OWNER_MODE")
+                    seal_owner(root,self.source,self.run,repo)
+                else:admit(root,self.source,self.run)
+                native=verify(root,self.source,self.run,repo,owner=owner_native)
             self.root.mkdir(parents=True,exist_ok=False)
             config=self.root/"manifest.json"
             config.write_text(json.dumps(manifest(self.sources,self.ai_enabled),indent=2)+"\n")
@@ -70,8 +82,29 @@ class SessionShadow:
                     log.close()
                     raise
                 self.children[name]=(p,log)
-            spawn("recorder","smartdish_e_arch_recorder_node.py",["--manifest",str(config),
-                "--out",str(self.root/"raw"),"--source-sha",self.source,"--run-id",self.run,"--gzip"])
+            from smartdish_e_rtf04_owner_native import requested as recorder_requested,ci_requested,admit as admit_recorder,admit_ci,CI_SCOPE,SCOPE
+            owner_rec=recorder_requested(os.environ);ci_rec=ci_requested(os.environ)
+            from smartdish_e_rtf05_runtime import requested as tf_requested
+            offline_tf=tf_requested(os.environ)
+            if offline_tf and (not (owner_rec or ci_rec) or self.ai_enabled or not self.safety or not self.nominal_transition or self.preaccept or self.negative_case is not None):
+                raise ValueError("RTF05_SESSION_SCOPE")
+            if owner_rec or ci_rec:
+                if owner_rec==ci_rec or (self.owner_observation is not None)!=owner_rec or self.ai_enabled or not self.safety or not self.nominal_transition or self.preaccept or self.negative_case is not None:
+                    raise ValueError("RTF04_NATIVE_SESSION_SCOPE")
+                from smartdish_e_rtf80_native_lifecycle import NativeChild
+                rows=manifest(self.sources,False);root=self.root.parent.parent;repo=Path(__file__).resolve().parents[1]
+                binary=admit_ci(root,repo,self.source,self.run,rows) if ci_rec else admit_recorder(root,repo,self.source,self.run,self.owner_observation,rows)
+                raw=self.root/"raw"
+                command=[str(binary),str(raw),self.source,self.run,*[v for x in rows for v in (x["topic"],x["type"],x["qos"])]]
+                child=NativeChild(raw,rows,self.source,self.run,command,scope=CI_SCOPE if ci_rec else SCOPE)
+                child.start()
+                # Existing common close path signals both observer children
+                # once, joins both and records exit evidence. Conversion runs
+                # only after the entire product supervisor has exited cleanly.
+                self.children["recorder"]=(child.proc,child.log)
+            else:
+                spawn("recorder","smartdish_e_arch_recorder_node.py",["--manifest",str(config),
+                    "--out",str(self.root/"raw"),"--source-sha",self.source,"--run-id",self.run,"--gzip"])
             if self.safety:
                 gp=self.root.parent/"static/geometry.json";cp=self.root.parent/"static/contact_sources.json"
                 if json.loads(gp.read_text())!=self.geometry or json.loads(cp.read_text())!=self.sources:
@@ -81,6 +114,8 @@ class SessionShadow:
                     geometry_path=str(gp),geometry_sha256=hashlib.sha256(gp.read_bytes()).hexdigest(),
                     contact_sources_path=str(cp),contact_sources_sha256=hashlib.sha256(cp.read_bytes()).hexdigest())
                 if self.owner_observation is not None:config_data["owner_observation"]=self.owner_observation
+                if native is not None:config_data["contact_projection"]=native
+                if offline_tf:config_data["tf_evidence_mode"]="OFFLINE_AFTER_CLEAN_SUPERVISOR"
                 cfg.write_text(json.dumps(config_data,indent=2)+"\n")
                 self.socket,child=pair()
                 try:
@@ -89,10 +124,40 @@ class SessionShadow:
                 finally:child.close()
                 self.health=HeartbeatReceiver(self.socket,self.root,self.source,self.run,offer=self.online.offer if self.online else None,prepare_offer=self.preaccept.offer if self.preaccept else None)
                 self.resource=ResourceProbe(self.root,self.source,self.run)
+                self.start_performance_probe()
             else:
                 spawn("tf","smartdish_e_arch_tf_probe_node.py",["--out",str(self.root/"tf"),"--history",
                     *[v for name in DISHES for v in ("--dish",name)]])
         except Exception as exc:self.errors.append("START:"+repr(exc))
+    def start_performance_probe(self):
+        # Optional, diagnostic-only, explicit Owner OFF request. Existing
+        # authority and required shadow children are unchanged.
+        if os.environ.get("SMARTDISH_E_PERF_NATIVE")!="1":return
+        try:
+            if (self.owner_observation is None or self.ai_enabled or self.negative_case is not None
+                or self.preaccept is not None or os.environ.get("GZ_PARTITION")!="smartdish_a04_owner_"+self.run):
+                raise ValueError("PERF_OWNER_OFF_SCOPE")
+            from smartdish_e_perf_probe import ProbeChild
+            topics=[] if os.environ.get("SMARTDISH_E_RTF80_MEASURE")=="1" else [t for t in ("/smartdish/a04/contact/c000","/smartdish/a04/contact/c025") if t in self.sources]
+            self.perf=ProbeChild(self.root,self.source,self.run,"restaurant",topics)
+            self.perf.start()
+        except Exception as exc:
+            # Missing optional diagnostics will HOLD performance review,
+            # not grant motion or suppress an existing required fault.
+            (self.root/"perf_native_start_error.json").write_text(json.dumps(dict(
+                scope="OPTIONAL_PERF_DIAGNOSTIC_NOT_ACCEPTANCE",source_sha=self.source,
+                run_id=self.run,status="PERF_DIAGNOSTIC_HOLD",error=type(exc).__name__))+"\n")
+    def startup_ready(self):
+        from smartdish_e_arch_startup_data import read_pair,atomic
+        if self.errors or set(self.children)!={"recorder","tf"} or any(p.poll() is not None for p,_ in self.children.values()):
+            raise RuntimeError("ARCH_STARTUP_DATA_CHILD")
+        if self.health is None or self.health.error:
+            raise RuntimeError("ARCH_STARTUP_DATA_HEALTH")
+        row=read_pair(self.root,self.source,self.run)
+        if row is None:return False
+        if self.owner_observation is not None:row["scope"]="OWNER_NOMINAL_OBSERVATION_STARTUP_ONLY"
+        atomic(self.root/"startup_admitted.json",row)
+        return True
     def nav_event(self,kind,body,at,extra,ids=None):
         if not self.safety:return
         try:
@@ -126,6 +191,7 @@ class SessionShadow:
             p.send_signal(signal.SIGTERM)
         return d
     def close(self):
+        if self.perf is not None:self.perf.request_stop()
         rows={}
         for name,(p,log) in self.children.items():
             try:
@@ -159,6 +225,10 @@ class SessionShadow:
                 r=self.resource.close()
                 if not r["stopped"] or r["error"] or not r["samples"]:self.errors.append("RESOURCE_PROBE:"+str(r))
             except Exception as exc:self.errors.append("RESOURCE_CLOSE:"+repr(exc))
+        if self.perf is not None:
+            try:self.perf.close()
+            except Exception as exc:
+                (self.root/"perf_native_close_error.json").write_text(json.dumps(dict(scope="OPTIONAL_PERF_DIAGNOSTIC_NOT_ACCEPTANCE",status="PERF_DIAGNOSTIC_HOLD",error=type(exc).__name__)))
         if self.safety:
             try:(self.root/"identity_sent.json").write_text(json.dumps(self.nav_events,indent=2)+"\n")
             except Exception as exc:self.errors.append("IDENTITY_RECEIPT:"+repr(exc))

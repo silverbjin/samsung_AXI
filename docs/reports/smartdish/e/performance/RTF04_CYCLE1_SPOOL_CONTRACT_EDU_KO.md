@@ -1,0 +1,2 @@
+# RTF04 Cycle 1 — binary spool compatibility contract
+Versioned frame header, exact seq/monotonic receive time/topic/type/CDR/SHA256, bounded lengths/count/total, truncation/duplicate/time/hash/trailing rejection. Full post-capture legacy JSONL gzip materialization using existing canonical encoder, exact logical SHA and no overwrite, original archive immutable. Offline only until actual native DDS recorder and fault qualification. No live recorder changes or safety authority change; next C++ generic subscription fixture.

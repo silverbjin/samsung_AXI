@@ -1,0 +1,4 @@
+# Goal continuation admission and stale state assertion recovery
+- Actual existing goal supervisor46608212659 dispatched exact candidate813572337147a885886e8c3ed089b9da57d219dd into child46608279326. No cancel/rerun. The source of that child is immutable.
+- Independent legacy state L0 run46607795592: all 20 existing unit tests passed; final hard-coded historical next_task PERF05_RUNTIME_MANIFEST assertion failed after real cursor advanced PERF06_INTEGRATION. Replace only historical assertion with actual validated state next_task plus completed-profile result contract. No safety test relaxed. 
+- Existing registered scan recipe admits fixed goal-loop controller workflow path in addition to original paths; optional dedicated priority qualification test only when its trusted source is present. Update workflow git blob in registry. This commit changes no motion code; a future candidate requires evidence and new exact pin.

@@ -1,0 +1,5 @@
+# AUTO08 producer explicit terminal relay (no main registration)
+- Verified actual controller dispatch via worker run46601165686 and actual development successor46602256069; both explicit workflow_dispatch. Default-branch PR74 remains draft, not required for this route.
+- Existing two PERF06 producer workflows append fixed last-job relay after final receipt; no physical scripts changed. Reusable relay authenticates repo, feature branch, current immutable source, workflow path, attempt1, final job and artifact identity. Worker bounded wait handles producer not-yet-terminal. No cron, no paid fallback, no main or Owner action.
+- Replay CI uses actual historical RED46598530813, dispatches controller on fixed branch and independently checks terminal worker route selection DUPLICATE_HOLD and skipped AI/write stages. No product or AI rerun. Existing product acceptance remains HOLD. 
+- Only explicit terminal producer routes registered. Current actual classifier seal PASS; arbitrary runtime repair and green PERF07 development recipe still not registered. 

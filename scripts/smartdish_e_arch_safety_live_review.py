@@ -42,6 +42,9 @@ def audit(root,source,run,bqa,*,owner_mode=None):
         from smartdish_e_arch_owner_observation import expected_receipt
         need(cfg.get("owner_observation")==js(s/"owner_admission.json")==expected_receipt(source,run,owner_mode),"ARCH_OWNER_ADMISSION_RECEIPT")
     else:need("owner_observation" not in cfg and not (s/"owner_admission.json").exists(),"ARCH_CI_OWNER_SCOPE")
+    from smartdish_e_arch_contact_admission import verify_receipt
+    projection=verify_receipt(root,source,run,Path(__file__).resolve().parents[1],cfg)
+    need(owner_mode is None or projection is None,"ARCH_CONTACT_PROJECTION_OWNER_NOT_ADMITTED")
     need(cfg["geometry_sha256"]==sha(p/"static/geometry.json") and cfg["contact_sources_sha256"]==sha(p/"static/contact_sources.json"),"ARCH_SAFETY_STATIC_HASH")
     need(not proc["errors"] and set(proc["children"])=={"recorder","tf"} and all(x["early_exit"] is None and not x["forced"] and x["exit"]==0 for x in proc["children"].values()),"ARCH_SAFETY_CHILD_EXIT")
     writer=js(s/"writer_receipt.json");sent=js(s/"heartbeat_sent.json");received=js(a/"health_receipt.json")
@@ -115,7 +118,7 @@ def audit(root,source,run,bqa,*,owner_mode=None):
                 else:
                     if nominal_window is None:
                         ev=accepted_rows[ident["goal_uuid"]]
-                        nominal_window=RegistrationWindow(ident)
+                        nominal_window=RegistrationWindow(ident,retry_original_pairs=bool(cfg.get("contact_projection",{}).get("registration_retry")=="BOUNDED_ORIGINAL_V1"))
                         nominal_seed=seed_idle_transition(nominal_window,ev["event"],ev["received_ns"],stop_by_seq.get(ev["event"]["seq"]-1),prior_row)
                     need(row["nominal_registration_handoff"]==nominal_seed,"ARCH_NOMINAL_HANDOFF_ORIGINAL_JOIN")
                     need(nominal_window.observe(ident,row["pose_tf"],now)==row["registration_candidate"],"ARCH_NOMINAL_REGISTRATION_RECOMPUTE")
@@ -167,13 +170,18 @@ def audit(root,source,run,bqa,*,owner_mode=None):
         expected_b={"off":OWNER_OFF_QA,"fixture":"E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS","private":"E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS"}[owner_mode]
     b_ok=bool(bqa and bqa.get("verdict")==expected_b and bqa.get("source_sha")==source and str(bqa.get("run_id"))==run)
     passed=b_ok and all(d["samples"]>0 and not d["faults"] and d["health"]["pass_"] for d in metrics.values())
-    return dict(scope="ACTUAL_PRODUCT_NOMINAL_ACCEPTED_TO_STOP_SHADOW_COMPARISON",
+    result=dict(scope="ACTUAL_PRODUCT_NOMINAL_ACCEPTED_TO_STOP_SHADOW_COMPARISON",
         source_sha=source,run_id=run,history_sha256=h.hexdigest(),history_rows=count,
         identity_events=9,heartbeat_count=len(hb),cm_requests=len(requests),cm_responses=len(responses),
         legs=metrics,b_independent_qa="PASS" if b_ok else "NOT_PASS",
         result="NOMINAL_SHADOW_COMPARISON_PASS" if passed else "NOMINAL_SHADOW_COMPARISON_FAIL",
         not_proven=["pre_accept_safety","actual_negative_physics","actual_cancel_stop_on_new_fault","live_authority_switch"],
         motion_authorization="NONE",existing_live_guard="UNCHANGED",safety_equivalence="NOT_PROVEN")
+    if projection is not None:
+        need(all(v<=projection["contact_counts"].get(t,0) for t,v in prior_row["inputs"]["contact"]["counts"].items()),"ARCH_CONTACT_PROJECTION_HISTORY_COUNT")
+        result["contact_projection"]=projection
+    return result
+
 def main():
     from smartdish_e_product_qa_adapter import intake
     p=argparse.ArgumentParser()

@@ -14,12 +14,25 @@ import threading
 import time
 
 
+class MeasuredQueue(Queue):
+    """Queue high-water measurement under the existing Queue mutex.
+    _put executes only after successful admission; no extra lock or sampling.
+    """
+    def __init__(self, maxsize):
+        super().__init__(maxsize=maxsize)
+        self.high_water = 0
+
+    def _put(self, item):
+        super()._put(item)
+        self.high_water = max(self.high_water, self._qsize())
+
+
 class RawBuffer:
     """Single producer, single consumer, bounded, non-blocking admission."""
     def __init__(self, capacity):
         if type(capacity) is not int or not 1 <= capacity <= 65536:
             raise ValueError("ARCH_QUEUE_CAPACITY")
-        self.queue = Queue(maxsize=capacity)
+        self.queue = MeasuredQueue(maxsize=capacity)
         self.capacity = capacity
         self.received = self.dropped = 0
         self.closed = False
@@ -35,6 +48,34 @@ class RawBuffer:
         except Full:
             self.dropped += 1
             return False
+
+
+class CanonicalRowEncoder:
+    """Exact schema-v1 JSONL encoding with bounded immutable token cache.
+    No payload or CDR digest cache; all original byte and order contracts remain.
+    """
+    def __init__(self):
+        self.tokens = {}
+
+    def encode(self, seq, topic, typ, payload, received):
+        # Keep old json.dumps semantics for noncanonical direct API callers.
+        if type(seq) is not int or type(received) is not int or type(topic) is not str or type(typ) is not str:
+            row = dict(seq=seq, topic=topic, ros_type=typ, receive_steady_ns=received,
+                       cdr_base64=base64.b64encode(payload).decode("ascii"),
+                       cdr_sha256=hashlib.sha256(payload).hexdigest())
+            return (json.dumps(row, sort_keys=True, allow_nan=False) + "\n").encode()
+        key = (topic, typ)
+        pair = self.tokens.get(key)
+        if pair is None:
+            pair = (json.dumps(typ, ensure_ascii=True).encode(),
+                    json.dumps(topic, ensure_ascii=True).encode())
+            if len(self.tokens) < 256:
+                self.tokens[key] = pair
+        return (b'{"cdr_base64": "' + base64.b64encode(payload) +
+                b'", "cdr_sha256": "' + hashlib.sha256(payload).hexdigest().encode() +
+                b'", "receive_steady_ns": ' + str(received).encode() +
+                b', "ros_type": ' + pair[0] + b', "seq": ' + str(seq).encode() +
+                b', "topic": ' + pair[1] + b'}\n')
 
 
 class RawRecorder:
@@ -66,6 +107,7 @@ class RawRecorder:
                 stream = gzip.GzipFile(fileobj=f, mode="wb", compresslevel=1, mtime=0) if self.compressed else f
                 pending = bytearray()
                 pending_rows = 0
+                encoder = CanonicalRowEncoder()
                 def flush_batch():
                     nonlocal pending_rows
                     if pending:
@@ -81,10 +123,7 @@ class RawRecorder:
                         except Empty:
                             flush_batch()
                             continue
-                        row = dict(seq=seq, topic=topic, ros_type=typ, receive_steady_ns=received,
-                                   cdr_base64=base64.b64encode(payload).decode("ascii"),
-                                   cdr_sha256=hashlib.sha256(payload).hexdigest())
-                        raw = (json.dumps(row, sort_keys=True, allow_nan=False) + "\n").encode()
+                        raw = encoder.encode(seq, topic, typ, payload, received)
                         # Bound memory by 64 KiB plus at most one complete original row.
                         # Do not alter JSONL bytes, record order, queue admission or CDR hash.
                         pending.extend(raw)
@@ -112,7 +151,8 @@ class RawRecorder:
                        source_sha=self.source_sha, run_id=self.run_id,
                        received=self.buffer.received, dropped=self.buffer.dropped,
                        written=self.written if stopped else None,
-                       capacity=self.buffer.capacity, writer_stopped=stopped,
+                       capacity=self.buffer.capacity, queue_high_water=self.buffer.queue.high_water if stopped else None,
+                       writer_stopped=stopped,
                        writer_error=self.writer_error if stopped else "ARCH_WRITER_TIMEOUT",
                        raw_sha256=self.digest.hexdigest() if stopped else None,
                        raw_file=self.raw_file, raw_compression='gzip' if self.compressed else 'none',

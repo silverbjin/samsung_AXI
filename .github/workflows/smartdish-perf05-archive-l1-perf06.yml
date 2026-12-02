@@ -1,0 +1,138 @@
+name: SmartDish PERF05 archive L1 to PERF06 actual pair
+on:
+  push:
+    branches: [feat/smartdish-e-observation-performance]
+    paths:
+      - 'docs/reports/smartdish/e/performance/PERF05_L1_PERF06_REQUEST.json'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: smartdish-perf-auto
+  cancel-in-progress: false
+jobs:
+  archive-l1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact predecessor and scope admission
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = silverbjin/samsung_AXI
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-e-observation-performance
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/feat/smartdish-e-observation-performance" --jq .object.sha)" = "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15460814811/zip" > "$RUNNER_TEMP/l0-final.zip"
+          echo "52a9074fdfe0241d42342a8622ebf1ad5f434218cc6fddb3a3497ac1d7bb31c3  $RUNNER_TEMP/l0-final.zip" | sha256sum -c -
+          PYTHONPATH=scripts python - <<'PY'
+          import json,os,subprocess,zipfile
+          from pathlib import Path
+          d=Path("docs/reports/smartdish/e/performance")
+          s=json.loads((d/"PERF_AUTO_STATE.json").read_text())
+          q=json.loads((d/"PERF05_L1_PERF06_REQUEST.json").read_text())
+          assert q["scope"]=="PERF05_MANIFEST_ARCHIVE_L1_THEN_PERF06_PAIRED_L2" and q["max_ai_calls"]==0
+          assert s["next_task"]=="PERF05_RUNTIME_MANIFEST" and s["task_status"]=="L0_INTEGRATED_PASS_L1_PENDING"
+          assert s["completed"]["PERF05_RUNTIME_MANIFEST_L0"]["integrated_sha"]=="04499e56d3abed6ec04dfc17980d2f37bad76dbf"
+          assert s["completed"]["PERF05_RUNTIME_MANIFEST_L0"]["result"]=="PASS_INTEGRATED_L0_ONLY" and s["motion_authorization"]=="NONE"
+          with zipfile.ZipFile(Path(os.environ["RUNNER_TEMP"])/"l0-final.zip") as z:
+              assert z.testzip() is None
+              r=json.loads(z.read("result.json"))
+          assert r["result"]=="PASS_INTEGRATED_L0_ONLY_L1_PENDING" and r["sealed_sha"]==q["basis"] and all(v=="success" for v in r["stages"].values())
+          for path,blob in q["functional_git_blob"].items():
+              assert subprocess.check_output(["git","hash-object",path],text=True).strip()==blob,path
+          PY
+      - name: Actual archive I/O and independent profile verification
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==1.26.4 scipy==1.12.0 pandas==2.2.3 matplotlib==3.9.2 Pillow==10.2.0 PyYAML==6.0.2
+          mkdir -p proof
+          PYTHONPATH=scripts python tests/smartdish_e_perf_manifest_archive_l1.py | tee proof/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf05-manifest-archive-l1-${{ github.run_id }}
+          path: proof/
+  seal-l1:
+    needs: archive-l1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf05-manifest-archive-l1-${{ github.run_id }}
+          path: proof
+      - name: Advance only exact L1 success to PERF06
+        run: |
+          set -euo pipefail
+          branch=feat/smartdish-e-observation-performance
+          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads(Path("proof/result.json").read_text())
+          assert r["result"]=="PERF05_MANIFEST_ARCHIVE_L1_PASS" and r["source_sha"]==os.environ["GITHUB_SHA"] and r["run_id"]==os.environ["GITHUB_RUN_ID"] and r["case_count"]==18
+          d=Path("docs/reports/smartdish/e/performance");p=d/"PERF_AUTO_STATE.json";s=json.loads(p.read_text())
+          assert s["task_status"]=="L0_INTEGRATED_PASS_L1_PENDING" and "PERF05_RUNTIME_MANIFEST_L1" not in s["completed"]
+          s["completed"]["PERF05_RUNTIME_MANIFEST_L1"]={"source_sha":r["source_sha"],"run_id":int(r["run_id"]),"result":"PASS_ARCHIVE_IO_FIXTURE_ONLY"}
+          s["next_task"]="PERF06_INTEGRATION";s["task_status"]="READY_FOR_ACTUAL_PAIR"
+          p.write_text(json.dumps(s,indent=2)+"\n")
+          (d/("PERF05_MANIFEST_L1_"+r["run_id"]+"_EDU_KO.md")).write_text("# PERF05 Manifest archive interface L1\n\n- Actual archive write, tar seal, independent intake and profile verifier; synthetic metadata, not a physical run.\n- Result: "+json.dumps(r,ensure_ascii=False)+"\n- Next: same-run PERF06 actual paired OFF and synthetic ON. Owner HOLD, no authority change.\n")
+          PY
+          git add docs/reports/smartdish/e/performance/PERF_AUTO_STATE.json docs/reports/smartdish/e/performance/PERF05_MANIFEST_L1_*_EDU_KO.md
+          git -c user.name='smartdish-ci[bot]' -c user.email='smartdish-ci[bot]@users.noreply.github.com' commit -m 'docs(SmartDish): seal PERF05 archive interface L1 and advance to PERF06'
+          git push origin "HEAD:refs/heads/$branch"
+  perf06-pair:
+    needs: [archive-l1, seal-l1]
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/smartdish-perf06-pair.yml
+  final:
+    needs: [archive-l1, seal-l1, perf06-pair]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Seal stage receipt without automatic product release
+        env:
+          L1: ${{ needs.archive-l1.result }}
+          SEAL: ${{ needs.seal-l1.result }}
+          PAIR: ${{ needs.perf06-pair.result }}
+        run: |
+          mkdir -p final
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          s={k:os.environ[k] for k in ("L1","SEAL","PAIR")}
+          r=dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],stages=s,result="REVIEW_PERF06_PAIR_EVIDENCE" if all(v=="success" for v in s.values()) else "HOLD_OR_FAIL",owner_acceptance="HOLD",motion_authorization="NONE")
+          Path("final/result.json").write_text(json.dumps(r,indent=2))
+          Path("final/EDU_KO.md").write_text("# PERF05 L1 / PERF06 terminal record\n\n"+json.dumps(r,ensure_ascii=False)+"\nNo Owner or private acceptance; inspect original physical, raw and safety evidence before promotion.\n")
+          print(json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf05-l1-perf06-final-${{ github.run_id }}
+          path: final/
+
+  orchestrator-relay:
+    needs: final
+    if: ${{ always() && !cancelled() && needs.final.result == 'success' }}
+    permissions:
+      contents: read
+      actions: write
+    uses: ./.github/workflows/smartdish-perf-orchestrator-relay.yml

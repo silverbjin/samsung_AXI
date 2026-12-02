@@ -1,0 +1,31 @@
+{
+  "scope": "ACTUAL_FULL_ARCHIVE_REPLAY_AND_DDS_FIXTURE_ONLY",
+  "source_sha": "844af8368090f468e179a303196538d665e0de73",
+  "source_blob_sha256": "b2e610447db6429a4430e490a204ee39db0b0d2578e3aa15ae0244c500a5bcba",
+  "original_run_id": "20261201T033039Z-450",
+  "rows": 331045,
+  "logical_bytes": 519922730,
+  "logical_sha256": "a3e55d87003be334b34cc588487499f540f5e2ff42f805744fe3e49f7ef93ff2",
+  "byte_equal": true,
+  "cache_entries": 20,
+  "dds": {
+    "capacity": 4096,
+    "dropped": 0,
+    "queue_high_water": 1,
+    "raw_compression": "gzip",
+    "raw_file": "raw_dds.jsonl.gz",
+    "raw_sha256": "61915ed5a304711564c2d465aa4b378723e1938e61cd6514a206b1d8a8c2ed02",
+    "received": 2,
+    "recorder_integrity": "COMPLETE",
+    "release_status": "HOLD_INDEPENDENT_QA_REQUIRED",
+    "run_id": "arch-dds-fixture",
+    "schema_version": 1,
+    "scope": "SHADOW_RAW_DDS_ONLY_NOT_SAFETY_OR_QA",
+    "source_sha": "844af8368090f468e179a303196538d665e0de73",
+    "writer_error": null,
+    "writer_stopped": true,
+    "written": 2
+  },
+  "domain": 222,
+  "acceptance": false
+}

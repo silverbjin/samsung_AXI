@@ -1,0 +1,77 @@
+name: SmartDish PERF-04 native Contact actual DDS
+on:
+  push:
+    branches: [feat/smartdish-e-observation-performance]
+    paths:
+      - 'scripts/smartdish_e_arch_safety_inputs.py'
+      - 'tests/smartdish_e_arch_safety_inputs_dds.py'
+      - 'scripts/smartdish_e_arch_contact_projection.py'
+      - 'tests/perf_native_projection/**'
+      - 'tests/test_smartdish_e_arch_contact_projection.py'
+      - '.github/workflows/smartdish-e-perf04-native-contact-dds.yml'
+permissions:
+  contents: read
+jobs:
+  actual-dds-inputs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare actual Jazzy dependencies
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p arch-safety-input
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git rev-parse HEAD > arch-safety-input/source_sha.txt
+          test "$(cat arch-safety-input/source_sha.txt)" = "$GITHUB_SHA"
+          SMARTDISH_CI_APT_LOG_DIR=arch-safety-input/apt bash scripts/smartdish_e_ci_apt.sh cmake g++ make python3-numpy python3-scipy python3-pil python3-yaml ros-jazzy-ros-gz-interfaces ros-jazzy-nav-msgs ros-jazzy-sensor-msgs ros-jazzy-tf2-ros ros-jazzy-tf2-msgs ros-jazzy-lifecycle-msgs
+      - name: Actual isolated DDS sensor and CM service cases
+        shell: bash
+        run: |
+          set -Eeo pipefail
+          source /opt/ros/jazzy/setup.bash
+          cmake -S tests/perf_native_projection -B /tmp/perf04-contact -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/perf04-contact --parallel 2
+          export SMARTDISH_E_TEST_CONTACT_NATIVE=/tmp/perf04-contact/libsmartdish_perf_projection.so
+          export SMARTDISH_E_TEST_CONTACT_SHA256="$(sha256sum "$SMARTDISH_E_TEST_CONTACT_NATIVE" | cut -d' ' -f1)"
+          printf '%s\n' "$SMARTDISH_E_TEST_CONTACT_SHA256" > arch-safety-input/native_binary.sha256
+          sha256sum scripts/smartdish_e_arch_contact_projection.py scripts/smartdish_e_arch_safety_inputs.py tests/perf_native_projection/projection.cpp tests/perf_native_projection/CMakeLists.txt tests/smartdish_e_arch_safety_inputs_dds.py > arch-safety-input/native_source.sha256
+          python3 -m py_compile scripts/smartdish_e_arch_contact_projection.py scripts/smartdish_e_arch_safety_inputs.py tests/smartdish_e_arch_safety_inputs_dds.py
+          python3 tests/test_smartdish_e_arch_contact_projection.py -v
+          cases=(normal cm_inactive scan_stale odom_stale clock_reverse contact_unexpected contact_unidentified tilt clearance speed dish_offset tf_loss registration odom_invalid pose_invalid)
+          failed=0
+          for i in "${!cases[@]}"; do
+            export ROS_DOMAIN_ID=$((100+i))
+            c="${cases[$i]}"
+            if ! timeout --signal=TERM --kill-after=3s 30s python3 -u tests/smartdish_e_arch_safety_inputs_dds.py "$c" "arch-safety-input/$c" 2>&1 | tee "arch-safety-input/$c.log"; then failed=1; fi
+          done
+          test "$failed" = 0
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          root=Path("arch-safety-input")
+          rows=[json.loads(p.read_text()) for p in root.glob("*/result.json")]
+          assert len(rows)==15
+          assert all(r["result"]=="ARCH_SAFETY_INPUT_DDS_CASE_PASS" and r["source_sha"]==os.environ["GITHUB_SHA"] and r["run_id"]==os.environ["GITHUB_RUN_ID"] and r["velocity_messages_published"]==0 and r["contact_projection"]["complete"] for r in rows)
+          (root/"aggregate.json").write_text(json.dumps(rows,indent=2)+"\n")
+          print("ARCH_SAFETY_INPUT_DDS_15_PASS")
+          PY
+      - name: Preserve exact evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p arch-safety-input
+          cd arch-safety-input
+          find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf04-native-safety-input-dds-${{ github.run_id }}
+          path: arch-safety-input/
+          if-no-files-found: error

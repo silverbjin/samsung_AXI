@@ -47,12 +47,14 @@ def exact_pair(robot, current):
 
 class RegistrationWindow:
     """One instance per explicitly bound real accepted goal; sticky bad inputs."""
-    def __init__(self,identity):
+    def __init__(self,identity,*,retry_original_pairs=False):
         self.identity=identity_key(identity)
         self.latest=None
         self.pair=None
         self.fault=None
         self.last_now=None
+        self.retry_original_pairs=retry_original_pairs
+        self.observed={}
     def seed_prepared(self,accepted,receipt,origin,received_ns):
         """Carry only the original request-bound observation into its real UUID."""
         try:
@@ -76,6 +78,18 @@ class RegistrationWindow:
         except (KeyError,TypeError,ValueError,ArithmeticError):return False
         self.latest=deepcopy(robot);self.pair=pair;self.last_now=origin["steady_s"]
         return True
+
+    def pending_stamps(self,snapshot,now):
+        """Previously observed original poses from this bound UUID only.
+        No restamp, robot-pose interpolation or Time(0). At most five probes.
+        """
+        if not self.retry_original_pairs or self.fault or snapshot.get("fault_counts"):return ()
+        robot=snapshot.get("latest",{}).get(ROBOT);current=snapshot.get("current")
+        if not valid_pose(robot,ROBOT,now) or not isinstance(current,dict) or current.get("complete") is True or current.get("query_sim_ns")!=robot["sim_ns"]:return ()
+        floor=self.pair["robot"]["sim_ns"] if self.pair else -1
+        stamps=[s for s,v in self.observed.items() if floor<s<robot["sim_ns"]
+                and 0<robot["sim_ns"]-s<=MAX_GAP_NS and valid_pose(v,ROBOT,now)]
+        return tuple(sorted(stamps,reverse=True)[:5])
 
     def observe(self,identity,snapshot,now):
         def result(status,reason=None):
@@ -108,6 +122,14 @@ class RegistrationWindow:
             if robot["sim_ns"]<old["sim_ns"]:return fail("ARCH_REGISTRATION_POSE_REVERSE")
             if robot["sim_ns"]==old["sim_ns"] and robot!=old:return fail("ARCH_REGISTRATION_DUPLICATE_CHANGED")
         self.latest=deepcopy(robot)
+        pending=self.pending_stamps(snapshot,now)
+        if self.retry_original_pairs:
+            history=snapshot.get("historical")
+            if not isinstance(history,dict) or set(history)!={str(s) for s in pending}:
+                return fail("ARCH_REGISTRATION_RETRY_QUERY_SET")
+            self.observed={s:v for s,v in self.observed.items() if 0<=robot["sim_ns"]-s<=MAX_GAP_NS and valid_pose(v,ROBOT,now)}
+            self.observed[robot["sim_ns"]]=deepcopy(robot)
+            if len(self.observed)>32:return fail("ARCH_REGISTRATION_RETRY_CAPACITY")
         current=snapshot.get("current")
         if isinstance(current,dict) and current.get("complete") is True:
             try:p=exact_pair(robot,current)
@@ -122,10 +144,23 @@ class RegistrationWindow:
             return result("EXACT_CURRENT")
         if not isinstance(current,dict) or current.get("query_sim_ns")!=robot["sim_ns"]:
             return result("MISSING","ARCH_REGISTRATION_CURRENT_QUERY_MISSING")
+        recovered=False
+        if self.retry_original_pairs:
+            best=None
+            for s in pending:
+                query=history[str(s)]
+                if not isinstance(query,dict) or query.get("query_sim_ns")!=s:
+                    return fail("ARCH_REGISTRATION_RETRY_QUERY_ID")
+                if query.get("complete") is not True:continue
+                try:p=exact_pair(self.observed[s],query)
+                except (ValueError,KeyError,TypeError,ArithmeticError):return fail("ARCH_REGISTRATION_INVALID_HISTORICAL_PAIR")
+                if p["distance_m"]>REGISTRATION_MARGIN:return fail("ACTUAL_MOVING_REGISTRATION")
+                if best is None:best=p
+            if best is not None:self.pair=best;recovered=True
         if self.pair is None:return result("MISSING","ARCH_REGISTRATION_NO_ORIGINAL_PAIR")
         age=now-self.pair["robot"]["steady_s"]
         lag=robot["sim_ns"]-self.pair["robot"]["sim_ns"]
         if not 0<=age<=MAX_AGE_S or not 0<=lag<=MAX_GAP_NS:
             return result("MISSING","ARCH_REGISTRATION_ORIGINAL_PAIR_EXPIRED")
         # This is NOT exact-current success. Candidate continuity for comparison only.
-        return result("RECENT_ORIGINAL_TF_PENDING","ARCH_REGISTRATION_CURRENT_TF_PENDING")
+        return result("RECENT_ORIGINAL_TF_PENDING","ARCH_REGISTRATION_RECOVERED_ORIGINAL_PAIR" if recovered else "ARCH_REGISTRATION_CURRENT_TF_PENDING")

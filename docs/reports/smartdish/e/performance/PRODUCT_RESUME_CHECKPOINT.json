@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "decision": "FREEZE_SUPPORT_INFRA_AND_RESUME_PRODUCT",
+  "product": {
+    "branch": "feat/smartdish-e-observation-performance",
+    "prior_report_head": "3279b40f0d451ac5b6da6884297b9b84b25a82d4",
+    "functional_pin": "813572337147a885886e8c3ed089b9da57d219dd",
+    "native_pair_run": 46608279326,
+    "goal_controller_run": 46609610574,
+    "goal": "GOAL_PASS_NATIVE_ONLY",
+    "next_task": "PERF07_COMPACT",
+    "owner_acceptance": "HOLD",
+    "motion_authorization": "NONE",
+    "artifacts": [
+      {
+        "id": 15469675933,
+        "name": "perf06-pair-continuation-46608279326",
+        "digest": "sha256:bd53a91fef5bcb9fac58135b0ba55d11778d6516ab8b3540883e3750375ffae6",
+        "expired": false,
+        "expires_at": "2027-03-01T08:35:07Z"
+      },
+      {
+        "id": 15469456575,
+        "name": "perf-producer-relay-46608279326",
+        "digest": "sha256:ccc97e32a86610103669fc27e886110668615f3bb0d4b176aa8dcfaaf135bd24",
+        "expired": false,
+        "expires_at": "2027-03-01T08:35:07Z"
+      },
+      {
+        "id": 15467882587,
+        "name": "perf06-on-qa-46608279326",
+        "digest": "sha256:c71a5106d692a1d89ba50d8080f68f25531f5d03c27ef6c38462a0f966ee932a",
+        "expired": false,
+        "expires_at": "2027-03-01T08:35:07Z"
+      },
+      {
+        "id": 15467815781,
+        "name": "perf06-off-46608279326",
+        "digest": "sha256:1a35c83bbbf8ab35cb4f1f75690bf4043c53e123cc980b00887e2ebaf2c1a950",
+        "expired": false,
+        "expires_at": "2027-03-01T08:35:07Z"
+      },
+      {
+        "id": 15467792730,
+        "name": "perf06-on-46608279326",
+        "digest": "sha256:684bb1d4ce4e141ea3179b4764dd66d55788a56fc656cce9d6d5040b04f2e4ba",
+        "expired": false,
+        "expires_at": "2027-03-01T08:35:07Z"
+      },
+      {
+        "id": 15467738852,
+        "name": "perf06-scan-final-46608279326",
+        "digest": "sha256:5b457c47aa280cd4ca11ee1c069abd500613a66af5699cd893830288c9139513",
+        "expired": false,
+        "expires_at": "2027-03-01T08:35:07Z"
+      },
+      {
+        "id": 15467483629,
+        "name": "perf06-off-qa-46608279326",
+        "digest": "sha256:e209f5a51ab45cfc3f527c67610fc64f616a4061525bade3088d26c6f1aef169",
+        "expired": false,
+        "expires_at": "2027-03-01T08:35:07Z"
+      },
+      {
+        "id": 15465834143,
+        "name": "perf06-scan-dds-46608279326",
+        "digest": "sha256:3e6a2c72d5df9ba9e32eb5b434a0a5d797c8695f3f6ecd2b4113ea6732be2766",
+        "expired": false,
+        "expires_at": "2027-03-01T08:35:07Z"
+      }
+    ]
+  },
+  "branches": {
+    "main": "3157bf64a7904bc9459116ef2022085db006a353",
+    "integration_pr66": "ce5c5b2b9cd7f17a8bb5601bce4a531c829b0b8b",
+    "architecture_pr72": "e171058db9f754c659d026c075f29b93eb436b58",
+    "performance_pr73": "3279b40f0d451ac5b6da6884297b9b84b25a82d4",
+    "controller": "ac1e20746cbb3942a762c86c6c16c4932fbef356"
+  },
+  "infrastructure": {
+    "status": "FROZEN_SUPPORT_MVP_IMPROVE_ONLY_WHEN_PRODUCT_REQUIRES",
+    "pr75": "MERGED_fee3bda328898cb1700c4ccebab2fa391f2206d0",
+    "pr76": "MERGED_3157bf64a7904bc9459116ef2022085db006a353",
+    "pr74": "DRAFT_NOT_REQUIRED_FOR_EXPLICIT_RELAY",
+    "level4": "SCOPED_PASS_PERF06_GOAL",
+    "level5": "DEPLOYED_SCOPED_RESTART_PASS_FULL_HOLD",
+    "watchdog_state_pin": "bd2c0c6b270ffb4cd6166aa2fceefc0240d771af",
+    "fixture_restart_run": 46613430683,
+    "missed_event_fixture_run": 46614724701,
+    "fallback_dry_run": 46615149595,
+    "actual_default_event": "NOT_OBSERVED",
+    "actual_scheduled_recovery": "NOT_VERIFIED_AT_FREEZE",
+    "remaining": [
+      "actual default branch event/schedule recovery",
+      "actual interrupted live controller recovery",
+      "claim/dispatch ambiguity",
+      "new product goal/recipe registration only as needed"
+    ],
+    "remote_qa": "RQ01 readiness PASS; limited RQ02/03/04 capabilities reused; full RQ04 compact retrieval belongs PERF07"
+  },
+  "policy": {
+    "preserve_native_pair": true,
+    "no_repeat_unchanged_actual_missions": true,
+    "no_paid_api": true,
+    "no_safety_relaxation": true,
+    "no_private_upload": true,
+    "owner_gui_tty_consent": true,
+    "product_main_merge_requires_explicit_owner_approval": true
+  },
+  "remaining": [
+    "PERF07_COMPACT",
+    "G05_RELEASE_CANDIDATE_REFRESH_BY_IMPACT",
+    "PERF08_OWNER_OFF",
+    "PERF08_OWNER_SYNTHETIC_ON",
+    "PERF08_PRIVATE_MODEL_ADMISSION_AND_ON",
+    "FINAL_OWNER_APPROVAL_AND_PRODUCT_PR_MERGE"
+  ]
+}

@@ -1,0 +1,15 @@
+# G06-PERF-01 — 읽기 전용 감사 보고서
+## WHAT / WHY
+Owner approved forward optimization. Audit current product functionality and authority rather than revert Legacy. Branch feat/smartdish-e-observation-performance, Draft PR #73, planning HEAD 5d5b39f8830e2de490130bfa87c65bcc284daedf; immutable actual PIN 6841b481e7cbe2cc1afcc1cbada4e6d04c773c82.
+## HOW
+Fetched complete recursive trees (not truncated) Legacy 385 blobs, actual RED 1067, planning HEAD 1075. Legacy→RED 682 added, 23 changed, 0 removed (705 path differences; no rename inference); among selected arch/A04 observer/session/product files 61 added/changed. RED→planning 8 added, 5 changed, 0 removed; non-md differences compact, G06 diagnostic wrapper/test and ARCH_DEVELOPMENT_STATE.json. Planning HEAD is not actual executed functional PIN: wrapper at actual PIN embeds older 46face..., planning wrapper embeds 6841b481...; preserve this distinction, PERF-07 updates wrapper only after candidate fixed.
+Inspected primary owner runner, session, recorder/writer, safety inputs/process, TF, registration, Witness, ECM plugin, navigation, manifest, B/RAW/SHADOW reviewers; reopened actual original ZIP and verified all five listed SHA256 entries. Read receipts and compared source paths/authority. See [inventory](FEATURE_INVENTORY_KO.md), [dependency matrix](DEPENDENCY_MATRIX_KO.md).
+## RESULT
+- Owner actual nominal observer is NOT live safety authority (admission preaccept=false, motion_authorization=NONE, old guard unchanged). CI child-loss/preaccept additive branches differ and must remain covered.
+- Independent raw and safety histories are nevertheless required for Owner ACCEPT, so neither child may be removed. Event-only contact required=false does not mean optional subscription.
+- Original writer already uses 64KiB batching and gzip level1; new candidate must improve remaining processing and preserve exact evidence. Current safety writer serializes each row, writes compressed history and ~100ms TF snapshots; both recorder and safety processes need profiling.
+- Existing resource data indicates substantial load; native RTF or per-function causal attribution unavailable. PERF-02 baseline next, no full mission re-run solely for audit.
+## TEST / RESULT
+Read-only audit checks: remote branch/PR scope, full Git tree comparison, exact runtime receipt identities, all listed outer file SHA256, actual raw/derived/heartbeat counters and child exits, required owner QA chain, document consistency. These are audit checks, not ROS/Gazebo functional tests. Audit scope complete for primary boundaries; unknown detailed dependencies retained, no safety authority or code changes. Status PERF-01 PASS (documentary inventory only); PERF-02 READY. Functional Owner OFF still FAIL, ON HOLD. No new CI dispatch/actual motion.
+## LIMITATIONS
+No complete call graph, installed external package/legacy config parity, native RTF/GPU/publisher metrics or new independent QA. Existing evidence receipts do not independently establish publisher completeness or all safety predicates. Candidate budget remains unset. No new final acceptance or source release authorized.

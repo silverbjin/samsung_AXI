@@ -4,12 +4,13 @@ MAX_GAP_NS=250_000_000
 MAX_SKEW_NS=150_000_000
 MAX_AGE_S=.5
 class PoseWindow:
-    def __init__(self,robot,dishes=(),capacity=32):
+    def __init__(self,robot,dishes=(),capacity=32,*,bracket=False):
         if not 2<=capacity<=128:raise ValueError("POSE_QUEUE_CAPACITY")
         self.robot=robot;self.names=(robot,*dishes);self.capacity=capacity
         self.queues={n:deque() for n in self.names}
         self.last_seen={};self.last_accepted={};self.max_depth=0
         self.consumed=0;self.dish_skips=0
+        self.bracket=bracket;self.seeded_history=0
     def push(self,pose):
         name=pose["name"]
         if name not in self.queues:return
@@ -21,9 +22,27 @@ class PoseWindow:
         q=self.queues[name]
         if len(q)>=self.capacity:raise RuntimeError("E_POSE_QUEUE_OVERFLOW:"+name)
         q.append(pose);self.last_seen[name]=stamp;self.max_depth=max(self.max_depth,len(q))
-    def seed(self,raw):
-        for name in self.names:
-            if name in raw:self.push(raw[name])
+    def seed(self,raw,histories=None):
+        # Retain the nearest original predecessor and subsequent fresh original
+        # poses at the leg boundary. Do not seed only a later dish and then
+        # lock the entire one-to-one pairing at a +77 ms phase offset.
+        if not self.bracket or histories is None or self.robot not in raw:
+            for name in self.names:
+                if name in raw:self.push(raw[name])
+            return
+        robot=raw[self.robot];self.push(robot);target=robot["sim_ns"]
+        for name in self.names[1:]:
+            if name not in raw:continue
+            newest=raw[name]
+            rows=[p for p in histories.get(name,()) if p["sim_ns"]<=newest["sim_ns"]
+                  and 0<=newest["steady_s"]-p["steady_s"]<=MAX_AGE_S
+                  and p["sim_ns"]>=target-50_000_000]
+            before=[p for p in rows if p["sim_ns"]<=target]
+            after=[p for p in rows if p["sim_ns"]>target]
+            chosen=([before[-1]] if before else [])+after
+            if not chosen:chosen=[newest]
+            # Original order, bounded queue, and original gap guard apply.
+            for p in chosen:self.push(p);self.seeded_history+=1
     def oldest(self):
         q=self.queues[self.robot]
         return q[0] if q else None
@@ -32,9 +51,19 @@ class PoseWindow:
         if robot is None:return None
         dishes=[]
         for name in self.names[1:]:
-            candidates=[p for p in self.queues[name] if abs(p["sim_ns"]-robot["sim_ns"])<=MAX_SKEW_NS]
+            q=self.queues[name];target=robot["sim_ns"]
+            if self.bracket:
+                # Exact sample can be consumed immediately. Otherwise wait
+                # for the first original successor, so an early callback
+                # cannot force selection of an arbitrarily phased predecessor.
+                # This is a stricter evidence join, never interpolation,
+                # re-use, restamping or a relaxed physical limit.
+                if not q or q[-1]["sim_ns"]<target:return None
+                limit=50_000_000
+            else:limit=MAX_SKEW_NS
+            candidates=[p for p in q if abs(p["sim_ns"]-target)<=limit]
             if not candidates:return None
-            dishes.append(min(candidates,key=lambda p:(abs(p["sim_ns"]-robot["sim_ns"]),p["sim_ns"])))
+            dishes.append(min(candidates,key=lambda p:(abs(p["sim_ns"]-target),p["sim_ns"])))
         return robot,dishes
     def unresolved_gap(self):
         first=self.oldest()
@@ -65,4 +94,4 @@ class PoseWindow:
     def receipt(self):
         return dict(capacity=self.capacity,max_depth=self.max_depth,consumed_robot=self.consumed,
                     skipped_older_dish=self.dish_skips,pending={n:len(q) for n,q in self.queues.items()},
-                    unresolved_gap_ns=self.unresolved_gap())
+                    unresolved_gap_ns=self.unresolved_gap(),bracket=self.bracket,seeded_history=self.seeded_history)

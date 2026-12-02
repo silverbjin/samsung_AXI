@@ -1,0 +1,46 @@
+{
+  "scope": "ACTUAL_PRODUCTION_RECORDER_NODE_FIXTURE_ONLY",
+  "source_sha": "df76d0ba69e2008c6fc170e8754fe9a0943aa2f9",
+  "dependency_source_sha": "841829664d788c2f922e2999d859972fbfb72400",
+  "domain": 224,
+  "lossless_contact_tests": 2,
+  "receipts": [
+    {
+      "capacity": 4096,
+      "dropped": 0,
+      "queue_high_water": 1,
+      "raw_compression": "gzip",
+      "raw_file": "raw_dds.jsonl.gz",
+      "raw_sha256": "fe12d54bc4edc79bfceea788b04e0d4e11600b348a764310d93aaf0d896e803f",
+      "received": 2,
+      "recorder_integrity": "COMPLETE",
+      "release_status": "HOLD_INDEPENDENT_QA_REQUIRED",
+      "run_id": "arch-dds-fixture",
+      "schema_version": 1,
+      "scope": "SHADOW_RAW_DDS_ONLY_NOT_SAFETY_OR_QA",
+      "source_sha": "df76d0ba69e2008c6fc170e8754fe9a0943aa2f9",
+      "writer_error": null,
+      "writer_stopped": true,
+      "written": 2
+    },
+    {
+      "capacity": 4096,
+      "dropped": 0,
+      "queue_high_water": 1,
+      "raw_compression": "none",
+      "raw_file": "raw_dds.jsonl",
+      "raw_sha256": "584cfce4614a9024b115257e63f4c3e337b3e4521bd0710aec8c67b4dfcbc25f",
+      "received": 2,
+      "recorder_integrity": "COMPLETE",
+      "release_status": "HOLD_INDEPENDENT_QA_REQUIRED",
+      "run_id": "arch-dds-fixture",
+      "schema_version": 1,
+      "scope": "SHADOW_RAW_DDS_ONLY_NOT_SAFETY_OR_QA",
+      "source_sha": "df76d0ba69e2008c6fc170e8754fe9a0943aa2f9",
+      "writer_error": null,
+      "writer_stopped": true,
+      "written": 2
+    }
+  ],
+  "acceptance": false
+}

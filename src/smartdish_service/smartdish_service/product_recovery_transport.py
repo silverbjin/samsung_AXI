@@ -14,7 +14,7 @@ def validate_ui_threshold_receipt(receipt,actual):
     try:return RecoveryFSM.validate_thresholds(receipt.get("values"))==RecoveryFSM.validate_thresholds(actual)==(0.,0.)
     except ValueError:return False
 
-def make_recovery_node(*, owner_ai_requested=False, nav_timeout_s=120,require_ui_threshold_receipt=False,threshold_audit_dir=None):
+def make_recovery_node(*, owner_ai_requested=False, nav_timeout_s=120,require_ui_threshold_receipt=False,threshold_audit_dir=None, owner_wsl2_timing=False):
     from rclpy.node import Node
     from rclpy.clock import Clock, ClockType
     from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
@@ -25,7 +25,7 @@ def make_recovery_node(*, owner_ai_requested=False, nav_timeout_s=120,require_ui
         def __init__(self):
             super().__init__("smartdish_mission_manager")
             digest = approved_model_sha256(owner_gazebo_integration=True) if owner_ai_requested is True else None
-            self.logic=RecoveryFSM(model_version="resnet18-"+digest[:12] if digest else None, nav_timeout_s=nav_timeout_s)
+            self.logic=RecoveryFSM(model_version="resnet18-"+digest[:12] if digest else None, nav_timeout_s=nav_timeout_s, owner_wsl2_timing=owner_wsl2_timing)
             qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE,
                            durability=DurabilityPolicy.VOLATILE)
             self.pubs={topic:self.create_publisher(String,"/collection/"+topic,qos)

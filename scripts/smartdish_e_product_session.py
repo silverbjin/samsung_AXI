@@ -102,6 +102,9 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         from smartdish_e_product_owner_scope import off_mode
         require(off_mode() is ai_off and owner.get("off",False) is ai_off and not (ai_off and owner.get("fixture")),"E_OWNER_MODE_MISMATCH")
     if ci_fixture is not None:require_ci_fixture(e["source_sha"],str(e["run_id"]))
+    from smartdish_e_product_timing_policy import policy
+    timing=policy(owner_verified=owner is not None)
+    e["execution_timing_policy"]=timing.receipt()
     # Owner identity is not AI admission. OFF never selects an external C process.
     external=None if ai_off else (owner if owner is not None else ci_fixture)
     fixture=ci_fixture is not None or (owner is not None and owner.get("fixture") is True)
@@ -217,7 +220,9 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     def graph():
         return graph_ok(graph_snapshot())
     def motion_gate(reason):
-        g=graph_snapshot();now=time.monotonic()
+        g=graph_snapshot()
+        if runtime is not None:runtime.sync_scan()
+        now=time.monotonic()
         scan_age=now-state["times"].get("scan",0);odom_age=now-state["times"].get("odom",0)
         if not (graph_ok(g) and scan_age<=.8 and odom_age<=.3):
             first_fault(out,reason,dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"],accepted=m["accepted"],legs=m["legs"],
@@ -281,7 +286,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 geometry=g,safety=os.environ.get("SMARTDISH_E_ARCH_SAFETY_SHADOW")=="1",negative_case=negative_case,preaccept=preaccept,ai_enabled=not ai_off,owner_observation=owner_observation)
             arch_shadow.start()
         phase("D_NODE_BEGIN")
-        d=make_recovery_node(owner_ai_requested=not ai_off,nav_timeout_s=NAV_WALL_TIMEOUT_S,require_ui_threshold_receipt=(not ai_off and (owner is None or fixture)),threshold_audit_dir=out if not ai_off and (owner is None or fixture) else None)
+        d=make_recovery_node(owner_ai_requested=not ai_off,nav_timeout_s=timing.nav_wall_s,owner_wsl2_timing=owner is not None,require_ui_threshold_receipt=(not ai_off and (owner is None or fixture)),threshold_audit_dir=out if not ai_off and (owner is None or fixture) else None)
         if ai_off:require(d.logic.model_version is None,"E_OFF_D_MODEL_ADMISSION")
         elif fixture:d.logic.model_version=FIXTURE_VERSION # explicit test-only identity, not product admission
         elif owner is None:d.logic.model_version=MODEL # CI-only explicit separate identity; no product admission mutation.
@@ -299,6 +304,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             c=make_ci_c(out);require(c.core.predictor is not None and c.core.model_version==MODEL,"C_DOUBLE_NOT_READY")
         phase("A_RUNTIME_BEGIN")
         def goal_gate():
+            if runtime is not None:runtime.sync_scan()
             old=(graph() and cm_lease.send_ready() and time.monotonic()-state["times"].get("odom",0)<=.3 and
                     time.monotonic()-state["times"].get("scan",0)<=.8)
             if not old or not preaccept:return old
@@ -320,10 +326,10 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         runtime=ProductRuntime(node,target,scene,static,out/"product_receipts",e["source_sha"],
             accepted_hook=lambda rid,leg,uid:accepted_hook(mailbox,d,rid,leg,uid),
             cm_active=cm_active,physical=phys,shared_clock=clock,
-            goal_ready_wait_s=GOAL_READY_WAIT_S,goal_gate=goal_gate,goal_authorize=authorize)
+            goal_ready_wait_s=GOAL_READY_WAIT_S,goal_gate=goal_gate,goal_authorize=authorize,scan_input=state.get("_scan_sync"))
         e["goal_ready_wait_s"]=GOAL_READY_WAIT_S
         if preaccept:runtime.nav.before_send=lambda req:arch_shadow.preaccept.dispatch(req,list(runtime.transfer.loaded_ids) if req["leg"]=="TO_RETURN" else [])
-        runtime.nav.timeout=float(NAV_WALL_TIMEOUT_S)
+        runtime.nav.timeout=float(timing.nav_wall_s)
         runtime.nav.wait_arrival_within_stop_deadline=True
         e["nav_wall_timeout_s"]={"A":runtime.nav.timeout,"D":d.logic.nav_timeout_s}
         require(runtime.nav.timeout==d.logic.nav_timeout_s,"E_NAV_DEADLINE_DRIFT")
@@ -334,7 +340,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         phase("WITNESS_BEGIN")
         from smartdish_e_product_pose_diagnostics import PoseDiagnostics
         pose_diag=PoseDiagnostics(out,dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"]))
-        witness=Witness(node,out,phys,g,sources,buffer,state,clock,diagnostics=pose_diag)
+        witness=Witness(node,out,phys,g,sources,buffer,state,clock,diagnostics=pose_diag,owner=owner)
         phase("DDS_OBSERVER_BEGIN")
         qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)
         def recv(key,msg):
@@ -370,6 +376,19 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         phase("INIT_COMPLETE",False)
         faulthandler.cancel_dump_traceback_later();stacks.close()
         wait(lambda:runtime.preflight() and runtime.nav.client.server_is_ready() and graph() and witness.raw.get("waffle_pi") is not None,30,"E_RUNTIME_READY")
+        from smartdish_e_arch_startup_data import enabled
+        if enabled():
+            require(arch_shadow is not None and arch_shadow.nominal_transition
+                    and negative_case is None and not preaccept and physical_negative is None and not cm_negative,"ARCH_STARTUP_DATA_SCOPE")
+            if owner is None:
+                require(os.environ.get("SMARTDISH_E_ARCH_CONTACT_NATIVE")=="1"
+                    and os.environ.get("ROS_DOMAIN_ID") in ("198","199"),"ARCH_STARTUP_DATA_SCOPE")
+            else:
+                from smartdish_e_perf_owner_admission import require_candidate
+                require_candidate(owner,product=True)
+            # Additional bounded evidence prerequisite; A guard and stop remain independent.
+            wait(lambda:runtime.preflight() and graph() and phys.stop.verified(time.monotonic()) and arch_shadow.startup_ready(),
+                 15,"ARCH_OBSERVER_ACTUAL_DATA")
         ready=runtime.arm_verified()
         stack=verify_ready(ready,runtime.root/"startup/ready.json",scene,e["source_sha"])
         wait(lambda:runtime.preflight() and graph(),10,"E_AFTER_READY_FRESH")
@@ -410,7 +429,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         ui_log=(out/"ui.log").open("w")
         ui_file="smartdish_e_product_ui_ci.py" if owner is None else "smartdish_e_product_owner_ui.py"
         ui=subprocess.Popen([sys.executable,"-u",str(Path(__file__).with_name(ui_file)),str(out)]+(["--ai-off"] if ai_off else []),stdout=ui_log,stderr=subprocess.STDOUT)
-        deadline=time.monotonic()+650
+        deadline=time.monotonic()+timing.mission_wall_s
         while time.monotonic()<deadline:
             require(all(w.error is None for w in workers),"E_CHILD_EXECUTOR_ERROR:"+str([w.error for w in workers]))
             if c_proc is not None:require(c_proc.poll() is None,"E_OWNER_C_EXIT_DURING_MISSION")

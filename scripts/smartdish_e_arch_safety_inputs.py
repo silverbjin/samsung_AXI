@@ -105,7 +105,7 @@ class SafetyInputState:
 
 class LiveSafetyInputs:
     """Must be called by the owning executor only; no control outputs."""
-    def __init__(self,node,geom,sources,source_sha,run_id):
+    def __init__(self,node,geom,sources,source_sha,run_id,*,contact_projection=None,retry_original_pairs=False):
         from rclpy.qos import qos_profile_sensor_data
         from rclpy.clock import Clock,ClockType
         from sensor_msgs.msg import LaserScan
@@ -119,6 +119,7 @@ class LiveSafetyInputs:
         self.source_sha=source_sha;self.run_id=str(run_id)
         self.pose=LatestPoseTf(node,[ROBOT,*DISH_NAMES])
         self.state=SafetyInputState()
+        self.retry_original_pairs=retry_original_pairs
         self.seq=0;self.identity=None;self.registration=None;self.closed=set();self.ids=None
         self.identity_fault=None
         self.cm_rows=deque(maxlen=4096)
@@ -129,7 +130,18 @@ class LiveSafetyInputs:
         for topic,typ,fn in (("/scan",LaserScan,self.state.on_scan),("/odom",Odometry,self.state.on_odom),("/clock",ClockMsg,self.state.on_clock)):
             self.subs.append(node.create_subscription(typ,topic,lambda m,cb=fn:cb(m,time.monotonic()),qos_profile_sensor_data))
         for topic,source in self.sources.items():
-            self.subs.append(node.create_subscription(Contacts,topic,lambda m,t=topic,s=source:self.state.on_contact(m,t,s,time.monotonic()),qos_profile_sensor_data))
+            if contact_projection is None:
+                self.subs.append(node.create_subscription(Contacts,topic,lambda m,t=topic,s=source:self.state.on_contact(m,t,s,time.monotonic()),qos_profile_sensor_data))
+            else:
+                def projected(raw,t=topic,s=source):
+                    at=time.monotonic()
+                    try:m=contact_projection.decode(raw)
+                    except Exception:
+                        self.state.fault("ARCH_CONTACT_PROJECTION_DECODE")
+                        self.state.contact_fault=self.state.contact_fault or "ARCH_CONTACT_PROJECTION_DECODE"
+                        raise
+                    self.state.on_contact(m,t,s,at)
+                self.subs.append(node.create_subscription(Contacts,topic,projected,qos_profile_sensor_data,raw=True))
         self.timer=node.create_timer(.4,self.poll_cm,clock=Clock(clock_type=ClockType.STEADY_TIME))
     def poll_cm(self):
         if self.future is not None and self.future.done():
@@ -150,7 +162,7 @@ class LiveSafetyInputs:
             self.identity_fault="ARCH_SAFETY_LOADED_ID_INVALID";return False
         if (identity["leg"]=="TO_RETURN")!=(len(ids)==3):
             self.identity_fault="ARCH_SAFETY_LOADED_LEG_MISMATCH";return False
-        self.identity=dict(zip(KEYS,key));self.ids=list(ids);self.registration=RegistrationWindow(self.identity)
+        self.identity=dict(zip(KEYS,key));self.ids=list(ids);self.registration=RegistrationWindow(self.identity,retry_original_pairs=self.retry_original_pairs)
         self.state.active=True
         return True
     def close_goal(self,identity):
@@ -182,6 +194,8 @@ class LiveSafetyInputs:
         extra("ARCH_CONTACT_GRAPH","PASS" if all(n==1 for n in graph["contact_publishers"].values()) else "MISSING",graph["contact_publishers"])
         if verdict["faults_or_missing"]:verdict["status"]="FAULT_OR_MISSING"
         self.seq+=1
+        if self.registration is not None and self.retry_original_pairs:
+            p["historical"]={str(s):self.pose.probe(s) for s in self.registration.pending_stamps(p,now)}
         registration=self.registration.observe(self.identity,p,now) if self.registration is not None else None
         return dict(scope="ACTUAL_DDS_INPUT_SHADOW_NOT_MOTION_AUTHORITY",source_sha=self.source_sha,run_id=self.run_id,
             health_seq=self.seq,steady_s=now,identity=self.identity,inputs=inp,pose_tf=p,

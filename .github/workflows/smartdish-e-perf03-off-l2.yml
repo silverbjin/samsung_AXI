@@ -1,0 +1,125 @@
+name: SmartDish PERF-03 targeted actual OFF L2
+on:
+  push:
+    branches: [feat/smartdish-e-observation-performance]
+    paths:
+      - 'docs/reports/smartdish/e/performance/PERF03_L2_RUN_REQUEST.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  apt-policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Focused mirror failover policy and shell syntax
+        run: |
+          bash -n scripts/smartdish_e_ci_apt.sh scripts/smartdish_e_ci_apt_policy.sh tests/test_smartdish_e_ci_apt_policy.sh
+          bash tests/test_smartdish_e_ci_apt_policy.sh
+  actual-off:
+    needs: apt-policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      SMARTDISH_E_CI_PRODUCT_OFF: '1'
+      SMARTDISH_E_ARCH_LIVE_SHADOW: '1'
+      SMARTDISH_E_ARCH_SAFETY_SHADOW: '1'
+      SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW: '1'
+      SMARTDISH_CI_APT_MIRROR_ORDER: us_first
+      ROS_DOMAIN_ID: '198'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      GZ_PARTITION: smartdish_a04_e_${{ github.run_id }}_off
+      PYTHONNOUSERSITE: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      QT_QPA_PLATFORM: xcb
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify scoped request and run existing actual OFF mission
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/a04_live
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import hashlib
+          r=Path("docs/reports/smartdish/e/performance/")
+          request=json.loads((r/"PERF03_L2_RUN_REQUEST.json").read_text())
+          assert request["scope"]=="PERF03_RECORDER_CHANGED_RUNTIME_OFF_L2"
+          for path,digest in request["functional_sha256"].items():
+              assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==digest,path
+          PY
+          bash scripts/smartdish_e_ci_synthetic_l2.sh 2>&1 | tee generated/a04_live/console.log
+      - name: Archive actual evidence even on RED
+        if: always()
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/a04_live
+          (cd generated/a04_live && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          tar -C generated -czf generated/a04-live.tar.gz a04_live
+          sha256sum generated/a04-live.tar.gz > generated/a04-live.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf03-l2-off-${{ github.run_id }}
+          path: |
+            generated/a04-live.tar.gz
+            generated/a04-live.tar.gz.sha256
+          if-no-files-found: error
+  independent-qa:
+    needs: actual-off
+    if: ${{ always() && needs.actual-off.result != 'skipped' && needs.actual-off.result != 'cancelled' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf03-l2-off-${{ github.run_id }}
+          path: received
+      - name: Strict B physical QA and OFF scope
+        run: |
+          python -m pip install numpy scipy pandas matplotlib Pillow PyYAML
+          python scripts/smartdish_e_product_qa_adapter.py --ai-off --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --out qa --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent raw recorder integrity
+        if: always()
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_live_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/arch_shadow_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent safety shadow comparison
+        if: always()
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_safety_live_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --b-qa qa/e_independent_qa.json --out qa/arch_safety_live_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Verify existing OFF physical, raw and safety contract (no stage promotion)
+        run: |
+          python scripts/smartdish_e_arch_mode_pair_gate.py --mode OFF --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --qa qa --out qa/mode_gate.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Existing offline timing and resource diagnostics (not a release gate)
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_timing_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/timing_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf03-l2-off-qa-${{ github.run_id }}
+          path: qa/
+
+  continuation:
+    needs: [apt-policy, actual-off, independent-qa]
+    if: ${{ always() && !cancelled() }}
+    permissions:
+      contents: write
+      actions: read
+      copilot-requests: write
+    uses: ./.github/workflows/smartdish-perf-agent-cycle.yml
+    with:
+      event_run: ${{ github.run_id }}
+      event_sha: ${{ github.sha }}

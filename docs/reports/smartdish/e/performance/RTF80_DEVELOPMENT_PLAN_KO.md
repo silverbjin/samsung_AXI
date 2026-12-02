@@ -1,0 +1,17 @@
+# SmartDish — RTF 80% 회복 개발 명세 v1.0 (2026-12-01)
+## 목표 및 종료 계약
+Owner 승인: 실제 Gazebo RTF 0.80 이상이 AI ON 이전 최우선 지표. 현재 OFF RED 20261201T094853Z-4956, 기존 native CI 기능 PASS/compact PASS 유지. 이번 goal OWNER_OFF_RTF80는 역사적 PERF06 goal과 별도. 목표 달성 전 성공 종료 금지. ACTIVE/REPAIR_REQUIRED/WAITING_REQUIRED_OWNER_EVIDENCE는 완료가 아님. 무한 동일 재시도 금지. 실제 GUI/TTY consent, safety threshold, immutable source, independent B, free-only 불변. 사용자 없는 일반 no-motion/archived replay 허용 범위만 자동화. 
+판정: 동일 후보 SHA 및 host RTX3060 WSL2 GUI ACCEPT, AI OFF, 동일 검증된 world/robot/map/Nav2/bridge/physics/센서/적재 설정. Native WorldStatistics에서 연속 unpaused 구간의 sim delta / native real delta, reset/paused/invalid/coverage 누락 거부. 세 leg 각각과 전체 active mission >=0.80 (이번 명세의 보수적 해석; 일시적 최저치가 아닌 구간 누적값). /clock monotonic 수신 RTF 병행, 차이 및 raw coverage 진단, native real vs monotonic 불연속 별도 조사. 3/3 nav terminal success, LOAD/UNLOAD ACK, stop evidence/strict B/full original/cleanup PASS 필수. 미측정/축약/fixture/CI/Compact-only는 목표 PASS 금지. 실제 승인 전 ON 금지. 동일 workload에 probe overhead 포함한 A/B 측정; 비교 가능한 조건 아닌 수치는 causal claim 금지.
+## 순차 개발
+| ID | 구현 및 검수 | 완료 기준 |
+|---|---|---|
+| RTF01 | 기존 native stats probe 복원, full original raw /clock와 leg join, provenance/coverage gate, probe overhead 및 config 차이 점검 | L0 negative + actual no-motion Gazebo fixture, Owner 계측 계약 확보 |
+| RTF02 | 기존 C++ Contact projection exact Owner scope/build/package/ABI/receipt; offline full original CDR parity, actual DDS typed/native ABBA | 원본 접촉/물리 판단 동일, no loss, CPU/RTF 비교, 기존 authority 보존 |
+| RTF03 | Contact 발행/bridge/구독/역직렬화 인벤토리, c000/c025 1kHz 경로 및 중복 처리 계측 | 동일 payload/발행/수신량 증거, 프로파일별 비용 분해 |
+| RTF04 | C++ raw capture/binary spool prototype, lossless timestamp/topic/seq/CDR and fail-closed receipts, replay adapter | full original parity and B equivalence, overflow/interruption/ENOSPC tests, actual DDS CPU A/B |
+| RTF05 | historical TF/offline evidence separation only after dependency/authority equivalence; no required live safety input removal | exact original reconstruction and independent QA; CPU improvement |
+| RTF06 | TO_HOME pending Pose/TF wait: exact edge/publisher/listener chronology, bounded dedicated ingestion/replay, original age/gap unchanged | actual late/missing/reversed TF negative, same original pose join and stop policy |
+| RTF07 | isolated no-motion and fixed-load same-host A/B of Gazebo/bridge/GUI/Nav2/recorder/observer; normalize config; probe overhead | measured marginal CPU and native RTF; select measured candidates, no acceptance by disabled evidence |
+| RTF08 | impact-based CI then actual Owner OFF GUI full mission, native and DDS metrics, strict B QA | RTF >=.80 all specified windows and functional/safety/reliability PASS |
+## Orchestration
+Persist goal separately from prior PERF06, immutable request and candidate SHA, one exact task/run identity, atomically record receipt, choose next only when stage evidence verified. Distinct hypotheses only; bounded retry for infrastructure transient; no paid API. If no admissible new repair or required local consent/evidence, persist ACTIVE_BLOCKED not success. Existing Level5 scoped infrastructure retained; no claim generic new RTF auto-repair works without registered task. Each cycle source + tests + evidence + education report commit; new stage explicitly registered, retain CI artifacts. First implement RTF01 measurement/gate and actual isolated validation. Actual native RTF requirement supersedes former diagnostic-only performance finish. Main merge excluded.

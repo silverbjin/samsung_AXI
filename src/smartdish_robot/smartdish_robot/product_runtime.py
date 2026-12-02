@@ -18,7 +18,7 @@ from .product_goal_gate import DeferredGoal
 class ProductRuntime:
     def __init__(self,node,poses,scene,world_dir,evidence_dir,source_sha,
                  *,accepted_hook,cm_active,transfer_timeout=20.,physical=None,shared_clock=None,
-                 goal_ready_wait_s=0.,goal_gate=lambda:True,goal_authorize=lambda _:True):
+                 goal_ready_wait_s=0.,goal_gate=lambda:True,goal_authorize=lambda _:True,scan_input=None):
         from rclpy.qos import QoSProfile,ReliabilityPolicy,DurabilityPolicy,qos_profile_sensor_data
         from rosgraph_msgs.msg import Clock
         from nav_msgs.msg import Odometry
@@ -31,6 +31,7 @@ class ProductRuntime:
         self.physics=physical if physical is not None else PhysicalOperations()
         self.clock=shared_clock if shared_clock is not None else deque(maxlen=4096)
         self.odom_xy=None;self.odom_n=0;self.odom_at=None;self.scan_n=0;self.scan_at=None
+        self.scan_input=scan_input
         self.amcl=None;self.amcl_at=None;self.motion=None;self.pending=None;self.armed=False
         self.clock_fault=False;self.current_request_id=None;self.nav_fault_logged=False
         self.closed_requests=set()
@@ -45,9 +46,9 @@ class ProductRuntime:
         self.subs=[
 
             node.create_subscription(Odometry,"/odom",self.on_odom,qos_profile_sensor_data),
-            node.create_subscription(LaserScan,"/scan",self.on_scan,qos_profile_sensor_data),
             node.create_subscription(PoseWithCovarianceStamped,"/amcl_pose",self.on_amcl,qos_profile_sensor_data),
         ]
+        if self.scan_input is None:self.subs.append(node.create_subscription(LaserScan,"/scan",self.on_scan,qos_profile_sensor_data))
         if shared_clock is None:self.subs.append(node.create_subscription(Clock,"/clock",self.on_clock,qos))
         self.nav=make_nav_client(node,poses,self.physics.stop,accepted_hook,
                                  self.nav_result,self.cancel_result,self.preflight,self.arrival_verified)
@@ -86,7 +87,14 @@ class ProductRuntime:
         if m.header.frame_id=="map" and math.isfinite(p.x) and math.isfinite(p.y):
             self.amcl=(p.x,p.y);self.amcl_at=time.monotonic()
 
+    def sync_scan(self):
+        if self.scan_input is not None:
+            receipt=self.scan_input()
+            if receipt is not None:
+                self.scan_n=receipt.seq;self.scan_at=receipt.receive_s
+
     def preflight(self):
+        self.sync_scan()
         now=time.monotonic()
         publishers=self.node.get_publishers_info_by_topic("/cmd_vel")
         return (not self.clock_fault and not self.physics.callback_error and len(self.clock)>=3
@@ -211,6 +219,7 @@ class ProductRuntime:
     def step(self):
         import rclpy
         rclpy.spin_once(self.node,timeout_sec=.05)
+        self.sync_scan()
         if self.clock_fault or self.physics.callback_error:
             self.transfer.locked=True
             self.nav.abort_pending()

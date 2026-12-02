@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "scope": "ACTUAL_OWNER_OFF_RED_READ_ONLY_AUDIT",
+  "pin": "efd51460dd3f35185f2e0df2c5915b1bd268c60d",
+  "run": "20261201T094853Z-4956",
+  "host": "DESKTOP-EDHHFAG",
+  "exit": 1,
+  "verdict": "FAIL",
+  "first_error": "E_PENDING_ROBOT_POSE_STALE",
+  "leg": "TO_HOME",
+  "fault_ns": 21995037938524,
+  "original": {
+    "bytes": 166291637,
+    "sha256": "02f0653a8e0fc9bc4fef47ca20f7d1c8c0df549b131dd6fe3be6c8d63da7780d",
+    "tar_sha256": "1291dd7987d3d13c070c8f0865e7effd76803f4540b8a8234288776d44fc1f8b",
+    "internal_files": 132
+  },
+  "compact": {
+    "bytes": 222187,
+    "sha256": "708c75f8bcb02a1ce063da25284f23f5eaf9887a2631a25cd201c03eed5657f2",
+    "scope": "PARTIAL",
+    "crc_and_included_hashes": "PASS",
+    "console_bytes": 1135614,
+    "console_sha256": "f853e4cb1d22e42c3de136a746ec381359d86bee0c6ac39ad4f4d93844a713f5"
+  },
+  "rtf_dds": {
+    "ALL": 0.310616,
+    "TO_TABLE": 0.369873,
+    "TO_RETURN": 0.246239,
+    "TO_HOME": 0.41502
+  },
+  "baseline_dds": {
+    "ALL": 0.3262928934825964,
+    "TO_TABLE": 0.430596322454361,
+    "TO_RETURN": 0.26105483478537644
+  },
+  "native_stats": "NOT_COLLECTED",
+  "cpu": {
+    "recorder": 107.66,
+    "tf": 107.37,
+    "main": 116.34,
+    "rviz": 91.2,
+    "psi_some_avg10_median": 26.1,
+    "io_psi_median": 0
+  },
+  "raw": {
+    "records": 407210,
+    "bytes": 640351439,
+    "sha256": "7cfe83023be12f678a30a23071c0e09e3f41f640bb1f112a147d51ac003f4640",
+    "contact_bytes": 580961590,
+    "dropped": 0,
+    "high_water": 31,
+    "capacity": 4096
+  },
+  "pose": {
+    "pending_age_ms": 501.312343,
+    "latest_age_ms": 52.538574,
+    "odom_age_ms": 3.672455,
+    "scan_age_ms": 80.952475,
+    "queue_depth": 4,
+    "queue_capacity": 32,
+    "tf_wait_rows_last_650ms": 32,
+    "original_stamp_gap_ms": 50
+  },
+  "scan": {
+    "received": 1740,
+    "unique": 1740,
+    "max_gap_s": 0.6340140199972666,
+    "thread_joined": true
+  },
+  "legs": {
+    "TO_TABLE": "SUCCEEDED",
+    "TO_RETURN": "SUCCEEDED",
+    "TO_HOME": "CANCELED"
+  },
+  "transfer": {
+    "LOAD": "ACK",
+    "UNLOAD": "ACK"
+  },
+  "stop_dwell_s": 1.3007103929994628,
+  "cleanup": "PASS",
+  "strict_qa": "NOT_GENERATED",
+  "performance": "TARGET_NOT_DEMONSTRATED_DDS_RTF_REGRESSION",
+  "next": "OWNER_RTF_RECOVERY_BEFORE_ON",
+  "owner_acceptance": "HOLD",
+  "motion_authorization": "NONE"
+}

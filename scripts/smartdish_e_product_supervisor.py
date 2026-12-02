@@ -62,6 +62,8 @@ def phase_timeout(path,now,budget=45.):
 
 def supervise(args):
     value=token(args.owner);env=os.environ|{ENV:value}
+    from smartdish_e_product_timing_policy import policy
+    timing=policy(owner_verified=args.owner)
     if owned(value):raise RuntimeError("E_PRIOR_OWNED_PROCESSES")
     interrupted=[]
     def on_signal(sig,frame):
@@ -72,9 +74,9 @@ def supervise(args):
         proc=subprocess.Popen(args.command,env=env,start_new_session=True)
         while proc.poll() is None:
             if interrupted:reason="E_SUPERVISOR_SIGNAL";break
-            stalled=phase_timeout(args.phase,time.monotonic())
+            stalled=phase_timeout(args.phase,time.monotonic(),timing.startup_phase_s)
             if stalled:reason="E_STARTUP_STAGE_TIMEOUT";break
-            if time.monotonic()-begin>=950:reason="E_SESSION_WALL_TIMEOUT";break
+            if time.monotonic()-begin>=timing.supervisor_wall_s:reason="E_SESSION_WALL_TIMEOUT";break
             time.sleep(.25)
         if reason:
             print(reason+":"+str(stalled),flush=True)
@@ -90,7 +92,7 @@ def supervise(args):
         if proc is not None:
             try:proc.wait(timeout=3)
             except subprocess.TimeoutExpired:pass
-        report=dict(reason=reason,stalled_stage=stalled,process_exit=proc.poll() if proc else None,elapsed_s=time.monotonic()-begin,cleanup=result,signal=interrupted[0] if interrupted else None)
+        report=dict(execution_timing_policy=timing.receipt(),reason=reason,stalled_stage=stalled,process_exit=proc.poll() if proc else None,elapsed_s=time.monotonic()-begin,cleanup=result,signal=interrupted[0] if interrupted else None)
         args.report.write_text(json.dumps(report,indent=2)+"\n")
         print("E_SUPERVISOR_REPORT="+json.dumps(report),flush=True)
         for sig,handler in previous.items():signal.signal(sig,handler)

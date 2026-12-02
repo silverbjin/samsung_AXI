@@ -1,0 +1,188 @@
+name: SmartDish PERF scoped Copilot continuation
+on:
+  workflow_call:
+    inputs:
+      event_run:
+        required: true
+        type: string
+      event_sha:
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+  copilot-requests: write
+jobs:
+  route:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      route: ${{ steps.green.outputs.route || steps.decide.outputs.route }}
+      qa_name: ${{ steps.decide.outputs.qa_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify terminal evidence and trusted branch
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_RUN: ${{ inputs.event_run }}
+          EVENT_SHA: ${{ inputs.event_sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/feat/smartdish-e-observation-performance
+          test "$GITHUB_REPOSITORY" = silverbjin/samsung_AXI
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python tests/test_smartdish_ci_agent_patch.py -v
+          python tests/test_smartdish_e_perf_auto_gate.py -v
+          mkdir -p route
+          python - <<'PY'
+          import json,os,re,subprocess,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          from smartdish_e_perf_auto_gate import classify,PRIOR_QA
+          event=os.environ["EVENT_RUN"];source=os.environ["EVENT_SHA"]
+          assert re.fullmatch("[0-9]+",event) and re.fullmatch("[0-9a-f]{40}",source)
+          base="repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"+event
+          api=lambda p:json.loads(subprocess.check_output(["gh","api",p],timeout=30))
+          r=classify(api(base),api(base+"/jobs?per_page=100")["jobs"],event_run=event,event_sha=source,current_run=os.environ["GITHUB_RUN_ID"],current_sha=os.environ["GITHUB_SHA"])
+          if r["route"]=="PROFILE":
+              arts=[a for a in api(base+"/artifacts?per_page=100")["artifacts"] if a["name"]==r["qa_name"] and not a["expired"]]
+              assert len(arts)==1
+              if event!=os.environ["GITHUB_RUN_ID"]:assert arts[0]["digest"]==PRIOR_QA
+              r["qa_artifact_id"]=arts[0]["id"];r["qa_artifact_digest"]=arts[0]["digest"]
+          Path("route/receipt.json").write_text(json.dumps(r,indent=2))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("route="+r["route"]+"\nqa_name="+r["qa_name"]+"\n")
+          PY
+      - uses: actions/download-artifact@v4
+        if: steps.decide.outputs.route == 'PROFILE'
+        with:
+          name: ${{ steps.decide.outputs.qa_name }}
+          run-id: ${{ inputs.event_run }}
+          github-token: ${{ github.token }}
+          path: qa
+      - name: Require strict B, raw, shadow and common gate
+        if: steps.decide.outputs.route == 'PROFILE'
+        id: green
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from smartdish_e_perf_auto_gate import check_green,next_route
+          p=Path("route/receipt.json");r=next_route(".",check_green("qa",json.loads(p.read_text())));p.write_text(json.dumps(r,indent=2))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("route="+r["route"]+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-auto-route-${{ github.run_id }}
+          path: route/
+  diagnose:
+    needs: route
+    if: needs.route.outputs.route == 'DIAGNOSE'
+    permissions:
+      contents: read
+      actions: read
+      copilot-requests: write
+    uses: ./.github/workflows/smartdish-perf-agent-task.yml
+    with:
+      mode: perf_diagnose
+      slot: first
+      event_run: ${{ inputs.event_run }}
+      event_sha: ${{ inputs.event_sha }}
+  develop:
+    needs: route
+    if: needs.route.outputs.route == 'PROFILE'
+    permissions:
+      contents: read
+      actions: read
+      copilot-requests: write
+    uses: ./.github/workflows/smartdish-perf-agent-task.yml
+    with:
+      mode: perf_profile
+      slot: first
+      event_run: ${{ inputs.event_run }}
+      event_sha: ${{ inputs.event_sha }}
+  candidate-test-first:
+    needs: develop
+    if: needs.develop.outputs.status == 'STATIC_CANDIDATE_ONLY'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/smartdish-perf-candidate-test.yml
+    with:
+      slot: first
+  retry:
+    needs: candidate-test-first
+    if: ${{ always() && !cancelled() && needs.candidate-test-first.result == 'failure' }}
+    permissions:
+      contents: read
+      actions: read
+      copilot-requests: write
+    uses: ./.github/workflows/smartdish-perf-agent-task.yml
+    with:
+      mode: perf_profile
+      slot: retry
+      event_run: ${{ inputs.event_run }}
+      event_sha: ${{ inputs.event_sha }}
+  candidate-test-retry:
+    needs: retry
+    if: needs.retry.outputs.status == 'STATIC_CANDIDATE_ONLY'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/smartdish-perf-candidate-test.yml
+    with:
+      slot: retry
+  publish:
+    needs: [candidate-test-first,candidate-test-retry]
+    if: ${{ always() && !cancelled() && (needs.candidate-test-first.result == 'success' || needs.candidate-test-retry.result == 'success') }}
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/smartdish-perf-candidate-publish.yml
+    with:
+      slot: ${{ needs.candidate-test-first.result == 'success' && 'first' || 'retry' }}
+      event_run: ${{ inputs.event_run }}
+      event_sha: ${{ inputs.event_sha }}
+
+  finalize:
+    needs: [route,diagnose,develop,candidate-test-first,retry,candidate-test-retry,publish]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Seal every terminal cycle outcome (never promote a gate)
+        env:
+          ROUTE: ${{ needs.route.outputs.route }}
+          ROUTE_RESULT: ${{ needs.route.result }}
+          DIAGNOSE: ${{ needs.diagnose.result }}
+          DEVELOP: ${{ needs.develop.result }}
+          TEST_FIRST: ${{ needs.candidate-test-first.result }}
+          RETRY: ${{ needs.retry.result }}
+          TEST_RETRY: ${{ needs.candidate-test-retry.result }}
+          PUBLISH: ${{ needs.publish.result }}
+          EVENT_RUN: ${{ inputs.event_run }}
+          EVENT_SHA: ${{ inputs.event_sha }}
+        run: |
+          mkdir -p final
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          keys=("ROUTE","ROUTE_RESULT","DIAGNOSE","DEVELOP","TEST_FIRST","RETRY","TEST_RETRY","PUBLISH")
+          stages={k:os.environ[k] for k in keys}
+          status="CANDIDATE_VERIFIED_ONLY" if stages["PUBLISH"]=="success" else "HOLD_NEXT_TRUSTED_TASK" if stages["ROUTE"]=="NEXT_TASK_HOLD" else "HOLD_DIAGNOSIS" if stages["ROUTE"]=="DIAGNOSE" else "HOLD_OR_FAILED"
+          r=dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],event_run=os.environ["EVENT_RUN"],event_sha=os.environ["EVENT_SHA"],stages=stages,result=status,product_acceptance=False,motion_authorization="NONE")
+          Path("final/result.json").write_text(json.dumps(r,indent=2))
+          Path("final/EDU_KO.md").write_text("# PERF 자동 개발 사이클 종료 기록\n\n- WHY: prior CI terminal event.\n- WHAT: route, read-only Copilot, scoped tests, publication.\n- TEST/RESULT: "+status+"\n- Evidence: "+json.dumps(r,ensure_ascii=False)+"\n- LIMIT: candidate evidence does not establish product acceptance or safety authority.\n")
+          print(json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf-auto-final-${{ github.run_id }}
+          path: final/

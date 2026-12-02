@@ -1,0 +1,100 @@
+{
+  "scope": "ACTUAL_CI_OFF_L2_RED_NOT_OWNER",
+  "source_sha": "1d3e8845f42448693e8b9ab6f88b3891e037155f",
+  "run_id": "46575909362",
+  "run_conclusion": "failure",
+  "archive": {
+    "artifact_id": 15452950842,
+    "zip_sha256": "6ee9fe3a13a13e56f3b4288e94f9c22efaa55d1077fe0c555ce6590a98403dca",
+    "tar_sha256": "31d38fd080f4d8b0739e2dffd0fc36c135a92ff87374286bd9ce108e170be826",
+    "internal_files": 118,
+    "all_verified": true
+  },
+  "qa_artifact": {
+    "id": 15453020857,
+    "digest": "sha256:f783c4d558b269fa8a66fc586a3cdb8c5c54cdcdabfe3c9fb8e016f0a1deb910"
+  },
+  "first_fault": {
+    "reason": "E_MOVING_SENSOR_OR_GRAPH",
+    "steady_ns": 199408937882,
+    "goal_accepted_ns": 198954677926,
+    "graph_ok": true,
+    "cm_active": true,
+    "cm_age_s": 0.06344788299998072,
+    "scan_age_s": 0.3176408310000056,
+    "scan_limit_s": 0.8,
+    "odom_age_s": 0.3082363540000017,
+    "odom_limit_s": 0.3,
+    "control_last_odom_s": 199.100514389,
+    "runtime_last_odom_s": 199.103225228,
+    "shadow_last_odom_s": 199.095848152,
+    "stop_monitor_gap_ms": 374.429,
+    "shadow_first_fault_ns": 199422790053,
+    "shadow_faults": [
+      "ODOM_FRESHNESS",
+      "ACTUAL_VELOCITY_LIMIT"
+    ]
+  },
+  "terminal": {
+    "goal_uuid": "1db999f9fcaa4ba58a3272a935f02296",
+    "status": "CANCELED",
+    "steady_ns": 199444425000,
+    "stop_verified_ns": 201029132841,
+    "dwell_s": 1.3320956960000103,
+    "cancel_drained": true,
+    "clean": true,
+    "supervisor_elapsed_s": 43.078646978999984,
+    "process_exit": 1
+  },
+  "recorder": {
+    "rows": 1920,
+    "dropped": 0,
+    "queue_high_water": 74,
+    "capacity": 4096,
+    "integrity": "COMPLETE",
+    "logical_sha256": "e38e1b10bc224c4380e86f393f9a5abd5fd0a8aa804d8eb6bd2967547e957cc9",
+    "pre_fault_rows": 129,
+    "pre_fault_topics": {
+      "/tf": 109,
+      "/collection/status": 13,
+      "/amcl_pose": 4,
+      "/tf_static": 1,
+      "/collection/request": 1,
+      "/collection/nav_goal": 1
+    },
+    "first_clock_after_fault_ms": 94.699496,
+    "first_odom_after_fault_ms": 101.228947,
+    "first_scan_after_fault_ms": 175.864459,
+    "first_c000_after_fault_ms": 101.385845
+  },
+  "safety": {
+    "rows": 153,
+    "dropped": 0,
+    "queue_high_water": 1,
+    "capacity": 256,
+    "logical_sha256": "3cd4850c52ca0d639904e33bbaf6a9e61a87896d6fd8f5ae2c1dd112239d2824",
+    "heartbeat_sent": 20,
+    "heartbeat_received": 20,
+    "identity_ack": 3,
+    "children_exit": {
+      "recorder": 0,
+      "tf": 0
+    }
+  },
+  "cpu_pressure": {
+    "some_avg10_near_fault_pct": 55.34,
+    "scope": "CI host/cgroup sample; no cause proof"
+  },
+  "review": {
+    "B": "FAIL E_OFF_VERDICT_SCOPE",
+    "raw": "FAIL ARCH_LIVE_REQUIRED_TOPICS",
+    "safety": "FAIL ARCH_SAFETY_EVENT_COUNT",
+    "mode_gate": "SKIPPED",
+    "timing": "PASS_DIAGNOSTIC_ONLY"
+  },
+  "limitations": [
+    "No recorder sensor/clock callbacks before first fault, despite TF and collection events; incomplete startup coverage, not proof of cause or DDS publication loss.",
+    "Control, runtime, stop monitor and independent safety share odom stall; no attribution to recorder scheduling. Recorder was low CPU before fault in sampled process data.",
+    "CI llvmpipe, different host, incomplete goal; no Owner RTF or comparative mission PASS."
+  ]
+}

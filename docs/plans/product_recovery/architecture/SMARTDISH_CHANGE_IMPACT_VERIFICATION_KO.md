@@ -1,4 +1,4 @@
-# SmartDish 변경 영향 검수 및 기존 성과 계승 계약 v2
+# SmartDish 변경 영향 검수 및 기존 성과 계승 계약 v3
 적용: ARCH-G02~G06. 기존 common contract/acceptance scope를 변경하지 않는다.
 
 ## 1. 기준 성과 인벤토리 (계승 후보, 자동 PASS 아님)
@@ -57,3 +57,9 @@ OFF와 ON의 공통 물리/제어·관측 경로는 동일하며 기존 안전 �
 
 ## 5. 기준 변경 절차
 새 safety authority 활성화, threshold/deadline 완화, 외부 모델 사용, Owner 환경 변경, branch 보호 변경, main 병합은 이번 정책으로 승인된 것이 아니다. 사용자 별도 승인 필요. 이미 PASS한 증거를 보존하고 전체 재검수의 이유가 명확할 때에만 실행한다.
+
+## 6. G06-PERF 성능 영향 확장 (2026-12-01 Owner 승인)
+기존 v2의 모든 요구 유지. [G06-PERF 개발 명세](SMARTDISH_G06_PERF_DEVELOPMENT_SPEC_KO.md)와 [관측/성능 계약](SMARTDISH_OBSERVATION_PERFORMANCE_CONTRACT_KO.md)을 추가 적용. 기존 기준·PASS/RED 삭제 금지. 각 Impact Card에 feature purpose, live safety dependency/authority, required evidence scope, profile, same-condition baseline/candidate env+config hashes, workload/phase, native/effective RTF, CPU/thread/PSI/GPU, DDS/queue/drop/bytes, control freshness, measurement overhead, before/after delta, budget/근거, functional/reliability/performance 개별 outcome 추가. 미계측 UNKNOWN, 성능 목표 >=0.80 참고이며 PERF-02 전 확정 hard gate 아님. 변경 영향에 따라 replay/L0/L1/targeted L2/L3; 정상 ACCEPT에서 required observer/guard 비활성화 금지, reduced experiment 진단 전용. 기존 수치/authority 변경은 별도 승인. 원본 full과 compact diagnostic 구분. G06-PERF 단계 원장과 결과 연계, 기존 상위 gate 보존.
+
+## 2026-12-01 추가 Owner 지침 (기존 일률 금지 조항의 범위 한정 개정)
+[환경별 Timing 및 C++ 정책](SMARTDISH_ENV_TIMING_CPP_POLICY_KO.md) 적용. CI 통과 확인된 대응 범위의 WSL2 wall execution budget 완화 및 성능 지표 진단화, C++ hot path 우선, 공개 issue 근거 조사. 기존 물리/증거/안전 의존 계약은 유지; CI RED/HOLD를 우회하지 않는다. 이번 후보의 수치와 실제 인수는 미검수.

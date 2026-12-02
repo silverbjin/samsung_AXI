@@ -1,0 +1,611 @@
+{
+  "pin": "841829664d788c2f922e2999d859972fbfb72400",
+  "run": "20261201T033039Z-450",
+  "hashes": {
+    "bridge_sha256": "89aef8459a44ce19f23eb3906b9aca54aba70bd63a1aedcd04611926b239dade",
+    "localization_map_sha256": "67b40b1cbdb2eba004c8374676bb3f9cfb255d88b9be3809cd5c5f2cb8f7fc21",
+    "map_sha256": "b73920d77e7e40577958b672dbf6a6fcc5e3bb1bcaeb4b018663bc5d101ef87a",
+    "observer_plugin_sha256": "c46f4a20d9bd0ff4a0124e41b94d091bac6f6764d851266c947a5412eb3ddbef",
+    "params_sha256": "186103f00f5ed592fdacdfffdfa517ee989483ce8c66bcbeaf8a7281260d1a8a",
+    "robot_sha256": "450deb5d729ae08570ee77c33269d8ea9e1516ff4a5a7827e8ea34353423c482",
+    "world_sha256": "ddead4f3dcab36510683136779131ef35d1f82b736831d0d3489e922a1c4eb73"
+  },
+  "ai": {
+    "ai_enabled": false,
+    "model_scope": "NOT_LOADED_PRODUCT_AI_OFF",
+    "private_model_loaded": false,
+    "synthetic_model_loaded": false
+  },
+  "spans": {
+    "TO_TABLE": {
+      "accepted": 111740877474,
+      "terminal": 211582553244,
+      "terminal_status": "SUCCEEDED",
+      "stop_verified": 213273976983
+    },
+    "TO_RETURN": {
+      "accepted": 238610122985,
+      "terminal": 478658918080,
+      "terminal_status": "CANCELED",
+      "stop_verified": 480591807939
+    }
+  },
+  "progress": {
+    "accepted": [
+      {
+        "goal_uuid": "e9741b67943647a3a5a61630de05cbef",
+        "leg": "TO_TABLE",
+        "profile": "OWNER_PRODUCT_RECOVERY",
+        "request_id": "85396ef4fdec468abed1b7ff18871598",
+        "schema_version": 2,
+        "steady_s": 111.740877474
+      },
+      {
+        "goal_uuid": "8e0b0cec238446729662a704967d47b1",
+        "leg": "TO_RETURN",
+        "profile": "OWNER_PRODUCT_RECOVERY",
+        "request_id": "85396ef4fdec468abed1b7ff18871598",
+        "schema_version": 2,
+        "steady_s": 238.610122985
+      }
+    ],
+    "legs": [
+      {
+        "amcl_error_m": 0.020194215725179234,
+        "destination_id": "T03",
+        "end_sim_ns": 67432000000,
+        "goal_uuid": "e9741b67943647a3a5a61630de05cbef",
+        "leg": "TO_TABLE",
+        "loaded_entity_ids": null,
+        "mission": "e-product",
+        "odom_displacement_m": 5.281442607556021,
+        "odom_samples": 2191,
+        "post_terminal_stop_dwell_s": 1.3092150150000066,
+        "profile": "OWNER_PRODUCT_RECOVERY",
+        "reason": "",
+        "request_id": "85396ef4fdec468abed1b7ff18871598",
+        "result": "SUCCEEDED",
+        "scan_samples": 439,
+        "schema_version": 2,
+        "start_sim_ns": 23601000000,
+        "status": "SUCCEEDED",
+        "stop_verified": true,
+        "terminal_status": "SUCCEEDED",
+        "terminal_steady_s": 211.582553244
+      },
+      {
+        "destination_id": "DISH_RETURN",
+        "leg": "TO_RETURN",
+        "loaded_entity_ids": [
+          159,
+          164,
+          169
+        ],
+        "mission": "e-product",
+        "post_terminal_stop_dwell_s": 1.3215289990000088,
+        "request_id": "85396ef4fdec468abed1b7ff18871598",
+        "start_sim_ns": 78417000000,
+        "status": "STARTED",
+        "terminal_steady_s": 478.65891808
+      }
+    ],
+    "nav_quiescent": true,
+    "scope": "ACTUAL_E_OWNER_AI_OFF"
+  },
+  "clock": {
+    "ALL": {
+      "count": 119139,
+      "wall_s": 381.485476657,
+      "sim_s": 124.476,
+      "rtf": 0.3262928934825964,
+      "regressions": 0
+    },
+    "TO_TABLE": {
+      "count": 40155,
+      "wall_s": 99.838288806,
+      "sim_s": 42.99,
+      "rtf": 0.430596322454361,
+      "regressions": 0
+    },
+    "TO_RETURN": {
+      "count": 62666,
+      "wall_s": 240.045353121,
+      "sim_s": 62.665,
+      "rtf": 0.26105483478537644,
+      "regressions": 0
+    },
+    "PRE_FIRST_GOAL": {
+      "count": 5177,
+      "wall_s": 11.951207165,
+      "sim_s": 6.222,
+      "rtf": 0.5206168643968946,
+      "regressions": 0
+    },
+    "TO_TABLE_TO_TO_RETURN": {
+      "count": 9751,
+      "wall_s": 25.333504784,
+      "sim_s": 11.095,
+      "rtf": 0.43795756231120936,
+      "regressions": 0
+    }
+  },
+  "raw_rows": 331045,
+  "raw_hash": "a3e55d87003be334b34cc588487499f540f5e2ff42f805744fe3e49f7ef93ff2",
+  "logical_bytes": 519922730,
+  "top_topics": [
+    [
+      "/smartdish/a04/contact/c000",
+      119129,
+      303989820
+    ],
+    [
+      "/smartdish/a04/contact/c025",
+      66722,
+      168758130
+    ],
+    [
+      "/clock",
+      119139,
+      26755488
+    ],
+    [
+      "/odom",
+      6223,
+      7302978
+    ],
+    [
+      "/scan",
+      1244,
+      5147105
+    ],
+    [
+      "/tf",
+      9958,
+      3794520
+    ],
+    [
+      "/collection/status",
+      1888,
+      1343336
+    ],
+    [
+      "/smartdish/product/gz_pose/waffle_pi",
+      2490,
+      950047
+    ]
+  ],
+  "resources": 315,
+  "cpu": {
+    "ALL": [
+      {
+        "pid": 1596,
+        "comm": "ruby",
+        "cpu": 136.38585373118136,
+        "samples": 315,
+        "role": null
+      },
+      {
+        "pid": 1559,
+        "comm": "python3",
+        "cpu": 121.5945759736828,
+        "samples": 315,
+        "role": null
+      },
+      {
+        "pid": 2111,
+        "comm": "python3",
+        "cpu": 111.79108498686902,
+        "samples": 315,
+        "role": "recorder"
+      },
+      {
+        "pid": 2112,
+        "comm": "python3",
+        "cpu": 111.18358142305848,
+        "samples": 315,
+        "role": "tf"
+      },
+      {
+        "pid": 1610,
+        "comm": "rviz2",
+        "cpu": 94.63758307137758,
+        "samples": 315,
+        "role": null
+      },
+      {
+        "pid": 1597,
+        "comm": "ruby",
+        "cpu": 85.58239046573814,
+        "samples": 315,
+        "role": null
+      },
+      {
+        "pid": 1847,
+        "comm": "controller_serv",
+        "cpu": 48.065786261146805,
+        "samples": 315,
+        "role": null
+      },
+      {
+        "pid": 1600,
+        "comm": "parameter_bridg",
+        "cpu": 44.62674248146399,
+        "samples": 315,
+        "role": null
+      },
+      {
+        "pid": 1852,
+        "comm": "bt_navigator",
+        "cpu": 39.127922669977224,
+        "samples": 315,
+        "role": null
+      },
+      {
+        "pid": 1857,
+        "comm": "lifecycle_manag",
+        "cpu": 31.999533213075928,
+        "samples": 315,
+        "role": null
+      },
+      {
+        "pid": 2171,
+        "comm": "python3",
+        "cpu": 28.15443318590123,
+        "samples": 308,
+        "role": null
+      },
+      {
+        "pid": 1849,
+        "comm": "planner_server",
+        "cpu": 26.967422148035876,
+        "samples": 315,
+        "role": null
+      }
+    ],
+    "TO_TABLE": [
+      {
+        "pid": 1596,
+        "comm": "ruby",
+        "cpu": 132.74878850315815,
+        "samples": 86,
+        "role": null
+      },
+      {
+        "pid": 1559,
+        "comm": "python3",
+        "cpu": 124.59816345479788,
+        "samples": 86,
+        "role": null
+      },
+      {
+        "pid": 2111,
+        "comm": "python3",
+        "cpu": 112.29192415764311,
+        "samples": 86,
+        "role": "recorder"
+      },
+      {
+        "pid": 2112,
+        "comm": "python3",
+        "cpu": 112.09116984610715,
+        "samples": 86,
+        "role": "tf"
+      },
+      {
+        "pid": 1610,
+        "comm": "rviz2",
+        "cpu": 96.92418160956484,
+        "samples": 86,
+        "role": null
+      },
+      {
+        "pid": 1597,
+        "comm": "ruby",
+        "cpu": 83.56398217684624,
+        "samples": 86,
+        "role": null
+      },
+      {
+        "pid": 1847,
+        "comm": "controller_serv",
+        "cpu": 53.55121260221918,
+        "samples": 86,
+        "role": null
+      },
+      {
+        "pid": 1600,
+        "comm": "parameter_bridg",
+        "cpu": 51.312802028593154,
+        "samples": 86,
+        "role": null
+      },
+      {
+        "pid": 1852,
+        "comm": "bt_navigator",
+        "cpu": 43.1320638335025,
+        "samples": 86,
+        "role": null
+      },
+      {
+        "pid": 1857,
+        "comm": "lifecycle_manag",
+        "cpu": 33.54604545766008,
+        "samples": 86,
+        "role": null
+      },
+      {
+        "pid": 1849,
+        "comm": "planner_server",
+        "cpu": 30.474504491159784,
+        "samples": 86,
+        "role": null
+      },
+      {
+        "pid": 1851,
+        "comm": "behavior_server",
+        "cpu": 26.981379470433957,
+        "samples": 86,
+        "role": null
+      }
+    ],
+    "TO_RETURN": [
+      {
+        "pid": 1596,
+        "comm": "ruby",
+        "cpu": 138.50922733455923,
+        "samples": 191,
+        "role": null
+      },
+      {
+        "pid": 1559,
+        "comm": "python3",
+        "cpu": 122.28719953006717,
+        "samples": 191,
+        "role": null
+      },
+      {
+        "pid": 2111,
+        "comm": "python3",
+        "cpu": 112.20550034973864,
+        "samples": 191,
+        "role": "recorder"
+      },
+      {
+        "pid": 2112,
+        "comm": "python3",
+        "cpu": 111.58141510758287,
+        "samples": 191,
+        "role": "tf"
+      },
+      {
+        "pid": 1610,
+        "comm": "rviz2",
+        "cpu": 97.07666884190871,
+        "samples": 191,
+        "role": null
+      },
+      {
+        "pid": 1597,
+        "comm": "ruby",
+        "cpu": 86.91119983041834,
+        "samples": 191,
+        "role": null
+      },
+      {
+        "pid": 1847,
+        "comm": "controller_serv",
+        "cpu": 49.12681748486634,
+        "samples": 191,
+        "role": null
+      },
+      {
+        "pid": 1600,
+        "comm": "parameter_bridg",
+        "cpu": 40.84198118295948,
+        "samples": 191,
+        "role": null
+      },
+      {
+        "pid": 1852,
+        "comm": "bt_navigator",
+        "cpu": 38.62208065717048,
+        "samples": 191,
+        "role": null
+      },
+      {
+        "pid": 2171,
+        "comm": "python3",
+        "cpu": 32.51525996547169,
+        "samples": 191,
+        "role": null
+      },
+      {
+        "pid": 1857,
+        "comm": "lifecycle_manag",
+        "cpu": 31.162377192207828,
+        "samples": 191,
+        "role": null
+      },
+      {
+        "pid": 1849,
+        "comm": "planner_server",
+        "cpu": 24.942467228440538,
+        "samples": 191,
+        "role": null
+      }
+    ]
+  },
+  "cpu_psi": {
+    "ALL": 24.97,
+    "TO_TABLE": 29.68,
+    "TO_RETURN": 24.61
+  },
+  "io_psi": 0,
+  "probe_wall_ms": 184.577248,
+  "native": {
+    "windows": {
+      "ALL": {
+        "count": 3756,
+        "median": 0.2877305392480711,
+        "delta": 0.32624075843484995,
+        "min": 0.00958958374810281,
+        "max": 1.2578505598063916
+      },
+      "TO_TABLE": {
+        "count": 986,
+        "median": 0.408019307693679,
+        "delta": 0.4306418863414603,
+        "min": 0.11399334415662138,
+        "max": 1.094512225154299
+      },
+      "TO_RETURN": {
+        "count": 2350,
+        "median": 0.25473297808666306,
+        "delta": 0.26110214174142743,
+        "min": 0.07165286023529223,
+        "max": 0.5587125920967869
+      },
+      "PRE_FIRST_GOAL": {
+        "count": 130,
+        "median": 0.4900305706154267,
+        "delta": 0.5107538042383206,
+        "min": 0.009876495119880552,
+        "max": 1.2578505598063916
+      },
+      "TO_TABLE_TO_TO_RETURN": {
+        "count": 245,
+        "median": 0.4195630502569404,
+        "delta": 0.43379498166823505,
+        "min": 0.00958958374810281,
+        "max": 1.0777453136939397
+      }
+    },
+    "contacts": {
+      "/smartdish/a04/contact/c000": {
+        "count": 124915,
+        "first_stamp_ns": 16911000000,
+        "last_stamp_ns": 141825000000,
+        "duplicate_adjacent": 0,
+        "reversed": 0,
+        "observed_sim_hz": 1000,
+        "observed_wall_hz": 326.24699658624513,
+        "scope": "TRANSPORT_SUBSCRIBER_OBSERVATION_NOT_PUBLISHER_COMPLETENESS"
+      },
+      "/smartdish/a04/contact/c025": {
+        "count": 66758,
+        "first_stamp_ns": 75068000000,
+        "last_stamp_ns": 141825000000,
+        "duplicate_adjacent": 0,
+        "reversed": 0,
+        "observed_sim_hz": 1000,
+        "observed_wall_hz": 263.37418856557645,
+        "scope": "TRANSPORT_SUBSCRIBER_OBSERVATION_NOT_PUBLISHER_COMPLETENESS"
+      }
+    },
+    "stats": 3756,
+    "truncated": false,
+    "errors": 0,
+    "samples": 192,
+    "gpu_median": 37,
+    "gpu_min": 25,
+    "gpu_max": 48,
+    "gpu_per_leg": {
+      "ALL": 37,
+      "TO_TABLE": 37,
+      "TO_RETURN": 37,
+      "PRE_FIRST_GOAL": 36,
+      "TO_TABLE_TO_TO_RETURN": 36.5
+    },
+    "thread_top": [
+      {
+        "pid": 2112,
+        "tid": 2112,
+        "comm": "python3",
+        "median": 100.37293063007792,
+        "count": 191
+      },
+      {
+        "pid": 2111,
+        "tid": 2111,
+        "comm": "python3",
+        "median": 93.40445392205619,
+        "count": 191
+      },
+      {
+        "pid": 1559,
+        "tid": 1559,
+        "comm": "python3",
+        "median": 90.84127843923919,
+        "count": 191
+      },
+      {
+        "pid": 1596,
+        "tid": 1596,
+        "comm": "ruby",
+        "median": 74.38420384116225,
+        "count": 191
+      },
+      {
+        "pid": 1610,
+        "tid": 1610,
+        "comm": "rviz2",
+        "median": 52.81834535084563,
+        "count": 191
+      },
+      {
+        "pid": 1597,
+        "tid": 1794,
+        "comm": "gz::gui::plugin",
+        "median": 38.89685505068664,
+        "count": 191
+      },
+      {
+        "pid": 1600,
+        "tid": 1692,
+        "comm": "parameter_bridg",
+        "median": 32.45717420298342,
+        "count": 191
+      },
+      {
+        "pid": 2171,
+        "tid": 2171,
+        "comm": "python3",
+        "median": 27.92742624020006,
+        "count": 187
+      },
+      {
+        "pid": 1597,
+        "tid": 1784,
+        "comm": "QSGRenderThread",
+        "median": 24.979458304829503,
+        "count": 191
+      },
+      {
+        "pid": 1847,
+        "tid": 2543,
+        "comm": "controller_serv",
+        "median": 20.7212173586727,
+        "count": 28
+      },
+      {
+        "pid": 1847,
+        "tid": 2206,
+        "comm": "controller_serv",
+        "median": 18.454956839202904,
+        "count": 49
+      },
+      {
+        "pid": 1559,
+        "tid": 1584,
+        "comm": "dds.shm.45661",
+        "median": 17.976369711475055,
+        "count": 191
+      }
+    ],
+    "probe_wall_median_ms": 228.23393,
+    "probe_wall_max_ms": 311.55039,
+    "thread_truncated": 0,
+    "thread_unavailable": 1,
+    "stop": true
+  }
+}

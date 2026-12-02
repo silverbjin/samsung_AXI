@@ -58,3 +58,6 @@ CI PASS와 Owner 실제 인수는 별개. Windows WSL2 Ubuntu 24.04, ROS 2 Jazzy
 
 ## 9. 개발-디버깅-검수 규칙
 각 작업 전 원장과 remote HEAD/실행 중 run 확인 → 변경 영향표 → 최소 필요 검수 → 최초 원인과 증거 분석 → 필요한 수정 → 해당 gate 검수 → WHAT/WHY/HOW/TEST/RESULT/LIMITATION 교육용 보고서와 commit. 동일 가설로 전체 미션 반복 금지. 환경 apt/network/cancelled와 제품 실패 구분. 성공 원 SHA 및 artifact를 보존하며 문서만 달라진 HEAD는 기능 PIN과 별도 기록한다. 상태 판정은 실제 CI/job/artifact 결과 이후에만 갱신한다.
+
+## 10. G06-PERF 성능 회귀 보완 (2026-12-01 Owner 승인)
+기존 v2 기능·안전 및 인수 계약 유지. 현재 Owner OFF RED(6841b481..., run 20261201T004411Z-4415)에서 성능 저하가 관측되어 [G06-PERF 개발 명세](SMARTDISH_G06_PERF_DEVELOPMENT_SPEC_KO.md) 및 [관측 프로파일·성능 계약](SMARTDISH_OBSERVATION_PERFORMANCE_CONTRACT_KO.md) 적용. G06-PERF-01~08 순서로 기능 보존형 최적화 후 G06 재개. Impact v3를 적용하고 기존 G00~G05 성과는 변경 영향으로 계승. 기존 safety authority/strict B/Owner 승인/branch protection 불변. Legacy 소스 롤백 및 무조건 재실행 금지. 현재 OFF FAIL, synthetic/private ON HOLD. 문서 승인은 구현 PASS 아님.

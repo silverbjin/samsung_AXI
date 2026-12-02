@@ -1,0 +1,24 @@
+name: SmartDish Remote QA RQ01 L0
+on:
+  push:
+    branches: [feat/smartdish-e-observation-performance]
+    paths:
+      - 'scripts/smartdish_remote_qa/setup_owner_readiness.ps1'
+      - '.github/workflows/smartdish-remote-qa-rq01.yml'
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax and boundary fixtures
+        shell: powershell
+        run: |
+          $p = 'scripts/smartdish_remote_qa/setup_owner_readiness.ps1'
+          $tokens = $null; $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $p), [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count) { throw ($errors | Out-String) }
+          Write-Host ('RQ01_SCRIPT_SHA256='+(Get-FileHash -Algorithm SHA256 $p).Hash.ToLowerInvariant())
+          powershell -NoProfile -ExecutionPolicy Bypass -File $p -SelfTest
+          if ($LASTEXITCODE -ne 0) { throw "RQ01_SELFTEST_FAILED" }

@@ -1,0 +1,59 @@
+name: SmartDish PERF producer terminal relay
+on:
+  workflow_call:
+    inputs:
+      replay:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: write
+jobs:
+  relay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Authenticate producer and explicitly dispatch fixed controller
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPLAY: ${{ inputs.replay }}
+        run: |
+          set -euo pipefail
+          mkdir -p relay
+          python - <<'PY'
+          import json,os,subprocess,datetime
+          from pathlib import Path
+          repo="silverbjin/samsung_AXI";branch="feat/smartdish-e-observation-performance"
+          target="feat/smartdish-perf-orchestrator"
+          run=os.environ["GITHUB_RUN_ID"];source=os.environ["GITHUB_SHA"];replay=os.environ["REPLAY"]=="true"
+          assert os.environ["GITHUB_REPOSITORY"]==repo and os.environ["GITHUB_REF"]=="refs/heads/"+branch and os.environ["GITHUB_RUN_ATTEMPT"]=="1" and os.environ["GITHUB_EVENT_NAME"] in ("push","workflow_dispatch")
+          def api(p):return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p],timeout=40))
+          current=api("actions/runs/"+run)
+          assert str(current["id"])==run and current["head_sha"]==source and current["head_branch"]==branch and current["head_repository"]["full_name"]==repo and current["run_attempt"]==1
+          path=current["path"].split("@")[0]
+          if replay:
+              assert path==".github/workflows/smartdish-perf-orchestrator-relay-replay.yml"
+              run="46598530813";source="eef14ddc7f058710b84b76f21cf70b96edd7eaff"
+              previous=api("actions/runs/"+run)
+              assert previous["status"]=="completed" and previous["conclusion"]=="failure" and previous["head_sha"]==source and previous["head_branch"]==branch
+          else:
+              names={".github/workflows/smartdish-perf05-archive-l1-perf06.yml":"perf05-l1-perf06-final-", ".github/workflows/smartdish-perf06-startup-retry.yml":"perf06-startup-final-", ".github/workflows/smartdish-perf06-scan-recipe.yml":"perf06-scan-final-"}
+              assert path in names
+              jobs=api("actions/runs/"+run+"/jobs?per_page=100")["jobs"]
+              assert any(j["name"]=="final" and j["conclusion"]=="success" for j in jobs)
+              a=[a for a in api("actions/runs/"+run+"/artifacts?per_page=100")["artifacts"] if a["name"]==names[path]+run and a["expired"] is False]
+              assert len(a)==1 and a[0]["digest"].startswith("sha256:")
+          target_sha=api("git/ref/heads/"+target)["object"]["sha"]
+          receipt=dict(event_run=run,event_sha=source,target_ref=target,target_sha=target_sha,replay=replay,dispatched_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),motion_authorization="NONE",owner_acceptance="HOLD")
+          payload=dict(ref=target,inputs=dict(kind="terminal",event_run=run,event_sha=source))
+          subprocess.run(["gh","api","-X","POST","repos/"+repo+"/actions/workflows/smartdish-perf-orchestrator-worker.yml/dispatches","--input","-"],input=json.dumps(payload),text=True,check=True,timeout=45)
+          receipt["result"]="EXPLICIT_CONTROLLER_DISPATCH_ACCEPTED"
+          Path("relay/receipt.json").write_text(json.dumps(receipt,indent=2))
+          print(json.dumps(receipt))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-producer-relay-${{ github.run_id }}
+          path: relay/
+          if-no-files-found: error

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "scope": "PERF05_MANIFEST_ARCHIVE_L1_THEN_PERF06_PAIRED_L2",
+  "request_id": "perf05-l1-perf06-20261201-01",
+  "basis": "52935c2465085c805015bf76ad09b8c7f32e5b14",
+  "prior_manifest_run": 46595736940,
+  "prior_manifest_artifact": 15460814811,
+  "prior_manifest_digest": "sha256:52a9074fdfe0241d42342a8622ebf1ad5f434218cc6fddb3a3497ac1d7bb31c3",
+  "functional_git_blob": {
+    "scripts/smartdish_a04_no_goal.py": "716c78c9b7cffc5394f72f7145987a5cb70c901f",
+    "scripts/smartdish_e_product_qa_adapter.py": "ae64af904f5e2e43bcd548df7b8d56918ed9c13a",
+    "scripts/smartdish_e_perf_runtime_manifest.py": "f3c02c636a7695a0f2ad9150e20a1935c980048d",
+    "scripts/smartdish_e_perf_runtime_binding.py": "25cc7ab6ee5becff24ea7e841921908ead1add4d",
+    "scripts/smartdish_e_perf_profile.py": "c3d7ccd6f35fe521092d5c5c6bbc1a2ac4c85694",
+    "scripts/smartdish_e_arch_recorder_node.py": "9a9a75af88c73b43eaede8d730ea841ba70e7025",
+    "scripts/smartdish_e_arch_observation.py": "1c4fc57d32bc0940a98861199d22aea92bb9e82e",
+    "scripts/smartdish_e_arch_contact_projection.py": "032a5f3fedcc661085a58aea7d7d90bc29a4d2ad",
+    "scripts/smartdish_e_arch_safety_inputs.py": "14a299bac037d7deba9bf3104e20baddea548162",
+    "tests/perf_native_projection/projection.cpp": "0637e528afdcfeeebbd848194926b854208336b7",
+    "tests/perf_native_projection/CMakeLists.txt": "d8e8ebcf0c7d69f8834b1654df8153cd4b6b1a56",
+    "scripts/smartdish_e_arch_contact_admission.py": "26cb578b0903bb13a2b00dfbf02280085b040f2a",
+    "scripts/smartdish_e_arch_session_shadow.py": "62361d76c82fcd7943a7cd3220eb4d8e7dabb331",
+    "scripts/smartdish_e_arch_safety_process.py": "4c4c3b68f9abecb1d942b460b9cdd2817b8aacb5",
+    "scripts/smartdish_e_arch_safety_live_review.py": "45b2f9a1dfe0af0474b0376d54743fe8b980789f",
+    "scripts/smartdish_e_ci_synthetic_l2.sh": "bfd17bf66cff47a19f80616e088c08d1a422bbda",
+    "scripts/smartdish_e_arch_mode_pair_gate.py": "10f1f8db64ad51d5863d09a22d7f2b1db016bff8",
+    "scripts/smartdish_e_arch_registration_shadow.py": "54a0303b181ab5aae109e3dc8dc5fe0bd82a8147",
+    "scripts/smartdish_e_arch_tf_inputs.py": "91131f503f0ded73d69298654a989eced4a78047",
+    "scripts/smartdish_e_product_timing_policy.py": "d86105958655a585cd5bc15a1caeb6440c129856",
+    "scripts/smartdish_e_product_session.py": "fbb5be1d8809874ea7c5ff3819eb469396353995",
+    "scripts/smartdish_e_product_supervisor.py": "bc802990548b11a5859babdbcd0f2c05dcc16209",
+    "src/smartdish_service/smartdish_service/product_recovery_fsm.py": "dd84eee4844098276e8045fc74a7db0093237e13",
+    "src/smartdish_service/smartdish_service/product_recovery_transport.py": "ff7afc47afb5fcb1dca3439f091e3f57c9dc28bc"
+  },
+  "profiles": "ACCEPT",
+  "modes": [
+    "OFF",
+    "ON_SYNTHETIC"
+  ],
+  "motion_authorization": "NONE",
+  "owner_acceptance": "HOLD",
+  "max_ai_calls": 0
+}

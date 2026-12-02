@@ -1,0 +1,234 @@
+name: SmartDish RTF04 native product protocol
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rtf04-product-protocol-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  protocol:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      actual_off: ${{ steps.request.outputs.actual_off }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: request
+        name: Admit registered product OFF qualification
+        run: |
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          p=Path("docs/reports/smartdish/e/performance/RTF04_CI_OFF_RUN_REQUEST.json")
+          run=False
+          if p.exists():
+              r=json.loads(p.read_text())
+              assert r["scope"]=="RTF04_NATIVE_RECORDER_CI_OFF_L2" and r["prior_protocol_run"]==46777786690 and r["owner_acceptance"]=="HOLD" and r["paid_ai"] is False
+              run=True
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("actual_off="+("1" if run else "0")+"\n")
+          PY
+      - name: L0 regression and actual isolated DDS protocol
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_native_lifecycle.py' -v
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_product_spool.py' -v
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_spool.py' -v
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf04_owner_native.py' -v
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf05*.py' -v
+          python -m py_compile scripts/smartdish_e_arch_session_shadow.py scripts/smartdish_e_arch_owner_review.py
+          bash -n scripts/smartdish_e_product_owner_once.sh scripts/smartdish_e_ci_synthetic_l2.sh
+          mkdir proof
+          docker run --rm -e GITHUB_SHA -e GITHUB_RUN_ID -e GITHUB_ACTIONS=true -e CI=true -v "$PWD:/src:ro" -v "$PWD/proof:/proof" ros:jazzy-ros-base bash -c '
+            set -eo pipefail
+            apt-get update -qq
+            apt-get install -y -qq ros-jazzy-ros-gz-interfaces libssl-dev build-essential cmake
+            source /opt/ros/jazzy/setup.bash
+            cmake -S /src/tests/rtf80_native_spool -B /tmp/build -DCMAKE_BUILD_TYPE=Release
+            cmake --build /tmp/build -j2
+            chmod -R a+rX /tmp/build
+            mkdir /tmp/rtf04-home
+            chown nobody:nogroup /tmp/rtf04-home /proof
+            export HOME=/tmp/rtf04-home ROS_LOG_DIR=/tmp/rtf04-home/log RTF04_EVIDENCE=/proof ROS_DOMAIN_ID=229 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST SMARTDISH_RTF04_PROTOCOL_FIXTURE=1
+            trap "chmod -R a+rX /proof" EXIT
+            su -m -s /bin/bash nobody -c "source /opt/ros/jazzy/setup.bash; /usr/bin/python3 /src/tests/smartdish_e_rtf04_product_protocol_dds.py /tmp/build/rtf04_native_protocol"
+          ' 2>&1 | tee rtf04.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtf04-product-protocol-${{ github.run_id }}
+          path: |
+            proof/
+            rtf04.log
+          if-no-files-found: warn
+  actual-off:
+    needs: protocol
+    if: needs.protocol.outputs.actual_off == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      SMARTDISH_E_CI_PRODUCT_OFF: '1'
+      SMARTDISH_E_ARCH_LIVE_SHADOW: '1'
+      SMARTDISH_E_ARCH_SAFETY_SHADOW: '1'
+      SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW: '1'
+      SMARTDISH_E_ARCH_CONTACT_NATIVE: '1'
+      SMARTDISH_E_RTF04_CI_NATIVE_RECORDER: '1'
+      SMARTDISH_E_RTF05_OFFLINE_TF: '1'
+      SMARTDISH_E_PERF_PROFILE: ACCEPT
+      SMARTDISH_E_ARCH_OBSERVATION_STARTUP_GATE: '1'
+      SMARTDISH_E_PERF_SCAN_ISOLATED: '1'
+      SMARTDISH_E_PERF_POSE_BRACKET: '1'
+      SMARTDISH_CI_APT_MIRROR_ORDER: us_first
+      ROS_DOMAIN_ID: '198'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      GZ_PARTITION: smartdish_a04_e_${{ github.run_id }}_off
+      PYTHONNOUSERSITE: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      QT_QPA_PLATFORM: xcb
+    steps:
+      - uses: actions/checkout@v4
+      - name: Actual OFF product with native recorder, unchanged safety gates
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/a04_live
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          bash scripts/smartdish_e_ci_synthetic_l2.sh 2>&1 | tee generated/a04_live/console.log
+      - name: Preserve sealed RED spool without promoting failed mission
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=generated/a04_live
+          if [[ -f "$root/session/architecture_shadow/raw/native_receipt.json" && -f "$root/session/architecture_shadow/raw/raw.spool" && -f "$root/supervisor.json" ]]; then
+            PYTHONPATH=scripts python3 - <<'PY'
+          import os,json
+          from smartdish_e_rtf04_owner_native import preserve_ci_red
+          print(json.dumps(preserve_ci_red("generated/a04_live",os.environ["GITHUB_WORKSPACE"],os.environ["GITHUB_SHA"],os.environ["GITHUB_RUN_ID"])))
+          PY
+          fi
+      - name: Archive actual evidence even on RED
+        if: always()
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/a04_live
+          (cd generated/a04_live && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          tar -C generated -czf generated/a04-live.tar.gz a04_live
+          sha256sum generated/a04-live.tar.gz > generated/a04-live.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtf04-native-off-${{ github.run_id }}
+          path: |
+            generated/a04-live.tar.gz
+            generated/a04-live.tar.gz.sha256
+          if-no-files-found: error
+  independent-qa:
+    needs: actual-off
+    if: ${{ always() && needs.actual-off.result != 'skipped' && needs.actual-off.result != 'cancelled' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: rtf04-native-off-${{ github.run_id }}
+          path: received
+      - name: Strict B physical QA and OFF scope
+        run: |
+          python -m pip install numpy scipy pandas matplotlib Pillow PyYAML
+          python scripts/smartdish_e_product_qa_adapter.py --ai-off --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --out qa --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent raw recorder integrity
+        if: always()
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_live_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/arch_shadow_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent safety shadow comparison
+        if: always()
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_safety_live_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --b-qa qa/e_independent_qa.json --out qa/arch_safety_live_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Seal strict OFF completion gate (no ON promotion)
+        run: |
+          python scripts/smartdish_e_arch_mode_pair_gate.py --mode OFF --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --qa qa --out qa/mode_gate.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independently verify pre-arm raw and typed original receipts
+        run: |
+          python scripts/smartdish_e_perf06_startup_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/startup_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent isolated Scan receipt
+        run: |
+          python scripts/smartdish_e_perf_scan_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/scan_ingress_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent native spool custody and exact canonical replay
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import os,json,tempfile
+          from pathlib import Path
+          from smartdish_e_product_qa_adapter import intake
+          from smartdish_e_rtf04_owner_native import audit
+          with tempfile.TemporaryDirectory() as tmp:
+              root,identity=intake("received/a04-live.tar.gz","received/a04-live.tar.gz.sha256",tmp)
+              result=audit(root,Path.cwd(),os.environ["GITHUB_SHA"],os.environ["GITHUB_RUN_ID"],"off",ci=True)
+              assert result["result"]=="RTF04_NATIVE_ARCHIVE_PARITY_PASS"
+              Path("qa/native_archive_review.json").write_text(json.dumps(result|identity,indent=2)+"\n")
+          PY
+      - name: Independent offline TF reconstruction from exact sealed safety history
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import os,json,tempfile
+          from pathlib import Path
+          from smartdish_e_product_qa_adapter import intake
+          from smartdish_e_rtf05_runtime import audit
+          with tempfile.TemporaryDirectory() as tmp:
+              root,identity=intake("received/a04-live.tar.gz","received/a04-live.tar.gz.sha256",tmp)
+              result=audit(root,os.environ["GITHUB_SHA"],os.environ["GITHUB_RUN_ID"],mode="off")
+              assert result and result["result"]=="RTF05_ACTUAL_OFF_TF_EVIDENCE_PARITY_PASS"
+              Path("qa/rtf05_tf_evidence_review.json").write_text(json.dumps(result|identity,indent=2)+"\n")
+          PY
+      - name: Existing timing diagnostics, no extra release authority
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_timing_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/timing_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtf04-native-off-qa-${{ github.run_id }}
+          path: qa/
+  terminal:
+    needs: [protocol, actual-off, independent-qa]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Seal terminal decision without manual chat polling
+        env:
+          PROTOCOL: ${{ needs.protocol.result }}
+          OFF: ${{ needs.actual-off.result }}
+          QA: ${{ needs.independent-qa.result }}
+        run: |
+          mkdir -p terminal
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          jobs={k:os.environ[k] for k in ("PROTOCOL","OFF","QA")}
+          green=all(v=="success" for v in jobs.values())
+          next_task="RTF06_TF_INGRESS_PRODUCT_INTEGRATION" if green else "RTF05_ANALYZE_FIRST_RED_ORIGINAL_EVIDENCE"
+          result=dict(schema=1,source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],jobs=jobs,rtf04_ci_pass=green,rtf05_ci_pass=green,next_task=next_task,goal_pass=False,owner_acceptance="HOLD",motion_authorization="NONE",automatic_runtime_patch=False)
+          Path("terminal/result.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtf04-terminal-${{ github.run_id }}
+          path: terminal/
+          if-no-files-found: error

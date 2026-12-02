@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "task": "PERF05_RUNTIME_MANIFEST",
+  "agent_mode": "perf_manifest",
+  "predecessor": "PERF05_PROFILE_CONTRACT",
+  "allowed_paths": [
+    "scripts/smartdish_e_perf_runtime_manifest.py"
+  ],
+  "test": "tests/test_smartdish_e_perf_runtime_manifest.py",
+  "source_guard": "exact current SHA, historical OFF strict GREEN, completed profile hash",
+  "integration": "trusted runner wiring only; no safety authority change",
+  "next": "PERF05_RUNTIME_MANIFEST_L1",
+  "max_ai_calls": 1,
+  "credit_soft_cap": 30,
+  "owner_acceptance": "HOLD",
+  "motion_authorization": "NONE"
+}

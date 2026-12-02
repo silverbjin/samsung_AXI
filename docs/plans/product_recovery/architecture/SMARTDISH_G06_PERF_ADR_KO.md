@@ -1,0 +1,4 @@
+# ADR — G06 성능 회귀 대응 및 개발 관리 (2026-12-01)
+상태: Owner 승인 (수정 로드맵 및 관리 권고 채택). 현재까지의 제품/검수 기능 보존, 기존 소스 롤백 대신 forward optimization. 근거는 Owner OFF RED와 G02 timing/lossless/safety 보고서. 기존 Legacy OFF는 비교 기준만, 동일 Product 기준 아님. 실제 native RTF·병목 인과는 아직 미확정.
+결정: 동일 SHA/제품 Core, safety authority 불변, 프로파일 분리 및 원본 손실 없는 관측 최적화, 필수 evidence/per-session B strict 유지, performance budget/impact v3, compact/full 구분, 기존 증거 재사용. G06-PERF-01~08을 현재 G06 사이에 수행. G06 AI ON HOLD. 범용 인프라/추가 물리 연구/유료 도구 제외. 독립 작업 브랜치는 현재 arch HEAD seed e171058db9f754c659d026c075f29b93eb436b58; 최종 해당 부모에 PR, 상위 #72/#66 및 main 별도 승인. 구체 실행은 [개발 명세](SMARTDISH_G06_PERF_DEVELOPMENT_SPEC_KO.md)와 [관측 계약](SMARTDISH_OBSERVATION_PERFORMANCE_CONTRACT_KO.md) 참조.
+권한: 이 승인은 기존 안전 수치, guard 제거/대체, evidence waiver, OS 설정 변경, private 권리/사용, branch protection, main merge를 승인하지 않는다. 기존 RED 기록 유지. 구현/CI PASS를 선언하지 않는다.

@@ -19,6 +19,10 @@ def main():
         raise RuntimeError("ARCH_PREACCEPT_CHILD_CI_SCOPE")
     if not owner and a.nominal_transition_shadow and (a.preaccept_shadow or not Path("/.dockerenv").is_file() or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST" or os.environ.get("SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW")!="1" or os.environ.get("ROS_DOMAIN_ID") not in ("198","199","214")):
         raise RuntimeError("ARCH_NOMINAL_TRANSITION_CI_SCOPE")
+    from smartdish_e_arch_startup_data import enabled, safety_publish
+    startup=enabled()
+    if startup and (a.preaccept_shadow or not a.nominal_transition_shadow or (not owner and os.environ.get("ROS_DOMAIN_ID") not in ("198","199"))):
+        raise RuntimeError("ARCH_STARTUP_DATA_SCOPE")
     from smartdish_e_arch_nominal_registration import seed_idle_transition
     c=json.loads(a.config.read_text());source=c["source_sha"];run=c["run_id"]
     receipt=None
@@ -26,11 +30,25 @@ def main():
         from smartdish_e_arch_owner_observation import require_observation
         receipt=require_observation(source,run,preaccept=a.preaccept_shadow,nominal=a.nominal_transition_shadow)
         if c.get("owner_observation")!=receipt:raise RuntimeError("ARCH_OWNER_CONFIG_SCOPE")
+        if startup:
+            from smartdish_e_perf_owner_admission import require_candidate
+            require_candidate(dict(pin=source,run_id=run,off=receipt["mode"]=="off",fixture=receipt["mode"]=="fixture"),product=True)
     elif c.get("owner_observation") is not None or source!=os.environ["GITHUB_SHA"] or run!=os.environ["GITHUB_RUN_ID"]:
         raise RuntimeError("ARCH_SAFETY_CONFIG_ID")
     if digest(c["geometry_path"])!=c["geometry_sha256"] or digest(c["contact_sources_path"])!=c["contact_sources_sha256"]:
         raise RuntimeError("ARCH_SAFETY_CONFIG_ID")
     geom=json.loads(Path(c["geometry_path"]).read_text());sources=json.loads(Path(c["contact_sources_path"]).read_text())
+    from smartdish_e_arch_contact_admission import requested,admit,verify,LIBRARY
+    projection=None
+    if requested(os.environ) or "contact_projection" in c:
+        if a.preaccept_shadow or not a.nominal_transition_shadow or not requested(os.environ):
+            raise ValueError("ARCH_CONTACT_PROJECTION_CHILD_SCOPE")
+        root=a.config.resolve().parent.parent.parent
+        admit(root,source,run,owner=owner)
+        manifest=verify(root,source,run,Path(__file__).resolve().parents[1],owner=owner)
+        if c.get("contact_projection")!=manifest:raise ValueError("ARCH_CONTACT_PROJECTION_CONFIG")
+        from smartdish_e_arch_contact_projection import Projection
+        projection=Projection(root/"contact_projection"/LIBRARY,manifest["library_sha256"])
     import rclpy
     from rclpy.signals import SignalHandlerOptions
     from smartdish_e_arch_safety_inputs import LiveSafetyInputs
@@ -40,11 +58,18 @@ def main():
         nonlocal stop
         stop=True
     signal.signal(signal.SIGINT,on_signal);signal.signal(signal.SIGTERM,on_signal)
-    writer=SafetyWriter(a.tf_out,a.safety_out)
+    from smartdish_e_rtf05_runtime import requested as tf_requested,MODE,require_scope
+    offline_tf=tf_requested(os.environ)
+    if offline_tf:
+        require_scope(os.environ,source,run,owner=owner,container=Path("/.dockerenv").is_file(),session=True)
+        if a.preaccept_shadow or not a.nominal_transition_shadow or not startup or c.get("tf_evidence_mode")!=MODE:
+            raise ValueError("RTF05_CHILD_SCOPE")
+    elif "tf_evidence_mode" in c:raise ValueError("RTF05_CONFIG_DRIFT")
+    writer=SafetyWriter(a.tf_out,a.safety_out,offline_tf=offline_tf)
     if receipt is not None:(a.safety_out/"owner_admission.json").write_text(json.dumps(receipt,indent=2)+"\n")
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     node=rclpy.create_node("smartdish_e_arch_safety_shadow")
-    observer=LiveSafetyInputs(node,geom,sources,source,run)
+    observer=LiveSafetyInputs(node,geom,sources,source,run,contact_projection=projection,retry_original_pairs=projection is not None)
     inbox=IdentityInbox(source,run,observer.bind,observer.close_goal)
     pre=None
     if a.preaccept_shadow:
@@ -106,6 +131,8 @@ def main():
                 row["nominal_registration_handoff"]=nominal_seed
                 if row["identity"] is None:last_idle=row
             writer.offer(row)
+            if startup:
+                startup=not safety_publish(a.safety_out/"startup_data.json",row,writer)
             if heartbeat_due(now,last_beat,row["identity"],last_id,new_fault):
                 if new_fault:immediate_fault_beats+=1
                 h=dict(source_sha=source,run_id=run,identity=row["identity"],health_seq=row["health_seq"],
@@ -124,6 +151,11 @@ def main():
             sent=sent,lost=lost,immediate_fault_beats=immediate_fault_beats,**latch.fields(),motion_authorization="NONE"),indent=2)+"\n")
         (a.safety_out/"cm_lease.json").write_text(json.dumps(list(observer.cm_rows),indent=2)+"\n")
         if pre is not None:(a.safety_out/"preaccept_events.json").write_text(json.dumps(pre.receipt(),indent=2)+"\n")
+        projection_complete=True
+        if projection is not None:
+            pr=projection.receipt(source,run,observer.state.contact_counts)
+            (a.safety_out/"contact_projection_receipt.json").write_text(json.dumps(pr,indent=2)+"\n")
+            projection_complete=pr["complete"]
         node.destroy_node();rclpy.shutdown();sock.close()
-    return 0 if r["complete"] and not inbox.fault and inbox.active is None and lost==0 and (pre is None or (pre.phase=="IDLE" and pre.lost==0)) else 1
+    return 0 if projection_complete and r["complete"] and not inbox.fault and inbox.active is None and lost==0 and (pre is None or (pre.phase=="IDLE" and pre.lost==0)) else 1
 if __name__=="__main__":raise SystemExit(main())

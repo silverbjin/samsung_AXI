@@ -1,0 +1,19 @@
+name: SmartDish PERF resume from verified prior CI
+on:
+  push:
+    branches: [feat/smartdish-e-observation-performance]
+    paths:
+      - 'docs/reports/smartdish/e/performance/PERF_AUTO_RESUME_REQUEST.json'
+permissions:
+  contents: write
+  actions: read
+  copilot-requests: write
+concurrency:
+  group: smartdish-perf-auto
+  cancel-in-progress: false
+jobs:
+  continuation:
+    uses: ./.github/workflows/smartdish-perf-agent-cycle.yml
+    with:
+      event_run: '46586870008'
+      event_sha: '260dacf86495e5ce4f888e145f0a23bd9529cc0f'

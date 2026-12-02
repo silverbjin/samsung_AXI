@@ -1,0 +1,285 @@
+name: SmartDish PERF06 actual paired OFF and synthetic ON
+on:
+  workflow_call:
+    inputs:
+      startup_gate:
+        type: boolean
+        default: false
+      scan_gate:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  apt-policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Focused mirror failover policy and shell syntax
+        run: |
+          bash -n scripts/smartdish_e_ci_apt.sh scripts/smartdish_e_ci_apt_policy.sh tests/test_smartdish_e_ci_apt_policy.sh
+          bash tests/test_smartdish_e_ci_apt_policy.sh
+  actual-off:
+    needs: apt-policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      SMARTDISH_E_CI_PRODUCT_OFF: '1'
+      SMARTDISH_E_ARCH_LIVE_SHADOW: '1'
+      SMARTDISH_E_ARCH_SAFETY_SHADOW: '1'
+      SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW: '1'
+      SMARTDISH_E_ARCH_CONTACT_NATIVE: '1'
+      SMARTDISH_E_PERF_PROFILE: ACCEPT
+      SMARTDISH_E_ARCH_OBSERVATION_STARTUP_GATE: ${{ inputs.startup_gate && '1' || '0' }}
+      SMARTDISH_E_PERF_SCAN_ISOLATED: ${{ inputs.scan_gate && '1' || '0' }}
+      SMARTDISH_E_PERF_POSE_BRACKET: ${{ inputs.scan_gate && '1' || '0' }}
+      SMARTDISH_CI_APT_MIRROR_ORDER: us_first
+      ROS_DOMAIN_ID: '198'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      GZ_PARTITION: smartdish_a04_e_${{ github.run_id }}_off
+      PYTHONNOUSERSITE: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      QT_QPA_PLATFORM: xcb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.scan_gate && 'perf06-scan-dds' || inputs.startup_gate && 'perf06-startup-dds' || 'perf05-manifest-archive-l1' }}-${{ github.run_id }}
+          path: l1-proof
+      - name: Verify actual L1 and exact functional source, then run scoped OFF mission
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/a04_live
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import os,subprocess
+          startup=os.environ["SMARTDISH_E_ARCH_OBSERVATION_STARTUP_GATE"]=="1"
+          scan=os.environ["SMARTDISH_E_PERF_SCAN_ISOLATED"]=="1"
+          name="PERF06_SCAN_RECIPE.json" if scan else "PERF06_STARTUP_RETRY_REQUEST.json" if startup else "PERF05_L1_PERF06_REQUEST.json"
+          r=json.loads((Path("docs/reports/smartdish/e/performance")/name).read_text())
+          p=json.loads(Path("l1-proof/result.json").read_text())
+          assert r["scope"]==("PERF06_SCAN_DDS_THEN_CHANGED_PAIR" if scan else "PERF06_STARTUP_DDS_THEN_CHANGED_PAIR" if startup else "PERF05_MANIFEST_ARCHIVE_L1_THEN_PERF06_PAIRED_L2") and r["max_ai_calls"]==0
+          assert p["result"]==("PERF06_SCAN_ISOLATED_DDS_PASS" if scan else "PERF06_OBSERVER_STARTUP_DDS_PASS" if startup else "PERF05_MANIFEST_ARCHIVE_L1_PASS") and p["source_sha"]==os.environ["GITHUB_SHA"] and p["run_id"]==os.environ["GITHUB_RUN_ID"]
+          assert p["motion_authorization"]=="NONE"
+          for path,digest in r["functional_git_blob"].items():
+              assert subprocess.check_output(["git","hash-object",path],text=True).strip()==digest,path
+          PY
+          bash scripts/smartdish_e_ci_synthetic_l2.sh 2>&1 | tee generated/a04_live/console.log
+      - name: Archive actual evidence even on RED
+        if: always()
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/a04_live
+          (cd generated/a04_live && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          tar -C generated -czf generated/a04-live.tar.gz a04_live
+          sha256sum generated/a04-live.tar.gz > generated/a04-live.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf06-off-${{ github.run_id }}
+          path: |
+            generated/a04-live.tar.gz
+            generated/a04-live.tar.gz.sha256
+          if-no-files-found: error
+  independent-qa:
+    needs: actual-off
+    if: ${{ always() && needs.actual-off.result != 'skipped' && needs.actual-off.result != 'cancelled' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf06-off-${{ github.run_id }}
+          path: received
+      - name: Strict B physical QA and OFF scope
+        run: |
+          python -m pip install numpy scipy pandas matplotlib Pillow PyYAML
+          python scripts/smartdish_e_product_qa_adapter.py --ai-off --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --out qa --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent raw recorder integrity
+        if: always()
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_live_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/arch_shadow_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent safety shadow comparison
+        if: always()
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_safety_live_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --b-qa qa/e_independent_qa.json --out qa/arch_safety_live_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Seal strict OFF completion gate for automatic synthetic ON
+        run: |
+          python scripts/smartdish_e_arch_mode_pair_gate.py --mode OFF --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --qa qa --out qa/mode_gate.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independently verify pre-arm raw and typed original receipts
+        if: inputs.startup_gate
+        run: |
+          python scripts/smartdish_e_perf06_startup_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/startup_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent isolated Scan receipt
+        if: inputs.scan_gate
+        run: |
+          python scripts/smartdish_e_perf_scan_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/scan_ingress_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Existing timing diagnostics, no extra release authority
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_timing_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/timing_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf06-off-qa-${{ github.run_id }}
+          path: qa/
+  actual-on:
+    needs: [actual-off, independent-qa]
+    if: ${{ needs.actual-off.result == 'success' && needs.independent-qa.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    env:
+      SMARTDISH_E_CI_SYNTHETIC_L2: '1'
+      SMARTDISH_E_ARCH_LIVE_SHADOW: '1'
+      SMARTDISH_E_ARCH_SAFETY_SHADOW: '1'
+      SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW: '1'
+      SMARTDISH_E_ARCH_CONTACT_NATIVE: '1'
+      SMARTDISH_E_PERF_PROFILE: ACCEPT
+      SMARTDISH_E_ARCH_OBSERVATION_STARTUP_GATE: ${{ inputs.startup_gate && '1' || '0' }}
+      SMARTDISH_E_PERF_SCAN_ISOLATED: ${{ inputs.scan_gate && '1' || '0' }}
+      SMARTDISH_E_PERF_POSE_BRACKET: ${{ inputs.scan_gate && '1' || '0' }}
+      SMARTDISH_CI_APT_MIRROR_ORDER: us_first
+      ROS_DOMAIN_ID: '199'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      GZ_PARTITION: smartdish_a04_e_${{ github.run_id }}_on
+      PYTHONNOUSERSITE: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      LP_NUM_THREADS: '2'
+      QT_QPA_PLATFORM: xcb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf06-off-qa-${{ github.run_id }}
+          path: off-gate
+      - name: Resume synthetic ON only after verified OFF completion
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          g=json.loads(Path("off-gate/mode_gate.json").read_text())
+          assert g["gate"]=="G03_OFF_PASS" and g["mode"]=="OFF"
+          assert g["source_sha"]==os.environ["GITHUB_SHA"] and g["run_id"]==os.environ["GITHUB_RUN_ID"]
+          PY
+          mkdir -p generated/a04_live
+          bash scripts/smartdish_e_ci_synthetic_l2.sh 2>&1 | tee generated/a04_live/console.log
+      - name: Archive actual evidence even on RED
+        if: always()
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p generated/a04_live
+          (cd generated/a04_live && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          tar -C generated -czf generated/a04-live.tar.gz a04_live
+          sha256sum generated/a04-live.tar.gz > generated/a04-live.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf06-on-${{ github.run_id }}
+          path: |
+            generated/a04-live.tar.gz
+            generated/a04-live.tar.gz.sha256
+          if-no-files-found: error
+  independent-on-qa:
+    needs: actual-on
+    if: ${{ always() && needs.actual-on.result != 'skipped' && needs.actual-on.result != 'cancelled' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf06-on-${{ github.run_id }}
+          path: received
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf06-off-qa-${{ github.run_id }}
+          path: off-gate
+      - name: Strict B physical QA and synthetic ON scope
+        run: |
+          python -m pip install numpy scipy pandas matplotlib Pillow PyYAML
+          python scripts/smartdish_e_product_qa_adapter.py --ci-fixture --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --out qa --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent raw recorder integrity
+        if: always()
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_live_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/arch_shadow_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent safety shadow comparison
+        if: always()
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_safety_live_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --b-qa qa/e_independent_qa.json --out qa/arch_safety_live_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Verify paired OFF/ON common configuration and G04 completion
+        run: |
+          python scripts/smartdish_e_arch_mode_pair_gate.py --mode ON --off-gate off-gate/mode_gate.json --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --qa qa --out qa/mode_gate.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independently verify pre-arm raw and typed original receipts
+        if: inputs.startup_gate
+        run: |
+          python scripts/smartdish_e_perf06_startup_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/startup_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Independent isolated Scan receipt
+        if: inputs.scan_gate
+        run: |
+          python scripts/smartdish_e_perf_scan_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/scan_ingress_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Existing timing diagnostics, no extra release authority
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p qa
+          python scripts/smartdish_e_arch_timing_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/timing_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf06-on-qa-${{ github.run_id }}
+          path: qa/
+  completion:
+    outputs:
+      failed_stage: ${{ steps.continuation.outputs.failed_stage }}
+    needs: [apt-policy, actual-off, independent-qa, actual-on, independent-on-qa]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Save machine-readable continuation state
+        id: continuation
+        env:
+          APT_POLICY: ${{ needs.apt-policy.result }}
+          OFF_RUN: ${{ needs.actual-off.result }}
+          OFF_QA: ${{ needs.independent-qa.result }}
+          ON_RUN: ${{ needs.actual-on.result }}
+          ON_QA: ${{ needs.independent-on-qa.result }}
+        run: |
+          mkdir -p continuation
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          r={k:os.environ[k] for k in ("APT_POLICY","OFF_RUN","OFF_QA","ON_RUN","ON_QA")}
+          next_step=("REVIEW_PERF06_PAIRED_ARTIFACTS_AND_PERFORMANCE" if all(x=="success" for x in r.values()) else
+              "ANALYZE_APT_POLICY_RED" if r["APT_POLICY"]!="success" else
+              "ANALYZE_PERF06_OFF_ORIGINAL_RED_ARTIFACT" if r["OFF_RUN"]!="success" or r["OFF_QA"]!="success" else "ANALYZE_PERF06_ON_ORIGINAL_RED_ARTIFACT")
+          Path("continuation/next.json").write_text(json.dumps(dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],jobs=r,next=next_step,release="HOLD_NO_MAIN_MERGE"),indent=2)+"\n")
+          print(next_step)
+          stage={"ANALYZE_APT_POLICY_RED":"APT_POLICY","ANALYZE_PERF06_OFF_ORIGINAL_RED_ARTIFACT":"PERF06_OFF","ANALYZE_PERF06_ON_ORIGINAL_RED_ARTIFACT":"PERF06_ON"}.get(next_step,"NONE")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("failed_stage="+stage+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf06-pair-continuation-${{ github.run_id }}
+          path: continuation/

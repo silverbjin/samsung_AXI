@@ -19,7 +19,7 @@ def paths(home,run,pin=PIN):
     return {"bootstrap/bootstrap.tar.gz":Path(str(b)+".tar.gz"),"bootstrap/bootstrap.tar.gz.sha256":Path(str(b)+".tar.gz.sha256"),
         "owner/a04-live.tar.gz":e/"a04-live.tar.gz","owner/a04-live.tar.gz.sha256":e/"a04-live.tar.gz.sha256",
         "owner/qa.tar.gz":e/"qa.tar.gz","owner/qa.tar.gz.sha256":e/"qa.tar.gz.sha256","owner/qa_console.log":e/"qa_console.log"}
-def seal(dest,files,run,mode,rc):
+def seal(dest,files,run,mode,rc,*,pin=PIN):
     # Preserve originals, do not interpret absent QA as PASS.
     included={};missing=[]
     for name,p in files.items():
@@ -33,7 +33,7 @@ def seal(dest,files,run,mode,rc):
                 words=files[side].read_text().split()
                 value=bool(words and words[0]==included[n]["sha256"])
             pairs[n]=value
-    manifest=dict(schema=1,scope="DIAGNOSTIC_BUNDLE_NOT_ACCEPTANCE",source_sha=PIN,run_id=run,mode=mode,exit_code=rc,
+    manifest=dict(schema=1,scope="DIAGNOSTIC_BUNDLE_NOT_ACCEPTANCE",source_sha=pin,run_id=run,mode=mode,exit_code=rc,
         files=included,missing=missing,original_archive_sidecar_match=pairs,diagnostic_script_sha256=sha(Path(__file__).resolve()))
     tmp=dest.with_suffix(".zip.tmp")
     with zipfile.ZipFile(tmp,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
@@ -143,7 +143,11 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("mode",choices=("localization-probe","off-test","integration-test","run","internal-probe"))
     p.add_argument("--out",type=Path)
+    p.add_argument("--pin",default=PIN);p.add_argument("--bootstrap-sha256",default=BOOT_SHA)
+    p.add_argument("--compact-script",type=Path);p.add_argument("--compact-sha256")
     a=p.parse_args()
+    if not re.fullmatch("[0-9a-f]{40}",a.pin) or not re.fullmatch("[0-9a-f]{64}",a.bootstrap_sha256):p.error("immutable pin/hash required")
+    if a.compact_script is not None and (not a.compact_sha256 or sha(a.compact_script)!=a.compact_sha256):p.error("compact source hash mismatch")
     if a.mode=="internal-probe":
         if a.out is None:raise RuntimeError("PROBE_OUT")
         return probe(a.out)
@@ -155,7 +159,7 @@ def main():
     if a.mode=="localization-probe":
         for n in ("runtime.json","probe_result.json","map_server.log","manager.log","map_input.json"):
             files["probe/"+n]=work/n
-    else:files.update(paths(home,run))
+    else:files.update(paths(home,run,a.pin))
     rc=2;child=None;interrupted=[]
     def on_signal(sig,frame):
         interrupted.append(sig)
@@ -174,10 +178,10 @@ def main():
                 env.update(ROS_DOMAIN_ID=str(200+os.getpid()%20),ROS_AUTOMATIC_DISCOVERY_RANGE="LOCALHOST")
                 cmd=["bash","-c",'source /opt/ros/jazzy/setup.bash && exec /usr/bin/python3 "$1" internal-probe --out "$2"',"probe",str(Path(__file__).resolve()),str(work)]
             else:
-                env.update(SMARTDISH_E_DIAGNOSTIC_RUN_ID=run,SMARTDISH_E_BOOTSTRAP_SHA=PIN,SMARTDISH_E_OWNER_RELEASE_SHA=PIN)
+                env.update(SMARTDISH_E_DIAGNOSTIC_RUN_ID=run,SMARTDISH_E_BOOTSTRAP_SHA=a.pin,SMARTDISH_E_OWNER_RELEASE_SHA=a.pin)
                 boot=work/"bootstrap.sh"
-                subprocess.run(["curl","-fsSLo",str(boot),RAW+PIN+"/scripts/smartdish_e_product_owner_bootstrap.sh"],check=True)
-                if sha(boot)!=BOOT_SHA:raise RuntimeError("BOOTSTRAP_SHA")
+                subprocess.run(["curl","-fsSLo",str(boot),RAW+a.pin+"/scripts/smartdish_e_product_owner_bootstrap.sh"],check=True)
+                if sha(boot)!=a.bootstrap_sha256:raise RuntimeError("BOOTSTRAP_SHA")
                 cmd=["bash",str(boot),"--"+a.mode]
             child=subprocess.Popen(cmd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0)
             with child.stdout:relay_output(child.stdout,log,sys.stdout)
@@ -191,8 +195,18 @@ def main():
         if child is not None and child.poll() is None:
             child.terminate();child.wait()
         for sig,h in old.items():signal.signal(sig,h)
-        seal(dest,files,run,a.mode,rc)
-        print("\nSMARTDISH_DIAGNOSTIC_FILE="+str(dest),flush=True)
-        print("위 ZIP 파일 하나만 첨부하십시오. 원본 개별 파일은 삭제하지 않습니다.",flush=True)
+        seal(dest,files,run,a.mode,rc,pin=a.pin)
+        print("\nSMARTDISH_FULL_ORIGINAL="+str(dest),flush=True)
+        if a.compact_script is not None and a.mode!="localization-probe":
+            compact=dest.with_name(dest.stem+"_compact.zip")
+            try:
+                if sha(a.compact_script)!=a.compact_sha256:raise RuntimeError("COMPACT_SOURCE_DRIFT")
+                subprocess.run([sys.executable,str(a.compact_script),str(dest),str(compact)],check=True)
+                print("SMARTDISH_DIAGNOSTIC_FILE="+str(compact),flush=True)
+                print("진단용 Compact ZIP만 첨부하십시오. 최종 인수에는 원본 독립 QA가 필요합니다.",flush=True)
+            except Exception as exc:
+                print("SMARTDISH_COMPACT_HOLD="+repr(exc),flush=True)
+                if rc==0:rc=3
+        else:print("SMARTDISH_DIAGNOSTIC_FILE="+str(dest),flush=True)
     return rc
 if __name__=="__main__":raise SystemExit(main())

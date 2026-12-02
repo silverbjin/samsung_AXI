@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "task": "PERF05_RUNTIME_MANIFEST",
+  "request_id": "perf05-manifest-20261201-recovery-01",
+  "prior_run": "46586870008",
+  "prior_sha": "260dacf86495e5ce4f888e145f0a23bd9529cc0f",
+  "prior_qa_digest": "sha256:7f94027969bef981da11c4a21ea16e8aabc94acffaac9f1d2825742e6acad095",
+  "max_ai_calls": 0,
+  "scope": "recover exact original response, strict gate, same independent tests and integration; no inference",
+  "recovery_run": 46595163155
+}

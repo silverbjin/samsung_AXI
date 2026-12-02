@@ -190,6 +190,8 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False,ci_fixture=False
     need(sum(map(bool,(owner,fixture,ci_fixture,ai_off)))<=1 and (not owner_off or ai_off),"E_QA_SCOPE_CONFLICT")
     root=Path(root);p=root/"session";out=Path(out);out.mkdir(parents=True,exist_ok=True)
     e=js(p/"evidence.json");b.require_session(e,source,run);audit_mode(e,ai_off,owner_off=owner_off)
+    from smartdish_e_perf_runtime_binding import verify_archive
+    verify_archive(e,repo,source,run,ai_off)
     cold_slot=None
     if (root/"cold_slot.txt").exists():
         cold_slot=(root/"cold_slot.txt").read_text().strip()

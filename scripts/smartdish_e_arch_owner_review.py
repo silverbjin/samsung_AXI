@@ -24,9 +24,30 @@ def run(a):
             stage="RAW";raw=raw_review(root,a.source_sha,a.run_id)|identity;save(a.out/"arch_shadow_review.json",raw)
             if raw["result"]!="OBSERVATION_INTEGRITY_PASS":raise ValueError("OWNER_RAW_HOLD")
             result["stages"][stage]="PASS"
+            stage="NATIVE_RAW"
+            from smartdish_e_rtf04_owner_native import audit as native_audit
+            nr=native_audit(root,a.repo,a.source_sha,a.run_id,a.mode)
+            if nr is not None:save(a.out/"rtf04_native_archive_review.json",nr)
+            result["stages"][stage]="PASS" if nr is not None else "NOT_REQUESTED"
+            stage="RTF05_TF_EVIDENCE"
+            from smartdish_e_rtf05_runtime import audit as tf_audit
+            tr=tf_audit(root,a.source_sha,a.run_id,mode=a.mode)
+            if tr is not None:save(a.out/"rtf05_tf_evidence_review.json",tr|identity)
+            result["stages"][stage]="PASS" if tr is not None else "NOT_REQUESTED"
             stage="SHADOW";s=audit(root,a.source_sha,a.run_id,b,owner_mode=a.mode)|identity;save(a.out/"arch_safety_live_review.json",s)
             if s["result"]!="NOMINAL_SHADOW_COMPARISON_PASS":raise ValueError("OWNER_SHADOW_HOLD")
             result["stages"][stage]="PASS"
+            stage="PERF_OWNER"
+            from smartdish_e_perf_owner_admission import review_owner
+            perf=review_owner(root,a.source_sha,a.run_id,a.mode)
+            save(a.out/"owner_perf_review.json",perf);result["stages"][stage]="PASS"
+            if a.mode=="off":
+                stage="RTF80"
+                from smartdish_e_rtf80_gate import review_archive
+                metric=review_archive(root,a.source_sha,a.run_id)
+                save(a.out/"rtf80_review.json",metric)
+                if metric["result"]!="RTF80_METRIC_PASS":raise ValueError("OWNER_RTF80_HOLD")
+                result["stages"][stage]="PASS"
         result["result"]="OWNER_NOMINAL_ARCHIVE_QA_PASS_REVIEW_REQUIRED"
     except Exception as exc:
         result["stages"][stage]="FAIL";result["first_error"]=type(exc).__name__+":"+str(exc)
