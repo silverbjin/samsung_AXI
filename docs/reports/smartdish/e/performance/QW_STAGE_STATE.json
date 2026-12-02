@@ -104,7 +104,7 @@
     "QW03": "COMPONENT_CI_PASS_15_DDS_ARTIFACT_VERIFIED",
     "QW04": "COMPONENT_CI_DISPATCHED",
     "QW05": "AUTO_AFTER_QW04_PASS",
-    "QW06": "AUTO_AFTER_QW05_PASS_OFFLINE_CONTRACT",
+    "QW06": "ACTUAL_ARCHIVE_OFFLINE_CANDIDATE_PASS_CI_CONTRACT_PENDING_AFTER_QW05",
     "QW07": "PENDING"
   },
   "shutdown": "RED_GAZEBO_SEGFAULT_AND_TRUNCATED_LAST_TICK",
@@ -393,6 +393,29 @@
     },
     "internal_verified": 53,
     "scope": "COMPONENT_ONLY",
+    "product_acceptance": false
+  },
+  "qw06_actual_archive": {
+    "source": "9962ca105c3ddb2310d91b2ffc688b0aee8e9869",
+    "run": "20261202T055219Z-34639",
+    "script_source": "55a14003aeca912a37ff079c7e24b2fa8c5f2a96",
+    "script_blob": "56e23b057957f5811dd2fb5324a889e12aa72edc",
+    "scope": "OFFLINE_ACTUAL_RED_ARCHIVE_DIAGNOSTIC_NO_MOTION",
+    "output": "qw06-profile-55a1400-cycle1",
+    "result_sha256": "1bad5648fe623cdbae8516bbd7ed9e224fcd36d6883950fa0d2e93038fb49ea1",
+    "candidate_sha256": "85ef3430a80ce13e10483ea8777e24d989ca1c77b804f502a1285c5f084d03fa",
+    "original_params_sha256": "5bb3bf2bbc6fa75791fce7f1048312d8cd030386abd77db988e21fae3b3575a8",
+    "source_inputs_verified": 4,
+    "nav_events_verified": 9,
+    "only_batch_size_changed": true,
+    "batch": [
+      2000,
+      1500
+    ],
+    "loaded_max_center_m": 0.0053236540025236685,
+    "loaded_max_dish_tilt_rad": 0.00004202449510510669,
+    "decision": "ACTUAL_ARCHIVE_OFFLINE_CANDIDATE_PASS_NOT_LIVE",
+    "goal_pass": false,
     "product_acceptance": false
   }
 }
