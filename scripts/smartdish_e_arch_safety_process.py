@@ -38,8 +38,8 @@ def main():
     if digest(c["geometry_path"])!=c["geometry_sha256"] or digest(c["contact_sources_path"])!=c["contact_sources_sha256"]:
         raise RuntimeError("ARCH_SAFETY_CONFIG_ID")
     geom=json.loads(Path(c["geometry_path"]).read_text());sources=json.loads(Path(c["contact_sources_path"]).read_text())
-    from smartdish_e_arch_contact_admission import requested,admit,verify,LIBRARY
-    projection=None
+    from smartdish_e_arch_contact_admission import requested,admit,verify,LIBRARY,retry_from_manifest
+    projection=None;manifest=None
     if requested(os.environ) or "contact_projection" in c:
         if a.preaccept_shadow or not a.nominal_transition_shadow or not requested(os.environ):
             raise ValueError("ARCH_CONTACT_PROJECTION_CHILD_SCOPE")
@@ -69,7 +69,7 @@ def main():
     if receipt is not None:(a.safety_out/"owner_admission.json").write_text(json.dumps(receipt,indent=2)+"\n")
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     node=rclpy.create_node("smartdish_e_arch_safety_shadow")
-    observer=LiveSafetyInputs(node,geom,sources,source,run,contact_projection=projection,retry_original_pairs=projection is not None)
+    observer=LiveSafetyInputs(node,geom,sources,source,run,contact_projection=projection,retry_original_pairs=retry_from_manifest(manifest))
     inbox=IdentityInbox(source,run,observer.bind,observer.close_goal)
     pre=None
     if a.preaccept_shadow:

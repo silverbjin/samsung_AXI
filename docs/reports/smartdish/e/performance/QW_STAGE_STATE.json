@@ -15,7 +15,7 @@
     },
     "verdict": "SHUTDOWN_RED"
   },
-  "stage": "QW02",
+  "stage": "QW03",
   "decision": "CI_GREEN_LOCAL_ECM_TRUNCATED_SHUTDOWN_RED_RTF_NOT_MET",
   "policy": {
     "repeat_drift_max_pp": 3,
@@ -79,26 +79,23 @@
     }
   ],
   "next": {
-    "task": "QW02_JOIN_GUI_SCOPED_RETENTION",
-    "status": "HOLD_REMOTE_DISPATCH_BLOCKED",
-    "source": "6ebd03df0e1292225c1332e5bce3e6cf43308cd0",
-    "job": null,
-    "scope": "NO_GOAL_GUI_NAV2_PASSIVE_RVIZ_10FPS",
-    "product_acceptance": false,
+    "task": "QW04_IMPLEMENT_PERSISTENT_SAFETY_EXECUTOR",
+    "status": "READY",
     "goal_pass": false,
-    "blocker": "Remote execution request blocked by tool safety check; no dispatch receipt; no rerouting or permission expansion."
+    "product_acceptance": false
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
     "existing_route": "RTF07_FIXED_SOURCE_TERMINAL",
     "qw_automatic_route": "LOCAL_BOUNDED_ROUTE_ACTUAL_PASS_3_ARMS_2_TRANSITIONS; CHATGPT_SCHEDULED_RECONCILIATION_CREATED_NOT_YET_END_TO_END_VERIFIED; INSTANT_SENTINELX_WEBHOOK_UNAVAILABLE",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
-    "next_ci": "HOLD_NO_NEW_PRODUCT_CI_UNTIL_CHANGED_BOUNDARY"
+    "next_ci": "HOLD_NO_NEW_PRODUCT_CI_UNTIL_CHANGED_BOUNDARY",
+    "performance_route": "QW03_TO_QW06_SEQUENTIAL_CANDIDATE_CI; OWNER_GUI_HOLD_PRESERVED"
   },
   "stages": {
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
-    "QW02": "LOCAL_RED_DIAGNOSED",
-    "QW03": "PENDING",
+    "QW02": "HEADLESS_RETENTION_CANDIDATE_GUI_HOLD_DEFERRED",
+    "QW03": "CANDIDATE_IMPLEMENTED_VALIDATION_PENDING",
     "QW04": "PENDING",
     "QW05": "PENDING",
     "QW06": "PENDING",
@@ -330,5 +327,15 @@
     "bad": 0,
     "gaps": 0,
     "decision": "HEADLESS_SENSOR_PRESERVING_CANDIDATE"
+  },
+  "qw02_deferred": {
+    "task": "QW02_JOIN_GUI_SCOPED_RETENTION",
+    "status": "HOLD_REMOTE_DISPATCH_BLOCKED",
+    "source": "6ebd03df0e1292225c1332e5bce3e6cf43308cd0",
+    "job": null,
+    "scope": "NO_GOAL_GUI_NAV2_PASSIVE_RVIZ_10FPS",
+    "product_acceptance": false,
+    "goal_pass": false,
+    "blocker": "Remote execution request blocked by tool safety check; no dispatch receipt; no rerouting or permission expansion."
   }
 }

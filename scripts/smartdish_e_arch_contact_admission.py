@@ -1,4 +1,4 @@
-"""Explicit CI-only nominal Contact projection admission and offline evidence."""
+"""Explicit nominal Contact projection admission; Owner decode-only, CI legacy retry."""
 import argparse,json,os,re,subprocess
 from pathlib import Path
 from smartdish_e_arch_contact_projection import ABI,SCOPE,sha,need
@@ -37,10 +37,19 @@ def admit(root,source,run,*,owner=False):
 def requested(env):
     value=env.get(FLAG,"0");owner=env.get(OWNER_FLAG,"0");need(value in ("0","1") and owner in ("0","1") and not (value==owner=="1"),"ARCH_CONTACT_PROJECTION_FLAG")
     return value=="1" or owner=="1"
+def registration_policy(*,owner):
+    # QW03: matched Owner typed baseline has no historical-pair retry.
+    # Keep the already qualified legacy CI policy separate, not a decoder side effect.
+    return "DISABLED" if owner else "BOUNDED_ORIGINAL_V1"
+def retry_from_manifest(manifest):
+    if manifest is None:return False
+    policy=manifest.get("registration_retry")
+    need(policy in ("DISABLED","BOUNDED_ORIGINAL_V1"),"ARCH_CONTACT_REGISTRATION_POLICY")
+    return policy=="BOUNDED_ORIGINAL_V1"
 def expected(root,source,run,repo,*,owner=False):
     root=Path(root);repo=Path(repo);lib=root/"contact_projection"/LIBRARY
     need(lib.parent.resolve()==root.resolve()/"contact_projection" and 0<lib.stat().st_size<=20_000_000,"ARCH_CONTACT_PROJECTION_FILE_SCOPE")
-    result=dict(scope=SCOPE,abi=ABI,source_sha=source,run_id=run,library_sha256=sha(lib),registration_retry="BOUNDED_ORIGINAL_V1",
+    result=dict(scope=SCOPE,abi=ABI,source_sha=source,run_id=run,library_sha256=sha(lib),registration_retry=registration_policy(owner=owner),
                 source_files={p:sha(repo/p) for p in FILES},
                 packages_sha256=sha(root/("owner_packages.tsv" if owner else "ci_fixture_packages.tsv")),motion_authorization="NONE")
     if owner:result["admission_scope"]="OWNER_RTF80_OFF_ONLY"
