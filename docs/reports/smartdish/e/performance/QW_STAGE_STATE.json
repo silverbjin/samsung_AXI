@@ -79,11 +79,9 @@
     }
   ],
   "next": {
-    "task": "QW02_JOIN_RENDER_GDB_STACK",
-    "status": "DISPATCHED",
-    "source": "a122ebd4c201bbd3462b252766fa5bbe2b9904b2",
-    "job": "job_254744aac01e",
-    "scope": "ALL_REQUIRED_SENSORS_NO_GOAL_GDB",
+    "task": "QW02_JOIN_SCOPED_D3D12CORE_RETENTION",
+    "status": "READY",
+    "scope": "ALL_SENSORS_RETAINED_TWO_SEQUENTIAL_HEADLESS_CANDIDATES",
     "goal_pass": false,
     "product_acceptance": false
   },
@@ -305,5 +303,19 @@
     ],
     "decision": "REVIEW_RENDER_CONTRAST",
     "product_acceptance": false
+  },
+  "render_gdb": {
+    "job": "job_254744aac01e",
+    "source": "a122ebd4c201bbd3462b252766fa5bbe2b9904b2",
+    "output": "qw02-render-gdb-20261202T064240Z",
+    "result_sha256": "cac59b55208e1ae79ec61b583eefcefbf083b36639f31dba73a0d585f4eef57c",
+    "gdb_sha256": "d81c05fed50e7cf8a19561e57dfd131b0cfc938d8340553e27bee028135b3c1c",
+    "ecm_sha256": "792c2ac49872ced1aa345ad85b088b4b9f6da6341ccd4884fd3c1599be4b25fc",
+    "sigsegv": true,
+    "ecm_rows": 8764,
+    "ecm_bad": 1,
+    "ecm_gaps": 0,
+    "stack": "__nptl_deallocate_tsd -> unknown destructor; SensorsPrivate::Stop joins faulting thread",
+    "decision": "D3D12_CORE_UNLOAD_HYPOTHESIS_NOT_YET_PROVEN"
   }
 }
