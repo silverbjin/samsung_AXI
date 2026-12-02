@@ -30,6 +30,11 @@ def main():
             until=time.monotonic()+20
             while not all(p.get_subscription_count()==1 for p in pubs.values()):
                 need(time.monotonic()<until and child.proc.poll() is None,"DISCOVERY");time.sleep(.05)
+            # Discovery count alone does not guarantee first best-effort delivery.
+            # Stabilize the fixture transport before any measured publish; no
+            # warm-up messages are discarded and the recorder captures from startup.
+            time.sleep(1.0)
+            need(all(p.get_subscription_count()==1 for p in pubs.values()) and child.proc.poll() is None,"DISCOVERY_STABILITY")
             # All original product topics, including optional AI topics, carry synthetic
             # samples ONLY in isolated domain 229. This is not an OFF mission.
             for _ in range(3):
@@ -39,7 +44,10 @@ def main():
             while True:
                 row=json.loads((root/"startup_data.json").read_text())
                 if all(row["topics"].get(t,{}).get("count",0)>=3 for t in TOPICS):break
-                need(time.monotonic()<until,"STARTUP_DATA");time.sleep(.02)
+                if time.monotonic()>=until:
+                    print("RTF04_STARTUP_RED",json.dumps(row),flush=True)
+                    raise RuntimeError("STARTUP_DATA")
+                time.sleep(.02)
             need(row["source_sha"]==source and row["run_id"]==run and row["kind"]=="RAW" and row["dropped"]==0 and row["writer_error"] is None and row["motion_authorization"]=="NONE","STARTUP_RECEIPT")
             need(all(0<=row["steady_s"]-row["topics"][t]["at"]<3 for t in TOPICS),"STARTUP_CLOCK")
         finally:
