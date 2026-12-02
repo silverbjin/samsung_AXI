@@ -1,6 +1,8 @@
 name: SmartDish RTF04 native product protocol
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/smartdish-rtf06-tf-ingress-product]
 permissions:
   contents: read
 concurrency:
@@ -40,13 +42,15 @@ jobs:
           python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_spool.py' -v
           python -m unittest discover -s tests -p 'test_smartdish_e_rtf04_owner_native.py' -v
           python -m unittest discover -s tests -p 'test_smartdish_e_rtf05*.py' -v
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf06*.py' -v
+          python -m py_compile scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_session.py
           python -m py_compile scripts/smartdish_e_arch_session_shadow.py scripts/smartdish_e_arch_owner_review.py
           bash -n scripts/smartdish_e_product_owner_once.sh scripts/smartdish_e_ci_synthetic_l2.sh
           mkdir proof
           docker run --rm -e GITHUB_SHA -e GITHUB_RUN_ID -e GITHUB_ACTIONS=true -e CI=true -v "$PWD:/src:ro" -v "$PWD/proof:/proof" ros:jazzy-ros-base bash -c '
             set -eo pipefail
             apt-get update -qq
-            apt-get install -y -qq ros-jazzy-ros-gz-interfaces libssl-dev build-essential cmake
+            apt-get install -y -qq ros-jazzy-ros-gz-interfaces ros-jazzy-tf2-ros-py libssl-dev build-essential cmake
             source /opt/ros/jazzy/setup.bash
             cmake -S /src/tests/rtf80_native_spool -B /tmp/build -DCMAKE_BUILD_TYPE=Release
             cmake --build /tmp/build -j2
@@ -56,6 +60,8 @@ jobs:
             export HOME=/tmp/rtf04-home ROS_LOG_DIR=/tmp/rtf04-home/log RTF04_EVIDENCE=/proof ROS_DOMAIN_ID=229 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST SMARTDISH_RTF04_PROTOCOL_FIXTURE=1
             trap "chmod -R a+rX /proof" EXIT
             su -m -s /bin/bash nobody -c "source /opt/ros/jazzy/setup.bash; /usr/bin/python3 /src/tests/smartdish_e_rtf04_product_protocol_dds.py /tmp/build/rtf04_native_protocol"
+            export ROS_DOMAIN_ID=228
+            su -m -s /bin/bash nobody -c "source /opt/ros/jazzy/setup.bash; /usr/bin/python3 /src/tests/smartdish_e_rtf80_tf_ingress_dds.py"
           ' 2>&1 | tee rtf04.log
       - uses: actions/upload-artifact@v4
         if: always()
@@ -80,6 +86,7 @@ jobs:
       SMARTDISH_E_ARCH_CONTACT_NATIVE: '1'
       SMARTDISH_E_RTF04_CI_NATIVE_RECORDER: '1'
       SMARTDISH_E_RTF05_OFFLINE_TF: '1'
+      SMARTDISH_E_RTF06_TF_INGRESS: '1'
       SMARTDISH_E_PERF_PROFILE: ACCEPT
       SMARTDISH_E_ARCH_OBSERVATION_STARTUP_GATE: '1'
       SMARTDISH_E_PERF_SCAN_ISOLATED: '1'
@@ -193,6 +200,19 @@ jobs:
               assert result and result["result"]=="RTF05_ACTUAL_OFF_TF_EVIDENCE_PARITY_PASS"
               Path("qa/rtf05_tf_evidence_review.json").write_text(json.dumps(result|identity,indent=2)+"\n")
           PY
+      - name: Independent RTF06 ingress scope and lifecycle audit
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import os,json,tempfile
+          from pathlib import Path
+          from smartdish_e_product_qa_adapter import intake
+          from smartdish_e_rtf06_product_ingress import audit
+          with tempfile.TemporaryDirectory() as tmp:
+              root,identity=intake("received/a04-live.tar.gz","received/a04-live.tar.gz.sha256",tmp)
+              r=audit(root,os.environ["GITHUB_SHA"],os.environ["GITHUB_RUN_ID"],owner=False)
+              assert r and r["result"]=="RTF06_ACTUAL_OFF_TF_INGRESS_PASS"
+              Path("qa/rtf06_tf_ingress_review.json").write_text(json.dumps(r|identity,indent=2)+"\n")
+          PY
       - name: Existing timing diagnostics, no extra release authority
         if: always()
         continue-on-error: true
@@ -222,8 +242,8 @@ jobs:
           from pathlib import Path
           jobs={k:os.environ[k] for k in ("PROTOCOL","OFF","QA")}
           green=all(v=="success" for v in jobs.values())
-          next_task="RTF06_TF_INGRESS_PRODUCT_INTEGRATION" if green else "RTF05_ANALYZE_FIRST_RED_ORIGINAL_EVIDENCE"
-          result=dict(schema=1,source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],jobs=jobs,rtf04_ci_pass=green,rtf05_ci_pass=green,next_task=next_task,goal_pass=False,owner_acceptance="HOLD",motion_authorization="NONE",automatic_runtime_patch=False)
+          next_task="RTF07_MATCHED_LOCAL_PERFORMANCE_AB" if green else "RTF06_ANALYZE_FIRST_RED_ORIGINAL_EVIDENCE"
+          result=dict(schema=1,source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],jobs=jobs,rtf04_ci_pass=green,rtf05_ci_pass=green,rtf06_ci_pass=green,next_task=next_task,goal_pass=False,owner_acceptance="HOLD",motion_authorization="NONE",automatic_runtime_patch=False)
           Path("terminal/result.json").write_text(json.dumps(result,indent=2)+"\n")
           print(json.dumps(result))
           PY

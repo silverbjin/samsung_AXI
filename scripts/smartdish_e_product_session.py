@@ -303,7 +303,9 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         if not ai_off and external is None:
             c=make_ci_c(out);require(c.core.predictor is not None and c.core.model_version==MODEL,"C_DOUBLE_NOT_READY")
         phase("A_RUNTIME_BEGIN")
+        tf_check=state.get("_tf_check",lambda:None)
         def goal_gate():
+            tf_check()
             if runtime is not None:runtime.sync_scan()
             old=(graph() and cm_lease.send_ready() and time.monotonic()-state["times"].get("odom",0)<=.3 and
                     time.monotonic()-state["times"].get("scan",0)<=.8)
@@ -318,6 +320,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                     goal_count=e["navigate_to_pose_goals_sent"],stationary=phys.stop.verified(time.monotonic())),graph_snapshot())
             return decision["ready_shadow"]
         def authorize(req):
+            tf_check()
             def check():
                 logic=d.logic
                 return (logic.request_id==req["request_id"] and logic.state==req["leg"] and
@@ -442,7 +445,11 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                     reason="ARCH_PREACCEPT_ADDITIVE_OBSERVATION_FAULT"
                     first_fault(out,reason,dict(source_sha=e["source_sha"],run_id=e["run_id"],preaccept=dpre,health=dh))
                     raise RuntimeError(reason)
+            # Normal loop checks before and after the actual A executor step.
+            # Fault handling below uses the original step for exact UUID drain.
+            tf_check()
             timed("runtime_step",runtime.step)
+            tf_check()
             if witness.active:
                 old=timed("motion_gate",lambda:motion_gate("E_MOVING_SENSOR_OR_GRAPH"))
                 timed("witness_sample",witness.sample)
@@ -468,7 +475,8 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         else:raise RuntimeError("E_PRODUCT_SESSION_TIMEOUT")
         require(len(m["legs"])==3 and all(x["status"]=="SUCCEEDED" for x in m["legs"]) and runtime.nav.active is None and phys.stop.verified(time.monotonic()) and graph(),"E_FINAL_NAV_STOP_OR_GRAPH")
         # Drain all actual topic callbacks before closing evidence.
-        for _ in range(30):runtime.step()
+        for _ in range(30):
+            tf_check();runtime.step();tf_check()
         m["nav_quiescent"]=runtime.nav.active is None and phys.stop.verified(time.monotonic()) and graph()
         require(m["nav_quiescent"],"E_FINAL_QUIESCENCE")
         events=lambda topic:[r for r in dds if r["topic"]==topic]

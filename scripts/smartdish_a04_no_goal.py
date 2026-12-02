@@ -185,7 +185,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
     if product_session is not None:
         evidence["scope"]=product_scope
         evidence["private_model_loaded"]=False;evidence["synthetic_model_loaded"]=False
-    proc=node=None;log=None;initialized=False;clock=deque(maxlen=4096);manager_clients={};scan_receiver=None
+    proc=node=None;log=None;initialized=False;clock=deque(maxlen=4096);manager_clients={};scan_receiver=None;tf_ingress=None
     import rclpy
     from rclpy.qos import QoSProfile,ReliabilityPolicy,DurabilityPolicy,qos_profile_sensor_data
     from rclpy.parameter import Parameter
@@ -286,12 +286,21 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
             subs.append(node.create_subscription(OccupancyGrid,"/a04/clearance_map",lambda m:state.update(clearance_map=m),latched))
         for n in ("global_costmap","local_costmap"):
             subs.append(node.create_subscription(PolygonStamped,"/"+n+"/published_footprint",lambda m,n=n:footprint(m,n),qos_profile_sensor_data))
-        buffer=Buffer();listener=TransformListener(buffer,node,spin_thread=False)
+        buffer=Buffer()
+        from smartdish_e_rtf06_product_ingress import requested,admit,check
+        if requested(os.environ):
+            admit(os.environ,evidence["source_sha"],evidence["run_id"],owner=owner,product=product_session is not None,ai_off=ai_off)
+            from smartdish_e_rtf80_tf_ingress import IsolatedTFIngress
+            tf_ingress=IsolatedTFIngress(buffer)
+            state["_tf_check"]=lambda:check(tf_ingress)
+            evidence["tf_ingress_requested"]=True
+        else:listener=TransformListener(buffer,node,spin_thread=False)
         action=ActionClient(node,ComputePathToPose,"/compute_path_to_pose")
         def spin():
             require(proc.poll() is None,"LAUNCH_EARLY_EXIT")
             rclpy.spin_once(node,timeout_sec=.10)
             if scan_receiver is not None:scan_receiver.sync(state)
+            if tf_ingress is not None:check(tf_ingress)
             require(not phys.callback_error,"PHYS_CALLBACK:"+str(phys.callback_error))
             if not evidence.get("motion_authorized"):require(state["odom_max"]<=.03 and state["cmd_nonzero"]==0,"NO_GOAL_MOTION_DETECTED")
         def wait(check,seconds,label):
@@ -303,6 +312,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
         def future(f,seconds,label):
             wait(f.done,seconds,label);return f.result()
         def tf_ready():
+            if tf_ingress is not None:check(tf_ingress)
             return all(buffer.can_transform("map",n,Time()) for n in ("odom","base_footprint","base_link"))
         def ready():
             return (len(clock)>=3 and state["scan"]>=3 and state["odom"]>=3 and state["amcl"] is not None and
@@ -507,6 +517,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
                 evidence["live_nav_recovery_policy"]=dict(controller=live,bt_path=path,bt_sha256=sha(path))
         tf={}
         for name in ("odom","base_footprint","base_link"):
+            if tf_ingress is not None:check(tf_ingress)
             t=buffer.lookup_transform("map",name,Time())
             p=t.transform.translation;q=t.transform.rotation
             tf[name]={"xy_yaw":[p.x,p.y,yaw(q)],"stamp_ns":stamp(t.header.stamp),"z":p.z}
@@ -639,6 +650,14 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False):
                 sr=scan_receiver.close();evidence["scan_ingress"]=sr
                 if not sr["thread_joined"] or sr["error"]:
                     evidence["first_error"]=evidence["first_error"] or "PERF_SCAN_INGRESS_SHUTDOWN";evidence["verdict"]="FAIL"
+            except Exception as exc:
+                evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
+        if tf_ingress is not None:
+            try:
+                from smartdish_e_rtf06_product_ingress import seal
+                tr=seal(tf_ingress,evidence["source_sha"],evidence["run_id"],owner=owner is not None)
+                evidence["tf_ingress"]=tr;save(out/"tf_ingress_receipt.json",tr)
+                require(tr["thread_joined"] and tr["error"] is None and tr["health_fault"] is None,"RTF06_INGRESS_SHUTDOWN")
             except Exception as exc:
                 evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
         if node:node.destroy_node()
