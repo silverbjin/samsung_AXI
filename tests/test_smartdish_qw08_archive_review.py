@@ -65,4 +65,18 @@ class Tests(unittest.TestCase):
             self.assertEqual(len(normalized_params(p,e,pin,run)),64)
             bt.write_text("tampered")
             with self.assertRaisesRegex(ValueError,"BT_SHA"):normalized_params(p,e,pin,run)
+    def test_terminal_scope_exact_shutdown_red(self):
+        from smartdish_qw08_archive_review import terminal_scope
+        e=dict(verdict="FAIL",first_error="RuntimeError('E_LAUNCH_CHILD_EXIT_UNPROVEN')",
+            moving=dict(nav_quiescent=True,ecm_review=dict(pass_=True,completed_leg_count=3)),
+            quiescence=dict(paused=True,clock_quiescent=True,exit=0),cleanup=dict(exit=0,forced=False),
+            lifecycle_shutdown={k:"ACK" for k in ("a04_clearance_lifecycle","lifecycle_manager_localization","lifecycle_manager_navigation")},
+            launch_child_review={"pass":False,"faults":["CRASH_OR_KILL:[gazebo-3] Segmentation fault (core dumped)"]})
+        e["moving"]["ecm_review"]["pass"]=True
+        self.assertEqual(terminal_scope(e),"POST_MISSION_SHUTDOWN_RED_DIAGNOSTIC_ONLY")
+        for key,value in [("first_error","RuntimeError('UNRELATED')"),("cleanup",dict(exit=0,forced=True)),("launch_child_review",{"pass":False,"faults":["UNKNOWN"]})]:
+            bad=copy.deepcopy(e);bad[key]=value
+            with self.assertRaises(ValueError):terminal_scope(bad)
+        e["moving"]["ecm_review"]["pass"]=False
+        with self.assertRaisesRegex(ValueError,"ECM_MOTION"):terminal_scope(e)
 if __name__=="__main__":unittest.main()

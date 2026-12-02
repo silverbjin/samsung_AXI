@@ -54,6 +54,24 @@ def normalized_params(static,e,pin,run):
     need(sha(static/"nav_recovery.safe.xml")==policy["generated_sha256"] and sha(static/"nav_recovery.original.xml")==policy["original_sha256"],"BT_SHA")
     params["default_nav_to_pose_bt_xml"]="SHA256:"+policy["generated_sha256"]
     return hashlib.sha256(json.dumps(config,sort_keys=True,allow_nan=False).encode()).hexdigest()
+def terminal_scope(e):
+    """Recognize only the already observed post-mission shutdown fault.
+    RED stays RED; this admits bounded motion-only diagnostic review, not acceptance."""
+    if e["verdict"]=="E_QW08_DIAGNOSTIC_COMPLETE_NOT_ACCEPTANCE" and e["first_error"] is None:
+        return "CLEAN_DIAGNOSTIC"
+    need(e["verdict"]=="FAIL" and e["first_error"] in (
+        "ValueError('ECM_TICK_TRUNCATED_OR_OVERFLOW')",
+        "RuntimeError('E_LAUNCH_CHILD_EXIT_UNPROVEN')"),"UNRELATED_RED")
+    q=e["quiescence"];lc=e["lifecycle_shutdown"];child=e["launch_child_review"]
+    need(e["moving"]["nav_quiescent"] is True and q["paused"] is True and q["clock_quiescent"] is True
+        and q["exit"]==0 and e["cleanup"]=={"exit":0,"forced":False}
+        and set(lc)=={"a04_clearance_lifecycle","lifecycle_manager_localization","lifecycle_manager_navigation"}
+        and all(v=="ACK" for v in lc.values())
+        and child["pass"] is False and child["faults"]==["CRASH_OR_KILL:[gazebo-3] Segmentation fault (core dumped)"],
+        "SHUTDOWN_SCOPE")
+    if e["first_error"]=="RuntimeError('E_LAUNCH_CHILD_EXIT_UNPROVEN')":
+        need(e["moving"]["ecm_review"]["pass"] is True and e["moving"]["ecm_review"]["completed_leg_count"]==3,"ECM_MOTION")
+    return "POST_MISSION_SHUTDOWN_RED_DIAGNOSTIC_ONLY"
 def review(root,pin,run):
     from smartdish_e_product_qa_adapter import wait_review
     from smartdish_e_product_odom import audit,ns
@@ -68,7 +86,7 @@ def review(root,pin,run):
     need(c["source_sha"]==pin and c["run_id"]==run and e["ai_enabled"] is False,"IDENTITY")
     need(e["velocity_commands_published"]==0,"DIRECT_VELOCITY")
     kind=e["qw08_camera"]["tray_mode"];need(kind==c["mode"] and kind in ("BASELINE","TRIGGERED"),"MODE")
-    need(e["verdict"]=="E_QW08_DIAGNOSTIC_COMPLETE_NOT_ACCEPTANCE" and e["first_error"] is None or e["verdict"]=="FAIL" and "ECM_TICK_TRUNCATED_OR_OVERFLOW" in str(e["first_error"]),"UNRELATED_RED")
+    terminal=terminal_scope(e)
     need(e["stationary"]["stop_verified"] is True and e["stationary"]["cmd_nonzero_count"]==0,"START_STOP")
     original=p/"static/transfer_robot.qw08_baseline.sdf";before=p/"static/transfer_robot.before_contact.sdf"
     need(sha(original)==e["qw08_camera"]["source_sdf_sha256"] and sha(before)==e["qw08_camera"]["candidate_sha256"],"OVERLAY_HASH")
@@ -135,7 +153,7 @@ def review(root,pin,run):
          perf_profile=e["perf_runtime_manifest"]["profile_contract"]["profile"])
     need(matched["rviz_fps"]==10 and matched["perf_profile"]=="ACCEPT","MATCHED_PROFILE")
     return dict(source_sha=pin,run_id=run,mode=kind,fingerprint=matched,rtf=metric["windows"],camera=camera,
-         stop=stop["verdict"],first_error=e["first_error"],scope="INDEPENDENT_R08_DIAGNOSTIC_NOT_FINAL_B_QA",
+         stop=stop["verdict"],first_error=e["first_error"],terminal_scope=terminal,scope="INDEPENDENT_R08_DIAGNOSTIC_NOT_FINAL_B_QA",
          native_gz_source_coverage=False,product_acceptance=False,goal_pass=False)
 RAW_SPOOL="a04_live/session/architecture_shadow/raw/raw.spool"
 def intake_qw08(tar,sidecar,dst):

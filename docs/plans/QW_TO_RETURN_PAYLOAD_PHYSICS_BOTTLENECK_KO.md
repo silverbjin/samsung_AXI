@@ -1,0 +1,18 @@
+# QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK
+## 사용자 결정 (2026-12-02)
+현재 R08 Trigger BAAB 비교의 종료 증거 JOIN 후 QW 최우선 개발 단위로 실행한다. R08의 진단 효과 PASS/HOLD/FAIL을 명시하고 원본 보존; 미완료 비교를 성공으로 간주하지 않는다. 활성 Owner 실행 중 새 실험 금지.
+## 고정 계약
+640×480 tray, 모든 기존 제품 센서, 안전·물리·증거 계약, 3개 독립 동적 식기/마찰/질량, AI-OFF 진단과 AI-ON 최종 인수 분리. ECM 종료 문제 추가 개발 동결, RED 보존. Native CI timing 엄격, WSL2 비실시간 timing은 기존 승인된 예외만. 무료 Level 5/SentinelX, immutable PIN, 원장과 교육 보고서 매 cycle. 최종 RTF80 및 B QA/Owner 인수 별도.
+## 실제 근거
+B1 source 25ec874b54dd4428dcdc1ea6061be38146a01e3b, run 20261202T135132Z-1177450: TO_TABLE 59.2162%, TO_RETURN 33.7972%, TO_HOME 58.4195%, ALL_ACTIVE 45.8904%. CPU cores 평균 9.91/9.06/10.00. 적재·경로·관측 효과는 아직 confounded. A1 run 20261202T144034Z-1208411: 3/3 nav/STOP, 2/2 transfers, ECM loaded 67673 positive tray steps, 0 missing, known shutdown RED. Trigger 1 received frame vs baseline 1102, raw archive 비교 판정 전.
+## 개발 순서
+| Gate | 작업 | 산출물/판정 |
+|---|---|---|
+| P0 | 기존 B1/A1 및 이후 R08 원본의 Native stats/LOAD·UNLOAD sim+steady event, ECM 접촉 쌍/양성 지지, resource 및 thread 자료 JOIN. 5s/10s windows; transition 서비스 시간 별도; path/speed/clock confound 표기. | source/run/hash, 표본 수 및 경계, 각 window RTF/CPU per sim second/contact rates. 실제 기록 없으면 UNKNOWN; truncated ECM 행 임의 삭제·보간 금지. |
+| P1 | 정지 동일 pose/world/render/센서에서 empty vs 3 dynamic dishes, STOP 유지. 진단 환경만. | BAAB, warmup 10 sim s 이후 각 ≥20 sim s, Native samples ≥80/window; repeat drift ≤3pp, effect ≥3pp; physics support 유지. |
+| P2 | 짧은 동일 조건 독립 진단 fixture에서 physics solver와 observer overhead 분리. 읽기 전용 thread CPU/wait, per-step metrics 확보. 계측 자체 비용 대조. | 단일 변수 비교; 기존 제품 관측/안전 제거 금지. 진단에서 관측 비활성 시 product acceptance=false 및 모션 금지. |
+| P3 | 동일 T03→DISH_RETURN 경로, empty/loaded 비교, 동일 Nav2 params/scene/clock, 독립 물리 안정성. | BAAB, same fingerprint, 각 80 samples, drift ≤3pp, effect ≥3pp; goal UUID/STOP/dynamic entities 증거. 진단 별도. |
+| P4 | 입증된 병목만 단일 변경; 관측 queue/serialization/duplicate copies 먼저 평가; 물리 정확도 희생 금지. | native CI + WSL2 matched regression. RTF/안전/증거 동시 비교, RED rollback. |
+| P5 | 실제 GUI AI-OFF 전체 미션 → 독립 QA → AI-ON Owner private model 인수. | 모든 legs 및 ALL_ACTIVE RTF80, 기존 물리·안전·기능 계약, B QA, 사용자 승인 전 merge 금지. |
+## 진입 및 중단
+R08 BAAB가 종료될 때까지 P1~P5 dispatch 금지. P0는 기존 종료 원본에 한해 읽기 전용 분석 가능하지만 우선 작업은 R08 JOIN. 신규 fault는 debug→verify 반복; 이미 성공한 arm은 같은 immutable runtime 및 independent reviewer 검증 후 재사용. 안전 위반/증거 유실은 fail-closed. 사용자 개입 필요 시 정확한 근거와 원샷 안내.

@@ -6,17 +6,18 @@ from pathlib import Path
 from smartdish_qw08_archive_review import archive,compare
 from smartdish_qw02_auto_sensor_route import idle
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("pin");ap.add_argument("--resume-source");ap.add_argument("--first-run");args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("pin");ap.add_argument("--resume-source");ap.add_argument("--first-run");ap.add_argument("--baseline-run");args=ap.parse_args()
     reviewer=args.pin;pin=args.resume_source or reviewer;repo=Path(__file__).resolve().parents[1]
     if not all(re.fullmatch("[0-9a-f]{40}",x) for x in (pin,reviewer)):raise SystemExit("PIN")
     def git(root,*args):return subprocess.check_output(["git","-C",str(root),*args],text=True).strip()
     if git(repo,"rev-parse","HEAD")!=reviewer or git(repo,"status","--porcelain","--untracked-files=no"):raise SystemExit("REVIEWER_PIN_DRIFT")
     if bool(args.resume_source)!=bool(args.first_run):raise SystemExit("RESUME_PAIR_REQUIRED")
+    if args.baseline_run and (not args.first_run or not re.fullmatch("[0-9]{8}T[0-9]{6}Z-[0-9]+",args.baseline_run) or args.baseline_run==args.first_run):raise SystemExit("BASELINE_RESUME_ID")
     execution_repo=repo
     if args.first_run:
         if not re.fullmatch("[0-9]{8}T[0-9]{6}Z-[0-9]+",args.first_run):raise SystemExit("RUN_ID")
         subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",pin,reviewer],check=True)
-        allowed={"scripts/smartdish_qw08_archive_review.py","scripts/smartdish_qw08_matched_route.py","tests/test_smartdish_qw08_archive_review.py","docs/reports/smartdish/e/performance/QW_STAGE_STATE.json","docs/reports/smartdish/e/performance/QW_R08_PHASE_RUNTIME_CYCLE3_EDU_KO.md",".github/smartdish/qw_qualification/request.json"}
+        allowed={"scripts/smartdish_qw08_archive_review.py","scripts/smartdish_qw08_matched_route.py","tests/test_smartdish_qw08_archive_review.py","docs/reports/smartdish/e/performance/QW_STAGE_STATE.json","docs/reports/smartdish/e/performance/QW_R08_PHASE_RUNTIME_CYCLE3_EDU_KO.md",".github/smartdish/qw_qualification/request.json","docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md"}
         changed=set(git(repo,"diff","--name-only",pin,reviewer).splitlines())
         if not changed<=allowed:raise SystemExit("RUNTIME_CHANGED_REQUIRES_NEW_COMPARISON")
         execution_repo=Path.home()/"samsung_AXI_e_product_recovery"/pin
@@ -28,14 +29,18 @@ def main():
         row=dict(source_sha=pin,reviewer_sha=reviewer,status=status,attempts=attempts,arms=arms,goal_pass=False,owner_acceptance="HOLD",product_acceptance=False,**kw)
         tmp=state/"state.tmp";tmp.write_text(json.dumps(row,indent=2,allow_nan=False)+"\n");tmp.replace(state/"state.json")
     if args.first_run:
-        attempt=dict(run_id=args.first_run,mode="TRIGGERED",reused_original=True);attempts.append(attempt);save("REVIEW_EXISTING")
-        try:
-            first=archive(pin,args.first_run)
-            if first["mode"]!="TRIGGERED":raise ValueError("FIRST_ARM_MODE")
-            arms.append(first);attempt["review"]="PASS_DIAGNOSTIC";save("JOINED")
-            print("QW08_REUSE_ORIGINAL",args.first_run,first["tar_sha256"],flush=True)
-        except Exception as exc:
-            attempt["error"]=repr(exc);save("HOLD_REVIEW");return 2
+        for previous,kind in [(args.first_run,"TRIGGERED"),(args.baseline_run,"BASELINE")]:
+            if not previous:continue
+            attempt=dict(run_id=previous,mode=kind,reused_original=True);attempts.append(attempt);save("REVIEW_EXISTING")
+            try:
+                first=archive(pin,previous)
+                if first["mode"]!=kind:raise ValueError("REUSE_ARM_MODE")
+                arms.append(first)
+                result=compare(arms) if len(arms)==2 else None
+                attempt["review"]="PASS_DIAGNOSTIC";save("JOINED",comparison=result)
+                print("QW08_REUSE_ORIGINAL",previous,first["tar_sha256"],flush=True)
+            except Exception as exc:
+                attempt["error"]=repr(exc);save("HOLD_REVIEW");return 2
     for i,kind in enumerate(("TRIGGERED","BASELINE","BASELINE","TRIGGERED")):
         if i<len(arms):continue
         if not idle():save("HOLD_BUSY");return 2

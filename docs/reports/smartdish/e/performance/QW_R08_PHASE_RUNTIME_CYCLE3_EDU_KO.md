@@ -39,3 +39,7 @@
 ### Cycle 6 comparison resume receipt
 - Reviewer `8240fffbc6988a6f9bdd6dab8145a89b85de4308`, [CI 46905040117](https://github.com/silverbjin/samsung_AXI/actions/runs/46905040117) 25/25 tests, 3/3 jobs, 3/3 ZIP SHA256/CRC/source/run/content. WSL2 reviewer tests 8/8. Actual original B1 re-review 151 files PASS; verified diff limited to reviewer, route, test, report, state, request. Product source pin unchanged.
 - SentinelX job `job_9430d389145a` actual state RUNNING, B1 original reused and JOIN PASS, baseline A1 run `20261202T144034Z-1208411` dispatched. A2 and B2 gated by independent JOIN; no new RTF effect claim. ECM RED and native GZ completeness/final B QA HOLD.
+
+### Cycle 7 — A1 terminal, R08 continuation and next priority
+- job_9430d389145a exited 2; A1 completed full mission and independent ECM motion review 67,673 loaded steps, camera received 1102, 0 reported loss. Exact existing post-mission gazebo-3 crash; first error E_LAUNCH_CHILD_EXIT_UNPROVEN, original RED retained. Reviewer classification limited to exact known error, paused clock, lifecycle ACK 3/3, cleanup, exact child fault, ECM motion PASS for launch error. No acceptance relaxation. Reuse original B1/A1; remaining A2/B2 only after matched diagnostic join.
+- User selected QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK after R08 terminal join; see docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md.

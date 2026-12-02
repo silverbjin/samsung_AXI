@@ -80,10 +80,10 @@
   ],
   "next": {
     "task": "QW02_R08_JOIN_RESUMED_MATCHED_ROUTE",
-    "status": "SENTINELX_JOB_RUNNING",
+    "status": "SHUTDOWN_SCOPE_REVIEW_CI_PENDING",
     "source_sha": "25ec874b54dd4428dcdc1ea6061be38146a01e3b",
-    "reviewer_sha": "8240fffbc6988a6f9bdd6dab8145a89b85de4308",
-    "job": "job_9430d389145a",
+    "first_run": "20261202T135132Z-1177450",
+    "baseline_run": "20261202T144034Z-1208411",
     "product_acceptance": false
   },
   "orchestrator": {
@@ -92,7 +92,7 @@
     "qw_automatic_route": "LOCAL_BOUNDED_ROUTE_ACTUAL_PASS_3_ARMS_2_TRANSITIONS; CHATGPT_SCHEDULED_RECONCILIATION_CREATED_NOT_YET_END_TO_END_VERIFIED; INSTANT_SENTINELX_WEBHOOK_UNAVAILABLE",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
     "next_ci": "QW03_06_COMPONENT_CHAIN_COMPLETE",
-    "performance_route": "QW08_RESUME_B1_JOINED_A1_DISPATCHED; JOIN_EXISTING_JOB_BEFORE_NEW_DISPATCH"
+    "performance_route": "JOIN_R08_TERMINAL_BEFORE_QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK; NO_DUPLICATE_OWNER_DISPATCH"
   },
   "stages": {
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
@@ -561,7 +561,7 @@
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_FIXTURE_ACTUAL_PASS_320_DEFERRED",
       "R07": "PENDING",
-      "R08": "TRIGGER_B1_JOIN_PASS_MATCHED_BASELINE_A1_RUNNING",
+      "R08": "A1_MISSION_COMPLETE_KNOWN_SHUTDOWN_RED_REVIEW_PENDING",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -1156,7 +1156,7 @@
       "source_diff": "REVIEWER_ROUTE_TEST_DOC_REQUEST_ONLY",
       "job": "job_9430d389145a",
       "state_path": "/home/jinho/.local/state/smartdish-rtf-stage-evidence/qw08-contrast-20261202T144032Z/state.json",
-      "status": "BASELINE_A1_DISPATCHED_AFTER_REUSE_B1_JOIN",
+      "status": "A1_MISSION_COMPLETE_KNOWN_SHUTDOWN_RED_REVIEW_PENDING",
       "reused_b1": {
         "run_id": "20261202T135132Z-1177450",
         "rtf": 0.4589040976586407,
@@ -1169,7 +1169,25 @@
       },
       "completed_arms": 1,
       "product_acceptance": false,
-      "goal_pass": false
+      "goal_pass": false,
+      "a1_terminal": {
+        "run_id": "20261202T144034Z-1208411",
+        "job": "job_9430d389145a",
+        "exit": 2,
+        "archive_sha256": "177495a0163908a16753735fbd32ee00d4d4a3080a853ad127cb65fed7ac1b3f",
+        "archive_bytes": 156038708,
+        "first_error": "E_LAUNCH_CHILD_EXIT_UNPROVEN",
+        "qa_error": "QW08_QA_UNRELATED_RED",
+        "nav": 3,
+        "stop": 3,
+        "load_unload": 2,
+        "dds_frames": 1102,
+        "reported_loss": 0,
+        "ecm_return_samples": 67673,
+        "ecm_motion_pass": true,
+        "child_fault": "CRASH_OR_KILL:[gazebo-3] Segmentation fault (core dumped)",
+        "product_acceptance": false
+      }
     }
   },
   "branch_management": {
@@ -1336,5 +1354,28 @@
     ],
     "product_acceptance": false,
     "goal_pass": false
+  },
+  "qw_to_return_payload_physics": {
+    "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
+    "priority": 1,
+    "status": "QUEUED_AFTER_R08_COMPARISON_TERMINAL_JOIN",
+    "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
+    "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
+    "steps": [
+      "P0_ARCHIVE_TRANSITION_RTF_AND_CONTACT_ANALYSIS",
+      "P1_STATIONARY_EMPTY_LOADED_MATCHED",
+      "P2_PHYSICS_VS_OBSERVATION_THREAD_ISOLATION",
+      "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
+      "P4_SINGLE_FACTOR_OPTIMIZATION",
+      "P5_PRODUCT_REGRESSION_INDEPENDENT_QA"
+    ],
+    "frozen": [
+      "ECM_SHUTDOWN_EXTENSION",
+      "640X480",
+      "RETAIN_ALL_SENSORS",
+      "SAFETY_CONTRACT"
+    ],
+    "goal_rtf": 0.8,
+    "product_acceptance": false
   }
 }
