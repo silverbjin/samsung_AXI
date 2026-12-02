@@ -79,11 +79,13 @@
     }
   ],
   "next": {
-    "task": "QW02_AUTO_SENSOR_FACTOR_ROUTE",
-    "status": "READY",
-    "scope": "NO_GOAL_NO_MOTION_BRIDGE_DIAGNOSTIC_ONLY",
-    "goal_pass": false,
-    "product_acceptance": false
+    "task": "QW02_JOIN_AUTO_SENSOR_ROUTE",
+    "status": "DISPATCHED",
+    "source": "19d8ee610e0384edb51990f297c12cd9e8897642",
+    "job": "job_0a591e69e91c",
+    "scope": "BOUNDED_DECISION_DRIVEN_HEADLESS_DIAGNOSTIC",
+    "product_acceptance": false,
+    "goal_pass": false
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
