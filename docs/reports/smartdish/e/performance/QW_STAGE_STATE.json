@@ -79,8 +79,10 @@
     }
   ],
   "next": {
-    "task": "QW02_GUI_SERVER_CONTROL_TYPED_GET_STATE",
-    "status": "READY",
+    "task": "QW02_JOIN_GUI_SERVER_CONTROL_TYPED_GET_STATE",
+    "status": "DISPATCHED",
+    "source": "78ef028cfd90866ca2bf24c89319f16510f87b92",
+    "job": "job_200f9cdd1b74",
     "scope": "NO_GOAL_GUI_CANDIDATE_ADMISSION_REPAIR_ONLY",
     "product_acceptance": false,
     "goal_pass": false
