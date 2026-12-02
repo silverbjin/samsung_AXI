@@ -1,0 +1,50 @@
+name: SmartDish RTF04 native product protocol
+on:
+  push:
+    branches: [feat/smartdish-e-observation-performance]
+    paths: ['tests/rtf80_native_spool/**','tests/smartdish_e_rtf04_product_protocol_dds.py','scripts/smartdish_e_rtf80_native_lifecycle.py','scripts/smartdish_e_rtf80_product_spool.py','.github/workflows/smartdish-rtf04-product-protocol.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rtf04-product-protocol-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  protocol:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: L0 regression and actual isolated DDS protocol
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_native_lifecycle.py' -v
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_product_spool.py' -v
+          python -m unittest discover -s tests -p 'test_smartdish_e_rtf80_spool.py' -v
+          mkdir proof
+          docker run --rm -e GITHUB_SHA -e GITHUB_RUN_ID -e GITHUB_ACTIONS=true -e CI=true -v "$PWD:/src:ro" -v "$PWD/proof:/proof" ros:jazzy-ros-base bash -c '
+            set -eo pipefail
+            apt-get update -qq
+            apt-get install -y -qq ros-jazzy-ros-gz-interfaces libssl-dev build-essential cmake
+            source /opt/ros/jazzy/setup.bash
+            cmake -S /src/tests/rtf80_native_spool -B /tmp/build -DCMAKE_BUILD_TYPE=Release
+            cmake --build /tmp/build -j2
+            chmod -R a+rX /tmp/build
+            mkdir /tmp/rtf04-home
+            chown nobody:nogroup /tmp/rtf04-home /proof
+            export HOME=/tmp/rtf04-home ROS_LOG_DIR=/tmp/rtf04-home/log RTF04_EVIDENCE=/proof ROS_DOMAIN_ID=229 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST SMARTDISH_RTF04_PROTOCOL_FIXTURE=1
+            trap "chmod -R a+rX /proof" EXIT
+            su -m -s /bin/bash nobody -c "source /opt/ros/jazzy/setup.bash; /usr/bin/python3 /src/tests/smartdish_e_rtf04_product_protocol_dds.py /tmp/build/rtf04_native_protocol"
+          ' 2>&1 | tee rtf04.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtf04-product-protocol-${{ github.run_id }}
+          path: |
+            proof/
+            rtf04.log
+          if-no-files-found: warn

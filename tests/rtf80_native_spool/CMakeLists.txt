@@ -8,3 +8,8 @@ add_executable(rtf80_native_spool recorder.cpp)
 target_compile_features(rtf80_native_spool PRIVATE cxx_std_17)
 ament_target_dependencies(rtf80_native_spool rclcpp)
 target_link_libraries(rtf80_native_spool OpenSSL::Crypto Threads::Threads)
+
+add_executable(rtf04_native_protocol product_protocol.cpp)
+target_compile_features(rtf04_native_protocol PRIVATE cxx_std_17)
+ament_target_dependencies(rtf04_native_protocol rclcpp)
+target_link_libraries(rtf04_native_protocol OpenSSL::Crypto Threads::Threads)

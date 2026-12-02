@@ -183,9 +183,16 @@
         "repair_sha": "aa4c04832f9d19de0e6e86aaca349e109e465c4d"
       },
       "lifecycle_candidate": {
-        "status": "IMPLEMENTED_PENDING_INDEPENDENT_L0",
+        "status": "PASS_INDEPENDENT_L0",
         "qualification_run": 46774945678,
         "base": "2b370157d5587ede206165b9c3241801b39adaa5",
+        "motion_authorization": "NONE",
+        "verify_run": 46776256689,
+        "source": "f5fceb24b074992cb623b1f11f577e7d0405e7c0"
+      },
+      "product_protocol": {
+        "status": "CANDIDATE_PENDING_ACTUAL_DDS",
+        "scope": "ISOLATED_PRODUCT_PROTOCOL_NOT_OWNER",
         "motion_authorization": "NONE"
       }
     },

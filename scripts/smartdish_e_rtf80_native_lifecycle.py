@@ -8,10 +8,11 @@ from smartdish_e_rtf80_product_spool import finalize
 from smartdish_e_rtf80_manifest import compile_fixture
 
 class NativeChild:
-    def __init__(self, root, manifest, source, run, command, *, startup_timeout=10., shutdown_timeout=15.):
+    def __init__(self, root, manifest, source, run, command, *, startup_timeout=10., shutdown_timeout=15., scope="OWNER_NATIVE_RAW_SPOOL_CANDIDATE"):
         if not re.fullmatch("[0-9a-f]{40}",source) or not isinstance(run,str) or not run:
             raise ValueError("NATIVE_LIFECYCLE_ID")
-        self.rows=manifest;self.expected=sorted(x["original"] for x in compile_fixture(manifest))
+        if scope not in ("OWNER_NATIVE_RAW_SPOOL_CANDIDATE","RTF04_ISOLATED_PRODUCT_PROTOCOL"):raise ValueError("NATIVE_SCOPE")
+        self.scope=scope;self.rows=manifest;self.expected=sorted(x["original"] for x in compile_fixture(manifest))
         self.root=Path(root);self.source=source;self.run=run;self.command=tuple(command)
         if not self.command or not Path(self.command[0]).is_absolute() or not 0<startup_timeout<=30 or not 0<shutdown_timeout<=30:
             raise ValueError("NATIVE_LIFECYCLE_CONFIG")
@@ -30,7 +31,7 @@ class NativeChild:
                 if self.proc.poll() is not None:raise RuntimeError("NATIVE_EARLY_EXIT")
                 try:r=json.loads((self.root/"ready.json").read_text())
                 except (OSError,ValueError):time.sleep(.02);continue
-                if r!=dict(scope="OWNER_NATIVE_RAW_SPOOL_CANDIDATE",source_sha=self.source,run_id=self.run,
+                if r!=dict(scope=self.scope,source_sha=self.source,run_id=self.run,
                            topics=self.expected,motion_authorization="NONE"):
                     raise RuntimeError("NATIVE_READY_ID")
                 self.ready=True;return r
@@ -59,4 +60,4 @@ class NativeChild:
         self._stop()
         if not self.ready or early or not self.signalled:
             raise RuntimeError("NATIVE_LIFECYCLE_INCOMPLETE")
-        return finalize(self.root,self.rows,self.source,self.run,child_exit=self.proc.returncode,forced=self.forced)
+        return finalize(self.root,self.rows,self.source,self.run,child_exit=self.proc.returncode,forced=self.forced,scope=self.scope)

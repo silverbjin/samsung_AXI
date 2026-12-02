@@ -4,13 +4,14 @@ import json,os,re
 from pathlib import Path
 from smartdish_e_rtf80_manifest import compile_fixture
 from smartdish_e_rtf80_spool import records,sha,materialize,need
-def finalize(root,manifest,source,run,*,child_exit,forced):
+def finalize(root,manifest,source,run,*,child_exit,forced,scope="OWNER_NATIVE_RAW_SPOOL_CANDIDATE"):
+    need(scope in ("OWNER_NATIVE_RAW_SPOOL_CANDIDATE","RTF04_ISOLATED_PRODUCT_PROTOCOL"),"NATIVE_SCOPE")
     root=Path(root)
     need(re.fullmatch("[0-9a-f]{40}",source) is not None and isinstance(run,str) and bool(run),"NATIVE_ID")
     need(type(child_exit) is int and child_exit==0 and forced is False,"NATIVE_CHILD_EXIT")
     expected={r["original"]:r["type"] for r in compile_fixture(manifest)}
     p=root/"raw.spool";r=json.loads((root/"native_receipt.json").read_text())
-    need(r["scope"]=="OWNER_NATIVE_RAW_SPOOL_CANDIDATE" and r["source_sha"]==source and r["run_id"]==run and r["motion_authorization"]=="NONE","NATIVE_RECEIPT_ID")
+    need(r["scope"]==scope and r["source_sha"]==source and r["run_id"]==run and r["motion_authorization"]=="NONE","NATIVE_RECEIPT_ID")
     need(r["complete"] is True and r["writer_stopped"] is True and r["dropped"]==0 and type(r["written"]) is int and 0<r["written"]==r["received"] and type(r["queue_high_water"]) is int and 0<=r["queue_high_water"]<=4096,"NATIVE_INTEGRITY")
     need(sha(p)==r["spool_sha256"],"NATIVE_HASH")
     counts={}
