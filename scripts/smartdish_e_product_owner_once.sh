@@ -179,6 +179,18 @@ if [[ "$MODE" == --integration-test ]]; then
   CONSENT=YES-E-INTEGRATION-TEST-GO
   echo '합성 모델 통합 검수 전용: 실제 AI 품질/Owner L3 인수 불가.'
 fi
+# Delegated development run only. The explicit user authorization is entered
+# through the original TTY prompt by the bounded SentinelX operator.
+if [[ "${SMARTDISH_E_SENTINELX_DEV_OFF:-0}" != 0 ]]; then
+  [[ "${SMARTDISH_E_SENTINELX_DEV_OFF}" == 1 && "$MODE" == --off-test &&
+     "$EUID" != 0 && "$(hostname | tr '[:upper:]' '[:lower:]')" == desktop-edhhfag &&
+     "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" == 1 &&
+     "${SMARTDISH_E_RTF05_OFFLINE_TF:-0}" == 1 &&
+     "${SMARTDISH_E_RTF06_TF_INGRESS:-0}" == 1 &&
+     "${SMARTDISH_E_RTF07_PASSIVE_RVIZ:-0}" == 1 &&
+     "${SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT:-0}" == 0 ]] || { echo E_SENTINELX_DEV_OFF_SCOPE; exit 2; }
+  echo 'E_SENTINELX_DEV_OFF_DELEGATED_TTY; final_owner_acceptance=HOLD'
+fi
 printf '\n실행 승인 대기: %s 를 입력하고 Enter를 누르십시오.\n' "$CONSENT"
 read -r consent </dev/tty
 [[ "$consent" == "$CONSENT" ]] || { echo E_OWNER_CONSENT_DENIED;exit 2; }

@@ -32,9 +32,22 @@ def no_ai_session(p, evidence, dds, d_events, ui, ui_result, request_id, *, owne
     require(ui_result.get("completed") is True and ui_result.get("started") is True and ui_result.get("ai_enabled") is False and ui_result.get("staff_test_click") is False and ui_result.get("preview") is False,"E_OFF_UI_RESULT")
     if owner_off:
         from smartdish_e_product_owner_scope import owner_request
-        require(owner_request(req[0],ai_enabled=False) and ui_result.get("automatic_click") is False and ui_result.get("staff_operator_click") is False and ui_result.get("threshold_set_get") is False,"E_OWNER_OFF_UI_SCOPE")
+        require(owner_request(req[0],ai_enabled=False) and ui_result.get("staff_operator_click") is False and ui_result.get("threshold_set_get") is False,"E_OWNER_OFF_UI_SCOPE")
+        delegation=[x for x in ui if x["event"]=="sentinelx_dev_off_start"]
+        if ui_result.get("automatic_click") is True:
+            require(ui_result.get("operator_scope")=="SENTINELX_DEV_OFF" and ui_result.get("owner_acceptance")=="REVIEW_REQUIRED" and len(delegation)==1,"E_SENTINELX_DEV_OFF_RECEIPT")
+            mark=delegation[0];body=mark["body"]
+            require(body.get("scope")=="SENTINELX_DEV_OFF" and body.get("source_sha")==evidence.get("source_sha") and body.get("run_id")==evidence.get("run_id") and body.get("table_id")=="T03" and body.get("ai_enabled") is False and body.get("owner_acceptance")=="HOLD" and body.get("transport",{}).get("ready") is True,"E_SENTINELX_DEV_OFF_IDENTITY")
+            publish=[x for x in ui if x["event"]=="request_transport_at_publish"]
+            request=[x for x in ui if x["event"]=="request"][0]
+            require(len(publish)==1 and publish[0]["body"].get("ready") is True and mark["steady_s"]<=publish[0]["steady_s"]<=request["steady_s"],"E_SENTINELX_DEV_OFF_TRANSPORT")
+        else:
+            require(ui_result.get("automatic_click") is False and not delegation and ui_result.get("operator_scope","MANUAL_OWNER")=="MANUAL_OWNER","E_OWNER_OFF_UI_SCOPE")
     result=dict(scope=OFF_MODEL,ai_enabled=False,requests=1,ai_dds_events=0,ai_artifacts=0)
-    if owner_off:result["owner_off"]=True
+    if owner_off:
+        result["owner_off"]=True
+        result["operator_scope"]=ui_result.get("operator_scope","MANUAL_OWNER")
+        result["owner_acceptance"]="REVIEW_REQUIRED"
     return result
 
 def audit_mode(e,ai_off,*,owner_off=False):
