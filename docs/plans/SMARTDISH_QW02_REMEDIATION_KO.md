@@ -11,3 +11,7 @@ UI R01/R02 최우선. 최종 트레이 카메라 320x280 RGB 268800 bytes, 640x4
 ## 계약 변경별 필수 성능 검수
 # QW02 contract-change product measurement policy
 Each changed executable contract requires actual product RTF, comparison and report. CI 46842608404 all three jobs success; artifact verification pending. Existing full product QW07 launcher (already executed successfully at dispatch) is a distinct actual product test, not the previously blocked standalone UI fixture. Front-only PIN 3ab41464e3cedad6a123deeb3add4b3376a9435f then UI+front PIN b30d579cf46958c8cd3f231249820f970dee043b. Same host, original 640x480 tray active (320x280 triggered runtime still pending), same RViz10/native/physics/safety. Prior both-camera RTF 39.500761% is historical diagnostic, not matched strict result. One simulation at a time; if actual mission incomplete, evidence invalid or residual, stop. A shutdown RED may retain credible RTF diagnostic if all 3 UUID STOP and archive hash/index/probe verified; no PASS. New join script only reads actual archive. No headless repeat or UI-only blocked request reroute. User approved existing product execution scope. No paid usage. 
+
+
+## 최신 사용자 지시 — 제품 센서 보존 및 ECM 개발 동결
+이 절은 앞선 FRONT_OFF 제품 활성화 지시보다 우선한다. 진단용 전방 센서 제거는 최종 제품에 반영하지 않는다. 기존 제품 센서 및 안전 계약을 보존하고 트레이 RGB 320×280 후보를 실제 GUI AI OFF 제품에 통합한다. 해상도 단독 효과는 동일 센서/주파수/UI/미션 조건의 640×480 대조군과 비교한다. Trigger 변경은 별도 요인으로 검증한다. ECM 종료 근본 원인 추가 개발은 동결하며 기존 RED 증거 및 최종 인수 HOLD를 유지한다. 이벤트 UI 독립 JOIN job_4a80c4253165 성공, 145개 파일 검증, 제품 인수 아님. 다음 작업은 실제 카메라 실행 경로 활성화 및 독립 검수이다.
