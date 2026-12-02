@@ -1,5 +1,5 @@
 """Trusted RTF04 terminal gate; no execution of downloaded product code."""
-import hashlib,json,os,re,subprocess,sys,tarfile,zipfile,io
+import base64,hashlib,json,os,re,subprocess,sys,tarfile,zipfile,io
 from pathlib import Path
 REPO="silverbjin/samsung_AXI"
 BRANCH="feat/smartdish-e-observation-performance"
@@ -90,7 +90,28 @@ def main():
     current=head(BRANCH)
     decision=dict(source_sha=SOURCE,run_id=RUN,current_head=current,goal_pass=False,owner_acceptance="HOLD",motion_authorization="NONE",paid_ai=False)
     if current!=SOURCE:
-        decision["route"]="CHECK_SUCCESSOR_OR_ACTIVE_BLOCKED_HEAD_DRIFT"
+        try:
+            rec=json.loads(base64.b64decode(api("contents/"+D+"RTF04_GREEN_CONTINUATION_RECEIPT.json?ref="+current)["content"]))
+            commit=api("git/commits/"+current)
+            need(rec["source_sha"]==SOURCE and rec["run_id"]==RUN and rec["goal_pass"] is False and rec["owner_acceptance"]=="HOLD" and commit["parents"][0]["sha"]==SOURCE,"SUCCESSOR_ID")
+            for path,name in (("scripts/smartdish_e_rtf05_offline_tf.py","offline_tf.py"),("tests/test_smartdish_e_rtf05_offline_tf.py","test_offline_tf.py")):
+                raw=base64.b64decode(api("contents/"+path+"?ref="+current)["content"])
+                want=Path(__file__).with_name(name).read_bytes()
+                if name.startswith("test_"):want=want.replace(b"from offline_tf import reconstruct",b"from smartdish_e_rtf05_offline_tf import reconstruct").replace(b"import gzip,hashlib,json,tempfile,unittest",b"import gzip,hashlib,json,tempfile,unittest,sys").replace(b"from pathlib import Path\n",b"from pathlib import Path\nsys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))\n")
+                need(raw==want,"SUCCESSOR_FILE")
+            # One independent verification result for the exact successor.
+            runs=api("actions/workflows/smartdish-rtf80-stage-continuation.yml/runs?branch=main&per_page=50")["workflow_runs"]
+            verified=False
+            for prev in runs:
+                if prev["status"]!="completed" or prev["conclusion"]!="success":continue
+                arts=api("actions/runs/"+str(prev["id"])+"/artifacts?per_page=100")["artifacts"]
+                if any(a["name"]=="rtf05-verified-"+current and not a["expired"] for a in arts):
+                    verified=True;break
+            decision["route"]="SUCCESSOR_VERIFIED" if verified else "VERIFY_SUCCESSOR"
+            decision["candidate"]=current
+        except Exception as e:
+            decision["route"]="ACTIVE_BLOCKED_HEAD_DRIFT"
+            decision["reason"]=type(e).__name__+":"+str(e)
     elif r["status"]!="completed":
         decision["route"]="WAIT_TERMINAL"
     else:
@@ -102,7 +123,15 @@ def main():
             decision["qa_artifact"]=qm;decision["proof"]=check_green(q)
             arts=[a for a in api("actions/runs/"+str(RUN)+"/artifacts?per_page=100")["artifacts"] if a["name"]=="rtf04-native-off-"+str(RUN) and not a["expired"]]
             need(len(arts)==1 and re.fullmatch("sha256:[0-9a-f]{64}",arts[0]["digest"]),"OFF_ARTIFACT")
-            decision["off_artifact"]={k:arts[0][k] for k in ("id","digest","name")}
+            b,bm=artifact(RUN,"rtf04-native-off-"+str(RUN),800_000_000)
+            with zipfile.ZipFile(io.BytesIO(b)) as z:
+                names=[i for i in z.infolist() if i.filename.endswith("a04-live.tar.gz")]
+                need(len(names)==1 and names[0].file_size<=800_000_000,"GREEN_TAR")
+                h=hashlib.sha256()
+                with z.open(names[0]) as f:
+                    for chunk in iter(lambda:f.read(1024*1024),b""):h.update(chunk)
+                need(h.hexdigest()==decision["proof"]["tar_sha256"],"GREEN_TAR_HASH")
+            decision["off_artifact"]=bm
         else:
             try:
                 b,bm=artifact(RUN,"rtf04-native-off-"+str(RUN),800_000_000)
@@ -120,5 +149,5 @@ def main():
     (out/"result.json").write_text(json.dumps(decision,indent=2,ensure_ascii=False)+"\n")
     (out/"EDU_KO.md").write_text("# RTF80 종료 이벤트 독립 판정\n\n"+json.dumps(decision,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(decision,ensure_ascii=False),flush=True)
-    with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("route="+decision["route"]+"\n")
+    with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("route="+decision["route"]+"\ncandidate="+decision.get("candidate","")+"\n")
 if __name__=="__main__":main()
