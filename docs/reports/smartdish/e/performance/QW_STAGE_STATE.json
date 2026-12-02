@@ -80,7 +80,9 @@
   ],
   "next": {
     "task": "QW02_JOIN_RENDER_GDB_STACK",
-    "status": "READY",
+    "status": "DISPATCHED",
+    "source": "a122ebd4c201bbd3462b252766fa5bbe2b9904b2",
+    "job": "job_254744aac01e",
     "scope": "ALL_REQUIRED_SENSORS_NO_GOAL_GDB",
     "goal_pass": false,
     "product_acceptance": false
