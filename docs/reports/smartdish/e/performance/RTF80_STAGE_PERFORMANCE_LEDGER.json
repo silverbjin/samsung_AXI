@@ -92,11 +92,16 @@
       }
     },
     "RTF06": {
-      "status": "PRODUCT_CANDIDATE_CI_RUNNING",
+      "status": "PASS_ACTUAL_CI_OFF_OWNER_AB_HOLD",
       "ci": {
         "source": "f20172ee8f37de987e27db4f579f1cc46edbce53",
         "run": 46793488727,
-        "status": "PROTOCOL_PASS_ACTUAL_OFF_RUNNING"
+        "status": "PASS",
+        "qa_artifact": 15563811118,
+        "digest": "sha256:63d759e869267b09e817c80de3a014953b8beefca41efc93117f39bac7f85fd1",
+        "terminal_run": 46795175467,
+        "terminal_artifact": 15564331089,
+        "terminal_digest": "sha256:53297456a67c88b3a8d02c4b6b30fb204c6bb48756f1785ac3081f3884f776c7"
       },
       "local_diagnostic": {
         "status": "PASS_EXACT_ARCHIVED_TF_QUERY_LATENCY_RTF_CEILING",
@@ -135,12 +140,42 @@
       }
     },
     "RTF07": {
-      "status": "HOLD_RTF06_ACTUAL_CI_AND_OWNER_SHUTDOWN_RECOVERY",
-      "required": [
-        "GUI clean shutdown reproduced and fixed without relaxing child audit",
-        "same-pin A/B/C/D one factor each; native RTF per leg and strict B",
-        "repeat valid matched pairs and assess overhead"
-      ]
+      "status": "PASSIVE_RVIZ_CANDIDATE_CI_PENDING",
+      "ci": {
+        "source": "ee53130aa8cc469e8650a20ca51b4d6e92b05fe0",
+        "run": 46796247357,
+        "status": "RUNNING"
+      },
+      "shutdown": {
+        "status": "PASS_ISOLATED_GUI_ABBA_PRODUCT_NOT_RUN",
+        "job": "job_9c7add760aeb",
+        "source": "3568d69c76ebe815a8081d65c7fa7d85e503a6ee",
+        "summary_sha256": "ea62114c82e5ed5a3a19e73c9d7190a2af162ed957bf27d6caf801bbce10e44b",
+        "gazebo_only_pass": 2,
+        "passive_rviz_pass": 2,
+        "forced": 0,
+        "remaining": 0,
+        "config_sha256": "fe77b7d9390a2d4fa5f7d44ab38d3a589bb684453172f4a47f2f59082bc0a7fd",
+        "limitations": [
+          "no robot, no Nav2 actual mission",
+          "Gazebo original segmentation fault not reproduced"
+        ]
+      },
+      "owner_runner": {
+        "source": "1120d7b1a47d3060d362ffe717bf95cd9dd3f63b",
+        "status": "PREPARED_PENDING_QUALIFICATION",
+        "arms": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "motion_authorization": "NONE"
+      },
+      "full_product": {
+        "status": "NOT_MEASURED",
+        "native_rtf_delta": null
+      }
     },
     "RTF08": {
       "status": "OWNER_HOLD"
