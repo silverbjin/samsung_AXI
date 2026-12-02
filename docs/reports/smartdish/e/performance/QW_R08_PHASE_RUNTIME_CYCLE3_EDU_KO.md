@@ -43,3 +43,8 @@
 ### Cycle 7 — A1 terminal, R08 continuation and next priority
 - job_9430d389145a exited 2; A1 completed full mission and independent ECM motion review 67,673 loaded steps, camera received 1102, 0 reported loss. Exact existing post-mission gazebo-3 crash; first error E_LAUNCH_CHILD_EXIT_UNPROVEN, original RED retained. Reviewer classification limited to exact known error, paused clock, lifecycle ACK 3/3, cleanup, exact child fault, ECM motion PASS for launch error. No acceptance relaxation. Reuse original B1/A1; remaining A2/B2 only after matched diagnostic join.
 - User selected QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK after R08 terminal join; see docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md.
+
+### Cycle 7 verified pair and repeat dispatch
+- Independent actual original B1/A1 JOIN: 151+150 file hashes, normalized runtime fingerprint equal; shutdown RED retained for both. A1 1102 frames vs B1 1, no reported DDS loss. A1/B1 (%) TO_TABLE 59.9724/59.2162, TO_RETURN 33.9132/33.7972, TO_HOME 58.2787/58.4195, ALL_ACTIVE 46.0872/45.8904. Pair effect -0.1968pp, not replicated. All windows >80 samples. No claim of final improvement.
+- Reviewer 3d95ebbd2c5387c4428bb6b67a3b6f6b853a6f60, CI [46908757808](https://github.com/silverbjin/samsung_AXI/actions/runs/46908757808) 26/26 tests, 3/3 jobs, three actual ZIP SHA256/CRC/identity/content verified, WSL2 reviewer 9/9. Source remains 25ec874b54dd4428dcdc1ea6061be38146a01e3b.
+- Actual new SentinelX job `job_c63258c44c73`, B1/A1 rejoined, A2 `20261202T145934Z-1232082` RUNNING, B2 gated by A2 review. User priority queued, no payload experiment dispatched. R08 terminal join first. All final acceptance flags false.

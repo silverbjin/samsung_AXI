@@ -80,10 +80,11 @@
   ],
   "next": {
     "task": "QW02_R08_JOIN_RESUMED_MATCHED_ROUTE",
-    "status": "SHUTDOWN_SCOPE_REVIEW_CI_PENDING",
+    "status": "SENTINELX_JOB_RUNNING",
     "source_sha": "25ec874b54dd4428dcdc1ea6061be38146a01e3b",
-    "first_run": "20261202T135132Z-1177450",
-    "baseline_run": "20261202T144034Z-1208411",
+    "reviewer_sha": "3d95ebbd2c5387c4428bb6b67a3b6f6b853a6f60",
+    "job": "job_c63258c44c73",
+    "after_terminal_join": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "product_acceptance": false
   },
   "orchestrator": {
@@ -92,7 +93,7 @@
     "qw_automatic_route": "LOCAL_BOUNDED_ROUTE_ACTUAL_PASS_3_ARMS_2_TRANSITIONS; CHATGPT_SCHEDULED_RECONCILIATION_CREATED_NOT_YET_END_TO_END_VERIFIED; INSTANT_SENTINELX_WEBHOOK_UNAVAILABLE",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
     "next_ci": "QW03_06_COMPONENT_CHAIN_COMPLETE",
-    "performance_route": "JOIN_R08_TERMINAL_BEFORE_QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK; NO_DUPLICATE_OWNER_DISPATCH"
+    "performance_route": "QW08_REUSE_B1_A1_JOINED_A2_B2_BOUNDED_ROUTE; JOIN_EXISTING_JOB_BEFORE_NEW_DISPATCH; NEXT_PRIORITY_QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_AFTER_R08_TERMINAL_JOIN"
   },
   "stages": {
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
@@ -561,7 +562,7 @@
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_FIXTURE_ACTUAL_PASS_320_DEFERRED",
       "R07": "PENDING",
-      "R08": "A1_MISSION_COMPLETE_KNOWN_SHUTDOWN_RED_REVIEW_PENDING",
+      "R08": "MATCHED_PAIR_JOIN_PASS_REPEAT_A2_RUNNING",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -1156,7 +1157,7 @@
       "source_diff": "REVIEWER_ROUTE_TEST_DOC_REQUEST_ONLY",
       "job": "job_9430d389145a",
       "state_path": "/home/jinho/.local/state/smartdish-rtf-stage-evidence/qw08-contrast-20261202T144032Z/state.json",
-      "status": "A1_MISSION_COMPLETE_KNOWN_SHUTDOWN_RED_REVIEW_PENDING",
+      "status": "TERMINAL_A1_ORIGINAL_REUSED_JOINED_PAIR",
       "reused_b1": {
         "run_id": "20261202T135132Z-1177450",
         "rtf": 0.4589040976586407,
@@ -1186,8 +1187,101 @@
         "ecm_return_samples": 67673,
         "ecm_motion_pass": true,
         "child_fault": "CRASH_OR_KILL:[gazebo-3] Segmentation fault (core dumped)",
-        "product_acceptance": false
+        "product_acceptance": false,
+        "independent_diagnostic_join": {
+          "reviewer_sha": "3d95ebbd2c5387c4428bb6b67a3b6f6b853a6f60",
+          "internal_files": 150,
+          "terminal_scope": "POST_MISSION_SHUTDOWN_RED_DIAGNOSTIC_ONLY",
+          "rtf": {
+            "TO_TABLE": 0.5997239775049775,
+            "TO_RETURN": 0.339132418728601,
+            "TO_HOME": 0.5827871436987818,
+            "ALL_ACTIVE": 0.4608720353378483
+          },
+          "nav_frames": [
+            219,
+            338,
+            292
+          ],
+          "product_acceptance": false
+        }
       }
+    },
+    "r08_repeat_resume": {
+      "reviewer_sha": "3d95ebbd2c5387c4428bb6b67a3b6f6b853a6f60",
+      "source_sha": "25ec874b54dd4428dcdc1ea6061be38146a01e3b",
+      "ci": {
+        "run": 46908757808,
+        "jobs": {
+          "contract": 143558093874,
+          "dds_tk": 143558229556,
+          "terminal": 143558743166
+        },
+        "tests": 26,
+        "modules": 4,
+        "join": "PASS_SHA256_CRC_SOURCE_RUN_CONTENT",
+        "artifacts": [
+          {
+            "id": 15619169313,
+            "sha256": "a21a7348f619deabae25e39b405e6a218441e14ab7bbe32efa994c23945edfd3"
+          },
+          {
+            "id": 15618543481,
+            "sha256": "17c1ebe08b445d19b76eab30bd4afac719ccb46faf8b5e6ec74d98d5aa935c53"
+          },
+          {
+            "id": 15618194339,
+            "sha256": "eacc6e52281e4242a71b2144715243956c565edafd9418eb0b388c6c9c302268"
+          }
+        ]
+      },
+      "local_tests": 9,
+      "original_pair": {
+        "result": "PAIR_ONLY_REPEAT_REQUIRED",
+        "replicated": false,
+        "matched": true,
+        "internal_files": 301,
+        "rtf": {
+          "TO_TABLE": {
+            "baseline": 0.5997239775049775,
+            "triggered": 0.5921622742368935,
+            "delta_pp": -0.756170326808403
+          },
+          "TO_RETURN": {
+            "baseline": 0.339132418728601,
+            "triggered": 0.3379720937584938,
+            "delta_pp": -0.11603249701072071
+          },
+          "TO_HOME": {
+            "baseline": 0.5827871436987818,
+            "triggered": 0.5841954214830956,
+            "delta_pp": 0.14082777843137384
+          },
+          "ALL_ACTIVE": {
+            "baseline": 0.4608720353378483,
+            "triggered": 0.4589040976586407,
+            "delta_pp": -0.19679376792076098
+          }
+        },
+        "triggered_frames": 1,
+        "baseline_frames": 1102,
+        "terminal_scope": "POST_MISSION_SHUTDOWN_RED_DIAGNOSTIC_ONLY",
+        "native_gz_source_coverage": false
+      },
+      "job": "job_c63258c44c73",
+      "state_path": "/home/jinho/.local/state/smartdish-rtf-stage-evidence/qw08-contrast-20261202T145929Z/state.json",
+      "status": "B1_A1_REUSED_JOINED_A2_DISPATCHED",
+      "completed_arms": 2,
+      "reused_runs": [
+        "20261202T135132Z-1177450",
+        "20261202T144034Z-1208411"
+      ],
+      "active": {
+        "mode": "BASELINE",
+        "run_id": "20261202T145934Z-1232082"
+      },
+      "product_acceptance": false,
+      "goal_pass": false
     }
   },
   "branch_management": {
