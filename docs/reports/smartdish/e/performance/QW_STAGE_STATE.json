@@ -16,7 +16,7 @@
     "verdict": "SHUTDOWN_RED"
   },
   "stage": "QW02",
-  "decision": "DISPLAY_EFFECT_DIRECTION_REPLICATED_EXPLORATORY_PRODUCT_CANDIDATE",
+  "decision": "CI_GREEN_LOCAL_ECM_TRUNCATED_SHUTDOWN_RED_RTF_NOT_MET",
   "policy": {
     "repeat_drift_max_pp": 3,
     "minimum_effect_pp": 3,
@@ -79,39 +79,81 @@
     }
   ],
   "next": {
-    "task": "QW02_JOIN_CI_AND_LOCAL_ACTUAL_OFF",
+    "task": "QW02_SHUTDOWN_SERVER_CONTROL_DISCRIMINATOR",
+    "status": "READY",
     "source": "9962ca105c3ddb2310d91b2ffc688b0aee8e9869",
-    "job": "job_68fb5f84d596",
     "run": "20261202T055219Z-34639",
-    "status": "DISPATCHED",
-    "local_l0": "9/9_PASS_SYNTAX_PASS",
-    "ci": {
-      "source": "ec5a9f01f147697b1865c13ef419bb0da7461f13",
-      "branch": "feat/smartdish-rtf-qw02-qualification",
-      "run": 46820469263,
-      "source_difference": "WORKFLOW_ONLY",
-      "protocol": "PASS",
-      "actual_off": "IN_PROGRESS",
-      "scope": "DEFAULT_30FPS_CI_REGRESSION_NOT_OWNER_10FPS"
-    },
+    "scope": "ISOLATED_NO_GOAL_NO_MOTION_BRIDGE",
+    "product_acceptance": false,
     "full_product_rtf_delta": null
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
     "existing_route": "RTF07_FIXED_SOURCE_TERMINAL",
-    "qw_automatic_route": "EXISTING_PRODUCT_CI_TERMINAL_ROUTE_REGISTERED_QW02_NO_AUTONOMOUS_REMOTE_BRIDGE",
+    "qw_automatic_route": "CI_TERMINAL_GREEN_JOINED_LOCAL_RED_NO_AUTONOMOUS_REMOTE_BRIDGE",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
-    "next_ci": "QW02_JOIN_SENTINELX_ACTUAL_OFF_RECEIPT_OR_ANALYZE_CI_RED"
+    "next_ci": "HOLD_NO_NEW_PRODUCT_CI_UNTIL_CHANGED_BOUNDARY"
   },
   "stages": {
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
-    "QW02": "PRODUCT_CANDIDATE_QUALIFYING",
+    "QW02": "LOCAL_RED_DIAGNOSED",
     "QW03": "PENDING",
     "QW04": "PENDING",
     "QW05": "PENDING",
     "QW06": "PENDING",
     "QW07": "PENDING"
   },
-  "shutdown": "PRIOR_DIAGNOSTIC_RED_CURRENT_MISSION_PENDING",
-  "motion_authorization": "DELEGATED_DEV_OFF_ONLY_FINAL_OWNER_HOLD"
+  "shutdown": "RED_GAZEBO_SEGFAULT_AND_TRUNCATED_LAST_TICK",
+  "motion_authorization": "DELEGATED_DEV_OFF_ONLY_FINAL_OWNER_HOLD",
+  "join": {
+    "source_sha": "9962ca105c3ddb2310d91b2ffc688b0aee8e9869",
+    "run_id": "20261202T055219Z-34639",
+    "job": "job_68fb5f84d596",
+    "archive_sha256": "e88d0c8e1a13e8e25bd304ba060cd90522cbb01ace59d74db11db0952415b596",
+    "archive_bytes": 158571501,
+    "extracted_index_verified": 138,
+    "nav_success": 3,
+    "stop_verified": 3,
+    "transfer_ack": 2,
+    "ui_completed": true,
+    "recorder_received": 492101,
+    "recorder_written": 492101,
+    "recorder_dropped": 0,
+    "first_error": "ECM_TICK_TRUNCATED_OR_OVERFLOW",
+    "ecm_complete_rows": 212263,
+    "ecm_last_iteration": 212264,
+    "ecm_last_fields": 8,
+    "ecm_expected_fields": 38,
+    "ecm_iteration_gaps": 0,
+    "ecm_last_newline": false,
+    "shutdown": "RED_GAZEBO_SEGFAULT",
+    "owner_acceptance": "HOLD",
+    "native_rtf": {
+      "ALL_ACTIVE": 0.3688718697383578,
+      "TO_TABLE": 0.44960769739507805,
+      "TO_RETURN": 0.27273560769809335,
+      "TO_HOME": 0.4835726826710641
+    },
+    "metric_scope": "DIAGNOSTIC_FROM_RED_ARCHIVE",
+    "ci": {
+      "run": 46820469263,
+      "attempt": 1,
+      "source_sha": "ec5a9f01f147697b1865c13ef419bb0da7461f13",
+      "jobs": {
+        "protocol": 143252621384,
+        "actual_off": 143252935447,
+        "independent_qa": 143257377268,
+        "terminal": 143258061377
+      },
+      "conclusion": "success",
+      "artifact_ids": [
+        15574792777,
+        15576130732,
+        15575393078,
+        15575907085
+      ],
+      "artifact_integrity": "API_DIGEST_METADATA_ONLY",
+      "terminal": "QW02_JOIN_SENTINELX_ACTUAL_OFF_RECEIPT"
+    }
+  }
 }
