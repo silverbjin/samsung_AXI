@@ -1,0 +1,78 @@
+name: QW02 event-driven product UI qualification
+on:
+  push:
+    branches: [feat/smartdish-qw02-event-ui-qualification]
+    paths:
+      - '.github/workflows/smartdish-qw02-event-ui.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          mkdir -p proof
+          python3 tests/test_smartdish_e_qw02_ui_event_bridge.py -v 2>&1 | tee proof/event.log
+          python3 tests/test_smartdish_e_product_owner_off.py -v 2>&1 | tee proof/owner.log
+          python3 tests/test_smartdish_e_qw02_ui_journal.py -v 2>&1 | tee proof/journal.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qw02-event-ui-contract-${{ github.run_id }}
+          path: proof/
+  real-dds-tk:
+    needs: contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install CI-only Tk display test dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3-tk xvfb xauth
+      - name: Actual Tk file-event and ROS DDS transport
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          export ROS_DOMAIN_ID=187 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+          mkdir -p proof
+          xvfb-run -a python3 tests/smartdish_qw02_actual_dds_tk.py 2>&1 | tee proof/actual.log
+          grep -q ACTUAL_DDS_TK_EVENT_PASS proof/actual.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qw02-event-ui-dds-tk-${{ github.run_id }}
+          path: proof/
+  terminal:
+    if: ${{ always() }}
+    needs: [contract,real-dds-tk]
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          CONTRACT: ${{ needs.contract.result }}
+          DDS_TK: ${{ needs.real-dds-tk.result }}
+        run: |
+          mkdir -p terminal
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          j={k:os.environ[k] for k in ("CONTRACT","DDS_TK")}
+          green=all(x=="success" for x in j.values())
+          Path("terminal/result.json").write_text(json.dumps(dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],jobs=j,component_pass=green,next_task="JOIN_THEN_ACTUAL_OWNER_EVENT_UI_RTF" if green else "ANALYZE_FIRST_RED",goal_pass=False,product_acceptance=False),indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw02-event-ui-terminal-${{ github.run_id }}
+          path: terminal/
