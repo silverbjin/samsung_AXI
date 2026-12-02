@@ -838,7 +838,7 @@
     "main_pin": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
     "previous_qw_pin": "d55028aae32e0cd8ea2a3899fa75947a24dff425",
     "main_sync_candidate": "integration/smartdish-qw-main-sync",
-    "main_sync_status": "CANDIDATE_REGRESSION_PASS_PROMOTING_TO_ACTIVE_QW",
+    "main_sync_status": "PROMOTED_ACTIVE_QW_MAIN_ANCESTOR_CONFIRMED",
     "qualification_workflow": ".github/workflows/smartdish-qw-qualification.yml",
     "inventory": "docs/reports/smartdish/e/performance/QW_BRANCH_ARCHIVE_INVENTORY.json",
     "retirement": "AUDIT_ONLY_NO_DELETE_WITHOUT_DURABLE_TAG_AND_EVIDENCE",
@@ -897,13 +897,22 @@
       "qualification_retained": 7,
       "artifacts_checked": 20
     },
-    "next": "JOIN_ACTIVE_QW_COMMON_QUALIFICATION",
+    "next": "JOIN_ACTIVE_QW_COMMON_CI_THEN_RETAIN_ARCHIVE_PENDING_TAG_AND_DURABLE_CUSTODY",
     "promotion": {
       "active_parent": "6377f0815795b2492c70147f1e14e5b2f31c3802",
       "candidate_parent": "152ba42dc50806694007bfffac5f1901538d5a1e",
       "main_parent": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
       "scope": "INFRA_AND_CI_ONLY_NO_PRODUCT_RUNTIME_CHANGE",
-      "main_unchanged": true
+      "main_unchanged": true,
+      "source_sha": "38da1c1d75a0632e1417d790c18c2582c191f8ae",
+      "main_behind": 0
+    },
+    "active_common_ci": {
+      "run": 46876818044,
+      "source_sha": "38da1c1d75a0632e1417d790c18c2582c191f8ae",
+      "contract": "SUCCESS",
+      "dds_tk": "IN_PROGRESS",
+      "scope": "ACTIVE_BRANCH_COMMON_REGRESSION_NOT_PRODUCT_ACCEPTANCE"
     }
   },
   "completion_matrix": {
