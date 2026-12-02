@@ -80,7 +80,7 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "P3_NO_GOAL_DISPATCH_CLAIMED",
+    "status": "P3_OWNER_NO_GOAL_RUNNING",
     "claim": {
       "id": "P3_NO_GOAL_9a1be2d_300001",
       "parent_head": "9a1be2da35e263856728f5965dc40436a360cd73",
@@ -89,7 +89,10 @@
     },
     "source_sha": "9a1be2da35e263856728f5965dc40436a360cd73",
     "ci_run": 46997346232,
-    "product_acceptance": false
+    "product_acceptance": false,
+    "job": "job_132f0bbfbbf8",
+    "run_id": "20261202T234646Z-300001",
+    "next_action": "Track exact job; on terminal independently review raw archive and receipt. Do not relaunch or enable ROUTE until evidence joined."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1750,7 +1753,7 @@
         }
       },
       "runtime": {
-        "status": "COMPONENT_CI_JOINED_READY_ACTUAL_NO_GOAL",
+        "status": "OWNER_NO_GOAL_RUNNING",
         "scope": "ACTUAL_NO_GOAL_FIRST; ROUTE_MOTION_HARD_BLOCKED",
         "parent_head": "73bdda38a77018ef32a8aacab0701ff820bc0a00",
         "tests_expected": 10,
@@ -1793,11 +1796,15 @@
         "owner_run": {
           "run_id": "20261202T234646Z-300001",
           "scope": "GUI_NO_GOAL_ONLY",
-          "status": "CLAIMED_BEFORE_DISPATCH",
+          "status": "DISPATCH_RECEIPT_RUNNING",
           "source_sha": "9a1be2da35e263856728f5965dc40436a360cd73",
           "raw_archive": "~/.local/state/smartdish-e-product/9a1be2da35e263856728f5965dc40436a360cd73/runs/20261202T234646Z-300001/a04-live.tar.gz",
           "terminal_state": "~/.local/state/smartdish-rtf-stage-evidence/qw07-native-20261202T234646Z-300001/terminal_receipt.json",
-          "motion_authorized": false
+          "motion_authorized": false,
+          "job": "job_132f0bbfbbf8",
+          "host": "DESKTOP-EDHHFAG",
+          "owner_lock": "delegated-d.lock",
+          "product_acceptance": false
         }
       }
     }
