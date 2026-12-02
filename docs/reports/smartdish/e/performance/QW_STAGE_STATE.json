@@ -80,9 +80,12 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "READY_FIXTURE_IMPLEMENTATION",
-    "prior_job": "job_2ae0a5e35998",
-    "source_sha": "86c190efcb9e079974c3ea4f4fa8ef51566f1bc5",
+    "status": "CLAIMED_ROUTE_GATE_PREFLIGHT_PENDING",
+    "claim": {
+      "id": "P3_AFTER_P2_2de95f3",
+      "parent_head": "2de95f38a3d437af74c572476993f3d2899797c8",
+      "scope": "OFFLINE_ROUTE_MATCH_GATE_NO_MOTION"
+    },
     "product_acceptance": false
   },
   "orchestrator": {
@@ -1502,7 +1505,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P2_JOINED_HOLD_ATTRIBUTION_P3_READY_DESIGN",
+    "status": "P3_ROUTE_GATE_IMPLEMENTED_PREFLIGHT_PENDING",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
