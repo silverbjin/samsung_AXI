@@ -15,7 +15,7 @@
     },
     "verdict": "SHUTDOWN_RED"
   },
-  "stage": "QW05",
+  "stage": "QW06",
   "decision": "CI_GREEN_LOCAL_ECM_TRUNCATED_SHUTDOWN_RED_RTF_NOT_MET",
   "policy": {
     "repeat_drift_max_pp": 3,
@@ -79,7 +79,7 @@
     }
   ],
   "next": {
-    "task": "QW06_IMPLEMENT_BOUNDED_PROFILE_REVIEW",
+    "task": "QW03_06_REGISTER_SEQUENTIAL_QUALIFICATION",
     "status": "READY",
     "goal_pass": false,
     "product_acceptance": false
@@ -98,7 +98,7 @@
     "QW03": "CANDIDATE_IMPLEMENTED_VALIDATION_PENDING",
     "QW04": "CANDIDATE_IMPLEMENTED_VALIDATION_PENDING",
     "QW05": "CANDIDATE_IMPLEMENTED_VALIDATION_PENDING",
-    "QW06": "PENDING",
+    "QW06": "CANDIDATE_IMPLEMENTED_VALIDATION_PENDING",
     "QW07": "PENDING"
   },
   "shutdown": "RED_GAZEBO_SEGFAULT_AND_TRUNCATED_LAST_TICK",
@@ -337,5 +337,19 @@
     "product_acceptance": false,
     "goal_pass": false,
     "blocker": "Remote execution request blocked by tool safety check; no dispatch receipt; no rerouting or permission expansion."
+  },
+  "qw06_baseline": {
+    "source": "9962ca105c3ddb2310d91b2ffc688b0aee8e9869",
+    "run": "20261202T055219Z-34639",
+    "scope": "RED_ARCHIVE_DIAGNOSTIC",
+    "loaded_path_m": 6.972938649516079,
+    "loaded_rows": 1340,
+    "loaded_sim_s": 66.95,
+    "loaded_linear_median": 0.12859187275169326,
+    "loaded_linear_max": 0.16288022697041882,
+    "near_cap_rows": 0,
+    "mp_pi_batch_size": 2000,
+    "candidate_batch_size": 1500,
+    "speed_accel_caps_unchanged": true
   }
 }
