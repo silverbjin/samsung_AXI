@@ -16,7 +16,7 @@
     "verdict": "SHUTDOWN_RED"
   },
   "stage": "QW02_REMEDIATION",
-  "decision": "CI_GREEN_LOCAL_ECM_TRUNCATED_SHUTDOWN_RED_RTF_NOT_MET",
+  "decision": "OWNER_FREEZE_ECM_EXPANSION_CONTINUE_UI_JOIN_CAMERA_PRODUCT",
   "policy": {
     "repeat_drift_max_pp": 3,
     "minimum_effect_pp": 3,
@@ -80,7 +80,7 @@
   ],
   "next": {
     "task": "QW02_JOIN_EVENT_UI_ACTUAL_OWNER_RTF",
-    "status": "RUNNING_ACTUAL_CONFIRMED",
+    "status": "TERMINAL_JOIN_PENDING",
     "source": "f5b5c415d73469df7f39ab71d2535c2f476f836e",
     "job": "job_d656823125ba",
     "scope": "REAL_GUI_OFF_EVENT_UI_FRONT_REMOVED_TRAY_640",
@@ -335,13 +335,14 @@
   },
   "qw02_deferred": {
     "task": "QW02_JOIN_GUI_SCOPED_RETENTION",
-    "status": "HOLD_REMOTE_DISPATCH_BLOCKED",
+    "status": "FROZEN_OWNER_DIRECTIVE",
     "source": "6ebd03df0e1292225c1332e5bce3e6cf43308cd0",
     "job": null,
     "scope": "NO_GOAL_GUI_NAV2_PASSIVE_RVIZ_10FPS",
     "product_acceptance": false,
     "goal_pass": false,
-    "blocker": "Remote execution request blocked by tool safety check; no dispatch receipt; no rerouting or permission expansion."
+    "blocker": "Remote execution request blocked by tool safety check; no dispatch receipt; no rerouting or permission expansion.",
+    "reason": "ECM shutdown root-cause expansion frozen; final acceptance remains HOLD"
   },
   "qw06_baseline": {
     "source": "9962ca105c3ddb2310d91b2ffc688b0aee8e9869",
@@ -567,7 +568,7 @@
       "R09": "PENDING",
       "R10": "PENDING"
     },
-    "camera_policy": "FRONT_REMOVED_TRAY_TABLE_ONLY",
+    "camera_policy": "RETAIN_PRODUCT_SENSORS_320X280_CANDIDATE",
     "product_activation": false,
     "prior_qw07_result": {
       "job": "job_9cb03355c54f",
@@ -747,7 +748,7 @@
       "policy": "TK_FILE_EVENT_ROS_BLOCKING_EXECUTOR_V2",
       "status": "CI_ARTIFACTS_INDEPENDENTLY_VERIFIED_PASS",
       "prior_ab_job": "job_05cb127a777d",
-      "live_test": "ACTUAL_EXECUTION_IN_PROGRESS",
+      "live_test": "TERMINAL_ARCHIVE_HASH_VERIFIED_INDEPENDENT_JOIN_PENDING",
       "source": "f5b5c415d73469df7f39ab71d2535c2f476f836e",
       "ci_source": "b8639ce56ee85fa0c57689ed5128ea6c49e2a7d1",
       "ci_run": 46846143131,
@@ -798,7 +799,26 @@
         "first_error": null,
         "scope": "LIVE_PARTIAL_NOT_TERMINAL"
       },
-      "join_reviewer": "scripts/smartdish_qw02_event_ui_rtf_join.py"
+      "join_reviewer": "scripts/smartdish_qw02_event_ui_rtf_join.py",
+      "terminal_observation": {
+        "archive_sha256": "edf18bd32634609f304c83d33827a65da61f4d89beb37e24f27cf77960ca6762",
+        "archive_hash_verified": true,
+        "ecm_last_complete": 223163,
+        "ecm_truncated_iteration": 223164,
+        "ecm_tail_fields": 2,
+        "shutdown_red": true,
+        "ui_completed": true,
+        "status_posted": 2035,
+        "status_delivered": 2035,
+        "status_pending": 0,
+        "rtf": {
+          "ALL_ACTIVE": 0.46512753541311963,
+          "TO_TABLE": 0.5999087223526568,
+          "TO_RETURN": 0.33859646887733097,
+          "TO_HOME": 0.5967830482125693
+        },
+        "scope": "DIAGNOSTIC_NOT_ACCEPTANCE"
+      }
     }
   }
 }
