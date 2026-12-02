@@ -111,6 +111,8 @@ def post_session(root,repo,source,run,*,ci=False):
     a=Path(root)/"session/architecture_shadow";raw=a/"raw";rows=js(a/"manifest.json")
     result=finalize(raw,rows,source,run,child_exit=0,forced=False,scope=CI_SCOPE if ci else SCOPE)
     parts=split_spool(raw,result["native_spool_sha256"])
+    from smartdish_e_rtf05_runtime import finish
+    finish(root,source,run,ci=ci)
     return dict(scope=CI_SCOPE if ci else SCOPE,source_sha=source,run_id=run,parts=len(parts["pieces"]),spool_sha256=parts["spool_sha256"],motion_authorization="NONE")
 def preserve_ci_red(root,repo,source,run):
     """Lossless custody ONLY for a sealed failed CI capture; no finalization."""

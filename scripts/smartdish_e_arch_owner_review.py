@@ -29,6 +29,11 @@ def run(a):
             nr=native_audit(root,a.repo,a.source_sha,a.run_id,a.mode)
             if nr is not None:save(a.out/"rtf04_native_archive_review.json",nr)
             result["stages"][stage]="PASS" if nr is not None else "NOT_REQUESTED"
+            stage="RTF05_TF_EVIDENCE"
+            from smartdish_e_rtf05_runtime import audit as tf_audit
+            tr=tf_audit(root,a.source_sha,a.run_id,mode=a.mode)
+            if tr is not None:save(a.out/"rtf05_tf_evidence_review.json",tr|identity)
+            result["stages"][stage]="PASS" if tr is not None else "NOT_REQUESTED"
             stage="SHADOW";s=audit(root,a.source_sha,a.run_id,b,owner_mode=a.mode)|identity;save(a.out/"arch_safety_live_review.json",s)
             if s["result"]!="NOMINAL_SHADOW_COMPARISON_PASS":raise ValueError("OWNER_SHADOW_HOLD")
             result["stages"][stage]="PASS"

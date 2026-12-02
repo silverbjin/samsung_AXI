@@ -84,6 +84,10 @@ class SessionShadow:
                 self.children[name]=(p,log)
             from smartdish_e_rtf04_owner_native import requested as recorder_requested,ci_requested,admit as admit_recorder,admit_ci,CI_SCOPE,SCOPE
             owner_rec=recorder_requested(os.environ);ci_rec=ci_requested(os.environ)
+            from smartdish_e_rtf05_runtime import requested as tf_requested
+            offline_tf=tf_requested(os.environ)
+            if offline_tf and (not (owner_rec or ci_rec) or self.ai_enabled or not self.safety or not self.nominal_transition or self.preaccept or self.negative_case is not None):
+                raise ValueError("RTF05_SESSION_SCOPE")
             if owner_rec or ci_rec:
                 if owner_rec==ci_rec or (self.owner_observation is not None)!=owner_rec or self.ai_enabled or not self.safety or not self.nominal_transition or self.preaccept or self.negative_case is not None:
                     raise ValueError("RTF04_NATIVE_SESSION_SCOPE")
@@ -111,6 +115,7 @@ class SessionShadow:
                     contact_sources_path=str(cp),contact_sources_sha256=hashlib.sha256(cp.read_bytes()).hexdigest())
                 if self.owner_observation is not None:config_data["owner_observation"]=self.owner_observation
                 if native is not None:config_data["contact_projection"]=native
+                if offline_tf:config_data["tf_evidence_mode"]="OFFLINE_AFTER_CLEAN_SUPERVISOR"
                 cfg.write_text(json.dumps(config_data,indent=2)+"\n")
                 self.socket,child=pair()
                 try:

@@ -301,7 +301,7 @@
       }
     },
     "RTF05": {
-      "status": "OFFLINE_RECONSTRUCTION_CANDIDATE_PENDING_INDEPENDENT_VERIFY",
+      "status": "RUNTIME_CANDIDATE_PENDING_ACTUAL_OFF",
       "historical": {
         "result": "RTF05_OFFLINE_TF_RECONSTRUCTION_PASS",
         "source_sha": "447e5995046f7d9c8de25cee938aadd58861f7aa",
@@ -321,7 +321,24 @@
         }
       },
       "scope": "OFFLINE_ONLY",
-      "motion_authorization": "NONE"
+      "motion_authorization": "NONE",
+      "independent_replay": {
+        "id": 15558832275,
+        "digest": "sha256:ac35414e82213df6356ba79cece0e57c359ee86fbb9bc2d2631cb61d6dd073b1",
+        "name": "rtf05-verified-6c90c9dac0672ae5b5485dfe203ae073e85d9874"
+      },
+      "runtime_registration": {
+        "base": "0c7969c2210c2f58830e7418d50e4b0df8f0df5f",
+        "prior_run": 46785287847,
+        "prior_artifact": 15558832275,
+        "controller_run": 46786844814,
+        "controller_sha": "d860b62ad6df213163722eb5a54fa0d736786368",
+        "goal_pass": false,
+        "owner_acceptance": "HOLD",
+        "motion_authorization": "NONE",
+        "scope": "RTF05_RUNTIME_OFF_ONLY",
+        "paid_ai": false
+      }
     }
   }
 }

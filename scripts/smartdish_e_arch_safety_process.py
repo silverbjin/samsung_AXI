@@ -58,7 +58,14 @@ def main():
         nonlocal stop
         stop=True
     signal.signal(signal.SIGINT,on_signal);signal.signal(signal.SIGTERM,on_signal)
-    writer=SafetyWriter(a.tf_out,a.safety_out)
+    from smartdish_e_rtf05_runtime import requested as tf_requested,MODE,require_scope
+    offline_tf=tf_requested(os.environ)
+    if offline_tf:
+        require_scope(os.environ,source,run,owner=owner,container=Path("/.dockerenv").is_file(),session=True)
+        if a.preaccept_shadow or not a.nominal_transition_shadow or not startup or c.get("tf_evidence_mode")!=MODE:
+            raise ValueError("RTF05_CHILD_SCOPE")
+    elif "tf_evidence_mode" in c:raise ValueError("RTF05_CONFIG_DRIFT")
+    writer=SafetyWriter(a.tf_out,a.safety_out,offline_tf=offline_tf)
     if receipt is not None:(a.safety_out/"owner_admission.json").write_text(json.dumps(receipt,indent=2)+"\n")
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     node=rclpy.create_node("smartdish_e_arch_safety_shadow")
