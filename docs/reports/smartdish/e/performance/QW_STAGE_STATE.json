@@ -80,7 +80,9 @@
   ],
   "next": {
     "task": "QW02_GUI_SERVER_CONTROL_ONLY",
-    "status": "READY",
+    "status": "DISPATCHED",
+    "source": "2dfdeaa19f8b984874f3d248f3b43fd9c19fd2ca",
+    "job": "job_3f14b76ea996",
     "scope": "SAME_NO_GOAL_GUI_STACK_CANDIDATE_ONLY",
     "product_acceptance": false,
     "goal_pass": false
