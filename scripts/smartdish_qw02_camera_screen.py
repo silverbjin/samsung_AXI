@@ -25,10 +25,11 @@ def quiet_frame(d,env,name,seconds=4):
     # positive fresh-frame observation on this very topic is mandatory in trigger mode.
     with (d/(name+".json")).open("w") as f:
         p=subprocess.Popen(["gz","topic","-e","-t",TRAY,"-n","1","--json-output"],env=env,stdout=f,stderr=subprocess.DEVNULL,start_new_session=True)
+        elapsed=False
         try:p.wait(timeout=seconds)
-        except subprocess.TimeoutExpired:pass
+        except subprocess.TimeoutExpired:elapsed=True
         finally:finish(p)
-    return (d/(name+".json")).stat().st_size==0
+    return elapsed and (d/(name+".json")).stat().st_size==0
 def trigger_test(d,env):
     assert quiet_frame(d,env,"quiet_before"),"UNTRIGGERED_FRAME_BEFORE"
     f=d/"trigger_frame.json"
