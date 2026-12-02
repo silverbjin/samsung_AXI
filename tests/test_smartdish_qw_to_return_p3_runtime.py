@@ -50,4 +50,27 @@ class Runtime(unittest.TestCase):
         s=p.RouteSequence("A2_EMPTY");self.leg(s,0)
         with self.assertRaisesRegex(RuntimeError,"TRANSFER_ACK"):s.transfer("LOAD",dict(status="ACK",entity_ids=[1,2,3],tray_count=3))
 
+    def test_supervisor_lock_fd_policy(self):
+        import smartdish_e_product_supervisor as sup
+        from unittest.mock import patch
+        self.assertEqual(sup.child_pass_fds(False,{}),())
+        self.assertEqual(sup.child_pass_fds(True,{}),())
+        env={"SMARTDISH_QW_P3_PHASE":"NO_GOAL"}
+        with self.assertRaisesRegex(RuntimeError,"P3_SUPERVISOR_OWNER_REQUIRED"):sup.child_pass_fds(False,env)
+        with patch.object(p,"verify_lock") as verify:
+            self.assertEqual(sup.child_pass_fds(True,env),(7,));verify.assert_called_once()
+    @unittest.skipUnless(sys.platform.startswith("linux"),"POSIX flock")
+    def test_inherited_lock_and_conflict(self):
+        import fcntl,os,subprocess,tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"lock";path.touch()
+            with path.open("rb") as f:
+                fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                script="import sys;from pathlib import Path;sys.path.insert(0,sys.argv[1]);from smartdish_qw_to_return_p3_runtime import verify_lock;verify_lock(Path(sys.argv[2]),int(sys.argv[3]))"
+                args=[sys.executable,"-c",script,str(Path(p.__file__).parent),str(path),str(f.fileno())]
+                proc=subprocess.run(args,pass_fds=(f.fileno(),),capture_output=True,text=True)
+                self.assertEqual(proc.returncode,0,proc.stderr)
+                with path.open("rb") as second:
+                    with self.assertRaises(BlockingIOError):p.verify_lock(path,second.fileno())
+
 if __name__=="__main__":unittest.main()
