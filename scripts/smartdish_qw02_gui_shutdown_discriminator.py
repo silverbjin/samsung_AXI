@@ -52,8 +52,12 @@ def main():
                     (d/(name+"_"+str(cmd)+".txt")).write_text(v)
                     return rc==0 and "success=True" in v
                 if not lifecycle("lifecycle_manager_navigation",0):raise RuntimeError("NAV_START")
-                rc,v=call(["ros2","lifecycle","get","--no-daemon","/controller_server"],env,5)
-                if "active [3]" not in v:raise RuntimeError("NAV_INACTIVE")
+                # The actual manager ACK and activation log were green; the CLI
+                # discovery query produced a false negative. Use the exact typed
+                # GetState service, retain raw response, bounded read-only check.
+                rc,v=call(["ros2","service","call","/controller_server/get_state","lifecycle_msgs/srv/GetState","{}"],env,10)
+                (d/"controller_get_state.txt").write_text(v)
+                if rc or not __import__("re").search(r"id=3,\s*label=['\"]active['\"]",v):raise RuntimeError("NAV_GET_STATE_NOT_ACTIVE")
                 time.sleep(5)
                 for name in ("lifecycle_manager_navigation","lifecycle_manager_localization","a04_clearance_lifecycle"):
                     r["lifecycle"][name]=lifecycle(name,4)

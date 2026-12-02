@@ -79,11 +79,9 @@
     }
   ],
   "next": {
-    "task": "QW02_GUI_SERVER_CONTROL_ONLY",
-    "status": "DISPATCHED",
-    "source": "2dfdeaa19f8b984874f3d248f3b43fd9c19fd2ca",
-    "job": "job_3f14b76ea996",
-    "scope": "SAME_NO_GOAL_GUI_STACK_CANDIDATE_ONLY",
+    "task": "QW02_GUI_SERVER_CONTROL_TYPED_GET_STATE",
+    "status": "READY",
+    "scope": "NO_GOAL_GUI_CANDIDATE_ADMISSION_REPAIR_ONLY",
     "product_acceptance": false,
     "goal_pass": false
   },
@@ -204,5 +202,22 @@
     "post_cleanup_no_sim": true,
     "candidate": "NOT_RUN_DUE_TO_RESIDUAL",
     "decision": "ORIGINAL_GAZEBO_CRASH_AND_ECM_TAIL_REPRODUCED_WITHOUT_MISSION"
+  },
+  "gui_server_control_first": {
+    "source": "2dfdeaa19f8b984874f3d248f3b43fd9c19fd2ca",
+    "job": "job_3f14b76ea996",
+    "output": "qw02-gui-server-control-20261202T062111Z",
+    "result_sha256": "5c21acaa6e31434cc2cb82b7720135fc2717a5bebeda89c61ef55165d61e8156",
+    "launch_log_sha256": "691ab1ff17a0918d300ee00cba8d4da21f2a4115fb9cb7aaa26108ea8aa42e10",
+    "first_error": "NAV_INACTIVE",
+    "nav_manager_start_ack": true,
+    "nav_activation_log": true,
+    "server_control_called": false,
+    "fallback_crash": true,
+    "ecm_rows": 34500,
+    "ecm_bad": 0,
+    "ecm_gaps": 0,
+    "remaining": 0,
+    "decision": "HARNESS_ACTIVE_CHECK_FALSE_NEGATIVE_CANDIDATE_NOT_RUN"
   }
 }
