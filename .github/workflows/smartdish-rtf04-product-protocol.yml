@@ -150,10 +150,10 @@ jobs:
         run: |
           python scripts/smartdish_e_arch_mode_pair_gate.py --mode OFF --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --repo . --qa qa --out qa/mode_gate.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
       - name: Independently verify pre-arm raw and typed original receipts
-                run: |
+        run: |
           python scripts/smartdish_e_perf06_startup_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/startup_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
       - name: Independent isolated Scan receipt
-                run: |
+        run: |
           python scripts/smartdish_e_perf_scan_review.py --tar received/a04-live.tar.gz --sidecar received/a04-live.tar.gz.sha256 --out qa/scan_ingress_review.json --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
       - name: Independent native spool custody and exact canonical replay
         run: |
