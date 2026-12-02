@@ -1,0 +1,34 @@
+name: SmartDish RTF07 scoped GUI candidate terminal
+on:
+  workflow_run:
+    workflows: ['SmartDish RTF04 native product protocol']
+    branches: [feat/smartdish-rtf07-owner-gui-stability]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/smartdish-rtf07-stage-terminal.yml','.github/smartdish/rtf80_continue/rtf07_terminal.py','docs/reports/smartdish/e/performance/RTF80_STAGE_PERFORMANCE_LEDGER.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-rtf07-stage-terminal
+  cancel-in-progress: false
+jobs:
+  terminal:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/smartdish/rtf80_continue/rtf07_terminal.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtf07-terminal-decision-${{ github.run_id }}
+          path: rtf07-terminal/
+          if-no-files-found: warn

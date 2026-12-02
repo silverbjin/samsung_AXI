@@ -1,0 +1,36 @@
+name: SmartDish RTF06 scoped stage terminal
+on:
+  workflow_run:
+    workflows: ['SmartDish RTF04 native product protocol']
+    branches: [feat/smartdish-rtf06-tf-ingress-product]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/smartdish-rtf06-stage-terminal.yml','.github/smartdish/rtf80_continue/rtf06_terminal.py','docs/reports/smartdish/e/performance/RTF80_STAGE_PERFORMANCE_LEDGER.json']
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-rtf06-stage-terminal
+  cancel-in-progress: false
+jobs:
+  terminal:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/smartdish/rtf80_continue/rtf06_terminal.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtf06-terminal-decision-${{ github.run_id }}
+          path: rtf06-terminal/
+          if-no-files-found: warn

@@ -1,0 +1,67 @@
+{
+  "base": "0c7969c2210c2f58830e7418d50e4b0df8f0df5f",
+  "prior_run": 46785287847,
+  "prior_artifact": 15558832275,
+  "prior_digest": "sha256:ac35414e82213df6356ba79cece0e57c359ee86fbb9bc2d2631cb61d6dd073b1",
+  "changes": {
+    "scripts/smartdish_e_arch_safety_writer.py": [
+      [
+        "import gzip,hashlib,json,os,threading",
+        "import gzip,hashlib,json,os,threading\nfrom contextlib import nullcontext"
+      ],
+      [
+        "def __init__(self,tf_out,safety_out,capacity=256):",
+        "def __init__(self,tf_out,safety_out,capacity=256,*,offline_tf=False):\n        if type(offline_tf) is not bool:raise ValueError('RTF05_WRITER_MODE')\n        self.offline_tf=offline_tf"
+      ],
+      [
+        "(self.tf/\"history.jsonl\").open(\"x\",buffering=65536) as tf:",
+        "(nullcontext(None) if self.offline_tf else (self.tf/\"history.jsonl\").open(\"x\",buffering=65536)) as tf:"
+      ],
+      [
+        "if row[\"steady_s\"]-last>=.1:",
+        "if tf is not None and row[\"steady_s\"]-last>=.1:"
+      ],
+      [
+        "base.flush();os.fsync(base.fileno());tf.flush();os.fsync(tf.fileno())",
+        "base.flush();os.fsync(base.fileno())\n                if tf is not None:tf.flush();os.fsync(tf.fileno())"
+      ],
+      [
+        "        (self.root/\"writer_receipt.json\").write_text",
+        "        if self.offline_tf:r[\"tf_evidence_mode\"]=\"OFFLINE_AFTER_CLEAN_SUPERVISOR\"\n        (self.root/\"writer_receipt.json\").write_text"
+      ]
+    ],
+    "scripts/smartdish_e_arch_session_shadow.py": [
+      [
+        "            owner_rec=recorder_requested(os.environ);ci_rec=ci_requested(os.environ)",
+        "            owner_rec=recorder_requested(os.environ);ci_rec=ci_requested(os.environ)\n            from smartdish_e_rtf05_runtime import requested as tf_requested\n            offline_tf=tf_requested(os.environ)\n            if offline_tf and (not (owner_rec or ci_rec) or self.ai_enabled or not self.safety or not self.nominal_transition or self.preaccept or self.negative_case is not None):\n                raise ValueError(\"RTF05_SESSION_SCOPE\")"
+      ],
+      [
+        "                if native is not None:config_data[\"contact_projection\"]=native",
+        "                if native is not None:config_data[\"contact_projection\"]=native\n                if offline_tf:config_data[\"tf_evidence_mode\"]=\"OFFLINE_AFTER_CLEAN_SUPERVISOR\""
+      ]
+    ],
+    "scripts/smartdish_e_arch_safety_process.py": [
+      [
+        "    writer=SafetyWriter(a.tf_out,a.safety_out)",
+        "    from smartdish_e_rtf05_runtime import requested as tf_requested,MODE,require_scope\n    offline_tf=tf_requested(os.environ)\n    if offline_tf:\n        require_scope(os.environ,source,run,owner=owner,container=Path(\"/.dockerenv\").is_file(),session=True)\n        if a.preaccept_shadow or not a.nominal_transition_shadow or not startup or c.get(\"tf_evidence_mode\")!=MODE:\n            raise ValueError(\"RTF05_CHILD_SCOPE\")\n    elif \"tf_evidence_mode\" in c:raise ValueError(\"RTF05_CONFIG_DRIFT\")\n    writer=SafetyWriter(a.tf_out,a.safety_out,offline_tf=offline_tf)"
+      ]
+    ],
+    "scripts/smartdish_e_rtf04_owner_native.py": [
+      [
+        "    parts=split_spool(raw,result[\"native_spool_sha256\"])\n    return dict(scope=CI_SCOPE if ci else SCOPE,",
+        "    parts=split_spool(raw,result[\"native_spool_sha256\"])\n    from smartdish_e_rtf05_runtime import finish\n    finish(root,source,run,ci=ci)\n    return dict(scope=CI_SCOPE if ci else SCOPE,"
+      ]
+    ],
+    "scripts/smartdish_e_arch_owner_review.py": [
+      [
+        "            stage=\"SHADOW\";s=audit(root,a.source_sha,a.run_id,b,owner_mode=a.mode)|identity;",
+        "            stage=\"RTF05_TF_EVIDENCE\"\n            from smartdish_e_rtf05_runtime import audit as tf_audit\n            tr=tf_audit(root,a.source_sha,a.run_id,mode=a.mode)\n            if tr is not None:save(a.out/\"rtf05_tf_evidence_review.json\",tr|identity)\n            result[\"stages\"][stage]=\"PASS\" if tr is not None else \"NOT_REQUESTED\"\n            stage=\"SHADOW\";s=audit(root,a.source_sha,a.run_id,b,owner_mode=a.mode)|identity;"
+      ]
+    ]
+  },
+  "add": {
+    "scripts/smartdish_e_rtf05_runtime.py": "\"\"\"RTF05 explicit opt-in; keep live safety rows and reconstruct after shutdown.\"\"\"\nimport hashlib,json,os,tempfile\nfrom pathlib import Path\nfrom smartdish_e_rtf05_offline_tf import reconstruct,need\nfrom smartdish_e_rtf04_owner_native import clean_children,check_ci,exact_ci_root,exact_root,requested as owner_native,ci_requested\nFLAG=\"SMARTDISH_E_RTF05_OFFLINE_TF\"\nMODE=\"OFFLINE_AFTER_CLEAN_SUPERVISOR\"\ndef requested(env):\n    v=env.get(FLAG,\"0\");need(v in (\"0\",\"1\"),\"RTF05_FLAG\");return v==\"1\"\ndef require_scope(env,source,run,*,owner,container,session):\n    need(requested(env),\"RTF05_NOT_REQUESTED\")\n    if owner:\n        need(not container and owner_native(env) and not ci_requested(env) and env.get(\"SMARTDISH_E_MODEL_MODE\")==\"off\" and env.get(\"SMARTDISH_E_OWNER_CONSENT\")==\"YES-E-OFF-TEST-GO\" and env.get(\"SMARTDISH_E_SOURCE_SHA\")==source and env.get(\"SMARTDISH_E_OWNER_PRODUCT_RUN\")==run and env.get(\"SMARTDISH_E_RTF80_MEASURE\")==\"1\",\"RTF05_OWNER_SCOPE\")\n    else:check_ci(env,source,run,container=container,session=session)\ndef js(p):return json.loads(Path(p).read_text())\ndef evidence_mode(root):\n    a=Path(root)/\"session/architecture_shadow\"\n    c=js(a/\"safety_config.json\");r=js(a/\"safety/writer_receipt.json\")\n    need(c.get(\"tf_evidence_mode\")==r.get(\"tf_evidence_mode\"),\"RTF05_MODE_DRIFT\")\n    need(c.get(\"tf_evidence_mode\") in (None,MODE),\"RTF05_MODE\")\n    return a,c.get(\"tf_evidence_mode\")==MODE\ndef finish(root,source,run,*,ci):\n    a,selected=evidence_mode(root)\n    need(selected==requested(os.environ),\"RTF05_FINISH_MODE\")\n    if not selected:return None\n    require_scope(os.environ,source,run,owner=not ci,container=Path(\"/.dockerenv\").is_file(),session=False)\n    if ci:exact_ci_root(root,source,run,session=False)\n    else:exact_root(root,source,run)\n    clean_children(root,source,run)\n    return reconstruct(a/\"safety\",a/\"tf\",source=source,run=run)\ndef sha(p):\n    h=hashlib.sha256()\n    with Path(p).open(\"rb\") as f:\n        for b in iter(lambda:f.read(1024*1024),b\"\"):h.update(b)\n    return h.hexdigest()\ndef audit(root,source,run,*,mode: str):\n    a,selected=evidence_mode(root)\n    tf=a/\"tf\"\n    if not selected:\n        need(not (tf/\"offline_receipt.json\").exists(),\"RTF05_UNDECLARED\")\n        return None\n    need(mode==\"off\",\"RTF05_ARCHIVE_OFF_ONLY\");clean_children(root,source,run)\n    actual=js(tf/\"offline_receipt.json\")\n    with tempfile.TemporaryDirectory() as tmp:\n        independent=reconstruct(a/\"safety\",Path(tmp),source=source,run=run)\n        need(actual==independent and sha(tf/\"history.jsonl\")==independent[\"history_sha256\"] and sha(tf/\"snapshot.json\")==independent[\"snapshot_sha256\"],\"RTF05_ARCHIVE_PARITY\")\n    return dict(independent,result=\"RTF05_ACTUAL_OFF_TF_EVIDENCE_PARITY_PASS\",scope=\"OFFLINE_EVIDENCE_ONLY\",runtime_activation=True,goal_pass=False)\n",
+    "tests/test_smartdish_e_rtf05_runtime.py": "import json,os,sys,tempfile,unittest\nfrom pathlib import Path\nsys.path.insert(0,str(Path(__file__).resolve().parents[1]/\"scripts\"))\nfrom smartdish_e_arch_safety_writer import SafetyWriter\nfrom smartdish_e_rtf05_offline_tf import reconstruct\nfrom smartdish_e_rtf05_runtime import requested,require_scope,FLAG\nclass RuntimeTest(unittest.TestCase):\n    def test_exact_legacy_equivalence(self):\n        with tempfile.TemporaryDirectory() as d:\n            p=Path(d);writers=[SafetyWriter(p/(\"tf\"+str(i)),p/(\"s\"+str(i)),offline_tf=bool(i)) for i in range(2)]\n            rows=[dict(steady_s=t,health_seq=i+1,source_sha=\"a\"*40,run_id=\"123\",motion_authorization=\"NONE\",pose_tf=dict(now_steady_s=t,motion_authorization=\"NONE\",n=i)) for i,t in enumerate((1.,1.04,1.11,1.2,1.22))]\n            for w in writers:\n                for r in rows:self.assertTrue(w.offer(r))\n                self.assertTrue(w.close()[\"complete\"])\n            self.assertFalse((p/\"tf1/history.jsonl\").exists());self.assertFalse((p/\"tf1/snapshot.json\").exists())\n            self.assertEqual((p/\"s0/history.jsonl.gz\").read_bytes(),(p/\"s1/history.jsonl.gz\").read_bytes())\n            r=reconstruct(p/\"s1\",p/\"tf1\",source=\"a\"*40,run=\"123\")\n            self.assertEqual(r[\"tf_rows\"],3)\n            for n in (\"history.jsonl\",\"snapshot.json\"):self.assertEqual((p/\"tf0\"/n).read_bytes(),(p/\"tf1\"/n).read_bytes())\n    def test_scope(self):\n        self.assertFalse(requested({}))\n        with self.assertRaises(ValueError):requested({FLAG:\"yes\"})\n        with self.assertRaises(ValueError):require_scope({FLAG:\"1\"},\"a\"*40,\"123\",owner=False,container=False,session=True)\n        with self.assertRaises(ValueError):require_scope({FLAG:\"1\"},\"a\"*40,\"123\",owner=True,container=False,session=True)\nif __name__==\"__main__\":unittest.main()\n"
+  },
+  "prior_base": "6c90c9dac0672ae5b5485dfe203ae073e85d9874"
+}

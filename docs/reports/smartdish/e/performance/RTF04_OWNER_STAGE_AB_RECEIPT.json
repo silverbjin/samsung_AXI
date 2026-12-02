@@ -1,0 +1,129 @@
+{
+  "scope": "NO_ROBOT_GAZEBO_CONCURRENT_ARCHIVED_DDS_NOT_PRODUCT",
+  "source_sha": "2aa72891a1105c5b78d576c6874ebb7680ccbc5b",
+  "baseline_archive_sha256": "1291dd7987d3d13c070c8f0865e7effd76803f4540b8a8234288776d44fc1f8b",
+  "results": [
+    {
+      "mode": "python",
+      "rtf": {
+        "native_rtf": 1.000000018045418,
+        "steady_rtf": 0.9999826071557198,
+        "native_real_to_steady": 0.999982589110616,
+        "sim_ns": 4932000000,
+        "real_ns": 4931999911,
+        "wall_ns": 4932085783,
+        "samples": 50,
+        "start_ns": 78827465951332,
+        "end_ns": 78832464682624,
+        "covered_start_ns": 78827515174880,
+        "covered_end_ns": 78832447260663
+      },
+      "cpu_s": 3.22,
+      "cpu_per_row_ns": 881226.0536398467,
+      "rows": 3654,
+      "topics": 12,
+      "drop": 0,
+      "wire_exact": true,
+      "world_sha256": "8223078fe7870145aea7372b6be19b501d96f31bd83ee37ceb03f8d0fbf2e450",
+      "workload_sha256": "efee77dcc863b22d59689f1e35d43459e19a23b0a32dd20096972b91f7fcb494",
+      "scope": "NO_ROBOT_GAZEBO_CONCURRENT_ARCHIVED_DDS_NOT_PRODUCT",
+      "motion_authorization": "NONE"
+    },
+    {
+      "mode": "native",
+      "rtf": {
+        "native_rtf": 1.0000015572032361,
+        "steady_rtf": 1.0000680784680338,
+        "native_real_to_steady": 1.0000665211612105,
+        "sim_ns": 4930000000,
+        "real_ns": 4929992323,
+        "wall_ns": 4929664396,
+        "samples": 50,
+        "start_ns": 78839030162743,
+        "end_ns": 78844028843181,
+        "covered_start_ns": 78839056454873,
+        "covered_end_ns": 78843986119269
+      },
+      "cpu_s": 0.75,
+      "cpu_per_row_ns": 205254.5155993432,
+      "rows": 3654,
+      "topics": 12,
+      "drop": 0,
+      "wire_exact": true,
+      "world_sha256": "8223078fe7870145aea7372b6be19b501d96f31bd83ee37ceb03f8d0fbf2e450",
+      "workload_sha256": "efee77dcc863b22d59689f1e35d43459e19a23b0a32dd20096972b91f7fcb494",
+      "scope": "NO_ROBOT_GAZEBO_CONCURRENT_ARCHIVED_DDS_NOT_PRODUCT",
+      "motion_authorization": "NONE"
+    },
+    {
+      "mode": "native",
+      "rtf": {
+        "native_rtf": 1.0000004673164993,
+        "steady_rtf": 0.9999545089716797,
+        "native_real_to_steady": 0.9999540416766574,
+        "sim_ns": 4926000000,
+        "real_ns": 4925997698,
+        "wall_ns": 4926224099,
+        "samples": 50,
+        "start_ns": 78850459571770,
+        "end_ns": 78855458601633,
+        "covered_start_ns": 78850464727205,
+        "covered_end_ns": 78855390951304
+      },
+      "cpu_s": 0.82,
+      "cpu_per_row_ns": 224411.60372194854,
+      "rows": 3654,
+      "topics": 12,
+      "drop": 0,
+      "wire_exact": true,
+      "world_sha256": "8223078fe7870145aea7372b6be19b501d96f31bd83ee37ceb03f8d0fbf2e450",
+      "workload_sha256": "efee77dcc863b22d59689f1e35d43459e19a23b0a32dd20096972b91f7fcb494",
+      "scope": "NO_ROBOT_GAZEBO_CONCURRENT_ARCHIVED_DDS_NOT_PRODUCT",
+      "motion_authorization": "NONE"
+    },
+    {
+      "mode": "python",
+      "rtf": {
+        "native_rtf": 0.9999999322652652,
+        "steady_rtf": 1.0000252888163486,
+        "native_real_to_steady": 1.0000253565528008,
+        "sim_ns": 4931000000,
+        "real_ns": 4931000334,
+        "wall_ns": 4930875304,
+        "samples": 50,
+        "start_ns": 78861916424219,
+        "end_ns": 78866915160161,
+        "covered_start_ns": 78861944244136,
+        "covered_end_ns": 78866875119440
+      },
+      "cpu_s": 3.21,
+      "cpu_per_row_ns": 878489.3267651888,
+      "rows": 3654,
+      "topics": 12,
+      "drop": 0,
+      "wire_exact": true,
+      "world_sha256": "8223078fe7870145aea7372b6be19b501d96f31bd83ee37ceb03f8d0fbf2e450",
+      "workload_sha256": "efee77dcc863b22d59689f1e35d43459e19a23b0a32dd20096972b91f7fcb494",
+      "scope": "NO_ROBOT_GAZEBO_CONCURRENT_ARCHIVED_DDS_NOT_PRODUCT",
+      "motion_authorization": "NONE"
+    }
+  ],
+  "medians": {
+    "python": {
+      "rtf": 0.9999999751553417,
+      "cpu_per_row_ns": 879857.6902025178
+    },
+    "native": {
+      "rtf": 1.0000010122598677,
+      "cpu_per_row_ns": 214833.05966064587
+    }
+  },
+  "rtf_delta_pp": 0.00010371045260360034,
+  "cpu_reduction_pct": 75.58320373250389,
+  "owner_acceptance": "HOLD",
+  "motion_authorization": "NONE",
+  "goal_pass": false,
+  "job": "job_8cfde3157b61",
+  "host": "DESKTOP-EDHHFAG",
+  "local_summary_sha256": "f65d97323826934e4bc02f0eee43c2cf2b5a2f705ff12131e8517913cbf3903b"
+}

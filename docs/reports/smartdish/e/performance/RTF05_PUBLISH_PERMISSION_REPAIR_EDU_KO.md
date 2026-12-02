@@ -1,0 +1,2 @@
+# RTF05 auto-publisher permission boundary repair
+Actual controller run 46786444653 failed only at push: GitHub App lacks workflows permission. Product HEAD remained unchanged. Reviewed workflow-only registration now at 0c7969c2210c2f58830e7418d50e4b0df8f0df5f, parent 6c90c9dac0672ae5b5485dfe203ae073e85d9874, dispatch only. Candidate recipe no longer writes workflows. Prior evidence remains bound to 6c90c9dac0672ae5b5485dfe203ae073e85d9874. No PAT, no additional bot privileges, no paid AI. Candidate tests and exact automatic dispatch must pass before product validation.
