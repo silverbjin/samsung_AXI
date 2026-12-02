@@ -80,7 +80,9 @@
   ],
   "next": {
     "task": "QW02_JOIN_SCOPED_D3D12CORE_RETENTION",
-    "status": "READY",
+    "status": "DISPATCHED",
+    "source": "4325e93b1df6d6f40da3372281ec924c070f01ce",
+    "job": "job_95789af62918",
     "scope": "ALL_SENSORS_RETAINED_TWO_SEQUENTIAL_HEADLESS_CANDIDATES",
     "goal_pass": false,
     "product_acceptance": false
