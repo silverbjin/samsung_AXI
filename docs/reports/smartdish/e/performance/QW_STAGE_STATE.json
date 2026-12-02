@@ -80,12 +80,16 @@
   ],
   "next": {
     "task": "P2_PHYSICS_VS_OBSERVATION_THREAD_ISOLATION",
-    "status": "READY_COMPONENT_CI_JOIN",
-    "source_sha": "c3eed4455af577d66e7d124181bdf9bd5ecf497a",
+    "status": "SENTINELX_JOB_RUNNING",
+    "source_sha": "254960ecdc68a4dd5184025c78f657247e562bba",
     "prior_job": "job_fbddcd55483c",
     "product_acceptance": false,
     "runtime": "scripts/smartdish_qw_to_return_p2.py",
-    "request_id": "QW_TO_RETURN_P2_ISOLATION_COMPONENT_20261202"
+    "request_id": "QW_TO_RETURN_P2_ISOLATION_COMPONENT_20261202",
+    "job": "job_2ae0a5e35998",
+    "state_path": "~/.local/state/smartdish-rtf-stage-evidence/qw-to-return-p2-254960ecdc68a4dd5184025c78f657247e562bba/state.json",
+    "ci_run": 46992608718,
+    "independent_reviewer": "scripts/smartdish_qw_to_return_p2_review.py"
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -93,7 +97,7 @@
     "qw_automatic_route": "LOCAL_BOUNDED_ROUTE_ACTUAL_PASS_3_ARMS_2_TRANSITIONS; CHATGPT_SCHEDULED_RECONCILIATION_CREATED_NOT_YET_END_TO_END_VERIFIED; INSTANT_SENTINELX_WEBHOOK_UNAVAILABLE",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
     "next_ci": "QW03_06_COMPONENT_CHAIN_COMPLETE",
-    "performance_route": "P1_JOINED_HOLD_DRIFT; P2_IMPL_PIN_COMPONENT_CI_PENDING"
+    "performance_route": "P2_NATIVE_COMMON_CI_GREEN; P2_RUNTIME_DISPATCHED; JOIN_EXISTING_JOB_BEFORE_NEW_SIM"
   },
   "stages": {
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
@@ -411,7 +415,7 @@
       1500
     ],
     "loaded_max_center_m": 0.0053236540025236685,
-    "loaded_max_dish_tilt_rad": 4.202449510510669e-05,
+    "loaded_max_dish_tilt_rad": 0.00004202449510510669,
     "decision": "ACTUAL_ARCHIVE_OFFLINE_CANDIDATE_PASS_NOT_LIVE",
     "goal_pass": false,
     "product_acceptance": false
@@ -1504,7 +1508,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P1_JOINED_HOLD_DRIFT_P2_COMPONENT_CI_PENDING",
+    "status": "P2_GUI_ISOLATION_BAAB_RUNNING",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1618,6 +1622,16 @@
         "shutdown_red": true,
         "product_acceptance": false
       }
+    },
+    "p2": {
+      "source_sha": "254960ecdc68a4dd5184025c78f657247e562bba",
+      "job": "job_2ae0a5e35998",
+      "state_path": "~/.local/state/smartdish-rtf-stage-evidence/qw-to-return-p2-254960ecdc68a4dd5184025c78f657247e562bba/state.json",
+      "ci_run": 46992608718,
+      "scope": "STATIONARY_ONLY_GUI_DIAGNOSTIC",
+      "measurement": "TWO_ONE_FACTOR_BAAB_BLOCKS",
+      "report": "docs/reports/smartdish/e/performance/QW_TO_RETURN_P2_DISPATCH_EDU_KO.md",
+      "product_acceptance": false
     }
   }
 }

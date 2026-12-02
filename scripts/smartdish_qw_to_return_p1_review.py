@@ -20,15 +20,16 @@ def digest(p):
 def up(x,y,z,w):
     return (2*(x*z+w*y),2*(y*z-w*x),1-2*(x*x+y*y))
 
-def review(d,receipt):
-    need(receipt["source_sha"]==PIN and receipt["goal_count"]==0 and receipt["motion_authorization"]=="NONE" and receipt["product_acceptance"] is False,"SCOPE")
+def review(d,receipt,*,source=PIN,pose_transport=True):
+    need(receipt["source_sha"]==source and receipt["goal_count"]==0 and receipt["motion_authorization"]=="NONE" and receipt["product_acceptance"] is False,"SCOPE")
     actual={p.name for p in d.iterdir() if p.is_file()}
     need(actual==set(receipt["files"]),"FILE_SET")
     for name,h in receipt["files"].items():need(digest(d/name)==h,"FILE_HASH_"+name)
     w=ET.parse(d/"world.sdf")
     obs=[x for x in w.getroot().iter("plugin") if x.get("name")=="smartdish::A04Observer"]
-    need(len(obs)==1 and obs[0].findtext("pose_transport_diagnostics")=="true","OBS_POLICY")
+    need(len(obs)==1 and obs[0].findtext("pose_transport_diagnostics")==str(pose_transport).lower(),"OBS_POLICY")
     obs[0].find("output").text="NORMALIZED"
+    obs[0].find("pose_transport_diagnostics").text="true"
     world_digest=hashlib.sha256(ET.tostring(w.getroot())).hexdigest()
     need("[GUI]" in (d/"sim.log").read_text(errors="replace"),"GUI_UNPROVEN")
     m=receipt["rtf"];rows=[json.loads(l) for l in (d/"stats.jsonl").read_text().splitlines()]
