@@ -79,18 +79,16 @@
     }
   ],
   "next": {
-    "task": "QW02_JOIN_ROBOT_ONLY_PINNED_OVERLAY",
-    "status": "DISPATCHED",
-    "source": "60bd281b1453c65c251723f155d3bb067ea09bff",
-    "job": "job_c636fa1dfd91",
-    "scope": "NO_GOAL_NO_BRIDGE_NO_NAV2_DIAGNOSTIC",
-    "product_acceptance": false,
-    "goal_pass": false
+    "task": "QW02_AUTO_SENSOR_FACTOR_ROUTE",
+    "status": "READY",
+    "scope": "NO_GOAL_NO_MOTION_BRIDGE_DIAGNOSTIC_ONLY",
+    "goal_pass": false,
+    "product_acceptance": false
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
     "existing_route": "RTF07_FIXED_SOURCE_TERMINAL",
-    "qw_automatic_route": "CI_TERMINAL_GREEN_JOINED_LOCAL_RED_NO_AUTONOMOUS_REMOTE_BRIDGE",
+    "qw_automatic_route": "BOUNDED_LOCAL_SENSOR_FACTOR_ROUTE_IMPLEMENTED_NOT_YET_VERIFIED",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
     "next_ci": "HOLD_NO_NEW_PRODUCT_CI_UNTIL_CHANGED_BOUNDARY"
   },
@@ -248,5 +246,28 @@
     "first_error": "TURTLEBOT3_PACKAGE_NOT_FOUND_BEFORE_SIMULATION",
     "verified_overlay": "/home/jinho/.local/state/smartdish-e-product/9962ca105c3ddb2310d91b2ffc688b0aee8e9869/install/local_setup.bash",
     "decision": "HARNESS_ENVIRONMENT_ONLY"
+  },
+  "robot_overlay_result": {
+    "job": "job_c636fa1dfd91",
+    "source": "60bd281b1453c65c251723f155d3bb067ea09bff",
+    "run": "qw02-robot-overlay-20261202T063004Z",
+    "results_sha256": "8cc4dc5b3b197b3f8afb7b083678bc6b56c8733298dc84ad61bbbd750f3f9d9c",
+    "arms": {
+      "ON": {
+        "server_rc": -11,
+        "rows": 9364,
+        "bad": 1,
+        "robot_rows": 9169,
+        "pose_rows": 182
+      },
+      "OFF": {
+        "server_rc": -11,
+        "rows": 9832,
+        "bad": 1,
+        "robot_rows": 9534,
+        "pose_rows": 0
+      }
+    },
+    "decision": "ROBOT_ALONE_REPRODUCES_POSE_TRANSPORT_NOT_NECESSARY"
   }
 }
