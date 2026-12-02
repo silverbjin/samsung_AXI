@@ -897,7 +897,7 @@
       "qualification_retained": 7,
       "artifacts_checked": 20
     },
-    "next": "JOIN_ACTIVE_QW_COMMON_CI_THEN_RETAIN_ARCHIVE_PENDING_TAG_AND_DURABLE_CUSTODY",
+    "next": "RETAIN_ARCHIVE_PENDING_TAG_AND_DURABLE_CUSTODY",
     "promotion": {
       "active_parent": "6377f0815795b2492c70147f1e14e5b2f31c3802",
       "candidate_parent": "152ba42dc50806694007bfffac5f1901538d5a1e",
@@ -911,8 +911,43 @@
       "run": 46876818044,
       "source_sha": "38da1c1d75a0632e1417d790c18c2582c191f8ae",
       "contract": "SUCCESS",
-      "dds_tk": "IN_PROGRESS",
-      "scope": "ACTIVE_BRANCH_COMMON_REGRESSION_NOT_PRODUCT_ACCEPTANCE"
+      "dds_tk": "SUCCESS",
+      "scope": "ACTIVE_BRANCH_COMMON_REGRESSION_NOT_PRODUCT_ACCEPTANCE",
+      "terminal": "SUCCESS",
+      "join": "PASS_INDEPENDENT_ZIP_SHA256_CRC_AND_CONTENT",
+      "test_modules": 9,
+      "tests_passed": 44,
+      "dds_tk_evidence": {
+        "received": 4,
+        "rendered": 3,
+        "duplicate_skips": 1,
+        "file_wakeups": 1,
+        "goal_count": 0
+      },
+      "jobs": {
+        "contract": 143445072033,
+        "dds_tk": 143445287377,
+        "terminal": 143445601209
+      },
+      "artifacts": [
+        {
+          "id": 15602095226,
+          "sha256": "6433ac56ca823da869d15d93f60fed5f05d574c0d874be42d0b2d19fbf196cdc",
+          "files": 10
+        },
+        {
+          "id": 15599538846,
+          "sha256": "d076ac79788b8ab58b85858298c93eb19d9cad971c69c32aeeff46665b2d3e8b",
+          "files": 1
+        },
+        {
+          "id": 15598849462,
+          "sha256": "8a901e12610ed3d08e969ccc06cb89e05e3b30665c9ff1580acd98b80cb4c9d3",
+          "files": 1
+        }
+      ],
+      "goal_pass": false,
+      "product_acceptance": false
     }
   },
   "completion_matrix": {
