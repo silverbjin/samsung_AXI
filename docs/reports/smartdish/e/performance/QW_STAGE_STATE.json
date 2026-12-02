@@ -79,8 +79,10 @@
     }
   ],
   "next": {
-    "task": "QW02_ROBOT_ONLY_POSE_TRANSPORT_CONTRAST",
-    "status": "READY",
+    "task": "QW02_JOIN_ROBOT_ONLY_POSE_TRANSPORT_CONTRAST",
+    "status": "DISPATCHED",
+    "source": "26bea2cd7767c5ee73e7e9c2afcaa742de1b3da3",
+    "job": "job_9760a613ee6b",
     "scope": "NO_GOAL_NO_BRIDGE_NO_NAV2_DIAGNOSTIC",
     "product_acceptance": false,
     "goal_pass": false
