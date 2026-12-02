@@ -79,10 +79,11 @@
     }
   ],
   "next": {
-    "task": "QW02_R08_RESUME_MATCHED_ROUTE_WITH_ORIGINAL_TRIGGER_ARM",
-    "status": "REVIEWER_CI_PENDING",
+    "task": "QW02_R08_JOIN_RESUMED_MATCHED_ROUTE",
+    "status": "SENTINELX_JOB_RUNNING",
     "source_sha": "25ec874b54dd4428dcdc1ea6061be38146a01e3b",
-    "first_run": "20261202T135132Z-1177450",
+    "reviewer_sha": "8240fffbc6988a6f9bdd6dab8145a89b85de4308",
+    "job": "job_9430d389145a",
     "product_acceptance": false
   },
   "orchestrator": {
@@ -91,7 +92,7 @@
     "qw_automatic_route": "LOCAL_BOUNDED_ROUTE_ACTUAL_PASS_3_ARMS_2_TRANSITIONS; CHATGPT_SCHEDULED_RECONCILIATION_CREATED_NOT_YET_END_TO_END_VERIFIED; INSTANT_SENTINELX_WEBHOOK_UNAVAILABLE",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
     "next_ci": "QW03_06_COMPONENT_CHAIN_COMPLETE",
-    "performance_route": "QW08_DISCOVERY_FIX_RETRY_ACTUAL_SENTINELX_JOB; JOIN_EXACT_TERMINAL_STATE_BEFORE_NEW_DISPATCH"
+    "performance_route": "QW08_RESUME_B1_JOINED_A1_DISPATCHED; JOIN_EXISTING_JOB_BEFORE_NEW_DISPATCH"
   },
   "stages": {
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
@@ -560,7 +561,7 @@
       "R05": "HEADLESS_CEILING_GUI_PENDING",
       "R06": "TRIGGER_640_FIXTURE_ACTUAL_PASS_320_DEFERRED",
       "R07": "PENDING",
-      "R08": "TRIGGER_ACTUAL_DIAGNOSTIC_JOIN_PASS_BASELINE_PENDING",
+      "R08": "TRIGGER_B1_JOIN_PASS_MATCHED_BASELINE_A1_RUNNING",
       "R09": "PENDING",
       "R10": "PENDING"
     },
@@ -1122,6 +1123,53 @@
           "scope": "INDEPENDENT_DIAGNOSTIC_NOT_FINAL_B_QA"
         }
       }
+    },
+    "r08_resume_comparison": {
+      "reviewer_sha": "8240fffbc6988a6f9bdd6dab8145a89b85de4308",
+      "source_sha": "25ec874b54dd4428dcdc1ea6061be38146a01e3b",
+      "ci": {
+        "run": 46905040117,
+        "jobs": {
+          "contract": 143544783372,
+          "dds_tk": 143544955204,
+          "terminal": 143545379083
+        },
+        "tests": 25,
+        "modules": 4,
+        "join": "PASS_SHA256_CRC_CONTENT",
+        "artifacts": [
+          {
+            "id": 15617802037,
+            "sha256": "fc7810f9905e2eb77d4a2de657ece26b9253dbdc8f41270cb52f9735ee283950"
+          },
+          {
+            "id": 15617496999,
+            "sha256": "ee5c0a85f7d14274bff5ee98eb2cc4b30decb6b27856831debbfb78ce732ac20"
+          },
+          {
+            "id": 15616658861,
+            "sha256": "dc251930ec2961f7080467dbe64fb764ef26e103b0e6727b4c5037eabc256153"
+          }
+        ]
+      },
+      "local_tests": 8,
+      "source_diff": "REVIEWER_ROUTE_TEST_DOC_REQUEST_ONLY",
+      "job": "job_9430d389145a",
+      "state_path": "/home/jinho/.local/state/smartdish-rtf-stage-evidence/qw08-contrast-20261202T144032Z/state.json",
+      "status": "BASELINE_A1_DISPATCHED_AFTER_REUSE_B1_JOIN",
+      "reused_b1": {
+        "run_id": "20261202T135132Z-1177450",
+        "rtf": 0.4589040976586407,
+        "internal_files": 151,
+        "review": "PASS_DIAGNOSTIC"
+      },
+      "active": {
+        "mode": "BASELINE",
+        "run_id": "20261202T144034Z-1208411"
+      },
+      "completed_arms": 1,
+      "product_acceptance": false,
+      "goal_pass": false
     }
   },
   "branch_management": {

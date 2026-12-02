@@ -35,3 +35,7 @@
 - Reviewer `9e452fd4a843c82d76bd8ae3eecee62897f6cb50`: original TAR sidecar + 151 indexed file hashes PASS, raw STOP replay PASS, actual LOAD/UNLOAD + RGB identity + DDS coverage PASS; TO_TABLE 59.2162%, TO_RETURN 33.7972%, TO_HOME 58.4195%, ALL_ACTIVE 45.8904%. No final B QA, ECM RED retained.
 - Found session-specific absolute BT path in actual Nav2 YAML. Verify original YAML SHA and both BT SHA before normalizing only that path to BT content SHA; prevents false mismatch between runs without hiding config changes.
 - Resume route reuses original TRIGGERED B1 via fresh independent review; runtime pin stays 25ec874b54dd4428dcdc1ea6061be38146a01e3b. Reviewer changes allowlist and clean checkout enforced. Remaining A1/A2/B2 proceed only after each original archive JOIN; no repeat of successful B1.
+
+### Cycle 6 comparison resume receipt
+- Reviewer `8240fffbc6988a6f9bdd6dab8145a89b85de4308`, [CI 46905040117](https://github.com/silverbjin/samsung_AXI/actions/runs/46905040117) 25/25 tests, 3/3 jobs, 3/3 ZIP SHA256/CRC/source/run/content. WSL2 reviewer tests 8/8. Actual original B1 re-review 151 files PASS; verified diff limited to reviewer, route, test, report, state, request. Product source pin unchanged.
+- SentinelX job `job_9430d389145a` actual state RUNNING, B1 original reused and JOIN PASS, baseline A1 run `20261202T144034Z-1208411` dispatched. A2 and B2 gated by independent JOIN; no new RTF effect claim. ECM RED and native GZ completeness/final B QA HOLD.
