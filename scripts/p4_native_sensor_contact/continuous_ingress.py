@@ -1,6 +1,7 @@
 """Continuous sensor/contact transport candidate, isolated qualification only.
 The caller drains on the owning safety executor, never on a concurrent state writer.
 """
+import json
 import pathlib
 import socket
 import subprocess
@@ -50,11 +51,18 @@ class ContinuousIngress:
         try:
             self.sock.settimeout(2)
             self.sock.sendall(b"Q")
+            deadline=time.monotonic()+5
             while True:
+                if time.monotonic()>deadline:self.reader.fail('STOP_TIMEOUT')
                 b=self.sock.recv(65536)
                 if not b:break
                 self.reader.feed(b,time.monotonic_ns())
-            self.reader.finish(expected,self.child.wait(timeout=3))
+            rc=self.child.wait(timeout=3)
+            if expected is None:
+                native=json.loads((self.out/'native.json').read_text())
+                if native.get('status')!='COMPLETE' or native.get('received')!=native.get('committed') or native.get('qos_events')!=0:self.reader.fail('NATIVE_TERMINAL')
+                expected=native['committed']
+            self.reader.finish(expected,rc)
         except (OSError,subprocess.TimeoutExpired):
             self.reader.fail("STOP")
         finally:self.abort()

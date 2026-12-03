@@ -15,6 +15,7 @@
 #include <zlib.h>
 #include <iomanip>
 #include <array>
+#include <regex>
 using U=uint64_t;
 U ns(clockid_t id){timespec t{};if(clock_gettime(id,&t))throw std::runtime_error("CLOCK");return U(t.tv_sec)*1000000000+t.tv_nsec;}
 void need(bool b,const char*s){if(!b)throw std::runtime_error(s);}
@@ -22,11 +23,11 @@ void append(std::vector<unsigned char>&v,U n,int bytes){for(int i=0;i<bytes;i++)
 void bounded(int fd,const void *data,size_t len){auto p=static_cast<const unsigned char*>(data);U end=ns(CLOCK_MONOTONIC)+20000000;while(len){auto z=send(fd,p,len,MSG_NOSIGNAL|MSG_DONTWAIT);if(z>0){p+=z;len-=z;continue;}if(z<0&&errno==EINTR)continue;need(z<0&&(errno==EAGAIN||errno==EWOULDBLOCK),"IPC_DISCONNECTED");auto now=ns(CLOCK_MONOTONIC);need(now<end,"IPC_BACKPRESSURE");pollfd f{fd,POLLOUT,0};int ms=std::max(1,int((end-now)/1000000));int rc=poll(&f,1,ms);if(rc<0&&errno==EINTR)continue;need(rc>=0,"IPC_POLL");need(!(f.revents&(POLLERR|POLLHUP|POLLNVAL)),"IPC_DISCONNECTED");}}
 int main(int argc,char**argv){U n=0,committed=0,events=0;std::string receipt=argc>4?argv[4]:"";int fd=-1;
 try{
-need(getuid()!=0&&std::string(std::getenv("ROS_DOMAIN_ID")?:"")=="231"&&std::string(std::getenv("ROS_AUTOMATIC_DISCOVERY_RANGE")?:"")=="LOCALHOST","SCOPE");
+std::string domain=std::getenv("ROS_DOMAIN_ID")?:""; bool owner=std::string(std::getenv("SMARTDISH_P4_NATIVE_MODE")?:"")=="B_NATIVE" && std::string(std::getenv("SMARTDISH_QW_P3_PHASE")?:"")=="NO_GOAL" && std::string(std::getenv("SMARTDISH_E_MODEL_MODE")?:"")=="off" && std::regex_match(domain,std::regex("[0-9]+")) && std::stoi(domain)>=80 && std::stoi(domain)<=179; need(getuid()!=0&&(domain=="231"||owner)&&std::string(std::getenv("ROS_AUTOMATIC_DISCOVERY_RANGE")?:"")=="LOCALHOST","SCOPE");
 need(argc>=8 && argc<=78 && argc%2==0,"ARGS");fd=std::stoi(argv[1]);U expected=std::stoull(argv[2]),session=std::stoull(argv[5]);need(expected<=30000&&session!=0,"COUNT");
 rclcpp::init(0,nullptr);auto node=std::make_shared<rclcpp::Node>("p4_contract_ingress");rclcpp::executors::SingleThreadedExecutor ex;ex.add_node(node);
 std::vector<rclcpp::GenericSubscription::SharedPtr> subs;std::vector<U> per((argc-6)/2);std::vector<unsigned char> frame;frame.reserve(2000060);U last=0;
-for(int i=6;i<argc;i+=2){std::string t=argv[i],typ=argv[i+1];need(t.rfind("/p4_contract/",0)==0 && t.find("/tf")==std::string::npos && t.find("/gz_pose/")==std::string::npos,"TOPIC");U ix=(i-6)/2;
+for(int i=6;i<argc;i+=2){std::string t=argv[i],typ=argv[i+1];need(owner ? ((t=="/scan"&&typ=="sensor_msgs/msg/LaserScan")||(t=="/odom"&&typ=="nav_msgs/msg/Odometry")||(t=="/clock"&&typ=="rosgraph_msgs/msg/Clock")||(std::regex_match(t,std::regex("/smartdish/a04/contact/c[0-9]{3}"))&&typ=="ros_gz_interfaces/msg/Contacts")) : (t.rfind("/p4_contract/",0)==0 && t.find("/tf")==std::string::npos && t.find("/gz_pose/")==std::string::npos),"TOPIC");U ix=(i-6)/2;
 rclcpp::SubscriptionOptions opt;
 opt.event_callbacks.message_lost_callback=[&](rclcpp::QOSMessageLostInfo &){++events;throw std::runtime_error("DDS_MESSAGE_LOST");};
 opt.event_callbacks.incompatible_qos_callback=[&](rclcpp::QOSRequestedIncompatibleQoSInfo &){++events;throw std::runtime_error("DDS_INCOMPATIBLE_QOS");};
