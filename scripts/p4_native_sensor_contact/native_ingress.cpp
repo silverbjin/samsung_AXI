@@ -23,7 +23,7 @@ void bounded(int fd,const void *data,size_t len){auto p=static_cast<const unsign
 int main(int argc,char**argv){U n=0,committed=0,events=0;std::string receipt=argc>4?argv[4]:"";int fd=-1;
 try{
 need(getuid()!=0&&std::string(std::getenv("ROS_DOMAIN_ID")?:"")=="231"&&std::string(std::getenv("ROS_AUTOMATIC_DISCOVERY_RANGE")?:"")=="LOCALHOST","SCOPE");
-need(argc>=8 && argc<=78 && argc%2==0,"ARGS");fd=std::stoi(argv[1]);U expected=std::stoull(argv[2]),session=std::stoull(argv[5]);need(expected>0&&expected<=30000&&session!=0,"COUNT");
+need(argc>=8 && argc<=78 && argc%2==0,"ARGS");fd=std::stoi(argv[1]);U expected=std::stoull(argv[2]),session=std::stoull(argv[5]);need(expected<=30000&&session!=0,"COUNT");
 rclcpp::init(0,nullptr);auto node=std::make_shared<rclcpp::Node>("p4_contract_ingress");rclcpp::executors::SingleThreadedExecutor ex;ex.add_node(node);
 std::vector<rclcpp::GenericSubscription::SharedPtr> subs;std::vector<U> per((argc-6)/2);std::vector<unsigned char> frame;frame.reserve(2000060);U last=0;
 for(int i=6;i<argc;i+=2){std::string t=argv[i],typ=argv[i+1];need(t.rfind("/p4_contract/",0)==0 && t.find("/tf")==std::string::npos && t.find("/gz_pose/")==std::string::npos,"TOPIC");U ix=(i-6)/2;
@@ -31,13 +31,13 @@ rclcpp::SubscriptionOptions opt;
 opt.event_callbacks.message_lost_callback=[&](rclcpp::QOSMessageLostInfo &){++events;throw std::runtime_error("DDS_MESSAGE_LOST");};
 opt.event_callbacks.incompatible_qos_callback=[&](rclcpp::QOSRequestedIncompatibleQoSInfo &){++events;throw std::runtime_error("DDS_INCOMPATIBLE_QOS");};
 subs.push_back(node->create_generic_subscription(t,typ,rclcpp::SensorDataQoS(),[&,ix](std::shared_ptr<rclcpp::SerializedMessage> msg){
- U at=ns(CLOCK_MONOTONIC);need(at>=last&&n<expected,"ORDER");last=at;const auto&r=msg->get_rcl_serialized_message();need(r.buffer_length>=4&&r.buffer_length<=2000000,"LENGTH");
+ U at=ns(CLOCK_MONOTONIC);need(at>=last&&(expected==0||n<expected),"ORDER");last=at;const auto&r=msg->get_rcl_serialized_message();need(r.buffer_length>=4&&r.buffer_length<=2000000,"LENGTH");
  frame.clear();append(frame,0x53444932,4);append(frame,session,8);append(frame,ix,4);append(frame,++n,8);append(frame,++per[ix],8);append(frame,at,8);append(frame,r.buffer_length,4);append(frame,crc32(0,r.buffer,r.buffer_length),8);frame.insert(frame.end(),r.buffer,r.buffer+r.buffer_length);bounded(fd,frame.data(),frame.size());++committed;
 },opt));}
 std::ofstream(argv[3]).put('1');char start;need(recv(fd,&start,1,MSG_WAITALL)==1&&start=='S',"START");ex.spin_once(std::chrono::milliseconds(0));bounded(fd,"R",1);
 U c=ns(CLOCK_PROCESS_CPUTIME_ID),w=ns(CLOCK_MONOTONIC);
-while(rclcpp::ok()&&committed<expected){need(ns(CLOCK_MONOTONIC)-w<30000000000ULL,"RECEIVE_TIMEOUT");ex.spin_once(std::chrono::milliseconds(20));}
-need(committed==expected,"INCOMPLETE");U cpu=ns(CLOCK_PROCESS_CPUTIME_ID)-c;
+bool quit=false;while(rclcpp::ok()&&(expected==0||committed<expected)){if(expected!=0)need(ns(CLOCK_MONOTONIC)-w<30000000000ULL,"RECEIVE_TIMEOUT");ex.spin_once(std::chrono::milliseconds(20));if(expected==0){char q;auto k=recv(fd,&q,1,MSG_DONTWAIT);if(k==1){need(q=='Q',"CONTROL");quit=true;break;}need(k<0&&(errno==EAGAIN||errno==EWOULDBLOCK||errno==EINTR),"CONTROL_EOF");}}
+need(expected==0?quit:committed==expected,"INCOMPLETE");U cpu=ns(CLOCK_PROCESS_CPUTIME_ID)-c;
 ex.remove_node(node);subs.clear();node.reset();rclcpp::shutdown();close(fd);fd=-1;
 std::ofstream o(receipt);o<<"{\"status\":\"COMPLETE\",\"received\":"<<n<<",\"committed\":"<<committed<<",\"qos_events\":"<<events<<",\"process_cpu_ns\":"<<cpu<<"}\n";return 0;
 }catch(const std::exception&e){if(fd>=0)close(fd);std::cerr<<e.what()<<"\n";if(rclcpp::ok())rclcpp::shutdown();std::ofstream o(receipt);o<<"{\"status\":\"FAULT\",\"fault\":\""<<e.what()<<"\",\"received\":"<<n<<",\"committed\":"<<committed<<",\"qos_events\":"<<events<<"}\n";return 2;}}
