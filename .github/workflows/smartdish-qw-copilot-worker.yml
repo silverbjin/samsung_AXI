@@ -1,8 +1,5 @@
 name: SmartDish QW bounded Copilot worker
 on:
-  push:
-    branches: [feat/smartdish-qw-copilot-continuation]
-    paths: ['.github/smartdish/qw_copilot/repair_contracts.json']
   workflow_call:
     inputs:
       source_sha:
@@ -17,7 +14,7 @@ permissions:
   actions: read
 jobs:
   admission:
-    if: github.event_name != 'push' && inputs.event_id == '' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1
+    if: inputs.event_id == '' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
@@ -33,7 +30,7 @@ jobs:
           path: worker-admission.json
           if-no-files-found: error
   repair-gate:
-    if: github.event_name != 'push' && inputs.event_id != '' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1
+    if: inputs.event_id != '' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -196,22 +193,3 @@ jobs:
           PYTHONPATH=scripts python3 -m unittest discover -s tests -p test_smartdish_qw_to_return_p3_review.py -v
         env:
           CANDIDATE: ${{ needs.repair-publish.outputs.candidate_commit }}
-  approval-dispatch:
-    if: github.event_name == 'push' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: write
-      actions: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: python3 scripts/smartdish_qw_repair_execute.py dispatch-approved
-        env:
-          GH_TOKEN: ${{ github.token }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: qw-approved-repair-dispatch-${{ github.run_id }}
-          path: approval-dispatch.json
-          if-no-files-found: error
