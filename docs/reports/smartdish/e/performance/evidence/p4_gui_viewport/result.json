@@ -1,0 +1,240 @@
+{
+  "arms": [
+    {
+      "actual_window": {
+        "height": 845,
+        "id": "0xa00012",
+        "pid": 289300,
+        "viewable": true,
+        "width": 1000
+      },
+      "arm": "arm1_A",
+      "gui_cleanup_escalated": false,
+      "gui_cores": 0.7324642254095733,
+      "gui_cpu_s": 8.79,
+      "gui_exit_code": 0,
+      "gui_pids": {
+        "289300": [
+          23856276,
+          1173,
+          "ruby"
+        ]
+      },
+      "gui_remaining": {},
+      "iterations": 12000,
+      "mode": "A",
+      "requested_size": [
+        1000,
+        845
+      ],
+      "rtf": 0.9999511609687008,
+      "server_cores": 1.0066175020418255,
+      "server_cpu_s": 12.08,
+      "server_pids": {
+        "289213": [
+          23855351,
+          2265,
+          "ruby"
+        ]
+      },
+      "sim_s": 12.0,
+      "wall_s": 12.000586097
+    },
+    {
+      "actual_window": {
+        "height": 600,
+        "id": "0xa00012",
+        "pid": 289376,
+        "viewable": true,
+        "width": 800
+      },
+      "arm": "arm2_B",
+      "gui_cleanup_escalated": false,
+      "gui_cores": 0.6849739086588453,
+      "gui_cpu_s": 8.22,
+      "gui_exit_code": 0,
+      "gui_pids": {
+        "289376": [
+          23858009,
+          1099,
+          "ruby"
+        ]
+      },
+      "gui_remaining": {},
+      "iterations": 12000,
+      "mode": "B",
+      "requested_size": [
+        800,
+        600
+      ],
+      "rtf": 0.999961910450869,
+      "server_cores": 0.9882956881622755,
+      "server_cpu_s": 11.86,
+      "server_pids": {
+        "289213": [
+          23855351,
+          3901,
+          "ruby"
+        ]
+      },
+      "sim_s": 12.0,
+      "wall_s": 12.000457092
+    },
+    {
+      "actual_window": {
+        "height": 600,
+        "id": "0xa00012",
+        "pid": 289453,
+        "viewable": true,
+        "width": 800
+      },
+      "arm": "arm3_B",
+      "gui_cleanup_escalated": false,
+      "gui_cores": 0.6391486007053686,
+      "gui_cpu_s": 7.67,
+      "gui_exit_code": 0,
+      "gui_pids": {
+        "289453": [
+          23859694,
+          1042,
+          "ruby"
+        ]
+      },
+      "gui_remaining": {},
+      "iterations": 12000,
+      "mode": "B",
+      "requested_size": [
+        800,
+        600
+      ],
+      "rtf": 0.9999717351322587,
+      "server_cores": 0.9716392026368447,
+      "server_cpu_s": 11.66,
+      "server_pids": {
+        "289213": [
+          23855351,
+          5511,
+          "ruby"
+        ]
+      },
+      "sim_s": 12.0,
+      "wall_s": 12.000339188
+    },
+    {
+      "actual_window": {
+        "height": 845,
+        "id": "0xa00012",
+        "pid": 289530,
+        "viewable": true,
+        "width": 1000
+      },
+      "arm": "arm4_A",
+      "gui_cleanup_escalated": false,
+      "gui_cores": 0.691641706124408,
+      "gui_cpu_s": 8.3,
+      "gui_exit_code": 0,
+      "gui_pids": {
+        "289530": [
+          23861375,
+          1116,
+          "ruby"
+        ]
+      },
+      "gui_remaining": {},
+      "iterations": 12000,
+      "mode": "A",
+      "requested_size": [
+        1000,
+        845
+      ],
+      "rtf": 0.9999639124690236,
+      "server_cores": 1.0016305189898054,
+      "server_cpu_s": 12.02,
+      "server_pids": {
+        "289213": [
+          23855351,
+          7161,
+          "ruby"
+        ]
+      },
+      "sim_s": 12.0,
+      "wall_s": 12.000433066
+    }
+  ],
+  "baseline_gui_sha256": "2b2502d7826d50762b96cda492c8d884b9aa578b9a1365f9a9a8dd887b9c35de",
+  "candidate_gui_sha256": "15ac40002eddab13c50b33c35094f54ddba8d85490a2b321db04e31947a24937",
+  "ecm": {
+    "bad": 0,
+    "gaps": 0,
+    "rows": 74300
+  },
+  "limitations": [
+    "Single continuously running server, stationary robot, no Nav2/RViz/Owner Runtime or payload transfer. GUI window dimensions are X11 outer client window, not exact rendered viewport. ECM tail flush quantization; RTF approximate screen, not native product RTF. Same server and sensors; no inference of product improvement. GUI HOME isolated. No changes to original configuration or source."
+  ],
+  "motion_authorization": "NONE",
+  "observer_sha256": "c78a698511d0c47a6531a62a786b0a5943a57af670d658aa214205a91c5b28dd",
+  "original_gui_unchanged": true,
+  "original_world_robot_unchanged": true,
+  "product_acceptance": false,
+  "requested_sizes": [
+    [
+      1000,
+      845
+    ],
+    [
+      800,
+      600
+    ]
+  ],
+  "run_id": "20261203T065106Z-300006",
+  "sampled_sensor_topics": [
+    "/camera/image_raw",
+    "/scan",
+    "/smartdish/tray/image_raw"
+  ],
+  "scope": "GUI_VIEWPORT_ONLY_NO_MOTION_SCREEN",
+  "sensor_topics": [
+    "/camera/image_raw",
+    "/imu",
+    "/scan",
+    "/scan/points",
+    "/smartdish/a04/contact/c000",
+    "/smartdish/a04/contact/c001",
+    "/smartdish/a04/contact/c002",
+    "/smartdish/a04/contact/c003",
+    "/smartdish/a04/contact/c004",
+    "/smartdish/a04/contact/c005",
+    "/smartdish/a04/contact/c006",
+    "/smartdish/a04/contact/c007",
+    "/smartdish/a04/contact/c008",
+    "/smartdish/a04/contact/c009",
+    "/smartdish/a04/contact/c010",
+    "/smartdish/a04/contact/c011",
+    "/smartdish/a04/contact/c012",
+    "/smartdish/a04/contact/c013",
+    "/smartdish/a04/contact/c014",
+    "/smartdish/a04/contact/c015",
+    "/smartdish/a04/contact/c016",
+    "/smartdish/a04/contact/c017",
+    "/smartdish/a04/contact/c018",
+    "/smartdish/a04/contact/c019",
+    "/smartdish/a04/contact/c020",
+    "/smartdish/a04/contact/c021",
+    "/smartdish/a04/contact/c022",
+    "/smartdish/a04/contact/c023",
+    "/smartdish/a04/contact/c024",
+    "/smartdish/a04/contact/c025",
+    "/smartdish/a04/contact/c026",
+    "/smartdish/a04/contact/c027",
+    "/smartdish/tray/image_raw"
+  ],
+  "sensor_topics_unchanged": true,
+  "server_cleanup_escalated": false,
+  "server_exit_code": -11,
+  "server_remaining": {},
+  "server_stop_reply": "data: true\n\n",
+  "source_robot_sha256": "450deb5d729ae08570ee77c33269d8ea9e1516ff4a5a7827e8ea34353423c482",
+  "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "source_world_sha256": "4ff0b2de2db755aa444ae6316ea2b5d29b46d031ff2615c8ddea3b2b5a24dc94",
+  "spawn_reply": "data: true\n\n"
+}

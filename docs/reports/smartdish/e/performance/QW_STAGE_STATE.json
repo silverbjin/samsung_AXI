@@ -6407,6 +6407,63 @@
           "src/smartdish_robot/smartdish_robot/product_physics.py:94"
         ],
         "next_recommendation": "Gazebo GUI isolated display-only cost screen with pinned GUI configuration, existing camera/physics/safety/GUI retained; no repeat prior RViz binary contrast. Native ingress qualification remains queued and unchanged pending explicit priority selection."
+      },
+      "gui_viewport_screen": {
+        "scope": "GUI_VIEWPORT_ONLY_NO_MOTION_SCREEN",
+        "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+        "run_id": "20261203T065106Z-300006",
+        "job_id": "job_5fbbfc189263",
+        "wrapper_exit_code": 0,
+        "actual_window_match_all_4": true,
+        "window_area_reduction_pct": 43.19526627218935,
+        "mean_gui_cpu_a_s": 8.545,
+        "mean_gui_cpu_b_s": 7.945,
+        "gui_cpu_saved_s": 0.5999999999999996,
+        "gui_cpu_reduction_pct": 7.021650087770626,
+        "mean_gui_cores_a": 0.7120529657669907,
+        "mean_gui_cores_b": 0.662061254682107,
+        "mean_server_cpu_a_s": 12.05,
+        "mean_server_cpu_b_s": 11.76,
+        "server_cpu_reduction_pct": 2.40663900414938,
+        "mean_combined_cpu_a_s": 20.595,
+        "mean_combined_cpu_b_s": 19.705,
+        "combined_cpu_reduction_pct": 4.321437242049042,
+        "gui_a_repeat_relative_pct": 5.734347571679327,
+        "gui_b_repeat_relative_pct": 6.922592825676535,
+        "mean_rtf_a": 0.9999575367188622,
+        "mean_rtf_b": 0.9999668227915639,
+        "rtf_delta_pp": 0.0009286072701675252,
+        "sensor_topics_unchanged": true,
+        "sensor_sample_topics": [
+          "/camera/image_raw",
+          "/scan",
+          "/smartdish/tray/image_raw"
+        ],
+        "ecm": {
+          "bad": 0,
+          "gaps": 0,
+          "rows": 74300
+        },
+        "gui_exit_all_0": true,
+        "server_exit_code": -11,
+        "server_shutdown": "RED_SIGSEGV",
+        "postrun_idle": "PASS",
+        "original_assets_unchanged": true,
+        "receipt_sha256": "6a02f4d312ee58e5d4d416e1df88bb67099e27b99f9fe19185aa9a46bed6905a",
+        "decision": "PARK_VIEWPORT_SMALL_COMPONENT_EFFECT_NO_PRODUCT_RTF_EVIDENCE",
+        "product_acceptance": false,
+        "goal_pass": false,
+        "limitations": [
+          "Actual X11 client window area, not render target pixels; stationary single server at RTF ceiling, no loaded route or full ROS stack; sample camera/scan once before ABBA, topic inventory after; no per-arm sensor rates or frame parity. GUI remaining field in original harness is placeholder {}, not proof of per-arm cleanup; actual GUI exit 0 and final independent SIM_IDLE_PASS confirmed. Server -11 despite ACK; no shutdown PASS. Original current GUI config is not historical B1 GUI fingerprint."
+        ],
+        "evidence_paths": [
+          "docs/reports/smartdish/e/performance/evidence/p4_gui_viewport/result.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_gui_viewport/gui_screen.py",
+          "docs/reports/smartdish/e/performance/evidence/p4_gui_viewport/baseline.config",
+          "docs/reports/smartdish/e/performance/evidence/p4_gui_viewport/candidate.config",
+          "docs/reports/smartdish/e/performance/evidence/p4_gui_viewport/gpu.txt"
+        ],
+        "next_recommendation": "Keep actual 1000x845 baseline unless operator prefers 800x600; no runtime promotion from screen. Investigate GUI-only render rate support or plugin cost only with verified single-factor mechanism; prioritize already positive Native Ingress contract qualification otherwise."
       }
     }
   }
