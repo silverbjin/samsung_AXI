@@ -80,7 +80,7 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "P3_ROUTE_ARM_RUNNING",
+    "status": "READY_P3_B1_REVIEWER_SCHEMA_FIX_CI_JOIN",
     "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
     "run_id": "20261203T011500Z-300004",
     "arm": "B1_LOADED",
@@ -90,10 +90,11 @@
       "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
       "run_id": "20261203T011500Z-300004",
       "arm": "B1_LOADED",
-      "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM"
+      "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
+      "reviewer_fix_parent": "24b0736fb80803bd65d9c09a4eea8275f794230a"
     },
     "product_acceptance": false,
-    "next_action": "JOIN corrected B1 terminal and independently replay exact raw archive. No next arm before valid raw receipt.",
+    "next_action": "Join reviewer-only CI, Local same reviewer PIN tests then replay immutable B1 archive with runtime source 52f751b. Do not rerun B1 or issue next arm until full raw JOIN. Retain runtime PIN and record independent reviewer PIN separately; verify equivalence of runtime files before any new dispatch.",
     "job": "job_51d5d77a79a1",
     "release_join": "15bb253786ceb1e25fda19012769a84669e1a612"
   },
@@ -1514,7 +1515,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_GUI_B1_LOCALIZATION_FIX_RUNNING",
+    "status": "P3_B1_COMPLETED_REVIEWER_SCHEMA_FIX_CI_PENDING",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1686,7 +1687,7 @@
       }
     },
     "p3": {
-      "status": "P3_GUI_B1_LOCALIZATION_FIX_RUNNING",
+      "status": "P3_B1_COMPLETED_REVIEWER_SCHEMA_FIX_CI_PENDING",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -2105,12 +2106,36 @@
           "arm": "B1_LOADED",
           "run_id": "20261203T011500Z-300004",
           "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
-          "status": "SENTINELX_RUNNING",
+          "status": "TERMINAL_ROUTE_COMPLETED_REVIEWER_SCHEMA_HOLD",
           "product_acceptance": false,
           "job": "job_51d5d77a79a1",
           "release_join": "15bb253786ceb1e25fda19012769a84669e1a612",
           "archive": "~/.local/state/smartdish-e-product/52f751b10a0435e3540c2b63858a1cda2cc7f68c/runs/20261203T011500Z-300004/a04-live.tar.gz",
-          "terminal_receipt": "~/.local/state/smartdish-rtf-stage-evidence/qw07-native-20261203T011500Z-300004/terminal_receipt.json"
+          "terminal_receipt": "~/.local/state/smartdish-rtf-stage-evidence/qw07-native-20261203T011500Z-300004/terminal_receipt.json",
+          "terminal": {
+            "finished_at": "2026-12-03T01:19:22.615249Z",
+            "duration_s": 558.87,
+            "exit": 1,
+            "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+            "localization_startup": "ACK_ONCE",
+            "localization_startup_elapsed_s": 0.32832969099399634,
+            "goals_succeeded": 3,
+            "transfer_acks": 2,
+            "route_complete": true,
+            "nav_quiescent": true,
+            "stop_dwell_s": [
+              1.31383678902057,
+              1.3259336600021925,
+              1.3324230629950762
+            ],
+            "load_elapsed_s": 13.861498037003912,
+            "unload_elapsed_s": 9.461537478986429,
+            "shutdown": "RED",
+            "remaining_processes": 0,
+            "reviewer_first_error": "KeyError: 'destination_id'",
+            "reviewer_join": "HOLD",
+            "product_acceptance": false
+          }
         }
       },
       "failed_route_attempts": [

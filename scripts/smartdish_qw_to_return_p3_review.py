@@ -84,6 +84,20 @@ def safety_replay(rows,nav,source,run):
         counts[leg]=len(active)
     return counts
 
+def transfer_identity(req,ack,nav,leg,source,run,receipt):
+    # The wire ACK intentionally omits destination_id; the journal's request
+    # and immutable navigation receipt bind destination, operation and UUID.
+    expected={"LOAD":"T03","UNLOAD":"DISH_RETURN"}
+    need(req["operation"] in expected and req["destination_id"]==expected[req["operation"]]
+         and leg["destination_id"]==req["destination_id"] and nav["destination_id"]==req["destination_id"]
+         and nav["goal_uuid"]==leg["goal_uuid"] and nav["leg"]==leg["leg"]
+         and nav["request_id"]==req["request_id"]==leg["request_id"]
+         and nav["terminal_status"]=="SUCCEEDED" and nav["stop_verified"] is True
+         and all(req[k]==ack[k] for k in ("schema_version","profile","request_id","stack_id","transfer_id","operation"))
+         and receipt["source_sha"]==source and receipt["run_id"]=="a04-"+run+"-candidate"
+         and req["stack_id"]=="a04-"+run+"-candidate:T03","TRANSFER_IDENTITY")
+    return True
+
 def transfer_review(p,e,legs,odom,loaded):
     m=e["moving"];ts=m["transfers"];root=p/"product_receipts"
     if not loaded:
@@ -99,13 +113,14 @@ def transfer_review(p,e,legs,odom,loaded):
         need(x["goal_uuid"]==leg["goal_uuid"] and ack["operation"]==op and ack["status"]=="ACK"
              and ack["entity_ids"]==[str(v) for v in ids] and ack["tray_count"]==(3 if i==0 else 0)
              and 0<=x["elapsed_wall_s"]<20. and req["request_id"]==leg["request_id"]
-             and all(req[k]==ack[k] for k in ("request_id","stack_id","transfer_id","operation","destination_id")),"TRANSFER_ACK")
+             and all(req[k]==ack[k] for k in ("request_id","stack_id","transfer_id","operation")),"TRANSFER_ACK")
         j=journal["entries"][ack["transfer_id"]];need(j["request"]==req and j["result"]==ack,"TRANSFER_JOURNAL")
         h=ack["receipt_sha256"];need(re.fullmatch("[0-9a-f]{64}",h),"RECEIPT_SHA")
         f=root/"transfers"/(h+".json");r=js(f);v=r["evidence"]
         need(sha(f)==h and r["result"]=={k:y for k,y in ack.items() if k!="receipt_sha256"}
-             and v["source_sha"]==e["source_sha"] and v["run_id"]==e["run_id"]
+             and v["source_sha"]==e["source_sha"]
              and v["world_sha256"]==e["world_sha256"] and v["navigation"]["goal_uuid"]==leg["goal_uuid"],"RECEIPT")
+        transfer_identity(req,ack,v["navigation"],leg,e["source_sha"],e["run_id"],v)
         log=(root/v["service_receipt_dir"]/"gazebo_service_calls.jsonl").resolve()
         need(log.is_relative_to(root.resolve()) and sha(log)==v["service_calls_sha256"],"SERVICE_SHA")
         need(leg["end_sim_ns"]<=ack["event_sim_ns"]<legs[i+1]["start_sim_ns"],"TRANSFER_SIM_ORDER")
