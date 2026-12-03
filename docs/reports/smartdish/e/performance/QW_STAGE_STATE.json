@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_OWNER_GUARD_FUNCTION_COST_SCREEN",
+    "status": "READY_P4_NATIVE_INGRESS_INTERFACE_GAP_QUALIFICATION",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "Read-only actual Owner guard function cost attribution: tf_check, sync_scan, graph, lease.snapshot and RouteDriver.step using existing source/raw and isolated no-motion fixture. Guard writer PARK, no safety check reduction, no new motion. Preserve native ingress PARK and P3 BAAB HOLD. Join pending CI before any runtime promotion."
+    "next_action": "Prioritize Native Ingress component with proven isolated effect. Audit remaining Pose/TF/CM/registration/heartbeat/snapshot/QoS fault propagation interface gaps and implement only product-relevant no-motion qualification, preserving Python safety authority. Separate preissued P4 claim/run and terminal relay admission from P3. Owner step/sync_scan cost remains unmeasured, parallel read-only candidate. No motion, full port or automatic repeat."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -6592,6 +6592,69 @@
         "script_scope": "PARAMETERIZED_REPRODUCTION_OF_DIRECT_SCREEN_NOT_SEPARATELY_EXECUTED",
         "product_acceptance": false,
         "report": "docs/reports/smartdish/e/performance/QW_P4_PA05_GUARD_WRITER_COST_EDU_KO.md"
+      },
+      "pa05_guard_function_screen": {
+        "scope": "ISOLATED_GRAPH_AND_HISTORICAL_GUARD_COMPONENT_COST_NOT_LIVE",
+        "result_sha256": "1f4cd43d32aa9824103c4d87cf539cec73e6b7e510480e2747249556106d0068",
+        "source_pin": "2f6f09354f626cd7e2d2b58772b4b99f217ab2e2",
+        "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+        "source_run": "20261203T065106Z-300006",
+        "source_guard_sha256": "2ba9620f249e597856c285794dad663f3d2c1359f1eb2245ec9c35ca3f39ba42",
+        "graph_mean_wall_us": 68.13932513333334,
+        "graph_call_count_projection_wall_s": 10.386204772773468,
+        "graph_projection_is_not_live_cost": true,
+        "guard_wall_s": 0.172567152,
+        "cm_wall_s": 0.104959266,
+        "tf_wall_s": 0.084947811,
+        "step_sync_scan": "NOT_MEASURED",
+        "decision": "NATIVE_INGRESS_RETAIN_PRIORITY_PRODUCT_ADMISSION_HOLD",
+        "ci": [
+          {
+            "run": 47226146455,
+            "conclusion": "success",
+            "headSha": "2f6f09354f626cd7e2d2b58772b4b99f217ab2e2",
+            "status": "completed"
+          },
+          {
+            "run": 47226146359,
+            "conclusion": "success",
+            "headSha": "2f6f09354f626cd7e2d2b58772b4b99f217ab2e2",
+            "status": "completed"
+          },
+          {
+            "run": 47226146335,
+            "conclusion": "success",
+            "headSha": "2f6f09354f626cd7e2d2b58772b4b99f217ab2e2",
+            "status": "completed"
+          },
+          {
+            "run": 47226146130,
+            "conclusion": "success",
+            "headSha": "2f6f09354f626cd7e2d2b58772b4b99f217ab2e2",
+            "status": "completed"
+          },
+          {
+            "run": 47226240514,
+            "conclusion": "success",
+            "headSha": "cff43c5d05742b4ed3744964760642bfa3521fff",
+            "status": "completed"
+          }
+        ],
+        "execution_origin": "CHAT_TOOL_SENTINELX",
+        "sentinelx_script_job": "script_job_185855bf9f194999a2d3ab3044b4123e",
+        "product_acceptance": false,
+        "report": "docs/reports/smartdish/e/performance/QW_P4_PA05_GUARD_FUNCTION_COST_EDU_KO.md"
+      },
+      "native_ingress_priority_reassessment": {
+        "prior_decision_preserved": "PARK_NATIVE_INGRESS_UNATTRIBUTED_INTERMITTENT_COMPLETENESS_AND_NO_PRODUCT_COST_PROOF",
+        "development_candidate": "ACTIVE_PRIORITY",
+        "component_cost_effect": "POSITIVE",
+        "paced_component_completeness": "ONE_INSTRUMENTED_RUN_PASS",
+        "historical_fault_attribution": "UNKNOWN",
+        "product_admission": "HOLD",
+        "motion_authorized": false,
+        "product_acceptance": false,
+        "next": "Minimal no-motion interface gap and fault-latch contract qualification; no blind replay of prior B."
       }
     }
   }
