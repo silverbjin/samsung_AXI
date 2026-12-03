@@ -109,7 +109,9 @@ class RouteDriver:
         self.m["cancel_results"].append(body)
 
     def step(self):
+        self.state.get("_tf_check",lambda:None)()
         self.rt.step()
+        self.state.get("_tf_check",lambda:None)()
         need(not self.rt.clock_fault and not self.rt.physics.callback_error and
              not self.rt.nav_fault_logged,"ROUTE_EXECUTOR_FAULT")
 
@@ -163,6 +165,14 @@ class RouteDriver:
              and row["scan_samples"]>=3 and row["odom_samples"]>=3
              and row.get("post_terminal_stop_dwell_s",0)>=1.,"ROUTE_ARRIVAL_EVIDENCE")
         self.rt.motion=None
+        self.persist()
+    def empty_wait(self,seconds):
+        self.wait_ready(None)
+        start=self.now()
+        while self.now()-start<seconds:
+            self.step()
+            self.guard(send=True)
+        self.m.setdefault("empty_waits",[]).append(dict(continuous_wait_s=self.now()-start,after_leg=self.seq.index))
         self.persist()
     def transfer(self,op,dest,seconds):
         receipt=self.ctl.note_arrival()
@@ -218,8 +228,10 @@ class RouteDriver:
         try:
             self.leg(*LEGS[0],None)
             if self.seq.loaded:self.transfer("LOAD","T03",10.)
+            else:self.empty_wait(10.)
             self.leg(*LEGS[1],self.seq.ids if self.seq.loaded else None)
             if self.seq.loaded:self.transfer("UNLOAD","DISH_RETURN",5.)
+            else:self.empty_wait(5.)
             self.leg(*LEGS[2],None)
             self.guard(send=True)
             need(self.seq.complete() and self.nav.active is None and not self.nav.locked

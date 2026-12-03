@@ -5,7 +5,13 @@ MODE="${1:---run}"
 [[ $# -le 1 && "$MODE" =~ ^--(preflight|run|integration-test|off-test)$ ]] || { echo E_OWNER_BAD_MODE; exit 2; }
 P3="${SMARTDISH_QW_P3_PHASE:-}"
 if [[ -n "$P3" ]]; then
-  [[ "$P3" == NO_GOAL && "$MODE" == --off-test && -z "${SMARTDISH_QW_P3_ARM:-}" ]] || { echo P3_RUNTIME_SCOPE_DENIED;exit 2; }
+  [[ "$MODE" == --off-test ]] || { echo P3_RUNTIME_SCOPE_DENIED;exit 2; }
+  if [[ "$P3" == NO_GOAL ]]; then
+    [[ -z "${SMARTDISH_QW_P3_ARM:-}" && -z "${SMARTDISH_QW_P3_RELEASE_JOIN:-}" ]] || { echo P3_RUNTIME_SCOPE_DENIED;exit 2; }
+  elif [[ "$P3" == ROUTE ]]; then
+    [[ "${SMARTDISH_QW_P3_ARM:-}" =~ ^(B1_LOADED|A1_EMPTY|A2_EMPTY|B2_LOADED)$ && "${SMARTDISH_QW_P3_RELEASE_JOIN:-}" =~ ^[0-9a-f]{40}$ ]] || { echo P3_RUNTIME_SCOPE_DENIED;exit 2; }
+  else echo P3_RUNTIME_SCOPE_DENIED;exit 2
+  fi
   LOCK="$HOME/.local/state/smartdish-rtf-stage-evidence/delegated-d.lock"
   [[ -f "$LOCK" && ! -L "$LOCK" ]] || { echo P3_OWNER_LOCK_MISSING;exit 2; }
   exec 7<"$LOCK"

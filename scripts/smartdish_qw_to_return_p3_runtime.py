@@ -8,11 +8,14 @@ no-goal evidence, native CI, and independent raw reviewer are joined.
 import json
 import math
 import os
+import re
+import subprocess
 from pathlib import Path
 import time
 
 SCOPE = "P3_OWNER_GUI_ROUTE_DIAGNOSTIC_NOT_PRODUCT"
 NO_GOAL = "NO_GOAL"
+ROUTE = "ROUTE"
 ARMS = ("B1_LOADED", "A1_EMPTY", "A2_EMPTY", "B2_LOADED")
 LEGS = (("TO_TABLE","T03"),("TO_RETURN","DISH_RETURN"),("TO_HOME","HOME"))
 
@@ -26,12 +29,15 @@ def requested(env):
         return None
     # This commit cannot authorize moving goals, even if a caller sets an
     # arbitrary environment variable. An independent later gate is required.
-    need(value == NO_GOAL, "MOTION_GATE_NOT_RELEASED")
-    need(env.get("SMARTDISH_QW_P3_ARM") is None, "NO_GOAL_ARM_CONFLICT")
+    if value == NO_GOAL:
+        need(env.get("SMARTDISH_QW_P3_ARM") is None and env.get("SMARTDISH_QW_P3_RELEASE_JOIN") is None, "NO_GOAL_ARM_CONFLICT")
+    else:
+        need(value == ROUTE and env.get("SMARTDISH_QW_P3_ARM") in ARMS and
+             re.fullmatch("[0-9a-f]{40}",env.get("SMARTDISH_QW_P3_RELEASE_JOIN","")), "MOTION_GATE_NOT_RELEASED")
     return value
 
 def validate_scope(env, owner, ai_off):
-    need(requested(env) == NO_GOAL, "PHASE")
+    need(requested(env) in (NO_GOAL, ROUTE), "PHASE")
     need(isinstance(owner,dict) and owner.get("off") is True and owner.get("fixture") is False
          and owner.get("checkpoint") is None and ai_off is True, "OFF_ONLY")
     need(env.get("SMARTDISH_E_MODEL_MODE") == "off" and not env.get("SMARTDISH_E_QW08_CAMERA_MODE"), "BASELINE_CAMERA")
@@ -41,6 +47,41 @@ def validate_scope(env, owner, ai_off):
         "SMARTDISH_E_RTF06_TF_INGRESS","SMARTDISH_E_RTF07_PASSIVE_RVIZ",
         "SMARTDISH_E_ARCH_OBSERVATION_STARTUP_GATE")), "OBSERVATION_CONTRACT")
     return True
+
+def release_claim(ledger, owner, arm):
+    p=ledger["qw_to_return_payload_physics"]["p3"]
+    r=p["route_runtime_release"]
+    need(ledger["next"]["task"]=="P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED"
+         and ledger["next"]["status"]=="P3_ROUTE_ARM_CLAIMED"
+         and r["scope"]=="WSL2_GUI_AI_OFF_SIMULATION_DIAGNOSTIC_ONLY"
+         and r["source_sha"]==owner["pin"] and r["ci"]["conclusion"]=="success"
+         and r["ci"]["source_sha"]==owner["pin"] and r["ci"]["artifact_sha_crc"]=="PASS"
+         and r["reviewer_source_sha"]==owner["pin"] and r["product_acceptance"] is False
+         and r["goal_pass"] is False and r["owner_acceptance"]=="HOLD","ROUTE_RELEASE")
+    c=ledger["next"]["claim"]
+    need(c["arm"]==arm and c["run_id"]==owner["run_id"] and c["source_sha"]==owner["pin"]
+         and c["scope"]=="ONE_GUI_AI_OFF_DIAGNOSTIC_ARM","ROUTE_CLAIM")
+    need(p["route_admission_v2_local"]["verdict"]=="DIAGNOSTIC_ROUTE_ENTRY_ELIGIBLE","ROUTE_V2_JOIN")
+    return c
+
+def verify_route_release(env, owner, *, root=None):
+    """A committed release claim, not an arbitrary phase env var, is required."""
+    from smartdish_qw_to_return_p3_admission import route_entry_policy, read_json, REF_DIGEST, P2_DIGEST, P2_PIN, NO_GOAL_PIN, NO_GOAL_RUN
+    root=Path(root or Path(__file__).resolve().parents[1])
+    join=env["SMARTDISH_QW_P3_RELEASE_JOIN"]
+    arm=env["SMARTDISH_QW_P3_ARM"]
+    def git(*args):return subprocess.check_output(["git","-C",str(root),*args])
+    need(git("rev-parse","HEAD").decode().strip()==owner["pin"],"ROUTE_PIN")
+    need(subprocess.run(["git","-C",str(root),"merge-base","--is-ancestor",owner["pin"],join],check=False).returncode==0,"ROUTE_RELEASE_ANCESTRY")
+    raw=git("show",join+":docs/reports/smartdish/e/performance/QW_STAGE_STATE.json")
+    ledger=json.loads(raw);c=release_claim(ledger,owner,arm)
+    state=Path.home()/".local/state/smartdish-rtf-stage-evidence"
+    archive=Path.home()/".local/state/smartdish-e-product"/NO_GOAL_PIN/"runs"/NO_GOAL_RUN/"a04-live.tar.gz"
+    ref=read_json(state/"qw-to-return-p3-reference-4a4f852ca6e8c90be14833146f63738204e5a190.json",REF_DIGEST)
+    p2=read_json(state/("qw-to-return-p2-"+P2_PIN)/"state.json",P2_DIGEST)
+    v=route_entry_policy(ledger,ref,p2,ledger_head=join,archive_path=archive)
+    need(v["verdict"]=="DIAGNOSTIC_ROUTE_ENTRY_ELIGIBLE","ROUTE_ADMISSION")
+    return dict(release_join=join,arm=arm,claim=c,policy=v,source_sha=owner["pin"],run_id=owner["run_id"])
 
 def verify_lock(path, fd=7):
     import fcntl
@@ -145,7 +186,9 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     import rclpy
 
     validate_scope(os.environ,owner,True)
+    route=requested(os.environ)==ROUTE
     verify_lock(Path.home()/".local/state/smartdish-rtf-stage-evidence/delegated-d.lock")
+    release=verify_route_release(os.environ,owner) if route else None
     obs=require_observation(owner["pin"],owner["run_id"])
     require_candidate(owner,product=True)
     gate_paths(e)
@@ -228,8 +271,10 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         from rosgraph_msgs.msg import Clock as ClockMsg
         from rclpy.qos import qos_profile_sensor_data
         clock_seen=[0.];clock_stamp=[None]
+        clock_fault=[False]
         def clock_rx(msg):
             stamp=msg.clock.sec*10**9+msg.clock.nanosec
+            if clock_stamp[0] is not None and stamp<clock_stamp[0]:clock_fault[0]=True
             if clock_stamp[0] is None or stamp>clock_stamp[0]:
                 clock_stamp[0]=stamp;clock_seen[0]=time.monotonic()
         sub=node.create_subscription(ClockMsg,"/clock",clock_rx,qos_profile_sensor_data)
@@ -245,13 +290,51 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             save(out/"p3_runtime_preflight.json",result);e["p3_runtime_preflight"]=result
             m["nav_quiescent"]=True
             phase("P3_NO_GOAL_READY",False)
+            if route:
+                from smartdish_qw_to_return_p3_driver import RouteDriver
+                from smartdish_robot.product_contract import PROFILE
+                from smartdish_e_product_timing_policy import policy
+                from smartdish_robot.product_gazebo_backend import DISH_NAMES
+                save(out/"p3_route_release.json",release)
+                m["nav_quiescent"]=False
+                tf_check=state.get("_tf_check",lambda:None)
+                with (out/"p3_route_safety.jsonl").open("x",buffering=1) as safety:
+                    def guard(*,send):
+                        tf_check();runtime.sync_scan()
+                        now=time.monotonic()
+                        graph_row=graph();cm_row=lease.snapshot()
+                        ages={"scan":now-state["times"].get("scan",0),
+                              "odom":now-state["times"].get("odom",0),"clock":now-clock_seen[0]}
+                        stopped=phys.stop.verified(now)
+                        need(not clock_fault[0] and not phys.callback_error and cm_worker.error is None
+                             and not shadow.errors,"ROUTE_OBSERVATION_FAULT")
+                        guard_inputs(graph_row,cm_row,ages,send=send,stopped=stopped)
+                        if send:need(lease.send_ready(),"ROUTE_CM_MARGIN")
+                        row=dict(source_sha=e["source_sha"],run_id=e["run_id"],steady_ns=time.monotonic_ns(),
+                                 send=send,stopped=stopped,graph=graph_row,cm=cm_row,ages=ages,
+                                 phase=witness.phase)
+                        safety.write(json.dumps(row,allow_nan=False,separators=(",",":"))+"\n")
+                    def stationary_ready(ids):
+                        now=time.monotonic()
+                        if not runtime.preflight() or not runtime.nav.client.server_is_ready():return False
+                        return all(witness.raw.get(n) and 0<=now-witness.raw[n]["steady_s"]<=.5
+                                   for n in ("waffle_pi",*(DISH_NAMES if ids else ())))
+                    phase("P3_ROUTE_RUNNING",False)
+                    driver=RouteDriver(arm=release["arm"],request_id="p3-"+e["run_id"],
+                        runtime=runtime,witness=witness,trace=trace,shadow=shadow,evidence=e,
+                        state=state,clock=clock,guard=guard,stationary_ready=stationary_ready,
+                        persist=lambda:save(out/"moving_progress.json",m),profile=PROFILE,
+                        timing=policy(owner_verified=True))
+                    driver.run()
+                phase("P3_ROUTE_COMPLETE",False)
         finally:node.destroy_subscription(sub)
     finally:
         if refresh is not None:node.destroy_timer(refresh)
-        if runtime is not None:
-            need(runtime.nav.active is None,"UNEXPECTED_ACTIVE_GOAL")
+        if runtime is not None and runtime.nav.active is not None:
+            m["unresolved_active_goal"]=True
         if witness is not None:m["witness"]=witness.close()
         if cm_worker is not None:cm_worker.close()
         if shadow is not None:m["architecture_shadow"]=shadow.close()
         phys.odom_witness=None;trace.close()
         save(out/"moving_progress.json",m)
+        need(not m.get("unresolved_active_goal"),"UNEXPECTED_ACTIVE_GOAL")

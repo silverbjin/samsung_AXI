@@ -8,6 +8,22 @@ class Runtime(unittest.TestCase):
         self.assertIsNone(p.requested({}))
         self.assertEqual(p.requested({"SMARTDISH_QW_P3_PHASE":"NO_GOAL"}),"NO_GOAL")
         with self.assertRaisesRegex(RuntimeError,"MOTION_GATE_NOT_RELEASED"):p.requested({"SMARTDISH_QW_P3_PHASE":"ROUTE"})
+    def test_route_request_shape(self):
+        env={"SMARTDISH_QW_P3_PHASE":"ROUTE","SMARTDISH_QW_P3_ARM":"A1_EMPTY","SMARTDISH_QW_P3_RELEASE_JOIN":"a"*40}
+        self.assertEqual(p.requested(env),"ROUTE")
+        with self.assertRaises(RuntimeError):p.requested(env|{"SMARTDISH_QW_P3_RELEASE_JOIN":"bad"})
+    def test_route_claim(self):
+        pin="a"*40;owner=dict(pin=pin,run_id="run")
+        claim=dict(arm="A1_EMPTY",run_id="run",source_sha=pin,scope="ONE_GUI_AI_OFF_DIAGNOSTIC_ARM")
+        release=dict(scope="WSL2_GUI_AI_OFF_SIMULATION_DIAGNOSTIC_ONLY",source_sha=pin,
+                     ci=dict(conclusion="success",source_sha=pin,artifact_sha_crc="PASS"),
+                     reviewer_source_sha=pin,product_acceptance=False,goal_pass=False,owner_acceptance="HOLD")
+        ledger=dict(next=dict(task="P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",status="P3_ROUTE_ARM_CLAIMED",claim=claim),
+            qw_to_return_payload_physics=dict(p3=dict(route_runtime_release=release,route_admission_v2_local=dict(verdict="DIAGNOSTIC_ROUTE_ENTRY_ELIGIBLE"))))
+        self.assertEqual(p.release_claim(ledger,owner,"A1_EMPTY"),claim)
+        with self.assertRaisesRegex(RuntimeError,"ROUTE_CLAIM"):p.release_claim(ledger,owner,"B1_LOADED")
+        release["ci"]["conclusion"]="failure"
+        with self.assertRaisesRegex(RuntimeError,"ROUTE_RELEASE"):p.release_claim(ledger,owner,"A1_EMPTY")
     def test_no_goal_arm_conflict(self):
         with self.assertRaisesRegex(RuntimeError,"NO_GOAL_ARM_CONFLICT"):p.requested({"SMARTDISH_QW_P3_PHASE":"NO_GOAL","SMARTDISH_QW_P3_ARM":"B1_LOADED"})
     def test_scope(self):
