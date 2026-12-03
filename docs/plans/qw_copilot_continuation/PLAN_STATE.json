@@ -6,11 +6,11 @@
   "seed_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
   "base_branch": "feat/smartdish-rtf-qw-recovery",
   "base_pr": 94,
-  "status": "DEVELOPMENT_INACTIVE_P4_NATIVE_INGRESS",
+  "status": "DEVELOPMENT_INACTIVE_P4_PA02_DIRECT_JOIN",
   "activation": false,
   "next": {
     "unit": "U04",
-    "status": "READY_PA01_NATIVE_INGRESS_NO_MOTION_CONTRACT"
+    "status": "READY_P4_NEXT_FACTOR_SELECTION_DIRECT_JOIN_AUTOMATION_LIVE_HOLD"
   },
   "units": [
     {
@@ -424,6 +424,33 @@
           "publication_authorized": false,
           "motion_authorized": false,
           "product_acceptance": false
+        },
+        {
+          "ack": false,
+          "actual_ai_repair_count": 0,
+          "actual_event_driven_cycles": 0,
+          "actual_product_local_qa": 0,
+          "archive_sha256": "669f0b3dabf8a25f4b7da6ff3d84b34aebbc084c2c88eef8236b045db852f2ae",
+          "controller_pin": "eea8a739579003816ffd7f4228ccb5d6442f0057",
+          "counts": {
+            "accepted": 4096,
+            "attempted": 4096,
+            "callback": 4096,
+            "committed": 4096,
+            "expected": 4096,
+            "published": 4096
+          },
+          "dispatch_authorized": false,
+          "execution_origin": "CHAT_TOOL_SENTINELX_DIAGNOSTIC",
+          "product_acceptance": false,
+          "product_pin": "8d6fd6cc3e084f172777b67914f5d82d727ca2fb",
+          "receipt_sha256": "aef784a5509bd0fed48605a228fefac6f0ab3127bd1fca26a901a7a06ec54b26",
+          "root_cause": "UNKNOWN",
+          "source_pin": "e81b94c2416025e311aa57967e20eac3fe9ed3af",
+          "status": "PA02_ACTUAL_DIAGNOSTIC_RAW_JOIN_DIRECT_ONLY",
+          "terminal_envelope": "HOLD_SCOPE_AND_PREISSUED_IDENTITY_MISSING",
+          "report": "docs/reports/smartdish/e/automation/QW_PA02_DIRECT_DIAGNOSTIC_RAW_JOIN_EDU_KO.md",
+          "join_receipt_sha256": "c5084764574f45b6d9979f53ff80226c1cb21490c71bfcb494cbf0c630596c59"
         }
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_P4_READONLY_CLAIM_NATIVE_JOIN_EDU_KO.md",
@@ -753,6 +780,33 @@
           "publication_authorized": false,
           "motion_authorized": false,
           "product_acceptance": false
+        },
+        {
+          "ack": false,
+          "actual_ai_repair_count": 0,
+          "actual_event_driven_cycles": 0,
+          "actual_product_local_qa": 0,
+          "archive_sha256": "669f0b3dabf8a25f4b7da6ff3d84b34aebbc084c2c88eef8236b045db852f2ae",
+          "controller_pin": "eea8a739579003816ffd7f4228ccb5d6442f0057",
+          "counts": {
+            "accepted": 4096,
+            "attempted": 4096,
+            "callback": 4096,
+            "committed": 4096,
+            "expected": 4096,
+            "published": 4096
+          },
+          "dispatch_authorized": false,
+          "execution_origin": "CHAT_TOOL_SENTINELX_DIAGNOSTIC",
+          "product_acceptance": false,
+          "product_pin": "8d6fd6cc3e084f172777b67914f5d82d727ca2fb",
+          "receipt_sha256": "aef784a5509bd0fed48605a228fefac6f0ab3127bd1fca26a901a7a06ec54b26",
+          "root_cause": "UNKNOWN",
+          "source_pin": "e81b94c2416025e311aa57967e20eac3fe9ed3af",
+          "status": "PA02_ACTUAL_DIAGNOSTIC_RAW_JOIN_DIRECT_ONLY",
+          "terminal_envelope": "HOLD_SCOPE_AND_PREISSUED_IDENTITY_MISSING",
+          "report": "docs/reports/smartdish/e/automation/QW_PA02_DIRECT_DIAGNOSTIC_RAW_JOIN_EDU_KO.md",
+          "join_receipt_sha256": "c5084764574f45b6d9979f53ff80226c1cb21490c71bfcb494cbf0c630596c59"
         }
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_U06_GOAL_FIRST_GUARD_NATIVE_JOIN_EDU_KO.md",
@@ -768,7 +822,7 @@
       "depends_on": [
         "U06"
       ],
-      "status": "HOLD_P4_NAV_READINESS_OUTSIDE_APPROVED_REPAIR_SCOPE",
+      "status": "HOLD_NO_ATTRIBUTABLE_P4_REPAIR_REQUIRED",
       "evidence": [],
       "report": null,
       "limitations": [
@@ -1058,5 +1112,32 @@
     "actual_ai_repair_count": 0,
     "product_acceptance": false,
     "report": "docs/reports/smartdish/e/automation/QW_PA00_MPPI_TERMINAL_JOIN_EDU_KO.md"
+  },
+  "pa02_diagnostic_join": {
+    "ack": false,
+    "actual_ai_repair_count": 0,
+    "actual_event_driven_cycles": 0,
+    "actual_product_local_qa": 0,
+    "archive_sha256": "669f0b3dabf8a25f4b7da6ff3d84b34aebbc084c2c88eef8236b045db852f2ae",
+    "controller_pin": "eea8a739579003816ffd7f4228ccb5d6442f0057",
+    "counts": {
+      "accepted": 4096,
+      "attempted": 4096,
+      "callback": 4096,
+      "committed": 4096,
+      "expected": 4096,
+      "published": 4096
+    },
+    "dispatch_authorized": false,
+    "execution_origin": "CHAT_TOOL_SENTINELX_DIAGNOSTIC",
+    "product_acceptance": false,
+    "product_pin": "8d6fd6cc3e084f172777b67914f5d82d727ca2fb",
+    "receipt_sha256": "aef784a5509bd0fed48605a228fefac6f0ab3127bd1fca26a901a7a06ec54b26",
+    "root_cause": "UNKNOWN",
+    "source_pin": "e81b94c2416025e311aa57967e20eac3fe9ed3af",
+    "status": "PA02_ACTUAL_DIAGNOSTIC_RAW_JOIN_DIRECT_ONLY",
+    "terminal_envelope": "HOLD_SCOPE_AND_PREISSUED_IDENTITY_MISSING",
+    "report": "docs/reports/smartdish/e/automation/QW_PA02_DIRECT_DIAGNOSTIC_RAW_JOIN_EDU_KO.md",
+    "join_receipt_sha256": "c5084764574f45b6d9979f53ff80226c1cb21490c71bfcb494cbf0c630596c59"
   }
 }

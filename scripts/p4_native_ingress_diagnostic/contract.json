@@ -1,0 +1,27 @@
+{
+  "automation_dispatch_authorized": false,
+  "automation_head": "eea8a739579003816ffd7f4228ccb5d6442f0057",
+  "baseline": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "binary_sha256": "a2129bbc3ac8a1d59a820fe24b81d06b1b70b6eeae8bca93ed952744f9c5026b",
+  "discovery": "LOCALHOST",
+  "domain": 231,
+  "execution_origin": "CHAT_TOOL_SENTINELX_DIAGNOSTIC",
+  "expected": 4096,
+  "lock": "delegated-d.lock",
+  "motion": false,
+  "product_acceptance": false,
+  "product_parent": "ea77157130423fc9a9cf8d671e6001f35a826890",
+  "qos": "SensorDataQoS",
+  "retry_budget": 0,
+  "runner_files": {
+    "CMakeLists.txt": "a5d580726485141f9069a3d3f02141a770564fa8070b5542d3a80f46f5e0ad80",
+    "native_ingress.cpp": "e222f7615d18e97622beb94e3daa9e006fa94d5eda3c7d6efb3214abdb7b607e",
+    "paced_diagnostic.py": "f2fead9b016b00841cb7b1a6633c40f7e53fb5ea879f2d1e0a17b2ce8ffba249",
+    "review_boundary.py": "c8f68c5a081b8bb6a897fbcb43929c154d02ab49e7612e8792ecc198fccef521"
+  },
+  "scope": "P4_NATIVE_INGRESS_NO_MOTION_DIAGNOSTIC_ONLY",
+  "source_run": "20261203T065106Z-300006",
+  "source_spool_sha256": "7c82bf87e909c8b76dd93ddb8cc2cec18342d05c797838b23ab799cb3fee1063",
+  "stage": "PA02",
+  "subscriptions": 36
+}
