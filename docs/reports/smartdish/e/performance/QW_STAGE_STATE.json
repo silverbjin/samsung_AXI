@@ -97,25 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "P4_MPPI_REPLICATION_RUNNING_JOIN_RAW_BEFORE_NEXT",
-    "claim": {
-      "id": "P4_MPPI_23569ed_300013",
-      "parent_head": "0e84a23f897a317099828f1c25a3a68fe6dc76de",
-      "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
-      "baseline_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-      "run_id": "20261203T135024Z-300013",
-      "arm": "B1_LOADED",
-      "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
-      "factor": "MPPI_BATCH_1500",
-      "created_at": "2026-12-03T13:50:24Z",
-      "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
-      "replication_of": "20261203T133800Z-300012",
-      "replication_index": 1,
-      "prior_failure_retry_exhausted": true
-    },
-    "job": "job_a00664326280",
+    "status": "P4_03_READY_READ_ONLY_COST_SCREEN",
+    "claim": null,
+    "job": null,
     "product_acceptance": false,
-    "next_action": "Recover replication job_a00664326280 terminal and original archive. Strict independent QA, baseline comparison and replication drift <=3pp. No additional failure retry; preserve P3 and first failure, product shutdown RED, owner HOLD. Proceed to next factor only after terminal JOIN."
+    "next_action": "P4-03 read-only cost screen from baseline archive and existing Observer.cc TSV formatting; no motion, no source change until justified; preserve MPPI HOLD and use baseline batch 2000 for next independent factor."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -5927,7 +5913,7 @@
       }
     },
     "p4": {
-      "status": "P4_MPPI_REPLICATION_RUNNING_JOIN_RAW_BEFORE_NEXT",
+      "status": "P4_03_READY_READ_ONLY_COST_SCREEN",
       "owner_authorization": "OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203",
       "p3_formal_hold_preserved": true,
       "p3_diagnostic_basis": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
@@ -5986,31 +5972,21 @@
         "whole_rtf_measured": false
       },
       "next_factor": {
-        "id": "P4_02_EXISTING_MPPI_BATCH_1500",
-        "screen": {
-          "scope": "P4_EXISTING_QW06_CANDIDATE_SCREEN_NOT_RUNTIME",
-          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-          "run": "20261203T065106Z-300006",
-          "nav2_yaml_sha256": "140d9f9f0c607dfabe9a9e15e44dbd4e97e7b3bbb12b4a126838e1c2b3da83c1",
-          "single_factor_verified": true,
-          "baseline_batch": 2000,
-          "candidate_batch": 1500,
-          "candidate_canonical_sha256": "006e958d56ebee2a0ef79f8fcaea8fa1e1a4f4fc424e8ee0f55aef6de7986d57",
-          "time_steps": 56,
-          "model_dt": 0.05,
-          "iteration_count": 1,
-          "trajectory_samples_reduction_fraction": 0.25,
-          "speed_accel_limits_unchanged": true,
-          "all_other_yaml_values_equal": true,
-          "actual_candidate_runtime": false,
-          "product_acceptance": false
-        },
-        "priority": "EXISTING_SINGLE_FACTOR_CANDIDATE_NOT_PAYLOAD_CAUSAL_PROOF",
+        "id": "P4_03_ECM_TICK_TSV_SERIALIZATION_SCREEN",
+        "status": "READY_READ_ONLY_COST_SCREEN",
         "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-        "scope": "REUSE_EXISTING_QW06_GENERATOR_NO_MIXED_FACTOR",
-        "next": "Review actual runtime parameter wiring and admitted P4-only release; isolate from parked P4-01, implement minimum integration and qualify same-condition loaded comparison. Do not alter P3 admission or run P3 again. If higher-impact safe existing candidate is proven by source/actual evidence, prefer it and document why.",
-        "status": "P4_MPPI_REPLICATION_RUNNING_JOIN_RAW_BEFORE_NEXT",
-        "integration_scope": "P4 distinct claim on existing loaded route machinery; frozen P3 read-only readiness reuse; exact normalized params baseline and live batch verification; parked adapter restored"
+        "scope": "NO_MOTION_OR_SOURCE_CHANGE_FIRST; OBSERVER_POSTUPDATE_TSV_ENCODING_ONLY",
+        "basis": "Existing Observer.cc per-step synchronous stream formatting, 38 fields, every-step output, existing QW05 pair-set optimization preserved. Baseline process aggregates show payload-associated overhead, not function attribution.",
+        "gate": "Use existing raw source data to screen absolute serial-path cost, byte exact parity, existing flush/order/identity/error semantics. Require credible critical-path benefit >=3pp before runtime implementation; if subthreshold park. Do not optimize solver/physics by changing accuracy or contact contract.",
+        "exclude": [
+          "P3 rerun",
+          "MPPI 1500 promotion or further automatic retry",
+          "contact pair container reimplementation",
+          "trigger/pose transport experiments with prior subthreshold result",
+          "shutdown repair expansion",
+          "sensor/physics/safety relaxation"
+        ],
+        "product_acceptance": false
       },
       "mppi_release": {
         "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
@@ -6090,21 +6066,7 @@
           ],
           "scope": "COMPONENT_PREFLIGHT_NOT_ACTUAL_ROUTE"
         },
-        "active_claim": {
-          "id": "P4_MPPI_23569ed_300013",
-          "parent_head": "0e84a23f897a317099828f1c25a3a68fe6dc76de",
-          "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
-          "baseline_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-          "run_id": "20261203T135024Z-300013",
-          "arm": "B1_LOADED",
-          "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
-          "factor": "MPPI_BATCH_1500",
-          "created_at": "2026-12-03T13:50:24Z",
-          "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
-          "replication_of": "20261203T133800Z-300012",
-          "replication_index": 1,
-          "prior_failure_retry_exhausted": true
-        },
+        "active_claim": null,
         "product_acceptance": false,
         "failed_attempts": [
           {
@@ -6216,19 +6178,93 @@
           "product_acceptance": false,
           "goal_pass": false
         },
-        "dispatch": {
-          "job": "job_a00664326280",
-          "run_id": "20261203T135024Z-300013",
-          "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
-          "release_join": "2619585b59ac16be70c684bdbb446016833bb518",
-          "claim_id": "P4_MPPI_23569ed_300013",
-          "status": "DISPATCH_ACCEPTED_RUNNING",
-          "execution_origin": "CHAT_TOOL_SENTINELX",
-          "replication_index": 1,
-          "replication_of": "20261203T133800Z-300012",
-          "product_acceptance": false
+        "replication_terminal": {
+          "claim": {
+            "id": "P4_MPPI_23569ed_300013",
+            "parent_head": "0e84a23f897a317099828f1c25a3a68fe6dc76de",
+            "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+            "baseline_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run_id": "20261203T135024Z-300013",
+            "arm": "B1_LOADED",
+            "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
+            "factor": "MPPI_BATCH_1500",
+            "created_at": "2026-12-03T13:50:24Z",
+            "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+            "replication_of": "20261203T133800Z-300012",
+            "replication_index": 1,
+            "prior_failure_retry_exhausted": true
+          },
+          "dispatch": {
+            "job": "job_a00664326280",
+            "run_id": "20261203T135024Z-300013",
+            "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+            "release_join": "2619585b59ac16be70c684bdbb446016833bb518",
+            "claim_id": "P4_MPPI_23569ed_300013",
+            "status": "DISPATCH_ACCEPTED_RUNNING",
+            "execution_origin": "CHAT_TOOL_SENTINELX",
+            "replication_index": 1,
+            "replication_of": "20261203T133800Z-300012",
+            "product_acceptance": false
+          },
+          "job_id": "job_a00664326280",
+          "exit_code": 1,
+          "duration_s": 478.6,
+          "started_at": "2026-12-03T13:51:05.654949+00:00",
+          "finished_at": "2026-12-03T13:59:04.250102+00:00",
+          "first_error": "P3_SHUTDOWN_RED",
+          "independent_qa_error": "P3_QA_PHYSICAL",
+          "archive_sha256": "5e3e934474a64cbccf1c04ecdb5b25e78e04951bc245ffd7d1539552d15b46de",
+          "qa_failure_sha256": "69644c135ceba835d5b67987dba60dc544f606d829a927334ca4b50043718846",
+          "physical_failure_detail_sha256": "ccb85ae5de58f0623b35d0621fd2323fc4e34e0923c71a2f56751afc99d87b14",
+          "detail_path": "docs/reports/smartdish/e/performance/evidence/p4_mppi/300013/physical_failure_detail.json",
+          "failure_path": "docs/reports/smartdish/e/performance/evidence/p4_mppi/300013/qa_failure.json",
+          "unqualified_drift_pp": {
+            "ALL_ACTIVE": 0.857450573208729,
+            "TO_HOME": 1.071771037948266,
+            "TO_RETURN": 0.5614455128349294,
+            "TO_TABLE": -0.04697276984559906
+          },
+          "formal_replication": "HOLD_PHYSICAL_FAIL",
+          "claim_status": "CLOSED_NO_RETRY",
+          "product_acceptance": false,
+          "goal_pass": false
+        },
+        "decision": "PARK_POSITIVE_PERFORMANCE_SINGLE_VALID_RECEIPT_REPLICATION_PHYSICAL_HOLD"
+      },
+      "completed_factors": [
+        {
+          "id": "P4_01_CONTACT_FIELDS_DIRECT",
+          "decision": "COMPONENT_PASS_NOT_PROMOTED_LOW_ABSOLUTE_COST"
+        },
+        {
+          "id": "P4_02_EXISTING_MPPI_BATCH_1500",
+          "screen": {
+            "scope": "P4_EXISTING_QW06_CANDIDATE_SCREEN_NOT_RUNTIME",
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run": "20261203T065106Z-300006",
+            "nav2_yaml_sha256": "140d9f9f0c607dfabe9a9e15e44dbd4e97e7b3bbb12b4a126838e1c2b3da83c1",
+            "single_factor_verified": true,
+            "baseline_batch": 2000,
+            "candidate_batch": 1500,
+            "candidate_canonical_sha256": "006e958d56ebee2a0ef79f8fcaea8fa1e1a4f4fc424e8ee0f55aef6de7986d57",
+            "time_steps": 56,
+            "model_dt": 0.05,
+            "iteration_count": 1,
+            "trajectory_samples_reduction_fraction": 0.25,
+            "speed_accel_limits_unchanged": true,
+            "all_other_yaml_values_equal": true,
+            "actual_candidate_runtime": false,
+            "product_acceptance": false
+          },
+          "priority": "EXISTING_SINGLE_FACTOR_CANDIDATE_NOT_PAYLOAD_CAUSAL_PROOF",
+          "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "scope": "REUSE_EXISTING_QW06_GENERATOR_NO_MIXED_FACTOR",
+          "next": "Review actual runtime parameter wiring and admitted P4-only release; isolate from parked P4-01, implement minimum integration and qualify same-condition loaded comparison. Do not alter P3 admission or run P3 again. If higher-impact safe existing candidate is proven by source/actual evidence, prefer it and document why.",
+          "status": "PARK_POSITIVE_PERFORMANCE_SINGLE_VALID_RECEIPT_REPLICATION_PHYSICAL_HOLD",
+          "integration_scope": "P4 distinct claim on existing loaded route machinery; frozen P3 read-only readiness reuse; exact normalized params baseline and live batch verification; parked adapter restored",
+          "decision": "PARK_POSITIVE_PERFORMANCE_SINGLE_VALID_RECEIPT_REPLICATION_PHYSICAL_HOLD"
         }
-      }
+      ]
     }
   }
 }
