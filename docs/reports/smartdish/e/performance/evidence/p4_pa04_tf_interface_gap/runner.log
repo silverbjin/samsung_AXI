@@ -1,0 +1,71 @@
+{
+  "scope": "ACTUAL_JAZZY_SUBSCRIPTION_QOS_INTERFACE_GAP_NO_MOTION",
+  "native_fixture_topics": 36,
+  "native_fixture_sensor_qos": {
+    "history": "KEEP_LAST",
+    "depth": 5,
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE"
+  },
+  "actual_pose_tf_subscriptions": {
+    "/tf": [
+      {
+        "history": "UNKNOWN",
+        "depth": 0,
+        "reliability": "RELIABLE",
+        "durability": "VOLATILE"
+      },
+      {
+        "history": "UNKNOWN",
+        "depth": 0,
+        "reliability": "BEST_EFFORT",
+        "durability": "VOLATILE"
+      }
+    ],
+    "/tf_static": [
+      {
+        "history": "UNKNOWN",
+        "depth": 0,
+        "reliability": "RELIABLE",
+        "durability": "TRANSIENT_LOCAL"
+      }
+    ],
+    "/smartdish/product/gz_pose/waffle_pi": [
+      {
+        "history": "UNKNOWN",
+        "depth": 0,
+        "reliability": "BEST_EFFORT",
+        "durability": "VOLATILE"
+      }
+    ],
+    "/smartdish/product/gz_pose/smartdish_product_dish_00": [
+      {
+        "history": "UNKNOWN",
+        "depth": 0,
+        "reliability": "BEST_EFFORT",
+        "durability": "VOLATILE"
+      }
+    ],
+    "/smartdish/product/gz_pose/smartdish_product_dish_01": [
+      {
+        "history": "UNKNOWN",
+        "depth": 0,
+        "reliability": "BEST_EFFORT",
+        "durability": "VOLATILE"
+      }
+    ],
+    "/smartdish/product/gz_pose/smartdish_product_dish_02": [
+      {
+        "history": "UNKNOWN",
+        "depth": 0,
+        "reliability": "BEST_EFFORT",
+        "durability": "VOLATILE"
+      }
+    ]
+  },
+  "native_missing_tf_static": true,
+  "native_single_tf_does_not_replace_dual_subscription": true,
+  "decision": "PRESERVE_PYTHON_TRANSFORM_LISTENER_AND_STATIC_TF_INITIAL_NATIVE_SCOPE_SENSOR_CONTACT_ONLY",
+  "product_acceptance": false,
+  "motion": false
+}

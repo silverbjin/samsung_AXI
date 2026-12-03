@@ -1,0 +1,61 @@
+{
+  "scope": "ISOLATED_GRAPH_AND_HISTORICAL_GUARD_COMPONENT_COST_NOT_LIVE",
+  "source_rows": 152426,
+  "graph": [
+    {
+      "name": "graph_three_queries",
+      "calls": 10000,
+      "thread_cpu_s": 0.679175355,
+      "process_cpu_s": 0.680852391,
+      "wall_s": 0.679216119
+    },
+    {
+      "name": "graph_three_queries",
+      "calls": 10000,
+      "thread_cpu_s": 0.681529277,
+      "process_cpu_s": 0.681758021,
+      "wall_s": 0.681586875
+    },
+    {
+      "name": "graph_three_queries",
+      "calls": 10000,
+      "thread_cpu_s": 0.683351512,
+      "process_cpu_s": 0.683557164,
+      "wall_s": 0.68337676
+    }
+  ],
+  "guard": {
+    "name": "guard_inputs_raw",
+    "calls": 152426,
+    "thread_cpu_s": 0.172550788,
+    "process_cpu_s": 0.172660307,
+    "wall_s": 0.172567152
+  },
+  "cm": {
+    "name": "cm_snapshot_fixed_historical_state",
+    "calls": 152426,
+    "thread_cpu_s": 0.10495394,
+    "process_cpu_s": 0.104956411,
+    "wall_s": 0.104959266
+  },
+  "tf": {
+    "name": "tf_health_check_idle_actual_thread",
+    "calls": 304852,
+    "thread_cpu_s": 0.083819978,
+    "process_cpu_s": 0.085011775,
+    "wall_s": 0.084947811
+  },
+  "tf_terminal": {
+    "thread_joined": true,
+    "error": null,
+    "motion_authorization": "NONE",
+    "scope": "TF_INGRESS_CANDIDATE_NOT_PRODUCT_AUTHORITY"
+  },
+  "product_acceptance": false,
+  "motion": false,
+  "limitations": [
+    "Graph uses actual DDS endpoint introspection in isolated namespace and String type; no live product graph load.",
+    "CM uses fixed historical state, TF idle health check only, no concurrent live workload.",
+    "No RouteDriver.step or sync_scan cost attribution; no RTF extrapolation."
+  ]
+}
