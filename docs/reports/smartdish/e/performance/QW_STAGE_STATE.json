@@ -80,17 +80,17 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "READY_ROUTE_ADMISSION_V2_CI_JOIN",
+    "status": "READY_ROUTE_ADMISSION_V2_LOCAL_REPLAY",
+    "source_sha": "deaf43e5437077b5e91ed41bb676614a00140176",
+    "ci_run": 47003873794,
     "prior_job": "job_ee5c18b96ee6",
-    "prior_no_goal_source": "9a1be2da35e263856728f5965dc40436a360cd73",
     "claim": {
-      "id": "P3_ADMISSION_V2_TEST_FIX_8bf767b",
-      "parent_head": "8bf767bcbfa92ef7d64bf26ca5d95aa2158f8da7",
-      "scope": "CONTRACT_TEST_COVERAGE_NO_MOTION"
+      "id": "P3_V2_LOCAL_AFTER_deaf43e",
+      "parent_head": "deaf43e5437077b5e91ed41bb676614a00140176",
+      "scope": "READ_ONLY_ARCHIVED_ADMISSION_NO_MOTION"
     },
     "product_acceptance": false,
-    "next_action": "Require actual 15 admission tests, including seven RoutePolicy cases, in CI artifact before local replay; no motion.",
-    "prior_ci_run": 47003414718
+    "next_action": "Replay V2 on Local original archive, P2 state and P3 reference using verified CI PIN. Preserve shutdown RED; no motion until separate live runtime admission."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1509,7 +1509,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_ROUTE_ADMISSION_CONTRACT_V2_CI_PENDING",
+    "status": "P3_ROUTE_ADMISSION_V2_CI_JOINED_LOCAL_PENDING",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1681,7 +1681,7 @@
       }
     },
     "p3": {
-      "status": "ROUTE_ADMISSION_CONTRACT_V2_CI_PENDING",
+      "status": "ROUTE_ADMISSION_V2_CI_JOINED_LOCAL_PENDING",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -1912,7 +1912,40 @@
           "verdict": "HOLD_V2_TEST_COVERAGE_MISSING",
           "product_acceptance": false
         }
-      ]
+      ],
+      "route_admission_v2_ci": {
+        "source_sha": "deaf43e5437077b5e91ed41bb676614a00140176",
+        "run_id": 47003873794,
+        "conclusion": "success",
+        "jobs": {
+          "contract": 143903567677,
+          "dds_tk": 143903664770,
+          "terminal": 143904088678
+        },
+        "modules_pass": 18,
+        "admission_tests_pass": 15,
+        "new_v2_tests_pass": 7,
+        "artifacts": [
+          {
+            "id": 15671385506,
+            "sha256": "5cad84cdfd6739450d90c4ea1be368753d32573d1175f3718e28083accabfbe2",
+            "members": 1
+          },
+          {
+            "id": 15670602914,
+            "sha256": "3c71839fbe7f0c0544c408fd946e4c4e2f9b8806f10bdabda3280a7665f4db36",
+            "members": 19
+          },
+          {
+            "id": 15670448268,
+            "sha256": "58d33e8ce23e7b3048c6d571fdbf3ba96829a7556348a689694fa76a5ba220fe",
+            "members": 1
+          }
+        ],
+        "zip_sha_crc_payload": "PASS",
+        "scope": "COMPONENT_REGRESSION_ONLY",
+        "product_acceptance": false
+      }
     }
   }
 }
