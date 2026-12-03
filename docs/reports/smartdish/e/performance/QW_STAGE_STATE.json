@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "P4_04_READY_ISOLATED_NATIVE_EXECUTOR_COST_CONTRAST",
+    "status": "P4_04_READY_NATIVE_INGRESS_CONTRACT_QUALIFICATION",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "Bounded same-CDR isolated actual DDS A/B screen of existing Python executor vs native rclcpp ingress feasibility; exact input receipt, order, faults, timing and no loss; full safety callback semantics unchanged. Do not remove event/QoS checks or move actual product to native until evidence justifies. No general rclpy patch or production port yet. Require meaningful absolute cost; no live RTF projection from isolated cost."
+    "next_action": "Bounded no-motion qualification of full ingress contract: recorded realistic multi-topic concurrent/paced load, original receipt timestamp used for live freshness (not archive time), per-topic order/identity, saturation/backpressure and fail-closed bridge, QoS event/lifecycle/CM/TF/heartbeat/snapshot parity, bounded ownership and process cleanup. Keep Python authoritative and existing guard, no product runtime promotion before independent parity and native CI. Avoid broad rewrite; compare end-to-end absolute CPU and timing, then decide minimal implementation. No extra P3 or MPPI retries."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -5913,7 +5913,7 @@
       }
     },
     "p4": {
-      "status": "P4_04_READY_ISOLATED_NATIVE_EXECUTOR_COST_CONTRAST",
+      "status": "P4_04_READY_NATIVE_INGRESS_CONTRACT_QUALIFICATION",
       "owner_authorization": "OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203",
       "p3_formal_hold_preserved": true,
       "p3_diagnostic_basis": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
@@ -5973,7 +5973,7 @@
       },
       "next_factor": {
         "id": "P4_04_SAFETY_SHADOW_HOTPATH_COST_ATTRIBUTION",
-        "status": "P4_04_FUNCTION_COST_SCREEN_COMPLETE_EXECUTOR_CANDIDATE",
+        "status": "P4_04_NATIVE_INGRESS_COMPONENT_EFFECT_POSITIVE",
         "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
         "scope": "Existing safety shadow process; exact existing product-equivalent callback/snapshot/writer behavior, no motion first",
         "basis": "B1 224.29 CPU-s, MPPI valid 203.68 CPU-s, about 1.05 cores both; processes.json confirms safety child. Function attribution not yet measured. Existing QW04 persistent executor, native contact projection and offline TF retained.",
@@ -6020,7 +6020,56 @@
           "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/tf_graph_screen.py",
           "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/dds_executor_screen.py"
         ],
-        "next": "Bounded same-CDR isolated actual DDS A/B screen of existing Python executor vs native rclcpp ingress feasibility; exact input receipt, order, faults, timing and no loss; full safety callback semantics unchanged. Do not remove event/QoS checks or move actual product to native until evidence justifies. No general rclpy patch or production port yet. Require meaningful absolute cost; no live RTF projection from isolated cost."
+        "next": "Bounded no-motion qualification of full ingress contract: recorded realistic multi-topic concurrent/paced load, original receipt timestamp used for live freshness (not archive time), per-topic order/identity, saturation/backpressure and fail-closed bridge, QoS event/lifecycle/CM/TF/heartbeat/snapshot parity, bounded ownership and process cleanup. Keep Python authoritative and existing guard, no product runtime promotion before independent parity and native CI. Avoid broad rewrite; compare end-to-end absolute CPU and timing, then decide minimal implementation. No extra P3 or MPPI retries.",
+        "native_contrast": {
+          "scope": "ACTUAL_ISOLATED_NATIVE_EXECUTOR_COST_CONTRAST_NOT_PRODUCT",
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T065106Z-300006",
+          "records_per_arm": 4096,
+          "subscriptions": 36,
+          "raw_bytes_order_state_equal": true,
+          "cpu_a_s": 1.682029053,
+          "cpu_b_s": 0.6234384159999999,
+          "cpu_saved_s": 1.058590637,
+          "cpu_reduction_pct": 62.93533605212942,
+          "cpu_per_record_a_us": 410.6516242675781,
+          "cpu_per_record_b_us": 152.20664453125,
+          "wall_a_s": 1.7359605464999999,
+          "wall_b_s": 0.860040107,
+          "wall_reduction_pct": 50.45739324352784,
+          "native_main_cpu_s": 0.3386169245,
+          "native_process_cpu_s": 0.4863601245,
+          "bridge_cpu_s": 0.10556061050000001,
+          "consumer_cpu_s": 0.17926088099999998,
+          "conservative_b_native_process_plus_consumer_s": 0.771181616,
+          "publisher_a_s": 0.043961682,
+          "publisher_b_s": 0.1605044475,
+          "a_repeat_relative_pct": 0.037739776186850094,
+          "b_repeat_relative_pct": 2.849276455238514,
+          "b_max_delivery_ms": 0.415244,
+          "receipt_sha256": "c154f0eb3c4e4d34c9ddce5936831910d855fd39e3c2b5886f5c112ab0b77e61",
+          "harness_failures": [
+            {
+              "stage": "FIRST_NAMESPACE",
+              "reason": "Invalid ROS topic token starting with digit; zero measurements"
+            },
+            {
+              "stage": "FIRST_NATIVE_ARM",
+              "reason": "Socket receive timeout, cleanup child wait timed out; no native valid result; no residual process on subsequent read-only inspection. Exact failing sequence not logged in first attempt."
+            }
+          ],
+          "bounded_recovery": "Native start handshake after spin_once(0), 250ms settle outside measured driver window, stop loop on rclcpp::ok, bounded terminate/kill, per-seq timeout diagnostics. Retain earlier successful A1 receipt from actual stdout; B2/B3/A4 completed under revised harness; interrupted ABBA not uninterrupted. Root cause of first timeout not definitively proven.",
+          "decision": "COMPONENT_EFFECT_POSITIVE_READY_NATIVE_INGRESS_CONTRACT_QUALIFICATION",
+          "product_acceptance": false,
+          "goal_pass": false
+        },
+        "native_contrast_evidence": [
+          "docs/reports/smartdish/e/performance/evidence/p4_native_ingress/result.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_ingress/native_ingress.cpp",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_ingress/compare_ingress.py",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_ingress/CMakeLists.txt",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_ingress/first_python_valid_receipt.json"
+        ]
       },
       "mppi_release": {
         "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
