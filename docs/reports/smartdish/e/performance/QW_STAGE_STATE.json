@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "P4_CONTACT_FIELDS_CANDIDATE_CI_PENDING",
+    "status": "READY_P4_02_MATCHED_RUNTIME_CANDIDATE_REVIEW",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "Native CI, exact actual native-spool offline parity/ABBA CPU replay; if useful, P4 same-condition loaded runtime regression with explicit release; if subthreshold, freeze candidate and select existing next candidate. No P3 rerun or unrelated infrastructure."
+    "next_action": "Review actual runtime parameter wiring and admitted P4-only release; isolate from parked P4-01, implement minimum integration and qualify same-condition loaded comparison. Do not alter P3 admission or run P3 again. If higher-impact safe existing candidate is proven by source/actual evidence, prefer it and document why."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -5913,18 +5913,89 @@
       }
     },
     "p4": {
-      "status": "P4_CONTACT_FIELDS_CANDIDATE_CI_PENDING",
+      "status": "P4_CONTACT_FIELDS_COMPONENT_PASS_PARKED_NEXT_FACTOR_READY",
       "owner_authorization": "OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203",
       "p3_formal_hold_preserved": true,
       "p3_diagnostic_basis": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
       "baseline_runtime": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
       "baseline_report_head": "a04867ac78384c0b1089b2828b4cce6d6e57a671",
       "scope": "SINGLE_FACTOR_NATIVE_CONTACT_PYTHON_ADAPTER_OBJECT_ELISION",
-      "candidate_status": "IMPLEMENTED_NOT_LIVE_QUALIFIED",
+      "candidate_status": "COMPONENT_PASS_NOT_PROMOTED_LOW_ABSOLUTE_COST",
       "first_factor": "CONTACT_FIELDS_DIRECT",
       "actual_cpu_profile_path": "docs/reports/smartdish/e/performance/evidence/p4_contact_fields/p3_cpu_profile_summary.json",
       "next": "Native CI, exact actual native-spool offline parity/ABBA CPU replay; if useful, P4 same-condition loaded runtime regression with explicit release; if subthreshold, freeze candidate and select existing next candidate. No P3 rerun or unrelated infrastructure.",
-      "product_acceptance": false
+      "product_acceptance": false,
+      "candidate_sha": "c02428d46b255f1cea36b643666841b8fe487e94",
+      "ci": {
+        "run_id": 47083388777,
+        "source_sha": "c02428d46b255f1cea36b643666841b8fe487e94",
+        "conclusion": "success",
+        "modules_pass": 23,
+        "modules_total": 23,
+        "new_tests_pass": 4,
+        "dds_tk": {
+          "job": 144173189661,
+          "received": 4,
+          "rendered": 3,
+          "duplicate_skips": 1,
+          "file_wakeups": 1,
+          "goal_count": 0
+        },
+        "artifacts": [
+          {
+            "id": 15706164916,
+            "sha256": "f4e71ada02106a975a735dd286730b21e4f076160c4db110e360debf9d15de0e",
+            "members": 1
+          },
+          {
+            "id": 15706553475,
+            "sha256": "b2847f0d9e0cab76de2f80da9ae5c4c3b8736b52c6e0e680b8f35cf77b08de43",
+            "members": 24
+          },
+          {
+            "id": 15707288448,
+            "sha256": "05adfa6ed080d5d619c7ee4c2dc77a3a93a96057428b97d0e6accddaffb370dc",
+            "members": 1
+          }
+        ],
+        "artifact_sha_crc": "PASS_3_OF_3",
+        "product_acceptance": false
+      },
+      "component_join_evidence": "docs/reports/smartdish/e/performance/evidence/p4_contact_fields/component_join_summary.json",
+      "component_join_report": "docs/reports/smartdish/e/performance/QW_TO_RETURN_P4_CONTACT_FIELDS_COMPONENT_JOIN_EDU_KO.md",
+      "offline_replay": {
+        "rows": 132508,
+        "field_equal": true,
+        "state_equal": true,
+        "cpu_reduction_percent": 17.599424488380976,
+        "absolute_cpu_saved_s": 0.233944136,
+        "whole_rtf_measured": false
+      },
+      "next_factor": {
+        "id": "P4_02_EXISTING_MPPI_BATCH_1500",
+        "screen": {
+          "scope": "P4_EXISTING_QW06_CANDIDATE_SCREEN_NOT_RUNTIME",
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run": "20261203T065106Z-300006",
+          "nav2_yaml_sha256": "140d9f9f0c607dfabe9a9e15e44dbd4e97e7b3bbb12b4a126838e1c2b3da83c1",
+          "single_factor_verified": true,
+          "baseline_batch": 2000,
+          "candidate_batch": 1500,
+          "candidate_canonical_sha256": "006e958d56ebee2a0ef79f8fcaea8fa1e1a4f4fc424e8ee0f55aef6de7986d57",
+          "time_steps": 56,
+          "model_dt": 0.05,
+          "iteration_count": 1,
+          "trajectory_samples_reduction_fraction": 0.25,
+          "speed_accel_limits_unchanged": true,
+          "all_other_yaml_values_equal": true,
+          "actual_candidate_runtime": false,
+          "product_acceptance": false
+        },
+        "priority": "EXISTING_SINGLE_FACTOR_CANDIDATE_NOT_PAYLOAD_CAUSAL_PROOF",
+        "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+        "scope": "REUSE_EXISTING_QW06_GENERATOR_NO_MIXED_FACTOR",
+        "next": "Review actual runtime parameter wiring and admitted P4-only release; isolate from parked P4-01, implement minimum integration and qualify same-condition loaded comparison. Do not alter P3 admission or run P3 again. If higher-impact safe existing candidate is proven by source/actual evidence, prefer it and document why."
+      }
     }
   }
 }
