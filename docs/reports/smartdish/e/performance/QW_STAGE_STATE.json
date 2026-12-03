@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_NEXT_EVIDENCE_BASED_FACTOR_SELECTION",
+    "status": "READY_P4_OWNER_GUARD_FUNCTION_COST_SCREEN",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "PA05 read-only selection of another approved P4 single-factor bottleneck using existing raw/source evidence; native ingress PARK (one instrumented complete run, original shortfall unattributed). Join actual CI before any product runtime admission. No extra native replay, P3/B2/MPPI retry, paid AI, product motion, or full port."
+    "next_action": "Read-only actual Owner guard function cost attribution: tf_check, sync_scan, graph, lease.snapshot and RouteDriver.step using existing source/raw and isolated no-motion fixture. Guard writer PARK, no safety check reduction, no new motion. Preserve native ingress PARK and P3 BAAB HOLD. Join pending CI before any runtime promotion."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -6576,6 +6576,22 @@
         ],
         "ci_status_at_observation": "IN_PROGRESS",
         "report": "docs/reports/smartdish/e/performance/QW_P4_PA02_NATIVE_INGRESS_BOUNDARY_EDU_KO.md"
+      },
+      "pa05_guard_writer_screen": {
+        "scope": "ACTUAL_RAW_GUARD_WRITER_COST_SCREEN_NOT_LIVE_CRITICAL_PATH",
+        "result_sha256": "76b475e56e2e6a5b245dac7d4e397d20036b20cf1c0eb26dd3656ff9f4f30bbd",
+        "source_sha256": "2ba9620f249e597856c285794dad663f3d2c1359f1eb2245ec9c35ca3f39ba42",
+        "rows": 152426,
+        "bytes": 96145469,
+        "exact_bytes": true,
+        "wall_s": 1.3101345610000001,
+        "decision": "PARK_WRITER_ONLY_SUBTHRESHOLD",
+        "execution_origin": "CHAT_TOOL_SENTINELX",
+        "sentinelx_script_job": "script_job_e51d6b41f6e14973baa3286a7a8f843d",
+        "reproduction_script": "scripts/smartdish_qw_p4_guard_writer_screen.py",
+        "script_scope": "PARAMETERIZED_REPRODUCTION_OF_DIRECT_SCREEN_NOT_SEPARATELY_EXECUTED",
+        "product_acceptance": false,
+        "report": "docs/reports/smartdish/e/performance/QW_P4_PA05_GUARD_WRITER_COST_EDU_KO.md"
       }
     }
   }
