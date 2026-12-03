@@ -1,0 +1,8 @@
+# U02 — 실제 Native CI explicit dispatch 및 독립 JOIN
+- WHY: existing PERF explicit dispatch 경로를 QW branch에서 실제 검증.
+- PIN 27b4ab7e9762781f8c1a1996b5ee3d64d26c141d; producer [47017931397](https://github.com/silverbjin/samsung_AXI/actions/runs/47017931397), verify 143952042865 SUCCESS, dispatch 143952142000 SUCCESS; receiver [47017993237](https://github.com/silverbjin/samsung_AXI/actions/runs/47017993237), receive 143952260205 SUCCESS. 양쪽 inactive jobs skipped. explicit dispatch 1회 관측. 이전 CI는 재실행하지 않고 historical terminal read-only 검증.
+- 시간 UTC: producer created 02:13:10, receiver created 02:13:38, producer terminal 02:13:43, receiver terminal 02:13:59. receiver 생성은 producer 종료 5초 전이며 종료 후 receiver 완료까지 16초. 실제 제품 eligible worker 시작 지연 아님.
+- Artifact 15678242427 SHA256 dcce414cead5e3a2a68714a09528a1f66ecfdeac5c0d913605ccc22c77d16292; 15677002168 SHA256 ac5a5117b7f7d69d542e4ff8dd70cf3143fbb3b3e34ec5a9ebe10224af7582a7; 15677202801 SHA256 8a8f46e08ffbda771c5e9e9fa3b572bbe4ca9feb8cf64e7340418caa43dcb1b4. WSL2 gh API GET ZIP download, SHA256 + CRC + payload + exact claim ref verified, elapsed 6.06s. Receiver payload INERT_RECEIVER_VERIFIED, ai_calls=0, local_dispatch=false, product_acceptance=false.
+- 단위 테스트 12/12 WSL2 및 native job 성공. duplicate POST 차단 fixture 검수; live duplicate 재요청은 수행하지 않음. claim ci/qw-copilot-relay-47017931397-1 immutable marker, sha exact PIN. downstream receiver durable dedup 필요.
+- 판정: INERT_RELAY_NATIVE_JOIN_PASS_PRODUCTION_FINALIZER_PENDING. 제품 qualification opt-in finalizer 및 실제 scope는 미완료. Copilot 호출/Local simulation 0, 운영 원장 변경 없음, activation=false. 비용 telemetry 미검증. 신규 권한/설치 없음.
+- NEXT: U03 launcher atomic receipt 통합과 U02 actual qualification finalizer; U04는 이후 진행.

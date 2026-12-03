@@ -9,8 +9,8 @@
   "status": "DEVELOPMENT_INACTIVE",
   "activation": false,
   "next": {
-    "unit": "U02",
-    "status": "WAIT_INERT_RELAY_PRODUCER_RECEIVER_JOIN"
+    "unit": "U03",
+    "status": "READY_INACTIVE_LAUNCHER_ATOMIC_RECEIPT_INTEGRATION"
   },
   "units": [
     {
@@ -58,7 +58,7 @@
       "depends_on": [
         "U01"
       ],
-      "status": "INERT_RELAY_PROBE_REQUESTED",
+      "status": "INERT_RELAY_NATIVE_JOIN_PASS_PRODUCTION_FINALIZER_PENDING",
       "evidence": [
         "SentinelX Windows Python isolated temp:14/14 PASS",
         "WSL2 collector:12/12 PASS",
@@ -77,13 +77,33 @@
           "zip_crc_verified": true
         },
         "WSL2 inert relay fixture 12/12 PASS",
-        "Inert relay request: fixed historical artifact, no AI or Local; await exact source CI"
+        "Inert relay request: fixed historical artifact, no AI or Local; await exact source CI",
+        {
+          "source_sha": "27b4ab7e9762781f8c1a1996b5ee3d64d26c141d",
+          "producer_run": 47017931397,
+          "receiver_run": 47017993237,
+          "producer_jobs": [
+            143952042865,
+            143952142000
+          ],
+          "receiver_job": 143952260205,
+          "claim_ref": "ci/qw-copilot-relay-47017931397-1",
+          "artifact_digests": {
+            "15678242427": "dcce414cead5e3a2a68714a09528a1f66ecfdeac5c0d913605ccc22c77d16292",
+            "15677002168": "ac5a5117b7f7d69d542e4ff8dd70cf3143fbb3b3e34ec5a9ebe10224af7582a7",
+            "15677202801": "8a8f46e08ffbda771c5e9e9fa3b572bbe4ca9feb8cf64e7340418caa43dcb1b4"
+          },
+          "zip_crc": true,
+          "ai_calls": 0,
+          "local_dispatch": false,
+          "product_acceptance": false
+        }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U02_EXPLICIT_DISPATCH_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U02_RELAY_NATIVE_JOIN_EDU_KO.md",
       "limitations": [
-        "Inert probe only; actual CI dispatch pending",
-        "Production opt-in qualification finalizer not implemented",
-        "No live product claim"
+        "Production opt-in qualification finalizer and active scope JOIN pending",
+        "Live producer duplicate retry not attempted; simulated duplicate test PASS",
+        "Receiver is read-only; downstream consumer durable dedup pending"
       ]
     },
     {
