@@ -97,11 +97,27 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_NATIVE_OWNER_GUI_NO_GOAL_LAUNCH_INTEGRATION",
-    "claim": null,
+    "status": "P4_NATIVE_OWNER_NO_GOAL_PAIR_CLAIMED",
+    "claim": {
+      "id": "P4_NATIVE_PAIR_6f5dabb6",
+      "source_sha": "6f5dabb6ce36f76d571670fc324db3e5c4b04b89",
+      "scope": "P4_GUI_AI_OFF_STATIONARY_PAIR",
+      "arms": {
+        "A_PYTHON": {
+          "id": "P4_NATIVE_A_PYTHON_6f5dabb6_300014",
+          "mode": "A_PYTHON",
+          "run_id": "20261203T235627Z-300014"
+        },
+        "B_NATIVE": {
+          "id": "P4_NATIVE_B_NATIVE_6f5dabb6_300015",
+          "mode": "B_NATIVE",
+          "run_id": "20261203T235627Z-300015"
+        }
+      }
+    },
     "job": null,
     "product_acceptance": false,
-    "next_action": "Minimal Owner no-goal GUI native launch integration with exact scope/PIN admission; measure paired AI OFF RTF when admitted. Preserve existing product authority, TF, CM, sensor rates, GUI, original 640x480 and P3 HOLD. No historic 103 root cause investigation or blanket replay."
+    "next_action": "Execute paired stationary actual GUI sessions sequentially with existing owner lock; verify actual raw stats and native termination. No goal or route authority."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -6726,6 +6742,32 @@
         "execution_origin": "CHAT_TOOL_SENTINELX",
         "sentinelx_script_job": "script_job_8a7133b0ff40450bb93630e50738bdbf",
         "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_LIVE_SAFETY_INPUT_EDU_KO.md"
+      },
+      "native_owner_no_goal_release": {
+        "scope": "P4_GUI_AI_OFF_STATIONARY_PAIR",
+        "source_sha": "6f5dabb6ce36f76d571670fc324db3e5c4b04b89",
+        "arms": {
+          "A_PYTHON": {
+            "id": "P4_NATIVE_A_PYTHON_6f5dabb6_300014",
+            "mode": "A_PYTHON",
+            "run_id": "20261203T235627Z-300014"
+          },
+          "B_NATIVE": {
+            "id": "P4_NATIVE_B_NATIVE_6f5dabb6_300015",
+            "mode": "B_NATIVE",
+            "run_id": "20261203T235627Z-300015"
+          }
+        },
+        "motion_authorized": false,
+        "product_acceptance": false,
+        "duration_s": 30,
+        "local_build": "PASS",
+        "local_transport_tests": "5/5 PASS",
+        "order": [
+          "A_PYTHON",
+          "B_NATIVE"
+        ],
+        "retry_budget": 0
       }
     }
   }
