@@ -185,6 +185,15 @@
           "local_simulation": false,
           "raw_qa": false,
           "product_acceptance": false
+        },
+        {
+          "event_id": "57a382aacd671e8aed5760dd08adffd8e9b3f093bbe0914018eb445f61c598cf",
+          "ack_run": 47026337789,
+          "receipt_commit": "4200fcbd84d4e5392ae4f0bb551b8f9a84176134",
+          "source_sha": "7a75c0e2fcfa17328f0a1058f8825e134a0fee2d",
+          "scope": "FRESH_INERT_TRANSPORT_RESTART_RECOVERY",
+          "spool": "ACKED",
+          "product_acceptance": false
         }
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_LOCAL_TRANSPORT_NATIVE_JOIN_EDU_KO.md",
@@ -270,7 +279,7 @@
       "depends_on": [
         "U05"
       ],
-      "status": "INACTIVE_RECONCILE_REPORT_CONTRACT_MATCH",
+      "status": "FRESH_INERT_RESTART_RECOVERY_JOIN_PASS_LIVE_HOLD",
       "evidence": [
         "WSL2 15/15 deterministic reconcile tests PASS",
         {
@@ -324,12 +333,47 @@
           "route": "REPORT_TRANSPORT_ONLY",
           "ack_artifact_sha256": "ea83c8aca0682516fac7757d45b4e8b06be52dd85532bc63605e8fc1b3aec534",
           "product_acceptance": false
+        },
+        {
+          "scope": "FRESH_INERT_TRANSPORT_RESTART_RECOVERY",
+          "source_sha": "7a75c0e2fcfa17328f0a1058f8825e134a0fee2d",
+          "producer_run": 47026036017,
+          "receiver_run": 47026246766,
+          "ack_run": 47026337789,
+          "contract_modules": 28,
+          "recovery_tests": 15,
+          "dds_tk_pass": true,
+          "event_id": "57a382aacd671e8aed5760dd08adffd8e9b3f093bbe0914018eb445f61c598cf",
+          "event_digest": "1e4c020fc43c07d89ab887d3845836b1b84fcd4ac923c5a1977f223d423f7efb",
+          "local_run": "20261203T031532Z-47026246766",
+          "receipt_commit": "4200fcbd84d4e5392ae4f0bb551b8f9a84176134",
+          "report_commit": "19e5d40e5fa59f8e9fb1473e5757cd20e190813b",
+          "raw_archive_sha256": "4ca38a98c3cda0eee17a054a693d0e7a5fde2109baa9e2118eea3a7e1412f43a",
+          "receipt_sha256": "968eda20188f228f26de179f21a72744742a28294e66dc7af9f31b49651fd4c4",
+          "artifact_digests": {
+            "15682210128": "796cee9d3e8f350688c0d981fb1e4d0ade737ef10c76d6f0471c27d2e2d76bee",
+            "15681118494": "4c27adc207ed5fd0ec3577de66bd14ef21d07e47ce9d270fc471c35225915551",
+            "15681002238": "4298ac5195c03afc15cfa9ba7f854b07b37997f42ff3af951ee06d93c7915e16",
+            "15680884757": "cfc79b644eb9f7964ade9013ca286d9ecea4e4a51e19ea64eb95e717470a3e45",
+            "15680889863": "c800365599fc271f34cb98d294197c4963890c5ad972ee6dc7aee22fb837121b",
+            "15681561739": "ea83c8aca0682516fac7757d45b4e8b06be52dd85532bc63605e8fc1b3aec534"
+          },
+          "producer_exit_without_ack_join": true,
+          "ack_run_discovered_without_input": true,
+          "scanner_elapsed_s": 32.184,
+          "consumer_total_s": 35.99,
+          "spool": "ACKED",
+          "duplicate_noop": true,
+          "raw_retained": true,
+          "ai_calls": 0,
+          "product_simulation": false,
+          "product_acceptance": false
         }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U06_57a382aacd671e8aed5760dd08adffd8e9b3f093bbe0914018eb445f61c598cf_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U06_FRESH_RESTART_RECOVERY_JOIN_EDU_KO.md",
       "limitations": [
-        "New restart recovery fixture tests and actual WSL2 no-op on existing sealed event pass; new live crash before ACK/report and persistent scheduler not proven",
-        "No product successor dispatch, live AI or product acceptance"
+        "Actual new transport producer exit then separate recovery process discovers ACK and seals; no product motion/raw QA or AI repair",
+        "Not a forced process crash; persistent dispatcher not installed; U07/U08 actual product cycles not credited"
       ]
     },
     {
