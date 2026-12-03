@@ -1,0 +1,20 @@
+{
+  "mode": "B_native",
+  "sent": 4096,
+  "received": 4096,
+  "per_topic_exact": true,
+  "errors": [],
+  "reader_cpu_s": 0.767420864,
+  "native": {
+    "status": "COMPLETE",
+    "received": 4096,
+    "committed": 4096,
+    "qos_events": 0,
+    "process_cpu_ns": 1063507302
+  },
+  "total_consumer_cpu_s": 1.830928166,
+  "wall_to_last_accept_s": 4.860936106,
+  "state_sha256": "6b7758a5d0585a8834296c9c4b611a09c2c3a0ef030504d248f76492d851fc33",
+  "input_faults": {},
+  "contact_fault": null
+}

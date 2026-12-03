@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_NATIVE_SENSOR_CONTACT_CRC_QUALIFICATION",
+    "status": "READY_P4_NATIVE_SENSOR_CONTACT_CONTINUOUS_ADAPTER",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "Qualify scoped sensor/contact native CRC transport on actual original raw CDR with Python baseline; preserve TF/CM/identity and existing safety logic; historical 103 loss is record-only. No motion or product admission."
+    "next_action": "Implement continuous bounded IPC adapter in isolated no-motion scope, retain Python authority and actual original freshness. No historical loss analysis. Qualify live integration before product activation. Pursue matched product RTF and automation event route."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -6676,6 +6676,21 @@
         "analysis": "ONLY_IF_REQUIRED_FOR_CURRENT_RTF_OR_SAFETY",
         "preserve_current_safety": true,
         "target_rtf": 80
+      },
+      "native_sensor_contact_crc": {
+        "scope": "ISOLATED_PACED_SENSOR_CONTACT_NOT_PRODUCT",
+        "source_pin": "012e25fdb811f64b2595fabff6d9ca1c4bb9ec20",
+        "receipt_sha256": "7fef023e5fc20a63b0ee015dbaf2381f9cd5d6a01fdeffa4345ae2f6c5a7e30b",
+        "binary_sha256": "cdb3018904fdbbb66e059bfb62dbff1aa98b79a757cac678d2809896a65b6b09",
+        "cpu_reduction_pct": 32.57833384019341,
+        "records": 4096,
+        "topics": 31,
+        "unit_tests": "5/5 PASS",
+        "decision": "CONTINUE_MINIMAL_LIVE_ADAPTER",
+        "product_acceptance": false,
+        "execution_origin": "CHAT_TOOL_SENTINELX",
+        "sentinelx_script_job": "script_job_5558e4848ae34a3fa8e5ac9dd4a30a1d",
+        "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_SENSOR_CONTACT_CRC_EDU_KO.md"
       }
     }
   }

@@ -1,0 +1,28 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Found rclcpp: 28.1.23 (/opt/ros/jazzy/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 8.4.5 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+-- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.3")  
+-- Configuring done (3.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jinho/.local/state/smartdish-rtf-stage-evidence/p4-native-sensor-contact-crc/build
+[ 50%] Building CXX object CMakeFiles/p4_native_ingress.dir/native_ingress.cpp.o
+[100%] Linking CXX executable p4_native_ingress
+[100%] Built target p4_native_ingress
+{"mode": "A_python", "sent": 4096, "received": 4096, "per_topic_exact": true, "errors": [], "reader_cpu_s": 2.715637673, "native": null, "total_consumer_cpu_s": 2.715637673, "wall_to_last_accept_s": 4.861030614, "state_sha256": "6b7758a5d0585a8834296c9c4b611a09c2c3a0ef030504d248f76492d851fc33", "input_faults": {}, "contact_fault": null}
+{"mode": "B_native", "sent": 4096, "received": 4096, "per_topic_exact": true, "errors": [], "reader_cpu_s": 0.767420864, "native": {"status": "COMPLETE", "received": 4096, "committed": 4096, "qos_events": 0, "process_cpu_ns": 1063507302}, "total_consumer_cpu_s": 1.830928166, "wall_to_last_accept_s": 4.860936106, "state_sha256": "6b7758a5d0585a8834296c9c4b611a09c2c3a0ef030504d248f76492d851fc33", "input_faults": {}, "contact_fault": null}
+{"scope": "ISOLATED_PACED_SENSOR_CONTACT_NOT_PRODUCT", "source_records": 4096, "topic_count": 31, "arms": [{"mode": "A_python", "sent": 4096, "received": 4096, "per_topic_exact": true, "errors": [], "reader_cpu_s": 2.715637673, "native": null, "total_consumer_cpu_s": 2.715637673, "wall_to_last_accept_s": 4.861030614, "state_sha256": "6b7758a5d0585a8834296c9c4b611a09c2c3a0ef030504d248f76492d851fc33", "input_faults": {}, "contact_fault": null}, {"mode": "B_native", "sent": 4096, "received": 4096, "per_topic_exact": true, "errors": [], "reader_cpu_s": 0.767420864, "native": {"status": "COMPLETE", "received": 4096, "committed": 4096, "qos_events": 0, "process_cpu_ns": 1063507302}, "total_consumer_cpu_s": 1.830928166, "wall_to_last_accept_s": 4.860936106, "state_sha256": "6b7758a5d0585a8834296c9c4b611a09c2c3a0ef030504d248f76492d851fc33", "input_faults": {}, "contact_fault": null}], "complete": true, "cpu_reduction_pct": 32.57833384019341, "product_acceptance": false, "motion": false}
