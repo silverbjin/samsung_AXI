@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_02_MATCHED_RUNTIME_CANDIDATE_REVIEW",
+    "status": "P4_MPPI_MATCHED_CANDIDATE_CI_PENDING",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "Review actual runtime parameter wiring and admitted P4-only release; isolate from parked P4-01, implement minimum integration and qualify same-condition loaded comparison. Do not alter P3 admission or run P3 again. If higher-impact safe existing candidate is proven by source/actual evidence, prefer it and document why."
+    "next_action": "Join candidate common CI artifacts and local component checks. Only then register P4 mppi_release and one exclusive loaded regression claim. Strict P4 reviewer, baseline exact fingerprint except params, existing safety and physical gates. No P3 arm or product promotion."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -5913,7 +5913,7 @@
       }
     },
     "p4": {
-      "status": "P4_CONTACT_FIELDS_COMPONENT_PASS_PARKED_NEXT_FACTOR_READY",
+      "status": "P4_MPPI_MATCHED_CANDIDATE_CI_PENDING",
       "owner_authorization": "OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203",
       "p3_formal_hold_preserved": true,
       "p3_diagnostic_basis": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
@@ -5994,7 +5994,9 @@
         "priority": "EXISTING_SINGLE_FACTOR_CANDIDATE_NOT_PAYLOAD_CAUSAL_PROOF",
         "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
         "scope": "REUSE_EXISTING_QW06_GENERATOR_NO_MIXED_FACTOR",
-        "next": "Review actual runtime parameter wiring and admitted P4-only release; isolate from parked P4-01, implement minimum integration and qualify same-condition loaded comparison. Do not alter P3 admission or run P3 again. If higher-impact safe existing candidate is proven by source/actual evidence, prefer it and document why."
+        "next": "Review actual runtime parameter wiring and admitted P4-only release; isolate from parked P4-01, implement minimum integration and qualify same-condition loaded comparison. Do not alter P3 admission or run P3 again. If higher-impact safe existing candidate is proven by source/actual evidence, prefer it and document why.",
+        "status": "P4_MPPI_MATCHED_CANDIDATE_CI_PENDING",
+        "integration_scope": "P4 distinct claim on existing loaded route machinery; frozen P3 read-only readiness reuse; exact normalized params baseline and live batch verification; parked adapter restored"
       }
     }
   }
