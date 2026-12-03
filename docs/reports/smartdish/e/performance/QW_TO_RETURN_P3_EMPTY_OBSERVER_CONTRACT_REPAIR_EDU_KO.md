@@ -7,3 +7,7 @@ CI 47052030378: 기존 21/21 modules PASS, 신규 module import numpy missing, D
 
 ## 두 번째 CI 및 Python 환경 수정
 CI 47052302308: install step success, 기존 21/21 PASS, 신규 module numpy import fail 반복. Contract/terminal ZIP SHA256 및 CRC PASS. Qualification subprocess는 PYTHONNOUSERSITE=1; user-site 설치 경로 배제 가능성. 설치 위치의 원인은 아직 직접 확인하지 못함. 별도 runner-temp venv로 install/import smoke/main/subprocess interpreter를 통일하고 PYTHONNOUSERSITE 유지. 신규 실행 요청. Runtime과 safety gate 수정 없음.
+
+## 세 번째 CI 및 Local JOIN
+- 실행 PIN 7ad6a887ebcc5717909bbda1ab20af732fc7d6c6. CI47052586186 실제 3/3 jobs success, run_attempt1; contract artifact 15693088028 (23 members), DDS/Tk 15693955321 (actual event received4/render3/duplicate1/file wake1/goals0), terminal 15692479191. SHA256/CRC 3/3 검증 및 source/run/contract identity 확인. 기존 21 모듈 및 신규 모듈 모두 PASS, 신규 7 tests PASS (실제 LiveSafetyInputs.bind/IdentityInbox, 단위 scope mock; 실제 ROS 주행 검수는 아님).
+- 동일 PIN Local WSL2 compile 및 6 test modules 63/63 PASS, exit0 6.98s, 기존 host D3D12 NVIDIA RTX3060, lock 관측 가능, SentinelX running/orphaned 0. 실제 exclusive lock은 launcher에서 확보. 기존 A1 실패 claim 종료 2026-12-03T06:50:28.614Z, CLOSED_TERMINAL_FAILURE_PRESERVED_NOT_JOINED. 실패 archive/관측 RED/탐색 증거 보존. B1 기존 정상 JOIN은 historical release에 보존. 기존 정식 동일 SHA 비교 조건에 따라 새 cohort P3_OBSERVER_REPAIR_7ad6a887 구성. 새 코호트 B1부터, 기존 성공 결과를 새 PIN으로 재표기 금지. 실제 live identity ACK9/9, observer clean, raw QA 및 BAAB 아직 미실행. 제품 인수 HOLD, shutdown RED 기존 계약 유지. PR95/main 수정 없음. 직접 제품 수정으로 actual AI repair 0.
