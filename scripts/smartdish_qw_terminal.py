@@ -10,6 +10,8 @@ FIELDS = {"repo","branch","workflow_path","event_kind","source_sha","ledger_head
           "exit_code","first_fault","started_at","finished_at","artifact_sha256",
           "receipt_sha256","reviewer_sha","evidence_summary","product_acceptance"}
 HASH = re.compile(r"[0-9a-f]{64}")
+TRANSPORT_SCOPE = "QW_LOCAL_TRANSPORT_ONLY"
+TRANSPORT_STAGE = "AUTOMATION_U04"
 
 def canonical(value):
     return json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=True,
@@ -28,7 +30,12 @@ def validate(event):
     require(type(event) is dict and set(event)==FIELDS,"ENVELOPE_FIELDS")
     require(event["repo"]==REPO and event["branch"]==BRANCH
             and event["workflow_path"]==WORKFLOW,"PRODUCER_SCOPE")
-    require(event["scope_id"]==SCOPE and event["stage_id"]==STAGE,"STAGE_SCOPE")
+    regular=event["scope_id"]==SCOPE and event["stage_id"]==STAGE
+    transport=(event["scope_id"]==TRANSPORT_SCOPE and event["stage_id"]==TRANSPORT_STAGE
+               and event["event_kind"]=="LOCAL" and event["status"]=="HOLD"
+               and type(event["evidence_summary"]) is dict
+               and event["evidence_summary"].get("transport_only") is True)
+    require(regular or transport,"STAGE_SCOPE")
     require(event["event_kind"] in ("CI","LOCAL"),"KIND")
     require(event["product_acceptance"] is False,"PRODUCT_ACCEPTANCE")
     for k in ("source_sha","ledger_head","reviewer_sha"):

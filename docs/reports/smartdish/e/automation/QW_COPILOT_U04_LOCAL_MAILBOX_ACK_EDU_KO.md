@@ -1,0 +1,5 @@
+# U04 — Inert Local mailbox / ACK 계약
+- WHY: U02 실제 qualification receiver artifact를 독립 mailbox로 검증하고 기존 gh 인증을 이용해 WSL2 terminal의 최소 envelope를 GitHub로 전달. Local raw 파일은 전송하지 않는다.
+- 변경 scripts/smartdish_qw_terminal.py, scripts/smartdish_qw_local_dispatch.py, scripts/smartdish_qw_local_relay.py, tests/test_smartdish_qw_local_relay.py, .github/workflows/smartdish-qw-local-transport.yml; parent 1f3ddbd6fdc08cdcac2d64de67642c8cccc66bca. transport-only scope (HOLD, raw_qa=false, product_acceptance=false)는 기존 P3 scope와 분리하며 AI 및 motion 권한 없음. exact receiver/CI artifact SHA/CRC, host/HEAD, source/reviewer PIN/claim binding. GitHub receipt는 고정 경로 단일 diff, isolated create-only ref, parent SHA 확인. ACK workflow read-only. ambiguous POST는 자동 재전송하지 않음.
+- 검수 WSL2 11/11 신규 fixture PASS, py_compile 2 files PASS, 0.43s. Native receipt POST/ACK 미실행. 제품 Claim B1 JOIN pending, 운영 lock 사용 및 실제 simulation 없음. U04 전체 L2 PASS 아님. activation=false.
+- NEXT: exact controller PIN에서 실제 기존 gh auth로 inert local terminal → scoped receipt commit → read-only ACK → Local spool ACKED. 원본은 Local에만 보존. 이후 별도 실제 제품 admission 계약 필요.

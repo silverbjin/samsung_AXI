@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U04",
-    "status": "READY_INACTIVE_LOCAL_MAILBOX_AND_ACK_CONTRACT"
+    "status": "READY_INERT_LOCAL_TRANSPORT_ROUNDTRIP_PROBE"
   },
   "units": [
     {
@@ -158,9 +158,15 @@
         "U02",
         "U03"
       ],
-      "status": "READY_INACTIVE",
-      "evidence": [],
-      "report": null
+      "status": "INERT_MAILBOX_ACK_COMPONENT_PASS",
+      "evidence": [
+        "WSL2 isolated mailbox/receipt/transport scope 11/11 PASS; compile PASS"
+      ],
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_LOCAL_MAILBOX_ACK_EDU_KO.md",
+      "limitations": [
+        "Actual inert transport roundtrip not yet executed",
+        "No P3 product claim/lock/launcher or raw QA admission; no live product execution"
+      ]
     },
     {
       "id": "U05",
