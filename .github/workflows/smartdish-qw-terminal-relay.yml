@@ -1,4 +1,5 @@
 name: SmartDish QW inert terminal relay probe
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'local_ack' && format('QW local ACK {0}', inputs.receipt_event_id) || 'SmartDish QW inert terminal relay probe' }}
 on:
   push:
     branches: [feat/smartdish-qw-copilot-continuation]

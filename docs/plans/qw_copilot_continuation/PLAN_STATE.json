@@ -9,8 +9,8 @@
   "status": "DEVELOPMENT_INACTIVE_LIVE_GATES_HOLD",
   "activation": false,
   "next": {
-    "unit": "U05",
-    "status": "HOLD_LIVE_REPAIR_SCOPE_BILLING_AND_PRODUCT_CLAIM"
+    "unit": "U06",
+    "status": "READY_EXISTING_TRANSPORT_RESTART_READONLY_NOOP_PROBE"
   },
   "units": [
     {
@@ -28,7 +28,8 @@
         "SentinelX:Free:1/1",
         "Existing Local gh write/explicit dispatch and ACK transport verified (U04), not product dispatcher authority",
         "2026-12-03 billing AI-credit and overall usage GET both HTTP404: gh reports missing user scope; no auth refresh or permission changes",
-        "Product delegated-d.lock was free at observation, not ongoing authorization"
+        "Product delegated-d.lock was free at observation, not ongoing authorization",
+        "Browser connector could not access originating browser context; UI billing not verified. GitHub official budget REST endpoints are organization/enterprise, not personal budget proof."
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U00_READ_ONLY_AUDIT_EDU_KO.md",
       "activation_blockers": [
@@ -269,7 +270,7 @@
       "depends_on": [
         "U05"
       ],
-      "status": "ATOMIC_REPORT_COMMIT_AND_NATIVE_REGRESSION_PASS_INACTIVE",
+      "status": "INACTIVE_RESTART_RECOVERY_COMPONENT_PASS",
       "evidence": [
         "WSL2 15/15 deterministic reconcile tests PASS",
         {
@@ -302,11 +303,14 @@
           "worker_status": "HOLD_NO_APPROVED_REPAIR_CONTRACT",
           "ai_calls": 0,
           "product_acceptance": false
-        }
+        },
+        "WSL2 restart recovery 15/15 new fixture tests PASS; no new dispatch",
+        "B1 runtime->reviewer compare ahead3 behind0: only reviewer/test/request/2 reports/ledger changed, product runtime files unchanged"
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U06_fa88349aacfdef9cb062dc622ba0dd464066476cf7c1c8e46ec1870fa0fad404_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U06_LOCAL_RECOVERY_EDU_KO.md",
       "limitations": [
-        "Actual atomic report commit and replay no-op proven; live product reconciliation/automatic successor not activated"
+        "Bounded inert recovery only; autonomous persistent scheduling not installed; actual new crash roundtrip unproven",
+        "Product dispatch/repair blocked; no live successor dispatch"
       ]
     },
     {
