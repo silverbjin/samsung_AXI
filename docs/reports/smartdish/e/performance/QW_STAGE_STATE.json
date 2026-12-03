@@ -80,22 +80,15 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "P3_ROUTE_ARM_RUNNING",
-    "source_sha": "0717875bad1a35ae54c9c227ac83d07065fff534",
-    "run_id": "20261203T005237Z-300003",
-    "arm": "B1_LOADED",
+    "status": "READY_P3_LOCALIZATION_STARTUP_FIX_CI_JOIN",
     "claim": {
-      "id": "P3_B1_0717875_300003",
-      "parent_head": "0717875bad1a35ae54c9c227ac83d07065fff534",
-      "source_sha": "0717875bad1a35ae54c9c227ac83d07065fff534",
-      "run_id": "20261203T005237Z-300003",
-      "arm": "B1_LOADED",
-      "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM"
+      "id": "P3_LOC_FIX_AFTER_300003",
+      "parent_head": "a58bd620dfdf58a08413a88310ae604d455fcd0a",
+      "scope": "P3_ONLY_MANAGER_DISCOVERY_FIX_NO_MOTION"
     },
+    "prior_job": "job_7a120cfdc2c0",
     "product_acceptance": false,
-    "next_action": "JOIN B1_LOADED actual terminal and independently replay exact raw archive using pinned reviewer; never dispatch next arm until verified.",
-    "job": "job_7a120cfdc2c0",
-    "release_join": "aef04daba475ffbe4fc9d0604e71c8a23fa0acf7"
+    "next_action": "Join changed PIN CI 21 modules including 6 localization tests, Local pinned preflight, reissue release claim on new exact PIN for B1 only. No same-condition repeat."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1514,7 +1507,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_GUI_B1_RUNNING",
+    "status": "P3_B1_LOCALIZATION_STARTUP_FIX_CI_PENDING",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1686,7 +1679,7 @@
       }
     },
     "p3": {
-      "status": "P3_GUI_B1_RUNNING",
+      "status": "P3_B1_LOCALIZATION_STARTUP_FIX_CI_PENDING",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -2116,12 +2109,68 @@
           "source_sha": "0717875bad1a35ae54c9c227ac83d07065fff534",
           "release_join": "aef04daba475ffbe4fc9d0604e71c8a23fa0acf7",
           "job": "job_7a120cfdc2c0",
-          "status": "SENTINELX_RUNNING",
+          "status": "TERMINAL_FAILED_BEFORE_MOTION",
           "archive": "~/.local/state/smartdish-e-product/0717875bad1a35ae54c9c227ac83d07065fff534/runs/20261203T005237Z-300003/a04-live.tar.gz",
           "terminal_receipt": "~/.local/state/smartdish-rtf-stage-evidence/qw07-native-20261203T005237Z-300003/terminal_receipt.json",
-          "product_acceptance": false
+          "product_acceptance": false,
+          "terminal": {
+            "finished_at": "2026-12-03T00:59:07.099471Z",
+            "duration_s": 335.35,
+            "exit": 1,
+            "archive_sha256": "756e4f4277fb13fd5d33acc83f57fcd4f46e7785b9c6c36b8813451afbcbe820",
+            "archive_outer_sha_verified": true,
+            "first_error": "E_NAV_STARTUP_DISCOVERY_TIMEOUT",
+            "startup_calls": 0,
+            "goal_count": 0,
+            "direct_velocity_count": 0,
+            "observed_odom_count": 8596,
+            "scan_count": 1722,
+            "odom_max_displacement_m": 9.463544283810268e-15,
+            "map_received": false,
+            "amcl_received": false,
+            "tf_ready": false,
+            "localization_change_state_response_timeout": true,
+            "localization_manager_forced_child": true,
+            "cleanup_remaining": [],
+            "product_acceptance": false
+          }
+        },
+        "status": "INVALIDATED_BY_SOURCE_CHANGE"
+      },
+      "failed_route_attempts": [
+        {
+          "arm": "B1_LOADED",
+          "run_id": "20261203T005237Z-300003",
+          "source_sha": "0717875bad1a35ae54c9c227ac83d07065fff534",
+          "release_join": "aef04daba475ffbe4fc9d0604e71c8a23fa0acf7",
+          "job": "job_7a120cfdc2c0",
+          "status": "TERMINAL_FAILED_BEFORE_MOTION",
+          "archive": "~/.local/state/smartdish-e-product/0717875bad1a35ae54c9c227ac83d07065fff534/runs/20261203T005237Z-300003/a04-live.tar.gz",
+          "terminal_receipt": "~/.local/state/smartdish-rtf-stage-evidence/qw07-native-20261203T005237Z-300003/terminal_receipt.json",
+          "product_acceptance": false,
+          "terminal": {
+            "finished_at": "2026-12-03T00:59:07.099471Z",
+            "duration_s": 335.35,
+            "exit": 1,
+            "archive_sha256": "756e4f4277fb13fd5d33acc83f57fcd4f46e7785b9c6c36b8813451afbcbe820",
+            "archive_outer_sha_verified": true,
+            "first_error": "E_NAV_STARTUP_DISCOVERY_TIMEOUT",
+            "startup_calls": 0,
+            "goal_count": 0,
+            "direct_velocity_count": 0,
+            "observed_odom_count": 8596,
+            "scan_count": 1722,
+            "odom_max_displacement_m": 9.463544283810268e-15,
+            "map_received": false,
+            "amcl_received": false,
+            "tf_ready": false,
+            "localization_change_state_response_timeout": true,
+            "localization_manager_forced_child": true,
+            "cleanup_remaining": [],
+            "product_acceptance": false
+          }
         }
-      }
+      ]
     }
   }
 }

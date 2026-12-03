@@ -259,7 +259,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         evidence["passive_rviz_requested"]=passive
         fps=frame_rate(os.environ)
         if fps==10:evidence["qw02_rviz_fps"]=fps
-        launch_file,launch_manifest=prepare_launch_overlay(static/"launch_overlay",map_path if a.motion else None,explicit_nav_start=product_session is not None,passive_rviz=passive,rviz_fps=fps)
+        launch_file,launch_manifest=prepare_launch_overlay(static/"launch_overlay",map_path if a.motion else None,explicit_nav_start=product_session is not None,passive_rviz=passive,rviz_fps=fps,explicit_localization_start=p3_route)
         evidence["launch_overlay"]=launch_manifest
         cmd=["ros2","launch",str(launch_file),"gui:=false" if owner is None else "gui:=true",
              "robot_sdf:="+str(robot),"world_file:="+str(static/"world.sdf"),"bridge_config:="+str(bridgefile),
@@ -360,6 +360,21 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             from smartdish_e_product_manager_gate import explicit_navigation_start
             nav_manage,nav_active=manager_clients["lifecycle_manager_navigation"]
             deadline=time.monotonic()+200.
+            if p3_route:
+                from smartdish_e_product_manager_gate import explicit_localization_start
+                lm,la=manager_clients["lifecycle_manager_localization"]
+                local_services={"/"+n+"/"+verb for n in ("map_server","amcl") for verb in ("change_state","get_state")}
+                loc_control=dict(source_sha=evidence["source_sha"],run_id=evidence["run_id"])
+                evidence["localization_startup_control"]=loc_control
+                def local_discovery():
+                    names={n for n,_ in node.get_service_names_and_types()}
+                    flags={n:n in names for n in sorted(local_services)}
+                    flags.update(local_manage=lm.service_is_ready(),local_active=la.service_is_ready(),clock=len(clock)>=3,scan=state["scan"]>=3,odom=state["odom"]>=3,pose=bool(phys.fresh_pose(ROBOT)),stop=phys.stop.verified(time.monotonic()))
+                    return flags
+                def local_start(seconds):
+                    req=ManageLifecycleNodes.Request();req.command=ManageLifecycleNodes.Request.STARTUP
+                    return manager_response(node,proc,rclpy,lm,req,seconds,spin=spin)
+                explicit_localization_start(local_discovery,lambda seconds:manager_response(node,proc,rclpy,la,Trigger.Request(),seconds,spin=spin),local_start,spin,loc_control,deadline=deadline)
             required_services={"/"+n+"/"+verb for n in NAV_MANAGED_NODES for verb in ("change_state","get_state")}
             amcl_state=node.create_client(GetState,"/amcl/get_state")
             amcl_nomotion=node.create_client(Empty,"/request_nomotion_update")
