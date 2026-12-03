@@ -80,38 +80,24 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "READY_P3_A2_EMPTY_ADMISSION",
-    "arm": "A2_EMPTY",
+    "status": "P3_ROUTE_ARM_CLAIMED",
     "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-    "claim": null,
-    "job": null,
-    "prior_terminal_join": {
-      "status": "TERMINAL_JOINED_DIAGNOSTIC_SHUTDOWN_RED",
-      "claim_id": "P3_A1_7ad6a887_300007",
-      "claim_status": "CLOSED_FULL_RAW_JOIN",
-      "job": "job_7e0e07b2e05e",
-      "run_id": "20261203T070613Z-300007",
+    "run_id": "20261203T081950Z-300008",
+    "arm": "A2_EMPTY",
+    "claim": {
+      "id": "P3_A2_7ad6a887_300008",
+      "parent_head": "3dc322dff807c1e1ceff5d50b6e5ab1680fa79f5",
       "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-      "reviewer_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-      "archive_sha256": "fc02e733be4a27ce04a6fe7c18d02b3de13a6d98c23c80cd762f0e3a1820e0ca",
-      "full_review_receipt_path": "docs/reports/smartdish/e/performance/evidence/p3_a1_20261203T070613Z-300007/full_review.json",
-      "full_review_receipt_sha256": "f37dcefb3038383935e0d9aaf022cfec2ac9e2ab8974bcbba3f60b2a5adfad05",
-      "manifest_sha256": "f907c013b0737dc51a21e3757b69ee2c233df78a064570744b3ae9b9a63e00a8",
-      "observer_identity_path": "docs/reports/smartdish/e/performance/evidence/p3_a1_20261203T070613Z-300007/observer_identity.json",
-      "observer_identity_sha256": "57188e90c22aff8ca7abd60c72ec3fba3f4eb266acb6099ec1cfa6c71d8ffe39",
-      "goal_uuid": "dfd61e006be543c89c4e89a7b9267340",
-      "ci_run_id": 47052586186,
-      "ci_artifact_join": "PASS_3_OF_3",
-      "owner_acceptance": "HOLD",
-      "product_acceptance": false,
-      "local_started_at": "2026-12-03T07:06:39.239909+00:00",
-      "local_finished_at": "2026-12-03T07:13:25.654480+00:00",
-      "review_capture_started_at": "2026-12-03T08:18:38.385Z",
-      "review_capture_finished_at": "2026-12-03T08:18:56.689Z",
-      "execution_origin": "CHAT_TOOL_SENTINELX"
+      "run_id": "20261203T081950Z-300008",
+      "arm": "A2_EMPTY",
+      "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
+      "created_at": "2026-12-03T08:19:50.551Z",
+      "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+      "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887"
     },
+    "job": null,
     "product_acceptance": false,
-    "next_action": "Repaired EMPTY A1 full join, fingerprint matches B1. Acquire one new A2 claim at latest HEAD; same runtime; no duplicate. Final route/effect/drift comparison after four arms."
+    "next_action": "Dispatch once via existing pinned launcher. Actual EMPTY observer ACK 9/9 and independent full JOIN before B2."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1530,7 +1516,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_OBSERVER_REPAIR_A1_JOINED_A2_READY",
+    "status": "P3_OBSERVER_REPAIR_A2_CLAIMED",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1702,7 +1688,7 @@
       }
     },
     "p3": {
-      "status": "P3_OBSERVER_REPAIR_A1_JOINED_A2_READY",
+      "status": "P3_OBSERVER_REPAIR_A2_CLAIMED",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -3530,7 +3516,24 @@
             "full_review_receipt_sha256": "f37dcefb3038383935e0d9aaf022cfec2ac9e2ab8974bcbba3f60b2a5adfad05"
           }
         ],
-        "active_arm": null,
+        "active_arm": {
+          "arm": "A2_EMPTY",
+          "run_id": "20261203T081950Z-300008",
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "status": "CLAIMED_NOT_DISPATCHED",
+          "claim": {
+            "id": "P3_A2_7ad6a887_300008",
+            "parent_head": "3dc322dff807c1e1ceff5d50b6e5ab1680fa79f5",
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run_id": "20261203T081950Z-300008",
+            "arm": "A2_EMPTY",
+            "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
+            "created_at": "2026-12-03T08:19:50.551Z",
+            "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+            "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887"
+          },
+          "product_acceptance": false
+        },
         "completed_arms": [
           {
             "arm": "B1_LOADED",
