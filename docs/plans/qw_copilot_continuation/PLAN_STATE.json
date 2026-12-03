@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U02",
-    "status": "READY_INACTIVE_CI_COLLECTOR_AND_FINALIZER_IMPLEMENTATION"
+    "status": "READY_INACTIVE_FINALIZER_AND_EXPLICIT_DISPATCH_DESIGN"
   },
   "units": [
     {
@@ -60,13 +60,28 @@
       ],
       "status": "PARTIAL_COMPONENT_TEST_PASS_INACTIVE",
       "evidence": [
-        "SentinelX Windows Python isolated temp:14/14 PASS"
+        "SentinelX Windows Python isolated temp:14/14 PASS",
+        "WSL2 collector:12/12 PASS",
+        {
+          "artifact_id": 15674757041,
+          "artifact_sha256": "cfb97d624bb5c346ecb7629cd34468a0681411a63849e25a8756ab1638decdb6",
+          "component_pass": true,
+          "dispatch_authorized": false,
+          "job_id": 143929086000,
+          "product_acceptance": false,
+          "receipt_sha256": "6273700bc7903b0e9a6f83667d60ba9f413320ea84e3de53ef27661621ba92a4",
+          "run_attempt": 1,
+          "run_id": 47011034000,
+          "source_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+          "status": "HISTORICAL_READ_ONLY",
+          "zip_crc_verified": true
+        }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U02_TERMINAL_ENVELOPE_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U02_CI_COLLECTOR_EDU_KO.md",
       "limitations": [
-        "API collector, artifact CRC verification and durable claim not implemented",
         "Qualification finalizer and explicit dispatch not implemented",
-        "Native CI not run"
+        "Attempt >1 fails closed; attempt-qualified artifact contract required",
+        "No live claim or Native CI"
       ]
     },
     {
