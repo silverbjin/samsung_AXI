@@ -9,8 +9,8 @@
   "status": "DEVELOPMENT_INACTIVE",
   "activation": false,
   "next": {
-    "unit": "U02",
-    "status": "READY_EXACT_PIN_QUALIFICATION_FINALIZER_NATIVE_PROBE"
+    "unit": "U04",
+    "status": "READY_INACTIVE_LOCAL_MAILBOX_AND_ACK_CONTRACT"
   },
   "units": [
     {
@@ -58,7 +58,7 @@
       "depends_on": [
         "U01"
       ],
-      "status": "OPT_IN_QUALIFICATION_FINALIZER_COMPONENT_PASS_INACTIVE",
+      "status": "QUALIFICATION_FINALIZER_NATIVE_JOIN_PASS_INACTIVE",
       "evidence": [
         "SentinelX Windows Python isolated temp:14/14 PASS",
         "WSL2 collector:12/12 PASS",
@@ -98,12 +98,39 @@
           "local_dispatch": false,
           "product_acceptance": false
         },
-        "WSL2 six automation suites 85/85 PASS; py_compile 3 files PASS"
+        "WSL2 six automation suites 85/85 PASS; py_compile 3 files PASS",
+        {
+          "source_sha": "ba2ca4f980a5c8c0e00c922a4d841621a5ac50c0",
+          "producer_run": 47019074868,
+          "receiver_run": 47019252246,
+          "producer_jobs": [
+            143955914026,
+            143956019440,
+            143956296835,
+            143956352035
+          ],
+          "receiver_job": 143956517302,
+          "modules_pass": 27,
+          "automation_suites": 6,
+          "dds_tk_pass": true,
+          "claim_ref": "ci/qw-copilot-relay-47019074868-1",
+          "artifact_digests": {
+            "15678651022": "89e935f9f2961ee49a770f3494cc1b72e8106b7ed59c1f2c63adbae9f66b62d2",
+            "15677238249": "084059584eb62e161747e421085b784675605e5b0a274fb26d9b927c477e6410",
+            "15676968284": "35c5535751f1f7e598e931c5dd90cee9c50380e449bbf0012acaa0c9fe4251c1",
+            "15676749420": "2bf9ff97cbe823ea670fb4337b3b48afcd3823ec50c341cdeec26f1010e817f5",
+            "15678551492": "017c5d28728db8f443b034425df9c2a6909bc8518027f2da4476c3d746ebd442"
+          },
+          "zip_crc": true,
+          "ai_calls": 0,
+          "local_dispatch": false,
+          "product_acceptance": false
+        }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U02_QUALIFICATION_FINALIZER_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U02_QUALIFICATION_FINALIZER_NATIVE_JOIN_EDU_KO.md",
       "limitations": [
-        "Qualification finalizer live probe not yet run",
-        "Product branch remains inactive; downstream consumer dedup and active scope unproven"
+        "Inert automation branch native qualification producer/receiver only",
+        "Active QW product routing and downstream durable dedup unproven"
       ]
     },
     {
@@ -115,7 +142,8 @@
       "status": "LAUNCHER_ATOMIC_RECEIPT_COMPONENT_PASS_INACTIVE",
       "evidence": [
         "SentinelX actual WSL2 temporary fixture:12/12 PASS",
-        "WSL2 receipt adapter 10/10 PASS; launcher py_compile PASS"
+        "WSL2 receipt adapter 10/10 PASS; launcher py_compile PASS",
+        "Qualification native CI includes local spool and receipt unit modules PASS"
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U03_LAUNCHER_RECEIPT_EDU_KO.md",
       "limitations": [
@@ -130,7 +158,7 @@
         "U02",
         "U03"
       ],
-      "status": "NOT_STARTED",
+      "status": "READY_INACTIVE",
       "evidence": [],
       "report": null
     },
