@@ -4,3 +4,6 @@
 
 ## 첫 CI 실패 및 수정
 CI 47052030378: 기존 21/21 modules PASS, 신규 module import numpy missing, DDS/Tk skipped. 실제 contract/terminal ZIP SHA256 및 CRC 검증. 기존 motion/clearance import에 필요한 NumPy/SciPy/Pillow를 Native contract job에 고정 버전으로 추가; 기존 테스트 및 실제 런타임 로직은 이 수정에서 변경하지 않음. 회귀 재실행 요청.
+
+## 두 번째 CI 및 Python 환경 수정
+CI 47052302308: install step success, 기존 21/21 PASS, 신규 module numpy import fail 반복. Contract/terminal ZIP SHA256 및 CRC PASS. Qualification subprocess는 PYTHONNOUSERSITE=1; user-site 설치 경로 배제 가능성. 설치 위치의 원인은 아직 직접 확인하지 못함. 별도 runner-temp venv로 install/import smoke/main/subprocess interpreter를 통일하고 PYTHONNOUSERSITE 유지. 신규 실행 요청. Runtime과 safety gate 수정 없음.

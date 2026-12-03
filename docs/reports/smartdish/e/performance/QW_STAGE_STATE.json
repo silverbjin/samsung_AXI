@@ -97,7 +97,7 @@
     },
     "job": "job_31e04342a9fd",
     "product_acceptance": false,
-    "next_action": "Option A approved; product-owned observer scope repair pending CI. Verify actual CI artifacts then same-pin WSL2 regression. Preserve failed A1 and historical B1; new same-runtime BAAB cohort by default, no mixed PIN. No live dispatch before CI+Local component gate, failed claim closure and ownership check.",
+    "next_action": "Join CI for isolated interpreter fix. PYTHONNOUSERSITE remains enabled; contract job uses same venv interpreter for install and subprocess. No Local motion until CI and Local component verification.",
     "release_join": "167fdb8ed677af2e8117acad6bb8e6ed842d81be",
     "evidence_status": "EXPLORATORY_RTF_PHYSICS_COMPLETE_OFFICIAL_OBSERVER_HOLD",
     "first_fault": "ARCH_CHANNEL_BIND_REJECTED",
@@ -3332,7 +3332,7 @@
         "product_acceptance": false
       },
       "observer_contract_repair": {
-        "status": "CI_DEPENDENCY_FIX_PENDING",
+        "status": "CI_ISOLATED_INTERPRETER_FIX_PENDING",
         "source_parent": "f9c1c0af77f3f7b75374cfe28d9d887854f95560",
         "execution_origin": "DIRECT_CHAT_TOOL_PRODUCT_OWNER",
         "actual_ai_repair_count": 0,
@@ -3353,6 +3353,24 @@
           "terminal_artifact": {
             "id": 15692513330,
             "sha256": "307652dc09aeb300a1596442468f2f497c1004d034406d8e158b07e461d5875b",
+            "crc": "PASS"
+          },
+          "dds_tk": "skipped"
+        },
+        "second_ci": {
+          "run_id": 47052302308,
+          "source_sha": "d01675350bd08a4d6f5528b7d61b412d62303b71",
+          "conclusion": "failure",
+          "existing_modules_pass": 21,
+          "new_module": "IMPORT_NUMPY_MISSING_AFTER_INSTALL",
+          "contract_artifact": {
+            "id": 15693940851,
+            "sha256": "00a6a0d8b7dac50135003089f588be198f12af37895318484daec7f7042cc378",
+            "crc": "PASS"
+          },
+          "terminal_artifact": {
+            "id": 15693745230,
+            "sha256": "5a1102ef309eaae0b2a4587f2cb1b08a2aacce42f6af5fe8354171dc085b2917",
             "crc": "PASS"
           },
           "dds_tk": "skipped"
