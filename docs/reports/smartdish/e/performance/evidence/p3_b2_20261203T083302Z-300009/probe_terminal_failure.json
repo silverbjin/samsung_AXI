@@ -1,0 +1,269 @@
+{
+  "scope": "ACTUAL_TERMINAL_FAILURE_NOT_FULL_JOIN",
+  "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "reviewer_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "run_id": "20261203T083302Z-300009",
+  "claim_id": "P3_B2_7ad6a887_300009",
+  "job_id": "job_c7cfd4507c21",
+  "archive_sha256": "4295b31a51421127ccf529002be3eeb3e61da1591d9b9d23b29e2e6d7b50a098",
+  "archive_bytes": 174289391,
+  "local_started_at": "2026-12-03T08:33:28.909118+00:00",
+  "local_finished_at": "2026-12-03T08:43:10.516555+00:00",
+  "terminal_observed_at_or_before": "2026-12-03T08:48:03.015Z",
+  "claim_created_at": "2026-12-03T08:33:02.346Z",
+  "reviewer_error": "P3_QA_PROBE",
+  "reviewer_exit": 1,
+  "first_fault": "PERF_PROBE_CHILD_SIGABRT_AFTER_MEASUREMENT_OUTPUT",
+  "evidence": {
+    "processes.json": {
+      "scope": "REAL_PRODUCT_SHADOW_ONLY_EXISTING_GUARD_UNCHANGED",
+      "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+      "run_id": "20261203T083302Z-300009",
+      "started_ns": 189728238373865,
+      "closed_ns": 190232987910124,
+      "children": {
+        "recorder": {
+          "pid": 273797,
+          "early_exit": null,
+          "forced": false,
+          "exit": 0
+        },
+        "tf": {
+          "pid": 273812,
+          "early_exit": null,
+          "forced": false,
+          "exit": 0
+        }
+      },
+      "errors": [],
+      "motion_authorization": "NONE",
+      "status": "REVIEW_REQUIRED"
+    },
+    "safety\\identity_events.json": {
+      "scope": "SHADOW_IDENTITY_ONLY",
+      "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+      "run_id": "20261203T083302Z-300009",
+      "event_count": 9,
+      "rows": [
+        {
+          "event": {
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run_id": "20261203T083302Z-300009",
+            "seq": 1,
+            "kind": "accepted",
+            "steady_ns": 189733144184705,
+            "request_id": "p3-20261203T083302Z-300009",
+            "leg": "TO_TABLE",
+            "goal_uuid": "bd089ee30eb649aba22fb84f7a71cbb9",
+            "loaded_ids": []
+          },
+          "received_ns": 189733145491462,
+          "status": "ACK",
+          "reason": null
+        },
+        {
+          "event": {
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run_id": "20261203T083302Z-300009",
+            "seq": 2,
+            "kind": "terminal",
+            "steady_ns": 189823689431765,
+            "request_id": "p3-20261203T083302Z-300009",
+            "leg": "TO_TABLE",
+            "goal_uuid": "bd089ee30eb649aba22fb84f7a71cbb9",
+            "terminal_status": "SUCCEEDED"
+          },
+          "received_ns": 189823692510657,
+          "status": "ACK",
+          "reason": null
+        },
+        {
+          "event": {
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run_id": "20261203T083302Z-300009",
+            "seq": 3,
+            "kind": "stop_verified",
+            "steady_ns": 189825407577441,
+            "request_id": "p3-20261203T083302Z-300009",
+            "leg": "TO_TABLE",
+            "goal_uuid": "bd089ee30eb649aba22fb84f7a71cbb9",
+            "terminal_status": "SUCCEEDED"
+          },
+          "received_ns": 189825411433938,
+          "status": "ACK",
+          "reason": null
+        },
+        {
+          "event": {
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run_id": "20261203T083302Z-300009",
+            "seq": 4,
+            "kind": "accepted",
+            "steady_ns": 189850298829714,
+            "request_id": "p3-20261203T083302Z-300009",
+            "leg": "TO_RETURN",
+            "goal_uuid": "ed8aababa8d5499f830b6c71a39df438",
+            "loaded_ids": [
+              159,
+              164,
+              169
+            ]
+          },
+          "received_ns": 189850299300189,
+          "status": "ACK",
+          "reason": null
+        },
+        {
+          "event": {
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run_id": "20261203T083302Z-300009",
+            "seq": 5,
+            "kind": "terminal",
+            "steady_ns": 190076597995088,
+            "request_id": "p3-20261203T083302Z-300009",
+            "leg": "TO_RETURN",
+            "goal_uuid": "ed8aababa8d5499f830b6c71a39df438",
+            "terminal_status": "SUCCEEDED"
+          },
+          "received_ns": 190076600474427,
+          "status": "ACK",
+          "reason": null
+        },
+        {
+          "event": {
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run_id": "20261203T083302Z-300009",
+            "seq": 6,
+            "kind": "stop_verified",
+            "steady_ns": 190078386071912,
+            "request_id": "p3-20261203T083302Z-300009",
+            "leg": "TO_RETURN",
+            "goal_uuid": "ed8aababa8d5499f830b6c71a39df438",
+            "terminal_status": "SUCCEEDED"
+          },
+          "received_ns": 190078386930427,
+          "status": "ACK",
+          "reason": null
+        },
+        {
+          "event": {
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run_id": "20261203T083302Z-300009",
+            "seq": 7,
+            "kind": "accepted",
+            "steady_ns": 190093508369329,
+            "request_id": "p3-20261203T083302Z-300009",
+            "leg": "TO_HOME",
+            "goal_uuid": "f58ea44b107f4fd9a2c259584ea69e22",
+            "loaded_ids": []
+          },
+          "received_ns": 190093510242276,
+          "status": "ACK",
+          "reason": null
+        },
+        {
+          "event": {
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run_id": "20261203T083302Z-300009",
+            "seq": 8,
+            "kind": "terminal",
+            "steady_ns": 190228621186273,
+            "request_id": "p3-20261203T083302Z-300009",
+            "leg": "TO_HOME",
+            "goal_uuid": "f58ea44b107f4fd9a2c259584ea69e22",
+            "terminal_status": "SUCCEEDED"
+          },
+          "received_ns": 190228622522203,
+          "status": "ACK",
+          "reason": null
+        },
+        {
+          "event": {
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run_id": "20261203T083302Z-300009",
+            "seq": 9,
+            "kind": "stop_verified",
+            "steady_ns": 190230284975080,
+            "request_id": "p3-20261203T083302Z-300009",
+            "leg": "TO_HOME",
+            "goal_uuid": "f58ea44b107f4fd9a2c259584ea69e22",
+            "terminal_status": "SUCCEEDED"
+          },
+          "received_ns": 190230288783369,
+          "status": "ACK",
+          "reason": null
+        }
+      ],
+      "active": null,
+      "terminal": null,
+      "first_fault": null,
+      "motion_authorization": "NONE"
+    },
+    "perf_native_receipt.json": {
+      "scope": "OPTIONAL_PERF_DIAGNOSTIC_NOT_ACCEPTANCE",
+      "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+      "run_id": "20261203T083302Z-300009",
+      "child_exit": -6,
+      "forced": false,
+      "error": null,
+      "measurement": "MEASURED_REVIEW_REQUIRED",
+      "measurement_sha256": "adc5b7fe44770848649fcc1d2610d1c7ffc1f2cc05df2697858a41fa6d0496d6",
+      "motion_authorization": "NONE",
+      "status": "PERF_DIAGNOSTIC_HOLD"
+    },
+    "perf_native.log": "PERF_PROBE_RESULT=MEASURED_REVIEW_REQUIRED\nFatal Python error: init_threadstate: thread state already initialized\nPython runtime state: finalizing (tstate=0x0000000000ba7748)\n\n",
+    "cleanup": {
+      "before": [],
+      "forced_pids": [],
+      "remaining": [],
+      "clean": true
+    }
+  },
+  "metric_replay": {
+    "scope": "MEASUREMENT_ONLY_NOT_FULL_JOIN",
+    "exit": 0,
+    "duration_s": 1.03,
+    "hash": "adc5b7fe44770848649fcc1d2610d1c7ffc1f2cc05df2697858a41fa6d0496d6",
+    "stop_requested": true,
+    "status": "MEASURED_REVIEW_REQUIRED",
+    "count": 4933,
+    "truncated": false,
+    "callback_errors": 0,
+    "last_native_ns": 190230518105638,
+    "last_stop_ns": 190230284975080,
+    "metrics": {
+      "TO_TABLE": {
+        "native_rtf": 0.4801327792307147,
+        "samples": 895,
+        "native_real_to_steady": 0.9999974232285113
+      },
+      "TO_RETURN": {
+        "native_rtf": 0.28882473734130154,
+        "samples": 2220,
+        "native_real_to_steady": 1.0000000571122893
+      },
+      "TO_HOME": {
+        "native_rtf": 0.49088746740673916,
+        "samples": 1336,
+        "native_real_to_steady": 1.0000009687981675
+      },
+      "ALL_ACTIVE": {
+        "native_rtf": 0.3906865911374414,
+        "samples": 4871,
+        "native_real_to_steady": 1.0000001064775028
+      }
+    },
+    "provenance": "SELECTED_ACTUAL_SENTINELX_STDOUT_VALUES"
+  },
+  "exploratory_arithmetic_only": {
+    "loaded_mean_rtf": 0.2984412166631114,
+    "empty_mean_rtf": 0.5452715498221911,
+    "effect_pp": 24.683033315907966,
+    "drift_pp": 1.923295864361968,
+    "formal_comparison": false
+  },
+  "disposition": "RETRY_ONCE_SAME_PIN_NEW_RUN_ID_NO_GATE_CHANGE",
+  "product_acceptance": false,
+  "goal_pass": false,
+  "baab_eligible": false
+}
