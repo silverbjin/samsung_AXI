@@ -6,20 +6,34 @@
   "seed_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
   "base_branch": "feat/smartdish-rtf-qw-recovery",
   "base_pr": 94,
-  "status": "PLAN_READY",
+  "status": "DEVELOPMENT_INACTIVE",
   "activation": false,
   "next": {
-    "unit": "U00",
-    "status": "READY_READ_ONLY_AUDIT"
+    "unit": "U01",
+    "status": "READY_INACTIVE_SCOPE_IMPLEMENTATION"
   },
   "units": [
     {
       "id": "U00",
       "title": "읽기 전용 감사",
       "depends_on": [],
-      "status": "READY",
-      "evidence": [],
-      "report": null
+      "status": "PARTIAL_ACTIVATION_HOLD",
+      "evidence": [
+        "PR95_HEAD:e06f4b42bfd49cd4a72d0e16bce91ce720850053",
+        "PR94_HEAD:0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+        "CI:46438138263:4/4_SUCCESS",
+        "CI:46438758208:2/2_SUCCESS",
+        "CI:47011034000:3/3_SUCCESS",
+        "WSL_GH_AUTH_EXIT=0",
+        "SentinelX:Free:1/1"
+      ],
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U00_READ_ONLY_AUDIT_EDU_KO.md",
+      "activation_blockers": [
+        "CURRENT_COPILOT_BILLING_QUOTA_NOT_VERIFIED",
+        "LOCAL_DISPATCHER_AND_ACTIONS_WRITE_NOT_PROVEN",
+        "QW_B1_JOIN_PENDING",
+        "BRANCH_WIDE_ACTIVE_RUN_CHECK_INCOMPLETE"
+      ]
     },
     {
       "id": "U01",
@@ -27,7 +41,7 @@
       "depends_on": [
         "U00"
       ],
-      "status": "NOT_STARTED",
+      "status": "READY_INACTIVE",
       "evidence": [],
       "report": null
     },
