@@ -6,7 +6,7 @@
   "seed_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
   "base_branch": "feat/smartdish-rtf-qw-recovery",
   "base_pr": 94,
-  "status": "DEVELOPMENT_INACTIVE",
+  "status": "DEVELOPMENT_INACTIVE_LIVE_GATES_HOLD",
   "activation": false,
   "next": {
     "unit": "U05",
@@ -294,9 +294,30 @@
       "depends_on": [
         "U08"
       ],
-      "status": "HOLD_U08_NOT_ACCEPTED",
-      "evidence": [],
-      "report": null
+      "status": "PRELIMINARY_DIFF_AUDIT_PASS_APPROVAL_HOLD",
+      "evidence": [
+        {
+          "base": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+          "head": "044ef2d3a5239034cfcfe0d88944c7b8f543b1ff",
+          "ahead": 20,
+          "behind": 0,
+          "files": 51,
+          "modified": [
+            ".github/workflows/smartdish-qw-qualification.yml",
+            "scripts/smartdish_qw07_sentinelx_native.py",
+            "scripts/smartdish_qw_qualification.py"
+          ],
+          "protected_changes": 0,
+          "draft": true,
+          "mergeable": true,
+          "product_acceptance": false
+        }
+      ],
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U09_PRELIMINARY_DIFF_ROLLBACK_EDU_KO.md",
+      "limitations": [
+        "Preliminary diff/rollback only; no merge candidate runtime test, U07/U08 live evidence missing",
+        "Do not merge or activate; recheck latest QW HEAD and runtime regression after U08"
+      ]
     }
   ],
   "constraints": {
