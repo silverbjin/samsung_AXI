@@ -7,7 +7,7 @@ from smartdish_qw_ci_collect import collect,decode,integer,read_api
 from smartdish_qw_relay_probe import marker,verify_run,WORKFLOW as RECEIVER_WORKFLOW
 
 HOST="desktop-edhhfag"
-ACK_WORKFLOW=".github/workflows/smartdish-qw-local-transport.yml"
+ACK_WORKFLOW=RECEIVER_WORKFLOW
 
 def artifact_json(run,name,member,get=read_api):
     listing=decode(get(f"actions/runs/{run}/artifacts"))
@@ -33,9 +33,11 @@ def build_mailbox(qualification_run,receiver_run,source,controller_head,get=read
     verify_run(receiver,receiver_run,source,"workflow_dispatch",RECEIVER_WORKFLOW)
     require(receiver["status"]=="completed" and receiver["conclusion"]=="success","RECEIVER_NOT_GREEN")
     jobs=decode(get(f"actions/runs/{receiver_run}/attempts/1/jobs"))
-    require(jobs["total_count"]==len(jobs["jobs"])==3,"RECEIVER_JOBS")
+    require(jobs["total_count"]==len(jobs["jobs"]) and len(jobs["jobs"]) in (3,4),"RECEIVER_JOBS")
     by={j["name"]:j for j in jobs["jobs"]}
-    require(set(by)=={"receive-probe","verify-probe","dispatch-probe"} and
+    base={"receive-probe","verify-probe","dispatch-probe"}
+    require(len(by)==len(jobs["jobs"]) and set(by) in (base,base|{"local-ack"}) and
+            ("local-ack" not in by or by["local-ack"]["conclusion"]=="skipped") and
             by["receive-probe"]["conclusion"]=="success" and
             all(by[k]["conclusion"]=="skipped" for k in ("verify-probe","dispatch-probe")),
             "RECEIVER_JOBS")

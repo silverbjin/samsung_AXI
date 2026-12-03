@@ -6,15 +6,21 @@ on:
   workflow_dispatch:
     inputs:
       producer_run:
-        required: true
+        required: false
         type: string
       producer_sha:
-        required: true
+        required: false
         type: string
       producer_kind:
         type: choice
-        options: [inert, qualification]
+        options: [inert, qualification, local_ack]
         default: inert
+      receipt_event_id:
+        type: string
+        required: false
+      receipt_commit:
+        type: string
+        required: false
 permissions:
   contents: read
   actions: read
@@ -57,7 +63,7 @@ jobs:
           path: relay-result.json
           if-no-files-found: error
   receive-probe:
-    if: github.event_name == 'workflow_dispatch' && github.run_attempt == 1 && github.ref_name == 'feat/smartdish-qw-copilot-continuation'
+    if: github.event_name == 'workflow_dispatch' && github.run_attempt == 1 && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && inputs.producer_kind != 'local_ack'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -74,4 +80,22 @@ jobs:
         with:
           name: qw-inert-relay-receive-${{ github.run_id }}
           path: relay-result.json
+          if-no-files-found: error
+  local-ack:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'local_ack'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_qw_local_relay.py receive --event-id "$EVENT_ID" --receipt-commit "$RECEIPT_COMMIT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_ID: ${{ inputs.receipt_event_id }}
+          RECEIPT_COMMIT: ${{ inputs.receipt_commit }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-local-transport-ack-${{ github.run_id }}
+          path: ack.json
           if-no-files-found: error

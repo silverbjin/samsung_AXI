@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U04",
-    "status": "READY_INERT_LOCAL_TRANSPORT_ROUNDTRIP_PROBE"
+    "status": "READY_REGISTERED_RELAY_LOCAL_TRANSPORT_PROBE"
   },
   "units": [
     {
@@ -160,9 +160,10 @@
       ],
       "status": "INERT_MAILBOX_ACK_COMPONENT_PASS",
       "evidence": [
-        "WSL2 isolated mailbox/receipt/transport scope 11/11 PASS; compile PASS"
+        "WSL2 isolated mailbox/receipt/transport scope 11/11 PASS; compile PASS",
+        "GET new workflow registration 404, no POST; existing relay workflow id439064943 active; reused local_ack route; 11/11 regression PASS"
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_LOCAL_MAILBOX_ACK_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_ACK_REGISTRATION_FIX_EDU_KO.md",
       "limitations": [
         "Actual inert transport roundtrip not yet executed",
         "No P3 product claim/lock/launcher or raw QA admission; no live product execution"

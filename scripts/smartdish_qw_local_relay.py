@@ -46,8 +46,8 @@ def publish(mailbox,event,get=api):
     require(created["ref"]==refname(eid) and created["object"]["sha"]==commit,"REF")
     require(read_receipt(eid,commit,get)==record,"REMOTE_RECEIPT_MISMATCH")
     require(head(get)==parent,"STALE_AFTER_RECEIPT")
-    get("actions/workflows/smartdish-qw-local-transport.yml/dispatches",
-        {"ref":BRANCH,"inputs":{"event_id":eid,"receipt_commit":commit}})
+    get("actions/workflows/smartdish-qw-terminal-relay.yml/dispatches",
+        {"ref":BRANCH,"inputs":{"producer_kind":"local_ack","receipt_event_id":eid,"receipt_commit":commit}})
     return dict(status="INERT_LOCAL_RECEIPT_DISPATCH_ACCEPTED",event_id=eid,receipt_commit=commit)
 
 def read_receipt(eid,commit,get=api):
