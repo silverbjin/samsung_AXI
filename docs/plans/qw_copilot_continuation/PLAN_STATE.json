@@ -9,8 +9,8 @@
   "status": "DEVELOPMENT_INACTIVE_LIVE_GATES_HOLD",
   "activation": false,
   "next": {
-    "unit": "U05",
-    "status": "READY_ACTUAL_INACTIVE_APPROVAL_PUSH_PROBE"
+    "unit": "U04",
+    "status": "READY_A1_PRODUCT_OWNER_ADMISSION_AND_LIVE_DISPATCH_BRIDGE"
   },
   "units": [
     {
@@ -264,7 +264,7 @@
       "depends_on": [
         "U04"
       ],
-      "status": "APPROVAL_RELAY_NATIVE_NEGATIVE_PASS_PUSH_PROBE_PENDING",
+      "status": "APPROVAL_PUSH_RELAY_NATIVE_INACTIVE_PASS_LIVE_HOLD",
       "evidence": [
         "WSL2 17/17 static scope/semantics/publication fixture tests PASS; approved contracts empty; AI calls 0",
         "WSL2 inactive worker 6/6 PASS; CLI 1.0.117, 240s, 30 soft credits, 2 max, no actual call",
@@ -381,13 +381,26 @@
           "actual_empty_policy": "HOLD_NO_APPROVED_REPAIR_CONTRACT",
           "dispatch": false,
           "ai_calls": 0
+        },
+        {
+          "source_sha": "63df9f34b3f61dbd64e700c8eba9f0676b6326b3",
+          "run": 47035815073,
+          "job": 144011586905,
+          "artifact_id": 15684883265,
+          "artifact_sha256": "f62649a9fda327623c825db9376fdd9867133bbb383f06942eab02c8fef3be9c",
+          "zip_crc_verified": true,
+          "event": "push",
+          "empty_policy_status": "HOLD_NO_APPROVED_REPAIR_CONTRACT",
+          "downstream_relay_runs": 0,
+          "actual_ai_calls": 0,
+          "product_acceptance": false
         }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_APPROVAL_RELAY_NATIVE_NEGATIVE_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_APPROVAL_PUSH_NATIVE_JOIN_EDU_KO.md",
       "limitations": [
-        "Genuine new approved CI reviewer fault absent; first-slot execution and isolated writer only fixture-tested; real model/positive remote candidate/full qualification unproven",
-        "Local raw fault admission and changed retry contract not wired; no actual Copilot invocation or publication",
-        "Current empty registry/activation false; explicit dispatch exists, automatic actual repair event admission still incomplete"
+        "Actual empty-policy push event and separate worker gate proven; genuine approved CI reviewer failure absent, positive live dispatch/model/candidate remote qualification not proven",
+        "First-slot CI-only path; changed retry, Local raw failure admission and full candidate Qualification still incomplete",
+        "No product execution authority or global activation; actual product owner dispatch bridge pending"
       ]
     },
     {
