@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_NATIVE_SENSOR_CONTACT_ONLY_FAULT_CONTRACT",
+    "status": "READY_P4_NATIVE_SENSOR_CONTACT_CRC_QUALIFICATION",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "Implement and qualify minimal isolated Native sensor/contact ingress with original QoS, source/receipt identity and timestamps, per-topic completeness and fail-closed fault propagation into unchanged Python authority. Preserve Python LatestPoseTf incl both /tf and /tf_static, lifecycle CM, registration, identity, heartbeat. No blind full 36-topic replay or product motion. Define preissued P4 diagnostic execution contract and genuine event relay before any automation credit."
+    "next_action": "Qualify scoped sensor/contact native CRC transport on actual original raw CDR with Python baseline; preserve TF/CM/identity and existing safety logic; historical 103 loss is record-only. No motion or product admission."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -6669,6 +6669,13 @@
         "execution_origin": "CHAT_TOOL_SENTINELX",
         "sentinelx_script_job": "script_job_00eef4ef120a4149a29f244b8de6dbc8",
         "report": "docs/reports/smartdish/e/performance/QW_P4_PA04_TF_INTERFACE_GAP_EDU_KO.md"
+      },
+      "rtf_priority_policy": {
+        "primary": "EFFICIENT_RTF_IMPROVEMENT",
+        "historical_103_missing": "RECORD_ONLY_NO_ROOT_CAUSE_GATE",
+        "analysis": "ONLY_IF_REQUIRED_FOR_CURRENT_RTF_OR_SAFETY",
+        "preserve_current_safety": true,
+        "target_rtf": 80
       }
     }
   }
