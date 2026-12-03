@@ -9,8 +9,8 @@
   "status": "DEVELOPMENT_INACTIVE_LIVE_GATES_HOLD",
   "activation": false,
   "next": {
-    "unit": "U05",
-    "status": "READY_NATIVE_REPAIR_ADAPTER_AND_EMPTY_GATE_PROBE"
+    "unit": "U04",
+    "status": "READY_A1_PRODUCT_OWNER_ADMISSION_AND_LIVE_DISPATCH_BRIDGE"
   },
   "units": [
     {
@@ -250,14 +250,12 @@
           "ai_calls": 0,
           "dispatch_authorized": false,
           "product_acceptance": false
-        }
+        },
+        "Product PR94 owner coordination comment 7367627863; actual A1 request digest 329d0d481406b8885151e49d264f65303250c6e1ac9c3245ed637cb80a303d13; product owner exclusive claim only; no Local launch"
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_PRODUCT_ADMISSION_NATIVE_JOIN_EDU_KO.md",
       "limitations": [
-        "Actual WSL2 transport-only fixture, no product runtime, no product lock or live raw QA",
-        "Persistent dispatcher/automatic mailbox polling not activated; one-off invocation",
-        "U00 quota/production claim HOLD unchanged",
-        "Request is deterministic only; actual exclusive product claim writer/launcher/autonomous polling not proven."
+        "Native read-only successor request actual PASS; product owner coordination comment published; actual automatic claim/launcher/terminal/raw QA and persistent polling not yet proven"
       ]
     },
     {
@@ -266,7 +264,7 @@
       "depends_on": [
         "U04"
       ],
-      "status": "SEPARATE_REPAIR_JOBS_COMPONENT_PASS_LIVE_HOLD",
+      "status": "SEPARATE_REPAIR_JOBS_NATIVE_EMPTY_GATE_PASS_LIVE_HOLD",
       "evidence": [
         "WSL2 17/17 static scope/semantics/publication fixture tests PASS; approved contracts empty; AI calls 0",
         "WSL2 inactive worker 6/6 PASS; CLI 1.0.117, 240s, 30 soft credits, 2 max, no actual call",
@@ -339,15 +337,36 @@
           "product_acceptance": false
         },
         "WSL2 bounded one-shot CI repair execution adapter 11/11 PASS: actual read-only CLI command construction/invocation with mocked process, create-only reservation, independent candidate runner, isolated writer code; no actual model or candidate publication.",
-        "WSL2 14/14 repair adapter tests PASS script_job_189636ca25ce423c8f3a2ed60036861d, positive isolated writer mock API, independent approval digest; separate jobs YAML parsed; no actual model call or publication"
+        "WSL2 14/14 repair adapter tests PASS script_job_189636ca25ce423c8f3a2ed60036861d, positive isolated writer mock API, independent approval digest; separate jobs YAML parsed; no actual model call or publication",
+        {
+          "source_sha": "177131b1427c32309b2d494a18ba8d2d15adc862",
+          "native_regression": {
+            "run": 47034896963,
+            "job": 144008528297,
+            "tests_pass": 14,
+            "artifact_id": 15685282335,
+            "artifact_sha256": "a4d60cf06a2b8759957212ff1f2626cca94d42ba3d95b801ed1a718865bb7313",
+            "zip_crc": true
+          },
+          "empty_gate": {
+            "run": 47034899831,
+            "job": 144008538912,
+            "artifact_id": 15684602881,
+            "artifact_sha256": "224e422e0f378cd42a4c52297c7f69e7d7afbd3ef87d0bec6c9cd542972b3702",
+            "zip_crc": true,
+            "status": "HOLD_NO_APPROVED_REPAIR_CONTRACT",
+            "reserve_model_validate_publish_remote_test": "ALL_SKIPPED"
+          },
+          "actual_ai_calls": 0,
+          "actual_candidate_publication": 0,
+          "product_acceptance": false
+        }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_SEPARATE_REPAIR_JOBS_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_SEPARATE_REPAIR_JOBS_NATIVE_JOIN_EDU_KO.md",
       "limitations": [
-        "Owner cost confirmed; independent billing API unavailable; no actual Copilot invocation or candidate publication",
-        "Independent candidate test component executes only exact contract-matching change in temporary trusted source snapshot; real fault contract absent and actual writer/worker activation pending",
-        "B1 schema defect already repaired; B1 full JOIN verified; no new unresolved repair fault",
-        "Adapter requires committed single approved CI fault and separate trusted jobs; workflow connection, positive writer tests, real provider and candidate qualification pending. First slot only; retry contract not implemented.",
-        "CI-only actual new reviewer failure first slot; Local repair/retry/full candidate qualification and genuine live operation remain unproven. Registered policy still empty; workflow empty gate must prove all downstream jobs skipped."
+        "Genuine new approved CI reviewer fault absent; first-slot execution and isolated writer only fixture-tested; real model/positive remote candidate/full qualification unproven",
+        "Local raw fault admission and changed retry contract not wired; no actual Copilot invocation or publication",
+        "Current empty registry/activation false; explicit dispatch exists, automatic actual repair event admission still incomplete"
       ]
     },
     {
@@ -459,9 +478,12 @@
       "depends_on": [
         "U06"
       ],
-      "status": "HOLD_PREREQUISITE_LIVE_REPAIR_AND_PRODUCT_CLAIM",
+      "status": "HOLD_NO_GENUINE_APPROVED_NEW_REPAIR",
       "evidence": [],
-      "report": null
+      "report": null,
+      "limitations": [
+        "Existing B1 schema fault solved, no actual new repair contract. Product A1 admission request ready; new actual fault evidence required"
+      ]
     },
     {
       "id": "U08",
