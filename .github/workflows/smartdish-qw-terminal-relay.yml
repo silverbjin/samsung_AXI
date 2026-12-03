@@ -14,7 +14,7 @@ on:
         type: string
       producer_kind:
         type: choice
-        options: [inert, qualification, local_ack, contract_check, candidate_check, product_admission_check]
+        options: [inert, qualification, local_ack, contract_check, candidate_check, product_admission_check, repair_adapter_check]
         default: inert
       receipt_event_id:
         type: string
@@ -83,7 +83,7 @@ jobs:
           path: relay-result.json
           if-no-files-found: error
   local-ack:
-    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && (inputs.producer_kind == 'local_ack' || inputs.producer_kind == 'contract_check' || inputs.producer_kind == 'candidate_check' || inputs.producer_kind == 'product_admission_check')
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && (inputs.producer_kind == 'local_ack' || inputs.producer_kind == 'contract_check' || inputs.producer_kind == 'candidate_check' || inputs.producer_kind == 'product_admission_check' || inputs.producer_kind == 'repair_adapter_check')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -146,4 +146,16 @@ jobs:
         with:
           name: qw-product-admission-check-${{ github.run_id }}
           path: product-admission-check/
+          if-no-files-found: error
+      - name: Bounded repair adapter targeted regression
+        if: inputs.producer_kind == 'repair_adapter_check'
+        run: |
+          set -euo pipefail
+          mkdir -p repair-adapter-check
+          PYTHONPATH=scripts python3 -m unittest discover -s tests -p test_smartdish_qw_repair_execute.py -v 2>&1 | tee repair-adapter-check/tests.log
+      - uses: actions/upload-artifact@v4
+        if: inputs.producer_kind == 'repair_adapter_check'
+        with:
+          name: qw-repair-adapter-check-${{ github.run_id }}
+          path: repair-adapter-check/
           if-no-files-found: error

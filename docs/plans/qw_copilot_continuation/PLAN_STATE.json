@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U05",
-    "status": "READY_BOUNDED_WORKER_EXECUTION_AND_OWNER_DISPATCH_COORDINATION"
+    "status": "READY_BOUNDED_REPAIR_WORKFLOW_AND_WRITER_REGRESSION"
   },
   "units": [
     {
@@ -266,7 +266,7 @@
       "depends_on": [
         "U04"
       ],
-      "status": "INDEPENDENT_CANDIDATE_TEST_NATIVE_PASS_LIVE_HOLD",
+      "status": "BOUNDED_EXECUTION_ADAPTER_COMPONENT_PASS_LIVE_HOLD",
       "evidence": [
         "WSL2 17/17 static scope/semantics/publication fixture tests PASS; approved contracts empty; AI calls 0",
         "WSL2 inactive worker 6/6 PASS; CLI 1.0.117, 240s, 30 soft credits, 2 max, no actual call",
@@ -337,13 +337,15 @@
           "zip_crc_verified": true,
           "ai_calls": 0,
           "product_acceptance": false
-        }
+        },
+        "WSL2 bounded one-shot CI repair execution adapter 11/11 PASS: actual read-only CLI command construction/invocation with mocked process, create-only reservation, independent candidate runner, isolated writer code; no actual model or candidate publication."
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_OWNER_GATE_CANDIDATE_NATIVE_JOIN_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_BOUNDED_EXECUTION_ADAPTER_EDU_KO.md",
       "limitations": [
         "Owner cost confirmed; independent billing API unavailable; no actual Copilot invocation or candidate publication",
         "Independent candidate test component executes only exact contract-matching change in temporary trusted source snapshot; real fault contract absent and actual writer/worker activation pending",
-        "B1 schema defect already repaired; B1 full JOIN verified; no new unresolved repair fault"
+        "B1 schema defect already repaired; B1 full JOIN verified; no new unresolved repair fault",
+        "Adapter requires committed single approved CI fault and separate trusted jobs; workflow connection, positive writer tests, real provider and candidate qualification pending. First slot only; retry contract not implemented."
       ]
     },
     {
