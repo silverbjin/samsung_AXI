@@ -26,12 +26,14 @@
         "CI:47011034000:3/3_SUCCESS",
         "WSL_GH_AUTH_EXIT=0",
         "SentinelX:Free:1/1",
-        "Existing Local gh write/explicit dispatch and ACK transport verified (U04), not product dispatcher authority"
+        "Existing Local gh write/explicit dispatch and ACK transport verified (U04), not product dispatcher authority",
+        "2026-12-03 billing AI-credit and overall usage GET both HTTP404: gh reports missing user scope; no auth refresh or permission changes",
+        "Product delegated-d.lock was free at observation, not ongoing authorization"
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U00_READ_ONLY_AUDIT_EDU_KO.md",
       "activation_blockers": [
         "CURRENT_COPILOT_BILLING_QUOTA_NOT_VERIFIED",
-        "QW_B1_JOIN_PENDING",
+        "QW_B1_RAW_REPLAY_PASS_PRODUCT_LEDGER_JOIN_PENDING",
         "PRODUCT_DISPATCHER_LOCK_ADMISSION_AND_AUTONOMOUS_POLLING_NOT_PROVEN",
         "GENUINE_REGISTERED_UNRESOLVED_REPAIR_CONTRACT_MISSING"
       ]
@@ -214,12 +216,51 @@
           "worker_status": "HOLD_NO_APPROVED_REPAIR_CONTRACT",
           "ai_calls": 0,
           "product_acceptance": false
+        },
+        {
+          "scope": "READ_ONLY_B1_ARCHIVE_REPLAY_NOT_PRODUCT_LEDGER_JOIN",
+          "runtime_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+          "reviewer_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+          "run_id": "20261203T011500Z-300004",
+          "claim_id": "P3_B1_52f751b_300004",
+          "sentinelx_job": "script_job_cb38eb3b3c7c44a998880c3c25e79c6e",
+          "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+          "archive_bytes": 179403545,
+          "verified_blobs": 31,
+          "reviewer_tests_pass": 13,
+          "reviewer_tests_duration_s": 0.322,
+          "raw_replay_exit": 0,
+          "raw_replay_duration_s": 18.209,
+          "internal_files": 140,
+          "expanded_bytes": 903161386,
+          "raw_spool_bytes": 545800509,
+          "complete_ecm_rows": 219331,
+          "excluded_post_route_tail": {
+            "line": 219333,
+            "fields": 14,
+            "sim_ns": 219332000000,
+            "sha256": "a63ddc36d798d0fbdbd29af9f79c252f76d9896a83d7e74e5baa66cf458d46da"
+          },
+          "raw_ecm_sha256": "f4dcb7126493828a191332f92b5d1261dc88ae50d12ddc1bb0da5c0cdc6e4dad",
+          "derivative_ecm_sha256": "dce34c6111d0f2b6fb75af7987d5ced2c4c186e2cead52a178a0de13ac2a0dff",
+          "rtf": 0.3281040329398197,
+          "rtf_samples": 1964,
+          "route_length_m": 6.972466183280753,
+          "stop_review": "RAW_STOP_DWELL_REPLAY_PASS",
+          "physical_review": "P3_ECM_ROUTE_PASS",
+          "safety_review": "P3_SAFETY_CHAIN_PASS",
+          "terminal_scope": "POST_MISSION_SHUTDOWN_RED_DIAGNOSTIC_ONLY",
+          "product_acceptance": false,
+          "goal_pass": false,
+          "ai_enabled": false,
+          "direct_velocity_commands": 0
         }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_U06_NATIVE_REGRESSION_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_B1_READ_ONLY_REPLAY_BILLING_EDU_KO.md",
       "limitations": [
         "No actual Copilot invocation or candidate publication; empty approved repair contracts; current quota/billing unverified",
-        "Reusable worker admission only; live model/independent candidate execution and writer route deliberately not activated"
+        "Reusable worker admission only; live model/independent candidate execution and writer route deliberately not activated",
+        "B1 reviewer schema defect already repaired; exact reviewer replay exits 0. No genuine unresolved registered schema fault; shutdown RED and low RTF outside registered repair scope."
       ]
     },
     {
