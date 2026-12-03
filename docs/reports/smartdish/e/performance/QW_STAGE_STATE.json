@@ -97,7 +97,7 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_NATIVE_SENSOR_CONTACT_PRODUCT_INTERFACE",
+    "status": "READY_P4_NATIVE_LIVE_SAFETY_INPUT_QUALIFICATION",
     "claim": null,
     "job": null,
     "product_acceptance": false,

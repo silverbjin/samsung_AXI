@@ -5,7 +5,10 @@ import pathlib
 import socket
 import subprocess
 import time
-from ingress_reader import Reader, IngressFault
+if __package__:
+    from .ingress_reader import Reader, IngressFault
+else:
+    from ingress_reader import Reader, IngressFault
 
 class ContinuousIngress:
     def __init__(self, binary, topics, session, out, accept, fault):
