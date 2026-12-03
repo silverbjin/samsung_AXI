@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U05",
-    "status": "READY_INACTIVE_NATIVE_CONTRACT_CHECK_THEN_LIVE_HOLD"
+    "status": "HOLD_LIVE_REPAIR_SCOPE_BILLING_AND_PRODUCT_CLAIM"
   },
   "units": [
     {
@@ -25,14 +25,15 @@
         "CI:46438758208:2/2_SUCCESS",
         "CI:47011034000:3/3_SUCCESS",
         "WSL_GH_AUTH_EXIT=0",
-        "SentinelX:Free:1/1"
+        "SentinelX:Free:1/1",
+        "Existing Local gh write/explicit dispatch and ACK transport verified (U04), not product dispatcher authority"
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U00_READ_ONLY_AUDIT_EDU_KO.md",
       "activation_blockers": [
         "CURRENT_COPILOT_BILLING_QUOTA_NOT_VERIFIED",
-        "LOCAL_DISPATCHER_AND_ACTIONS_WRITE_NOT_PROVEN",
         "QW_B1_JOIN_PENDING",
-        "BRANCH_WIDE_ACTIVE_RUN_CHECK_INCOMPLETE"
+        "PRODUCT_DISPATCHER_LOCK_ADMISSION_AND_AUTONOMOUS_POLLING_NOT_PROVEN",
+        "GENUINE_REGISTERED_UNRESOLVED_REPAIR_CONTRACT_MISSING"
       ]
     },
     {
@@ -196,12 +197,26 @@
       "depends_on": [
         "U04"
       ],
-      "status": "INACTIVE_WORKER_ADMISSION_COMPONENT_PASS_LIVE_HOLD",
+      "status": "INACTIVE_WORKER_NATIVE_REGRESSION_PASS_LIVE_HOLD",
       "evidence": [
         "WSL2 17/17 static scope/semantics/publication fixture tests PASS; approved contracts empty; AI calls 0",
-        "WSL2 inactive worker 6/6 PASS; CLI 1.0.117, 240s, 30 soft credits, 2 max, no actual call"
+        "WSL2 inactive worker 6/6 PASS; CLI 1.0.117, 240s, 30 soft credits, 2 max, no actual call",
+        {
+          "source_sha": "740d9cb0539d7959874ca4ffc34e5c5e2f9e3131",
+          "run": 47021837892,
+          "job": 143965210848,
+          "artifact_id": 15679313273,
+          "artifact_sha256": "8bf07e288a6abb6c8532b61ed62a3edebebdf02e434696c408f4a2b539143e40",
+          "modules": 11,
+          "tests_pass": 144,
+          "existing_perf_tests": 10,
+          "zip_crc_verified": true,
+          "worker_status": "HOLD_NO_APPROVED_REPAIR_CONTRACT",
+          "ai_calls": 0,
+          "product_acceptance": false
+        }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_WORKER_INACTIVE_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_U06_NATIVE_REGRESSION_EDU_KO.md",
       "limitations": [
         "No actual Copilot invocation or candidate publication; empty approved repair contracts; current quota/billing unverified",
         "Reusable worker admission only; live model/independent candidate execution and writer route deliberately not activated"
@@ -213,7 +228,7 @@
       "depends_on": [
         "U05"
       ],
-      "status": "ATOMIC_REPORT_COMMIT_AND_DUPLICATE_NOOP_PASS_INACTIVE",
+      "status": "ATOMIC_REPORT_COMMIT_AND_NATIVE_REGRESSION_PASS_INACTIVE",
       "evidence": [
         "WSL2 15/15 deterministic reconcile tests PASS",
         {
@@ -232,6 +247,20 @@
           "source_blobs_verified": 9,
           "scope": "HISTORICAL_INERT_TRANSPORT_SEAL",
           "product_acceptance": false
+        },
+        {
+          "source_sha": "740d9cb0539d7959874ca4ffc34e5c5e2f9e3131",
+          "run": 47021837892,
+          "job": 143965210848,
+          "artifact_id": 15679313273,
+          "artifact_sha256": "8bf07e288a6abb6c8532b61ed62a3edebebdf02e434696c408f4a2b539143e40",
+          "modules": 11,
+          "tests_pass": 144,
+          "existing_perf_tests": 10,
+          "zip_crc_verified": true,
+          "worker_status": "HOLD_NO_APPROVED_REPAIR_CONTRACT",
+          "ai_calls": 0,
+          "product_acceptance": false
         }
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U06_fa88349aacfdef9cb062dc622ba0dd464066476cf7c1c8e46ec1870fa0fad404_EDU_KO.md",
@@ -245,7 +274,7 @@
       "depends_on": [
         "U06"
       ],
-      "status": "NOT_STARTED",
+      "status": "HOLD_PREREQUISITE_LIVE_REPAIR_AND_PRODUCT_CLAIM",
       "evidence": [],
       "report": null
     },
@@ -255,7 +284,7 @@
       "depends_on": [
         "U07"
       ],
-      "status": "NOT_STARTED",
+      "status": "HOLD_L3_ACTUAL_CYCLES_NOT_PROVEN",
       "evidence": [],
       "report": null
     },
@@ -265,7 +294,7 @@
       "depends_on": [
         "U08"
       ],
-      "status": "NOT_STARTED",
+      "status": "HOLD_U08_NOT_ACCEPTED",
       "evidence": [],
       "report": null
     }
