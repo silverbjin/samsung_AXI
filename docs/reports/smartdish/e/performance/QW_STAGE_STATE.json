@@ -94,10 +94,10 @@
       "reviewer_fix_parent": "24b0736fb80803bd65d9c09a4eea8275f794230a"
     },
     "product_acceptance": false,
-    "next_action": "Reuse already verified reviewer test 13/13 and B1 raw replay summary in independent_reviewer_evidence. Complete full immutable comparison receipt (fingerprint, goal UUID, loaded entity IDs, receipt digest and all required comparator fields), CI contract/DDS artifact JOIN, preserve runtime and reviewer PIN separation. Remote receipt collection request was blocked; do not bypass tool controls. Do not rerun B1 or claim A1 before full JOIN. Existing claim stays held; shutdown RED and product HOLD unchanged.",
+    "next_action": "J01/J02/J04 complete within observed scope. J03 full immutable comparator receipt not available; prior tool safety block not retried. Use owner read-only pinned reviewer execution to preserve full JSON + SHA256, validate against prior replay and gate, then atomic J05/J06. B1 claim remains held; no A1 or rerun. No PR95 changes.",
     "job": "job_51d5d77a79a1",
     "release_join": "15bb253786ceb1e25fda19012769a84669e1a612",
-    "evidence_status": "RAW_REPLAY_PASS_SUMMARY_PRESERVED_FULL_COMPARISON_RECEIPT_HOLD"
+    "evidence_status": "RAW_REPLAY_PASS_CI_ARTIFACTS_JOINED_FULL_COMPARISON_RECEIPT_HOLD"
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -2138,7 +2138,7 @@
             "product_acceptance": false
           },
           "independent_reviewer_evidence": {
-            "status": "RAW_REPLAY_PASS_SUMMARY_PRESERVED_FULL_COMPARISON_RECEIPT_HOLD",
+            "status": "RAW_REPLAY_PASS_CI_ARTIFACTS_JOINED_FULL_COMPARISON_RECEIPT_HOLD",
             "source": "PR95_READ_ONLY_EVIDENCE",
             "evidence_commit": "fd42d8308af06f9b79160eaa889fa4445a0cf63c",
             "evidence_report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_B1_READ_ONLY_REPLAY_BILLING_EDU_KO.md",
@@ -2180,7 +2180,64 @@
               "job_metadata_conclusion": "3/3_SUCCESS",
               "prior_terminal_artifact_id": 15674757041,
               "prior_terminal_artifact_sha256": "cfb97d624bb5c346ecb7629cd34468a0681411a63849e25a8756ab1638decdb6",
-              "full_contract_dds_artifact_join": "PENDING"
+              "full_contract_dds_artifact_join": "PASS",
+              "repository": "silverbjin/samsung_AXI",
+              "branch": "feat/smartdish-rtf-qw-recovery",
+              "run_attempt": 1,
+              "workflow_path": ".github/workflows/smartdish-qw-qualification.yml",
+              "conclusion": "success",
+              "jobs": [
+                {
+                  "id": 143928637216,
+                  "name": "contract",
+                  "conclusion": "success"
+                },
+                {
+                  "id": 143928732751,
+                  "name": "dds-tk",
+                  "conclusion": "success"
+                },
+                {
+                  "id": 143929086000,
+                  "name": "terminal",
+                  "conclusion": "success"
+                }
+              ],
+              "artifacts": [
+                {
+                  "id": 15674757041,
+                  "name": "qw-common-terminal-47011034000",
+                  "sha256": "cfb97d624bb5c346ecb7629cd34468a0681411a63849e25a8756ab1638decdb6",
+                  "members": 1
+                },
+                {
+                  "id": 15674053370,
+                  "name": "qw-common-contract-47011034000",
+                  "sha256": "c097e6878116b50906e858fb8e878fa3cf3c265ef2646b8d9164bad64d27e9a3",
+                  "members": 22
+                },
+                {
+                  "id": 15673886803,
+                  "name": "qw-common-dds-tk-47011034000",
+                  "sha256": "4fa526a5f6fc7b2ab8bae86cbca8b4065c038566b5303f3346d0b88c6c0d6156",
+                  "members": 1
+                }
+              ],
+              "zip_sha_crc": "PASS",
+              "contract_modules_pass": 21,
+              "reviewer_tests_pass": 13,
+              "request_id": "QW_P3_B1_REVIEWER_SCHEMA_FIX_20261203",
+              "dds_tk_actual": {
+                "received": 4,
+                "rendered": 3,
+                "duplicate_skips": 1,
+                "file_wakeups": 1,
+                "goal_count": 0,
+                "product_acceptance": false
+              },
+              "scope": "COMPONENT_REGRESSION_ONLY",
+              "goal_pass": false,
+              "product_acceptance": false
             },
             "sentinelx_terminal": {
               "job": "job_51d5d77a79a1",
@@ -2192,12 +2249,57 @@
             "runtime_equivalence": "REVIEWER_TEST_REQUEST_DOCS_LEDGER_ONLY",
             "missing": [
               "FULL_COMPARISON_RECEIPT_FINGERPRINT_GOAL_UUID_ENTITY_IDS",
-              "FULL_REVIEW_RECEIPT_DIGEST",
-              "CONTRACT_AND_DDS_ARTIFACT_JOIN"
+              "FULL_REVIEW_RECEIPT_DIGEST"
             ],
-            "remote_receipt_collection": "TOOL_SAFETY_CHECK_BLOCKED_NOT_RETRIED",
+            "remote_receipt_collection": "PRIOR_TOOL_SAFETY_CHECK_BLOCKED_NOT_RETRIED; EXISTING_RECEIPT_LOOKUP_ONLY; USER_LOCAL_READ_ONLY_REPLAY_REQUIRED",
             "product_acceptance": false,
-            "goal_pass": false
+            "goal_pass": false,
+            "original_archive_recheck": {
+              "sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+              "bytes": 179403545,
+              "method": "LOCAL_WINDOWS_GET_FILE_HASH_READ_ONLY_WSL_UNC",
+              "exit": 0,
+              "duration_s": 11,
+              "sidecar_match": true
+            },
+            "j01_audit": {
+              "product_head": "9c130af749d130dfc59e4488a416a2b87c4b9d28",
+              "automation_head": "3f12d5810865985dd2ff6ed35e1c1d688a0f265b",
+              "product_ci_in_progress": 0,
+              "sentinelx_running": 0,
+              "sentinelx_orphaned": 0,
+              "owner_lock_available_at_observation": true,
+              "archive_cleanup_clean": true,
+              "remaining_processes": 0,
+              "job_terminal": true,
+              "receipt_search": "RUN_ROOT_AND_A04_LIVE_AND_SESSION_LISTED_NO_FULL_RECEIPT",
+              "stage_evidence_path": "PATH_NOT_ALLOWED",
+              "historical_replay_notification": "NOT_FOUND"
+            },
+            "runtime_equivalence_check": {
+              "runtime_to_reviewer": {
+                "ahead": 3,
+                "behind": 0,
+                "changed_files": [
+                  ".github/smartdish/qw_qualification/request.json",
+                  "docs/reports/smartdish/e/performance/QW_STAGE_STATE.json",
+                  "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_B1_TERMINAL_REVIEWER_FIX_EDU_KO.md",
+                  "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_LOCALIZATION_FIX_CI_LOCAL_JOIN_EDU_KO.md",
+                  "scripts/smartdish_qw_to_return_p3_review.py",
+                  "tests/test_smartdish_qw_to_return_p3_review.py"
+                ]
+              },
+              "reviewer_to_product_head": {
+                "ahead": 1,
+                "behind": 0,
+                "changed_files": [
+                  "docs/reports/smartdish/e/performance/QW_STAGE_STATE.json",
+                  "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_B1_REPLAY_EVIDENCE_PARTIAL_JOIN_EDU_KO.md"
+                ]
+              },
+              "runtime_files_changed": false,
+              "reviewer_pin_unchanged": true
+            }
           }
         }
       },
