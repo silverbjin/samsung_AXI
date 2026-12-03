@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U05",
-    "status": "HOLD_LIVE_REPAIR_SCOPE_BILLING_AND_PRODUCT_CLAIM"
+    "status": "HOLD_LIVE_REPAIR_SCOPE_AND_PRODUCT_CLAIM"
   },
   "units": [
     {
@@ -29,11 +29,11 @@
         "Existing Local gh write/explicit dispatch and ACK transport verified (U04), not product dispatcher authority",
         "2026-12-03 billing AI-credit and overall usage GET both HTTP404: gh reports missing user scope; no auth refresh or permission changes",
         "Product delegated-d.lock was free at observation, not ongoing authorization",
-        "Browser connector could not access originating browser context; UI billing not verified. GitHub official budget REST endpoints are organization/enterprise, not personal budget proof."
+        "Browser connector could not access originating browser context; UI billing not verified. GitHub official budget REST endpoints are organization/enterprise, not personal budget proof.",
+        "2026-12-03 owner explicitly confirmed Copilot no-charge and remaining quota; independent API unavailable; exact numerical balance not supplied; no paid fallback"
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U00_READ_ONLY_AUDIT_EDU_KO.md",
       "activation_blockers": [
-        "CURRENT_COPILOT_BILLING_QUOTA_NOT_VERIFIED",
         "QW_B1_RAW_REPLAY_PASS_PRODUCT_LEDGER_JOIN_PENDING",
         "PRODUCT_DISPATCHER_LOCK_ADMISSION_AND_AUTONOMOUS_POLLING_NOT_PROVEN",
         "GENUINE_REGISTERED_UNRESOLVED_REPAIR_CONTRACT_MISSING"
@@ -264,11 +264,12 @@
           "goal_pass": false,
           "ai_enabled": false,
           "direct_velocity_commands": 0
-        }
+        },
+        "WSL2 read-only live gate 8/8 PASS; owner cost confirmation recorded separately from product claim and repair contract"
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_B1_READ_ONLY_REPLAY_BILLING_EDU_KO.md",
       "limitations": [
-        "No actual Copilot invocation or candidate publication; empty approved repair contracts; current quota/billing unverified",
+        "No actual Copilot invocation or candidate publication; empty approved repair contracts; owner cost confirmation recorded; independent API telemetry unavailable",
         "Reusable worker admission only; live model/independent candidate execution and writer route deliberately not activated",
         "B1 reviewer schema defect already repaired; exact reviewer replay exits 0. No genuine unresolved registered schema fault; shutdown RED and low RTF outside registered repair scope."
       ]
@@ -462,5 +463,14 @@
       }
     },
     "pending_report": null
+  },
+  "owner_cost_attestation": {
+    "status": "OWNER_CONFIRMED_NO_CHARGE_AND_REMAINING_QUOTA",
+    "source": "OWNER_CHAT",
+    "date_kst": "2026-12-03",
+    "paid_fallback": false,
+    "independent_api_verified": false,
+    "exact_remaining_credits": null,
+    "scope": "OWNER_ATTESTATION_NOT_BILLING_TELEMETRY"
   }
 }
