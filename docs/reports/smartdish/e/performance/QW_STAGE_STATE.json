@@ -80,13 +80,16 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "HOLD_ROUTE_ADMISSION_SHUTDOWN_RED_FROZEN",
-    "source_sha": "9a1be2da35e263856728f5965dc40436a360cd73",
+    "status": "READY_ROUTE_ADMISSION_V2_CI_JOIN",
     "prior_job": "job_ee5c18b96ee6",
-    "run_id": "20261203T001500Z-300002",
-    "ci_run": 46997346232,
+    "prior_no_goal_source": "9a1be2da35e263856728f5965dc40436a360cd73",
+    "claim": {
+      "id": "P3_ADMISSION_V2_AFTER_f3dc9d8",
+      "parent_head": "f3dc9d82c4fad8539cda779ce4faee423a15f299",
+      "scope": "CONTRACT_AND_TESTS_NO_MOTION"
+    },
     "product_acceptance": false,
-    "next_action": "Preserve frozen ECM shutdown RED and hard ROUTE block; no same-condition retry. CI component success is separate from local terminal FAIL. Any diagnostic-only route admission design must preserve product clean-exit and safety contracts and be reviewed before enabling motion."
+    "next_action": "Verify revised admission CI artifacts then local read-only replay; implement pinned ROUTE runtime and live safety admission before any simulation movement. Prior NO_GOAL terminal RED is not a diagnostic route entry blocker."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1505,7 +1508,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_NO_GOAL_JOINED_SHUTDOWN_RED",
+    "status": "P3_ROUTE_ADMISSION_CONTRACT_V2_CI_PENDING",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1677,7 +1680,7 @@
       }
     },
     "p3": {
-      "status": "NO_GOAL_READY_DIAGNOSTIC_JOINED_ROUTE_HARD_BLOCKED",
+      "status": "ROUTE_ADMISSION_CONTRACT_V2_CI_PENDING",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -1859,6 +1862,20 @@
             "owner_lock_available": true
           }
         ]
+      },
+      "route_admission_policy": {
+        "version": "P3_ROUTE_ADMISSION_V2",
+        "decision": "OWNER_APPROVED_DIAGNOSTIC_ROUTE_INDEPENDENT_OF_NO_GOAL_SHUTDOWN",
+        "scope": "WSL2_GUI_AI_OFF_SIMULATION_DIAGNOSTIC_ONLY",
+        "no_goal_readiness_required": true,
+        "no_goal_clean_shutdown_required": false,
+        "known_shutdown_red_allowed_for_diagnostic_entry": true,
+        "product_clean_shutdown_required": true,
+        "product_acceptance": false,
+        "owner_acceptance": "HOLD",
+        "live_safety_required": true,
+        "independent_raw_review_required": true,
+        "source_join": "f3dc9d82c4fad8539cda779ce4faee423a15f299"
       }
     }
   }

@@ -16,3 +16,8 @@ B1 source 25ec874b54dd4428dcdc1ea6061be38146a01e3b, run 20261202T135132Z-1177450
 | P5 | 실제 GUI AI-OFF 전체 미션 → 독립 QA → AI-ON Owner private model 인수. | 모든 legs 및 ALL_ACTIVE RTF80, 기존 물리·안전·기능 계약, B QA, 사용자 승인 전 merge 금지. |
 ## 진입 및 중단
 R08 BAAB가 종료될 때까지 P1~P5 dispatch 금지. P0는 기존 종료 원본에 한해 읽기 전용 분석 가능하지만 우선 작업은 R08 JOIN. 신규 fault는 debug→verify 반복; 이미 성공한 arm은 같은 immutable runtime 및 independent reviewer 검증 후 재사용. 안전 위반/증거 유실은 fail-closed. 사용자 개입 필요 시 정확한 근거와 원샷 안내.
+
+## 2026-12-03 사용자 계약 변경 — P3_ROUTE_ADMISSION_V2 (이전 NO_GOAL 종료 의존 조건에 우선)
+- P3 진단 주행은 기존 Local NO_GOAL 정상 종료 PASS를 선행 조건으로 요구하지 않는다. 독립 JOIN된 실제 준비 상태 PASS와 원본 무결성, known post-readiness 종료 RED의 범위 확인 및 잔존 없음은 유지한다. 신규/불명확 장애, 준비 실패, 증거 손실은 차단한다.
+- 실제 P3 arm은 별도 고정 PIN 진단 런타임, Native CI, Local exclusive lock·idle, 동일 세션 CM/Scan/Odom/Clock/STOP·UUID·물리 및 취소 계약을 충족해야 한다. AI OFF Gazebo GUI 한정, 실제 주행 진단 허용 정책이며 제품 인수 또는 임의 goal 권한이 아니다. 기존 제품 명령 경로를 우회하지 않는다.
+- 제품 P5/Owner 정상 종료 PASS, B 독립 QA 및 RTF80 조건은 그대로 필수. 기존 ECM RED와 원본은 보존, 추가 종료 디버깅 동결. 진단 결과는 최종 제품 PASS로 승격 금지. CI → 동일 PIN Local → 독립 JOIN.

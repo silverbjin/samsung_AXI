@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only P3 preflight; deliberately never grants motion or product acceptance."""
+"""P3 read-only preflight and diagnostic route entry policy, never product acceptance."""
 import argparse
 import hashlib
 import json
@@ -46,6 +46,53 @@ def preflight(ledger, reference, p2_state, *, ledger_head):
                 goal_pass=False, product_acceptance=False, owner_acceptance='HOLD',
                 required_next=['PINNED_DIAGNOSTIC_RUNTIME','NATIVE_CI_REGRESSION','OWNER_LOCK_AND_IDLE','LIVE_SAFETY_ADMISSION','INDEPENDENT_RAW_REVIEW'])
 
+
+NO_GOAL_PIN = '9a1be2da35e263856728f5965dc40436a360cd73'
+NO_GOAL_RUN = '20261203T001500Z-300002'
+NO_GOAL_ARCHIVE = 'b970aaf2165fe1b9434be0675df14c348f33fe134448ceee8c0eaa8cc845cb7f'
+POLICY = 'P3_ROUTE_ADMISSION_V2'
+
+def route_entry_policy(ledger, reference, p2_state, *, ledger_head, archive_path):
+    """Determine eligibility to IMPLEMENT/ADMIT a diagnostic route.
+    Prior NO_GOAL clean exit is deliberately not an entry requirement.
+    Never itself sends or authorizes a goal; each actual arm needs pinned
+    CI, an exclusive lock and fresh same-session live safety admission.
+    """
+    base = preflight(ledger, reference, p2_state, ledger_head=ledger_head)
+    p3 = ledger['qw_to_return_payload_physics']['p3']
+    p = p3['route_admission_policy']
+    need(p['version'] == POLICY and p['scope'] == 'WSL2_GUI_AI_OFF_SIMULATION_DIAGNOSTIC_ONLY'
+         and p['no_goal_readiness_required'] is True and p['no_goal_clean_shutdown_required'] is False
+         and p['known_shutdown_red_allowed_for_diagnostic_entry'] is True
+         and p['product_clean_shutdown_required'] is True and p['product_acceptance'] is False
+         and p['owner_acceptance'] == 'HOLD' and p['live_safety_required'] is True
+         and p['independent_raw_review_required'] is True, 'ROUTE_POLICY')
+    r = p3['runtime']['owner_run']
+    need(r['source_sha'] == NO_GOAL_PIN and r['run_id'] == NO_GOAL_RUN
+         and r['archive_sha256'] == NO_GOAL_ARCHIVE and r['archive_internal_files_verified'] == 125
+         and r['status'] == 'TERMINAL_JOINED_READY_DIAGNOSTIC_SHUTDOWN_RED'
+         and r['readiness'] == 'PASS_SCOPE_LIMITED' and r['motion_authorized'] is False
+         and r['product_acceptance'] is False, 'NO_GOAL_JOIN')
+    with archive_path.open('rb') as f:
+        need(hashlib.file_digest(f, 'sha256').hexdigest() == NO_GOAL_ARCHIVE, 'NO_GOAL_ARCHIVE_SHA')
+    raw = r['raw_stop_replay']
+    need(raw['scope'] == 'INDEPENDENT_ARCHIVED_NO_GOAL_READINESS_ONLY'
+         and raw['nav_events'] == 0 and raw['unique_callbacks'] >= 2
+         and raw['final_continuous_stop_s'] >= 1.3 and 0 <= raw['last_age_s'] <= .3, 'NO_GOAL_STOP')
+    q = r['shutdown']
+    # Only the already identified post-readiness shutdown RED is deferred.
+    # No missing writers, forced cleanup, unknown fault or residual process.
+    need(q['status'] == 'RED' and q['known_symptom'] is True
+         and q['fault'] == 'CRASH_OR_KILL:[gazebo-3] Segmentation fault (core dumped)'
+         and q['all_writers_exited'] is True and q['remaining_processes'] == 0
+         and q['owner_lock_available'] is True and q['lifecycle_ack'] == 3
+         and q['ecm_complete_gaps'] == 0, 'NO_GOAL_TERMINAL_SCOPE')
+    return base | dict(policy=POLICY, verdict='DIAGNOSTIC_ROUTE_ENTRY_ELIGIBLE',
+         prior_no_goal_shutdown='RED_PRESERVED_NOT_ENTRY_BLOCKER',
+         product_shutdown_gate='REQUIRED_UNCHANGED', motion_authorized=False,
+         required_next=['PINNED_ROUTE_RUNTIME','NATIVE_CI_REGRESSION','OWNER_LOCK_AND_IDLE',
+                        'LIVE_SAFETY_ADMISSION_EACH_ARM','INDEPENDENT_RAW_REVIEW'])
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ledger', type=Path, required=True)
@@ -53,9 +100,10 @@ def main():
     ap.add_argument('--ledger-sha256', required=True)
     ap.add_argument('--reference', type=Path, required=True)
     ap.add_argument('--p2-state', type=Path, required=True)
+    ap.add_argument('--no-goal-archive', type=Path)
     a = ap.parse_args()
-    result = preflight(read_json(a.ledger, a.ledger_sha256), read_json(a.reference, REF_DIGEST),
-                       read_json(a.p2_state, P2_DIGEST), ledger_head=a.ledger_head)
+    args = (read_json(a.ledger, a.ledger_sha256), read_json(a.reference, REF_DIGEST), read_json(a.p2_state, P2_DIGEST))
+    result = route_entry_policy(*args, ledger_head=a.ledger_head, archive_path=a.no_goal_archive) if a.no_goal_archive else preflight(*args, ledger_head=a.ledger_head)
     print(json.dumps(result, allow_nan=False))
 
 if __name__ == '__main__':
