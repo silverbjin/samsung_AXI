@@ -94,9 +94,10 @@
       "reviewer_fix_parent": "24b0736fb80803bd65d9c09a4eea8275f794230a"
     },
     "product_acceptance": false,
-    "next_action": "Join reviewer-only CI, Local same reviewer PIN tests then replay immutable B1 archive with runtime source 52f751b. Do not rerun B1 or issue next arm until full raw JOIN. Retain runtime PIN and record independent reviewer PIN separately; verify equivalence of runtime files before any new dispatch.",
+    "next_action": "Reuse already verified reviewer test 13/13 and B1 raw replay summary in independent_reviewer_evidence. Complete full immutable comparison receipt (fingerprint, goal UUID, loaded entity IDs, receipt digest and all required comparator fields), CI contract/DDS artifact JOIN, preserve runtime and reviewer PIN separation. Remote receipt collection request was blocked; do not bypass tool controls. Do not rerun B1 or claim A1 before full JOIN. Existing claim stays held; shutdown RED and product HOLD unchanged.",
     "job": "job_51d5d77a79a1",
-    "release_join": "15bb253786ceb1e25fda19012769a84669e1a612"
+    "release_join": "15bb253786ceb1e25fda19012769a84669e1a612",
+    "evidence_status": "RAW_REPLAY_PASS_SUMMARY_PRESERVED_FULL_COMPARISON_RECEIPT_HOLD"
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1515,7 +1516,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_B1_COMPLETED_REVIEWER_SCHEMA_FIX_CI_PENDING",
+    "status": "P3_B1_RAW_REPLAY_PASS_FULL_RECEIPT_HOLD",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1687,7 +1688,7 @@
       }
     },
     "p3": {
-      "status": "P3_B1_COMPLETED_REVIEWER_SCHEMA_FIX_CI_PENDING",
+      "status": "P3_B1_RAW_REPLAY_PASS_FULL_RECEIPT_HOLD",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -2106,7 +2107,7 @@
           "arm": "B1_LOADED",
           "run_id": "20261203T011500Z-300004",
           "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
-          "status": "TERMINAL_ROUTE_COMPLETED_REVIEWER_SCHEMA_HOLD",
+          "status": "TERMINAL_ROUTE_COMPLETED_RAW_REPLAY_PASS_FULL_RECEIPT_HOLD",
           "product_acceptance": false,
           "job": "job_51d5d77a79a1",
           "release_join": "15bb253786ceb1e25fda19012769a84669e1a612",
@@ -2135,6 +2136,68 @@
             "reviewer_first_error": "KeyError: 'destination_id'",
             "reviewer_join": "HOLD",
             "product_acceptance": false
+          },
+          "independent_reviewer_evidence": {
+            "status": "RAW_REPLAY_PASS_SUMMARY_PRESERVED_FULL_COMPARISON_RECEIPT_HOLD",
+            "source": "PR95_READ_ONLY_EVIDENCE",
+            "evidence_commit": "fd42d8308af06f9b79160eaa889fa4445a0cf63c",
+            "evidence_report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_B1_READ_ONLY_REPLAY_BILLING_EDU_KO.md",
+            "reviewer_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+            "runtime_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+            "run_id": "20261203T011500Z-300004",
+            "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+            "verified_blobs": 31,
+            "local_reviewer_tests_pass": 13,
+            "raw_replay_exit": 0,
+            "raw_replay_duration_s": 18.209,
+            "internal_files": 140,
+            "expanded_bytes": 903161386,
+            "raw_spool_bytes": 545800509,
+            "complete_ecm_rows": 219331,
+            "excluded_post_route_tail": {
+              "line": 219333,
+              "fields": 14,
+              "sim_ns": 219332000000,
+              "sha256": "a63ddc36d798d0fbdbd29af9f79c252f76d9896a83d7e74e5baa66cf458d46da"
+            },
+            "raw_ecm_sha256": "f4dcb7126493828a191332f92b5d1261dc88ae50d12ddc1bb0da5c0cdc6e4dad",
+            "derivative_ecm_sha256": "dce34c6111d0f2b6fb75af7987d5ced2c4c186e2cead52a178a0de13ac2a0dff",
+            "rtf": 0.3281040329398197,
+            "rtf_samples": 1964,
+            "route_length_m": 6.972466183280753,
+            "stop_review": "RAW_STOP_DWELL_REPLAY_PASS",
+            "physical_review": "P3_ECM_ROUTE_PASS",
+            "safety_review": "P3_SAFETY_CHAIN_PASS",
+            "terminal_scope": "POST_MISSION_SHUTDOWN_RED_DIAGNOSTIC_ONLY",
+            "ci": {
+              "run": 47011034000,
+              "head_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+              "job_ids": [
+                143928637216,
+                143928732751,
+                143929086000
+              ],
+              "job_metadata_conclusion": "3/3_SUCCESS",
+              "prior_terminal_artifact_id": 15674757041,
+              "prior_terminal_artifact_sha256": "cfb97d624bb5c346ecb7629cd34468a0681411a63849e25a8756ab1638decdb6",
+              "full_contract_dds_artifact_join": "PENDING"
+            },
+            "sentinelx_terminal": {
+              "job": "job_51d5d77a79a1",
+              "exit_code": 1,
+              "duration_s": 558.87,
+              "status": "failed",
+              "finished_at": "2026-12-03T01:19:22.615249+00:00"
+            },
+            "runtime_equivalence": "REVIEWER_TEST_REQUEST_DOCS_LEDGER_ONLY",
+            "missing": [
+              "FULL_COMPARISON_RECEIPT_FINGERPRINT_GOAL_UUID_ENTITY_IDS",
+              "FULL_REVIEW_RECEIPT_DIGEST",
+              "CONTRACT_AND_DDS_ARTIFACT_JOIN"
+            ],
+            "remote_receipt_collection": "TOOL_SAFETY_CHECK_BLOCKED_NOT_RETRIED",
+            "product_acceptance": false,
+            "goal_pass": false
           }
         }
       },
