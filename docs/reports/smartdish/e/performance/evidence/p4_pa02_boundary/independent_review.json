@@ -1,0 +1,682 @@
+{
+  "all_ordered_equal": true,
+  "child_rc": 0,
+  "counts": {
+    "accepted": 4096,
+    "attempted": 4096,
+    "callback": 4096,
+    "committed": 4096,
+    "expected": 4096,
+    "published": 4096
+  },
+  "errors": [],
+  "first_divergent_boundary": "NONE",
+  "limits": [
+    "No RMW take-level trace; published-to-callback gap does not uniquely attribute DDS vs executor scheduling.",
+    "Identical CDR hashes cannot identify missing duplicate occurrence.",
+    "Instrumented timing not a performance qualification."
+  ],
+  "native": {
+    "committed": 4096,
+    "process_cpu_ns": 1028653223,
+    "qos_events": 0,
+    "received": 4096,
+    "status": "COMPLETE"
+  },
+  "per_topic": {
+    "/clock": {
+      "accepted": 1273,
+      "attempted": 1273,
+      "callback": 1273,
+      "callback_subsequence_of_published": true,
+      "committed": 1273,
+      "duplicate_published_hashes": 0,
+      "expected": 1273,
+      "ordered_hashes": {
+        "accepted": "933fead9dac56573cb95ea1e33ec3c6df9e9fde30a7903ee812531b2f2fa9ea0",
+        "attempted": "933fead9dac56573cb95ea1e33ec3c6df9e9fde30a7903ee812531b2f2fa9ea0",
+        "callback": "933fead9dac56573cb95ea1e33ec3c6df9e9fde30a7903ee812531b2f2fa9ea0",
+        "committed": "933fead9dac56573cb95ea1e33ec3c6df9e9fde30a7903ee812531b2f2fa9ea0",
+        "expected": "933fead9dac56573cb95ea1e33ec3c6df9e9fde30a7903ee812531b2f2fa9ea0",
+        "published": "933fead9dac56573cb95ea1e33ec3c6df9e9fde30a7903ee812531b2f2fa9ea0"
+      },
+      "published": 1273
+    },
+    "/odom": {
+      "accepted": 63,
+      "attempted": 63,
+      "callback": 63,
+      "callback_subsequence_of_published": true,
+      "committed": 63,
+      "duplicate_published_hashes": 0,
+      "expected": 63,
+      "ordered_hashes": {
+        "accepted": "a43ae576902be7568caddfd465cff9360a432d625f7880e6e1c5e26514f22c8e",
+        "attempted": "a43ae576902be7568caddfd465cff9360a432d625f7880e6e1c5e26514f22c8e",
+        "callback": "a43ae576902be7568caddfd465cff9360a432d625f7880e6e1c5e26514f22c8e",
+        "committed": "a43ae576902be7568caddfd465cff9360a432d625f7880e6e1c5e26514f22c8e",
+        "expected": "a43ae576902be7568caddfd465cff9360a432d625f7880e6e1c5e26514f22c8e",
+        "published": "a43ae576902be7568caddfd465cff9360a432d625f7880e6e1c5e26514f22c8e"
+      },
+      "published": 63
+    },
+    "/scan": {
+      "accepted": 12,
+      "attempted": 12,
+      "callback": 12,
+      "callback_subsequence_of_published": true,
+      "committed": 12,
+      "duplicate_published_hashes": 0,
+      "expected": 12,
+      "ordered_hashes": {
+        "accepted": "34e3f68134614130b9b722132f2960bcb9cd53287a2d9e9a79aa4d79a4c9e6bd",
+        "attempted": "34e3f68134614130b9b722132f2960bcb9cd53287a2d9e9a79aa4d79a4c9e6bd",
+        "callback": "34e3f68134614130b9b722132f2960bcb9cd53287a2d9e9a79aa4d79a4c9e6bd",
+        "committed": "34e3f68134614130b9b722132f2960bcb9cd53287a2d9e9a79aa4d79a4c9e6bd",
+        "expected": "34e3f68134614130b9b722132f2960bcb9cd53287a2d9e9a79aa4d79a4c9e6bd",
+        "published": "34e3f68134614130b9b722132f2960bcb9cd53287a2d9e9a79aa4d79a4c9e6bd"
+      },
+      "published": 12
+    },
+    "/smartdish/a04/contact/c000": {
+      "accepted": 1273,
+      "attempted": 1273,
+      "callback": 1273,
+      "callback_subsequence_of_published": true,
+      "committed": 1273,
+      "duplicate_published_hashes": 0,
+      "expected": 1273,
+      "ordered_hashes": {
+        "accepted": "cea9504201485b8799a0093b0654626b72af15e146d848203a5bedaa4d28940a",
+        "attempted": "cea9504201485b8799a0093b0654626b72af15e146d848203a5bedaa4d28940a",
+        "callback": "cea9504201485b8799a0093b0654626b72af15e146d848203a5bedaa4d28940a",
+        "committed": "cea9504201485b8799a0093b0654626b72af15e146d848203a5bedaa4d28940a",
+        "expected": "cea9504201485b8799a0093b0654626b72af15e146d848203a5bedaa4d28940a",
+        "published": "cea9504201485b8799a0093b0654626b72af15e146d848203a5bedaa4d28940a"
+      },
+      "published": 1273
+    },
+    "/smartdish/a04/contact/c001": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c002": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c003": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c004": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c005": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c006": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c007": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c008": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c009": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c010": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c011": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c012": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c013": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c014": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c015": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c016": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c017": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c018": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c019": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c020": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c021": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c022": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c023": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c024": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c025": {
+      "accepted": 1274,
+      "attempted": 1274,
+      "callback": 1274,
+      "callback_subsequence_of_published": true,
+      "committed": 1274,
+      "duplicate_published_hashes": 0,
+      "expected": 1274,
+      "ordered_hashes": {
+        "accepted": "4208993e7dada7c0a377602223ccb690bd577145a6ef01ab1d98e632a242d4fa",
+        "attempted": "4208993e7dada7c0a377602223ccb690bd577145a6ef01ab1d98e632a242d4fa",
+        "callback": "4208993e7dada7c0a377602223ccb690bd577145a6ef01ab1d98e632a242d4fa",
+        "committed": "4208993e7dada7c0a377602223ccb690bd577145a6ef01ab1d98e632a242d4fa",
+        "expected": "4208993e7dada7c0a377602223ccb690bd577145a6ef01ab1d98e632a242d4fa",
+        "published": "4208993e7dada7c0a377602223ccb690bd577145a6ef01ab1d98e632a242d4fa"
+      },
+      "published": 1274
+    },
+    "/smartdish/a04/contact/c026": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/a04/contact/c027": {
+      "accepted": 0,
+      "attempted": 0,
+      "callback": 0,
+      "callback_subsequence_of_published": true,
+      "committed": 0,
+      "duplicate_published_hashes": 0,
+      "expected": 0,
+      "ordered_hashes": {
+        "accepted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "attempted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "callback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "committed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expected": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "published": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "published": 0
+    },
+    "/smartdish/product/gz_pose/smartdish_product_dish_00": {
+      "accepted": 25,
+      "attempted": 25,
+      "callback": 25,
+      "callback_subsequence_of_published": true,
+      "committed": 25,
+      "duplicate_published_hashes": 0,
+      "expected": 25,
+      "ordered_hashes": {
+        "accepted": "879bbd8fb14a33064ed57c10a201105b629aaa0c84225495332ef6d75d2c86f4",
+        "attempted": "879bbd8fb14a33064ed57c10a201105b629aaa0c84225495332ef6d75d2c86f4",
+        "callback": "879bbd8fb14a33064ed57c10a201105b629aaa0c84225495332ef6d75d2c86f4",
+        "committed": "879bbd8fb14a33064ed57c10a201105b629aaa0c84225495332ef6d75d2c86f4",
+        "expected": "879bbd8fb14a33064ed57c10a201105b629aaa0c84225495332ef6d75d2c86f4",
+        "published": "879bbd8fb14a33064ed57c10a201105b629aaa0c84225495332ef6d75d2c86f4"
+      },
+      "published": 25
+    },
+    "/smartdish/product/gz_pose/smartdish_product_dish_01": {
+      "accepted": 25,
+      "attempted": 25,
+      "callback": 25,
+      "callback_subsequence_of_published": true,
+      "committed": 25,
+      "duplicate_published_hashes": 0,
+      "expected": 25,
+      "ordered_hashes": {
+        "accepted": "04e7604be200c383732a0dbaf392e66ee4b2c276fa7b5fc436c88ffb2c6e89fb",
+        "attempted": "04e7604be200c383732a0dbaf392e66ee4b2c276fa7b5fc436c88ffb2c6e89fb",
+        "callback": "04e7604be200c383732a0dbaf392e66ee4b2c276fa7b5fc436c88ffb2c6e89fb",
+        "committed": "04e7604be200c383732a0dbaf392e66ee4b2c276fa7b5fc436c88ffb2c6e89fb",
+        "expected": "04e7604be200c383732a0dbaf392e66ee4b2c276fa7b5fc436c88ffb2c6e89fb",
+        "published": "04e7604be200c383732a0dbaf392e66ee4b2c276fa7b5fc436c88ffb2c6e89fb"
+      },
+      "published": 25
+    },
+    "/smartdish/product/gz_pose/smartdish_product_dish_02": {
+      "accepted": 26,
+      "attempted": 26,
+      "callback": 26,
+      "callback_subsequence_of_published": true,
+      "committed": 26,
+      "duplicate_published_hashes": 0,
+      "expected": 26,
+      "ordered_hashes": {
+        "accepted": "40ae7f4ccec8b108ec0ee8970ee218f240d8f9b0229ce5476fb23ebeb7e1bfb0",
+        "attempted": "40ae7f4ccec8b108ec0ee8970ee218f240d8f9b0229ce5476fb23ebeb7e1bfb0",
+        "callback": "40ae7f4ccec8b108ec0ee8970ee218f240d8f9b0229ce5476fb23ebeb7e1bfb0",
+        "committed": "40ae7f4ccec8b108ec0ee8970ee218f240d8f9b0229ce5476fb23ebeb7e1bfb0",
+        "expected": "40ae7f4ccec8b108ec0ee8970ee218f240d8f9b0229ce5476fb23ebeb7e1bfb0",
+        "published": "40ae7f4ccec8b108ec0ee8970ee218f240d8f9b0229ce5476fb23ebeb7e1bfb0"
+      },
+      "published": 26
+    },
+    "/smartdish/product/gz_pose/waffle_pi": {
+      "accepted": 25,
+      "attempted": 25,
+      "callback": 25,
+      "callback_subsequence_of_published": true,
+      "committed": 25,
+      "duplicate_published_hashes": 0,
+      "expected": 25,
+      "ordered_hashes": {
+        "accepted": "053c3723dc58d846bd47c44693f3fb8486b6faa3663c78155f92a2544bc9c6a2",
+        "attempted": "053c3723dc58d846bd47c44693f3fb8486b6faa3663c78155f92a2544bc9c6a2",
+        "callback": "053c3723dc58d846bd47c44693f3fb8486b6faa3663c78155f92a2544bc9c6a2",
+        "committed": "053c3723dc58d846bd47c44693f3fb8486b6faa3663c78155f92a2544bc9c6a2",
+        "expected": "053c3723dc58d846bd47c44693f3fb8486b6faa3663c78155f92a2544bc9c6a2",
+        "published": "053c3723dc58d846bd47c44693f3fb8486b6faa3663c78155f92a2544bc9c6a2"
+      },
+      "published": 25
+    },
+    "/tf": {
+      "accepted": 100,
+      "attempted": 100,
+      "callback": 100,
+      "callback_subsequence_of_published": true,
+      "committed": 100,
+      "duplicate_published_hashes": 0,
+      "expected": 100,
+      "ordered_hashes": {
+        "accepted": "14fd6dbc70b22373b4ddf94df69ba1ddded184f6780ba46903ff8c176567113d",
+        "attempted": "14fd6dbc70b22373b4ddf94df69ba1ddded184f6780ba46903ff8c176567113d",
+        "callback": "14fd6dbc70b22373b4ddf94df69ba1ddded184f6780ba46903ff8c176567113d",
+        "committed": "14fd6dbc70b22373b4ddf94df69ba1ddded184f6780ba46903ff8c176567113d",
+        "expected": "14fd6dbc70b22373b4ddf94df69ba1ddded184f6780ba46903ff8c176567113d",
+        "published": "14fd6dbc70b22373b4ddf94df69ba1ddded184f6780ba46903ff8c176567113d"
+      },
+      "published": 100
+    }
+  },
+  "product_acceptance": false,
+  "state": {
+    "contact_fault": null,
+    "input_faults": {},
+    "state_sha256": "54bab75317315f1dd51c8d45fdfe1b361f2ad0abacc6f61a3d3b0677e21beb07"
+  }
+}
