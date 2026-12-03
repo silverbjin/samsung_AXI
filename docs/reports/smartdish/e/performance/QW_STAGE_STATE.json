@@ -23,7 +23,24 @@
     "one_factor_at_a_time": true,
     "stage_full_product_required": true,
     "paid_ai": false,
-    "final_owner_only": true
+    "final_owner_only": true,
+    "experiment_goal_first_error_response": {
+      "id": "QW_EXPERIMENT_GOAL_FIRST_ERROR_RESPONSE_V1",
+      "status": "OWNER_APPROVED",
+      "scope": "TEST_DEBUG_VALIDATION_ALL_QW_STAGES",
+      "document": "docs/plans/QW_EXPERIMENT_GOAL_FIRST_ERROR_RESPONSE_KO.md",
+      "priority": "EXPERIMENT_GOAL_AND_MINIMUM_VALID_EVIDENCE",
+      "preserve_successful_units": true,
+      "raw_replay_before_repeat": true,
+      "retry_only_failed_unit_when_same_pin_and_environment_valid": true,
+      "bounded_retry_default": 1,
+      "after_repeat": "REASSESS_EVIDENCE_AND_GOAL_RELEVANCE_BEFORE_ANY_FURTHER_RETRY_OR_DEVELOPMENT",
+      "no_unnecessary_infrastructure_expansion": true,
+      "do_not_weaken_safety_or_fabricate_pass": true,
+      "no_mixed_runtime_without_approved_equivalence": true,
+      "distinguish_diagnostic_and_acceptance": true,
+      "record_failure_and_decision": true
+    }
   },
   "diagnostics": [
     {
