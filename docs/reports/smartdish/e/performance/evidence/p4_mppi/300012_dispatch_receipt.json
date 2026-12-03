@@ -1,0 +1,11 @@
+{
+  "job": "job_db1d16176dd8",
+  "run_id": "20261203T133800Z-300012",
+  "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+  "release_join": "6e4962628185c9c36d879a43fa4ca42cec5d2d24",
+  "claim_id": "P4_MPPI_23569ed_300012",
+  "status": "DISPATCH_ACCEPTED_RUNNING",
+  "execution_origin": "CHAT_TOOL_SENTINELX",
+  "retry_index": 1,
+  "product_acceptance": false
+}

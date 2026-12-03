@@ -97,7 +97,7 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "P4_MPPI_ARM_CLAIMED",
+    "status": "P4_MPPI_ARM_RUNNING_JOIN_RAW_BEFORE_NEXT",
     "claim": {
       "id": "P4_MPPI_23569ed_300012",
       "parent_head": "86b10ce1fe9f69b0ab3bfcf6257db8750ee77ae1",
@@ -112,9 +112,9 @@
       "retry_of": "20261203T125818Z-300011",
       "retry_index": 1
     },
-    "job": null,
+    "job": "job_db1d16176dd8",
     "product_acceptance": false,
-    "next_action": "One bounded same-PIN retry only; no gate relaxation. Existing claim closed after terminal, manifest and no-goal evidence. If retry fails, reassess cause and goal relevance before any further dispatch."
+    "next_action": "Recover bounded retry job_db1d16176dd8 terminal and original archive. Strict independent P4 review and comparison if valid. No further automatic retry after this one; reassess first fault and goal relevance. No P3 rerun."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -5926,7 +5926,7 @@
       }
     },
     "p4": {
-      "status": "P4_MPPI_ARM_CLAIMED",
+      "status": "P4_MPPI_ARM_RUNNING_JOIN_RAW_BEFORE_NEXT",
       "owner_authorization": "OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203",
       "p3_formal_hold_preserved": true,
       "p3_diagnostic_basis": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
@@ -6008,7 +6008,7 @@
         "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
         "scope": "REUSE_EXISTING_QW06_GENERATOR_NO_MIXED_FACTOR",
         "next": "Review actual runtime parameter wiring and admitted P4-only release; isolate from parked P4-01, implement minimum integration and qualify same-condition loaded comparison. Do not alter P3 admission or run P3 again. If higher-impact safe existing candidate is proven by source/actual evidence, prefer it and document why.",
-        "status": "P4_MPPI_ARM_CLAIMED",
+        "status": "P4_MPPI_ARM_RUNNING_JOIN_RAW_BEFORE_NEXT",
         "integration_scope": "P4 distinct claim on existing loaded route machinery; frozen P3 read-only readiness reuse; exact normalized params baseline and live batch verification; parked adapter restored"
       },
       "mppi_release": {
@@ -6169,7 +6169,18 @@
             "claim_status": "CLOSED_TERMINAL_FAILURE_PRESERVED_NOT_JOINED",
             "evidence_path": "docs/reports/smartdish/e/performance/evidence/p4_mppi/300011_first_fault.json"
           }
-        ]
+        ],
+        "dispatch": {
+          "job": "job_db1d16176dd8",
+          "run_id": "20261203T133800Z-300012",
+          "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+          "release_join": "6e4962628185c9c36d879a43fa4ca42cec5d2d24",
+          "claim_id": "P4_MPPI_23569ed_300012",
+          "status": "DISPATCH_ACCEPTED_RUNNING",
+          "execution_origin": "CHAT_TOOL_SENTINELX",
+          "retry_index": 1,
+          "product_acceptance": false
+        }
       }
     }
   }
