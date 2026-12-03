@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U02",
-    "status": "READY_INACTIVE_TERMINAL_RELAY_IMPLEMENTATION"
+    "status": "READY_INACTIVE_CI_COLLECTOR_AND_FINALIZER_IMPLEMENTATION"
   },
   "units": [
     {
@@ -58,9 +58,16 @@
       "depends_on": [
         "U01"
       ],
-      "status": "READY_INACTIVE",
-      "evidence": [],
-      "report": null
+      "status": "PARTIAL_COMPONENT_TEST_PASS_INACTIVE",
+      "evidence": [
+        "SentinelX Windows Python isolated temp:14/14 PASS"
+      ],
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U02_TERMINAL_ENVELOPE_EDU_KO.md",
+      "limitations": [
+        "API collector, artifact CRC verification and durable claim not implemented",
+        "Qualification finalizer and explicit dispatch not implemented",
+        "Native CI not run"
+      ]
     },
     {
       "id": "U03",
