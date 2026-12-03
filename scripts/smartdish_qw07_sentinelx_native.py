@@ -2,6 +2,7 @@
 """Bounded delegated GUI OFF operator for authorized QW03-05 candidate only."""
 import os,sys,pty,select,time,subprocess,signal,errno,json,re
 from pathlib import Path
+from smartdish_qw_local_receipt import start, finish
 def main():
     if len(sys.argv)!=3:raise SystemExit("usage: launcher PIN RUN")
     pin,run=sys.argv[1:]
@@ -11,6 +12,7 @@ def main():
     if os.geteuid()==0 or os.uname().nodename.lower()!="desktop-edhhfag" or not os.environ.get("DISPLAY") or not os.environ.get("WSL_DISTRO_NAME") or "microsoft" not in Path("/proc/sys/kernel/osrelease").read_text().lower():raise SystemExit("host scope")
     state=Path.home()/".local/state/smartdish-rtf-stage-evidence"/("qw07-native-"+run)
     state.mkdir(parents=True,exist_ok=False)
+    start(state,pin,run)
     env=os.environ.copy()
     for k in ("LIBGL_ALWAYS_SOFTWARE","LIBGL_ALWAYS_INDIRECT","MESA_LOADER_DRIVER_OVERRIDE","SMARTDISH_E_ARCH_CONTACT_NATIVE","SMARTDISH_E_RTF04_CI_NATIVE_RECORDER","SMARTDISH_E_OWNER_CONSENT"):env.pop(k,None)
     env.update(GALLIUM_DRIVER="d3d12",MESA_D3D12_DEFAULT_ADAPTER_NAME="NVIDIA",SMARTDISH_E_EXPECT_GPU="NVIDIA",SMARTDISH_E_SOURCE_SHA=pin,SMARTDISH_E_OWNER_RELEASE_SHA=pin,SMARTDISH_E_DIAGNOSTIC_RUN_ID=run,SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT="1",SMARTDISH_E_SENTINELX_OFF_PROFILE="QW03_05_NATIVE",SMARTDISH_E_QW02_RVIZ_FPS="10",SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER="1",SMARTDISH_E_RTF05_OFFLINE_TF="1",SMARTDISH_E_RTF06_TF_INGRESS="1",SMARTDISH_E_RTF07_PASSIVE_RVIZ="1",SMARTDISH_E_SENTINELX_DEV_OFF="1")
@@ -46,7 +48,7 @@ def main():
             raise
         finally:
             os.close(fd)
-            (state/"terminal_receipt.json").write_text(json.dumps(dict(source_sha=pin,run_id=run,exit_code=rc,consent_entered=sent,owner_acceptance="HOLD"))+"\n")
+            finish(state,pin,run,rc,sent)
     print("QW07_TERMINAL",rc,"consent",sent,flush=True)
     return rc if sent or rc else 125
 if __name__=="__main__":sys.exit(main())

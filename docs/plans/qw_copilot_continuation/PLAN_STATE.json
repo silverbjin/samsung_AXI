@@ -9,8 +9,8 @@
   "status": "DEVELOPMENT_INACTIVE",
   "activation": false,
   "next": {
-    "unit": "U03",
-    "status": "READY_INACTIVE_LAUNCHER_ATOMIC_RECEIPT_INTEGRATION"
+    "unit": "U02",
+    "status": "READY_INACTIVE_QUALIFICATION_FINALIZER_ADAPTER"
   },
   "units": [
     {
@@ -112,13 +112,15 @@
       "depends_on": [
         "U01"
       ],
-      "status": "PARTIAL_COMPONENT_TEST_PASS_INACTIVE",
+      "status": "LAUNCHER_ATOMIC_RECEIPT_COMPONENT_PASS_INACTIVE",
       "evidence": [
-        "SentinelX actual WSL2 temporary fixture:12/12 PASS"
+        "SentinelX actual WSL2 temporary fixture:12/12 PASS",
+        "WSL2 receipt adapter 10/10 PASS; launcher py_compile PASS"
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U03_LOCAL_SPOOL_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U03_LAUNCHER_RECEIPT_EDU_KO.md",
       "limitations": [
-        "Launcher integration, crash recovery of missing terminal, actual raw archive and authenticated ACK not implemented"
+        "QW07 launcher start/terminal atomic integration only; P3 actual raw integration and live crash/ACK unproven",
+        "No simulation run; no synthesized terminal for missing receipt"
       ]
     },
     {
