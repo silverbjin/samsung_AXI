@@ -1,0 +1,3 @@
+# P3 방안 A — EMPTY 관측 계약 수정 후보
+
+사용자 승인에 따라 제품 PR94에서 직접 수정. PR95 live 비활성 상태이며 AI repair로 집계하지 않음. 기존 A1 ARCH_CHANNEL_BIND_REJECTED 실제 원본 및 B1 정상 영수증 보존. 기존 제품 TO_RETURN 3 IDs 유지. P3 runtime의 이미 검증된 release를 shadow config에 전달하고 child가 owner observation 및 동일 고정 release를 독립 재검증, 일치할 때만 승인된 EMPTY arm의 TO_RETURN 0개를 허용. 모든 9개 identity events/실제 bind 및 negative cases 테스트 추가. 실제 제어 guard, freshness, STOP, 물리, reviewer 및 compare() 동일 PIN 계약 변경 없음. Native Qualification 요청; 아직 결과 없음. 새 PIN은 runtime workload 변경이므로 원칙적으로 새로운 동일 PIN BAAB cohort 사용, 기존 B1을 새 PIN으로 재표기 금지. CI 및 Local 컴포넌트 결과 JOIN 후 실패 claim 종료/새 claim. AI OFF/640x480/RTF80/shutdown RED/owner HOLD 유지.

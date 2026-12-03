@@ -80,7 +80,7 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "HOLD_P3_A1_EMPTY_OBSERVER_CONTRACT_REPAIR",
+    "status": "HOLD_P3_A1_OBSERVER_REPAIR_CI_JOIN",
     "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
     "run_id": "20261203T050341Z-300005",
     "arm": "A1_EMPTY",
@@ -97,7 +97,7 @@
     },
     "job": "job_31e04342a9fd",
     "product_acceptance": false,
-    "next_action": "Option B completed: recommend Option A authenticated EMPTY observer contract repair, not yet implemented. Coordinate PR95 runtime repair scope, preserve default product safety, CI regression and same-PIN cohort. No A1 promotion, no A2 or new runtime dispatch until repair/cohort and ownership resolved. User requested evaluation, not implementation of Option A.",
+    "next_action": "Option A approved; product-owned observer scope repair pending CI. Verify actual CI artifacts then same-pin WSL2 regression. Preserve failed A1 and historical B1; new same-runtime BAAB cohort by default, no mixed PIN. No live dispatch before CI+Local component gate, failed claim closure and ownership check.",
     "release_join": "167fdb8ed677af2e8117acad6bb8e6ed842d81be",
     "evidence_status": "EXPLORATORY_RTF_PHYSICS_COMPLETE_OFFICIAL_OBSERVER_HOLD",
     "first_fault": "ARCH_CHANNEL_BIND_REJECTED",
@@ -3330,6 +3330,15 @@
         "ci_artifact_join": "PASS_3_OF_3",
         "owner_acceptance": "HOLD",
         "product_acceptance": false
+      },
+      "observer_contract_repair": {
+        "status": "IMPLEMENTED_CI_PENDING",
+        "source_parent": "f9c1c0af77f3f7b75374cfe28d9d887854f95560",
+        "execution_origin": "DIRECT_CHAT_TOOL_PRODUCT_OWNER",
+        "actual_ai_repair_count": 0,
+        "cohort_policy": "NEW_SAME_PIN_BAAB_NO_MIXED_RUNTIME",
+        "old_b1_preserved": true,
+        "old_a1_failed_preserved": true
       }
     }
   }
