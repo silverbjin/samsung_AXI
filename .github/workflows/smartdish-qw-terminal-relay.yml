@@ -1,0 +1,72 @@
+name: SmartDish QW inert terminal relay probe
+on:
+  push:
+    branches: [feat/smartdish-qw-copilot-continuation]
+    paths: ['.github/smartdish/qw_copilot/relay_probe_request.json']
+  workflow_dispatch:
+    inputs:
+      producer_run:
+        required: true
+        type: string
+      producer_sha:
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-probe:
+    if: github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_qw_relay_probe.py -v
+      - run: python3 scripts/smartdish_qw_relay_probe.py verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-inert-relay-verify-${{ github.run_id }}
+          path: relay-result.json
+          if-no-files-found: error
+  dispatch-probe:
+    needs: verify-probe
+    if: github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_qw_relay_probe.py dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-inert-relay-dispatch-${{ github.run_id }}
+          path: relay-result.json
+          if-no-files-found: error
+  receive-probe:
+    if: github.event_name == 'workflow_dispatch' && github.run_attempt == 1 && github.ref_name == 'feat/smartdish-qw-copilot-continuation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_qw_relay_probe.py receive --producer-run "$PRODUCER_RUN" --producer-sha "$PRODUCER_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCER_RUN: ${{ inputs.producer_run }}
+          PRODUCER_SHA: ${{ inputs.producer_sha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-inert-relay-receive-${{ github.run_id }}
+          path: relay-result.json
+          if-no-files-found: error
