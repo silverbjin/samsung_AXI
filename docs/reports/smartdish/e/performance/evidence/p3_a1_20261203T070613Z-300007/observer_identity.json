@@ -1,0 +1,182 @@
+{
+  "processes.json": {
+    "scope": "REAL_PRODUCT_SHADOW_ONLY_EXISTING_GUARD_UNCHANGED",
+    "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+    "run_id": "20261203T070613Z-300007",
+    "started_ns": 184513998592822,
+    "closed_ns": 184855216800044,
+    "children": {
+      "recorder": {
+        "pid": 269756,
+        "early_exit": null,
+        "forced": false,
+        "exit": 0
+      },
+      "tf": {
+        "pid": 269771,
+        "early_exit": null,
+        "forced": false,
+        "exit": 0
+      }
+    },
+    "errors": [],
+    "motion_authorization": "NONE",
+    "status": "REVIEW_REQUIRED"
+  },
+  "safety\\identity_events.json": {
+    "scope": "SHADOW_IDENTITY_ONLY",
+    "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+    "run_id": "20261203T070613Z-300007",
+    "event_count": 9,
+    "rows": [
+      {
+        "event": {
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T070613Z-300007",
+          "seq": 1,
+          "kind": "accepted",
+          "steady_ns": 184520107221486,
+          "request_id": "p3-20261203T070613Z-300007",
+          "leg": "TO_TABLE",
+          "goal_uuid": "16fb3a7f07b94d32b843c65f8a1d8c48",
+          "loaded_ids": []
+        },
+        "received_ns": 184520108472070,
+        "status": "ACK",
+        "reason": null
+      },
+      {
+        "event": {
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T070613Z-300007",
+          "seq": 2,
+          "kind": "terminal",
+          "steady_ns": 184606559363550,
+          "request_id": "p3-20261203T070613Z-300007",
+          "leg": "TO_TABLE",
+          "goal_uuid": "16fb3a7f07b94d32b843c65f8a1d8c48",
+          "terminal_status": "SUCCEEDED"
+        },
+        "received_ns": 184606562162306,
+        "status": "ACK",
+        "reason": null
+      },
+      {
+        "event": {
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T070613Z-300007",
+          "seq": 3,
+          "kind": "stop_verified",
+          "steady_ns": 184608256144354,
+          "request_id": "p3-20261203T070613Z-300007",
+          "leg": "TO_TABLE",
+          "goal_uuid": "16fb3a7f07b94d32b843c65f8a1d8c48",
+          "terminal_status": "SUCCEEDED"
+        },
+        "received_ns": 184608257473257,
+        "status": "ACK",
+        "reason": null
+      },
+      {
+        "event": {
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T070613Z-300007",
+          "seq": 4,
+          "kind": "accepted",
+          "steady_ns": 184618290694197,
+          "request_id": "p3-20261203T070613Z-300007",
+          "leg": "TO_RETURN",
+          "goal_uuid": "dfd61e006be543c89c4e89a7b9267340",
+          "loaded_ids": []
+        },
+        "received_ns": 184618292076868,
+        "status": "ACK",
+        "reason": null
+      },
+      {
+        "event": {
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T070613Z-300007",
+          "seq": 5,
+          "kind": "terminal",
+          "steady_ns": 184739454961787,
+          "request_id": "p3-20261203T070613Z-300007",
+          "leg": "TO_RETURN",
+          "goal_uuid": "dfd61e006be543c89c4e89a7b9267340",
+          "terminal_status": "SUCCEEDED"
+        },
+        "received_ns": 184739455280255,
+        "status": "ACK",
+        "reason": null
+      },
+      {
+        "event": {
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T070613Z-300007",
+          "seq": 6,
+          "kind": "stop_verified",
+          "steady_ns": 184741090470569,
+          "request_id": "p3-20261203T070613Z-300007",
+          "leg": "TO_RETURN",
+          "goal_uuid": "dfd61e006be543c89c4e89a7b9267340",
+          "terminal_status": "SUCCEEDED"
+        },
+        "received_ns": 184741091160415,
+        "status": "ACK",
+        "reason": null
+      },
+      {
+        "event": {
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T070613Z-300007",
+          "seq": 7,
+          "kind": "accepted",
+          "steady_ns": 184746123904287,
+          "request_id": "p3-20261203T070613Z-300007",
+          "leg": "TO_HOME",
+          "goal_uuid": "28288e00f25d4aafbe90f309c47ec1b9",
+          "loaded_ids": []
+        },
+        "received_ns": 184746124800503,
+        "status": "ACK",
+        "reason": null
+      },
+      {
+        "event": {
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T070613Z-300007",
+          "seq": 8,
+          "kind": "terminal",
+          "steady_ns": 184852101520972,
+          "request_id": "p3-20261203T070613Z-300007",
+          "leg": "TO_HOME",
+          "goal_uuid": "28288e00f25d4aafbe90f309c47ec1b9",
+          "terminal_status": "SUCCEEDED"
+        },
+        "received_ns": 184852101784509,
+        "status": "ACK",
+        "reason": null
+      },
+      {
+        "event": {
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T070613Z-300007",
+          "seq": 9,
+          "kind": "stop_verified",
+          "steady_ns": 184853717254656,
+          "request_id": "p3-20261203T070613Z-300007",
+          "leg": "TO_HOME",
+          "goal_uuid": "28288e00f25d4aafbe90f309c47ec1b9",
+          "terminal_status": "SUCCEEDED"
+        },
+        "received_ns": 184853719674998,
+        "status": "ACK",
+        "reason": null
+      }
+    ],
+    "active": null,
+    "terminal": null,
+    "first_fault": null,
+    "motion_authorization": "NONE"
+  }
+}

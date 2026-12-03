@@ -15,6 +15,12 @@ from smartdish_e_arch_safety_shadow import evaluate,vector
 from smartdish_e_arch_registration_shadow import RegistrationWindow,identity_key,KEYS
 from smartdish_e_product_cm_lease import CmLease
 
+def expected_loaded_count(leg,p3_arm=None):
+    """Only a verified P3 empty arm changes the legacy loaded count."""
+    if leg not in ("TO_TABLE","TO_RETURN","TO_HOME") or p3_arm not in (None,"B1_LOADED","B2_LOADED","A1_EMPTY","A2_EMPTY"):
+        raise ValueError("ARCH_SAFETY_PAYLOAD_SCOPE")
+    return 3 if leg=="TO_RETURN" and p3_arm not in ("A1_EMPTY","A2_EMPTY") else 0
+
 def stamp(t):
     return int(t.sec)*1_000_000_000+int(t.nanosec)
 
@@ -105,7 +111,7 @@ class SafetyInputState:
 
 class LiveSafetyInputs:
     """Must be called by the owning executor only; no control outputs."""
-    def __init__(self,node,geom,sources,source_sha,run_id,*,contact_projection=None,retry_original_pairs=False):
+    def __init__(self,node,geom,sources,source_sha,run_id,*,contact_projection=None,retry_original_pairs=False,p3_arm=None):
         from rclpy.qos import qos_profile_sensor_data
         from rclpy.clock import Clock,ClockType
         from sensor_msgs.msg import LaserScan
@@ -120,6 +126,8 @@ class LiveSafetyInputs:
         self.pose=LatestPoseTf(node,[ROBOT,*DISH_NAMES])
         self.state=SafetyInputState()
         self.retry_original_pairs=retry_original_pairs
+        expected_loaded_count("TO_TABLE",p3_arm)
+        self.p3_arm=p3_arm
         self.seq=0;self.identity=None;self.registration=None;self.closed=set();self.ids=None
         self.identity_fault=None
         self.cm_rows=deque(maxlen=4096)
@@ -160,7 +168,7 @@ class LiveSafetyInputs:
             self.identity_fault="ARCH_SAFETY_ID_MISMATCH";return False
         if not isinstance(ids,(list,tuple)) or len(ids) not in (0,3) or any(type(i) is not int or i<=0 for i in ids) or len(set(ids))!=len(ids):
             self.identity_fault="ARCH_SAFETY_LOADED_ID_INVALID";return False
-        if (identity["leg"]=="TO_RETURN")!=(len(ids)==3):
+        if len(ids)!=expected_loaded_count(identity["leg"],getattr(self,"p3_arm",None)):
             self.identity_fault="ARCH_SAFETY_LOADED_LEG_MISMATCH";return False
         self.identity=dict(zip(KEYS,key));self.ids=list(ids);self.registration=RegistrationWindow(self.identity,retry_original_pairs=self.retry_original_pairs)
         self.state.active=True

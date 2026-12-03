@@ -6,18 +6,18 @@
   "seed_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
   "base_branch": "feat/smartdish-rtf-qw-recovery",
   "base_pr": 94,
-  "status": "DEVELOPMENT_INACTIVE_LIVE_GATES_HOLD",
+  "status": "DEVELOPMENT_INACTIVE_GOAL_FIRST_PRODUCT_AUTHORIZATION_HOLD",
   "activation": false,
   "next": {
     "unit": "U04",
-    "status": "READY_A1_PRODUCT_OWNER_ADMISSION_AND_LIVE_DISPATCH_BRIDGE"
+    "status": "READY_GOAL_FIRST_STALE_REQUEST_GUARD"
   },
   "units": [
     {
       "id": "U00",
       "title": "읽기 전용 감사",
       "depends_on": [],
-      "status": "OWNER_COST_AND_B1_JOIN_VERIFIED_REMAINING_LIVE_GATES_HOLD",
+      "status": "PRODUCT_BATCH_HANDOFF_HASH_AUDIT_PASS_FORMAL_HOLD",
       "evidence": [
         "PR95_HEAD:e06f4b42bfd49cd4a72d0e16bce91ce720850053",
         "PR94_HEAD:0a0687e26811aac5f2ba9d8b8961776f66c14beb",
@@ -69,10 +69,50 @@
           "first_fault": "NONE_NEW",
           "sentinelx_receipt": "script_job_2449ce47b86d47f48e2ab9acc86e57cc",
           "product_acceptance": false
+        },
+        {
+          "scope": "ACTUAL_PRODUCT_BATCH_HASH_AUDIT_NOT_AUTONOMOUS_EXECUTION",
+          "product_head": "a04867ac78384c0b1089b2828b4cce6d6e57a671",
+          "comment": 7373974234,
+          "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887",
+          "runtime_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "reviewer_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "strict_join_count": 3,
+          "failed_attempt_count": 2,
+          "all_claims_closed": true,
+          "active_claim": null,
+          "active_job": null,
+          "formal_status": "NOT_RUN_MISSING_FOURTH_FULL_JOIN",
+          "formal_decision": "HOLD_INCOMPLETE",
+          "diagnostic_decision": "STRONG_REPEATABLE_PAYLOAD_ASSOCIATED_RTF_COST_DIAGNOSTIC_ONLY",
+          "additional_retry": "FROZEN_GOAL_FIRST",
+          "first_fault": "TRAY_SUPPORT_STEP_UNPROVEN",
+          "initial_b2_first_fault": "P3_QA_PROBE",
+          "approval_scope_match": false,
+          "manifest_sha256": "8a4d285dad3f8a58c06b7917e8c473bb91564b89094a491c858dd3efed1307a9",
+          "timing_sha256": "492c0a4dbd25ce86cebbeb13141a21314dad950b0393aa7bfc07bc5ca61414f1",
+          "comparison_sha256": "22e6378c2a287bc01e71ec9919dcee90cf2ed119cbbef7922a1b3b5f6f13b324",
+          "archive_hashes_verified": 5,
+          "receipt_hashes_verified": 3,
+          "ci_run": 47052586186,
+          "ci_artifacts_sha_crc_verified": 3,
+          "local_end_to_next_start_s": [
+            317.265,
+            4012.339,
+            392.075,
+            356.563
+          ],
+          "chat_tool_dispatches": 5,
+          "automatic_successor_count": 0,
+          "actual_event_driven_cycles": 0,
+          "actual_ai_repair_count": 0,
+          "sentinelx_job": "script_job_4f53e3251eaa41b58430fcf608368f18",
+          "product_acceptance": false
         }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U00_R01_R02_B1_HANDOFF_SYNC_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_R01_R03_P3_BATCH_HANDOFF_GOAL_FIRST_EDU_KO.md",
       "activation_blockers": [
+        "OWNER_GOAL_FIRST_FREEZE_PRODUCT_AUTHORIZATION_REQUIRED",
         "PRODUCT_DISPATCHER_LOCK_ADMISSION_AND_AUTONOMOUS_POLLING_NOT_PROVEN",
         "GENUINE_REGISTERED_UNRESOLVED_REPAIR_CONTRACT_MISSING"
       ]
@@ -200,7 +240,7 @@
         "U02",
         "U03"
       ],
-      "status": "PRODUCT_OWNER_ADMISSION_NATIVE_PASS_LIVE_DISPATCH_HOLD",
+      "status": "GOAL_FIRST_HANDOFF_FROZEN_LIVE_DISPATCH_UNPROVEN",
       "evidence": [
         "WSL2 isolated mailbox/receipt/transport scope 11/11 PASS; compile PASS",
         "GET new workflow registration 404, no POST; existing relay workflow id439064943 active; reused local_ack route; 11/11 regression PASS",
@@ -251,11 +291,50 @@
           "dispatch_authorized": false,
           "product_acceptance": false
         },
-        "Product PR94 owner coordination comment 7367627863; actual A1 request digest 329d0d481406b8885151e49d264f65303250c6e1ac9c3245ed637cb80a303d13; product owner exclusive claim only; no Local launch"
+        "Product PR94 owner coordination comment 7367627863; actual A1 request digest 329d0d481406b8885151e49d264f65303250c6e1ac9c3245ed637cb80a303d13; product owner exclusive claim only; no Local launch",
+        {
+          "scope": "ACTUAL_PRODUCT_BATCH_HASH_AUDIT_NOT_AUTONOMOUS_EXECUTION",
+          "product_head": "a04867ac78384c0b1089b2828b4cce6d6e57a671",
+          "comment": 7373974234,
+          "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887",
+          "runtime_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "reviewer_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "strict_join_count": 3,
+          "failed_attempt_count": 2,
+          "all_claims_closed": true,
+          "active_claim": null,
+          "active_job": null,
+          "formal_status": "NOT_RUN_MISSING_FOURTH_FULL_JOIN",
+          "formal_decision": "HOLD_INCOMPLETE",
+          "diagnostic_decision": "STRONG_REPEATABLE_PAYLOAD_ASSOCIATED_RTF_COST_DIAGNOSTIC_ONLY",
+          "additional_retry": "FROZEN_GOAL_FIRST",
+          "first_fault": "TRAY_SUPPORT_STEP_UNPROVEN",
+          "initial_b2_first_fault": "P3_QA_PROBE",
+          "approval_scope_match": false,
+          "manifest_sha256": "8a4d285dad3f8a58c06b7917e8c473bb91564b89094a491c858dd3efed1307a9",
+          "timing_sha256": "492c0a4dbd25ce86cebbeb13141a21314dad950b0393aa7bfc07bc5ca61414f1",
+          "comparison_sha256": "22e6378c2a287bc01e71ec9919dcee90cf2ed119cbbef7922a1b3b5f6f13b324",
+          "archive_hashes_verified": 5,
+          "receipt_hashes_verified": 3,
+          "ci_run": 47052586186,
+          "ci_artifacts_sha_crc_verified": 3,
+          "local_end_to_next_start_s": [
+            317.265,
+            4012.339,
+            392.075,
+            356.563
+          ],
+          "chat_tool_dispatches": 5,
+          "automatic_successor_count": 0,
+          "actual_event_driven_cycles": 0,
+          "actual_ai_repair_count": 0,
+          "sentinelx_job": "script_job_4f53e3251eaa41b58430fcf608368f18",
+          "product_acceptance": false
+        }
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_PRODUCT_ADMISSION_NATIVE_JOIN_EDU_KO.md",
       "limitations": [
-        "Native read-only successor request actual PASS; product owner coordination comment published; actual automatic claim/launcher/terminal/raw QA and persistent polling not yet proven"
+        "Product batch is 5 actual chat-tool dispatches, 3 strict joins and 2 closed failures; no autonomous successor. Owner freeze prevents new A1/B2/P4/P5 request."
       ]
     },
     {
@@ -264,7 +343,7 @@
       "depends_on": [
         "U04"
       ],
-      "status": "APPROVAL_PUSH_RELAY_NATIVE_INACTIVE_PASS_LIVE_HOLD",
+      "status": "APPROVAL_PUSH_RELAY_NATIVE_INACTIVE_PASS_GOAL_FIRST_HOLD",
       "evidence": [
         "WSL2 17/17 static scope/semantics/publication fixture tests PASS; approved contracts empty; AI calls 0",
         "WSL2 inactive worker 6/6 PASS; CLI 1.0.117, 240s, 30 soft credits, 2 max, no actual call",
@@ -400,7 +479,8 @@
       "limitations": [
         "Actual empty-policy push event and separate worker gate proven; genuine approved CI reviewer failure absent, positive live dispatch/model/candidate remote qualification not proven",
         "First-slot CI-only path; changed retry, Local raw failure admission and full candidate Qualification still incomplete",
-        "No product execution authority or global activation; actual product owner dispatch bridge pending"
+        "No product execution authority or global activation; actual product owner dispatch bridge pending",
+        "Actual B2 probe finalization and tray support first faults are outside reviewer schema scope; no approval and no model call."
       ]
     },
     {
@@ -512,11 +592,11 @@
       "depends_on": [
         "U06"
       ],
-      "status": "HOLD_NO_GENUINE_APPROVED_NEW_REPAIR",
+      "status": "HOLD_ACTUAL_FAULT_OUTSIDE_SCOPE_GOAL_FIRST_FREEZE",
       "evidence": [],
       "report": null,
       "limitations": [
-        "Existing B1 schema fault solved, no actual new repair contract. Product A1 admission request ready; new actual fault evidence required"
+        "Actual first B2 P3_QA_PROBE and retry TRAY_SUPPORT_STEP_UNPROVEN/P3_QA_PHYSICAL, not approved schema read changes; no more automatic retry or infrastructure expansion."
       ]
     },
     {
@@ -525,9 +605,12 @@
       "depends_on": [
         "U07"
       ],
-      "status": "HOLD_L3_ACTUAL_CYCLES_NOT_PROVEN",
+      "status": "HOLD_L3_ACTUAL_CYCLES_0_OF_3",
       "evidence": [],
-      "report": null
+      "report": null,
+      "limitations": [
+        "5 actual chat-tool dispatches, 0 independently verified autonomous cycles, 0 actual AI repair. Exact eligible/terminal-detection/ACK timestamps unavailable; do not infer."
+      ]
     },
     {
       "id": "U09",
@@ -535,7 +618,7 @@
       "depends_on": [
         "U08"
       ],
-      "status": "PRELIMINARY_DIFF_AUDIT_PASS_APPROVAL_HOLD",
+      "status": "HOLD_INTEGRATION_APPROVAL_LIVE_GATES",
       "evidence": [
         {
           "base": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
@@ -653,12 +736,51 @@
     "artifact_sha256": "a7987342e1e1cd4f0021ccc4adbe707f50899dd6080669f4fdbef82b15ef7113",
     "tests_pass": 12,
     "crc": true,
-    "status": "READY_PRODUCT_OWNER_ADMISSION_REQUEST",
+    "status": "HISTORICAL_SUPERSEDED_BY_PRODUCT_BATCH_HANDOFF",
     "request_sha256": "329d0d481406b8885151e49d264f65303250c6e1ac9c3245ed637cb80a303d13",
     "arm": "A1_EMPTY",
     "active_ci": 0,
     "ai_calls": 0,
     "dispatch_authorized": false,
+    "product_acceptance": false
+  },
+  "product_batch_handoff": {
+    "scope": "ACTUAL_PRODUCT_BATCH_HASH_AUDIT_NOT_AUTONOMOUS_EXECUTION",
+    "product_head": "a04867ac78384c0b1089b2828b4cce6d6e57a671",
+    "comment": 7373974234,
+    "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887",
+    "runtime_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+    "reviewer_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+    "strict_join_count": 3,
+    "failed_attempt_count": 2,
+    "all_claims_closed": true,
+    "active_claim": null,
+    "active_job": null,
+    "formal_status": "NOT_RUN_MISSING_FOURTH_FULL_JOIN",
+    "formal_decision": "HOLD_INCOMPLETE",
+    "diagnostic_decision": "STRONG_REPEATABLE_PAYLOAD_ASSOCIATED_RTF_COST_DIAGNOSTIC_ONLY",
+    "additional_retry": "FROZEN_GOAL_FIRST",
+    "first_fault": "TRAY_SUPPORT_STEP_UNPROVEN",
+    "initial_b2_first_fault": "P3_QA_PROBE",
+    "approval_scope_match": false,
+    "manifest_sha256": "8a4d285dad3f8a58c06b7917e8c473bb91564b89094a491c858dd3efed1307a9",
+    "timing_sha256": "492c0a4dbd25ce86cebbeb13141a21314dad950b0393aa7bfc07bc5ca61414f1",
+    "comparison_sha256": "22e6378c2a287bc01e71ec9919dcee90cf2ed119cbbef7922a1b3b5f6f13b324",
+    "archive_hashes_verified": 5,
+    "receipt_hashes_verified": 3,
+    "ci_run": 47052586186,
+    "ci_artifacts_sha_crc_verified": 3,
+    "local_end_to_next_start_s": [
+      317.265,
+      4012.339,
+      392.075,
+      356.563
+    ],
+    "chat_tool_dispatches": 5,
+    "automatic_successor_count": 0,
+    "actual_event_driven_cycles": 0,
+    "actual_ai_repair_count": 0,
+    "sentinelx_job": "script_job_4f53e3251eaa41b58430fcf608368f18",
     "product_acceptance": false
   }
 }

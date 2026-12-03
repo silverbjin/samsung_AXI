@@ -83,6 +83,26 @@ def verify_route_release(env, owner, *, root=None):
     need(v["verdict"]=="DIAGNOSTIC_ROUTE_ENTRY_ELIGIBLE","ROUTE_ADMISSION")
     return dict(release_join=join,arm=arm,claim=c,policy=v,source_sha=owner["pin"],run_id=owner["run_id"])
 
+def verify_observer_release(config, env, observation, *, owner, nominal, preaccept):
+    """Recheck the committed route admission in the read-only child.
+    Neither an environment flag nor an empty ID list is sufficient.
+    """
+    phase=requested(env)
+    if phase != ROUTE:
+        need("p3_release" not in config,"OBSERVER_UNEXPECTED_RELEASE")
+        return None
+    need(owner is True and nominal is True and preaccept is False
+         and isinstance(observation,dict) and observation.get("mode")=="off"
+         and observation.get("motion_authorization")=="NONE","OBSERVER_SCOPE")
+    pin,run=config["source_sha"],config["run_id"]
+    need(observation.get("source_sha")==pin and observation.get("run_id")==run,"OBSERVER_ID")
+    candidate=dict(pin=pin,run_id=run,off=True,fixture=False,checkpoint=None)
+    validate_scope(env,candidate,True)
+    verified=verify_route_release(env,candidate)
+    need(config.get("p3_release")==verified,"OBSERVER_RELEASE_MISMATCH")
+    need(verified["claim"].get("id") and verified["arm"] in ARMS,"OBSERVER_CLAIM")
+    return verified["arm"]
+
 def verify_lock(path, fd=7):
     import fcntl
     need(path.is_file() and not path.is_symlink(), "OWNER_LOCK_PATH")
@@ -229,7 +249,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         cm_worker=ThreadNode(cm_node);cm=cm_node.create_client(GetState,"/collision_monitor/get_state")
         cm_node.create_timer(.4,check_cm,clock=Clock(clock_type=ClockType.STEADY_TIME))
         shadow=SessionShadow(out/"architecture_shadow",e["source_sha"],str(e["run_id"]),sources,
-            geometry=g,safety=True,ai_enabled=False,owner_observation=obs)
+            geometry=g,safety=True,ai_enabled=False,owner_observation=obs,p3_release=release)
         shadow.start()
         # Reuse the product runtime's exact readiness and A startup physical
         # receipt. In this NO_GOAL scope never authorize a request, never
