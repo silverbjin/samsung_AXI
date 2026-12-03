@@ -22,7 +22,8 @@ class Projection:
         self.fn.restype=ctypes.c_int
         self.buffer=ctypes.create_string_buffer(2_000_000)
         self.attempted=0;self.decoded=0;self.failed=0
-    def decode(self,payload):
+    def decode_fields(self,payload):
+        """Exact ordered native projection, without intermediate ROS-like objects."""
         self.attempted+=1
         try:
             need(type(payload) is bytes and 4<=len(payload)<=2_000_000,"ARCH_CONTACT_PROJECTION_INPUT")
@@ -37,12 +38,17 @@ class Projection:
                     length=struct.unpack_from("<I",data,i)[0];i+=4
                     need(i+length<=n,"ARCH_CONTACT_PROJECTION_LENGTH")
                     pair.append(data[i:i+length].decode("utf-8"));i+=length
-                hits.append(NS(collision1=NS(name=pair[0]),collision2=NS(name=pair[1])))
+                hits.append((pair[0],pair[1]))
             need(i==n,"ARCH_CONTACT_PROJECTION_TAIL")
             self.decoded+=1
-            return NS(header=NS(stamp=NS(sec=sec,nanosec=ns)),contacts=hits)
+            return sec,ns,hits
         except Exception:
             self.failed+=1;raise
+    def decode(self,payload):
+        # Compatibility API for existing independent replay and typed clients.
+        sec,ns,hits=self.decode_fields(payload)
+        return NS(header=NS(stamp=NS(sec=sec,nanosec=ns)),contacts=[
+            NS(collision1=NS(name=a),collision2=NS(name=b)) for a,b in hits])
     def receipt(self,source,run,counts):
         return dict(scope=SCOPE,abi=ABI,source_sha=source,run_id=run,library_sha256=self.library_sha256,
             attempted=self.attempted,decoded=self.decoded,failed=self.failed,contact_counts=dict(counts),

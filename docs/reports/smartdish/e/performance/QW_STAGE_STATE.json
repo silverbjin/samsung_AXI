@@ -96,15 +96,12 @@
     }
   ],
   "next": {
-    "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "HOLD_P3_FORMAL_BAAB_GOAL_FOCUSED_HANDOFF",
-    "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+    "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
+    "status": "P4_CONTACT_FIELDS_CANDIDATE_CI_PENDING",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "first_fault": "TRAY_SUPPORT_STEP_UNPROVEN",
-    "repair_evidence_path": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
-    "next_action": "Scope-limited payload associated RTF diagnosis complete. No automatic rerun or unrelated instrumentation expansion. Formal BAAB missing fourth strict receipt. Owner may explicitly approve diagnostic-only post-output probe exception after independent review of original B2 or freeze formal P3 and authorize P4 using scope-limited evidence. No safety/physical waiver, no P4/P5/main before authorization."
+    "next_action": "Native CI, exact actual native-spool offline parity/ABBA CPU replay; if useful, P4 same-condition loaded runtime regression with explicit release; if subthreshold, freeze candidate and select existing next candidate. No P3 rerun or unrelated infrastructure."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1523,7 +1520,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_SCOPE_LIMITED_DIAGNOSTIC_COMPLETE_FORMAL_BAAB_HOLD",
+    "status": "P4_ACTIVE_P3_FORMAL_HOLD_FROZEN",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -5914,6 +5911,20 @@
         "additional_retry": "FROZEN_GOAL_FIRST",
         "product_acceptance": false
       }
+    },
+    "p4": {
+      "status": "P4_CONTACT_FIELDS_CANDIDATE_CI_PENDING",
+      "owner_authorization": "OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203",
+      "p3_formal_hold_preserved": true,
+      "p3_diagnostic_basis": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
+      "baseline_runtime": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+      "baseline_report_head": "a04867ac78384c0b1089b2828b4cce6d6e57a671",
+      "scope": "SINGLE_FACTOR_NATIVE_CONTACT_PYTHON_ADAPTER_OBJECT_ELISION",
+      "candidate_status": "IMPLEMENTED_NOT_LIVE_QUALIFIED",
+      "first_factor": "CONTACT_FIELDS_DIRECT",
+      "actual_cpu_profile_path": "docs/reports/smartdish/e/performance/evidence/p4_contact_fields/p3_cpu_profile_summary.json",
+      "next": "Native CI, exact actual native-spool offline parity/ABBA CPU replay; if useful, P4 same-condition loaded runtime regression with explicit release; if subthreshold, freeze candidate and select existing next candidate. No P3 rerun or unrelated infrastructure.",
+      "product_acceptance": false
     }
   }
 }
