@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "scope": "PLANNING_ONLY_NOT_OPERATIONAL_QW_STATE",
+  "repository": "silverbjin/samsung_AXI",
+  "branch": "feat/smartdish-qw-copilot-continuation",
+  "seed_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+  "base_branch": "feat/smartdish-rtf-qw-recovery",
+  "base_pr": 94,
+  "status": "PLAN_READY",
+  "activation": false,
+  "next": {
+    "unit": "U00",
+    "status": "READY_READ_ONLY_AUDIT"
+  },
+  "units": [
+    {
+      "id": "U00",
+      "title": "읽기 전용 감사",
+      "depends_on": [],
+      "status": "READY",
+      "evidence": [],
+      "report": null
+    },
+    {
+      "id": "U01",
+      "title": "Scope Registry",
+      "depends_on": [
+        "U00"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "report": null
+    },
+    {
+      "id": "U02",
+      "title": "CI Terminal Relay",
+      "depends_on": [
+        "U01"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "report": null
+    },
+    {
+      "id": "U03",
+      "title": "Local Terminal Spool",
+      "depends_on": [
+        "U01"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "report": null
+    },
+    {
+      "id": "U04",
+      "title": "Local↔GitHub Relay",
+      "depends_on": [
+        "U02",
+        "U03"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "report": null
+    },
+    {
+      "id": "U05",
+      "title": "Copilot Worker·출고",
+      "depends_on": [
+        "U04"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "report": null
+    },
+    {
+      "id": "U06",
+      "title": "Reconciler·보고서",
+      "depends_on": [
+        "U05"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "report": null
+    },
+    {
+      "id": "U07",
+      "title": "실제 장애 복구",
+      "depends_on": [
+        "U06"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "report": null
+    },
+    {
+      "id": "U08",
+      "title": "연속 3사이클·동결",
+      "depends_on": [
+        "U07"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "report": null
+    },
+    {
+      "id": "U09",
+      "title": "통합 후보 및 승인",
+      "depends_on": [
+        "U08"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "report": null
+    }
+  ],
+  "constraints": {
+    "additional_budget_usd": 0,
+    "paid_fallback": false,
+    "cli_timeout_s": 240,
+    "cli_soft_credits": 30,
+    "max_calls_per_event": 2,
+    "active_local_max": 1,
+    "main_merge": false,
+    "product_acceptance": false,
+    "merge_requires_owner": true
+  },
+  "targets": {
+    "continuous_cycles": 3,
+    "actual_ai_repair_min": 1,
+    "live_local_terminal_min": 1,
+    "resume_target_s": 60,
+    "report_commit_pct": 100,
+    "duplicate_dispatch": 0
+  }
+}
