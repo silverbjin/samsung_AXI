@@ -1,0 +1,238 @@
+[
+  {
+    "coverage": 0.996338466136264,
+    "covered_s": 214.284274713,
+    "pid": 267297,
+    "probe_sha256": "d8df0cd8c64546998a372bb5027fedf968331f505a519b3b8e3168ee21676a9b",
+    "run": "20261203T065106Z-300006",
+    "samples": 108,
+    "scope": "CUMULATIVE_THREAD_CPU_TICKS_NOT_FUNCTION_PROFILE",
+    "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+    "thread_cpu_s": 225.37,
+    "threads": [
+      {
+        "comm": "python3",
+        "cpu_s": 206.69,
+        "main": true,
+        "samples": 107,
+        "tid": 267297
+      },
+      {
+        "comm": "dds.shm.35205",
+        "cpu_s": 15.05,
+        "main": false,
+        "samples": 107,
+        "tid": 267345
+      },
+      {
+        "comm": "python3",
+        "cpu_s": 3.28,
+        "main": false,
+        "samples": 107,
+        "tid": 267339
+      },
+      {
+        "comm": "dds.ev.0",
+        "cpu_s": 0.22,
+        "main": false,
+        "samples": 107,
+        "tid": 267343
+      },
+      {
+        "comm": "dds.udp.35204",
+        "cpu_s": 0.11,
+        "main": false,
+        "samples": 107,
+        "tid": 267344
+      },
+      {
+        "comm": "dds.shm.wdog",
+        "cpu_s": 0.01,
+        "main": false,
+        "samples": 107,
+        "tid": 267342
+      },
+      {
+        "comm": "dds.shm.7022",
+        "cpu_s": 0.01,
+        "main": false,
+        "samples": 107,
+        "tid": 267348
+      },
+      {
+        "comm": "python3-ust",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 107,
+        "tid": 267337
+      },
+      {
+        "comm": "python3-ust",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 107,
+        "tid": 267338
+      },
+      {
+        "comm": "python3",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 107,
+        "tid": 267340
+      },
+      {
+        "comm": "python3",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 107,
+        "tid": 267341
+      },
+      {
+        "comm": "dds.udp.35205",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 107,
+        "tid": 267346
+      },
+      {
+        "comm": "dds.asyn.0.0",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 107,
+        "tid": 267347
+      },
+      {
+        "comm": "dds.udp.7022",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 107,
+        "tid": 267349
+      },
+      {
+        "comm": "python3",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 107,
+        "tid": 267350
+      }
+    ]
+  },
+  {
+    "coverage": 0.9907112733755834,
+    "covered_s": 192.255169563,
+    "pid": 281839,
+    "probe_sha256": "efe0d0b25768f27f1d18bceecf8bf0c467d4955f78d45e562b26d2656fc885b5",
+    "run": "20261203T133800Z-300012",
+    "samples": 97,
+    "scope": "CUMULATIVE_THREAD_CPU_TICKS_NOT_FUNCTION_PROFILE",
+    "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+    "thread_cpu_s": 203.11999999999992,
+    "threads": [
+      {
+        "comm": "python3",
+        "cpu_s": 187.17,
+        "main": true,
+        "samples": 96,
+        "tid": 281839
+      },
+      {
+        "comm": "dds.shm.29205",
+        "cpu_s": 12.91,
+        "main": false,
+        "samples": 96,
+        "tid": 281889
+      },
+      {
+        "comm": "python3",
+        "cpu_s": 2.73,
+        "main": false,
+        "samples": 96,
+        "tid": 281883
+      },
+      {
+        "comm": "dds.ev.0",
+        "cpu_s": 0.19,
+        "main": false,
+        "samples": 96,
+        "tid": 281887
+      },
+      {
+        "comm": "dds.udp.29204",
+        "cpu_s": 0.08,
+        "main": false,
+        "samples": 96,
+        "tid": 281888
+      },
+      {
+        "comm": "dds.shm.wdog",
+        "cpu_s": 0.02,
+        "main": false,
+        "samples": 96,
+        "tid": 281886
+      },
+      {
+        "comm": "dds.shm.7022",
+        "cpu_s": 0.02,
+        "main": false,
+        "samples": 96,
+        "tid": 281892
+      },
+      {
+        "comm": "python3-ust",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 96,
+        "tid": 281881
+      },
+      {
+        "comm": "python3-ust",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 96,
+        "tid": 281882
+      },
+      {
+        "comm": "python3",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 96,
+        "tid": 281884
+      },
+      {
+        "comm": "python3",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 96,
+        "tid": 281885
+      },
+      {
+        "comm": "dds.udp.29205",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 96,
+        "tid": 281890
+      },
+      {
+        "comm": "dds.asyn.0.0",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 96,
+        "tid": 281891
+      },
+      {
+        "comm": "dds.udp.7022",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 96,
+        "tid": 281893
+      },
+      {
+        "comm": "python3",
+        "cpu_s": 0.0,
+        "main": false,
+        "samples": 96,
+        "tid": 281894
+      }
+    ]
+  }
+]

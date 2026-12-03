@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "P4_04_READY_READ_ONLY_FUNCTION_COST_SCREEN",
+    "status": "P4_04_READY_ISOLATED_NATIVE_EXECUTOR_COST_CONTRAST",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "Screen actual Safety Shadow hot paths using existing source and raw evidence, no motion or source modification until justified. Keep all frozen/parked results. No product acceptance."
+    "next_action": "Bounded same-CDR isolated actual DDS A/B screen of existing Python executor vs native rclcpp ingress feasibility; exact input receipt, order, faults, timing and no loss; full safety callback semantics unchanged. Do not remove event/QoS checks or move actual product to native until evidence justifies. No general rclpy patch or production port yet. Require meaningful absolute cost; no live RTF projection from isolated cost."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -5913,7 +5913,7 @@
       }
     },
     "p4": {
-      "status": "P4_04_READY_READ_ONLY_FUNCTION_COST_SCREEN",
+      "status": "P4_04_READY_ISOLATED_NATIVE_EXECUTOR_COST_CONTRAST",
       "owner_authorization": "OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203",
       "p3_formal_hold_preserved": true,
       "p3_diagnostic_basis": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
@@ -5973,7 +5973,7 @@
       },
       "next_factor": {
         "id": "P4_04_SAFETY_SHADOW_HOTPATH_COST_ATTRIBUTION",
-        "status": "READY_READ_ONLY_FUNCTION_COST_SCREEN",
+        "status": "P4_04_FUNCTION_COST_SCREEN_COMPLETE_EXECUTOR_CANDIDATE",
         "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
         "scope": "Existing safety shadow process; exact existing product-equivalent callback/snapshot/writer behavior, no motion first",
         "basis": "B1 224.29 CPU-s, MPPI valid 203.68 CPU-s, about 1.05 cores both; processes.json confirms safety child. Function attribution not yet measured. Existing QW04 persistent executor, native contact projection and offline TF retained.",
@@ -5987,7 +5987,40 @@
           "new paid services"
         ],
         "evidence": "docs/reports/smartdish/e/performance/evidence/p4_ecm_tsv/resource_screen.json",
-        "product_acceptance": false
+        "product_acceptance": false,
+        "function_screen": {
+          "scope": "P4_04_COST_ATTRIBUTION_NOT_PRODUCT",
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T065106Z-300006",
+          "decision": "DDS_EXECUTOR_DISPATCH_HIGH_COST_CANDIDATE_ISOLATED_ONLY",
+          "offline_cpu_s": 5.360732845,
+          "isolated_executor_cpu_s": 1.663168395,
+          "isolated_callback_cpu_s": 0.0777949725,
+          "isolated_executor_exclusive_callback_cpu_s": 1.5853734225,
+          "isolated_exclusive_share": 0.9532248371638881,
+          "records_per_arm": 4096,
+          "graph_cpu_s": 0.5452813320000001,
+          "tf_cpu_s": 0.268986823,
+          "receipt_sha256": {
+            "result": "df8493e8ee648565183077e35dee4eb09c84778c7c03579aba0758ba0065dcf6",
+            "tf_graph": "7da702928a0ba495016520e873775ecb821b4d8ddb2e84e8311e25b03f4c2dfb",
+            "thread": "3a717d3baaa530d17adf7d969c3f162def6a03f12b66e020a3c2bfc7b19f35f4",
+            "dds": "944ee534687ecb4e75b72189b4dcba698f2d89d0014f2aba0f64cd15fe053776"
+          },
+          "harness_failure": "Initial offline script profile.py shadowed Python standard profile module; renamed only analysis file; successful replay. No source or archive change.",
+          "product_acceptance": false,
+          "goal_pass": false
+        },
+        "evidence_paths": [
+          "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/result.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/tf_graph_result.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/thread_cost.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/dds_executor_result.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/safety_cost_screen.py",
+          "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/tf_graph_screen.py",
+          "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/dds_executor_screen.py"
+        ],
+        "next": "Bounded same-CDR isolated actual DDS A/B screen of existing Python executor vs native rclcpp ingress feasibility; exact input receipt, order, faults, timing and no loss; full safety callback semantics unchanged. Do not remove event/QoS checks or move actual product to native until evidence justifies. No general rclpy patch or production port yet. Require meaningful absolute cost; no live RTF projection from isolated cost."
       },
       "mppi_release": {
         "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",

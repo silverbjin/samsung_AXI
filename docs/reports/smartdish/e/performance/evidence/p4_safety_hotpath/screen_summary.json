@@ -1,0 +1,23 @@
+{
+  "scope": "P4_04_COST_ATTRIBUTION_NOT_PRODUCT",
+  "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "run_id": "20261203T065106Z-300006",
+  "decision": "DDS_EXECUTOR_DISPATCH_HIGH_COST_CANDIDATE_ISOLATED_ONLY",
+  "offline_cpu_s": 5.360732845,
+  "isolated_executor_cpu_s": 1.663168395,
+  "isolated_callback_cpu_s": 0.0777949725,
+  "isolated_executor_exclusive_callback_cpu_s": 1.5853734225,
+  "isolated_exclusive_share": 0.9532248371638881,
+  "records_per_arm": 4096,
+  "graph_cpu_s": 0.5452813320000001,
+  "tf_cpu_s": 0.268986823,
+  "receipt_sha256": {
+    "result": "df8493e8ee648565183077e35dee4eb09c84778c7c03579aba0758ba0065dcf6",
+    "tf_graph": "7da702928a0ba495016520e873775ecb821b4d8ddb2e84e8311e25b03f4c2dfb",
+    "thread": "3a717d3baaa530d17adf7d969c3f162def6a03f12b66e020a3c2bfc7b19f35f4",
+    "dds": "944ee534687ecb4e75b72189b4dcba698f2d89d0014f2aba0f64cd15fe053776"
+  },
+  "harness_failure": "Initial offline script profile.py shadowed Python standard profile module; renamed only analysis file; successful replay. No source or archive change.",
+  "product_acceptance": false,
+  "goal_pass": false
+}
