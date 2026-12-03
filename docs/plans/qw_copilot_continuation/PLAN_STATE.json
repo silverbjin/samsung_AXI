@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U05",
-    "status": "HOLD_LIVE_REPAIR_SCOPE_BILLING_AND_PRODUCT_CLAIM"
+    "status": "READY_INACTIVE_NATIVE_CONTRACT_CHECK_THEN_LIVE_HOLD"
   },
   "units": [
     {
@@ -196,15 +196,15 @@
       "depends_on": [
         "U04"
       ],
-      "status": "INACTIVE_STATIC_VALIDATOR_COMPONENT_PASS_LIVE_HOLD",
+      "status": "INACTIVE_WORKER_ADMISSION_COMPONENT_PASS_LIVE_HOLD",
       "evidence": [
-        "WSL2 17/17 static scope/semantics/publication fixture tests PASS; approved contracts empty; AI calls 0"
+        "WSL2 17/17 static scope/semantics/publication fixture tests PASS; approved contracts empty; AI calls 0",
+        "WSL2 inactive worker 6/6 PASS; CLI 1.0.117, 240s, 30 soft credits, 2 max, no actual call"
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_STATIC_VALIDATOR_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_WORKER_INACTIVE_EDU_KO.md",
       "limitations": [
-        "No genuine registered unresolved fault and independent semantic contract",
-        "Current Copilot quota/billing not verified; actual CLI and publisher disabled",
-        "No actual candidate, isolated trusted tests or live CAS"
+        "No actual Copilot invocation or candidate publication; empty approved repair contracts; current quota/billing unverified",
+        "Reusable worker admission only; live model/independent candidate execution and writer route deliberately not activated"
       ]
     },
     {
@@ -213,7 +213,7 @@
       "depends_on": [
         "U05"
       ],
-      "status": "INACTIVE_RECONCILE_REPORT_CONTRACT_MATCH",
+      "status": "ATOMIC_REPORT_COMMIT_AND_DUPLICATE_NOOP_PASS_INACTIVE",
       "evidence": [
         "WSL2 15/15 deterministic reconcile tests PASS",
         {
@@ -222,12 +222,21 @@
           "route": "REPORT_TRANSPORT_ONLY",
           "ack_artifact_sha256": "f1a5588e8f90dd01be6b64a1297eb185526a49261e485a3f4b1027224484864b",
           "product_acceptance": false
+        },
+        {
+          "commit": "db6a89a7cbb3602a83a3799b7cd865328242aea6",
+          "parent": "ad1a6bb8bf41d31647e014afba76c7af5bd9a893",
+          "event_id": "fa88349aacfdef9cb062dc622ba0dd464066476cf7c1c8e46ec1870fa0fad404",
+          "atomic_report_commit": true,
+          "duplicate_noop": true,
+          "source_blobs_verified": 9,
+          "scope": "HISTORICAL_INERT_TRANSPORT_SEAL",
+          "product_acceptance": false
         }
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U06_fa88349aacfdef9cb062dc622ba0dd464066476cf7c1c8e46ec1870fa0fad404_EDU_KO.md",
       "limitations": [
-        "Actual trusted report CAS commit pending; no product state transitions or automatic successor dispatch",
-        "Level5 RTF51-specific reconcile untouched; QW adapter uses same terminal/duplicate/stale/unknown-RED policy"
+        "Actual atomic report commit and replay no-op proven; live product reconciliation/automatic successor not activated"
       ]
     },
     {

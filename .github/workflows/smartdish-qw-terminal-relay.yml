@@ -13,7 +13,7 @@ on:
         type: string
       producer_kind:
         type: choice
-        options: [inert, qualification, local_ack]
+        options: [inert, qualification, local_ack, contract_check]
         default: inert
       receipt_event_id:
         type: string
@@ -63,7 +63,7 @@ jobs:
           path: relay-result.json
           if-no-files-found: error
   receive-probe:
-    if: github.event_name == 'workflow_dispatch' && github.run_attempt == 1 && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && inputs.producer_kind != 'local_ack'
+    if: github.event_name == 'workflow_dispatch' && github.run_attempt == 1 && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && (inputs.producer_kind == 'inert' || inputs.producer_kind == 'qualification')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -82,7 +82,7 @@ jobs:
           path: relay-result.json
           if-no-files-found: error
   local-ack:
-    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'local_ack'
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && (inputs.producer_kind == 'local_ack' || inputs.producer_kind == 'contract_check')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -90,12 +90,30 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/smartdish_qw_local_relay.py receive --event-id "$EVENT_ID" --receipt-commit "$RECEIPT_COMMIT"
+        if: inputs.producer_kind == 'local_ack'
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_ID: ${{ inputs.receipt_event_id }}
           RECEIPT_COMMIT: ${{ inputs.receipt_commit }}
       - uses: actions/upload-artifact@v4
+        if: inputs.producer_kind == 'local_ack'
         with:
           name: qw-local-transport-ack-${{ github.run_id }}
           path: ack.json
+          if-no-files-found: error
+      - name: New automation contract and existing PERF validator regression
+        if: inputs.producer_kind == 'contract_check'
+        run: |
+          set -euo pipefail
+          mkdir -p contract-check
+          for module in test_smartdish_qw_copilot_scope.py test_smartdish_qw_terminal.py test_smartdish_qw_ci_collect.py test_smartdish_qw_local_spool.py test_smartdish_qw_local_receipt.py test_smartdish_qw_relay_probe.py test_smartdish_qw_local_relay.py test_smartdish_qw_copilot_publish.py test_smartdish_qw_copilot_reconcile.py test_smartdish_qw_copilot_worker.py test_smartdish_ci_agent_patch.py; do
+            PYTHONPATH=scripts python3 -m unittest discover -s tests -p "$module" -v 2>&1 | tee "contract-check/$module.log"
+          done
+          python3 scripts/smartdish_qw_copilot_worker.py --expected-pin "$GITHUB_SHA"
+          cp worker-admission.json contract-check/
+      - uses: actions/upload-artifact@v4
+        if: inputs.producer_kind == 'contract_check'
+        with:
+          name: qw-inactive-contract-check-${{ github.run_id }}
+          path: contract-check/
           if-no-files-found: error

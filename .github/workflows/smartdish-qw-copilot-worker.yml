@@ -1,0 +1,27 @@
+name: SmartDish QW inactive Copilot worker admission
+on:
+  workflow_call:
+    inputs:
+      source_sha:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  admission:
+    if: github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_qw_copilot_worker.py --expected-pin "$SOURCE_SHA"
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-inactive-worker-admission-${{ github.run_id }}
+          path: worker-admission.json
+          if-no-files-found: error
