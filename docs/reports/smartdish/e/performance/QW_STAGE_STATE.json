@@ -84,12 +84,13 @@
     "prior_job": "job_ee5c18b96ee6",
     "prior_no_goal_source": "9a1be2da35e263856728f5965dc40436a360cd73",
     "claim": {
-      "id": "P3_ADMISSION_V2_AFTER_f3dc9d8",
-      "parent_head": "f3dc9d82c4fad8539cda779ce4faee423a15f299",
-      "scope": "CONTRACT_AND_TESTS_NO_MOTION"
+      "id": "P3_ADMISSION_V2_TEST_FIX_8bf767b",
+      "parent_head": "8bf767bcbfa92ef7d64bf26ca5d95aa2158f8da7",
+      "scope": "CONTRACT_TEST_COVERAGE_NO_MOTION"
     },
     "product_acceptance": false,
-    "next_action": "Verify revised admission CI artifacts then local read-only replay; implement pinned ROUTE runtime and live safety admission before any simulation movement. Prior NO_GOAL terminal RED is not a diagnostic route entry blocker."
+    "next_action": "Require actual 15 admission tests, including seven RoutePolicy cases, in CI artifact before local replay; no motion.",
+    "prior_ci_run": 47003414718
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1876,7 +1877,42 @@
         "live_safety_required": true,
         "independent_raw_review_required": true,
         "source_join": "f3dc9d82c4fad8539cda779ce4faee423a15f299"
-      }
+      },
+      "route_admission_v2_ci_attempts": [
+        {
+          "source_sha": "8bf767bcbfa92ef7d64bf26ca5d95aa2158f8da7",
+          "run_id": 47003414718,
+          "workflow_conclusion": "success",
+          "jobs": [
+            143901944483,
+            143902038683,
+            143902356317
+          ],
+          "modules_pass": 18,
+          "admission_tests_observed": 8,
+          "admission_tests_required": 15,
+          "artifact_zip_sha_crc": "PASS",
+          "artifacts": [
+            {
+              "id": 15671346077,
+              "sha256": "28be99b77ccfc1d6ba1b11964370acbf54b1bb042ec4193c2c62690bffdb6b68",
+              "members": 1
+            },
+            {
+              "id": 15670152996,
+              "sha256": "88eb2be828856fa034c566aa39c3922779e4390d08c93bca53985d78f357f726",
+              "members": 19
+            },
+            {
+              "id": 15669578890,
+              "sha256": "869e5a6f1cb01b2685daa647540c693de462a7cd6be6f8087027eb604bfa3ca6",
+              "members": 1
+            }
+          ],
+          "verdict": "HOLD_V2_TEST_COVERAGE_MISSING",
+          "product_acceptance": false
+        }
+      ]
     }
   }
 }
