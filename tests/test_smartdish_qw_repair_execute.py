@@ -18,6 +18,7 @@ class RepairExecution(unittest.TestCase):
         self.eid=event_id(self.event);self.a=dict(event=self.event,contract=self.contract,product_head=self.product,
             event_digest=sha(canonical(self.event)),approved_by="INDEPENDENT_PRODUCT_REVIEW",slot=1)
         self.policy=dict(schema=1,activation=True,approved_contracts=[self.a])
+        self.plan["approved_repair_digest"]=sha(canonical(self.a))
         self.ctx=dict(status="READY_APPROVED_CI_REPAIR",event_id=self.eid,controller_sha=self.controller,
             product_sha=self.product,source_sha=self.source,producer_run=123,approval_digest=sha(canonical(self.a)),
             contract=self.contract,scope=dict(status="STATIC_SCOPE_ONLY",source_sha=self.source,paths=[PATH],
@@ -76,3 +77,49 @@ class RepairExecution(unittest.TestCase):
     def test_no_unapproved_publication(self):
         self.ctx["status"]="HOLD"
         with self.assertRaisesRegex(ValueError,"STALE_HEAD"):publish_isolated(self.ctx,{},{},"","")
+
+    def test_independent_approval_required(self):
+        del self.plan["approved_repair_digest"]
+        with self.assertRaisesRegex(ValueError,"INDEPENDENT_APPROVAL_DIGEST"):self.approve()
+    def test_exact_candidate(self):
+        base='def transfer_identity(req,ack,nav,leg,source,run,receipt):\n    return ack["goal_uuid"] == nav["goal_uuid"]\n'
+        self.assertEqual(exact_candidate(base,self.contract),base.replace('ack["goal_uuid"]','req["goal_uuid"]'))
+    def test_writer_exact_candidate_and_remote_verification(self):
+        import base64
+        base='def transfer_identity(req,ack,nav,leg,source,run,receipt):\n    return ack["goal_uuid"] == nav["goal_uuid"]\n'
+        candidate=exact_candidate(base,self.contract);test_bytes=b"trusted test"
+        patch=f'diff --git a/{PATH} b/{PATH}\n--- a/{PATH}\n+++ b/{PATH}\n@@ -1,2 +1,2 @@\n def transfer_identity(req,ack,nav,leg,source,run,receipt):\n-    return ack["goal_uuid"] == nav["goal_uuid"]\n+    return req["goal_uuid"] == nav["goal_uuid"]\n'
+        response=dict(status="PATCH",first_fault=self.contract["first_fault"],hypothesis="fixture",evidence="fixture",
+            impact="fixture",verification="fixture",patch=patch)
+        proof=dict(status="CANDIDATE_TRUSTED_TESTS_PASS",source_sha=self.source,
+            candidate_sha256=sha(candidate.encode()),exit_code=0,test_count=1,tests=[TEST],event_id=self.eid,
+            approval_digest=self.ctx["approval_digest"],response_sha256=sha(canonical(response)),
+            patch_sha256=sha(patch.encode()),trusted_test_sha256=sha(test_bytes),test_log_sha256="e"*64)
+        commit="f"*40;tree="d"*40;calls=[];refs={}
+        def get(path,body=None):
+            if body is not None:calls.append((path,body))
+            if path=="git/ref/heads/"+BRANCH:return canonical({"object":{"sha":self.controller}})
+            if path=="git/ref/heads/"+PRODUCT_BRANCH:return canonical({"object":{"sha":self.product}})
+            if path.startswith("contents/"):
+                name,ref=path[len("contents/"):].split("?ref=")
+                raw=test_bytes if name==TEST else (candidate if ref==commit else base).encode()
+                return canonical(dict(encoding="base64",size=len(raw),content=base64.b64encode(raw).decode()))
+            if path=="git/commits/"+self.source:return canonical(dict(tree=dict(sha=tree)))
+            if path=="git/trees":
+                self.assertEqual(body["tree"],[dict(path=PATH,mode="100644",type="blob",content=candidate)])
+                return canonical(dict(sha=tree))
+            if path=="git/commits":
+                self.assertEqual(body["parents"],[self.source]);return canonical(dict(sha=commit))
+            if path=="commits/"+commit:return canonical(dict(sha=commit,parents=[dict(sha=self.source)],
+                files=[dict(filename=PATH,status="modified")]))
+            if path=="git/refs":
+                self.assertEqual(body["ref"],"refs/heads/ci/qw-copilot-123-1")
+                refs[body["ref"]]=body["sha"];return canonical(dict(ref=body["ref"],object=dict(sha=body["sha"])))
+            if path.startswith("git/ref/heads/ci/"):return canonical(dict(object=dict(sha=refs["refs/"+path[8:]])))
+            raise AssertionError(path)
+        r=publish_isolated(self.ctx,response,proof,base,candidate,get)
+        self.assertEqual(r["status"],"ISOLATED_CANDIDATE_PUBLISHED");self.assertTrue(r["qualification_pending"])
+        self.assertEqual([p for p,b in calls],["git/trees","git/commits","git/refs"])
+        proof["candidate_sha256"]="0"*64;calls.clear()
+        with self.assertRaisesRegex(ValueError,"INDEPENDENT_TEST_PROOF"):publish_isolated(self.ctx,response,proof,base,candidate,get)
+        self.assertEqual(calls,[])

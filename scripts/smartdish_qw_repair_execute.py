@@ -40,7 +40,9 @@ def approval(plan,policy,eid,controller,product_head):
             and e["scope_id"]==SCOPE and e["stage_id"]==STAGE and e["event_kind"]=="CI"
             and e["status"]=="FAIL" and e["exit_code"]!=0 and e["run_attempt"]==1
             and e["run_id"].isascii() and e["run_id"].isdecimal() and int(e["run_id"])>0
-            and e["run_id"]!="47011034000","ACTUAL_NEW_CI_FAULT")
+            and e["run_id"]!="47011034000" and e["ledger_head"]==e["source_sha"]
+            and e["reviewer_sha"]==e["source_sha"],"ACTUAL_NEW_CI_FAULT")
+    require(plan.get("approved_repair_digest")==sha(canonical(a)),"INDEPENDENT_APPROVAL_DIGEST")
     c=validate_contract(a["contract"],e["source_sha"],e["first_fault"])
     _,key=schema_read(c["before"])
     require(e["first_fault"]=="KeyError: "+repr(key),"FIRST_FAULT_SCOPE")
@@ -173,3 +175,74 @@ def publish_isolated(ctx,response,proof,base_text,candidate_text,get=api):
     return dict(status="ISOLATED_CANDIDATE_PUBLISHED",candidate_commit=commit,source_sha=source,
                 candidate_ref=ref,candidate_sha256=semantic["candidate_sha256"],
                 qualification_pending=True,product_acceptance=False)
+
+def exact_candidate(base,contract):
+    import ast
+    from smartdish_qw_copilot_publish import node_span
+    f=[x for x in ast.parse(base).body if isinstance(x,ast.FunctionDef) and x.name==contract["target_function"]]
+    require(len(f)==1,"FUNCTION_IDENTITY")
+    old=ast.parse(contract["before"],mode="eval").body
+    matches=[x for x in ast.walk(f[0]) if isinstance(x,ast.Subscript) and ast.dump(x)==ast.dump(old)]
+    require(len(matches)==1,"REWRITE_NOT_UNIQUE")
+    a,b=node_span(base,matches[0]);raw=base.encode()
+    return (raw[:a]+contract["after"].encode()+raw[b:]).decode()
+
+def bundle(ctx,response,root):
+    proof=independent(ctx,response,root)
+    if proof["status"]!="CANDIDATE_TRUSTED_TESTS_PASS":
+        return dict(status="HOLD_INDEPENDENT_TEST",proof=proof,product_acceptance=False)
+    base=subprocess.check_output(["git","-C",str(root),"show",ctx["source_sha"]+":"+PATH]).decode()
+    candidate=exact_candidate(base,ctx["contract"])
+    require(sha(candidate.encode())==proof["candidate_sha256"],"TESTED_BYTES")
+    return dict(status="INDEPENDENT_CANDIDATE_READY",response=response,proof=proof,
+                candidate=candidate,product_acceptance=False)
+
+def workflow_main():
+    import argparse
+    from smartdish_qw_local_dispatch import artifact_json
+    ap=argparse.ArgumentParser()
+    ap.add_argument("mode",choices=("gate","reserve","model","validate","publish"))
+    ap.add_argument("--event-id",required=True)
+    a=ap.parse_args()
+    require(os.environ.get("GITHUB_REPOSITORY")==REPO and os.environ.get("GITHUB_REF_NAME")==BRANCH
+            and os.environ.get("GITHUB_RUN_ATTEMPT")=="1","WORKFLOW_SCOPE")
+    controller=os.environ["GITHUB_SHA"];run=int(os.environ["GITHUB_RUN_ID"])
+    require(subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==controller,"CHECKOUT")
+    ctx=prepare(a.event_id,controller)
+    def output(values):
+        with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+            for k,v in values.items():f.write(k+"="+str(v)+"\n")
+    def save(name,value):
+        raw=canonical(value)+b"\n";require(len(raw)<=65_536,"ARTIFACT_SIZE")
+        with Path(name).open("xb") as f:f.write(raw)
+    if a.mode=="gate":
+        ready=ctx["status"]=="READY_APPROVED_CI_REPAIR"
+        output(dict(ready=str(ready).lower(),source_sha=ctx.get("source_sha",""),status=ctx["status"]))
+        save("repair-gate.json",ctx)
+        return
+    require(ctx["status"]=="READY_APPROVED_CI_REPAIR","NOT_READY")
+    if a.mode=="reserve":
+        save("reservation.json",reserve(ctx));return
+    reservation,_=artifact_json(run,f"qw-repair-reservation-{run}","reservation.json",read_api)
+    require(decode(read_api("git/ref/"+reservation_ref(ctx).removeprefix("refs/")))["object"]["sha"]==controller,"RESERVED_REF")
+    if a.mode=="model":
+        result,response=invoke(ctx,reservation,Path("candidate-source"))
+        save("model-result.json",dict(result=result,response=response,product_acceptance=False))
+        output(dict(ready=str(response is not None and response["status"]=="PATCH").lower()))
+        return
+    model,_=artifact_json(run,f"qw-repair-model-{run}","model-result.json",read_api)
+    response=model["response"]
+    require(model["result"]["status"]=="MODEL_RESPONSE_RECEIVED"
+            and model["result"]["response_sha256"]==sha(canonical(response)),"MODEL_ARTIFACT")
+    if a.mode=="validate":
+        value=bundle(ctx,response,Path("candidate-source"));save("candidate-bundle.json",value)
+        output(dict(ready=str(value["status"]=="INDEPENDENT_CANDIDATE_READY").lower()))
+        return
+    value,artifact_digest=artifact_json(run,f"qw-repair-independent-{run}","candidate-bundle.json",read_api)
+    require(value["status"]=="INDEPENDENT_CANDIDATE_READY" and value["response"]==response,"INDEPENDENT_ARTIFACT")
+    base=remote_bytes(PATH,ctx["source_sha"],read_api).decode()
+    result=publish_isolated(ctx,response,value["proof"],base,value["candidate"])
+    save("publication.json",result|dict(independent_artifact_sha256=artifact_digest))
+    output(dict(candidate_commit=result["candidate_commit"]))
+
+if __name__=="__main__":workflow_main()

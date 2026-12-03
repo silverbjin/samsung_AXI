@@ -14,12 +14,15 @@ on:
         type: string
       producer_kind:
         type: choice
-        options: [inert, qualification, local_ack, contract_check, candidate_check, product_admission_check, repair_adapter_check]
+        options: [inert, qualification, local_ack, contract_check, candidate_check, product_admission_check, repair_adapter_check, repair_run]
         default: inert
       receipt_event_id:
         type: string
         required: false
       receipt_commit:
+        type: string
+        required: false
+      repair_event_id:
         type: string
         required: false
 permissions:
@@ -159,3 +162,13 @@ jobs:
           name: qw-repair-adapter-check-${{ github.run_id }}
           path: repair-adapter-check/
           if-no-files-found: error
+  bounded-repair:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'repair_run'
+    permissions:
+      contents: write
+      actions: read
+      copilot-requests: write
+    uses: ./.github/workflows/smartdish-qw-copilot-worker.yml
+    with:
+      source_sha: ${{ github.sha }}
+      event_id: ${{ inputs.repair_event_id }}
