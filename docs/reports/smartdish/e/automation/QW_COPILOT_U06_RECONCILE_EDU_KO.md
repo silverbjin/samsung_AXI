@@ -1,0 +1,5 @@
+# U06 — inactive deterministic reconcile / atomic report
+- WHY: Level5 terminal/duplicate/stale/unknown-RED policy applied to QW without modifying frozen RTF51-specific reconciler. No live dispatch.
+- 변경 scripts/smartdish_qw_copilot_reconcile.py, tests/test_smartdish_qw_copilot_reconcile.py; parent a26a76d4bb223fd1e52a965883329231f429933a. Independent proof binding; pending report and exact digest replay; conflicting/stale HOLD; transport-only ACK cannot imply raw QA/product PASS. Inactive CI PASS and real FAIL cannot dispatch. Prepare report returns MD+PLAN in-memory; remote writer creates exact 2-file commit with parent, reads back payload, non-force ref CAS and remote verification. Existing product QW state untouched.
+- 검수 WSL2 isolated 15/15 PASS 0.26s. Actual remote report commit not yet performed. No AI/simulation. Actual U05 live scope/billing/product claim HOLD.
+- NEXT: exact pinned trusted script replay existing acknowledged transport event; actual atomic MD+PLAN commit and duplicate no-op. This is historical event seal, not a new product development cycle.

@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U06",
-    "status": "READY_INACTIVE_DETERMINISTIC_RECONCILER"
+    "status": "READY_INACTIVE_ATOMIC_REPORT_SEAL_PROBE"
   },
   "units": [
     {
@@ -213,9 +213,15 @@
       "depends_on": [
         "U05"
       ],
-      "status": "READY_INACTIVE",
-      "evidence": [],
-      "report": null
+      "status": "INACTIVE_RECONCILE_COMPONENT_PASS",
+      "evidence": [
+        "WSL2 15/15 deterministic reconcile tests PASS"
+      ],
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U06_RECONCILE_EDU_KO.md",
+      "limitations": [
+        "Actual trusted report CAS commit pending; no product state transitions or automatic successor dispatch",
+        "Level5 RTF51-specific reconcile untouched; QW adapter uses same terminal/duplicate/stale/unknown-RED policy"
+      ]
     },
     {
       "id": "U07",
