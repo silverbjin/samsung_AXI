@@ -9,8 +9,8 @@
   "status": "DEVELOPMENT_INACTIVE_LIVE_GATES_HOLD",
   "activation": false,
   "next": {
-    "unit": "U04",
-    "status": "READY_PRODUCT_ADMISSION_NATIVE_AND_LIVE_READONLY_CHECK"
+    "unit": "U05",
+    "status": "READY_BOUNDED_WORKER_EXECUTION_AND_OWNER_DISPATCH_COORDINATION"
   },
   "units": [
     {
@@ -200,7 +200,7 @@
         "U02",
         "U03"
       ],
-      "status": "PRODUCT_OWNER_ADMISSION_REQUEST_COMPONENT_PASS",
+      "status": "PRODUCT_OWNER_ADMISSION_NATIVE_PASS_LIVE_DISPATCH_HOLD",
       "evidence": [
         "WSL2 isolated mailbox/receipt/transport scope 11/11 PASS; compile PASS",
         "GET new workflow registration 404, no POST; existing relay workflow id439064943 active; reused local_ack route; 11/11 regression PASS",
@@ -233,9 +233,26 @@
           "spool": "ACKED",
           "product_acceptance": false
         },
-        "WSL2 12/12 new product admission tests using actual immutable B1 ledger and receipt; normal next A1 request without AI, busy claim/job/CI holds, no launch authority"
+        "WSL2 12/12 new product admission tests using actual immutable B1 ledger and receipt; normal next A1 request without AI, busy claim/job/CI holds, no launch authority",
+        {
+          "source_sha": "806ac34c738b6941a022c5eca63ffdcd06117bef",
+          "product_sha": "e95c60efb547cffe0c2e8c94ad4da83309c70043",
+          "ci_run": 47033706716,
+          "ci_job": 144004570145,
+          "artifact_id": 15685042451,
+          "artifact_sha256": "a7987342e1e1cd4f0021ccc4adbe707f50899dd6080669f4fdbef82b15ef7113",
+          "tests_pass": 12,
+          "crc": true,
+          "status": "READY_PRODUCT_OWNER_ADMISSION_REQUEST",
+          "request_sha256": "329d0d481406b8885151e49d264f65303250c6e1ac9c3245ed637cb80a303d13",
+          "arm": "A1_EMPTY",
+          "active_ci": 0,
+          "ai_calls": 0,
+          "dispatch_authorized": false,
+          "product_acceptance": false
+        }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_PRODUCT_NEXT_ADMISSION_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_PRODUCT_ADMISSION_NATIVE_JOIN_EDU_KO.md",
       "limitations": [
         "Actual WSL2 transport-only fixture, no product runtime, no product lock or live raw QA",
         "Persistent dispatcher/automatic mailbox polling not activated; one-off invocation",
@@ -565,6 +582,23 @@
     "next_product": "READY_P3_A1_EMPTY_ADMISSION",
     "first_fault": "NONE_NEW",
     "sentinelx_receipt": "script_job_2449ce47b86d47f48e2ab9acc86e57cc",
+    "product_acceptance": false
+  },
+  "product_successor_request": {
+    "source_sha": "806ac34c738b6941a022c5eca63ffdcd06117bef",
+    "product_sha": "e95c60efb547cffe0c2e8c94ad4da83309c70043",
+    "ci_run": 47033706716,
+    "ci_job": 144004570145,
+    "artifact_id": 15685042451,
+    "artifact_sha256": "a7987342e1e1cd4f0021ccc4adbe707f50899dd6080669f4fdbef82b15ef7113",
+    "tests_pass": 12,
+    "crc": true,
+    "status": "READY_PRODUCT_OWNER_ADMISSION_REQUEST",
+    "request_sha256": "329d0d481406b8885151e49d264f65303250c6e1ac9c3245ed637cb80a303d13",
+    "arm": "A1_EMPTY",
+    "active_ci": 0,
+    "ai_calls": 0,
+    "dispatch_authorized": false,
     "product_acceptance": false
   }
 }
