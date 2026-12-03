@@ -59,3 +59,13 @@ class RelayTests(unittest.TestCase):
     def test_bad_id(self):
         for v in ("", "١٢", "0", "../123"):
             with self.assertRaises(ValueError):number(v)
+
+    def test_qualification_dispatch_kind(self):
+        self.assertEqual(claim_and_post(123,self.source,self.api,"qualification")["status"],"INERT_DISPATCH_ACCEPTED")
+        self.assertEqual(len(self.posts),2)
+    def test_invalid_dispatch_kind(self):
+        with self.assertRaisesRegex(ValueError,"KIND"):claim_and_post(123,self.source,self.api,"product")
+        self.assertEqual(self.posts,[])
+    def test_qualification_wrong_workflow(self):
+        with self.assertRaisesRegex(ValueError,"RUN_IDENTITY"):qualification_dispatch(123,self.source,self.api)
+        self.assertEqual(self.posts,[])

@@ -29,7 +29,9 @@ def decode(raw):
         return d
     return json.loads(raw,object_pairs_hook=unique)
 
-def collect(run_id, attempt, source, branch, get=read_api):
+def collect(run_id, attempt, source, branch, get=read_api, pre_finalizer=False):
+    require(type(pre_finalizer) is bool,"FINALIZER_MODE")
+    require(not pre_finalizer or branch==BRANCH,"FINALIZER_SCOPE")
     require(integer(run_id) and integer(attempt),"RUN_ID")
     require(type(source) is str and HEX.fullmatch(source),"SOURCE")
     require(branch in (BRANCH,PRODUCT_BRANCH),"BRANCH")
@@ -40,13 +42,26 @@ def collect(run_id, attempt, source, branch, get=read_api):
             run["head_repository"]["full_name"]==REPO and
             run["path"].split("@",1)[0]==WORKFLOW and
             run["event"] in ("push","workflow_dispatch") and
-            run["status"]=="completed","RUN_IDENTITY")
+            run["status"]==("in_progress" if pre_finalizer else "completed"),"RUN_IDENTITY")
     jobs=decode(get(f"actions/runs/{run_id}/attempts/{attempt}/jobs"))
-    require(jobs["total_count"]==len(jobs["jobs"])==3,"JOB_COUNT")
+    require(jobs["total_count"]==len(jobs["jobs"]) and len(jobs["jobs"]) in (3,4),"JOB_COUNT")
     by_name={j["name"]:j for j in jobs["jobs"]}
-    require(set(by_name)=={"contract","dds-tk","terminal"},"JOB_NAMES")
-    require(all(j["status"]=="completed" and integer(j["id"]) for j in by_name.values()),
+    base_names={"contract","dds-tk","terminal"}
+    require(set(by_name) in (base_names,base_names|{"continuation-finalizer"}),"JOB_NAMES")
+    require(len(by_name)==len(jobs["jobs"]),"DUPLICATE_JOB")
+    require(all(by_name[k]["status"]=="completed" and integer(by_name[k]["id"]) for k in base_names),
             "JOB_NOT_TERMINAL")
+    if pre_finalizer:
+        require(run["event"]=="workflow_dispatch" and "continuation-finalizer" in by_name
+                and by_name["continuation-finalizer"]["status"]=="in_progress",
+                "FINALIZER_NOT_RUNNING")
+    elif "continuation-finalizer" in by_name:
+        final=by_name["continuation-finalizer"]
+        require(final["status"]=="completed" and
+                final["conclusion"]==("success" if branch==BRANCH else "skipped"),
+                "FINALIZER_RESULT")
+    elif branch==BRANCH:
+        raise ValueError("FINALIZER_MISSING")
     require(by_name["terminal"]["conclusion"]=="success","TERMINAL_JOB")
     conclusions={k:by_name[k]["conclusion"] for k in ("contract","dds-tk")}
     require(all(x in ("success","failure","cancelled","skipped","timed_out")

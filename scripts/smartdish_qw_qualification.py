@@ -12,10 +12,14 @@ def main():
     assert set(r)=={"schema","profile","request_id"} and r["schema"]==1 and isinstance(r["request_id"],str) and r["request_id"]
     profile=r["profile"];assert profile in ("UI","CAMERA","QW_COMPONENTS","MAIN_SYNC")
     branch=os.environ["GITHUB_REF_NAME"]
-    assert branch in ("feat/smartdish-rtf-qw-recovery","integration/smartdish-qw-main-sync")
+    probe=(branch=="feat/smartdish-qw-copilot-continuation" and os.environ.get("QW_CONTINUATION_PROBE")=="true" and os.environ.get("GITHUB_EVENT_NAME")=="workflow_dispatch")
+    assert branch in ("feat/smartdish-rtf-qw-recovery","integration/smartdish-qw-main-sync") or probe
     assert profile!="MAIN_SYNC" or branch=="integration/smartdish-qw-main-sync"
     assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()==os.environ["GITHUB_SHA"]
     names=UI if profile=="UI" else CAMERA if profile=="CAMERA" else UI+CAMERA+CORE
+    if probe:
+        assert profile=="QW_COMPONENTS"
+        names += ("test_smartdish_qw_copilot_scope.py","test_smartdish_qw_terminal.py","test_smartdish_qw_ci_collect.py","test_smartdish_qw_local_spool.py","test_smartdish_qw_local_receipt.py","test_smartdish_qw_relay_probe.py")
     paths=[ROOT/"tests"/n for n in names]
     if profile=="MAIN_SYNC":paths += [ROOT/n for n in INFRA]
     results=[];out=ROOT/"proof";out.mkdir(exist_ok=True)
@@ -27,7 +31,7 @@ def main():
         x=subprocess.run(cmd,cwd=ROOT,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         (out/(p.name+".log")).write_text(x.stdout);print(x.stdout,flush=True)
         results.append(dict(path=str(p.relative_to(ROOT)),exit=x.returncode))
-    report=dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],profile=profile,request_id=r["request_id"],results=results,component_pass=all(x["exit"]==0 for x in results),scope="COMPONENT_REGRESSION_ONLY",product_acceptance=False,goal_pass=False)
+    report=dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],profile=profile,request_id="INERT_QUALIFICATION_PROBE" if probe else r["request_id"],results=results,component_pass=all(x["exit"]==0 for x in results),scope="COMPONENT_REGRESSION_ONLY",product_acceptance=False,goal_pass=False)
     (out/"result.json").write_text(json.dumps(report,indent=2)+"\n")
     return 0 if report["component_pass"] else 1
 if __name__=="__main__":sys.exit(main())

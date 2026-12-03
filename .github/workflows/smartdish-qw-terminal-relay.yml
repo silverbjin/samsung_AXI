@@ -11,6 +11,10 @@ on:
       producer_sha:
         required: true
         type: string
+      producer_kind:
+        type: choice
+        options: [inert, qualification]
+        default: inert
 permissions:
   contents: read
   actions: read
@@ -60,11 +64,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 scripts/smartdish_qw_relay_probe.py receive --producer-run "$PRODUCER_RUN" --producer-sha "$PRODUCER_SHA"
+      - run: python3 scripts/smartdish_qw_relay_probe.py receive --producer-run "$PRODUCER_RUN" --producer-sha "$PRODUCER_SHA" --producer-kind "$PRODUCER_KIND"
         env:
           GH_TOKEN: ${{ github.token }}
           PRODUCER_RUN: ${{ inputs.producer_run }}
           PRODUCER_SHA: ${{ inputs.producer_sha }}
+          PRODUCER_KIND: ${{ inputs.producer_kind }}
       - uses: actions/upload-artifact@v4
         with:
           name: qw-inert-relay-receive-${{ github.run_id }}

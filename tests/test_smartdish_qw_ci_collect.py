@@ -68,3 +68,25 @@ class CollectorTests(unittest.TestCase):
                             component_pass=False,next_task="ANALYZE_FIRST_RED")
         self.archive()
         self.assertFalse(self.collect()["component_pass"])
+
+    def test_pre_finalizer(self):
+        self.meta.update(head_branch=BRANCH,event="workflow_dispatch",status="in_progress")
+        self.jobs["jobs"].append(dict(id=4,name="continuation-finalizer",status="in_progress",conclusion=None))
+        self.jobs["total_count"]=4
+        self.assertEqual(collect(123,1,self.source,BRANCH,self.get,pre_finalizer=True)["status"],"READ_ONLY_COLLECTED")
+    def test_completed_finalizer(self):
+        self.meta.update(head_branch=BRANCH,event="workflow_dispatch")
+        self.jobs["jobs"].append(dict(id=4,name="continuation-finalizer",status="completed",conclusion="success"))
+        self.jobs["total_count"]=4
+        self.assertTrue(collect(123,1,self.source,BRANCH,self.get)["component_pass"])
+    def test_failed_finalizer(self):
+        self.meta.update(head_branch=BRANCH,event="workflow_dispatch")
+        self.jobs["jobs"].append(dict(id=4,name="continuation-finalizer",status="completed",conclusion="failure"))
+        self.jobs["total_count"]=4
+        with self.assertRaisesRegex(ValueError,"FINALIZER_RESULT"):collect(123,1,self.source,BRANCH,self.get)
+    def test_product_finalizer_skipped(self):
+        self.jobs["jobs"].append(dict(id=4,name="continuation-finalizer",status="completed",conclusion="skipped"))
+        self.jobs["total_count"]=4
+        self.assertEqual(self.collect()["status"],"HISTORICAL_READ_ONLY")
+    def test_product_pre_finalizer_denied(self):
+        with self.assertRaisesRegex(ValueError,"FINALIZER_SCOPE"):collect(123,1,self.source,PRODUCT_BRANCH,self.get,pre_finalizer=True)
