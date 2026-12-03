@@ -172,7 +172,9 @@ class RouteDriver:
         while self.now()-start<seconds:
             self.step()
             self.guard(send=True)
-        self.m.setdefault("empty_waits",[]).append(dict(continuous_wait_s=self.now()-start,after_leg=self.seq.index))
+        end=self.now()
+        self.m.setdefault("empty_waits",[]).append(dict(continuous_wait_s=end-start,after_leg=self.seq.index,
+            wait_started_ns=round(start*1e9),wait_finished_ns=round(end*1e9)))
         self.persist()
     def transfer(self,op,dest,seconds):
         receipt=self.ctl.note_arrival()
@@ -189,7 +191,7 @@ class RouteDriver:
         ack=self.ctl.run(req)
         elapsed=self.now()-t
         self.m["transfers"].append(dict(request=req,ack=ack,elapsed_wall_s=elapsed,
-            continuous_wait_s=self.now()-elapsed-start,goal_uuid=receipt["goal_uuid"]))
+            continuous_wait_s=t-start,wait_started_ns=round(start*1e9),wait_finished_ns=round(t*1e9),goal_uuid=receipt["goal_uuid"]))
         self.persist()
         need(ack.get("status")=="ACK" and 0<=elapsed<20.,"ROUTE_TRANSFER_FAILED")
         self.seq.transfer(op,numeric_ack(ack))

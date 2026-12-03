@@ -80,14 +80,14 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "READY_P3_ROUTE_SESSION_CI_JOIN",
+    "status": "READY_P3_ROUTE_REVIEWER_CI_JOIN",
     "claim": {
-      "id": "P3_SESSION_AFTER_af4efa5",
-      "parent_head": "af4efa59a2a25b0078de034f2728845e51091a58",
-      "scope": "PINNED_DIAGNOSTIC_SESSION_NO_RELEASE"
+      "id": "P3_REVIEW_AFTER_06e3bcb",
+      "parent_head": "06e3bcb67488ef7bf08ddb746140996dbd8ce637",
+      "scope": "INDEPENDENT_RAW_REVIEW_NO_RELEASE"
     },
     "product_acceptance": false,
-    "next_action": "Verify session integration CI, then independent archive reviewer and release claim; no actual movement until exact source CI and per-arm release."
+    "next_action": "Join actual reviewer CI and run Local pinned tests. Then claim B1_LOADED under release JOIN with exact CI/reviewer source and run_id, perform one GUI arm, verify archive and independent raw evidence before next arm."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1506,7 +1506,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_ROUTE_SESSION_IMPLEMENTED_CI_PENDING",
+    "status": "P3_ROUTE_REVIEWER_IMPLEMENTED_CI_PENDING",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1678,7 +1678,7 @@
       }
     },
     "p3": {
-      "status": "P3_ROUTE_SESSION_IMPLEMENTED_CI_PENDING",
+      "status": "P3_ROUTE_REVIEWER_IMPLEMENTED_CI_PENDING",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -2004,6 +2004,38 @@
           },
           "product_acceptance": false
         }
+      },
+      "route_session_ci": {
+        "source_sha": "06e3bcb67488ef7bf08ddb746140996dbd8ce637",
+        "run_id": 47005791900,
+        "conclusion": "success",
+        "modules_pass": 19,
+        "runtime_tests_pass": 12,
+        "driver_tests_pass": 9,
+        "artifact_sha_crc": "PASS",
+        "artifacts": [
+          {
+            "id": 15671871503,
+            "sha256": "c94deb342915a3879d48d7d8adf0ba9620c066313461cf26c77c14fba8ad9e4a"
+          },
+          {
+            "id": 15671726697,
+            "sha256": "e342d232c31a1a5777c3eaf58a75cfe6cbdc433fbdc4c51b1178e6f4dc19dbe7"
+          },
+          {
+            "id": 15671583891,
+            "sha256": "e988a201e7e53c8c6691d391516e791ddba7fff6b3ba521e8c5c1e6a3a6fc322"
+          }
+        ],
+        "local": {
+          "host": "DESKTOP-EDHHFAG",
+          "blob_compile_pass": 7,
+          "tests_pass": 20,
+          "skipped": 1,
+          "skip_reason": "POSIX flock not available on Windows; Linux CI PASS",
+          "scope": "UNIT_ONLY_NO_SIMULATION"
+        },
+        "product_acceptance": false
       }
     }
   }
