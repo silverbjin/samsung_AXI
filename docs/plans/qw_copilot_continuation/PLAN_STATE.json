@@ -9,8 +9,8 @@
   "status": "DEVELOPMENT_INACTIVE",
   "activation": false,
   "next": {
-    "unit": "U01",
-    "status": "READY_INACTIVE_SCOPE_IMPLEMENTATION"
+    "unit": "U02",
+    "status": "READY_INACTIVE_TERMINAL_RELAY_IMPLEMENTATION"
   },
   "units": [
     {
@@ -41,9 +41,16 @@
       "depends_on": [
         "U00"
       ],
-      "status": "READY_INACTIVE",
-      "evidence": [],
-      "report": null
+      "status": "COMPONENT_TEST_PASS_INACTIVE",
+      "evidence": [
+        "SentinelX Windows Python isolated temp:17/17 PASS",
+        "registry activation=false; no publisher; no product writes"
+      ],
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U01_SCOPE_REGISTRY_EDU_KO.md",
+      "limitations": [
+        "Native CI and PERF regression not run",
+        "Semantic reviewer patch validation required in U05"
+      ]
     },
     {
       "id": "U02",
@@ -51,7 +58,7 @@
       "depends_on": [
         "U01"
       ],
-      "status": "NOT_STARTED",
+      "status": "READY_INACTIVE",
       "evidence": [],
       "report": null
     },
@@ -61,7 +68,7 @@
       "depends_on": [
         "U01"
       ],
-      "status": "NOT_STARTED",
+      "status": "READY_INACTIVE",
       "evidence": [],
       "report": null
     },
