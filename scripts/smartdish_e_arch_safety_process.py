@@ -114,7 +114,7 @@ def main():
                     if pre.accepted(row,t):seed=pre.handoff_registration(row,t,observer.registration)
                 elif row["kind"]=="stop_verified":pre.close(row,t);seed=None
     from smartdish_e_arch_safety_executor import PersistentSafetyExecutor
-    executor=None
+    executor=None;native_error=None
     try:
         executor=PersistentSafetyExecutor(node)
         if observer.native_input:
@@ -172,7 +172,10 @@ def main():
         try:
             if observer.native_input:
                 try:observer.native_input.close(None)
+                except Exception as exc:
+                    native_error=repr(exc);observer.state.fault("ARCH_NATIVE_INGRESS_TERMINAL")
                 finally:observer.native_input.abort()
+                (a.safety_out/"native_terminal.json").write_text(json.dumps(dict(error=native_error,accepted=observer.native_input.reader.sequence,fault=observer.native_input.reader.fault,source_sha=source,run_id=run)))
             r=writer.close()
             (a.safety_out/"identity_events.json").write_text(json.dumps(inbox.receipt(),indent=2)+"\n")
             (a.safety_out/"heartbeat_sent.json").write_text(json.dumps(dict(source_sha=source,run_id=run,
@@ -192,5 +195,5 @@ def main():
                 finally:
                     try:rclpy.shutdown()
                     finally:sock.close()
-    return 0 if projection_complete and r["complete"] and not inbox.fault and inbox.active is None and lost==0 and (pre is None or (pre.phase=="IDLE" and pre.lost==0)) else 1
+    return 0 if native_error is None and projection_complete and r["complete"] and not inbox.fault and inbox.active is None and lost==0 and (pre is None or (pre.phase=="IDLE" and pre.lost==0)) else 1
 if __name__=="__main__":raise SystemExit(main())
