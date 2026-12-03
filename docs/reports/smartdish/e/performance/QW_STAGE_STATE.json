@@ -80,7 +80,7 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "P3_ROUTE_ARM_CLAIMED",
+    "status": "P3_ROUTE_ARM_RUNNING",
     "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
     "run_id": "20261203T081950Z-300008",
     "arm": "A2_EMPTY",
@@ -95,9 +95,10 @@
       "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
       "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887"
     },
-    "job": null,
+    "job": "job_5738c2f0b0ab",
     "product_acceptance": false,
-    "next_action": "Dispatch once via existing pinned launcher. Actual EMPTY observer ACK 9/9 and independent full JOIN before B2."
+    "next_action": "Wait for actual A2 terminal. Verify EMPTY observer 9/9 ACK, child exit0, full independent receipt and fingerprint; close claim then B2. No duplicate dispatch.",
+    "release_join": "1cd9acfd000b6b66e4e8619fd41fd4289b5ed774"
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1516,7 +1517,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_OBSERVER_REPAIR_A2_CLAIMED",
+    "status": "P3_OBSERVER_REPAIR_A2_RUNNING",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1688,7 +1689,7 @@
       }
     },
     "p3": {
-      "status": "P3_OBSERVER_REPAIR_A2_CLAIMED",
+      "status": "P3_OBSERVER_REPAIR_A2_RUNNING",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -3520,7 +3521,7 @@
           "arm": "A2_EMPTY",
           "run_id": "20261203T081950Z-300008",
           "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-          "status": "CLAIMED_NOT_DISPATCHED",
+          "status": "SENTINELX_RUNNING",
           "claim": {
             "id": "P3_A2_7ad6a887_300008",
             "parent_head": "3dc322dff807c1e1ceff5d50b6e5ab1680fa79f5",
@@ -3532,7 +3533,13 @@
             "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
             "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887"
           },
-          "product_acceptance": false
+          "product_acceptance": false,
+          "job": "job_5738c2f0b0ab",
+          "release_join": "1cd9acfd000b6b66e4e8619fd41fd4289b5ed774",
+          "dispatch_registered_at": "2026-12-03T08:20:34.648Z",
+          "execution_origin": "CHAT_TOOL_SENTINELX",
+          "archive": "~/.local/state/smartdish-e-product/7ad6a887ebcc5717909bbda1ab20af732fc7d6c6/runs/20261203T081950Z-300008/a04-live.tar.gz",
+          "terminal_receipt": "~/.local/state/smartdish-rtf-stage-evidence/qw07-native-20261203T081950Z-300008/terminal_receipt.json"
         },
         "completed_arms": [
           {
