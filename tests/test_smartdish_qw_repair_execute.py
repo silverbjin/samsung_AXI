@@ -123,3 +123,34 @@ class RepairExecution(unittest.TestCase):
         proof["candidate_sha256"]="0"*64;calls.clear()
         with self.assertRaisesRegex(ValueError,"INDEPENDENT_TEST_PROOF"):publish_isolated(self.ctx,response,proof,base,candidate,get)
         self.assertEqual(calls,[])
+
+    def test_approval_relay_inactive_no_post(self):
+        import base64
+        calls=[]
+        raw=canonical(dict(schema=1,activation=False,approved_contracts=[]))
+        def get(path,body=None):
+            calls.append((path,body))
+            if path=="git/ref/heads/"+BRANCH:return canonical(dict(object=dict(sha=self.controller)))
+            if path.startswith("contents/"):return canonical(dict(encoding="base64",size=len(raw),content=base64.b64encode(raw).decode()))
+            raise AssertionError(path)
+        r=dispatch_approved(self.controller,get)
+        self.assertFalse(r["dispatch"]);self.assertEqual(r["ai_calls"],0)
+        self.assertTrue(all(b is None for _,b in calls))
+    def test_approval_relay_create_only_dispatch(self):
+        import base64
+        posts=[];claimed=set();raw=canonical(self.policy)
+        def get(path,body=None):
+            if path=="git/ref/heads/"+BRANCH:return canonical(dict(object=dict(sha=self.controller)))
+            if path=="git/ref/heads/"+PRODUCT_BRANCH:return canonical(dict(object=dict(sha=self.product)))
+            if path.startswith("contents/"):return canonical(dict(encoding="base64",size=len(raw),content=base64.b64encode(raw).decode()))
+            if path=="git/refs":
+                if body["ref"] in claimed:raise subprocess.CalledProcessError(1,["fixture"])
+                claimed.add(body["ref"]);return canonical(dict(ref=body["ref"],object=dict(sha=body["sha"])))
+            if path.startswith("actions/workflows/"):
+                posts.append(body);return b""
+            raise AssertionError(path)
+        prepare_fixture=lambda eid,controller,get:self.ctx
+        first=dispatch_approved(self.controller,get,prepare_fixture)
+        second=dispatch_approved(self.controller,get,prepare_fixture)
+        self.assertTrue(first["dispatch"]);self.assertFalse(second["dispatch"])
+        self.assertEqual(posts,[dict(ref=BRANCH,inputs=dict(producer_kind="repair_run",repair_event_id=self.eid))])

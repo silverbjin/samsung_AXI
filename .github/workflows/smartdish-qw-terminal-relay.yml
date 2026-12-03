@@ -156,6 +156,10 @@ jobs:
           set -euo pipefail
           mkdir -p repair-adapter-check
           PYTHONPATH=scripts python3 -m unittest discover -s tests -p test_smartdish_qw_repair_execute.py -v 2>&1 | tee repair-adapter-check/tests.log
+          python3 scripts/smartdish_qw_repair_execute.py dispatch-approved
+          cp approval-dispatch.json repair-adapter-check/
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v4
         if: inputs.producer_kind == 'repair_adapter_check'
         with:

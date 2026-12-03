@@ -197,17 +197,51 @@ def bundle(ctx,response,root):
     return dict(status="INDEPENDENT_CANDIDATE_READY",response=response,proof=proof,
                 candidate=candidate,product_acceptance=False)
 
+def dispatch_approved(controller,get=api,prepare_context=prepare):
+    require(type(controller) is str and HEX.fullmatch(controller) and head(get)==controller,"STALE_HEAD")
+    policy=decode(remote_bytes(POLICY,controller,get))
+    require(type(policy) is dict and set(policy)=={"schema","activation","approved_contracts"}
+            and policy["schema"]==1 and type(policy["activation"]) is bool
+            and type(policy["approved_contracts"]) is list,"POLICY")
+    if policy["activation"] is False:
+        require(policy["approved_contracts"]==[],"INACTIVE_CONTRACTS")
+        return dict(status="HOLD_NO_APPROVED_REPAIR_CONTRACT",ai_calls=0,dispatch=False,product_acceptance=False)
+    require(len(policy["approved_contracts"])==1,"SINGLE_APPROVAL")
+    eid=event_id(policy["approved_contracts"][0]["event"])
+    ctx=prepare_context(eid,controller,get)
+    require(ctx["status"]=="READY_APPROVED_CI_REPAIR" and ctx["event_id"]==eid
+            and ctx["controller_sha"]==controller,"INDEPENDENT_READY")
+    ref="refs/heads/ci/qw-copilot-dispatch-"+eid+"-1"
+    # Create-only durable dispatch marker. Ambiguous result is HOLD, never a
+    # second POST. Reservation for the actual model is a separate later ref.
+    try:
+        marker=decode(get("git/refs",dict(ref=ref,sha=controller)))
+    except (subprocess.CalledProcessError,subprocess.TimeoutExpired,OSError):
+        return dict(status="HOLD_DISPATCH_RESERVATION_UNCERTAIN_OR_DUPLICATE",event_id=eid,
+                    dispatch=False,ai_calls=0,product_acceptance=False)
+    require(marker["ref"]==ref and marker["object"]["sha"]==controller,"DISPATCH_MARKER")
+    require(head(get)==controller and decode(get("git/ref/heads/"+PRODUCT_BRANCH))["object"]["sha"]==ctx["product_sha"],"HEAD_DRIFT")
+    get("actions/workflows/smartdish-qw-terminal-relay.yml/dispatches",
+        dict(ref=BRANCH,inputs=dict(producer_kind="repair_run",repair_event_id=eid)))
+    return dict(status="APPROVED_REPAIR_RELAY_DISPATCH_ACCEPTED",event_id=eid,dispatch=True,
+                controller_sha=controller,ai_calls=0,product_acceptance=False)
+
 def workflow_main():
     import argparse
     from smartdish_qw_local_dispatch import artifact_json
     ap=argparse.ArgumentParser()
-    ap.add_argument("mode",choices=("gate","reserve","model","validate","publish"))
-    ap.add_argument("--event-id",required=True)
+    ap.add_argument("mode",choices=("gate","reserve","model","validate","publish","dispatch-approved"))
+    ap.add_argument("--event-id")
     a=ap.parse_args()
     require(os.environ.get("GITHUB_REPOSITORY")==REPO and os.environ.get("GITHUB_REF_NAME")==BRANCH
             and os.environ.get("GITHUB_RUN_ATTEMPT")=="1","WORKFLOW_SCOPE")
     controller=os.environ["GITHUB_SHA"];run=int(os.environ["GITHUB_RUN_ID"])
     require(subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==controller,"CHECKOUT")
+    if a.mode=="dispatch-approved":
+        result=dispatch_approved(controller)
+        with Path("approval-dispatch.json").open("xb") as f:f.write(canonical(result)+b"\n")
+        return
+    require(type(a.event_id) is str and HASH.fullmatch(a.event_id),"EVENT_ID")
     ctx=prepare(a.event_id,controller)
     def output(values):
         with open(os.environ["GITHUB_OUTPUT"],"a") as f:
