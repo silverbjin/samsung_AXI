@@ -80,32 +80,24 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "READY_P3_A1_EMPTY_ADMISSION",
-    "arm": "A1_EMPTY",
+    "status": "P3_ROUTE_ARM_CLAIMED",
     "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
-    "claim": null,
-    "job": null,
-    "prior_terminal_join": {
-      "status": "TERMINAL_JOINED_DIAGNOSTIC_SHUTDOWN_RED",
-      "claim_id": "P3_B1_52f751b_300004",
-      "claim_status": "CLOSED_FULL_RAW_JOIN",
-      "job": "job_51d5d77a79a1",
-      "run_id": "20261203T011500Z-300004",
+    "run_id": "20261203T050341Z-300005",
+    "arm": "A1_EMPTY",
+    "claim": {
+      "id": "P3_A1_52f751b_300005",
+      "parent_head": "e95c60efb547cffe0c2e8c94ad4da83309c70043",
       "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
-      "reviewer_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
-      "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
-      "full_review_receipt_path": "docs/reports/smartdish/e/performance/evidence/p3_b1_20261203T011500Z-300004/full_review.json",
-      "full_review_receipt_sha256": "104024f8b1f1a09bfa24f1ddcae4584b86b074f017236633caeaf18aa9c5101f",
-      "manifest_sha256": "efeb6278236933ad57c7a81a597b045861cb4be14d24fe58e38880bbd9ab5ba8",
-      "local_receipt_path": "~/.local/state/smartdish-e-product/52f751b10a0435e3540c2b63858a1cda2cc7f68c/runs/20261203T011500Z-300004/p3-b1-full-review-0a0687e26811aac5f2ba9d8b8961776f66c14beb/full_review.json",
-      "goal_uuid": "8297bb905c6140abba66b20293375803",
-      "ci_run_id": 47011034000,
-      "ci_artifact_join": "PASS_3_OF_3",
-      "owner_acceptance": "HOLD",
-      "product_acceptance": false
+      "run_id": "20261203T050341Z-300005",
+      "arm": "A1_EMPTY",
+      "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
+      "created_at": "2026-12-03T05:03:41.450Z",
+      "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+      "automation_request_sha256": "329d0d481406b8885151e49d264f65303250c6e1ac9c3245ed637cb80a303d13"
     },
+    "job": null,
     "product_acceptance": false,
-    "next_action": "B1 closed; no active claim/job. Coordinate with PR95 automation owner before any new Local claim. Reuse exact runtime PIN and independent reviewer PIN; validate latest release, host/lock and same fingerprint. A1 then A2 then B2; no B1 rerun. BAAB comparison pending. No motion authorized by this state."
+    "next_action": "Dispatch once via approved pinned SentinelX native launcher; terminal and full independent JOIN before A2."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1524,7 +1516,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_B1_FULL_RAW_JOINED_A1_ADMISSION_READY",
+    "status": "P3_A1_CLAIMED",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1696,7 +1688,7 @@
       }
     },
     "p3": {
-      "status": "P3_B1_FULL_RAW_JOINED_A1_ADMISSION_READY",
+      "status": "P3_A1_CLAIMED",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -2842,7 +2834,24 @@
             "full_review_receipt_sha256": "104024f8b1f1a09bfa24f1ddcae4584b86b074f017236633caeaf18aa9c5101f"
           }
         ],
-        "active_arm": null,
+        "active_arm": {
+          "arm": "A1_EMPTY",
+          "run_id": "20261203T050341Z-300005",
+          "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+          "status": "CLAIMED_NOT_DISPATCHED",
+          "claim": {
+            "id": "P3_A1_52f751b_300005",
+            "parent_head": "e95c60efb547cffe0c2e8c94ad4da83309c70043",
+            "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+            "run_id": "20261203T050341Z-300005",
+            "arm": "A1_EMPTY",
+            "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
+            "created_at": "2026-12-03T05:03:41.450Z",
+            "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+            "automation_request_sha256": "329d0d481406b8885151e49d264f65303250c6e1ac9c3245ed637cb80a303d13"
+          },
+          "product_acceptance": false
+        },
         "completed_arms": [
           {
             "arm": "B1_LOADED",
