@@ -94,7 +94,7 @@
       "reviewer_fix_parent": "24b0736fb80803bd65d9c09a4eea8275f794230a"
     },
     "product_acceptance": false,
-    "next_action": "J01/J02/J04 complete within observed scope. J03 full immutable comparator receipt not available; prior tool safety block not retried. Use owner read-only pinned reviewer execution to preserve full JSON + SHA256, validate against prior replay and gate, then atomic J05/J06. B1 claim remains held; no A1 or rerun. No PR95 changes.",
+    "next_action": "Owner executes committed fixed-pin read-only capture script; existing B1 run root is approved read-only SentinelX path. Verify resulting full_review.json, capture_manifest.json and SHA256SUMS against CI+prior raw summary; atomic J05/J06 only after full valid receipt. No B1 rerun or A1 claim.",
     "job": "job_51d5d77a79a1",
     "release_join": "15bb253786ceb1e25fda19012769a84669e1a612",
     "evidence_status": "RAW_REPLAY_PASS_CI_ARTIFACTS_JOINED_FULL_COMPARISON_RECEIPT_HOLD"
@@ -2299,6 +2299,17 @@
               },
               "runtime_files_changed": false,
               "reviewer_pin_unchanged": true
+            },
+            "owner_receipt_capture": {
+              "status": "SCRIPT_PREPARED_NOT_EXECUTED",
+              "script_path": "scripts/smartdish_qw_p3_b1_capture_full_receipt.sh",
+              "script_blob_sha": "06b0a02317928d9b6aadb4c7ccc882fd1481a273",
+              "output_relative_path": "p3-b1-full-review-0a0687e26811aac5f2ba9d8b8961776f66c14beb/full_review.json",
+              "manifest": "capture_manifest.json",
+              "checksum": "SHA256SUMS",
+              "scope": "OWNER_READ_ONLY_EXISTING_ARCHIVE_REPLAY",
+              "remote_execution": false,
+              "product_acceptance": false
             }
           }
         }
