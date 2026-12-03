@@ -1,0 +1,113 @@
+{
+  "arms": [
+    {
+      "contact_fault": null,
+      "errors": [],
+      "input_faults": {},
+      "max_age_ms": 0.0,
+      "mode": "A_paced",
+      "native": null,
+      "native_rc": 0,
+      "p99_age_ms": 0.0,
+      "per_topic_exact": true,
+      "python_process_cpu_s": 3.090687642,
+      "python_reader_cpu_s": 2.762188355,
+      "received": 4096,
+      "sent": 4096,
+      "state_sha256": "54bab75317315f1dd51c8d45fdfe1b361f2ad0abacc6f61a3d3b0677e21beb07",
+      "wall_s": 4.614942334
+    },
+    {
+      "harness_error": "child.wait(timeout=5) expired; finally closed socket and terminated child; native terminal INCOMPLETE; Python consumer partial state not captured",
+      "mode": "B_paced",
+      "native": {
+        "committed": 3993,
+        "fault": "INCOMPLETE",
+        "qos_events": 0,
+        "received": 3993,
+        "status": "FAULT"
+      },
+      "per_topic_exact": false,
+      "sent": null,
+      "status": "HOLD_INCOMPLETE"
+    },
+    {
+      "contact_fault": null,
+      "errors": [],
+      "expected_fault_pass": true,
+      "input_faults": {},
+      "max_age_ms": 0.0,
+      "mode": "B_backpressure",
+      "native": {
+        "committed": 4,
+        "fault": "IPC_BACKPRESSURE",
+        "qos_events": 0,
+        "received": 5,
+        "status": "FAULT"
+      },
+      "native_rc": 2,
+      "p99_age_ms": null,
+      "per_topic_exact": false,
+      "python_process_cpu_s": 0.035322594,
+      "python_reader_cpu_s": 0,
+      "received": 0,
+      "sent": 118,
+      "state_sha256": "386e452f7b6d25157bd21ea1079195297bb4fb4f12df16373a26ab76b72ca1da",
+      "wall_s": 0.160263203
+    },
+    {
+      "contact_fault": null,
+      "errors": [],
+      "expected_fault_pass": true,
+      "input_faults": {},
+      "max_age_ms": 0.0,
+      "mode": "B_disconnect",
+      "native": {
+        "committed": 0,
+        "fault": "IPC_DISCONNECTED",
+        "qos_events": 0,
+        "received": 1,
+        "status": "FAULT"
+      },
+      "native_rc": 2,
+      "p99_age_ms": null,
+      "per_topic_exact": false,
+      "python_process_cpu_s": 0.030395892,
+      "python_reader_cpu_s": 0,
+      "received": 0,
+      "sent": 99,
+      "state_sha256": "386e452f7b6d25157bd21ea1079195297bb4fb4f12df16373a26ab76b72ca1da",
+      "wall_s": 0.133087278
+    }
+  ],
+  "binary_sha256": "5d939a893cf0f98143a34aa18c6281e5faabd8d4fcc9bba7a4675087417a4fa9",
+  "duplicate_header_and_epoch_test": "PASS",
+  "limitations": [
+    "Paced original recorder receipt intervals, one sender, multi-topic overlapping DDS delivery, not actual live Safety Shadow subscription timing. Per-topic payload SHA order, no cross-topic global order equivalence. Diagnostic 100ms IPC age and 20ms write deadline not product gates. Actual safety state uses native receipt time for clock/scan/odom/contact, pose/TF payload checked only. Full CM/lifecycle/timer/TF/registration/heartbeat/identity integration and DDS event injection pending. SensorDataQoS best effort cannot prove no upstream loss using bridge sequence. FNV noncryptographic payload corruption check, session token not authentication."
+  ],
+  "motion_authorization": "NONE",
+  "negative_frame_tests": [
+    "MAGIC",
+    "SESSION",
+    "TOPIC",
+    "SEQ",
+    "TOPIC_SEQ",
+    "LENGTH",
+    "CHECKSUM",
+    "RECEIPT_AGE",
+    "RECEIPT_AGE",
+    "IPC_EOF",
+    "IPC_EOF",
+    "SEQ",
+    "RECEIPT_REVERSED",
+    "IPC_FRAME_TIMEOUT"
+  ],
+  "product_acceptance": false,
+  "run_id": "20261203T065106Z-300006",
+  "scope": "NATIVE_INGRESS_INTERFACE_COMPONENT_QUALIFICATION_NOT_PRODUCT",
+  "selected_records": 4096,
+  "selected_span_s": 4.613795089,
+  "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "spool_sha256": "7c82bf87e909c8b76dd93ddb8cc2cec18342d05c797838b23ab799cb3fee1063",
+  "subscriptions": 36
+}

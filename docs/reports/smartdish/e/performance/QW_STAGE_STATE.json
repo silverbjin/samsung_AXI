@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "P4_04_READY_NATIVE_INGRESS_CONTRACT_QUALIFICATION",
+    "status": "P4_04_NATIVE_INGRESS_CONTRACT_HOLD_PACED_DDS_INCOMPLETE",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "Bounded no-motion qualification of full ingress contract: recorded realistic multi-topic concurrent/paced load, original receipt timestamp used for live freshness (not archive time), per-topic order/identity, saturation/backpressure and fail-closed bridge, QoS event/lifecycle/CM/TF/heartbeat/snapshot parity, bounded ownership and process cleanup. Keep Python authoritative and existing guard, no product runtime promotion before independent parity and native CI. Avoid broad rewrite; compare end-to-end absolute CPU and timing, then decide minimal implementation. No extra P3 or MPPI retries."
+    "next_action": "Bounded diagnostic of DDS delivery/bridge coupling with actual source CDR: preserve A and failed B; first instrument publisher sent per-topic counters, native callback and committed per-topic hashes, consumer accepted counts and monotonic timing, terminal receipt on timeout. Compare exact existing SensorDataQoS and same source pacing; distinguish upstream DDS loss vs scheduling/bridge loss, no blind retry, no queue/QoS weakening. Only minimal ingress correction if attributable, then one bounded B qualification; do not extend to product motion or full port before completeness. If no credible fix, park and move to next factor."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -5913,7 +5913,7 @@
       }
     },
     "p4": {
-      "status": "P4_04_READY_NATIVE_INGRESS_CONTRACT_QUALIFICATION",
+      "status": "P4_04_NATIVE_INGRESS_CONTRACT_HOLD_PACED_DDS_INCOMPLETE",
       "owner_authorization": "OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203",
       "p3_formal_hold_preserved": true,
       "p3_diagnostic_basis": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
@@ -5973,7 +5973,7 @@
       },
       "next_factor": {
         "id": "P4_04_SAFETY_SHADOW_HOTPATH_COST_ATTRIBUTION",
-        "status": "P4_04_NATIVE_INGRESS_COMPONENT_EFFECT_POSITIVE",
+        "status": "P4_04_NATIVE_INGRESS_CONTRACT_HOLD_PACED_DDS_INCOMPLETE",
         "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
         "scope": "Existing safety shadow process; exact existing product-equivalent callback/snapshot/writer behavior, no motion first",
         "basis": "B1 224.29 CPU-s, MPPI valid 203.68 CPU-s, about 1.05 cores both; processes.json confirms safety child. Function attribution not yet measured. Existing QW04 persistent executor, native contact projection and offline TF retained.",
@@ -6020,7 +6020,7 @@
           "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/tf_graph_screen.py",
           "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/dds_executor_screen.py"
         ],
-        "next": "Bounded no-motion qualification of full ingress contract: recorded realistic multi-topic concurrent/paced load, original receipt timestamp used for live freshness (not archive time), per-topic order/identity, saturation/backpressure and fail-closed bridge, QoS event/lifecycle/CM/TF/heartbeat/snapshot parity, bounded ownership and process cleanup. Keep Python authoritative and existing guard, no product runtime promotion before independent parity and native CI. Avoid broad rewrite; compare end-to-end absolute CPU and timing, then decide minimal implementation. No extra P3 or MPPI retries.",
+        "next": "Bounded diagnostic of DDS delivery/bridge coupling with actual source CDR: preserve A and failed B; first instrument publisher sent per-topic counters, native callback and committed per-topic hashes, consumer accepted counts and monotonic timing, terminal receipt on timeout. Compare exact existing SensorDataQoS and same source pacing; distinguish upstream DDS loss vs scheduling/bridge loss, no blind retry, no queue/QoS weakening. Only minimal ingress correction if attributable, then one bounded B qualification; do not extend to product motion or full port before completeness. If no credible fix, park and move to next factor.",
         "native_contrast": {
           "scope": "ACTUAL_ISOLATED_NATIVE_EXECUTOR_COST_CONTRAST_NOT_PRODUCT",
           "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
@@ -6069,6 +6069,58 @@
           "docs/reports/smartdish/e/performance/evidence/p4_native_ingress/compare_ingress.py",
           "docs/reports/smartdish/e/performance/evidence/p4_native_ingress/CMakeLists.txt",
           "docs/reports/smartdish/e/performance/evidence/p4_native_ingress/first_python_valid_receipt.json"
+        ],
+        "native_contract": {
+          "scope": "NATIVE_INGRESS_INTERFACE_COMPONENT_QUALIFICATION_NOT_PRODUCT",
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T065106Z-300006",
+          "selected_span_s": 4.613795089,
+          "subscriptions": 36,
+          "negative_frame_tests_pass": 14,
+          "duplicate_header_and_epoch_test": "PASS",
+          "nominal_expected": 4096,
+          "python_received": 4096,
+          "native_received": 3993,
+          "native_committed": 3993,
+          "shortfall": 103,
+          "shortfall_pct": 2.5146484375,
+          "native_qos_events": 0,
+          "nominal_result": "HOLD_INCOMPLETE",
+          "backpressure": {
+            "committed": 4,
+            "fault": "IPC_BACKPRESSURE",
+            "qos_events": 0,
+            "received": 5,
+            "status": "FAULT"
+          },
+          "disconnect": {
+            "committed": 0,
+            "fault": "IPC_DISCONNECTED",
+            "qos_events": 0,
+            "received": 1,
+            "status": "FAULT"
+          },
+          "receipt_sha256": "f6ea791eb8bbd78e7c96179faaff3d0c28049303d42d9fb227646ce9e078e898",
+          "native_source_sha256": "c44c472f8d35e94a59da299f1f6f1e25b04204d783c8495721f51be3fe133984",
+          "postrun_idle": "PASS",
+          "decision": "HOLD_PACED_DDS_COMPLETENESS_NO_PRODUCT_ADMISSION",
+          "limitations": [
+            "B sender actual sent counter and consumer partial hashes/timing lost when harness wait timed out; 103 is expected-vs-native callback count, not proof of RMW loss or exact drop location. QoS events 0 does not prove no loss. Native bridge committed means socket write completed, not Python processed acknowledgement.",
+            "20ms write and 100ms receive age are diagnostic limits, not product safety deadlines. Actual live pose/TF receipt propagation, CM lifecycle/identity/heartbeat/registration/complete snapshot and real DDS error event injection not qualified.",
+            "Fault injection demonstrates receiver rejection and native exit, not actual product stop or propagated FaultLatch. FNV payload checksum noncryptographic; session token not auth. No product motion, no full CPU A/B from failed nominal arm."
+          ]
+        },
+        "native_contract_evidence": [
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/result.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/native_ingress.cpp",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/contract_screen.py",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/contract_screen_first.py",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/CMakeLists.txt",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/A_paced/receipt.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/B_paced/native.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/B_paced/native.log",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/B_backpressure/receipt.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/B_disconnect/receipt.json"
         ]
       },
       "mppi_release": {
