@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_NATIVE_INGRESS_INTERFACE_GAP_QUALIFICATION",
+    "status": "READY_P4_NATIVE_SENSOR_CONTACT_ONLY_FAULT_CONTRACT",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "Prioritize Native Ingress component with proven isolated effect. Audit remaining Pose/TF/CM/registration/heartbeat/snapshot/QoS fault propagation interface gaps and implement only product-relevant no-motion qualification, preserving Python safety authority. Separate preissued P4 claim/run and terminal relay admission from P3. Owner step/sync_scan cost remains unmeasured, parallel read-only candidate. No motion, full port or automatic repeat."
+    "next_action": "Implement and qualify minimal isolated Native sensor/contact ingress with original QoS, source/receipt identity and timestamps, per-topic completeness and fail-closed fault propagation into unchanged Python authority. Preserve Python LatestPoseTf incl both /tf and /tf_static, lifecycle CM, registration, identity, heartbeat. No blind full 36-topic replay or product motion. Define preissued P4 diagnostic execution contract and genuine event relay before any automation credit."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -6655,6 +6655,20 @@
         "motion_authorized": false,
         "product_acceptance": false,
         "next": "Minimal no-motion interface gap and fault-latch contract qualification; no blind replay of prior B."
+      },
+      "pa04_tf_interface_gap": {
+        "scope": "ACTUAL_JAZZY_SUBSCRIPTION_QOS_INTERFACE_GAP_NO_MOTION",
+        "source_pin": "0cef79546c1aaa4531dc5c8a47dd706b98799f47",
+        "receipt_sha256": "9ddda3ec3438a0f4e8598b7ac0aca5a133b5ec2fe31de7f08a7738d8dbc6ab71",
+        "native_fixture_topics": 36,
+        "tf_dynamic_subscriptions": 2,
+        "tf_static_subscriptions": 1,
+        "native_missing_tf_static": true,
+        "decision": "PRESERVE_PYTHON_TRANSFORM_LISTENER_AND_STATIC_TF_INITIAL_NATIVE_SCOPE_SENSOR_CONTACT_ONLY",
+        "product_acceptance": false,
+        "execution_origin": "CHAT_TOOL_SENTINELX",
+        "sentinelx_script_job": "script_job_00eef4ef120a4149a29f244b8de6dbc8",
+        "report": "docs/reports/smartdish/e/performance/QW_P4_PA04_TF_INTERFACE_GAP_EDU_KO.md"
       }
     }
   }
