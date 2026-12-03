@@ -14,7 +14,7 @@ on:
         type: string
       producer_kind:
         type: choice
-        options: [inert, qualification, local_ack, contract_check]
+        options: [inert, qualification, local_ack, contract_check, candidate_check]
         default: inert
       receipt_event_id:
         type: string
@@ -83,7 +83,7 @@ jobs:
           path: relay-result.json
           if-no-files-found: error
   local-ack:
-    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && (inputs.producer_kind == 'local_ack' || inputs.producer_kind == 'contract_check')
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && (inputs.producer_kind == 'local_ack' || inputs.producer_kind == 'contract_check' || inputs.producer_kind == 'candidate_check')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -117,4 +117,18 @@ jobs:
         with:
           name: qw-inactive-contract-check-${{ github.run_id }}
           path: contract-check/
+          if-no-files-found: error
+      - name: Independent candidate and live gate targeted regression
+        if: inputs.producer_kind == 'candidate_check'
+        run: |
+          set -euo pipefail
+          mkdir -p candidate-check
+          for module in test_smartdish_qw_candidate_test.py test_smartdish_qw_live_gate.py; do
+            PYTHONPATH=scripts python3 -m unittest discover -s tests -p "$module" -v 2>&1 | tee "candidate-check/$module.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: inputs.producer_kind == 'candidate_check'
+        with:
+          name: qw-independent-candidate-check-${{ github.run_id }}
+          path: candidate-check/
           if-no-files-found: error
