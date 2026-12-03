@@ -80,7 +80,7 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "P3_ROUTE_ARM_CLAIMED",
+    "status": "P3_ROUTE_ARM_RUNNING",
     "source_sha": "0717875bad1a35ae54c9c227ac83d07065fff534",
     "run_id": "20261203T005237Z-300003",
     "arm": "B1_LOADED",
@@ -93,7 +93,9 @@
       "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM"
     },
     "product_acceptance": false,
-    "next_action": "Launch exactly B1_LOADED via pinned Owner OFF diagnostic with release claim; independent archive review before next arm. Preserve shutdown RED."
+    "next_action": "JOIN B1_LOADED actual terminal and independently replay exact raw archive using pinned reviewer; never dispatch next arm until verified.",
+    "job": "job_7a120cfdc2c0",
+    "release_join": "aef04daba475ffbe4fc9d0604e71c8a23fa0acf7"
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -101,7 +103,7 @@
     "qw_automatic_route": "LOCAL_BOUNDED_ROUTE_ACTUAL_PASS_3_ARMS_2_TRANSITIONS; CHATGPT_SCHEDULED_RECONCILIATION_CREATED_NOT_YET_END_TO_END_VERIFIED; INSTANT_SENTINELX_WEBHOOK_UNAVAILABLE",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
     "next_ci": "QW03_06_COMPONENT_CHAIN_COMPLETE",
-    "performance_route": "P3_ADMISSION_V2_CI_LOCAL_JOINED; PINNED_ROUTE_RUNTIME_NEXT"
+    "performance_route": "P3_B1_RUNNING_JOIN_RAW_BEFORE_NEXT_ARM"
   },
   "stages": {
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
@@ -1512,7 +1514,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_ROUTE_B1_CLAIMED",
+    "status": "P3_GUI_B1_RUNNING",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1684,7 +1686,7 @@
       }
     },
     "p3": {
-      "status": "ROUTE_RUNTIME_CI_LOCAL_PREFLIGHT_PASS_B1_CLAIMED",
+      "status": "P3_GUI_B1_RUNNING",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -2107,7 +2109,18 @@
           "A2_EMPTY",
           "B2_LOADED"
         ],
-        "joined_arms": []
+        "joined_arms": [],
+        "active_arm": {
+          "arm": "B1_LOADED",
+          "run_id": "20261203T005237Z-300003",
+          "source_sha": "0717875bad1a35ae54c9c227ac83d07065fff534",
+          "release_join": "aef04daba475ffbe4fc9d0604e71c8a23fa0acf7",
+          "job": "job_7a120cfdc2c0",
+          "status": "SENTINELX_RUNNING",
+          "archive": "~/.local/state/smartdish-e-product/0717875bad1a35ae54c9c227ac83d07065fff534/runs/20261203T005237Z-300003/a04-live.tar.gz",
+          "terminal_receipt": "~/.local/state/smartdish-rtf-stage-evidence/qw07-native-20261203T005237Z-300003/terminal_receipt.json",
+          "product_acceptance": false
+        }
       }
     }
   }
