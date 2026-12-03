@@ -1,0 +1,14 @@
+{
+  "mode": "A_python",
+  "sent": 4096,
+  "received": 4096,
+  "per_topic_exact": true,
+  "errors": [],
+  "reader_cpu_s": 2.715637673,
+  "native": null,
+  "total_consumer_cpu_s": 2.715637673,
+  "wall_to_last_accept_s": 4.861030614,
+  "state_sha256": "6b7758a5d0585a8834296c9c4b611a09c2c3a0ef030504d248f76492d851fc33",
+  "input_faults": {},
+  "contact_fault": null
+}

@@ -1,0 +1,13 @@
+{"scope": "ACTUAL_LIVE_SAFETY_INPUT_CLASS_ISOLATED_NO_MOTION", "records": 512, "topics": 31, "normalized_state_sha256": "3ea417fecaa9650e9c264fe069de95a952c459e158f6a554f3b91352f085cff4", "state_equal": true, "python_sensor_contact_subscriptions": 0, "python_pose_raw_tf_subscriptions": 5, "nominal_sensor_health": {"status": "PASS", "metric": {"sensor": {}, "pose": {}}}, "child_fault_health": {"status": "FAIL", "metric": {"sensor": {"ARCH_NATIVE_INGRESS_CHILD_EXIT": 1}, "pose": {}}}, "full_product_verdict": "FAULT_OR_MISSING", "product_acceptance": false, "motion": false}
+
+>>> [rcutils|error_handling.c:108] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Expecting token or wildcard, at ./src/rcl/arguments.c:1222'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<

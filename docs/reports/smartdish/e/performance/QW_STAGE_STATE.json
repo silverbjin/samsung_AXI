@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_NATIVE_SENSOR_CONTACT_ONLY_FAULT_CONTRACT",
+    "status": "READY_P4_NATIVE_OWNER_GUI_NO_GOAL_LAUNCH_INTEGRATION",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "Implement and qualify minimal isolated Native sensor/contact ingress with original QoS, source/receipt identity and timestamps, per-topic completeness and fail-closed fault propagation into unchanged Python authority. Preserve Python LatestPoseTf incl both /tf and /tf_static, lifecycle CM, registration, identity, heartbeat. No blind full 36-topic replay or product motion. Define preissued P4 diagnostic execution contract and genuine event relay before any automation credit."
+    "next_action": "Minimal Owner no-goal GUI native launch integration with exact scope/PIN admission; measure paired AI OFF RTF when admitted. Preserve existing product authority, TF, CM, sensor rates, GUI, original 640x480 and P3 HOLD. No historic 103 root cause investigation or blanket replay."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -6669,6 +6669,63 @@
         "execution_origin": "CHAT_TOOL_SENTINELX",
         "sentinelx_script_job": "script_job_00eef4ef120a4149a29f244b8de6dbc8",
         "report": "docs/reports/smartdish/e/performance/QW_P4_PA04_TF_INTERFACE_GAP_EDU_KO.md"
+      },
+      "rtf_priority_policy": {
+        "primary": "EFFICIENT_RTF_IMPROVEMENT",
+        "historical_103_missing": "RECORD_ONLY_NO_ROOT_CAUSE_GATE",
+        "analysis": "ONLY_IF_REQUIRED_FOR_CURRENT_RTF_OR_SAFETY",
+        "preserve_current_safety": true,
+        "target_rtf": 80
+      },
+      "native_sensor_contact_crc": {
+        "scope": "ISOLATED_PACED_SENSOR_CONTACT_NOT_PRODUCT",
+        "source_pin": "012e25fdb811f64b2595fabff6d9ca1c4bb9ec20",
+        "receipt_sha256": "7fef023e5fc20a63b0ee015dbaf2381f9cd5d6a01fdeffa4345ae2f6c5a7e30b",
+        "binary_sha256": "cdb3018904fdbbb66e059bfb62dbff1aa98b79a757cac678d2809896a65b6b09",
+        "cpu_reduction_pct": 32.57833384019341,
+        "records": 4096,
+        "topics": 31,
+        "unit_tests": "5/5 PASS",
+        "decision": "CONTINUE_MINIMAL_LIVE_ADAPTER",
+        "product_acceptance": false,
+        "execution_origin": "CHAT_TOOL_SENTINELX",
+        "sentinelx_script_job": "script_job_5558e4848ae34a3fa8e5ac9dd4a30a1d",
+        "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_SENSOR_CONTACT_CRC_EDU_KO.md"
+      },
+      "native_sensor_contact_continuous": {
+        "scope": "CONTINUOUS_NO_MOTION_ISOLATED",
+        "source_pin": "79971ac8654af52418ac2ae7e6030d64f00106b9",
+        "receipt_sha256": "a5a3da992cd6e3d0f817e821f77ccbd96558f115e1434e6d12c5c43dd5f75ee2",
+        "functional_receipt_sha256": "6745e38b07a18211cb5bc641e37e68a00910140fbd480f18a8c5e94713565cea",
+        "initial": "PACED_HARNESS_TIMEOUT_RETAINED",
+        "paced": "PASS_AFTER_DISCOVERY_SETTLING",
+        "records": 512,
+        "topics": 31,
+        "child_exit_fault": {
+          "ARCH_NATIVE_INGRESS_CHILD_EXIT": 1
+        },
+        "decision": "CONTINUE_PRODUCT_INTERFACE_INTEGRATION",
+        "product_acceptance": false,
+        "execution_origin": "CHAT_TOOL_SENTINELX",
+        "sentinelx_script_job": "script_job_9315a63e4ae64709b068c3478e550be7",
+        "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_SENSOR_CONTACT_CONTINUOUS_EDU_KO.md"
+      },
+      "native_live_safety_input": {
+        "scope": "ACTUAL_LIVE_SAFETY_INPUT_CLASS_ISOLATED_NO_MOTION",
+        "source_pin": "9ef9548c0f2c4377b1433a0b5b1de7911f800923",
+        "receipt_sha256": "6ec0caf0cdd8fdd0907697c78fa3427d2285d14a559b279cd7efa9c6d989874c",
+        "binary_sha256": "6746bdb814d083cfca2f79f380fd76a1950bf79613bd683cd158deebd52782f8",
+        "records": 512,
+        "topics": 31,
+        "state_equal": true,
+        "nominal_sensor_health": "PASS",
+        "child_fault_health": "FAIL_AS_REQUIRED",
+        "full_product_verdict": "FAULT_OR_MISSING",
+        "decision": "READY_MINIMAL_OWNER_GUI_NO_GOAL_LAUNCH_INTEGRATION",
+        "product_acceptance": false,
+        "execution_origin": "CHAT_TOOL_SENTINELX",
+        "sentinelx_script_job": "script_job_8a7133b0ff40450bb93630e50738bdbf",
+        "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_LIVE_SAFETY_INPUT_EDU_KO.md"
       }
     }
   }

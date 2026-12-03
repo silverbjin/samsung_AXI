@@ -1,0 +1,1 @@
+{"scope": "CONTINUOUS_NO_MOTION_ISOLATED", "records": 512, "topics": 31, "per_topic_exact": true, "native": {"status": "COMPLETE", "received": 512, "committed": 512, "qos_events": 0, "process_cpu_ns": 108827489}, "child_exit_fault": {"ARCH_NATIVE_INGRESS_CHILD_EXIT": 1}, "product_acceptance": false, "motion": false}
