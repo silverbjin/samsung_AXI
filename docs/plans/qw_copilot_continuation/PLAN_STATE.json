@@ -9,8 +9,8 @@
   "status": "DEVELOPMENT_INACTIVE",
   "activation": false,
   "next": {
-    "unit": "U04",
-    "status": "READY_REGISTERED_RELAY_LOCAL_TRANSPORT_PROBE"
+    "unit": "U05",
+    "status": "READY_INACTIVE_COPILOT_VALIDATOR_AND_ISOLATED_PUBLICATION"
   },
   "units": [
     {
@@ -158,15 +158,36 @@
         "U02",
         "U03"
       ],
-      "status": "INERT_MAILBOX_ACK_COMPONENT_PASS",
+      "status": "INERT_LOCAL_TRANSPORT_ROUNDTRIP_PASS_PRODUCT_ADMISSION_HOLD",
       "evidence": [
         "WSL2 isolated mailbox/receipt/transport scope 11/11 PASS; compile PASS",
-        "GET new workflow registration 404, no POST; existing relay workflow id439064943 active; reused local_ack route; 11/11 regression PASS"
+        "GET new workflow registration 404, no POST; existing relay workflow id439064943 active; reused local_ack route; 11/11 regression PASS",
+        {
+          "controller_sha": "a41a1372b2fb28b1fb2dcf999cbe9fab1688b0df",
+          "qualification_source": "ba2ca4f980a5c8c0e00c922a4d841621a5ac50c0",
+          "qualification_run": 47019074868,
+          "receiver_run": 47019252246,
+          "local_run": "20261203T022306Z-47019252246",
+          "event_id": "fa88349aacfdef9cb062dc622ba0dd464066476cf7c1c8e46ec1870fa0fad404",
+          "event_digest": "c2ed20700030761c56435d381d91651548b7e49c95dc4780a64f024830d2740e",
+          "archive_sha256": "b0368ed07a2529f6d73aa378403b424db22f2087b0a304723b0c9a1ef15b999b",
+          "receipt_sha256": "414ed7dcc38b61dc31f254c15369d99b897ad314dd393b97c39155f2dfd55e53",
+          "receipt_commit": "4c35b4990de5a19456bf51dd6ab27ad6cc608b45",
+          "ack_run": 47020195187,
+          "ack_job": 143959678709,
+          "ack_artifact_sha256": "f1a5588e8f90dd01be6b64a1297eb185526a49261e485a3f4b1027224484864b",
+          "spool": "ACKED",
+          "repeat_ack": "DUPLICATE_NOOP",
+          "local_simulation": false,
+          "raw_qa": false,
+          "product_acceptance": false
+        }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_ACK_REGISTRATION_FIX_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_LOCAL_TRANSPORT_NATIVE_JOIN_EDU_KO.md",
       "limitations": [
-        "Actual inert transport roundtrip not yet executed",
-        "No P3 product claim/lock/launcher or raw QA admission; no live product execution"
+        "Actual WSL2 transport-only fixture, no product runtime, no product lock or live raw QA",
+        "Persistent dispatcher/automatic mailbox polling not activated; one-off invocation",
+        "U00 quota/production claim HOLD unchanged"
       ]
     },
     {
@@ -175,7 +196,7 @@
       "depends_on": [
         "U04"
       ],
-      "status": "NOT_STARTED",
+      "status": "READY_INACTIVE",
       "evidence": [],
       "report": null
     },
