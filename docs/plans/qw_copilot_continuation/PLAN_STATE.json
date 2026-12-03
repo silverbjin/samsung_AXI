@@ -10,14 +10,14 @@
   "activation": false,
   "next": {
     "unit": "U05",
-    "status": "READY_TARGETED_NATIVE_CANDIDATE_GATE_REGRESSION"
+    "status": "HOLD_LIVE_REPAIR_SCOPE_AND_PRODUCT_CLAIM"
   },
   "units": [
     {
       "id": "U00",
       "title": "읽기 전용 감사",
       "depends_on": [],
-      "status": "PARTIAL_ACTIVATION_HOLD",
+      "status": "OWNER_COST_CONFIRMED_REMAINING_LIVE_GATES_HOLD",
       "evidence": [
         "PR95_HEAD:e06f4b42bfd49cd4a72d0e16bce91ce720850053",
         "PR94_HEAD:0a0687e26811aac5f2ba9d8b8961776f66c14beb",
@@ -209,7 +209,7 @@
       "depends_on": [
         "U04"
       ],
-      "status": "INDEPENDENT_CANDIDATE_TEST_COMPONENT_PASS_LIVE_HOLD",
+      "status": "INDEPENDENT_CANDIDATE_TEST_NATIVE_PASS_LIVE_HOLD",
       "evidence": [
         "WSL2 17/17 static scope/semantics/publication fixture tests PASS; approved contracts empty; AI calls 0",
         "WSL2 inactive worker 6/6 PASS; CLI 1.0.117, 240s, 30 soft credits, 2 max, no actual call",
@@ -267,9 +267,22 @@
         },
         "WSL2 read-only live gate 8/8 PASS; owner cost confirmation recorded separately from product claim and repair contract",
         "Actual WSL2 live gate exact blobs 10/10, 5.36s, owner_cost_confirmed=true, product B1 claim unresolved, approved contracts 0, no AI/dispatch",
-        "WSL2 independent candidate adapter 8/8 PASS using isolated toy repository; actual git archive/apply and trusted unit test execution, no product change"
+        "WSL2 independent candidate adapter 8/8 PASS using isolated toy repository; actual git archive/apply and trusted unit test execution, no product change",
+        {
+          "scope": "TARGETED_NATIVE_NEW_MODULES",
+          "source_sha": "6bb1842ac9e5ce376524d23cd8fee3eaa3a2858e",
+          "run": 47027775861,
+          "job": 143984869804,
+          "artifact_id": 15681814959,
+          "artifact_sha256": "b381866a57e25257f98fee5e838e068b7f80b21c7fd7a9b63aad62692d49a080",
+          "tests_pass": 16,
+          "modules": 2,
+          "zip_crc_verified": true,
+          "ai_calls": 0,
+          "product_acceptance": false
+        }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_INDEPENDENT_CANDIDATE_TEST_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_OWNER_GATE_CANDIDATE_NATIVE_JOIN_EDU_KO.md",
       "limitations": [
         "Owner cost confirmed; independent billing API unavailable; no actual Copilot invocation or candidate publication",
         "Independent candidate test component executes only exact contract-matching change in temporary trusted source snapshot; real fault contract absent and actual writer/worker activation pending",
