@@ -140,8 +140,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p product-admission-check
-          PYTHONPATH=scripts python3 -m unittest discover -s tests -p test_smartdish_qw_product_admission.py -v 2>&1 | tee product-admission-check/tests.log
+          for module in test_smartdish_qw_product_admission.py test_smartdish_qw_live_gate.py test_smartdish_qw_repair_execute.py test_smartdish_qw_copilot_reconcile.py; do
+            PYTHONPATH=scripts python3 -m unittest discover -s tests -p "$module" -v 2>&1 | tee "product-admission-check/$module.log"
+          done
           python3 scripts/smartdish_qw_product_admission.py > product-admission-check/live-snapshot.json
+          python3 scripts/smartdish_qw_live_gate.py > product-admission-check/live-gate.json
         env:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v4

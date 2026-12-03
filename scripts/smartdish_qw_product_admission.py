@@ -2,7 +2,7 @@
 No motion, claim write, or publication authority; product owner owns admission.
 """
 import argparse,json,math,re
-from smartdish_qw_copilot_scope import REPO,BRANCH,PRODUCT_BRANCH,HEX,require
+from smartdish_qw_copilot_scope import REPO,BRANCH,PRODUCT_BRANCH,HEX,require,goal_first_frozen,HANDOFF_HOLD
 from smartdish_qw_terminal import HASH,canonical,sha
 from smartdish_qw_ci_collect import decode,read_api
 from smartdish_qw_copilot_reconcile import PLAN,remote_bytes
@@ -15,12 +15,19 @@ TASK="P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED"
 def evaluate(plan,product,raw_receipt,product_pin,controller_pin,*,active_ci):
     require(all(type(x) is str and HEX.fullmatch(x) for x in (product_pin,controller_pin)),"PIN")
     require(plan["repository"]==REPO and plan["branch"]==BRANCH and plan["activation"] is False,"PLAN")
-    h=plan["product_b1_handoff"];n=product["next"];p=product["qw_to_return_payload_physics"]
+    n=product["next"];p=product["qw_to_return_payload_physics"]
     r=p["p3"]["route_runtime_release"];joined=r["joined_arms"]
     require(product["owner_acceptance"]=="HOLD" and product["goal_pass"] is False and
             p["product_acceptance"] is False and p["goal_rtf"]==.8 and
             set(p["frozen"])=={"ECM_SHUTDOWN_EXTENSION","640X480","RETAIN_ALL_SENSORS","SAFETY_CONTRACT"} and
             product["motion_authorization"]=="DELEGATED_DEV_OFF_ONLY_FINAL_OWNER_HOLD","PRODUCT_POLICY")
+    if goal_first_frozen(plan,product):
+        require(type(active_ci) is int and active_ci>=0,"CI_COUNT")
+        return dict(status=HANDOFF_HOLD,repo=REPO,product_sha=product_pin,controller_sha=controller_pin,
+                    runtime_sha=r["source_sha"],reviewer_sha=r["reviewer_source_sha"],joined_count=len(joined),
+                    next_status=n["status"],active_ci=active_ci,ai_calls=0,dispatch_authorized=False,
+                    motion_authorized=False,product_acceptance=False)
+    h=plan["product_b1_handoff"]
     require(r["scope"]=="WSL2_GUI_AI_OFF_SIMULATION_DIAGNOSTIC_ONLY" and r["policy"]=="P3_ROUTE_ADMISSION_V2"
             and r["source_sha"]==h["runtime_sha"] and r["reviewer_source_sha"]==h["runtime_sha"]
             and r["ci"]["source_sha"]==h["runtime_sha"] and r["ci"]["conclusion"]=="success"
@@ -72,7 +79,7 @@ def evaluate(plan,product,raw_receipt,product_pin,controller_pin,*,active_ci):
 def inspect(get=read_api):
     a=head(get);p=decode(get("git/ref/heads/"+PRODUCT_BRANCH))["object"]["sha"]
     plan=decode(remote_bytes(PLAN,a,get));product=decode(remote_bytes(PRODUCT_PLAN,p,get))
-    raw=remote_bytes(plan["product_b1_handoff"]["receipt_path"],p,get)
+    raw=b"" if goal_first_frozen(plan,product) else remote_bytes(plan["product_b1_handoff"]["receipt_path"],p,get)
     from urllib.parse import urlencode
     active=0
     for status in ("queued","in_progress","requested","waiting","pending"):

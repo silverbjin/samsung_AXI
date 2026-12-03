@@ -30,3 +30,9 @@ class LiveGate(unittest.TestCase):
     def test_wrong_repo(self):
         self.plan["repository"]="other/repo"
         with self.assertRaisesRegex(ValueError,"INACTIVE_ONLY"):self.evaluate()
+
+    def test_goal_first_freeze_even_with_policy(self):
+        self.product["next"]["status"]="HOLD_P3_FORMAL_BAAB_GOAL_FOCUSED_HANDOFF"
+        self.product["next"]["claim"]=None;self.policy.update(activation=True,approved_contracts=[{}])
+        r=self.evaluate();self.assertEqual(r["status"],HANDOFF_HOLD)
+        self.assertFalse(r["dispatch_authorized"]);self.assertFalse(r["publication_authorized"])

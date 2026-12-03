@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U04",
-    "status": "READY_GOAL_FIRST_STALE_REQUEST_GUARD"
+    "status": "READY_GOAL_FIRST_GUARD_TARGETED_NATIVE_REGRESSION"
   },
   "units": [
     {
@@ -240,7 +240,7 @@
         "U02",
         "U03"
       ],
-      "status": "GOAL_FIRST_HANDOFF_FROZEN_LIVE_DISPATCH_UNPROVEN",
+      "status": "GOAL_FIRST_STALE_REQUEST_GUARD_NATIVE_PENDING",
       "evidence": [
         "WSL2 isolated mailbox/receipt/transport scope 11/11 PASS; compile PASS",
         "GET new workflow registration 404, no POST; existing relay workflow id439064943 active; reused local_ack route; 11/11 regression PASS",
@@ -330,9 +330,10 @@
           "actual_ai_repair_count": 0,
           "sentinelx_job": "script_job_4f53e3251eaa41b58430fcf608368f18",
           "product_acceptance": false
-        }
+        },
+        "Product cohort freeze guard source; historical admission tests use retired cohort, latest and stale requests denied; no motion/claim authority."
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_PRODUCT_ADMISSION_NATIVE_JOIN_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_U06_GOAL_FIRST_GUARD_EDU_KO.md",
       "limitations": [
         "Product batch is 5 actual chat-tool dispatches, 3 strict joins and 2 closed failures; no autonomous successor. Owner freeze prevents new A1/B2/P4/P5 request."
       ]
@@ -583,7 +584,8 @@
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U06_FRESH_RESTART_RECOVERY_JOIN_EDU_KO.md",
       "limitations": [
         "Actual new transport producer exit then separate recovery process discovers ACK and seals; no product motion/raw QA or AI repair",
-        "Not a forced process crash; persistent dispatcher not installed; U07/U08 actual product cycles not credited"
+        "Not a forced process crash; persistent dispatcher not installed; U07/U08 actual product cycles not credited",
+        "Late ACK preserves verified goal-first freeze instead of obsolete B1 billing/claim HOLD; targeted Native regression pending."
       ]
     },
     {

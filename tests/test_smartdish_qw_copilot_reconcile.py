@@ -74,3 +74,9 @@ class ReconcileTests(unittest.TestCase):
     def test_stale_regular(self):
         self.regular("PASS","CI");self.parent="f"*40
         self.assertEqual(self.decide()["route"],"HOLD_STALE_HEAD")
+
+    def test_late_ack_preserves_goal_first_hold(self):
+        self.plan["product_batch_handoff"]=dict(additional_retry="FROZEN_GOAL_FIRST")
+        p,_,body=prepare_report(self.plan,self.e,self.p,self.parent)
+        self.assertEqual(p["next"],dict(unit="U04",status=HANDOFF_HOLD))
+        self.assertIn(HANDOFF_HOLD,body);self.assertFalse(p["activation"])

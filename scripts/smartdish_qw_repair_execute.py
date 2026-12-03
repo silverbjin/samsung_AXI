@@ -5,7 +5,7 @@ Current empty policy is HOLD. No product writes, arbitrary commands, or fallback
 """
 import io,json,os,re,subprocess,zipfile
 from pathlib import Path
-from smartdish_qw_copilot_scope import REPO,BRANCH,PRODUCT_BRANCH,PATH,TEST,HEX,SCOPE,STAGE,require
+from smartdish_qw_copilot_scope import REPO,BRANCH,PRODUCT_BRANCH,PATH,TEST,HEX,SCOPE,STAGE,require,goal_first_frozen,HANDOFF_HOLD
 from smartdish_qw_terminal import HASH,canonical,sha,validate,event_id
 from smartdish_qw_ci_collect import collect,decode,read_api
 from smartdish_qw_copilot_publish import validate_contract,strict_qw_patch,candidate_semantics,schema_read
@@ -74,9 +74,12 @@ def prepare(eid,controller,get=read_api):
     require(head(get)==controller,"CONTROLLER_HEAD")
     product=decode(get("git/ref/heads/"+PRODUCT_BRANCH))["object"]["sha"]
     p=decode(remote_bytes(PLAN,controller,get));policy=decode(remote_bytes(POLICY,controller,get))
+    ledger=decode(remote_bytes(PRODUCT_PLAN,product,get))
+    if goal_first_frozen(p,ledger):
+        require(head(get)==controller and decode(get("git/ref/heads/"+PRODUCT_BRANCH))["object"]["sha"]==product,"HEAD_DRIFT")
+        return dict(status=HANDOFF_HOLD,ai_calls=0,product_acceptance=False)
     a=approval(p,policy,eid,controller,product)
     if a is None:return dict(status="HOLD_NO_APPROVED_REPAIR_CONTRACT",ai_calls=0,product_acceptance=False)
-    ledger=decode(remote_bytes(PRODUCT_PLAN,product,get))
     require(ledger["owner_acceptance"]=="HOLD" and ledger["goal_pass"] is False
             and ledger["next"].get("claim") is None and ledger["next"].get("job") is None,"PRODUCT_CLAIM")
     e=a["event"];source=e["source_sha"];run=int(e["run_id"])
@@ -209,6 +212,8 @@ def dispatch_approved(controller,get=api,prepare_context=prepare):
     require(len(policy["approved_contracts"])==1,"SINGLE_APPROVAL")
     eid=event_id(policy["approved_contracts"][0]["event"])
     ctx=prepare_context(eid,controller,get)
+    if ctx["status"]==HANDOFF_HOLD:
+        return dict(status=HANDOFF_HOLD,dispatch=False,ai_calls=0,product_acceptance=False)
     require(ctx["status"]=="READY_APPROVED_CI_REPAIR" and ctx["event_id"]==eid
             and ctx["controller_sha"]==controller,"INDEPENDENT_READY")
     ref="refs/heads/ci/qw-copilot-dispatch-"+eid+"-1"

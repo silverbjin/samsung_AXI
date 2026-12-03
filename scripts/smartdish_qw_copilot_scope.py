@@ -60,3 +60,20 @@ def admit(registry, event, trusted_claim, current_head, paths):
             "publication_authorized": False, "product_acceptance": False,
             "source_sha": event["source_sha"], "claim_id": event["claim_id"],
             "paths": [PATH], "trusted_tests": [TEST]}
+
+# The owner-approved goal-first stop is not a repairable failure or a new claim.
+GOAL_FIRST_HOLD = "HOLD_P3_FORMAL_BAAB_GOAL_FOCUSED_HANDOFF"
+HANDOFF_HOLD = "HOLD_GOAL_FIRST_PRODUCT_AUTHORIZATION_REQUIRED"
+
+def goal_first_frozen(plan, product=None):
+    """Keep a verified batch freeze sticky until an independently approved handoff.
+    Latest product HOLD also blocks an older controller that has not imported it.
+    No authority is inferred from a missing claim or a changed HEAD.
+    """
+    if plan.get("product_batch_handoff", {}).get("additional_retry") == "FROZEN_GOAL_FIRST":
+        return True
+    if product is None:
+        return False
+    return (product.get("next", {}).get("status") == GOAL_FIRST_HOLD or
+            product.get("qw_to_return_payload_physics", {}).get("p3", {}).get(
+                "final_diagnostic", {}).get("additional_retry") == "FROZEN_GOAL_FIRST")

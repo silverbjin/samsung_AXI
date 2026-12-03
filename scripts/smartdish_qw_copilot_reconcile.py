@@ -3,7 +3,7 @@ No AI, motion, product ledger update, merge, or live successor dispatch.
 """
 import argparse,base64,copy,json,os,subprocess
 from pathlib import Path
-from smartdish_qw_copilot_scope import REPO,BRANCH,HEX,require
+from smartdish_qw_copilot_scope import REPO,BRANCH,HEX,require,goal_first_frozen,HANDOFF_HOLD
 from smartdish_qw_terminal import canonical,sha,HASH,validate,event_id,TRANSPORT_SCOPE
 from smartdish_qw_ci_collect import decode
 from smartdish_qw_local_spool import Spool,file_sha
@@ -81,14 +81,17 @@ def prepare_report(plan,event,proof,current_head):
     p["units"][6]["report"]=report
     p["units"][6]["evidence"].append(dict(event_id=eid,digest=digest,route=route,
         ack_artifact_sha256=proof.get("ack_artifact_sha256"),product_acceptance=False))
-    p["next"]={"unit":"U05","status":"HOLD_LIVE_REPAIR_SCOPE_BILLING_AND_PRODUCT_CLAIM"}
+    if goal_first_frozen(p):
+        p["next"]={"unit":"U04","status":HANDOFF_HOLD}
+    else:
+        p["next"]={"unit":"U05","status":"HOLD_LIVE_REPAIR_SCOPE_BILLING_AND_PRODUCT_CLAIM"}
     body=("# U06 — deterministic inactive reconciliation\n"
           "- WHY: independent event → deterministic route → report + PLAN atomic seal.\n"
           "- Parent HEAD: "+current_head+"\n"
           "- Decision: "+route+"; event "+eid+"; digest "+digest+"\n"
           "- Independent proof: "+canonical(proof).decode()+"\n"
           "- Scope: no product acceptance, AI call, live motion, or successor dispatch.\n"
-          "- NEXT: hold actual repair until verified registered fault, cost and product claim.\n")
+          "- NEXT: "+p["next"]["status"]+"; no successor dispatch.\n")
     return p,report,body
 
 def remote_bytes(path,ref,get=post_api):

@@ -154,3 +154,20 @@ class RepairExecution(unittest.TestCase):
         second=dispatch_approved(self.controller,get,prepare_fixture)
         self.assertTrue(first["dispatch"]);self.assertFalse(second["dispatch"])
         self.assertEqual(posts,[dict(ref=BRANCH,inputs=dict(producer_kind="repair_run",repair_event_id=self.eid))])
+
+    def test_frozen_product_blocks_approved_repair_before_ci_read(self):
+        import base64
+        calls=[]
+        ledger=dict(next=dict(status="HOLD_P3_FORMAL_BAAB_GOAL_FOCUSED_HANDOFF"))
+        def get(path,body=None):
+            self.assertIsNone(body);calls.append(path)
+            if path=="git/ref/heads/"+BRANCH:return canonical(dict(object=dict(sha=self.controller)))
+            if path=="git/ref/heads/"+PRODUCT_BRANCH:return canonical(dict(object=dict(sha=self.product)))
+            if path.startswith("contents/"):
+                name=path[len("contents/"):].split("?ref=")[0]
+                raw=canonical({PLAN:self.plan,POLICY:self.policy,PRODUCT_PLAN:ledger}[name])
+                return canonical(dict(encoding="base64",size=len(raw),content=base64.b64encode(raw).decode()))
+            raise AssertionError(path)
+        r=prepare(self.eid,self.controller,get)
+        self.assertEqual(r["status"],HANDOFF_HOLD);self.assertEqual(r["ai_calls"],0)
+        self.assertTrue(all(not x.startswith("actions/") for x in calls))

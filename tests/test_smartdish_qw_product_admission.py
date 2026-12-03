@@ -8,7 +8,14 @@ class ProductAdmission(unittest.TestCase):
         self.plan=json.loads((root/PLAN).read_text())
         self.product=json.loads((root/PRODUCT_PLAN).read_text())
         self.raw=(root/self.plan["product_b1_handoff"]["receipt_path"]).read_bytes()
-        self.r=self.product["qw_to_return_payload_physics"]["p3"]["route_runtime_release"]
+        self.latest=copy.deepcopy(self.product);self.latest_plan=copy.deepcopy(self.plan)
+        # Historical admission regression uses the immutable retired cohort, not the current ledger.
+        self.plan.pop("product_batch_handoff",None)
+        p3=self.product["qw_to_return_payload_physics"]["p3"]
+        self.r=copy.deepcopy(p3["previous_route_runtime_releases"][0]);p3["route_runtime_release"]=self.r
+        p3.pop("final_diagnostic",None)
+        self.product["next"]=dict(task=TASK,status="READY_P3_A1_EMPTY_ADMISSION",arm="A1_EMPTY",
+            source_sha=self.plan["product_b1_handoff"]["runtime_sha"],claim=None,job=None)
     def go(self,busy=0):return evaluate(self.plan,self.product,self.raw,"a"*40,"b"*40,active_ci=busy)
     def test_actual_pinned_b1_fixture(self):
         j=self.go();self.assertEqual(j["status"],"READY_PRODUCT_OWNER_ADMISSION_REQUEST")
@@ -42,3 +49,14 @@ class ProductAdmission(unittest.TestCase):
     def test_receipt_route_conflict(self):
         self.r["joined_arms"][0]["route"]["length_m"]=1
         with self.assertRaisesRegex(ValueError,"B1_JOIN"):self.go()
+
+    def test_actual_latest_frozen_handoff(self):
+        j=evaluate(self.latest_plan,self.latest,b"","a"*40,"b"*40,active_ci=0)
+        self.assertEqual(j["status"],HANDOFF_HOLD);self.assertEqual(j["joined_count"],3)
+        self.assertNotIn("request",j);self.assertFalse(j["dispatch_authorized"])
+    def test_old_plan_cannot_launch_current_frozen_product(self):
+        j=evaluate(self.plan,self.latest,b"","a"*40,"b"*40,active_ci=0)
+        self.assertEqual(j["status"],HANDOFF_HOLD);self.assertNotIn("request",j)
+    def test_sticky_freeze_prevents_stale_a1_request(self):
+        j=evaluate(self.latest_plan,self.product,b"","a"*40,"b"*40,active_ci=0)
+        self.assertEqual(j["status"],HANDOFF_HOLD);self.assertNotIn("request",j)
