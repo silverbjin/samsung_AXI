@@ -80,7 +80,7 @@ class SafetyInputState:
             or not vector(v,3) or not vector(w,3) or not vector(p,3) or not vector(q,4) or sum(x*x for x in q)<=0):
             self.fault("ARCH_ODOM_INVALID");return
         self.observe("odom",stamp(m.header.stamp),at,dict(linear=v,angular=w,position=p,orientation=q))
-    def _contact_source(self,topic,source):
+    def on_contact(self,m,topic,source,at):
         self.contact_counts[topic]+=1
         if topic not in self._contact_sources:
             self._contact_sources[topic]=deepcopy(source)
@@ -88,25 +88,16 @@ class SafetyInputState:
             self._category.cache_clear()
             self._contact_sources[topic]=deepcopy(source)
             self.contact_fault=self.contact_fault or "ARCH_CONTACT_SOURCE_DRIFT"
-    def _contact_fields(self,s,pairs,topic,at):
+        s=stamp(m.header.stamp)
         if self.active and s<=0:
             self.contact_fault=self.contact_fault or "ARCH_CONTACT_HEADER_INVALID"
         if s>0:
             self.contact_seen=True;self.contact_at=at
-        for a,b in pairs:
-            cat=self._category(topic,a,b)
+        for hit in m.contacts:
+            cat=self._category(topic,str(hit.collision1.name),str(hit.collision2.name))
             self.contact_categories[cat]+=1
             if self.active and cat in ("UNEXPECTED","UNIDENTIFIED"):
                 self.contact_fault=self.contact_fault or "CONTACT_"+cat
-    def on_contact(self,m,topic,source,at):
-        self._contact_source(topic,source)
-        self._contact_fields(stamp(m.header.stamp),
-            ((str(h.collision1.name),str(h.collision2.name)) for h in m.contacts),topic,at)
-    def on_projected_contact(self,fields,topic,source,at):
-        # Native decoder returns int stamp fields and exact decoded UTF-8 names.
-        sec,ns,pairs=fields
-        self._contact_source(topic,source)
-        self._contact_fields(sec*1_000_000_000+ns,pairs,topic,at)
     def snapshot(self):
         s,o,c=(self.values.get(n) for n in ("scan","odom","clock"))
         return dict(scan_at=s["at"] if s else None,odom_at=o["at"] if o else None,
@@ -152,12 +143,12 @@ class LiveSafetyInputs:
             else:
                 def projected(raw,t=topic,s=source):
                     at=time.monotonic()
-                    try:m=contact_projection.decode_fields(raw)
+                    try:m=contact_projection.decode(raw)
                     except Exception:
                         self.state.fault("ARCH_CONTACT_PROJECTION_DECODE")
                         self.state.contact_fault=self.state.contact_fault or "ARCH_CONTACT_PROJECTION_DECODE"
                         raise
-                    self.state.on_projected_contact(m,t,s,at)
+                    self.state.on_contact(m,t,s,at)
                 self.subs.append(node.create_subscription(Contacts,topic,projected,qos_profile_sensor_data,raw=True))
         self.timer=node.create_timer(.4,self.poll_cm,clock=Clock(clock_type=ClockType.STEADY_TIME))
     def poll_cm(self):

@@ -24,6 +24,8 @@ def need(ok, code):
         raise RuntimeError("P3_RUNTIME_" + code)
 
 def requested(env):
+    from smartdish_qw_p4_mppi import requested as p4_requested
+    p4_requested(env)
     value = env.get("SMARTDISH_QW_P3_PHASE")
     if value is None:
         return None
@@ -74,14 +76,26 @@ def verify_route_release(env, owner, *, root=None):
     need(git("rev-parse","HEAD").decode().strip()==owner["pin"],"ROUTE_PIN")
     need(subprocess.run(["git","-C",str(root),"merge-base","--is-ancestor",owner["pin"],join],check=False).returncode==0,"ROUTE_RELEASE_ANCESTRY")
     raw=git("show",join+":docs/reports/smartdish/e/performance/QW_STAGE_STATE.json")
-    ledger=json.loads(raw);c=release_claim(ledger,owner,arm)
+    ledger=json.loads(raw)
+    from smartdish_qw_p4_mppi import requested as p4_requested, release_claim as p4_claim, FROZEN_HEAD, verify_diff
+    factor=p4_requested(env)
+    if factor:
+        original=json.loads(git("show",FROZEN_HEAD+":docs/reports/smartdish/e/performance/QW_STAGE_STATE.json"))
+        c=p4_claim(ledger,original,owner,arm)
+        verify_diff(git("diff","--name-only",c["baseline_sha"],owner["pin"]).decode().splitlines())
+        admission_ledger=original
+    else:
+        c=release_claim(ledger,owner,arm)
+        admission_ledger=ledger
     state=Path.home()/".local/state/smartdish-rtf-stage-evidence"
     archive=Path.home()/".local/state/smartdish-e-product"/NO_GOAL_PIN/"runs"/NO_GOAL_RUN/"a04-live.tar.gz"
     ref=read_json(state/"qw-to-return-p3-reference-4a4f852ca6e8c90be14833146f63738204e5a190.json",REF_DIGEST)
     p2=read_json(state/("qw-to-return-p2-"+P2_PIN)/"state.json",P2_DIGEST)
-    v=route_entry_policy(ledger,ref,p2,ledger_head=join,archive_path=archive)
+    v=route_entry_policy(admission_ledger,ref,p2,ledger_head=FROZEN_HEAD if factor else join,archive_path=archive)
     need(v["verdict"]=="DIAGNOSTIC_ROUTE_ENTRY_ELIGIBLE","ROUTE_ADMISSION")
-    return dict(release_join=join,arm=arm,claim=c,policy=v,source_sha=owner["pin"],run_id=owner["run_id"])
+    result=dict(release_join=join,arm=arm,claim=c,policy=v,source_sha=owner["pin"],run_id=owner["run_id"])
+    if factor:result.update(stage="P4",factor=factor)
+    return result
 
 def verify_observer_release(config, env, observation, *, owner, nominal, preaccept):
     """Recheck the committed route admission in the read-only child.

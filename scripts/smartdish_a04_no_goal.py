@@ -242,6 +242,12 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                 evidence["nav_recovery_policy"]=prepare_recovery(config,static)
                 from smartdish_e_product_localization import tune_sensor_model
                 evidence["amcl_sensor_policy"]=tune_sensor_model(config)
+                from smartdish_qw_p4_mppi import requested as p4_requested, apply_profile
+                if p4_requested(os.environ):
+                    require(p3_route and owner is not None,"P4_ROUTE_SCOPE")
+                    from smartdish_qw_to_return_p3_runtime import verify_route_release
+                    release=verify_route_release(os.environ,owner)
+                    config,evidence["p4_profile"]=apply_profile(config,evidence["nav_recovery_policy"],release)
             params.write_text(yaml.safe_dump(config,sort_keys=False))
         map_path=a.map.resolve() if a.mode=="original" else static/"candidate.yaml"
         cfg,grid=read_map(map_path)
@@ -561,6 +567,11 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                 values=future(controller.get_parameters(keys),8,"LIVE_E_CONTROLLER_PARAMS").values
                 live={k:v.double_value for k,v in zip(keys,values)}
                 require(live==expected_recovery["expected_controller_params"],"E_CONTROLLER_PARAM_DRIFT")
+                if "p4_profile" in evidence:
+                    from smartdish_qw_p4_mppi import live_batch_receipt
+                    values=future(controller.get_parameters(["FollowPath.batch_size"]),8,"P4_LIVE_MPPI_BATCH").values
+                    require(len(values)==1 and values[0].type==2,"P4_LIVE_MPPI_TYPE")
+                    evidence["p4_live_batch"]=live_batch_receipt(evidence["p4_profile"],values[0].integer_value)
                 bt=AsyncParameterClient(node,"/bt_navigator")
                 wait(bt.services_are_ready,10,"LIVE_E_BT_PARAM")
                 path=future(bt.get_parameters(["default_nav_to_pose_bt_xml"]),8,"LIVE_E_BT_PARAM").values[0].string_value
