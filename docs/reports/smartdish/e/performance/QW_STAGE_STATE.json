@@ -80,13 +80,24 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "READY_P3_B1_LOADED_ADMISSION_NEW_COHORT",
-    "arm": "B1_LOADED",
+    "status": "P3_ROUTE_ARM_CLAIMED",
     "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-    "claim": null,
+    "run_id": "20261203T065106Z-300006",
+    "arm": "B1_LOADED",
+    "claim": {
+      "id": "P3_B1_7ad6a887_300006",
+      "parent_head": "9ac6c0316e6952ef9797297964edc7841a4ea2c4",
+      "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+      "run_id": "20261203T065106Z-300006",
+      "arm": "B1_LOADED",
+      "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
+      "created_at": "2026-12-03T06:51:06.110Z",
+      "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+      "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887"
+    },
     "job": null,
     "product_acceptance": false,
-    "next_action": "New same-pin cohort B1→A1→A2→B2. Exact approved launcher and exclusive lock; all 9 identity events ACK and independent raw review required; no mixing historical B1. Current CI and Local component gates passed; verify live admission before each arm."
+    "next_action": "Single fixed PIN new cohort B1 launch; verify live observer ACK and full independent receipt before A1."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1505,7 +1516,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_OBSERVER_REPAIR_NEW_COHORT_READY",
+    "status": "P3_REPAIR_COHORT_B1_CLAIMED",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1677,7 +1688,7 @@
       }
     },
     "p3": {
-      "status": "P3_OBSERVER_REPAIR_NEW_COHORT_READY",
+      "status": "P3_REPAIR_COHORT_B1_CLAIMED",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -2098,7 +2109,24 @@
         ],
         "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887",
         "joined_arms": [],
-        "active_arm": null,
+        "active_arm": {
+          "arm": "B1_LOADED",
+          "run_id": "20261203T065106Z-300006",
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "status": "CLAIMED_NOT_DISPATCHED",
+          "claim": {
+            "id": "P3_B1_7ad6a887_300006",
+            "parent_head": "9ac6c0316e6952ef9797297964edc7841a4ea2c4",
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run_id": "20261203T065106Z-300006",
+            "arm": "B1_LOADED",
+            "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
+            "created_at": "2026-12-03T06:51:06.110Z",
+            "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+            "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887"
+          },
+          "product_acceptance": false
+        },
         "completed_arms": []
       },
       "failed_route_attempts": [
