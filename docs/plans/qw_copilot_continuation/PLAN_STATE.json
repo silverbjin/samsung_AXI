@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U04",
-    "status": "READY_P4_NEXT_FACTOR_SELECTION_DIRECT_JOIN_AUTOMATION_LIVE_HOLD"
+    "status": "READY_P4_OWNER_GUARD_COST_CONTRACT_LIVE_RELAY_HOLD"
   },
   "units": [
     {
@@ -451,6 +451,20 @@
           "terminal_envelope": "HOLD_SCOPE_AND_PREISSUED_IDENTITY_MISSING",
           "report": "docs/reports/smartdish/e/automation/QW_PA02_DIRECT_DIAGNOSTIC_RAW_JOIN_EDU_KO.md",
           "join_receipt_sha256": "c5084764574f45b6d9979f53ff80226c1cb21490c71bfcb494cbf0c630596c59"
+        },
+        {
+          "scope": "READONLY_ACTUAL_PRODUCT_RESULT_JOIN_DIRECT_NOT_EVENT_DRIVEN",
+          "product_pin": "2f6f09354f626cd7e2d2b58772b4b99f217ab2e2",
+          "result_sha256": "76b475e56e2e6a5b245dac7d4e397d20036b20cf1c0eb26dd3656ff9f4f30bbd",
+          "decision": "PARK_WRITER_ONLY_SUBTHRESHOLD",
+          "next_product": "READY_P4_OWNER_GUARD_FUNCTION_COST_SCREEN",
+          "actual_event_driven_cycles": 0,
+          "actual_ai_repair_count": 0,
+          "actual_product_local_qa": 0,
+          "ack": false,
+          "dispatch_authorized": false,
+          "product_acceptance": false,
+          "report": "docs/reports/smartdish/e/automation/QW_PA05_GUARD_WRITER_DIRECT_HANDOFF_EDU_KO.md"
         }
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_P4_READONLY_CLAIM_NATIVE_JOIN_EDU_KO.md",
@@ -807,6 +821,20 @@
           "terminal_envelope": "HOLD_SCOPE_AND_PREISSUED_IDENTITY_MISSING",
           "report": "docs/reports/smartdish/e/automation/QW_PA02_DIRECT_DIAGNOSTIC_RAW_JOIN_EDU_KO.md",
           "join_receipt_sha256": "c5084764574f45b6d9979f53ff80226c1cb21490c71bfcb494cbf0c630596c59"
+        },
+        {
+          "scope": "READONLY_ACTUAL_PRODUCT_RESULT_JOIN_DIRECT_NOT_EVENT_DRIVEN",
+          "product_pin": "2f6f09354f626cd7e2d2b58772b4b99f217ab2e2",
+          "result_sha256": "76b475e56e2e6a5b245dac7d4e397d20036b20cf1c0eb26dd3656ff9f4f30bbd",
+          "decision": "PARK_WRITER_ONLY_SUBTHRESHOLD",
+          "next_product": "READY_P4_OWNER_GUARD_FUNCTION_COST_SCREEN",
+          "actual_event_driven_cycles": 0,
+          "actual_ai_repair_count": 0,
+          "actual_product_local_qa": 0,
+          "ack": false,
+          "dispatch_authorized": false,
+          "product_acceptance": false,
+          "report": "docs/reports/smartdish/e/automation/QW_PA05_GUARD_WRITER_DIRECT_HANDOFF_EDU_KO.md"
         }
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_U06_GOAL_FIRST_GUARD_NATIVE_JOIN_EDU_KO.md",
@@ -1139,5 +1167,19 @@
     "terminal_envelope": "HOLD_SCOPE_AND_PREISSUED_IDENTITY_MISSING",
     "report": "docs/reports/smartdish/e/automation/QW_PA02_DIRECT_DIAGNOSTIC_RAW_JOIN_EDU_KO.md",
     "join_receipt_sha256": "c5084764574f45b6d9979f53ff80226c1cb21490c71bfcb494cbf0c630596c59"
+  },
+  "pa05_guard_writer_handoff": {
+    "scope": "READONLY_ACTUAL_PRODUCT_RESULT_JOIN_DIRECT_NOT_EVENT_DRIVEN",
+    "product_pin": "2f6f09354f626cd7e2d2b58772b4b99f217ab2e2",
+    "result_sha256": "76b475e56e2e6a5b245dac7d4e397d20036b20cf1c0eb26dd3656ff9f4f30bbd",
+    "decision": "PARK_WRITER_ONLY_SUBTHRESHOLD",
+    "next_product": "READY_P4_OWNER_GUARD_FUNCTION_COST_SCREEN",
+    "actual_event_driven_cycles": 0,
+    "actual_ai_repair_count": 0,
+    "actual_product_local_qa": 0,
+    "ack": false,
+    "dispatch_authorized": false,
+    "product_acceptance": false,
+    "report": "docs/reports/smartdish/e/automation/QW_PA05_GUARD_WRITER_DIRECT_HANDOFF_EDU_KO.md"
   }
 }
