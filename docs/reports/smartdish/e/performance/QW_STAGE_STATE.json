@@ -80,24 +80,32 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "READY_P3_B1_REVIEWER_SCHEMA_FIX_CI_JOIN",
+    "status": "READY_P3_A1_EMPTY_ADMISSION",
+    "arm": "A1_EMPTY",
     "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
-    "run_id": "20261203T011500Z-300004",
-    "arm": "B1_LOADED",
-    "claim": {
-      "id": "P3_B1_52f751b_300004",
-      "parent_head": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
-      "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+    "claim": null,
+    "job": null,
+    "prior_terminal_join": {
+      "status": "TERMINAL_JOINED_DIAGNOSTIC_SHUTDOWN_RED",
+      "claim_id": "P3_B1_52f751b_300004",
+      "claim_status": "CLOSED_FULL_RAW_JOIN",
+      "job": "job_51d5d77a79a1",
       "run_id": "20261203T011500Z-300004",
-      "arm": "B1_LOADED",
-      "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
-      "reviewer_fix_parent": "24b0736fb80803bd65d9c09a4eea8275f794230a"
+      "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+      "reviewer_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+      "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+      "full_review_receipt_path": "docs/reports/smartdish/e/performance/evidence/p3_b1_20261203T011500Z-300004/full_review.json",
+      "full_review_receipt_sha256": "104024f8b1f1a09bfa24f1ddcae4584b86b074f017236633caeaf18aa9c5101f",
+      "manifest_sha256": "efeb6278236933ad57c7a81a597b045861cb4be14d24fe58e38880bbd9ab5ba8",
+      "local_receipt_path": "~/.local/state/smartdish-e-product/52f751b10a0435e3540c2b63858a1cda2cc7f68c/runs/20261203T011500Z-300004/p3-b1-full-review-0a0687e26811aac5f2ba9d8b8961776f66c14beb/full_review.json",
+      "goal_uuid": "8297bb905c6140abba66b20293375803",
+      "ci_run_id": 47011034000,
+      "ci_artifact_join": "PASS_3_OF_3",
+      "owner_acceptance": "HOLD",
+      "product_acceptance": false
     },
     "product_acceptance": false,
-    "next_action": "Owner executes committed fixed-pin read-only capture script; existing B1 run root is approved read-only SentinelX path. Verify resulting full_review.json, capture_manifest.json and SHA256SUMS against CI+prior raw summary; atomic J05/J06 only after full valid receipt. No B1 rerun or A1 claim.",
-    "job": "job_51d5d77a79a1",
-    "release_join": "15bb253786ceb1e25fda19012769a84669e1a612",
-    "evidence_status": "RAW_REPLAY_PASS_CI_ARTIFACTS_JOINED_FULL_COMPARISON_RECEIPT_HOLD"
+    "next_action": "B1 closed; no active claim/job. Coordinate with PR95 automation owner before any new Local claim. Reuse exact runtime PIN and independent reviewer PIN; validate latest release, host/lock and same fingerprint. A1 then A2 then B2; no B1 rerun. BAAB comparison pending. No motion authorized by this state."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1516,7 +1524,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_B1_RAW_REPLAY_PASS_FULL_RECEIPT_HOLD",
+    "status": "P3_B1_FULL_RAW_JOINED_A1_ADMISSION_READY",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1688,7 +1696,7 @@
       }
     },
     "p3": {
-      "status": "P3_B1_RAW_REPLAY_PASS_FULL_RECEIPT_HOLD",
+      "status": "P3_B1_FULL_RAW_JOINED_A1_ADMISSION_READY",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -2102,217 +2110,1010 @@
           "A2_EMPTY",
           "B2_LOADED"
         ],
-        "joined_arms": [],
-        "active_arm": {
-          "arm": "B1_LOADED",
-          "run_id": "20261203T011500Z-300004",
-          "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
-          "status": "TERMINAL_ROUTE_COMPLETED_RAW_REPLAY_PASS_FULL_RECEIPT_HOLD",
-          "product_acceptance": false,
-          "job": "job_51d5d77a79a1",
-          "release_join": "15bb253786ceb1e25fda19012769a84669e1a612",
-          "archive": "~/.local/state/smartdish-e-product/52f751b10a0435e3540c2b63858a1cda2cc7f68c/runs/20261203T011500Z-300004/a04-live.tar.gz",
-          "terminal_receipt": "~/.local/state/smartdish-rtf-stage-evidence/qw07-native-20261203T011500Z-300004/terminal_receipt.json",
-          "terminal": {
-            "finished_at": "2026-12-03T01:19:22.615249Z",
-            "duration_s": 558.87,
-            "exit": 1,
-            "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
-            "localization_startup": "ACK_ONCE",
-            "localization_startup_elapsed_s": 0.32832969099399634,
-            "goals_succeeded": 3,
-            "transfer_acks": 2,
-            "route_complete": true,
-            "nav_quiescent": true,
-            "stop_dwell_s": [
-              1.31383678902057,
-              1.3259336600021925,
-              1.3324230629950762
-            ],
-            "load_elapsed_s": 13.861498037003912,
-            "unload_elapsed_s": 9.461537478986429,
-            "shutdown": "RED",
-            "remaining_processes": 0,
-            "reviewer_first_error": "KeyError: 'destination_id'",
-            "reviewer_join": "HOLD",
-            "product_acceptance": false
-          },
-          "independent_reviewer_evidence": {
-            "status": "RAW_REPLAY_PASS_CI_ARTIFACTS_JOINED_FULL_COMPARISON_RECEIPT_HOLD",
-            "source": "PR95_READ_ONLY_EVIDENCE",
-            "evidence_commit": "fd42d8308af06f9b79160eaa889fa4445a0cf63c",
-            "evidence_report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_B1_READ_ONLY_REPLAY_BILLING_EDU_KO.md",
-            "reviewer_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
-            "runtime_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+        "joined_arms": [
+          {
+            "scope": "P3_INDEPENDENT_ROUTE_DIAGNOSTIC",
+            "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
             "run_id": "20261203T011500Z-300004",
+            "arm": "B1_LOADED",
+            "mode": "LOADED",
             "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
-            "verified_blobs": 31,
-            "local_reviewer_tests_pass": 13,
-            "raw_replay_exit": 0,
-            "raw_replay_duration_s": 18.209,
-            "internal_files": 140,
-            "expanded_bytes": 903161386,
-            "raw_spool_bytes": 545800509,
-            "complete_ecm_rows": 219331,
-            "excluded_post_route_tail": {
-              "line": 219333,
-              "fields": 14,
-              "sim_ns": 219332000000,
-              "sha256": "a63ddc36d798d0fbdbd29af9f79c252f76d9896a83d7e74e5baa66cf458d46da"
+            "fingerprint": {
+              "host": "DESKTOP-EDHHFAG",
+              "renderer": "OpenGL renderer string: D3D12 (NVIDIA GeForce RTX 3060)",
+              "packages": "69c45f226249dfa3dc5d62560cb6f73a8d2e59cd068381e491b81026e341d427",
+              "robot": "15f443b1022361460d7238dd2aeca6a320c157f00175924e493a4c2dc75418d3",
+              "world": "074a29381cd769547f7015b19110c7cab48fe2384532642fcaad8e332573d10f",
+              "bridge": "f0641c7e00f6b5549db7003f582c9bbfb90435af1fb4a1c4fefee91d67e145da",
+              "params": "424a1e15861feb460e773884929cbe5c5cd0050748e283c74c4ed9e13227722b",
+              "map": "b73920d77e7e40577958b672dbf6a6fcc5e3bb1bcaeb4b018663bc5d101ef87a",
+              "localization": "67b40b1cbdb2eba004c8374676bb3f9cfb255d88b9be3809cd5c5f2cb8f7fc21",
+              "observer": "c78a698511d0c47a6531a62a786b0a5943a57af670d658aa214205a91c5b28dd",
+              "rviz_fps": 10,
+              "perf_profile": "ACCEPT",
+              "route_contract": "P3_ROUTE_ADMISSION_V2"
             },
-            "raw_ecm_sha256": "f4dcb7126493828a191332f92b5d1261dc88ae50d12ddc1bb0da5c0cdc6e4dad",
-            "derivative_ecm_sha256": "dce34c6111d0f2b6fb75af7987d5ced2c4c186e2cead52a178a0de13ac2a0dff",
-            "rtf": 0.3281040329398197,
-            "rtf_samples": 1964,
-            "route_length_m": 6.972466183280753,
+            "leg": "TO_RETURN",
+            "start_station": "T03",
+            "destination_id": "DISH_RETURN",
+            "goal_uuid": "8297bb905c6140abba66b20293375803",
+            "rtf": {
+              "native_rtf": 0.3281040329398197,
+              "steady_rtf": 0.3281036736427495,
+              "native_real_to_steady": 0.9999989049294306,
+              "sim_ns": 65464000000,
+              "real_ns": 199522082717,
+              "wall_ns": 199522301208,
+              "samples": 1964,
+              "start_ns": 163269662545797,
+              "end_ns": 163469261969075,
+              "covered_start_ns": 163269663023594,
+              "covered_end_ns": 163469185324802
+            },
+            "all_metrics": {
+              "TO_TABLE": {
+                "native_rtf": 0.5605824284006437,
+                "steady_rtf": 0.5605835245056663,
+                "native_real_to_steady": 1.0000019552967898,
+                "sim_ns": 43048000000,
+                "real_ns": 76791561453,
+                "wall_ns": 76791411303,
+                "samples": 761,
+                "start_ns": 163167210059070,
+                "end_ns": 163244088766634,
+                "covered_start_ns": 163167285638620,
+                "covered_end_ns": 163244077049923
+              },
+              "TO_RETURN": {
+                "native_rtf": 0.3281040329398197,
+                "steady_rtf": 0.3281036736427495,
+                "native_real_to_steady": 0.9999989049294306,
+                "sim_ns": 65464000000,
+                "real_ns": 199522082717,
+                "wall_ns": 199522301208,
+                "samples": 1964,
+                "start_ns": 163269662545797,
+                "end_ns": 163469261969075,
+                "covered_start_ns": 163269663023594,
+                "covered_end_ns": 163469185324802
+              },
+              "TO_HOME": {
+                "native_rtf": 0.5310883820520457,
+                "steady_rtf": 0.531089784951629,
+                "native_real_to_steady": 1.0000026415557763,
+                "sim_ns": 62042000000,
+                "real_ns": 116820480539,
+                "wall_ns": 116820171952,
+                "samples": 1156,
+                "start_ns": 163485874640929,
+                "end_ns": 163602853284439,
+                "covered_start_ns": 163485958249314,
+                "covered_end_ns": 163602778421266
+              },
+              "ALL_ACTIVE": {
+                "native_rtf": 0.4409395205478821,
+                "steady_rtf": 0.4409395692697222,
+                "native_real_to_steady": 1.0000001104955165,
+                "sim_ns": 192026000000,
+                "real_ns": 435492830766,
+                "wall_ns": 435492782646,
+                "samples": 4289,
+                "start_ns": 163167210059070,
+                "end_ns": 163602853284439,
+                "covered_start_ns": 163167285638620,
+                "covered_end_ns": 163602778421266
+              }
+            },
+            "route": {
+              "length_m": 6.972466183280753,
+              "start": [
+                2.665955702137666,
+                -1.8150396084183835
+              ],
+              "end": [
+                -3.7343665388285108,
+                -0.5914330295039216
+              ],
+              "resampled": [
+                [
+                  2.665955702137666,
+                  -1.8150396084183835
+                ],
+                [
+                  2.653295897186315,
+                  -1.7464917826352089
+                ],
+                [
+                  2.647286147282856,
+                  -1.677066361029834
+                ],
+                [
+                  2.6503880332679715,
+                  -1.6074693112022536
+                ],
+                [
+                  2.6649588870147696,
+                  -1.5394098832943293
+                ],
+                [
+                  2.699391073637621,
+                  -1.4795242674005011
+                ],
+                [
+                  2.6413509792082053,
+                  -1.5134274183051695
+                ],
+                [
+                  2.576376055728428,
+                  -1.5386108684721131
+                ],
+                [
+                  2.5091298336302295,
+                  -1.5569448211340857
+                ],
+                [
+                  2.440945424679285,
+                  -1.5714937274323204
+                ],
+                [
+                  2.37219646571131,
+                  -1.5830823822279987
+                ],
+                [
+                  2.302986885472106,
+                  -1.5914889425272918
+                ],
+                [
+                  2.23345467012017,
+                  -1.5965720204130334
+                ],
+                [
+                  2.163756405867714,
+                  -1.5981994749253774
+                ],
+                [
+                  2.0940604117550916,
+                  -1.5964281401141434
+                ],
+                [
+                  2.024508724842059,
+                  -1.5915953429612413
+                ],
+                [
+                  1.9552203254185716,
+                  -1.5838516157904317
+                ],
+                [
+                  1.8862830492682725,
+                  -1.573428027686905
+                ],
+                [
+                  1.8176876254431777,
+                  -1.5609387398549799
+                ],
+                [
+                  1.7492883186179327,
+                  -1.5474098425926863
+                ],
+                [
+                  1.6810304510020804,
+                  -1.533185283947807
+                ],
+                [
+                  1.612912633002834,
+                  -1.5183033666607098
+                ],
+                [
+                  1.5448612615487187,
+                  -1.5031199139483655
+                ],
+                [
+                  1.476871481383598,
+                  -1.487664426205046
+                ],
+                [
+                  1.409169232513105,
+                  -1.4709996064193933
+                ],
+                [
+                  1.3418511975386713,
+                  -1.4528431913263398
+                ],
+                [
+                  1.2748274116367626,
+                  -1.4336266096701844
+                ],
+                [
+                  1.208054327201492,
+                  -1.4135560586249958
+                ],
+                [
+                  1.1414515904017937,
+                  -1.392926092732357
+                ],
+                [
+                  1.0747546740426979,
+                  -1.372603912122071
+                ],
+                [
+                  1.0077939193068814,
+                  -1.3531711913101971
+                ],
+                [
+                  0.9403961073891773,
+                  -1.3353164331716845
+                ],
+                [
+                  0.8724351697824408,
+                  -1.3197568632451728
+                ],
+                [
+                  0.803776448960662,
+                  -1.3076688958615459
+                ],
+                [
+                  0.7345415254669212,
+                  -1.2994767554670223
+                ],
+                [
+                  0.6650418790909758,
+                  -1.2939109408163902
+                ],
+                [
+                  0.5954285633568225,
+                  -1.2899902971834776
+                ],
+                [
+                  0.5257606166118403,
+                  -1.28719346018054
+                ],
+                [
+                  0.4560615029628493,
+                  -1.2853218806155715
+                ],
+                [
+                  0.38634605306700404,
+                  -1.2842055781982433
+                ],
+                [
+                  0.3166235161800052,
+                  -1.2836789582910797
+                ],
+                [
+                  0.2468990582886289,
+                  -1.2835375168149092
+                ],
+                [
+                  0.17717453914378656,
+                  -1.2836651575658105
+                ],
+                [
+                  0.10745030010749511,
+                  -1.2839075766439842
+                ],
+                [
+                  0.037726104138849484,
+                  -1.2841622894321842
+                ],
+                [
+                  -0.031998253849447246,
+                  -1.2843672181331343
+                ],
+                [
+                  -0.10172277539400502,
+                  -1.2845052548706257
+                ],
+                [
+                  -0.17144739061500835,
+                  -1.2845850300806156
+                ],
+                [
+                  -0.2411719868652158,
+                  -1.2845759782918382
+                ],
+                [
+                  -0.3108891089502952,
+                  -1.2836519502954646
+                ],
+                [
+                  -0.38054508824985084,
+                  -1.280646470482624
+                ],
+                [
+                  -0.4500346522472155,
+                  -1.2749777387514996
+                ],
+                [
+                  -0.5192882269645019,
+                  -1.2669089333431671
+                ],
+                [
+                  -0.5883201184477783,
+                  -1.2571125189462369
+                ],
+                [
+                  -0.6572264056460235,
+                  -1.2464615797914265
+                ],
+                [
+                  -0.7260530247384527,
+                  -1.235309503071177
+                ],
+                [
+                  -0.7947218951955413,
+                  -1.2232247710925983
+                ],
+                [
+                  -0.8632516467272112,
+                  -1.2103728614198292
+                ],
+                [
+                  -0.9316960793247874,
+                  -1.1970737729637397
+                ],
+                [
+                  -0.9999817576386597,
+                  -1.1829841529875658
+                ],
+                [
+                  -1.068088963386063,
+                  -1.1680544463049631
+                ],
+                [
+                  -1.1361026971598776,
+                  -1.1527033150831358
+                ],
+                [
+                  -1.2040799853803175,
+                  -1.1371917211680886
+                ],
+                [
+                  -1.2719796686090648,
+                  -1.1213439231256617
+                ],
+                [
+                  -1.3398410381680919,
+                  -1.10533258824024
+                ],
+                [
+                  -1.407696851816511,
+                  -1.0892978234618762
+                ],
+                [
+                  -1.4754779035905736,
+                  -1.0729501529959886
+                ],
+                [
+                  -1.543206853840724,
+                  -1.0563876262398182
+                ],
+                [
+                  -1.6109233502010651,
+                  -1.0397744094529695
+                ],
+                [
+                  -1.6785206576529943,
+                  -1.022683531185056
+                ],
+                [
+                  -1.7459689032127899,
+                  -1.0050132116241868
+                ],
+                [
+                  -1.8133155773552523,
+                  -0.9869593949643087
+                ],
+                [
+                  -1.8805202033970003,
+                  -0.9683840916634319
+                ],
+                [
+                  -1.9476457764558783,
+                  -0.9495244631375371
+                ],
+                [
+                  -2.0147983922953943,
+                  -0.9307614192480476
+                ],
+                [
+                  -2.082031545188419,
+                  -0.9122893807920678
+                ],
+                [
+                  -2.149405094895763,
+                  -0.8943366405076164
+                ],
+                [
+                  -2.2168985207697554,
+                  -0.8768391971103757
+                ],
+                [
+                  -2.2844133631455033,
+                  -0.8594244211645711
+                ],
+                [
+                  -2.3519019370576157,
+                  -0.8419082940032644
+                ],
+                [
+                  -2.4192982144168518,
+                  -0.8240404471349426
+                ],
+                [
+                  -2.486637331803594,
+                  -0.8059581161578091
+                ],
+                [
+                  -2.553935715529259,
+                  -0.7877249492044262
+                ],
+                [
+                  -2.621094860345394,
+                  -0.7689863066920866
+                ],
+                [
+                  -2.6880084735335257,
+                  -0.7493905970492881
+                ],
+                [
+                  -2.754543221422779,
+                  -0.7285464061668818
+                ],
+                [
+                  -2.8206117615124957,
+                  -0.7062686666341604
+                ],
+                [
+                  -2.886262885678277,
+                  -0.6827875671415611
+                ],
+                [
+                  -2.951635110360627,
+                  -0.6585393065576394
+                ],
+                [
+                  -3.0168975647889704,
+                  -0.6339967079097558
+                ],
+                [
+                  -3.0822021633955243,
+                  -0.6095666725226521
+                ],
+                [
+                  -3.1477044408328747,
+                  -0.5856724309506308
+                ],
+                [
+                  -3.2134789639317787,
+                  -0.5625385197242764
+                ],
+                [
+                  -3.279597040447468,
+                  -0.5404083654143339
+                ],
+                [
+                  -3.34651679327968,
+                  -0.5208660640005625
+                ],
+                [
+                  -3.4147118092689377,
+                  -0.5064589699390095
+                ],
+                [
+                  -3.484030437233054,
+                  -0.49934694624893755
+                ],
+                [
+                  -3.5536533823001957,
+                  -0.501623204252081
+                ],
+                [
+                  -3.621911142974776,
+                  -0.5153488063409091
+                ],
+                [
+                  -3.685477282834601,
+                  -0.5435257856134151
+                ],
+                [
+                  -3.7343665388285108,
+                  -0.5914330295039216
+                ]
+              ]
+            },
+            "loaded_entity_ids": [
+              159,
+              164,
+              169
+            ],
             "stop_review": "RAW_STOP_DWELL_REPLAY_PASS",
             "physical_review": "P3_ECM_ROUTE_PASS",
             "safety_review": "P3_SAFETY_CHAIN_PASS",
-            "terminal_scope": "POST_MISSION_SHUTDOWN_RED_DIAGNOSTIC_ONLY",
-            "ci": {
-              "run": 47011034000,
-              "head_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
-              "job_ids": [
-                143928637216,
-                143928732751,
-                143929086000
-              ],
-              "job_metadata_conclusion": "3/3_SUCCESS",
-              "prior_terminal_artifact_id": 15674757041,
-              "prior_terminal_artifact_sha256": "cfb97d624bb5c346ecb7629cd34468a0681411a63849e25a8756ab1638decdb6",
-              "full_contract_dds_artifact_join": "PASS",
-              "repository": "silverbjin/samsung_AXI",
-              "branch": "feat/smartdish-rtf-qw-recovery",
-              "run_attempt": 1,
-              "workflow_path": ".github/workflows/smartdish-qw-qualification.yml",
-              "conclusion": "success",
-              "jobs": [
-                {
-                  "id": 143928637216,
-                  "name": "contract",
-                  "conclusion": "success"
+            "safety_samples": {
+              "TO_TABLE": 51964,
+              "TO_RETURN": 152540,
+              "TO_HOME": 74786
+            },
+            "transfer_review": [
+              {
+                "operation": "LOAD",
+                "ids": [
+                  159,
+                  164,
+                  169
+                ],
+                "receipt_sha256": "fdff9efe324515ee4d81e4d4bb0ac7d147f9bf985ecf75b7f0ef6cfa9303a00b",
+                "service": {
+                  "initial_fixture_id": 90,
+                  "initial_dynamic_ids": [],
+                  "final_dynamic_ids": [
+                    159,
+                    164,
+                    169
+                  ],
+                  "created_names": [
+                    "smartdish_product_dish_00",
+                    "smartdish_product_dish_01",
+                    "smartdish_product_dish_02"
+                  ],
+                  "removed_ids": [
+                    90
+                  ],
+                  "scene_snapshots": 6
                 },
-                {
-                  "id": 143928732751,
-                  "name": "dds-tk",
-                  "conclusion": "success"
-                },
-                {
-                  "id": 143929086000,
-                  "name": "terminal",
-                  "conclusion": "success"
-                }
-              ],
-              "artifacts": [
-                {
-                  "id": 15674757041,
-                  "name": "qw-common-terminal-47011034000",
-                  "sha256": "cfb97d624bb5c346ecb7629cd34468a0681411a63849e25a8756ab1638decdb6",
-                  "members": 1
-                },
-                {
-                  "id": 15674053370,
-                  "name": "qw-common-contract-47011034000",
-                  "sha256": "c097e6878116b50906e858fb8e878fa3cf3c265ef2646b8d9164bad64d27e9a3",
-                  "members": 22
-                },
-                {
-                  "id": 15673886803,
-                  "name": "qw-common-dds-tk-47011034000",
-                  "sha256": "4fa526a5f6fc7b2ab8bae86cbca8b4065c038566b5303f3346d0b88c6c0d6156",
-                  "members": 1
-                }
-              ],
-              "zip_sha_crc": "PASS",
-              "contract_modules_pass": 21,
-              "reviewer_tests_pass": 13,
-              "request_id": "QW_P3_B1_REVIEWER_SCHEMA_FIX_20261203",
-              "dds_tk_actual": {
-                "received": 4,
-                "rendered": 3,
-                "duplicate_skips": 1,
-                "file_wakeups": 1,
-                "goal_count": 0,
-                "product_acceptance": false
+                "samples": 342
               },
-              "scope": "COMPONENT_REGRESSION_ONLY",
-              "goal_pass": false,
-              "product_acceptance": false
-            },
-            "sentinelx_terminal": {
-              "job": "job_51d5d77a79a1",
-              "exit_code": 1,
-              "duration_s": 558.87,
-              "status": "failed",
-              "finished_at": "2026-12-03T01:19:22.615249+00:00"
-            },
-            "runtime_equivalence": "REVIEWER_TEST_REQUEST_DOCS_LEDGER_ONLY",
-            "missing": [
-              "FULL_COMPARISON_RECEIPT_FINGERPRINT_GOAL_UUID_ENTITY_IDS",
-              "FULL_REVIEW_RECEIPT_DIGEST"
+              {
+                "operation": "UNLOAD",
+                "ids": [
+                  159,
+                  164,
+                  169
+                ],
+                "receipt_sha256": "3e94d5c2c031766838a9b7ab6d3e8dc896883fb94561eac812e93c4e6f4bb7ed",
+                "service": {
+                  "initial_fixture_id": null,
+                  "initial_dynamic_ids": [
+                    159,
+                    164,
+                    169
+                  ],
+                  "final_dynamic_ids": [],
+                  "created_names": [],
+                  "removed_ids": [
+                    159,
+                    164,
+                    169
+                  ],
+                  "scene_snapshots": 7
+                },
+                "samples": 98
+              }
             ],
-            "remote_receipt_collection": "PRIOR_TOOL_SAFETY_CHECK_BLOCKED_NOT_RETRIED; EXISTING_RECEIPT_LOOKUP_ONLY; USER_LOCAL_READ_ONLY_REPLAY_REQUIRED",
+            "physical": {
+              "scope": "READ_ONLY_ECM_EVERY_PHYSICS_STEP_GEOMETRIC_SEPARATION_AND_POSITIVE_CONTACTS",
+              "mission_mode": "product",
+              "completed_leg_count": 3,
+              "phases": [
+                {
+                  "phase": "e-product_TO_TABLE",
+                  "start": 22821000000,
+                  "end": 67017000000,
+                  "ids": [],
+                  "samples": 44197,
+                  "first": 22821000000,
+                  "last": 67017000000,
+                  "previous_iteration": 67017,
+                  "max_gap_ns": 1000000,
+                  "minimum_clearance_m": 0.2971254111983572,
+                  "max_center_m": 0,
+                  "max_z_error_m": 0,
+                  "max_tilt_rad": 0,
+                  "minimum_mast_clearance_m": null,
+                  "positive_support_steps": 44197,
+                  "positive_tray_steps": 0,
+                  "unexpected_pairs": [],
+                  "errors": [],
+                  "support_evidence": {
+                    "ground": {
+                      "missing_steps": 0,
+                      "first_missing_sim_ns": null,
+                      "last_missing_sim_ns": null,
+                      "missing_sample_sim_ns": [],
+                      "max_consecutive_missing_steps": 0
+                    },
+                    "tray": {
+                      "missing_steps": 0,
+                      "first_missing_sim_ns": null,
+                      "last_missing_sim_ns": null,
+                      "missing_sample_sim_ns": [],
+                      "max_consecutive_missing_steps": 0
+                    }
+                  },
+                  "pass": true
+                },
+                {
+                  "phase": "e-product_TO_RETURN",
+                  "start": 80214000000,
+                  "end": 146371000000,
+                  "ids": [
+                    159,
+                    164,
+                    169
+                  ],
+                  "samples": 66158,
+                  "first": 80214000000,
+                  "last": 146371000000,
+                  "previous_iteration": 146371,
+                  "max_gap_ns": 1000000,
+                  "minimum_clearance_m": 0.40671461630336714,
+                  "max_center_m": 0.0029288688521427668,
+                  "max_z_error_m": 4.597968861208557e-8,
+                  "max_tilt_rad": 5.533529707082325e-7,
+                  "minimum_mast_clearance_m": 0.010036419852532535,
+                  "positive_support_steps": 66158,
+                  "positive_tray_steps": 66158,
+                  "unexpected_pairs": [],
+                  "errors": [],
+                  "support_evidence": {
+                    "ground": {
+                      "missing_steps": 0,
+                      "first_missing_sim_ns": null,
+                      "last_missing_sim_ns": null,
+                      "missing_sample_sim_ns": [],
+                      "max_consecutive_missing_steps": 0
+                    },
+                    "tray": {
+                      "missing_steps": 0,
+                      "first_missing_sim_ns": null,
+                      "last_missing_sim_ns": null,
+                      "missing_sample_sim_ns": [],
+                      "max_consecutive_missing_steps": 0
+                    }
+                  },
+                  "pass": true
+                },
+                {
+                  "phase": "e-product_TO_HOME",
+                  "start": 152829000000,
+                  "end": 215850000000,
+                  "ids": [],
+                  "samples": 63022,
+                  "first": 152829000000,
+                  "last": 215850000000,
+                  "previous_iteration": 215850,
+                  "max_gap_ns": 1000000,
+                  "minimum_clearance_m": 0.36912407779975365,
+                  "max_center_m": 0,
+                  "max_z_error_m": 0,
+                  "max_tilt_rad": 0,
+                  "minimum_mast_clearance_m": null,
+                  "positive_support_steps": 63022,
+                  "positive_tray_steps": 0,
+                  "unexpected_pairs": [],
+                  "errors": [],
+                  "support_evidence": {
+                    "ground": {
+                      "missing_steps": 0,
+                      "first_missing_sim_ns": null,
+                      "last_missing_sim_ns": null,
+                      "missing_sample_sim_ns": [],
+                      "max_consecutive_missing_steps": 0
+                    },
+                    "tray": {
+                      "missing_steps": 0,
+                      "first_missing_sim_ns": null,
+                      "last_missing_sim_ns": null,
+                      "missing_sample_sim_ns": [],
+                      "max_consecutive_missing_steps": 0
+                    }
+                  },
+                  "pass": true
+                }
+              ],
+              "pass": true,
+              "negative_contact_inferred_from_silence": false
+            },
+            "ecm_tail": {
+              "complete_rows": 219331,
+              "excluded_post_route_tail": [
+                {
+                  "line": 219333,
+                  "fields": 14,
+                  "sim_ns": 219332000000,
+                  "sha256": "a63ddc36d798d0fbdbd29af9f79c252f76d9896a83d7e74e5baa66cf458d46da"
+                }
+              ],
+              "raw_sha256": "f4dcb7126493828a191332f92b5d1261dc88ae50d12ddc1bb0da5c0cdc6e4dad",
+              "derivative_sha256": "dce34c6111d0f2b6fb75af7987d5ced2c4c186e2cead52a178a0de13ac2a0dff"
+            },
+            "terminal_scope": "POST_MISSION_SHUTDOWN_RED_DIAGNOSTIC_ONLY",
+            "direct_velocity_commands": 0,
+            "ai_enabled": false,
             "product_acceptance": false,
             "goal_pass": false,
-            "original_archive_recheck": {
-              "sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
-              "bytes": 179403545,
-              "method": "LOCAL_WINDOWS_GET_FILE_HASH_READ_ONLY_WSL_UNC",
-              "exit": 0,
-              "duration_s": 11,
-              "sidecar_match": true
-            },
-            "j01_audit": {
-              "product_head": "9c130af749d130dfc59e4488a416a2b87c4b9d28",
-              "automation_head": "3f12d5810865985dd2ff6ed35e1c1d688a0f265b",
-              "product_ci_in_progress": 0,
-              "sentinelx_running": 0,
-              "sentinelx_orphaned": 0,
-              "owner_lock_available_at_observation": true,
-              "archive_cleanup_clean": true,
+            "tar_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+            "internal_files": 140,
+            "expanded_bytes": 903161386,
+            "raw_spool_bytes": 545800509,
+            "intake_scope": "QW08_EXACT_NATIVE_SPOOL_CAP_STREAMED_HASHES",
+            "reviewer_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+            "full_review_receipt_path": "docs/reports/smartdish/e/performance/evidence/p3_b1_20261203T011500Z-300004/full_review.json",
+            "full_review_receipt_sha256": "104024f8b1f1a09bfa24f1ddcae4584b86b074f017236633caeaf18aa9c5101f"
+          }
+        ],
+        "active_arm": null,
+        "completed_arms": [
+          {
+            "arm": "B1_LOADED",
+            "run_id": "20261203T011500Z-300004",
+            "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+            "status": "TERMINAL_JOINED_DIAGNOSTIC_SHUTDOWN_RED",
+            "product_acceptance": false,
+            "job": "job_51d5d77a79a1",
+            "release_join": "15bb253786ceb1e25fda19012769a84669e1a612",
+            "archive": "~/.local/state/smartdish-e-product/52f751b10a0435e3540c2b63858a1cda2cc7f68c/runs/20261203T011500Z-300004/a04-live.tar.gz",
+            "terminal_receipt": "~/.local/state/smartdish-rtf-stage-evidence/qw07-native-20261203T011500Z-300004/terminal_receipt.json",
+            "terminal": {
+              "finished_at": "2026-12-03T01:19:22.615249Z",
+              "duration_s": 558.87,
+              "exit": 1,
+              "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+              "localization_startup": "ACK_ONCE",
+              "localization_startup_elapsed_s": 0.32832969099399634,
+              "goals_succeeded": 3,
+              "transfer_acks": 2,
+              "route_complete": true,
+              "nav_quiescent": true,
+              "stop_dwell_s": [
+                1.31383678902057,
+                1.3259336600021925,
+                1.3324230629950762
+              ],
+              "load_elapsed_s": 13.861498037003912,
+              "unload_elapsed_s": 9.461537478986429,
+              "shutdown": "RED",
               "remaining_processes": 0,
-              "job_terminal": true,
-              "receipt_search": "RUN_ROOT_AND_A04_LIVE_AND_SESSION_LISTED_NO_FULL_RECEIPT",
-              "stage_evidence_path": "PATH_NOT_ALLOWED",
-              "historical_replay_notification": "NOT_FOUND"
+              "reviewer_first_error": "KeyError: 'destination_id'",
+              "reviewer_join": "PASS_SCOPE_LIMITED",
+              "product_acceptance": false,
+              "reviewer_first_error_resolved": true
             },
-            "runtime_equivalence_check": {
-              "runtime_to_reviewer": {
+            "independent_reviewer_evidence": {
+              "status": "FULL_RAW_COMPARISON_RECEIPT_JOINED",
+              "source": "PR95_READ_ONLY_EVIDENCE",
+              "evidence_commit": "fd42d8308af06f9b79160eaa889fa4445a0cf63c",
+              "evidence_report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_B1_READ_ONLY_REPLAY_BILLING_EDU_KO.md",
+              "reviewer_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+              "runtime_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+              "run_id": "20261203T011500Z-300004",
+              "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+              "verified_blobs": 31,
+              "local_reviewer_tests_pass": 13,
+              "raw_replay_exit": 0,
+              "raw_replay_duration_s": 18.209,
+              "internal_files": 140,
+              "expanded_bytes": 903161386,
+              "raw_spool_bytes": 545800509,
+              "complete_ecm_rows": 219331,
+              "excluded_post_route_tail": {
+                "line": 219333,
+                "fields": 14,
+                "sim_ns": 219332000000,
+                "sha256": "a63ddc36d798d0fbdbd29af9f79c252f76d9896a83d7e74e5baa66cf458d46da"
+              },
+              "raw_ecm_sha256": "f4dcb7126493828a191332f92b5d1261dc88ae50d12ddc1bb0da5c0cdc6e4dad",
+              "derivative_ecm_sha256": "dce34c6111d0f2b6fb75af7987d5ced2c4c186e2cead52a178a0de13ac2a0dff",
+              "rtf": 0.3281040329398197,
+              "rtf_samples": 1964,
+              "route_length_m": 6.972466183280753,
+              "stop_review": "RAW_STOP_DWELL_REPLAY_PASS",
+              "physical_review": "P3_ECM_ROUTE_PASS",
+              "safety_review": "P3_SAFETY_CHAIN_PASS",
+              "terminal_scope": "POST_MISSION_SHUTDOWN_RED_DIAGNOSTIC_ONLY",
+              "ci": {
+                "run": 47011034000,
+                "head_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+                "job_ids": [
+                  143928637216,
+                  143928732751,
+                  143929086000
+                ],
+                "job_metadata_conclusion": "3/3_SUCCESS",
+                "prior_terminal_artifact_id": 15674757041,
+                "prior_terminal_artifact_sha256": "cfb97d624bb5c346ecb7629cd34468a0681411a63849e25a8756ab1638decdb6",
+                "full_contract_dds_artifact_join": "PASS",
+                "repository": "silverbjin/samsung_AXI",
+                "branch": "feat/smartdish-rtf-qw-recovery",
+                "run_attempt": 1,
+                "workflow_path": ".github/workflows/smartdish-qw-qualification.yml",
+                "conclusion": "success",
+                "jobs": [
+                  {
+                    "id": 143928637216,
+                    "name": "contract",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 143928732751,
+                    "name": "dds-tk",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 143929086000,
+                    "name": "terminal",
+                    "conclusion": "success"
+                  }
+                ],
+                "artifacts": [
+                  {
+                    "id": 15674757041,
+                    "name": "qw-common-terminal-47011034000",
+                    "sha256": "cfb97d624bb5c346ecb7629cd34468a0681411a63849e25a8756ab1638decdb6",
+                    "members": 1
+                  },
+                  {
+                    "id": 15674053370,
+                    "name": "qw-common-contract-47011034000",
+                    "sha256": "c097e6878116b50906e858fb8e878fa3cf3c265ef2646b8d9164bad64d27e9a3",
+                    "members": 22
+                  },
+                  {
+                    "id": 15673886803,
+                    "name": "qw-common-dds-tk-47011034000",
+                    "sha256": "4fa526a5f6fc7b2ab8bae86cbca8b4065c038566b5303f3346d0b88c6c0d6156",
+                    "members": 1
+                  }
+                ],
+                "zip_sha_crc": "PASS",
+                "contract_modules_pass": 21,
+                "reviewer_tests_pass": 13,
+                "request_id": "QW_P3_B1_REVIEWER_SCHEMA_FIX_20261203",
+                "dds_tk_actual": {
+                  "received": 4,
+                  "rendered": 3,
+                  "duplicate_skips": 1,
+                  "file_wakeups": 1,
+                  "goal_count": 0,
+                  "product_acceptance": false
+                },
+                "scope": "COMPONENT_REGRESSION_ONLY",
+                "goal_pass": false,
+                "product_acceptance": false
+              },
+              "sentinelx_terminal": {
+                "job": "job_51d5d77a79a1",
+                "exit_code": 1,
+                "duration_s": 558.87,
+                "status": "failed",
+                "finished_at": "2026-12-03T01:19:22.615249+00:00"
+              },
+              "runtime_equivalence": "REVIEWER_TEST_REQUEST_DOCS_LEDGER_ONLY",
+              "missing": [],
+              "remote_receipt_collection": "PRIOR_TOOL_SAFETY_CHECK_BLOCKED_NOT_RETRIED; EXISTING_RECEIPT_LOOKUP_ONLY; USER_LOCAL_READ_ONLY_REPLAY_REQUIRED",
+              "product_acceptance": false,
+              "goal_pass": false,
+              "original_archive_recheck": {
+                "sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+                "bytes": 179403545,
+                "method": "LOCAL_WINDOWS_GET_FILE_HASH_READ_ONLY_WSL_UNC",
+                "exit": 0,
+                "duration_s": 11,
+                "sidecar_match": true
+              },
+              "j01_audit": {
+                "product_head": "9c130af749d130dfc59e4488a416a2b87c4b9d28",
+                "automation_head": "3f12d5810865985dd2ff6ed35e1c1d688a0f265b",
+                "product_ci_in_progress": 0,
+                "sentinelx_running": 0,
+                "sentinelx_orphaned": 0,
+                "owner_lock_available_at_observation": true,
+                "archive_cleanup_clean": true,
+                "remaining_processes": 0,
+                "job_terminal": true,
+                "receipt_search": "RUN_ROOT_AND_A04_LIVE_AND_SESSION_LISTED_NO_FULL_RECEIPT",
+                "stage_evidence_path": "PATH_NOT_ALLOWED",
+                "historical_replay_notification": "NOT_FOUND"
+              },
+              "runtime_equivalence_check": {
+                "runtime_to_reviewer": {
+                  "ahead": 3,
+                  "behind": 0,
+                  "changed_files": [
+                    ".github/smartdish/qw_qualification/request.json",
+                    "docs/reports/smartdish/e/performance/QW_STAGE_STATE.json",
+                    "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_B1_TERMINAL_REVIEWER_FIX_EDU_KO.md",
+                    "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_LOCALIZATION_FIX_CI_LOCAL_JOIN_EDU_KO.md",
+                    "scripts/smartdish_qw_to_return_p3_review.py",
+                    "tests/test_smartdish_qw_to_return_p3_review.py"
+                  ]
+                },
+                "reviewer_to_product_head": {
+                  "ahead": 1,
+                  "behind": 0,
+                  "changed_files": [
+                    "docs/reports/smartdish/e/performance/QW_STAGE_STATE.json",
+                    "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_B1_REPLAY_EVIDENCE_PARTIAL_JOIN_EDU_KO.md"
+                  ]
+                },
+                "runtime_files_changed": false,
+                "reviewer_pin_unchanged": true
+              },
+              "owner_receipt_capture": {
+                "status": "OWNER_EXECUTED_RECEIPT_VERIFIED",
+                "script_path": "scripts/smartdish_qw_p3_b1_capture_full_receipt.sh",
+                "script_blob_sha": "06b0a02317928d9b6aadb4c7ccc882fd1481a273",
+                "output_relative_path": "p3-b1-full-review-0a0687e26811aac5f2ba9d8b8961776f66c14beb/full_review.json",
+                "manifest": "capture_manifest.json",
+                "checksum": "SHA256SUMS",
+                "scope": "OWNER_READ_ONLY_EXISTING_ARCHIVE_REPLAY",
+                "remote_execution": false,
+                "product_acceptance": false,
+                "reviewer_exit": 0,
+                "receipt_sha256": "104024f8b1f1a09bfa24f1ddcae4584b86b074f017236633caeaf18aa9c5101f",
+                "manifest_sha256": "efeb6278236933ad57c7a81a597b045861cb4be14d24fe58e38880bbd9ab5ba8",
+                "local_receipt_path": "~/.local/state/smartdish-e-product/52f751b10a0435e3540c2b63858a1cda2cc7f68c/runs/20261203T011500Z-300004/p3-b1-full-review-0a0687e26811aac5f2ba9d8b8961776f66c14beb/full_review.json",
+                "repository_receipt_path": "docs/reports/smartdish/e/performance/evidence/p3_b1_20261203T011500Z-300004/full_review.json",
+                "hash_check": "LOCAL_RECOMPUTE_AND_RECEIVED_BYTES_PASS",
+                "receipt_bytes": 11912
+              },
+              "full_review_receipt": {
+                "status": "TERMINAL_JOINED_DIAGNOSTIC_SHUTDOWN_RED",
+                "claim_id": "P3_B1_52f751b_300004",
+                "claim_status": "CLOSED_FULL_RAW_JOIN",
+                "job": "job_51d5d77a79a1",
+                "run_id": "20261203T011500Z-300004",
+                "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+                "reviewer_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+                "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+                "full_review_receipt_path": "docs/reports/smartdish/e/performance/evidence/p3_b1_20261203T011500Z-300004/full_review.json",
+                "full_review_receipt_sha256": "104024f8b1f1a09bfa24f1ddcae4584b86b074f017236633caeaf18aa9c5101f",
+                "manifest_sha256": "efeb6278236933ad57c7a81a597b045861cb4be14d24fe58e38880bbd9ab5ba8",
+                "local_receipt_path": "~/.local/state/smartdish-e-product/52f751b10a0435e3540c2b63858a1cda2cc7f68c/runs/20261203T011500Z-300004/p3-b1-full-review-0a0687e26811aac5f2ba9d8b8961776f66c14beb/full_review.json",
+                "goal_uuid": "8297bb905c6140abba66b20293375803",
+                "ci_run_id": 47011034000,
+                "ci_artifact_join": "PASS_3_OF_3",
+                "owner_acceptance": "HOLD",
+                "product_acceptance": false
+              },
+              "runtime_equivalence_after_capture": {
                 "ahead": 3,
                 "behind": 0,
-                "changed_files": [
-                  ".github/smartdish/qw_qualification/request.json",
-                  "docs/reports/smartdish/e/performance/QW_STAGE_STATE.json",
-                  "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_B1_TERMINAL_REVIEWER_FIX_EDU_KO.md",
-                  "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_LOCALIZATION_FIX_CI_LOCAL_JOIN_EDU_KO.md",
-                  "scripts/smartdish_qw_to_return_p3_review.py",
-                  "tests/test_smartdish_qw_to_return_p3_review.py"
-                ]
-              },
-              "reviewer_to_product_head": {
-                "ahead": 1,
-                "behind": 0,
-                "changed_files": [
-                  "docs/reports/smartdish/e/performance/QW_STAGE_STATE.json",
-                  "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_B1_REPLAY_EVIDENCE_PARTIAL_JOIN_EDU_KO.md"
-                ]
-              },
-              "runtime_files_changed": false,
-              "reviewer_pin_unchanged": true
+                "scope": "DOCS_LEDGER_AND_OWNER_READ_ONLY_CAPTURE_SCRIPT_ONLY",
+                "runtime_files_changed": false
+              }
             },
-            "owner_receipt_capture": {
-              "status": "SCRIPT_PREPARED_NOT_EXECUTED",
-              "script_path": "scripts/smartdish_qw_p3_b1_capture_full_receipt.sh",
-              "script_blob_sha": "06b0a02317928d9b6aadb4c7ccc882fd1481a273",
-              "output_relative_path": "p3-b1-full-review-0a0687e26811aac5f2ba9d8b8961776f66c14beb/full_review.json",
-              "manifest": "capture_manifest.json",
-              "checksum": "SHA256SUMS",
-              "scope": "OWNER_READ_ONLY_EXISTING_ARCHIVE_REPLAY",
-              "remote_execution": false,
+            "claim_status": "CLOSED_FULL_RAW_JOIN",
+            "claim": {
+              "id": "P3_B1_52f751b_300004",
+              "parent_head": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+              "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+              "run_id": "20261203T011500Z-300004",
+              "arm": "B1_LOADED",
+              "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
+              "reviewer_fix_parent": "24b0736fb80803bd65d9c09a4eea8275f794230a"
+            },
+            "join": {
+              "status": "TERMINAL_JOINED_DIAGNOSTIC_SHUTDOWN_RED",
+              "claim_id": "P3_B1_52f751b_300004",
+              "claim_status": "CLOSED_FULL_RAW_JOIN",
+              "job": "job_51d5d77a79a1",
+              "run_id": "20261203T011500Z-300004",
+              "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+              "reviewer_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+              "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+              "full_review_receipt_path": "docs/reports/smartdish/e/performance/evidence/p3_b1_20261203T011500Z-300004/full_review.json",
+              "full_review_receipt_sha256": "104024f8b1f1a09bfa24f1ddcae4584b86b074f017236633caeaf18aa9c5101f",
+              "manifest_sha256": "efeb6278236933ad57c7a81a597b045861cb4be14d24fe58e38880bbd9ab5ba8",
+              "local_receipt_path": "~/.local/state/smartdish-e-product/52f751b10a0435e3540c2b63858a1cda2cc7f68c/runs/20261203T011500Z-300004/p3-b1-full-review-0a0687e26811aac5f2ba9d8b8961776f66c14beb/full_review.json",
+              "goal_uuid": "8297bb905c6140abba66b20293375803",
+              "ci_run_id": 47011034000,
+              "ci_artifact_join": "PASS_3_OF_3",
+              "owner_acceptance": "HOLD",
               "product_acceptance": false
             }
           }
-        }
+        ]
       },
       "failed_route_attempts": [
         {
@@ -2450,7 +3251,26 @@
           },
           "status": "INVALIDATED_BY_SOURCE_CHANGE"
         }
-      ]
+      ],
+      "b1_full_raw_join": {
+        "status": "TERMINAL_JOINED_DIAGNOSTIC_SHUTDOWN_RED",
+        "claim_id": "P3_B1_52f751b_300004",
+        "claim_status": "CLOSED_FULL_RAW_JOIN",
+        "job": "job_51d5d77a79a1",
+        "run_id": "20261203T011500Z-300004",
+        "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+        "reviewer_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+        "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+        "full_review_receipt_path": "docs/reports/smartdish/e/performance/evidence/p3_b1_20261203T011500Z-300004/full_review.json",
+        "full_review_receipt_sha256": "104024f8b1f1a09bfa24f1ddcae4584b86b074f017236633caeaf18aa9c5101f",
+        "manifest_sha256": "efeb6278236933ad57c7a81a597b045861cb4be14d24fe58e38880bbd9ab5ba8",
+        "local_receipt_path": "~/.local/state/smartdish-e-product/52f751b10a0435e3540c2b63858a1cda2cc7f68c/runs/20261203T011500Z-300004/p3-b1-full-review-0a0687e26811aac5f2ba9d8b8961776f66c14beb/full_review.json",
+        "goal_uuid": "8297bb905c6140abba66b20293375803",
+        "ci_run_id": 47011034000,
+        "ci_artifact_join": "PASS_3_OF_3",
+        "owner_acceptance": "HOLD",
+        "product_acceptance": false
+      }
     }
   }
 }
