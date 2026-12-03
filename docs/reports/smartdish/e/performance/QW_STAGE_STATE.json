@@ -80,17 +80,12 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "READY_ROUTE_ADMISSION_V2_LOCAL_REPLAY",
-    "source_sha": "deaf43e5437077b5e91ed41bb676614a00140176",
+    "status": "READY_P3_PINNED_ROUTE_RUNTIME_IMPLEMENTATION",
+    "admission_pin": "deaf43e5437077b5e91ed41bb676614a00140176",
     "ci_run": 47003873794,
-    "prior_job": "job_ee5c18b96ee6",
-    "claim": {
-      "id": "P3_V2_LOCAL_AFTER_deaf43e",
-      "parent_head": "deaf43e5437077b5e91ed41bb676614a00140176",
-      "scope": "READ_ONLY_ARCHIVED_ADMISSION_NO_MOTION"
-    },
+    "prior_claim": "P3_V2_LOCAL_AFTER_deaf43e",
     "product_acceptance": false,
-    "next_action": "Replay V2 on Local original archive, P2 state and P3 reference using verified CI PIN. Preserve shutdown RED; no motion until separate live runtime admission."
+    "next_action": "Implement separate pinned ROUTE driver, per-arm same-session live safety/UUID/STOP/transfer and independent raw review; native CI before actual GUI BAAB. Prior known shutdown RED does not block diagnostic entry; product clean exit unchanged."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -98,7 +93,7 @@
     "qw_automatic_route": "LOCAL_BOUNDED_ROUTE_ACTUAL_PASS_3_ARMS_2_TRANSITIONS; CHATGPT_SCHEDULED_RECONCILIATION_CREATED_NOT_YET_END_TO_END_VERIFIED; INSTANT_SENTINELX_WEBHOOK_UNAVAILABLE",
     "sentinelx_dispatch": "DIRECT_CONNECTED_TOOL",
     "next_ci": "QW03_06_COMPONENT_CHAIN_COMPLETE",
-    "performance_route": "P2_JOINED_HOLD_ATTRIBUTION; P3_MATCHED_ROUTE_DIAGNOSTIC_READY"
+    "performance_route": "P3_ADMISSION_V2_CI_LOCAL_JOINED; PINNED_ROUTE_RUNTIME_NEXT"
   },
   "stages": {
     "QW01": "DIRECTIONAL_EFFECT_REPLICATED_STRICT_DRIFT_HOLD",
@@ -1509,7 +1504,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_ROUTE_ADMISSION_V2_CI_JOINED_LOCAL_PENDING",
+    "status": "P3_ROUTE_ADMISSION_V2_CI_LOCAL_PASS_RUNTIME_PENDING",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1681,7 +1676,7 @@
       }
     },
     "p3": {
-      "status": "ROUTE_ADMISSION_V2_CI_JOINED_LOCAL_PENDING",
+      "status": "ROUTE_ADMISSION_V2_CI_LOCAL_PASS_RUNTIME_PENDING",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -1945,6 +1940,28 @@
         "zip_sha_crc_payload": "PASS",
         "scope": "COMPONENT_REGRESSION_ONLY",
         "product_acceptance": false
+      },
+      "route_admission_v2_local": {
+        "source_sha": "deaf43e5437077b5e91ed41bb676614a00140176",
+        "ci_join": "642799d906493b9d60c25cf2e4ada21db8b4ca9f",
+        "host": "DESKTOP-EDHHFAG",
+        "execution": "SENTINELX_WINDOWS_PYTHON_READ_ONLY_WSL_UNC",
+        "script_receipt": "script_job_80005b280b0242d493eea15987dc7771",
+        "exit": 0,
+        "duration_s": 0.59,
+        "pinned_git_blobs_verified": 3,
+        "tests_pass": 15,
+        "verdict": "DIAGNOSTIC_ROUTE_ENTRY_ELIGIBLE",
+        "policy": "P3_ROUTE_ADMISSION_V2",
+        "prior_no_goal_shutdown": "RED_PRESERVED_NOT_ENTRY_BLOCKER",
+        "product_shutdown_gate": "REQUIRED_UNCHANGED",
+        "no_goal_archive_sha256": "b970aaf2165fe1b9434be0675df14c348f33fe134448ceee8c0eaa8cc845cb7f",
+        "p2_state_sha256": "e7bfa394bdd5de650f42bb05fd88e197a8b1d18324f8b6124345007f5d4d7366",
+        "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
+        "motion_authorized": false,
+        "goal_pass": false,
+        "product_acceptance": false,
+        "owner_acceptance": "HOLD"
       }
     }
   }
