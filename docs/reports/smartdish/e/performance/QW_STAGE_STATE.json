@@ -80,14 +80,20 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "READY_P3_ROUTE_REVIEWER_CI_JOIN",
+    "status": "P3_ROUTE_ARM_CLAIMED",
+    "source_sha": "0717875bad1a35ae54c9c227ac83d07065fff534",
+    "run_id": "20261203T005237Z-300003",
+    "arm": "B1_LOADED",
     "claim": {
-      "id": "P3_REVIEW_AFTER_06e3bcb",
-      "parent_head": "06e3bcb67488ef7bf08ddb746140996dbd8ce637",
-      "scope": "INDEPENDENT_RAW_REVIEW_NO_RELEASE"
+      "id": "P3_B1_0717875_300003",
+      "parent_head": "0717875bad1a35ae54c9c227ac83d07065fff534",
+      "source_sha": "0717875bad1a35ae54c9c227ac83d07065fff534",
+      "run_id": "20261203T005237Z-300003",
+      "arm": "B1_LOADED",
+      "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM"
     },
     "product_acceptance": false,
-    "next_action": "Join actual reviewer CI and run Local pinned tests. Then claim B1_LOADED under release JOIN with exact CI/reviewer source and run_id, perform one GUI arm, verify archive and independent raw evidence before next arm."
+    "next_action": "Launch exactly B1_LOADED via pinned Owner OFF diagnostic with release claim; independent archive review before next arm. Preserve shutdown RED."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1506,7 +1512,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_ROUTE_REVIEWER_IMPLEMENTED_CI_PENDING",
+    "status": "P3_ROUTE_B1_CLAIMED",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1678,7 +1684,7 @@
       }
     },
     "p3": {
-      "status": "P3_ROUTE_REVIEWER_IMPLEMENTED_CI_PENDING",
+      "status": "ROUTE_RUNTIME_CI_LOCAL_PREFLIGHT_PASS_B1_CLAIMED",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -2036,6 +2042,72 @@
           "scope": "UNIT_ONLY_NO_SIMULATION"
         },
         "product_acceptance": false
+      },
+      "route_runtime_release": {
+        "scope": "WSL2_GUI_AI_OFF_SIMULATION_DIAGNOSTIC_ONLY",
+        "source_sha": "0717875bad1a35ae54c9c227ac83d07065fff534",
+        "reviewer_source_sha": "0717875bad1a35ae54c9c227ac83d07065fff534",
+        "ci": {
+          "source_sha": "0717875bad1a35ae54c9c227ac83d07065fff534",
+          "run_id": 47006398063,
+          "conclusion": "success",
+          "modules_pass": 20,
+          "driver_tests_pass": 9,
+          "runtime_tests_pass": 12,
+          "reviewer_tests_pass": 9,
+          "artifact_sha_crc": "PASS",
+          "artifacts": [
+            {
+              "id": 15673310341,
+              "sha256": "b4b6682bd58ca6bfe1b797cca2dc12edc136a7b170da2ffa2cce464676c9307e",
+              "members": 21
+            },
+            {
+              "id": 15671642349,
+              "sha256": "1d752c116aa333728f7b807c60e49cf9048425469416c3928f6b2cf6fdc81c4a",
+              "members": 1
+            },
+            {
+              "id": 15671387848,
+              "sha256": "d221e4afb44d7248d9dbb317d6b1ea81ec49d9cd22153d4ea8c169c00def225e",
+              "members": 1
+            }
+          ]
+        },
+        "local": {
+          "host": "DESKTOP-EDHHFAG",
+          "source_sha": "0717875bad1a35ae54c9c227ac83d07065fff534",
+          "execution": "ACTUAL_WSL2_PINNED_CHECKOUT",
+          "exit": 0,
+          "tests_pass": 30,
+          "skipped": 0,
+          "compile_pass": true,
+          "shell_syntax_pass": true,
+          "owner_lock_available": true,
+          "remaining_sim_processes": 0,
+          "first_attempt": {
+            "exit": 64,
+            "reason": "POWERSHELL_WSL_BASH_VARIABLE_ARGUMENT_LOSS_TAR_C",
+            "simulation_started": false
+          },
+          "retry": {
+            "duration_s": 3.65,
+            "method": "DIRECT_WSL_COMMANDS_PINNED_CHECKOUT",
+            "exit": 0
+          },
+          "scope": "COMPONENT_PREFLIGHT_NOT_ACTUAL_ROUTE"
+        },
+        "policy": "P3_ROUTE_ADMISSION_V2",
+        "owner_acceptance": "HOLD",
+        "goal_pass": false,
+        "product_acceptance": false,
+        "order": [
+          "B1_LOADED",
+          "A1_EMPTY",
+          "A2_EMPTY",
+          "B2_LOADED"
+        ],
+        "joined_arms": []
       }
     }
   }
