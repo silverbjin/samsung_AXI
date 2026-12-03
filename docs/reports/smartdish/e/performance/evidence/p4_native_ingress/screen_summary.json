@@ -1,0 +1,42 @@
+{
+  "scope": "ACTUAL_ISOLATED_NATIVE_EXECUTOR_COST_CONTRAST_NOT_PRODUCT",
+  "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "run_id": "20261203T065106Z-300006",
+  "records_per_arm": 4096,
+  "subscriptions": 36,
+  "raw_bytes_order_state_equal": true,
+  "cpu_a_s": 1.682029053,
+  "cpu_b_s": 0.6234384159999999,
+  "cpu_saved_s": 1.058590637,
+  "cpu_reduction_pct": 62.93533605212942,
+  "cpu_per_record_a_us": 410.6516242675781,
+  "cpu_per_record_b_us": 152.20664453125,
+  "wall_a_s": 1.7359605464999999,
+  "wall_b_s": 0.860040107,
+  "wall_reduction_pct": 50.45739324352784,
+  "native_main_cpu_s": 0.3386169245,
+  "native_process_cpu_s": 0.4863601245,
+  "bridge_cpu_s": 0.10556061050000001,
+  "consumer_cpu_s": 0.17926088099999998,
+  "conservative_b_native_process_plus_consumer_s": 0.771181616,
+  "publisher_a_s": 0.043961682,
+  "publisher_b_s": 0.1605044475,
+  "a_repeat_relative_pct": 0.037739776186850094,
+  "b_repeat_relative_pct": 2.849276455238514,
+  "b_max_delivery_ms": 0.415244,
+  "receipt_sha256": "c154f0eb3c4e4d34c9ddce5936831910d855fd39e3c2b5886f5c112ab0b77e61",
+  "harness_failures": [
+    {
+      "stage": "FIRST_NAMESPACE",
+      "reason": "Invalid ROS topic token starting with digit; zero measurements"
+    },
+    {
+      "stage": "FIRST_NATIVE_ARM",
+      "reason": "Socket receive timeout, cleanup child wait timed out; no native valid result; no residual process on subsequent read-only inspection. Exact failing sequence not logged in first attempt."
+    }
+  ],
+  "bounded_recovery": "Native start handshake after spin_once(0), 250ms settle outside measured driver window, stop loop on rclcpp::ok, bounded terminate/kill, per-seq timeout diagnostics. Retain earlier successful A1 receipt from actual stdout; B2/B3/A4 completed under revised harness; interrupted ABBA not uninterrupted. Root cause of first timeout not definitively proven.",
+  "decision": "COMPONENT_EFFECT_POSITIVE_READY_NATIVE_INGRESS_CONTRACT_QUALIFICATION",
+  "product_acceptance": false,
+  "goal_pass": false
+}

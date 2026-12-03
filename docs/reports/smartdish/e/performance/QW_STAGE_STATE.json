@@ -97,24 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "P4_MPPI_ARM_RUNNING_JOIN_RAW_BEFORE_NEXT",
-    "claim": {
-      "id": "P4_MPPI_23569ed_300012",
-      "parent_head": "86b10ce1fe9f69b0ab3bfcf6257db8750ee77ae1",
-      "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
-      "baseline_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-      "run_id": "20261203T133800Z-300012",
-      "arm": "B1_LOADED",
-      "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
-      "factor": "MPPI_BATCH_1500",
-      "created_at": "2026-12-03T13:38:00Z",
-      "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
-      "retry_of": "20261203T125818Z-300011",
-      "retry_index": 1
-    },
-    "job": "job_db1d16176dd8",
+    "status": "P4_04_NATIVE_INGRESS_CONTRACT_HOLD_PACED_DDS_INCOMPLETE",
+    "claim": null,
+    "job": null,
     "product_acceptance": false,
-    "next_action": "Recover bounded retry job_db1d16176dd8 terminal and original archive. Strict independent P4 review and comparison if valid. No further automatic retry after this one; reassess first fault and goal relevance. No P3 rerun."
+    "next_action": "Bounded diagnostic of DDS delivery/bridge coupling with actual source CDR: preserve A and failed B; first instrument publisher sent per-topic counters, native callback and committed per-topic hashes, consumer accepted counts and monotonic timing, terminal receipt on timeout. Compare exact existing SensorDataQoS and same source pacing; distinguish upstream DDS loss vs scheduling/bridge loss, no blind retry, no queue/QoS weakening. Only minimal ingress correction if attributable, then one bounded B qualification; do not extend to product motion or full port before completeness. If no credible fix, park and move to next factor."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -5926,7 +5913,7 @@
       }
     },
     "p4": {
-      "status": "P4_MPPI_ARM_RUNNING_JOIN_RAW_BEFORE_NEXT",
+      "status": "P4_04_NATIVE_INGRESS_CONTRACT_HOLD_PACED_DDS_INCOMPLETE",
       "owner_authorization": "OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203",
       "p3_formal_hold_preserved": true,
       "p3_diagnostic_basis": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
@@ -5985,31 +5972,156 @@
         "whole_rtf_measured": false
       },
       "next_factor": {
-        "id": "P4_02_EXISTING_MPPI_BATCH_1500",
-        "screen": {
-          "scope": "P4_EXISTING_QW06_CANDIDATE_SCREEN_NOT_RUNTIME",
-          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-          "run": "20261203T065106Z-300006",
-          "nav2_yaml_sha256": "140d9f9f0c607dfabe9a9e15e44dbd4e97e7b3bbb12b4a126838e1c2b3da83c1",
-          "single_factor_verified": true,
-          "baseline_batch": 2000,
-          "candidate_batch": 1500,
-          "candidate_canonical_sha256": "006e958d56ebee2a0ef79f8fcaea8fa1e1a4f4fc424e8ee0f55aef6de7986d57",
-          "time_steps": 56,
-          "model_dt": 0.05,
-          "iteration_count": 1,
-          "trajectory_samples_reduction_fraction": 0.25,
-          "speed_accel_limits_unchanged": true,
-          "all_other_yaml_values_equal": true,
-          "actual_candidate_runtime": false,
-          "product_acceptance": false
-        },
-        "priority": "EXISTING_SINGLE_FACTOR_CANDIDATE_NOT_PAYLOAD_CAUSAL_PROOF",
+        "id": "P4_04_SAFETY_SHADOW_HOTPATH_COST_ATTRIBUTION",
+        "status": "P4_04_NATIVE_INGRESS_CONTRACT_HOLD_PACED_DDS_INCOMPLETE",
         "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-        "scope": "REUSE_EXISTING_QW06_GENERATOR_NO_MIXED_FACTOR",
-        "next": "Review actual runtime parameter wiring and admitted P4-only release; isolate from parked P4-01, implement minimum integration and qualify same-condition loaded comparison. Do not alter P3 admission or run P3 again. If higher-impact safe existing candidate is proven by source/actual evidence, prefer it and document why.",
-        "status": "P4_MPPI_ARM_RUNNING_JOIN_RAW_BEFORE_NEXT",
-        "integration_scope": "P4 distinct claim on existing loaded route machinery; frozen P3 read-only readiness reuse; exact normalized params baseline and live batch verification; parked adapter restored"
+        "scope": "Existing safety shadow process; exact existing product-equivalent callback/snapshot/writer behavior, no motion first",
+        "basis": "B1 224.29 CPU-s, MPPI valid 203.68 CPU-s, about 1.05 cores both; processes.json confirms safety child. Function attribution not yet measured. Existing QW04 persistent executor, native contact projection and offline TF retained.",
+        "gate": "Bounded offline actual input replay or isolated no-motion component profile. Identify single high-cost equivalent operation and quantify absolute cost; no reduced safety checking, message loss, queue change or contract relaxation. Require credible >=3pp critical path benefit before runtime candidate; if subthreshold or no attribution park.",
+        "exclude": [
+          "P3 rerun",
+          "MPPI promotion",
+          "ECM TSV implementation",
+          "QW04 persistent executor redevelopment",
+          "Safety gate weakening",
+          "new paid services"
+        ],
+        "evidence": "docs/reports/smartdish/e/performance/evidence/p4_ecm_tsv/resource_screen.json",
+        "product_acceptance": false,
+        "function_screen": {
+          "scope": "P4_04_COST_ATTRIBUTION_NOT_PRODUCT",
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T065106Z-300006",
+          "decision": "DDS_EXECUTOR_DISPATCH_HIGH_COST_CANDIDATE_ISOLATED_ONLY",
+          "offline_cpu_s": 5.360732845,
+          "isolated_executor_cpu_s": 1.663168395,
+          "isolated_callback_cpu_s": 0.0777949725,
+          "isolated_executor_exclusive_callback_cpu_s": 1.5853734225,
+          "isolated_exclusive_share": 0.9532248371638881,
+          "records_per_arm": 4096,
+          "graph_cpu_s": 0.5452813320000001,
+          "tf_cpu_s": 0.268986823,
+          "receipt_sha256": {
+            "result": "df8493e8ee648565183077e35dee4eb09c84778c7c03579aba0758ba0065dcf6",
+            "tf_graph": "7da702928a0ba495016520e873775ecb821b4d8ddb2e84e8311e25b03f4c2dfb",
+            "thread": "3a717d3baaa530d17adf7d969c3f162def6a03f12b66e020a3c2bfc7b19f35f4",
+            "dds": "944ee534687ecb4e75b72189b4dcba698f2d89d0014f2aba0f64cd15fe053776"
+          },
+          "harness_failure": "Initial offline script profile.py shadowed Python standard profile module; renamed only analysis file; successful replay. No source or archive change.",
+          "product_acceptance": false,
+          "goal_pass": false
+        },
+        "evidence_paths": [
+          "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/result.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/tf_graph_result.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/thread_cost.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/dds_executor_result.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/safety_cost_screen.py",
+          "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/tf_graph_screen.py",
+          "docs/reports/smartdish/e/performance/evidence/p4_safety_hotpath/dds_executor_screen.py"
+        ],
+        "next": "Bounded diagnostic of DDS delivery/bridge coupling with actual source CDR: preserve A and failed B; first instrument publisher sent per-topic counters, native callback and committed per-topic hashes, consumer accepted counts and monotonic timing, terminal receipt on timeout. Compare exact existing SensorDataQoS and same source pacing; distinguish upstream DDS loss vs scheduling/bridge loss, no blind retry, no queue/QoS weakening. Only minimal ingress correction if attributable, then one bounded B qualification; do not extend to product motion or full port before completeness. If no credible fix, park and move to next factor.",
+        "native_contrast": {
+          "scope": "ACTUAL_ISOLATED_NATIVE_EXECUTOR_COST_CONTRAST_NOT_PRODUCT",
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T065106Z-300006",
+          "records_per_arm": 4096,
+          "subscriptions": 36,
+          "raw_bytes_order_state_equal": true,
+          "cpu_a_s": 1.682029053,
+          "cpu_b_s": 0.6234384159999999,
+          "cpu_saved_s": 1.058590637,
+          "cpu_reduction_pct": 62.93533605212942,
+          "cpu_per_record_a_us": 410.6516242675781,
+          "cpu_per_record_b_us": 152.20664453125,
+          "wall_a_s": 1.7359605464999999,
+          "wall_b_s": 0.860040107,
+          "wall_reduction_pct": 50.45739324352784,
+          "native_main_cpu_s": 0.3386169245,
+          "native_process_cpu_s": 0.4863601245,
+          "bridge_cpu_s": 0.10556061050000001,
+          "consumer_cpu_s": 0.17926088099999998,
+          "conservative_b_native_process_plus_consumer_s": 0.771181616,
+          "publisher_a_s": 0.043961682,
+          "publisher_b_s": 0.1605044475,
+          "a_repeat_relative_pct": 0.037739776186850094,
+          "b_repeat_relative_pct": 2.849276455238514,
+          "b_max_delivery_ms": 0.415244,
+          "receipt_sha256": "c154f0eb3c4e4d34c9ddce5936831910d855fd39e3c2b5886f5c112ab0b77e61",
+          "harness_failures": [
+            {
+              "stage": "FIRST_NAMESPACE",
+              "reason": "Invalid ROS topic token starting with digit; zero measurements"
+            },
+            {
+              "stage": "FIRST_NATIVE_ARM",
+              "reason": "Socket receive timeout, cleanup child wait timed out; no native valid result; no residual process on subsequent read-only inspection. Exact failing sequence not logged in first attempt."
+            }
+          ],
+          "bounded_recovery": "Native start handshake after spin_once(0), 250ms settle outside measured driver window, stop loop on rclcpp::ok, bounded terminate/kill, per-seq timeout diagnostics. Retain earlier successful A1 receipt from actual stdout; B2/B3/A4 completed under revised harness; interrupted ABBA not uninterrupted. Root cause of first timeout not definitively proven.",
+          "decision": "COMPONENT_EFFECT_POSITIVE_READY_NATIVE_INGRESS_CONTRACT_QUALIFICATION",
+          "product_acceptance": false,
+          "goal_pass": false
+        },
+        "native_contrast_evidence": [
+          "docs/reports/smartdish/e/performance/evidence/p4_native_ingress/result.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_ingress/native_ingress.cpp",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_ingress/compare_ingress.py",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_ingress/CMakeLists.txt",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_ingress/first_python_valid_receipt.json"
+        ],
+        "native_contract": {
+          "scope": "NATIVE_INGRESS_INTERFACE_COMPONENT_QUALIFICATION_NOT_PRODUCT",
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T065106Z-300006",
+          "selected_span_s": 4.613795089,
+          "subscriptions": 36,
+          "negative_frame_tests_pass": 14,
+          "duplicate_header_and_epoch_test": "PASS",
+          "nominal_expected": 4096,
+          "python_received": 4096,
+          "native_received": 3993,
+          "native_committed": 3993,
+          "shortfall": 103,
+          "shortfall_pct": 2.5146484375,
+          "native_qos_events": 0,
+          "nominal_result": "HOLD_INCOMPLETE",
+          "backpressure": {
+            "committed": 4,
+            "fault": "IPC_BACKPRESSURE",
+            "qos_events": 0,
+            "received": 5,
+            "status": "FAULT"
+          },
+          "disconnect": {
+            "committed": 0,
+            "fault": "IPC_DISCONNECTED",
+            "qos_events": 0,
+            "received": 1,
+            "status": "FAULT"
+          },
+          "receipt_sha256": "f6ea791eb8bbd78e7c96179faaff3d0c28049303d42d9fb227646ce9e078e898",
+          "native_source_sha256": "c44c472f8d35e94a59da299f1f6f1e25b04204d783c8495721f51be3fe133984",
+          "postrun_idle": "PASS",
+          "decision": "HOLD_PACED_DDS_COMPLETENESS_NO_PRODUCT_ADMISSION",
+          "limitations": [
+            "B sender actual sent counter and consumer partial hashes/timing lost when harness wait timed out; 103 is expected-vs-native callback count, not proof of RMW loss or exact drop location. QoS events 0 does not prove no loss. Native bridge committed means socket write completed, not Python processed acknowledgement.",
+            "20ms write and 100ms receive age are diagnostic limits, not product safety deadlines. Actual live pose/TF receipt propagation, CM lifecycle/identity/heartbeat/registration/complete snapshot and real DDS error event injection not qualified.",
+            "Fault injection demonstrates receiver rejection and native exit, not actual product stop or propagated FaultLatch. FNV payload checksum noncryptographic; session token not auth. No product motion, no full CPU A/B from failed nominal arm."
+          ]
+        },
+        "native_contract_evidence": [
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/result.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/native_ingress.cpp",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/contract_screen.py",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/contract_screen_first.py",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/CMakeLists.txt",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/A_paced/receipt.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/B_paced/native.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/B_paced/native.log",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/B_backpressure/receipt.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_native_contract/B_disconnect/receipt.json"
+        ]
       },
       "mppi_release": {
         "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
@@ -6089,20 +6201,7 @@
           ],
           "scope": "COMPONENT_PREFLIGHT_NOT_ACTUAL_ROUTE"
         },
-        "active_claim": {
-          "id": "P4_MPPI_23569ed_300012",
-          "parent_head": "86b10ce1fe9f69b0ab3bfcf6257db8750ee77ae1",
-          "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
-          "baseline_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-          "run_id": "20261203T133800Z-300012",
-          "arm": "B1_LOADED",
-          "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
-          "factor": "MPPI_BATCH_1500",
-          "created_at": "2026-12-03T13:38:00Z",
-          "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
-          "retry_of": "20261203T125818Z-300011",
-          "retry_index": 1
-        },
+        "active_claim": null,
         "product_acceptance": false,
         "failed_attempts": [
           {
@@ -6170,17 +6269,253 @@
             "evidence_path": "docs/reports/smartdish/e/performance/evidence/p4_mppi/300011_first_fault.json"
           }
         ],
-        "dispatch": {
-          "job": "job_db1d16176dd8",
-          "run_id": "20261203T133800Z-300012",
-          "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
-          "release_join": "6e4962628185c9c36d879a43fa4ca42cec5d2d24",
-          "claim_id": "P4_MPPI_23569ed_300012",
-          "status": "DISPATCH_ACCEPTED_RUNNING",
-          "execution_origin": "CHAT_TOOL_SENTINELX",
-          "retry_index": 1,
-          "product_acceptance": false
+        "first_valid_candidate": {
+          "job_id": "job_db1d16176dd8",
+          "exit_code": 1,
+          "duration_s": 484.18,
+          "started_at": "2026-12-03T13:39:11.485751+00:00",
+          "finished_at": "2026-12-03T13:47:15.670563+00:00",
+          "first_error": "P3_SHUTDOWN_RED",
+          "scope": "POST_MISSION_SHUTDOWN_RED_DIAGNOSTIC_ONLY",
+          "archive_sha256": "b9d997733376e6a8e7ca682fdd27d0c6fffa3793e1361eaff82dbeacff56dbae",
+          "independent_review": "PASS",
+          "comparison": "CANDIDATE_EFFECT_REQUIRES_REPEAT",
+          "full_review_sha256": "c0a240be7e19bc3978778fa5b906d3961596e65463f279f318b93f4e1c8dd502",
+          "comparison_sha256": "ee5cf2ef50ba1f1d931391d933cd622bf3d67a6966244e7b007b27068f8cef18",
+          "claim": {
+            "id": "P4_MPPI_23569ed_300012",
+            "parent_head": "86b10ce1fe9f69b0ab3bfcf6257db8750ee77ae1",
+            "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+            "baseline_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run_id": "20261203T133800Z-300012",
+            "arm": "B1_LOADED",
+            "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
+            "factor": "MPPI_BATCH_1500",
+            "created_at": "2026-12-03T13:38:00Z",
+            "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+            "retry_of": "20261203T125818Z-300011",
+            "retry_index": 1
+          },
+          "dispatch": {
+            "job": "job_db1d16176dd8",
+            "run_id": "20261203T133800Z-300012",
+            "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+            "release_join": "6e4962628185c9c36d879a43fa4ca42cec5d2d24",
+            "claim_id": "P4_MPPI_23569ed_300012",
+            "status": "DISPATCH_ACCEPTED_RUNNING",
+            "execution_origin": "CHAT_TOOL_SENTINELX",
+            "retry_index": 1,
+            "product_acceptance": false
+          },
+          "reviewer_source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+          "receipt_path": "docs/reports/smartdish/e/performance/evidence/p4_mppi/300012/full_review.json",
+          "comparison_path": "docs/reports/smartdish/e/performance/evidence/p4_mppi/300012/comparison.json",
+          "product_acceptance": false,
+          "goal_pass": false
+        },
+        "replication_terminal": {
+          "claim": {
+            "id": "P4_MPPI_23569ed_300013",
+            "parent_head": "0e84a23f897a317099828f1c25a3a68fe6dc76de",
+            "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+            "baseline_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run_id": "20261203T135024Z-300013",
+            "arm": "B1_LOADED",
+            "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
+            "factor": "MPPI_BATCH_1500",
+            "created_at": "2026-12-03T13:50:24Z",
+            "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+            "replication_of": "20261203T133800Z-300012",
+            "replication_index": 1,
+            "prior_failure_retry_exhausted": true
+          },
+          "dispatch": {
+            "job": "job_a00664326280",
+            "run_id": "20261203T135024Z-300013",
+            "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+            "release_join": "2619585b59ac16be70c684bdbb446016833bb518",
+            "claim_id": "P4_MPPI_23569ed_300013",
+            "status": "DISPATCH_ACCEPTED_RUNNING",
+            "execution_origin": "CHAT_TOOL_SENTINELX",
+            "replication_index": 1,
+            "replication_of": "20261203T133800Z-300012",
+            "product_acceptance": false
+          },
+          "job_id": "job_a00664326280",
+          "exit_code": 1,
+          "duration_s": 478.6,
+          "started_at": "2026-12-03T13:51:05.654949+00:00",
+          "finished_at": "2026-12-03T13:59:04.250102+00:00",
+          "first_error": "P3_SHUTDOWN_RED",
+          "independent_qa_error": "P3_QA_PHYSICAL",
+          "archive_sha256": "5e3e934474a64cbccf1c04ecdb5b25e78e04951bc245ffd7d1539552d15b46de",
+          "qa_failure_sha256": "69644c135ceba835d5b67987dba60dc544f606d829a927334ca4b50043718846",
+          "physical_failure_detail_sha256": "ccb85ae5de58f0623b35d0621fd2323fc4e34e0923c71a2f56751afc99d87b14",
+          "detail_path": "docs/reports/smartdish/e/performance/evidence/p4_mppi/300013/physical_failure_detail.json",
+          "failure_path": "docs/reports/smartdish/e/performance/evidence/p4_mppi/300013/qa_failure.json",
+          "unqualified_drift_pp": {
+            "ALL_ACTIVE": 0.857450573208729,
+            "TO_HOME": 1.071771037948266,
+            "TO_RETURN": 0.5614455128349294,
+            "TO_TABLE": -0.04697276984559906
+          },
+          "formal_replication": "HOLD_PHYSICAL_FAIL",
+          "claim_status": "CLOSED_NO_RETRY",
+          "product_acceptance": false,
+          "goal_pass": false
+        },
+        "decision": "PARK_POSITIVE_PERFORMANCE_SINGLE_VALID_RECEIPT_REPLICATION_PHYSICAL_HOLD"
+      },
+      "completed_factors": [
+        {
+          "id": "P4_01_CONTACT_FIELDS_DIRECT",
+          "decision": "COMPONENT_PASS_NOT_PROMOTED_LOW_ABSOLUTE_COST"
+        },
+        {
+          "id": "P4_02_EXISTING_MPPI_BATCH_1500",
+          "screen": {
+            "scope": "P4_EXISTING_QW06_CANDIDATE_SCREEN_NOT_RUNTIME",
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "run": "20261203T065106Z-300006",
+            "nav2_yaml_sha256": "140d9f9f0c607dfabe9a9e15e44dbd4e97e7b3bbb12b4a126838e1c2b3da83c1",
+            "single_factor_verified": true,
+            "baseline_batch": 2000,
+            "candidate_batch": 1500,
+            "candidate_canonical_sha256": "006e958d56ebee2a0ef79f8fcaea8fa1e1a4f4fc424e8ee0f55aef6de7986d57",
+            "time_steps": 56,
+            "model_dt": 0.05,
+            "iteration_count": 1,
+            "trajectory_samples_reduction_fraction": 0.25,
+            "speed_accel_limits_unchanged": true,
+            "all_other_yaml_values_equal": true,
+            "actual_candidate_runtime": false,
+            "product_acceptance": false
+          },
+          "priority": "EXISTING_SINGLE_FACTOR_CANDIDATE_NOT_PAYLOAD_CAUSAL_PROOF",
+          "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "scope": "REUSE_EXISTING_QW06_GENERATOR_NO_MIXED_FACTOR",
+          "next": "Review actual runtime parameter wiring and admitted P4-only release; isolate from parked P4-01, implement minimum integration and qualify same-condition loaded comparison. Do not alter P3 admission or run P3 again. If higher-impact safe existing candidate is proven by source/actual evidence, prefer it and document why.",
+          "status": "PARK_POSITIVE_PERFORMANCE_SINGLE_VALID_RECEIPT_REPLICATION_PHYSICAL_HOLD",
+          "integration_scope": "P4 distinct claim on existing loaded route machinery; frozen P3 read-only readiness reuse; exact normalized params baseline and live batch verification; parked adapter restored",
+          "decision": "PARK_POSITIVE_PERFORMANCE_SINGLE_VALID_RECEIPT_REPLICATION_PHYSICAL_HOLD"
+        },
+        {
+          "id": "P4_03_ECM_TICK_TSV_SERIALIZATION_SCREEN",
+          "status": "READY_READ_ONLY_COST_SCREEN",
+          "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "scope": "NO_MOTION_OR_SOURCE_CHANGE_FIRST; OBSERVER_POSTUPDATE_TSV_ENCODING_ONLY",
+          "basis": "Existing Observer.cc per-step synchronous stream formatting, 38 fields, every-step output, existing QW05 pair-set optimization preserved. Baseline process aggregates show payload-associated overhead, not function attribution.",
+          "gate": "Use existing raw source data to screen absolute serial-path cost, byte exact parity, existing flush/order/identity/error semantics. Require credible critical-path benefit >=3pp before runtime implementation; if subthreshold park. Do not optimize solver/physics by changing accuracy or contact contract.",
+          "exclude": [
+            "P3 rerun",
+            "MPPI 1500 promotion or further automatic retry",
+            "contact pair container reimplementation",
+            "trigger/pose transport experiments with prior subthreshold result",
+            "shutdown repair expansion",
+            "sensor/physics/safety relaxation"
+          ],
+          "product_acceptance": false,
+          "decision": "PARK_SUBTHRESHOLD_ABSOLUTE_COST",
+          "evidence": "docs/reports/smartdish/e/performance/evidence/p4_ecm_tsv/cost_screen.json"
         }
+      ],
+      "owner_persistent_screen": {
+        "scope": "ACTUAL_OWNER_TYPED_CALLBACK_PERSISTENT_EXECUTOR_ABBA_NOT_PRODUCT",
+        "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+        "run_id": "20261203T065106Z-300006",
+        "records_per_arm": 8192,
+        "subscriptions": 35,
+        "mean_spin_cpu_a_s": 4.6264923055,
+        "mean_spin_cpu_b_s": 4.546367737,
+        "spin_cpu_saved_s": 0.08012456850000049,
+        "spin_cpu_reduction_pct": 1.7318642982448673,
+        "mean_wall_a_s": 4.741998066500001,
+        "mean_wall_b_s": 4.6605991605,
+        "wall_reduction_pct": 1.716552914161773,
+        "mean_process_cpu_a_s": 4.745283963,
+        "mean_process_cpu_b_s": 4.6646811715,
+        "mean_callback_a_s": 0.1280978365,
+        "mean_callback_b_s": 0.12562370750000001,
+        "a_repeat_relative_pct": 1.384781617897372,
+        "b_repeat_relative_pct": 0.5297443012362248,
+        "normalized_state_equal": true,
+        "contact_rows_per_arm": 13024,
+        "ownership_probe": {
+          "global_membership_after_legacy_spin": false,
+          "node_executor_is_persistent": false,
+          "persistent_membership_after_legacy_spin": false
+        },
+        "receipt_sha256": "ea4e12554d1aa04c61b3b5925682113873f91d1ef4467ec9de29dbb424f8e803",
+        "decision": "PARK_SMALL_COMPONENT_EFFECT_AND_SHARED_NODE_OWNERSHIP_RISK",
+        "product_acceptance": false,
+        "goal_pass": false,
+        "evidence_paths": [
+          "docs/reports/smartdish/e/performance/evidence/p4_owner_persistent/result.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_owner_persistent/owner_executor_screen.py"
+        ],
+        "scope_audit": [
+          "scripts/smartdish_a04_no_goal.py:94,329",
+          "src/smartdish_robot/smartdish_robot/product_runtime.py:221",
+          "src/smartdish_robot/smartdish_robot/product_physics.py:94"
+        ],
+        "next_recommendation": "Gazebo GUI isolated display-only cost screen with pinned GUI configuration, existing camera/physics/safety/GUI retained; no repeat prior RViz binary contrast. Native ingress qualification remains queued and unchanged pending explicit priority selection."
+      },
+      "gui_viewport_screen": {
+        "scope": "GUI_VIEWPORT_ONLY_NO_MOTION_SCREEN",
+        "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+        "run_id": "20261203T065106Z-300006",
+        "job_id": "job_5fbbfc189263",
+        "wrapper_exit_code": 0,
+        "actual_window_match_all_4": true,
+        "window_area_reduction_pct": 43.19526627218935,
+        "mean_gui_cpu_a_s": 8.545,
+        "mean_gui_cpu_b_s": 7.945,
+        "gui_cpu_saved_s": 0.5999999999999996,
+        "gui_cpu_reduction_pct": 7.021650087770626,
+        "mean_gui_cores_a": 0.7120529657669907,
+        "mean_gui_cores_b": 0.662061254682107,
+        "mean_server_cpu_a_s": 12.05,
+        "mean_server_cpu_b_s": 11.76,
+        "server_cpu_reduction_pct": 2.40663900414938,
+        "mean_combined_cpu_a_s": 20.595,
+        "mean_combined_cpu_b_s": 19.705,
+        "combined_cpu_reduction_pct": 4.321437242049042,
+        "gui_a_repeat_relative_pct": 5.734347571679327,
+        "gui_b_repeat_relative_pct": 6.922592825676535,
+        "mean_rtf_a": 0.9999575367188622,
+        "mean_rtf_b": 0.9999668227915639,
+        "rtf_delta_pp": 0.0009286072701675252,
+        "sensor_topics_unchanged": true,
+        "sensor_sample_topics": [
+          "/camera/image_raw",
+          "/scan",
+          "/smartdish/tray/image_raw"
+        ],
+        "ecm": {
+          "bad": 0,
+          "gaps": 0,
+          "rows": 74300
+        },
+        "gui_exit_all_0": true,
+        "server_exit_code": -11,
+        "server_shutdown": "RED_SIGSEGV",
+        "postrun_idle": "PASS",
+        "original_assets_unchanged": true,
+        "receipt_sha256": "6a02f4d312ee58e5d4d416e1df88bb67099e27b99f9fe19185aa9a46bed6905a",
+        "decision": "PARK_VIEWPORT_SMALL_COMPONENT_EFFECT_NO_PRODUCT_RTF_EVIDENCE",
+        "product_acceptance": false,
+        "goal_pass": false,
+        "limitations": [
+          "Actual X11 client window area, not render target pixels; stationary single server at RTF ceiling, no loaded route or full ROS stack; sample camera/scan once before ABBA, topic inventory after; no per-arm sensor rates or frame parity. GUI remaining field in original harness is placeholder {}, not proof of per-arm cleanup; actual GUI exit 0 and final independent SIM_IDLE_PASS confirmed. Server -11 despite ACK; no shutdown PASS. Original current GUI config is not historical B1 GUI fingerprint."
+        ],
+        "evidence_paths": [
+          "docs/reports/smartdish/e/performance/evidence/p4_gui_viewport/result.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_gui_viewport/gui_screen.py",
+          "docs/reports/smartdish/e/performance/evidence/p4_gui_viewport/baseline.config",
+          "docs/reports/smartdish/e/performance/evidence/p4_gui_viewport/candidate.config",
+          "docs/reports/smartdish/e/performance/evidence/p4_gui_viewport/gpu.txt"
+        ],
+        "next_recommendation": "Keep actual 1000x845 baseline unless operator prefers 800x600; no runtime promotion from screen. Investigate GUI-only render rate support or plugin cost only with verified single-factor mechanism; prioritize already positive Native Ingress contract qualification otherwise."
       }
     }
   }

@@ -1,0 +1,24 @@
+{
+  "baseline_run": "20261203T065106Z-300006",
+  "candidate_run": "20261203T133800Z-300012",
+  "decision": "CANDIDATE_EFFECT_REQUIRES_REPEAT",
+  "delta_pp": {
+    "ALL_ACTIVE": 7.76305336527941,
+    "TO_HOME": 15.55683104678206,
+    "TO_RETURN": 3.392982075135631,
+    "TO_TABLE": 10.17201984870949
+  },
+  "factor": "MPPI_BATCH_1500",
+  "fingerprint_match_except_authorized_params": true,
+  "geometry": {
+    "end_m": 0.010726845049135821,
+    "length_relative": 0.0005245747038198527,
+    "matched": true,
+    "max_resampled_m": 0.02813824283822652,
+    "start_m": 0.0017878969564572935
+  },
+  "goal_pass": false,
+  "product_acceptance": false,
+  "rtf80_measured": false,
+  "scope": "P4_SINGLE_FACTOR_MATCHED_DIAGNOSTIC_NOT_PRODUCT"
+}

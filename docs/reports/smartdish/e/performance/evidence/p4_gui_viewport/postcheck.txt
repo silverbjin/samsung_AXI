@@ -1,0 +1,15 @@
+SIM_IDLE_PASS
+result.json: OK
+baseline.config: OK
+candidate.config: OK
+a3a03a80688d8ee25dcf1007f564ae4a43c40ec6d42e71fb1ea4f0982b6b12f1  gui_screen.py
+db6757a25efb0e2771f09919be6b9a543d7d875ef01c9630c8e23ebaeaeb6a2a  ecm_ticks.tsv
+a9535924df08e2ee5b8207a7015b8284253eadd2ec9f033a18b28a7a27d5ed14  ecm_pairs.tsv
+d697d87b5aa456b640fd18a149d6c0863702bc4c581d44f0fe5297f93f86b94c  server.log
+db373783dcd58698b6f229624987c7ff6fe284427fea9de52bc02480aeb43604  gpu.txt
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle_pi"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:/home/jinho/.local/state/smartdish-e-product/7ad6a887ebcc5717909bbda1ab20af732fc7d6c6/runs/20261203T065106Z-300006/a04_live/session/static/transfer_robot.sdf:L141]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle_pi"]/link[@name="camera_rgb_frame"]/sensor[@name="camera"]/gz_frame_id:/home/jinho/.local/state/smartdish-e-product/7ad6a887ebcc5717909bbda1ab20af732fc7d6c6/runs/20261203T065106Z-300006/a04_live/session/static/transfer_robot.sdf:L379]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle_pi"]/link[@name="smartdish_product_tray"]/sensor[@name="smartdish_tray_rgb"]/gz_frame_id:/home/jinho/.local/state/smartdish-e-product/7ad6a887ebcc5717909bbda1ab20af732fc7d6c6/runs/20261203T065106Z-300006/a04_live/session/static/transfer_robot.sdf:L508]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33m[Wrn] [Ogre2Camera.cc:423] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[1;33m[Wrn] [Ogre2Camera.cc:423] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[1;33m[Wrn] [Component.hh:127] [0m[1;33mTrying to serialize component with data type [[0m[1;33mSt10shared_ptrIN3sdf3v147ElementEE[0m[1;33m], which doesn't have [0m[1;33m`operator<<`. Component will not be serialized.[0m[1;33m[0m

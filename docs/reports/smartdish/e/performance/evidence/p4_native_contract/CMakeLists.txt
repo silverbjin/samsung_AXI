@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(p4_native_ingress_screen LANGUAGES CXX)
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+add_executable(p4_native_ingress native_ingress.cpp)
+target_compile_features(p4_native_ingress PRIVATE cxx_std_17)
+ament_target_dependencies(p4_native_ingress rclcpp)

@@ -1,0 +1,24 @@
+{
+  "contact_fault": null,
+  "errors": [],
+  "expected_fault_pass": true,
+  "input_faults": {},
+  "max_age_ms": 0.0,
+  "mode": "B_backpressure",
+  "native": {
+    "committed": 4,
+    "fault": "IPC_BACKPRESSURE",
+    "qos_events": 0,
+    "received": 5,
+    "status": "FAULT"
+  },
+  "native_rc": 2,
+  "p99_age_ms": null,
+  "per_topic_exact": false,
+  "python_process_cpu_s": 0.035322594,
+  "python_reader_cpu_s": 0,
+  "received": 0,
+  "sent": 118,
+  "state_sha256": "386e452f7b6d25157bd21ea1079195297bb4fb4f12df16373a26ab76b72ca1da",
+  "wall_s": 0.160263203
+}

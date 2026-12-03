@@ -1,0 +1,17 @@
+{
+  "contact_fault": null,
+  "errors": [],
+  "input_faults": {},
+  "max_age_ms": 0.0,
+  "mode": "A_paced",
+  "native": null,
+  "native_rc": 0,
+  "p99_age_ms": 0.0,
+  "per_topic_exact": true,
+  "python_process_cpu_s": 3.090687642,
+  "python_reader_cpu_s": 2.762188355,
+  "received": 4096,
+  "sent": 4096,
+  "state_sha256": "54bab75317315f1dd51c8d45fdfe1b361f2ad0abacc6f61a3d3b0677e21beb07",
+  "wall_s": 4.614942334
+}

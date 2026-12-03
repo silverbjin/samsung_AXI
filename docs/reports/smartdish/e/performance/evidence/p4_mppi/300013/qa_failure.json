@@ -1,0 +1,5 @@
+{
+  "error": "ValueError('P3_QA_PHYSICAL')",
+  "product_acceptance": false,
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"/home/jinho/samsung_AXI_e_product_recovery/23569ed12ce01dd37564d8d4ac92b375fa5db793/scripts/smartdish_qw_to_return_p3_review.py\", line 217, in archive\n    return review(p,source,run,arm,i[\"tar_sha256\"],p4=p4)|i\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jinho/samsung_AXI_e_product_recovery/23569ed12ce01dd37564d8d4ac92b375fa5db793/scripts/smartdish_qw_to_return_p3_review.py\", line 171, in review\n    need(physical[\"pass\"] and physical[\"completed_leg_count\"]==3,\"PHYSICAL\")\n  File \"/home/jinho/samsung_AXI_e_product_recovery/23569ed12ce01dd37564d8d4ac92b375fa5db793/scripts/smartdish_qw_to_return_p3_review.py\", line 20, in need\n    if not ok:raise ValueError(\"P3_QA_\"+code)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P3_QA_PHYSICAL\n"
+}
