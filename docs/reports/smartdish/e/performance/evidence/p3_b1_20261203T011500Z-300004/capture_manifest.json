@@ -1,0 +1,13 @@
+{
+  "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+  "arm": "B1_LOADED",
+  "claim_id": "P3_B1_52f751b_300004",
+  "full_review_receipt_sha256": "104024f8b1f1a09bfa24f1ddcae4584b86b074f017236633caeaf18aa9c5101f",
+  "goal_pass": false,
+  "product_acceptance": false,
+  "reviewer_exit": 0,
+  "reviewer_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+  "run_id": "20261203T011500Z-300004",
+  "runtime_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+  "scope": "OWNER_READ_ONLY_EXISTING_ARCHIVE_REPLAY"
+}

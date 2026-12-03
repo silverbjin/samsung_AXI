@@ -9,15 +9,15 @@
   "status": "DEVELOPMENT_INACTIVE_LIVE_GATES_HOLD",
   "activation": false,
   "next": {
-    "unit": "U05",
-    "status": "HOLD_LIVE_REPAIR_SCOPE_AND_PRODUCT_CLAIM"
+    "unit": "U04",
+    "status": "READY_PRODUCT_DISPATCH_ADMISSION_IMPLEMENTATION"
   },
   "units": [
     {
       "id": "U00",
       "title": "읽기 전용 감사",
       "depends_on": [],
-      "status": "OWNER_COST_CONFIRMED_REMAINING_LIVE_GATES_HOLD",
+      "status": "OWNER_COST_AND_B1_JOIN_VERIFIED_REMAINING_LIVE_GATES_HOLD",
       "evidence": [
         "PR95_HEAD:e06f4b42bfd49cd4a72d0e16bce91ce720850053",
         "PR94_HEAD:0a0687e26811aac5f2ba9d8b8961776f66c14beb",
@@ -30,11 +30,49 @@
         "2026-12-03 billing AI-credit and overall usage GET both HTTP404: gh reports missing user scope; no auth refresh or permission changes",
         "Product delegated-d.lock was free at observation, not ongoing authorization",
         "Browser connector could not access originating browser context; UI billing not verified. GitHub official budget REST endpoints are organization/enterprise, not personal budget proof.",
-        "2026-12-03 owner explicitly confirmed Copilot no-charge and remaining quota; independent API unavailable; exact numerical balance not supplied; no paid fallback"
+        "2026-12-03 owner explicitly confirmed Copilot no-charge and remaining quota; independent API unavailable; exact numerical balance not supplied; no paid fallback",
+        {
+          "scope": "INDEPENDENT_B1_HANDOFF_JOIN_NOT_NEW_REPAIR",
+          "product_head": "e95c60efb547cffe0c2e8c94ad4da83309c70043",
+          "runtime_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+          "reviewer_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+          "run_id": "20261203T011500Z-300004",
+          "claim_id": "P3_B1_52f751b_300004",
+          "claim_status": "CLOSED_FULL_RAW_JOIN",
+          "receipt_path": "docs/reports/smartdish/e/performance/evidence/p3_b1_20261203T011500Z-300004/full_review.json",
+          "receipt_sha256": "104024f8b1f1a09bfa24f1ddcae4584b86b074f017236633caeaf18aa9c5101f",
+          "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+          "manifest_sha256": "efeb6278236933ad57c7a81a597b045861cb4be14d24fe58e38880bbd9ab5ba8",
+          "ci_run": 47011034000,
+          "artifacts": [
+            15674757041,
+            15674053370,
+            15673886803
+          ],
+          "actual_sha_crc_pass": 3,
+          "joined_count": 1,
+          "active_claim": null,
+          "active_job": null,
+          "product_ci_in_progress": 1,
+          "lock_free_observation_only": true,
+          "receipt_bytes": 11912,
+          "rtf": 0.3281040329398197,
+          "route_points": 101,
+          "fingerprint_keys": 13,
+          "goal_uuid": "8297bb905c6140abba66b20293375803",
+          "loaded_entity_ids": [
+            159,
+            164,
+            169
+          ],
+          "next_product": "READY_P3_A1_EMPTY_ADMISSION",
+          "first_fault": "NONE_NEW",
+          "sentinelx_receipt": "script_job_2449ce47b86d47f48e2ab9acc86e57cc",
+          "product_acceptance": false
+        }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U00_READ_ONLY_AUDIT_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U00_R01_R02_B1_HANDOFF_SYNC_EDU_KO.md",
       "activation_blockers": [
-        "QW_B1_RAW_REPLAY_PASS_PRODUCT_LEDGER_JOIN_PENDING",
         "PRODUCT_DISPATCHER_LOCK_ADMISSION_AND_AUTONOMOUS_POLLING_NOT_PROVEN",
         "GENUINE_REGISTERED_UNRESOLVED_REPAIR_CONTRACT_MISSING"
       ]
@@ -286,7 +324,7 @@
       "limitations": [
         "Owner cost confirmed; independent billing API unavailable; no actual Copilot invocation or candidate publication",
         "Independent candidate test component executes only exact contract-matching change in temporary trusted source snapshot; real fault contract absent and actual writer/worker activation pending",
-        "B1 schema defect already repaired; product B1 ledger JOIN pending"
+        "B1 schema defect already repaired; B1 full JOIN verified; no new unresolved repair fault"
       ]
     },
     {
@@ -487,5 +525,44 @@
     "independent_api_verified": false,
     "exact_remaining_credits": null,
     "scope": "OWNER_ATTESTATION_NOT_BILLING_TELEMETRY"
+  },
+  "product_b1_handoff": {
+    "scope": "INDEPENDENT_B1_HANDOFF_JOIN_NOT_NEW_REPAIR",
+    "product_head": "e95c60efb547cffe0c2e8c94ad4da83309c70043",
+    "runtime_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+    "reviewer_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+    "run_id": "20261203T011500Z-300004",
+    "claim_id": "P3_B1_52f751b_300004",
+    "claim_status": "CLOSED_FULL_RAW_JOIN",
+    "receipt_path": "docs/reports/smartdish/e/performance/evidence/p3_b1_20261203T011500Z-300004/full_review.json",
+    "receipt_sha256": "104024f8b1f1a09bfa24f1ddcae4584b86b074f017236633caeaf18aa9c5101f",
+    "archive_sha256": "13dc685cf3559f1c06220c72daef8102fc93fd4a6d1c3e13f221579d5b14c25f",
+    "manifest_sha256": "efeb6278236933ad57c7a81a597b045861cb4be14d24fe58e38880bbd9ab5ba8",
+    "ci_run": 47011034000,
+    "artifacts": [
+      15674757041,
+      15674053370,
+      15673886803
+    ],
+    "actual_sha_crc_pass": 3,
+    "joined_count": 1,
+    "active_claim": null,
+    "active_job": null,
+    "product_ci_in_progress": 1,
+    "lock_free_observation_only": true,
+    "receipt_bytes": 11912,
+    "rtf": 0.3281040329398197,
+    "route_points": 101,
+    "fingerprint_keys": 13,
+    "goal_uuid": "8297bb905c6140abba66b20293375803",
+    "loaded_entity_ids": [
+      159,
+      164,
+      169
+    ],
+    "next_product": "READY_P3_A1_EMPTY_ADMISSION",
+    "first_fault": "NONE_NEW",
+    "sentinelx_receipt": "script_job_2449ce47b86d47f48e2ab9acc86e57cc",
+    "product_acceptance": false
   }
 }
