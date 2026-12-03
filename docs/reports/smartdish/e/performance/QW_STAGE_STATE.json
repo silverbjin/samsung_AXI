@@ -80,25 +80,38 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "P3_ROUTE_ARM_RUNNING",
+    "status": "READY_P3_A2_EMPTY_ADMISSION",
+    "arm": "A2_EMPTY",
     "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-    "run_id": "20261203T070613Z-300007",
-    "arm": "A1_EMPTY",
-    "claim": {
-      "id": "P3_A1_7ad6a887_300007",
-      "parent_head": "42b6be043c5d6abe01323ec6e8a8fcc90dc8296c",
-      "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+    "claim": null,
+    "job": null,
+    "prior_terminal_join": {
+      "status": "TERMINAL_JOINED_DIAGNOSTIC_SHUTDOWN_RED",
+      "claim_id": "P3_A1_7ad6a887_300007",
+      "claim_status": "CLOSED_FULL_RAW_JOIN",
+      "job": "job_7e0e07b2e05e",
       "run_id": "20261203T070613Z-300007",
-      "arm": "A1_EMPTY",
-      "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
-      "created_at": "2026-12-03T07:06:13.586Z",
-      "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
-      "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887"
+      "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+      "reviewer_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+      "archive_sha256": "fc02e733be4a27ce04a6fe7c18d02b3de13a6d98c23c80cd762f0e3a1820e0ca",
+      "full_review_receipt_path": "docs/reports/smartdish/e/performance/evidence/p3_a1_20261203T070613Z-300007/full_review.json",
+      "full_review_receipt_sha256": "f37dcefb3038383935e0d9aaf022cfec2ac9e2ab8974bcbba3f60b2a5adfad05",
+      "manifest_sha256": "f907c013b0737dc51a21e3757b69ee2c233df78a064570744b3ae9b9a63e00a8",
+      "observer_identity_path": "docs/reports/smartdish/e/performance/evidence/p3_a1_20261203T070613Z-300007/observer_identity.json",
+      "observer_identity_sha256": "57188e90c22aff8ca7abd60c72ec3fba3f4eb266acb6099ec1cfa6c71d8ffe39",
+      "goal_uuid": "dfd61e006be543c89c4e89a7b9267340",
+      "ci_run_id": 47052586186,
+      "ci_artifact_join": "PASS_3_OF_3",
+      "owner_acceptance": "HOLD",
+      "product_acceptance": false,
+      "local_started_at": "2026-12-03T07:06:39.239909+00:00",
+      "local_finished_at": "2026-12-03T07:13:25.654480+00:00",
+      "review_capture_started_at": "2026-12-03T08:18:38.385Z",
+      "review_capture_finished_at": "2026-12-03T08:18:56.689Z",
+      "execution_origin": "CHAT_TOOL_SENTINELX"
     },
-    "job": "job_7e0e07b2e05e",
     "product_acceptance": false,
-    "next_action": "Wait for actual A1 terminal. Verify EMPTY observer 9/9 ACK, child exit0, full independent receipt and fingerprint/route; close claim then A2. No duplicate dispatch.",
-    "release_join": "e9123fe983962399beb2998a2217cce6bc1cff1e"
+    "next_action": "Repaired EMPTY A1 full join, fingerprint matches B1. Acquire one new A2 claim at latest HEAD; same runtime; no duplicate. Final route/effect/drift comparison after four arms."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1517,7 +1530,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_OBSERVER_REPAIR_A1_RUNNING",
+    "status": "P3_OBSERVER_REPAIR_A1_JOINED_A2_READY",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1689,7 +1702,7 @@
       }
     },
     "p3": {
-      "status": "P3_OBSERVER_REPAIR_A1_RUNNING",
+      "status": "P3_OBSERVER_REPAIR_A1_JOINED_A2_READY",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -2839,32 +2852,685 @@
             "reviewer_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
             "full_review_receipt_path": "docs/reports/smartdish/e/performance/evidence/p3_b1_20261203T065106Z-300006/full_review.json",
             "full_review_receipt_sha256": "9d60c6452f139a2479ac29b6c25df8e4d29b949c2e1bb72cf936823ec481e148"
-          }
-        ],
-        "active_arm": {
-          "arm": "A1_EMPTY",
-          "run_id": "20261203T070613Z-300007",
-          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-          "status": "SENTINELX_RUNNING",
-          "claim": {
-            "id": "P3_A1_7ad6a887_300007",
-            "parent_head": "42b6be043c5d6abe01323ec6e8a8fcc90dc8296c",
+          },
+          {
+            "scope": "P3_INDEPENDENT_ROUTE_DIAGNOSTIC",
             "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
             "run_id": "20261203T070613Z-300007",
             "arm": "A1_EMPTY",
-            "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
-            "created_at": "2026-12-03T07:06:13.586Z",
-            "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
-            "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887"
-          },
-          "product_acceptance": false,
-          "job": "job_7e0e07b2e05e",
-          "release_join": "e9123fe983962399beb2998a2217cce6bc1cff1e",
-          "dispatch_registered_at": "2026-12-03T07:06:53.786Z",
-          "execution_origin": "CHAT_TOOL_SENTINELX",
-          "archive": "~/.local/state/smartdish-e-product/7ad6a887ebcc5717909bbda1ab20af732fc7d6c6/runs/20261203T070613Z-300007/a04-live.tar.gz",
-          "terminal_receipt": "~/.local/state/smartdish-rtf-stage-evidence/qw07-native-20261203T070613Z-300007/terminal_receipt.json"
-        },
+            "mode": "EMPTY",
+            "archive_sha256": "fc02e733be4a27ce04a6fe7c18d02b3de13a6d98c23c80cd762f0e3a1820e0ca",
+            "fingerprint": {
+              "host": "DESKTOP-EDHHFAG",
+              "renderer": "OpenGL renderer string: D3D12 (NVIDIA GeForce RTX 3060)",
+              "packages": "69c45f226249dfa3dc5d62560cb6f73a8d2e59cd068381e491b81026e341d427",
+              "robot": "15f443b1022361460d7238dd2aeca6a320c157f00175924e493a4c2dc75418d3",
+              "world": "074a29381cd769547f7015b19110c7cab48fe2384532642fcaad8e332573d10f",
+              "bridge": "f0641c7e00f6b5549db7003f582c9bbfb90435af1fb4a1c4fefee91d67e145da",
+              "params": "424a1e15861feb460e773884929cbe5c5cd0050748e283c74c4ed9e13227722b",
+              "map": "b73920d77e7e40577958b672dbf6a6fcc5e3bb1bcaeb4b018663bc5d101ef87a",
+              "localization": "67b40b1cbdb2eba004c8374676bb3f9cfb255d88b9be3809cd5c5f2cb8f7fc21",
+              "observer": "c78a698511d0c47a6531a62a786b0a5943a57af670d658aa214205a91c5b28dd",
+              "rviz_fps": 10,
+              "perf_profile": "ACCEPT",
+              "route_contract": "P3_ROUTE_ADMISSION_V2"
+            },
+            "leg": "TO_RETURN",
+            "start_station": "T03",
+            "destination_id": "DISH_RETURN",
+            "goal_uuid": "dfd61e006be543c89c4e89a7b9267340",
+            "rtf": {
+              "native_rtf": 0.5397164402015732,
+              "steady_rtf": 0.5397169607208259,
+              "native_real_to_steady": 1.0000009644309753,
+              "sim_ns": 65290000000,
+              "real_ns": 120970930542,
+              "wall_ns": 120970813874,
+              "samples": 1198,
+              "start_ns": 184618290694197,
+              "end_ns": 184739454961787,
+              "covered_start_ns": 184618386498810,
+              "covered_end_ns": 184739357312684
+            },
+            "all_metrics": {
+              "TO_TABLE": {
+                "native_rtf": 0.49509071159050144,
+                "steady_rtf": 0.4950929598429498,
+                "native_real_to_steady": 1.000004541091957,
+                "sim_ns": 42706000000,
+                "real_ns": 86258940029,
+                "wall_ns": 86258548321,
+                "samples": 853,
+                "start_ns": 184520107221486,
+                "end_ns": 184606559363550,
+                "covered_start_ns": 184520211279670,
+                "covered_end_ns": 184606469827991
+              },
+              "TO_RETURN": {
+                "native_rtf": 0.5397164402015732,
+                "steady_rtf": 0.5397169607208259,
+                "native_real_to_steady": 1.0000009644309753,
+                "sim_ns": 65290000000,
+                "real_ns": 120970930542,
+                "wall_ns": 120970813874,
+                "samples": 1198,
+                "start_ns": 184618290694197,
+                "end_ns": 184739454961787,
+                "covered_start_ns": 184618386498810,
+                "covered_end_ns": 184739357312684
+              },
+              "TO_HOME": {
+                "native_rtf": 0.5374732744972377,
+                "steady_rtf": 0.5374808647675374,
+                "native_real_to_steady": 1.0000141221352947,
+                "sim_ns": 56929000000,
+                "real_ns": 105919685129,
+                "wall_ns": 105918189338,
+                "samples": 1049,
+                "start_ns": 184746123904287,
+                "end_ns": 184852101520972,
+                "covered_start_ns": 184746125437136,
+                "covered_end_ns": 184852043626474
+              },
+              "ALL_ACTIVE": {
+                "native_rtf": 0.5327747678082893,
+                "steady_rtf": 0.5327750645853218,
+                "native_real_to_steady": 1.00000055704033,
+                "sim_ns": 176792000000,
+                "real_ns": 331832531648,
+                "wall_ns": 331832346804,
+                "samples": 3283,
+                "start_ns": 184520107221486,
+                "end_ns": 184852101520972,
+                "covered_start_ns": 184520211279670,
+                "covered_end_ns": 184852043626474
+              }
+            },
+            "route": {
+              "length_m": 6.965832260950627,
+              "start": [
+                2.67285055139172,
+                -1.8122000631185289
+              ],
+              "end": [
+                -3.7292540849838445,
+                -0.5886296185230017
+              ],
+              "resampled": [
+                [
+                  2.67285055139172,
+                  -1.8122000631185289
+                ],
+                [
+                  2.6601355821476784,
+                  -1.7437348585299683
+                ],
+                [
+                  2.6545029850940463,
+                  -1.674344662396397
+                ],
+                [
+                  2.657996532964862,
+                  -1.6048382232914573
+                ],
+                [
+                  2.673874731415991,
+                  -1.5371694943324645
+                ],
+                [
+                  2.702560376099466,
+                  -1.4883347266473541
+                ],
+                [
+                  2.6401379794932684,
+                  -1.5189066617003313
+                ],
+                [
+                  2.57364951719217,
+                  -1.5395611814044396
+                ],
+                [
+                  2.5054632696013264,
+                  -1.5537070427866486
+                ],
+                [
+                  2.4364181421849587,
+                  -1.5628322064130362
+                ],
+                [
+                  2.3669392439708314,
+                  -1.5676953582819337
+                ],
+                [
+                  2.29729778542904,
+                  -1.5688492700412686
+                ],
+                [
+                  2.22767833759651,
+                  -1.56670595765951
+                ],
+                [
+                  2.1582122566361712,
+                  -1.5615976279279469
+                ],
+                [
+                  2.088979772274298,
+                  -1.5539358557141894
+                ],
+                [
+                  2.01999999851924,
+                  -1.5442530926223481
+                ],
+                [
+                  1.9513568975701838,
+                  -1.5324232765759545
+                ],
+                [
+                  1.8831171260030424,
+                  -1.5184478159501573
+                ],
+                [
+                  1.815142973754203,
+                  -1.5032243682167614
+                ],
+                [
+                  1.7472383366539683,
+                  -1.4876924034729813
+                ],
+                [
+                  1.679348009651724,
+                  -1.472098139670141
+                ],
+                [
+                  1.6115324436098122,
+                  -1.4561820800710568
+                ],
+                [
+                  1.5438237561381931,
+                  -1.4398182492689418
+                ],
+                [
+                  1.4763413383475297,
+                  -1.4225459194739436
+                ],
+                [
+                  1.4090014527449957,
+                  -1.4047241705193982
+                ],
+                [
+                  1.3416743567018043,
+                  -1.3868540682488588
+                ],
+                [
+                  1.2741198984702313,
+                  -1.3698708790306935
+                ],
+                [
+                  1.2061817275872129,
+                  -1.3544907510598334
+                ],
+                [
+                  1.137995299327898,
+                  -1.340252879391532
+                ],
+                [
+                  1.069420614425628,
+                  -1.3280375972051337
+                ],
+                [
+                  1.000376436078526,
+                  -1.318861816461587
+                ],
+                [
+                  0.9309540941216108,
+                  -1.313229973500618
+                ],
+                [
+                  0.8613335482381477,
+                  -1.3111566223202946
+                ],
+                [
+                  0.7916875327450609,
+                  -1.3121877232447494
+                ],
+                [
+                  0.7221183253663649,
+                  -1.315659739121041
+                ],
+                [
+                  0.6526441800660419,
+                  -1.3207117154386154
+                ],
+                [
+                  0.5832159917933663,
+                  -1.3263691246637728
+                ],
+                [
+                  0.5137543453703424,
+                  -1.331592631494986
+                ],
+                [
+                  0.4441992175362932,
+                  -1.3353406124248368
+                ],
+                [
+                  0.37456079487682403,
+                  -1.336882389857594
+                ],
+                [
+                  0.304903486822584,
+                  -1.3367501662215526
+                ],
+                [
+                  0.23525210878331243,
+                  -1.3357778067784538
+                ],
+                [
+                  0.1656041000092825,
+                  -1.3345792438007198
+                ],
+                [
+                  0.0959539846305221,
+                  -1.3335107809920996
+                ],
+                [
+                  0.0263129609413299,
+                  -1.3319886034812527
+                ],
+                [
+                  -0.04327550655406797,
+                  -1.3289248264572402
+                ],
+                [
+                  -0.11272535008648651,
+                  -1.3235860150947987
+                ],
+                [
+                  -0.1819685171314299,
+                  -1.3160104262099652
+                ],
+                [
+                  -0.25104598458406946,
+                  -1.3070385849371093
+                ],
+                [
+                  -0.31997010626075323,
+                  -1.2969603395753686
+                ],
+                [
+                  -0.3886084526335539,
+                  -1.285095833097026
+                ],
+                [
+                  -0.456941793411005,
+                  -1.2715806934062228
+                ],
+                [
+                  -0.5250351573277285,
+                  -1.256900573873721
+                ],
+                [
+                  -0.5930343825141859,
+                  -1.2417881087814553
+                ],
+                [
+                  -0.6610059482855811,
+                  -1.2265518808036888
+                ],
+                [
+                  -0.7289091657992663,
+                  -1.2110139895410468
+                ],
+                [
+                  -0.7967776398102616,
+                  -1.19532518138848
+                ],
+                [
+                  -0.864868824205761,
+                  -1.1806380795187592
+                ],
+                [
+                  -0.9331568297260975,
+                  -1.166890104744501
+                ],
+                [
+                  -1.001509316499045,
+                  -1.1534656457093375
+                ],
+                [
+                  -1.0699919279021048,
+                  -1.1407277147675738
+                ],
+                [
+                  -1.1387947479485678,
+                  -1.1298654272284807
+                ],
+                [
+                  -1.2079168583665625,
+                  -1.1212544823700106
+                ],
+                [
+                  -1.2771606021441588,
+                  -1.1136667329805323
+                ],
+                [
+                  -1.3463695820817372,
+                  -1.10577174499351
+                ],
+                [
+                  -1.415397266992862,
+                  -1.0964374264178114
+                ],
+                [
+                  -1.4840783635015597,
+                  -1.0848310174656122
+                ],
+                [
+                  -1.5523773338239524,
+                  -1.0711466757668373
+                ],
+                [
+                  -1.6203741054275802,
+                  -1.0560264508600161
+                ],
+                [
+                  -1.688220100394368,
+                  -1.0402409113562352
+                ],
+                [
+                  -1.7558809640784392,
+                  -1.0236820603762087
+                ],
+                [
+                  -1.8233357908865266,
+                  -1.006301143019853
+                ],
+                [
+                  -1.8905765655078368,
+                  -0.9881120884453597
+                ],
+                [
+                  -1.9574880189100508,
+                  -0.9687456436063653
+                ],
+                [
+                  -2.0242388377736016,
+                  -0.948830644783267
+                ],
+                [
+                  -2.091038744743064,
+                  -0.9290810505385323
+                ],
+                [
+                  -2.157885727776918,
+                  -0.9094911888454161
+                ],
+                [
+                  -2.2247647710200145,
+                  -0.8900111885755873
+                ],
+                [
+                  -2.2917052366722954,
+                  -0.8707432352297243
+                ],
+                [
+                  -2.3586428668322394,
+                  -0.8514654086905521
+                ],
+                [
+                  -2.425556701966487,
+                  -0.8321051280450701
+                ],
+                [
+                  -2.492467966396991,
+                  -0.8127359654662316
+                ],
+                [
+                  -2.559363218931951,
+                  -0.793311600375293
+                ],
+                [
+                  -2.626153263641191,
+                  -0.7735295184161225
+                ],
+                [
+                  -2.692642304793679,
+                  -0.7527607426682069
+                ],
+                [
+                  -2.7586656870699775,
+                  -0.7305579748537375
+                ],
+                [
+                  -2.8241478464638856,
+                  -0.7068056779039892
+                ],
+                [
+                  -2.889172070313128,
+                  -0.6818248118650455
+                ],
+                [
+                  -2.9539195346070137,
+                  -0.6561337960861506
+                ],
+                [
+                  -3.018613225872125,
+                  -0.6303073534332424
+                ],
+                [
+                  -3.0834450250280976,
+                  -0.6048299969931727
+                ],
+                [
+                  -3.1485060099396307,
+                  -0.5799442113702711
+                ],
+                [
+                  -3.2138776127554207,
+                  -0.5558869925096197
+                ],
+                [
+                  -3.279649519863195,
+                  -0.5329492442349002
+                ],
+                [
+                  -3.346283841370061,
+                  -0.5126831987171082
+                ],
+                [
+                  -3.414265211250206,
+                  -0.4976084673600037
+                ],
+                [
+                  -3.483468156647305,
+                  -0.490068005178703
+                ],
+                [
+                  -3.553010385248178,
+                  -0.49246662741051067
+                ],
+                [
+                  -3.6209404634146867,
+                  -0.507341037256329
+                ],
+                [
+                  -3.683437572371761,
+                  -0.5376030616001528
+                ],
+                [
+                  -3.7292540849838445,
+                  -0.5886296185230017
+                ]
+              ]
+            },
+            "loaded_entity_ids": [],
+            "stop_review": "RAW_STOP_DWELL_REPLAY_PASS",
+            "physical_review": "P3_ECM_ROUTE_PASS",
+            "safety_review": "P3_SAFETY_CHAIN_PASS",
+            "safety_samples": {
+              "TO_TABLE": 52872,
+              "TO_RETURN": 79180,
+              "TO_HOME": 68462
+            },
+            "transfer_review": [
+              {
+                "operation": "EMPTY_WAIT",
+                "samples": 336
+              },
+              {
+                "operation": "EMPTY_WAIT",
+                "samples": 167
+              }
+            ],
+            "physical": {
+              "scope": "READ_ONLY_ECM_EVERY_PHYSICS_STEP_GEOMETRIC_SEPARATION_AND_POSITIVE_CONTACTS",
+              "mission_mode": "product",
+              "completed_leg_count": 3,
+              "phases": [
+                {
+                  "phase": "e-product_TO_TABLE",
+                  "start": 20706000000,
+                  "end": 64531000000,
+                  "ids": [],
+                  "samples": 43826,
+                  "first": 20706000000,
+                  "last": 64531000000,
+                  "previous_iteration": 64531,
+                  "max_gap_ns": 1000000,
+                  "minimum_clearance_m": 0.2971254111983572,
+                  "max_center_m": 0,
+                  "max_z_error_m": 0,
+                  "max_tilt_rad": 0,
+                  "minimum_mast_clearance_m": null,
+                  "positive_support_steps": 43826,
+                  "positive_tray_steps": 0,
+                  "unexpected_pairs": [],
+                  "errors": [],
+                  "support_evidence": {
+                    "ground": {
+                      "missing_steps": 0,
+                      "first_missing_sim_ns": null,
+                      "last_missing_sim_ns": null,
+                      "missing_sample_sim_ns": [],
+                      "max_consecutive_missing_steps": 0
+                    },
+                    "tray": {
+                      "missing_steps": 0,
+                      "first_missing_sim_ns": null,
+                      "last_missing_sim_ns": null,
+                      "missing_sample_sim_ns": [],
+                      "max_consecutive_missing_steps": 0
+                    }
+                  },
+                  "pass": true
+                },
+                {
+                  "phase": "e-product_TO_RETURN",
+                  "start": 71068000000,
+                  "end": 137424000000,
+                  "ids": [],
+                  "samples": 66357,
+                  "first": 71068000000,
+                  "last": 137424000000,
+                  "previous_iteration": 137424,
+                  "max_gap_ns": 1000000,
+                  "minimum_clearance_m": 0.40954647887470946,
+                  "max_center_m": 0,
+                  "max_z_error_m": 0,
+                  "max_tilt_rad": 0,
+                  "minimum_mast_clearance_m": null,
+                  "positive_support_steps": 66357,
+                  "positive_tray_steps": 0,
+                  "unexpected_pairs": [],
+                  "errors": [],
+                  "support_evidence": {
+                    "ground": {
+                      "missing_steps": 0,
+                      "first_missing_sim_ns": null,
+                      "last_missing_sim_ns": null,
+                      "missing_sample_sim_ns": [],
+                      "max_consecutive_missing_steps": 0
+                    },
+                    "tray": {
+                      "missing_steps": 0,
+                      "first_missing_sim_ns": null,
+                      "last_missing_sim_ns": null,
+                      "missing_sample_sim_ns": [],
+                      "max_consecutive_missing_steps": 0
+                    }
+                  },
+                  "pass": true
+                },
+                {
+                  "phase": "e-product_TO_HOME",
+                  "start": 140633000000,
+                  "end": 198601000000,
+                  "ids": [],
+                  "samples": 57969,
+                  "first": 140633000000,
+                  "last": 198601000000,
+                  "previous_iteration": 198601,
+                  "max_gap_ns": 1000000,
+                  "minimum_clearance_m": 0.35189605107444255,
+                  "max_center_m": 0,
+                  "max_z_error_m": 0,
+                  "max_tilt_rad": 0,
+                  "minimum_mast_clearance_m": null,
+                  "positive_support_steps": 57969,
+                  "positive_tray_steps": 0,
+                  "unexpected_pairs": [],
+                  "errors": [],
+                  "support_evidence": {
+                    "ground": {
+                      "missing_steps": 0,
+                      "first_missing_sim_ns": null,
+                      "last_missing_sim_ns": null,
+                      "missing_sample_sim_ns": [],
+                      "max_consecutive_missing_steps": 0
+                    },
+                    "tray": {
+                      "missing_steps": 0,
+                      "first_missing_sim_ns": null,
+                      "last_missing_sim_ns": null,
+                      "missing_sample_sim_ns": [],
+                      "max_consecutive_missing_steps": 0
+                    }
+                  },
+                  "pass": true
+                }
+              ],
+              "pass": true,
+              "negative_contact_inferred_from_silence": false
+            },
+            "ecm_tail": {
+              "complete_rows": 201831,
+              "excluded_post_route_tail": [
+                {
+                  "line": 201833,
+                  "fields": 22,
+                  "sim_ns": 201832000000,
+                  "sha256": "2c53ad5c661b97c11f94cf54d416ff45fc59807748a5023c14092c9480453093"
+                }
+              ],
+              "raw_sha256": "d61fcab1ca08243544e26b304b56659109a0bca35ca5fab4faf482e28a023170",
+              "derivative_sha256": "00f10f2e2506fd5770c0e0971b4874d10a47e7d44732e7c4eb1e1b7f5ba6083d"
+            },
+            "terminal_scope": "POST_MISSION_SHUTDOWN_RED_DIAGNOSTIC_ONLY",
+            "direct_velocity_commands": 0,
+            "ai_enabled": false,
+            "product_acceptance": false,
+            "goal_pass": false,
+            "tar_sha256": "fc02e733be4a27ce04a6fe7c18d02b3de13a6d98c23c80cd762f0e3a1820e0ca",
+            "internal_files": 132,
+            "expanded_bytes": 608128390,
+            "raw_spool_bytes": 370530668,
+            "intake_scope": "QW08_EXACT_NATIVE_SPOOL_CAP_STREAMED_HASHES",
+            "reviewer_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "full_review_receipt_path": "docs/reports/smartdish/e/performance/evidence/p3_a1_20261203T070613Z-300007/full_review.json",
+            "full_review_receipt_sha256": "f37dcefb3038383935e0d9aaf022cfec2ac9e2ab8974bcbba3f60b2a5adfad05"
+          }
+        ],
+        "active_arm": null,
         "completed_arms": [
           {
             "arm": "B1_LOADED",
@@ -2931,6 +3597,74 @@
               "local_finished_at": "2026-12-03T07:01:21.974750+00:00",
               "review_capture_started_at": "2026-12-03T07:04:57.588Z",
               "review_capture_finished_at": "2026-12-03T07:05:21.161Z",
+              "execution_origin": "CHAT_TOOL_SENTINELX"
+            }
+          },
+          {
+            "arm": "A1_EMPTY",
+            "run_id": "20261203T070613Z-300007",
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "status": "TERMINAL_JOINED_DIAGNOSTIC_SHUTDOWN_RED",
+            "claim": {
+              "id": "P3_A1_7ad6a887_300007",
+              "parent_head": "42b6be043c5d6abe01323ec6e8a8fcc90dc8296c",
+              "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+              "run_id": "20261203T070613Z-300007",
+              "arm": "A1_EMPTY",
+              "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
+              "created_at": "2026-12-03T07:06:13.586Z",
+              "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+              "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887"
+            },
+            "product_acceptance": false,
+            "job": "job_7e0e07b2e05e",
+            "release_join": "e9123fe983962399beb2998a2217cce6bc1cff1e",
+            "dispatch_registered_at": "2026-12-03T07:06:53.786Z",
+            "execution_origin": "CHAT_TOOL_SENTINELX",
+            "archive": "~/.local/state/smartdish-e-product/7ad6a887ebcc5717909bbda1ab20af732fc7d6c6/runs/20261203T070613Z-300007/a04-live.tar.gz",
+            "terminal_receipt": "~/.local/state/smartdish-rtf-stage-evidence/qw07-native-20261203T070613Z-300007/terminal_receipt.json",
+            "claim_status": "CLOSED_FULL_RAW_JOIN",
+            "terminal": {
+              "exit": 1,
+              "duration_s": 406.41,
+              "finished_at": "2026-12-03T07:13:25.654480+00:00",
+              "archive_sha256": "fc02e733be4a27ce04a6fe7c18d02b3de13a6d98c23c80cd762f0e3a1820e0ca",
+              "route_complete": true,
+              "goals_succeeded": 3,
+              "stop_verified": 3,
+              "observer_ack": 9,
+              "observer_children_exit": {
+                "recorder": 0,
+                "tf": 0
+              },
+              "remaining_processes": 0,
+              "shutdown": "RED",
+              "reviewer_join": "PASS_SCOPE_LIMITED",
+              "product_acceptance": false
+            },
+            "join": {
+              "status": "TERMINAL_JOINED_DIAGNOSTIC_SHUTDOWN_RED",
+              "claim_id": "P3_A1_7ad6a887_300007",
+              "claim_status": "CLOSED_FULL_RAW_JOIN",
+              "job": "job_7e0e07b2e05e",
+              "run_id": "20261203T070613Z-300007",
+              "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+              "reviewer_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+              "archive_sha256": "fc02e733be4a27ce04a6fe7c18d02b3de13a6d98c23c80cd762f0e3a1820e0ca",
+              "full_review_receipt_path": "docs/reports/smartdish/e/performance/evidence/p3_a1_20261203T070613Z-300007/full_review.json",
+              "full_review_receipt_sha256": "f37dcefb3038383935e0d9aaf022cfec2ac9e2ab8974bcbba3f60b2a5adfad05",
+              "manifest_sha256": "f907c013b0737dc51a21e3757b69ee2c233df78a064570744b3ae9b9a63e00a8",
+              "observer_identity_path": "docs/reports/smartdish/e/performance/evidence/p3_a1_20261203T070613Z-300007/observer_identity.json",
+              "observer_identity_sha256": "57188e90c22aff8ca7abd60c72ec3fba3f4eb266acb6099ec1cfa6c71d8ffe39",
+              "goal_uuid": "dfd61e006be543c89c4e89a7b9267340",
+              "ci_run_id": 47052586186,
+              "ci_artifact_join": "PASS_3_OF_3",
+              "owner_acceptance": "HOLD",
+              "product_acceptance": false,
+              "local_started_at": "2026-12-03T07:06:39.239909+00:00",
+              "local_finished_at": "2026-12-03T07:13:25.654480+00:00",
+              "review_capture_started_at": "2026-12-03T08:18:38.385Z",
+              "review_capture_finished_at": "2026-12-03T08:18:56.689Z",
               "execution_origin": "CHAT_TOOL_SENTINELX"
             }
           }
