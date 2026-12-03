@@ -11,6 +11,7 @@ class ProductAdmission(unittest.TestCase):
         self.latest=copy.deepcopy(self.product);self.latest_plan=copy.deepcopy(self.plan)
         # Historical admission regression uses the immutable retired cohort, not the current ledger.
         self.plan.pop("product_batch_handoff",None)
+        self.plan.pop("product_p4_handoff",None)
         p3=self.product["qw_to_return_payload_physics"]["p3"]
         self.r=copy.deepcopy(p3["previous_route_runtime_releases"][0]);p3["route_runtime_release"]=self.r
         p3.pop("final_diagnostic",None)
@@ -52,8 +53,18 @@ class ProductAdmission(unittest.TestCase):
 
     def test_actual_latest_frozen_handoff(self):
         j=evaluate(self.latest_plan,self.latest,b"","a"*40,"b"*40,active_ci=0)
-        self.assertEqual(j["status"],HANDOFF_HOLD);self.assertEqual(j["joined_count"],3)
-        self.assertNotIn("request",j);self.assertFalse(j["dispatch_authorized"])
+        self.assertEqual(j["status"],"WAIT_P4_EXISTING_PRODUCT_CLAIM_TERMINAL_JOIN");self.assertEqual(j["joined_count"],3)
+        self.assertEqual(j["p4_job"],"job_db1d16176dd8")
+        self.assertTrue(j["p3_frozen"]);self.assertNotIn("request",j);self.assertFalse(j["dispatch_authorized"])
+    def test_p4_mismatched_claim_no_dispatch(self):
+        self.latest["next"]["claim"]["id"]="wrong"
+        j=evaluate(self.latest_plan,self.latest,b"","a"*40,"b"*40,active_ci=0)
+        self.assertEqual(j["status"],"HOLD_P4_PRODUCT_OWNER_HANDOFF_REFRESH_REQUIRED")
+        self.assertFalse(j["dispatch_authorized"])
+    def test_p4_no_owner_authorization_no_dispatch(self):
+        del self.latest_plan["product_p4_handoff"]
+        j=evaluate(self.latest_plan,self.latest,b"","a"*40,"b"*40,active_ci=0)
+        self.assertEqual(j["status"],HANDOFF_HOLD)
     def test_old_plan_cannot_launch_current_frozen_product(self):
         j=evaluate(self.plan,self.latest,b"","a"*40,"b"*40,active_ci=0)
         self.assertEqual(j["status"],HANDOFF_HOLD);self.assertNotIn("request",j)

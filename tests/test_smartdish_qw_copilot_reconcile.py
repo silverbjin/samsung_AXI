@@ -80,3 +80,11 @@ class ReconcileTests(unittest.TestCase):
         p,_,body=prepare_report(self.plan,self.e,self.p,self.parent)
         self.assertEqual(p["next"],dict(unit="U04",status=HANDOFF_HOLD))
         self.assertIn(HANDOFF_HOLD,body);self.assertFalse(p["activation"])
+
+    def test_late_ack_preserves_p4_owner_wait(self):
+        self.plan["product_batch_handoff"]=dict(additional_retry="FROZEN_GOAL_FIRST")
+        self.plan["product_p4_handoff"]=dict(owner_authorization="OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203")
+        self.plan["next"]=dict(unit="U04",status="WAIT_P4_EXISTING_PRODUCT_CLAIM_TERMINAL_JOIN")
+        p,_,body=prepare_report(self.plan,self.e,self.p,self.parent)
+        self.assertEqual(p["next"],self.plan["next"])
+        self.assertFalse(p["activation"])

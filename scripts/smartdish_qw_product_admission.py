@@ -23,10 +23,34 @@ def evaluate(plan,product,raw_receipt,product_pin,controller_pin,*,active_ci):
             product["motion_authorization"]=="DELEGATED_DEV_OFF_ONLY_FINAL_OWNER_HOLD","PRODUCT_POLICY")
     if goal_first_frozen(plan,product):
         require(type(active_ci) is int and active_ci>=0,"CI_COUNT")
-        return dict(status=HANDOFF_HOLD,repo=REPO,product_sha=product_pin,controller_sha=controller_pin,
+        result=dict(status=HANDOFF_HOLD,repo=REPO,product_sha=product_pin,controller_sha=controller_pin,
                     runtime_sha=r["source_sha"],reviewer_sha=r["reviewer_source_sha"],joined_count=len(joined),
                     next_status=n["status"],active_ci=active_ci,ai_calls=0,dispatch_authorized=False,
                     motion_authorized=False,product_acceptance=False)
+        # P3 remains frozen. P4 authorization is a separate, read-only handoff.
+        h4=plan.get("product_p4_handoff",{});p4=p.get("p4",{})
+        auth="OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203"
+        if (n.get("task")=="P4_SINGLE_FACTOR_OPTIMIZATION" and
+            h4.get("owner_authorization")==p4.get("owner_authorization")==auth and
+            p4.get("p3_formal_hold_preserved") is True and
+            p["p3"].get("final_diagnostic",{}).get("formal_decision")=="HOLD_INCOMPLETE" and
+            r.get("active_arm") is None and h4.get("baseline_sha")==p4.get("baseline_runtime")==r["source_sha"] and
+            p4.get("product_acceptance") is False):
+            release=p4.get("mppi_release",{});c=n.get("claim");d=release.get("dispatch",{})
+            result.update(p3_frozen=True,p4_owner_authorized=True,p4_status=n["status"])
+            if (type(c) is dict and c==release.get("active_claim") and
+                c.get("scope")==release.get("scope")=="ONE_P4_GUI_AI_OFF_LOADED_REGRESSION" and
+                c.get("source_sha")==release.get("source_sha")==release.get("reviewer_source_sha")==h4.get("runtime_sha") and
+                c.get("factor")==release.get("factor")==h4.get("factor")=="MPPI_BATCH_1500" and
+                c.get("baseline_sha")==h4.get("baseline_sha") and
+                n.get("job") is not None and n["job"]==d.get("job") and
+                c.get("id")==d.get("claim_id") and c.get("run_id")==d.get("run_id") and
+                d.get("source_sha")==c.get("source_sha") and d.get("product_acceptance") is False):
+                result.update(status="WAIT_P4_EXISTING_PRODUCT_CLAIM_TERMINAL_JOIN",p4_claim=c["id"],p4_run=c["run_id"],
+                              p4_job=n["job"],p4_runtime_sha=c["source_sha"],retry_index=c.get("retry_index",0))
+            else:
+                result["status"]="HOLD_P4_PRODUCT_OWNER_HANDOFF_REFRESH_REQUIRED"
+        return result
     h=plan["product_b1_handoff"]
     require(r["scope"]=="WSL2_GUI_AI_OFF_SIMULATION_DIAGNOSTIC_ONLY" and r["policy"]=="P3_ROUTE_ADMISSION_V2"
             and r["source_sha"]==h["runtime_sha"] and r["reviewer_source_sha"]==h["runtime_sha"]

@@ -82,7 +82,12 @@ def prepare_report(plan,event,proof,current_head):
     p["units"][6]["evidence"].append(dict(event_id=eid,digest=digest,route=route,
         ack_artifact_sha256=proof.get("ack_artifact_sha256"),product_acceptance=False))
     if goal_first_frozen(p):
-        p["next"]={"unit":"U04","status":HANDOFF_HOLD}
+        # An unrelated ACK can seal evidence, not roll back a separate P4 handoff.
+        if (p.get("product_p4_handoff",{}).get("owner_authorization")=="OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203" and
+            p.get("next")=={"unit":"U04","status":"WAIT_P4_EXISTING_PRODUCT_CLAIM_TERMINAL_JOIN"}):
+            pass
+        else:
+            p["next"]={"unit":"U04","status":HANDOFF_HOLD}
     else:
         p["next"]={"unit":"U05","status":"HOLD_LIVE_REPAIR_SCOPE_BILLING_AND_PRODUCT_CLAIM"}
     body=("# U06 — deterministic inactive reconciliation\n"
