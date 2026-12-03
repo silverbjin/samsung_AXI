@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "P4_03_READY_READ_ONLY_COST_SCREEN",
+    "status": "P4_04_READY_READ_ONLY_FUNCTION_COST_SCREEN",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "P4-03 read-only cost screen from baseline archive and existing Observer.cc TSV formatting; no motion, no source change until justified; preserve MPPI HOLD and use baseline batch 2000 for next independent factor."
+    "next_action": "Screen actual Safety Shadow hot paths using existing source and raw evidence, no motion or source modification until justified. Keep all frozen/parked results. No product acceptance."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -5913,7 +5913,7 @@
       }
     },
     "p4": {
-      "status": "P4_03_READY_READ_ONLY_COST_SCREEN",
+      "status": "P4_04_READY_READ_ONLY_FUNCTION_COST_SCREEN",
       "owner_authorization": "OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203",
       "p3_formal_hold_preserved": true,
       "p3_diagnostic_basis": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
@@ -5972,20 +5972,21 @@
         "whole_rtf_measured": false
       },
       "next_factor": {
-        "id": "P4_03_ECM_TICK_TSV_SERIALIZATION_SCREEN",
-        "status": "READY_READ_ONLY_COST_SCREEN",
+        "id": "P4_04_SAFETY_SHADOW_HOTPATH_COST_ATTRIBUTION",
+        "status": "READY_READ_ONLY_FUNCTION_COST_SCREEN",
         "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-        "scope": "NO_MOTION_OR_SOURCE_CHANGE_FIRST; OBSERVER_POSTUPDATE_TSV_ENCODING_ONLY",
-        "basis": "Existing Observer.cc per-step synchronous stream formatting, 38 fields, every-step output, existing QW05 pair-set optimization preserved. Baseline process aggregates show payload-associated overhead, not function attribution.",
-        "gate": "Use existing raw source data to screen absolute serial-path cost, byte exact parity, existing flush/order/identity/error semantics. Require credible critical-path benefit >=3pp before runtime implementation; if subthreshold park. Do not optimize solver/physics by changing accuracy or contact contract.",
+        "scope": "Existing safety shadow process; exact existing product-equivalent callback/snapshot/writer behavior, no motion first",
+        "basis": "B1 224.29 CPU-s, MPPI valid 203.68 CPU-s, about 1.05 cores both; processes.json confirms safety child. Function attribution not yet measured. Existing QW04 persistent executor, native contact projection and offline TF retained.",
+        "gate": "Bounded offline actual input replay or isolated no-motion component profile. Identify single high-cost equivalent operation and quantify absolute cost; no reduced safety checking, message loss, queue change or contract relaxation. Require credible >=3pp critical path benefit before runtime candidate; if subthreshold or no attribution park.",
         "exclude": [
           "P3 rerun",
-          "MPPI 1500 promotion or further automatic retry",
-          "contact pair container reimplementation",
-          "trigger/pose transport experiments with prior subthreshold result",
-          "shutdown repair expansion",
-          "sensor/physics/safety relaxation"
+          "MPPI promotion",
+          "ECM TSV implementation",
+          "QW04 persistent executor redevelopment",
+          "Safety gate weakening",
+          "new paid services"
         ],
+        "evidence": "docs/reports/smartdish/e/performance/evidence/p4_ecm_tsv/resource_screen.json",
         "product_acceptance": false
       },
       "mppi_release": {
@@ -6263,6 +6264,25 @@
           "status": "PARK_POSITIVE_PERFORMANCE_SINGLE_VALID_RECEIPT_REPLICATION_PHYSICAL_HOLD",
           "integration_scope": "P4 distinct claim on existing loaded route machinery; frozen P3 read-only readiness reuse; exact normalized params baseline and live batch verification; parked adapter restored",
           "decision": "PARK_POSITIVE_PERFORMANCE_SINGLE_VALID_RECEIPT_REPLICATION_PHYSICAL_HOLD"
+        },
+        {
+          "id": "P4_03_ECM_TICK_TSV_SERIALIZATION_SCREEN",
+          "status": "READY_READ_ONLY_COST_SCREEN",
+          "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "scope": "NO_MOTION_OR_SOURCE_CHANGE_FIRST; OBSERVER_POSTUPDATE_TSV_ENCODING_ONLY",
+          "basis": "Existing Observer.cc per-step synchronous stream formatting, 38 fields, every-step output, existing QW05 pair-set optimization preserved. Baseline process aggregates show payload-associated overhead, not function attribution.",
+          "gate": "Use existing raw source data to screen absolute serial-path cost, byte exact parity, existing flush/order/identity/error semantics. Require credible critical-path benefit >=3pp before runtime implementation; if subthreshold park. Do not optimize solver/physics by changing accuracy or contact contract.",
+          "exclude": [
+            "P3 rerun",
+            "MPPI 1500 promotion or further automatic retry",
+            "contact pair container reimplementation",
+            "trigger/pose transport experiments with prior subthreshold result",
+            "shutdown repair expansion",
+            "sensor/physics/safety relaxation"
+          ],
+          "product_acceptance": false,
+          "decision": "PARK_SUBTHRESHOLD_ABSOLUTE_COST",
+          "evidence": "docs/reports/smartdish/e/performance/evidence/p4_ecm_tsv/cost_screen.json"
         }
       ]
     }

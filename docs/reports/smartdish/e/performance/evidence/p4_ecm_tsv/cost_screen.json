@@ -1,0 +1,41 @@
+{
+  "scope": "OFFLINE_SERIALIZATION_COST_SCREEN_NOT_RUNTIME",
+  "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "run": "20261203T065106Z-300006",
+  "archive_sha256": "57d9fbf1e480e2d6dfa401c8e8d0f87935f477301c479ae174eda02eebdcb07e",
+  "raw_ecm_sha256": "34e2fe876b45ee92d155e5e3bc49707374929b4160eb44a11b15380a69fd227e",
+  "rows": 66934,
+  "input_bytes": 44446320,
+  "input_output_sha256": "83493ffdfa4fa11a002eeded3c445652bfcd9731c541f3da8b5563b07bd1bc96",
+  "byte_exact_all_4": true,
+  "compiler": "g++ 13.3.0 -O2 -std=c++17",
+  "host": "DESKTOP-EDHHFAG WSL2",
+  "baseline": [
+    {
+      "cpu_s": 0.40864,
+      "wall_s": 0.40866
+    },
+    {
+      "cpu_s": 0.415843,
+      "wall_s": 0.415863
+    }
+  ],
+  "candidate": [
+    {
+      "cpu_s": 0.155961,
+      "wall_s": 0.155975
+    },
+    {
+      "cpu_s": 0.152363,
+      "wall_s": 0.152366
+    }
+  ],
+  "mean_wall_baseline_s": 0.4122615,
+  "mean_wall_candidate_s": 0.1541705,
+  "wall_saved_s": 0.258091,
+  "required_wall_saved_s": 19.080619103603254,
+  "illustrative_delta_pp": 0.037022395057706436,
+  "decision": "PARK_SUBTHRESHOLD_ABSOLUTE_COST",
+  "limitations": "Offline predecoded input, buffered scratch filesystem, no live scheduling or ECM traversal cost; relative improvement not whole-system RTF. Source untouched; no new runtime.",
+  "product_acceptance": false
+}
