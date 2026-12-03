@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U02",
-    "status": "READY_INERT_RELAY_NATIVE_CI_PROBE"
+    "status": "WAIT_INERT_RELAY_PRODUCER_RECEIVER_JOIN"
   },
   "units": [
     {
@@ -58,7 +58,7 @@
       "depends_on": [
         "U01"
       ],
-      "status": "PARTIAL_COMPONENT_TEST_PASS_INACTIVE",
+      "status": "INERT_RELAY_PROBE_REQUESTED",
       "evidence": [
         "SentinelX Windows Python isolated temp:14/14 PASS",
         "WSL2 collector:12/12 PASS",
@@ -76,7 +76,8 @@
           "status": "HISTORICAL_READ_ONLY",
           "zip_crc_verified": true
         },
-        "WSL2 inert relay fixture 12/12 PASS"
+        "WSL2 inert relay fixture 12/12 PASS",
+        "Inert relay request: fixed historical artifact, no AI or Local; await exact source CI"
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U02_EXPLICIT_DISPATCH_EDU_KO.md",
       "limitations": [
