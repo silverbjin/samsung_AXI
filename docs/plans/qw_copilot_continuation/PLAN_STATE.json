@@ -9,8 +9,8 @@
   "status": "DEVELOPMENT_INACTIVE",
   "activation": false,
   "next": {
-    "unit": "U06",
-    "status": "READY_INACTIVE_ATOMIC_REPORT_SEAL_PROBE"
+    "unit": "U05",
+    "status": "HOLD_LIVE_REPAIR_SCOPE_BILLING_AND_PRODUCT_CLAIM"
   },
   "units": [
     {
@@ -213,11 +213,18 @@
       "depends_on": [
         "U05"
       ],
-      "status": "INACTIVE_RECONCILE_COMPONENT_PASS",
+      "status": "INACTIVE_RECONCILE_REPORT_CONTRACT_MATCH",
       "evidence": [
-        "WSL2 15/15 deterministic reconcile tests PASS"
+        "WSL2 15/15 deterministic reconcile tests PASS",
+        {
+          "event_id": "fa88349aacfdef9cb062dc622ba0dd464066476cf7c1c8e46ec1870fa0fad404",
+          "digest": "c2ed20700030761c56435d381d91651548b7e49c95dc4780a64f024830d2740e",
+          "route": "REPORT_TRANSPORT_ONLY",
+          "ack_artifact_sha256": "f1a5588e8f90dd01be6b64a1297eb185526a49261e485a3f4b1027224484864b",
+          "product_acceptance": false
+        }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U06_RECONCILE_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U06_fa88349aacfdef9cb062dc622ba0dd464066476cf7c1c8e46ec1870fa0fad404_EDU_KO.md",
       "limitations": [
         "Actual trusted report CAS commit pending; no product state transitions or automatic successor dispatch",
         "Level5 RTF51-specific reconcile untouched; QW adapter uses same terminal/duplicate/stale/unknown-RED policy"
@@ -272,5 +279,16 @@
     "resume_target_s": 60,
     "report_commit_pct": 100,
     "duplicate_dispatch": 0
+  },
+  "reconcile_journal": {
+    "schema": 1,
+    "processed": {
+      "fa88349aacfdef9cb062dc622ba0dd464066476cf7c1c8e46ec1870fa0fad404": {
+        "digest": "c2ed20700030761c56435d381d91651548b7e49c95dc4780a64f024830d2740e",
+        "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U06_fa88349aacfdef9cb062dc622ba0dd464066476cf7c1c8e46ec1870fa0fad404_EDU_KO.md",
+        "route": "REPORT_TRANSPORT_ONLY"
+      }
+    },
+    "pending_report": null
   }
 }
