@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_NATIVE_LIVE_SAFETY_INPUT_QUALIFICATION",
+    "status": "READY_P4_NATIVE_OWNER_GUI_NO_GOAL_LAUNCH_INTEGRATION",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "Integrate minimal opt-in Native Sensor Contact with unchanged LiveSafetyInputs safety authority and original TF/CM/identity. Use no-motion actual interface qualification and bounded matched product RTF after admission. Historical 103 record-only. No broad repeat. Preserve P3 HOLD."
+    "next_action": "Minimal Owner no-goal GUI native launch integration with exact scope/PIN admission; measure paired AI OFF RTF when admitted. Preserve existing product authority, TF, CM, sensor rates, GUI, original 640x480 and P3 HOLD. No historic 103 root cause investigation or blanket replay."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -6709,6 +6709,23 @@
         "execution_origin": "CHAT_TOOL_SENTINELX",
         "sentinelx_script_job": "script_job_9315a63e4ae64709b068c3478e550be7",
         "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_SENSOR_CONTACT_CONTINUOUS_EDU_KO.md"
+      },
+      "native_live_safety_input": {
+        "scope": "ACTUAL_LIVE_SAFETY_INPUT_CLASS_ISOLATED_NO_MOTION",
+        "source_pin": "9ef9548c0f2c4377b1433a0b5b1de7911f800923",
+        "receipt_sha256": "6ec0caf0cdd8fdd0907697c78fa3427d2285d14a559b279cd7efa9c6d989874c",
+        "binary_sha256": "6746bdb814d083cfca2f79f380fd76a1950bf79613bd683cd158deebd52782f8",
+        "records": 512,
+        "topics": 31,
+        "state_equal": true,
+        "nominal_sensor_health": "PASS",
+        "child_fault_health": "FAIL_AS_REQUIRED",
+        "full_product_verdict": "FAULT_OR_MISSING",
+        "decision": "READY_MINIMAL_OWNER_GUI_NO_GOAL_LAUNCH_INTEGRATION",
+        "product_acceptance": false,
+        "execution_origin": "CHAT_TOOL_SENTINELX",
+        "sentinelx_script_job": "script_job_8a7133b0ff40450bb93630e50738bdbf",
+        "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_LIVE_SAFETY_INPUT_EDU_KO.md"
       }
     }
   }
