@@ -6366,7 +6366,48 @@
           "decision": "PARK_SUBTHRESHOLD_ABSOLUTE_COST",
           "evidence": "docs/reports/smartdish/e/performance/evidence/p4_ecm_tsv/cost_screen.json"
         }
-      ]
+      ],
+      "owner_persistent_screen": {
+        "scope": "ACTUAL_OWNER_TYPED_CALLBACK_PERSISTENT_EXECUTOR_ABBA_NOT_PRODUCT",
+        "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+        "run_id": "20261203T065106Z-300006",
+        "records_per_arm": 8192,
+        "subscriptions": 35,
+        "mean_spin_cpu_a_s": 4.6264923055,
+        "mean_spin_cpu_b_s": 4.546367737,
+        "spin_cpu_saved_s": 0.08012456850000049,
+        "spin_cpu_reduction_pct": 1.7318642982448673,
+        "mean_wall_a_s": 4.741998066500001,
+        "mean_wall_b_s": 4.6605991605,
+        "wall_reduction_pct": 1.716552914161773,
+        "mean_process_cpu_a_s": 4.745283963,
+        "mean_process_cpu_b_s": 4.6646811715,
+        "mean_callback_a_s": 0.1280978365,
+        "mean_callback_b_s": 0.12562370750000001,
+        "a_repeat_relative_pct": 1.384781617897372,
+        "b_repeat_relative_pct": 0.5297443012362248,
+        "normalized_state_equal": true,
+        "contact_rows_per_arm": 13024,
+        "ownership_probe": {
+          "global_membership_after_legacy_spin": false,
+          "node_executor_is_persistent": false,
+          "persistent_membership_after_legacy_spin": false
+        },
+        "receipt_sha256": "ea4e12554d1aa04c61b3b5925682113873f91d1ef4467ec9de29dbb424f8e803",
+        "decision": "PARK_SMALL_COMPONENT_EFFECT_AND_SHARED_NODE_OWNERSHIP_RISK",
+        "product_acceptance": false,
+        "goal_pass": false,
+        "evidence_paths": [
+          "docs/reports/smartdish/e/performance/evidence/p4_owner_persistent/result.json",
+          "docs/reports/smartdish/e/performance/evidence/p4_owner_persistent/owner_executor_screen.py"
+        ],
+        "scope_audit": [
+          "scripts/smartdish_a04_no_goal.py:94,329",
+          "src/smartdish_robot/smartdish_robot/product_runtime.py:221",
+          "src/smartdish_robot/smartdish_robot/product_physics.py:94"
+        ],
+        "next_recommendation": "Gazebo GUI isolated display-only cost screen with pinned GUI configuration, existing camera/physics/safety/GUI retained; no repeat prior RViz binary contrast. Native ingress qualification remains queued and unchanged pending explicit priority selection."
+      }
     }
   }
 }
