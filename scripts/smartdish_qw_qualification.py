@@ -19,7 +19,7 @@ def main():
     names=UI if profile=="UI" else CAMERA if profile=="CAMERA" else UI+CAMERA+CORE
     if probe:
         assert profile=="QW_COMPONENTS"
-        names += ("test_smartdish_qw_copilot_scope.py","test_smartdish_qw_terminal.py","test_smartdish_qw_ci_collect.py","test_smartdish_qw_local_spool.py","test_smartdish_qw_local_receipt.py","test_smartdish_qw_relay_probe.py")
+        names += ("test_smartdish_qw_copilot_scope.py","test_smartdish_qw_terminal.py","test_smartdish_qw_ci_collect.py","test_smartdish_qw_local_spool.py","test_smartdish_qw_local_receipt.py","test_smartdish_qw_relay_probe.py","test_smartdish_qw_local_recover.py")
     paths=[ROOT/"tests"/n for n in names]
     if profile=="MAIN_SYNC":paths += [ROOT/n for n in INFRA]
     results=[];out=ROOT/"proof";out.mkdir(exist_ok=True)

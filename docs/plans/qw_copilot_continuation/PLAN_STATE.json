@@ -9,8 +9,8 @@
   "status": "DEVELOPMENT_INACTIVE_LIVE_GATES_HOLD",
   "activation": false,
   "next": {
-    "unit": "U05",
-    "status": "HOLD_LIVE_REPAIR_SCOPE_BILLING_AND_PRODUCT_CLAIM"
+    "unit": "U06",
+    "status": "READY_FRESH_INERT_RESTART_RECOVERY_PROBE"
   },
   "units": [
     {
@@ -270,7 +270,7 @@
       "depends_on": [
         "U05"
       ],
-      "status": "INACTIVE_RESTART_RECOVERY_NATIVE_NOOP_PASS",
+      "status": "FRESH_INERT_RESTART_PROBE_REQUESTED",
       "evidence": [
         "WSL2 15/15 deterministic reconcile tests PASS",
         {
@@ -316,7 +316,8 @@
           "remote_head_unchanged": true,
           "dispatch_authorized": false,
           "product_acceptance": false
-        }
+        },
+        "PR94 B1 handoff discussion comment 7366320641; no operational source or claim change"
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U06_LOCAL_RECOVERY_NATIVE_NOOP_EDU_KO.md",
       "limitations": [
