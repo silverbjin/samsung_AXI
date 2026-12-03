@@ -1,0 +1,130 @@
+{
+  "scope": "EXPLORATORY_METRIC_PHYSICS_ONLY_NOT_P3_ARM",
+  "provenance": "SELECTED_ACTUAL_STDOUT_VALUES_NOT_BYTE_EXACT_FULL_STDOUT",
+  "analysis_pin": "99c9bef2d570305dc4858f7e4e0396256df74033",
+  "analysis_script": "scripts/smartdish_qw_p3_a1_exploratory.py",
+  "analysis_exit": 0,
+  "analysis_duration_s": 16.06,
+  "execution_origin": "CHAT_TOOL_SENTINELX_OFFLINE_ANALYSIS",
+  "source_sha": "52f751b10a0435e3540c2b63858a1cda2cc7f68c",
+  "reviewer_library_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
+  "run_id": "20261203T050341Z-300005",
+  "archive_sha256": "5675781dda31e822427bc244d4ce6a184ab42907710d45106b938954a6531c2a",
+  "archive_internal_files": 132,
+  "expanded_bytes": 625077879,
+  "raw_spool_bytes": 378560634,
+  "b1_receipt_sha256": "104024f8b1f1a09bfa24f1ddcae4584b86b074f017236633caeaf18aa9c5101f",
+  "metrics": {
+    "TO_TABLE": {
+      "native_rtf": 0.5130993985515739,
+      "samples": 837,
+      "sim_ns": 43394000000,
+      "real_ns": 84572307281,
+      "wall_ns": 84572426817,
+      "native_real_to_steady": 0.9999985865842509
+    },
+    "TO_RETURN": {
+      "native_rtf": 0.5341709438408803,
+      "samples": 1246,
+      "sim_ns": 67231000000,
+      "real_ns": 125860458670,
+      "wall_ns": 125860743589,
+      "native_real_to_steady": 0.9999977362361617
+    },
+    "TO_HOME": {
+      "native_rtf": 0.5348090000097406,
+      "samples": 1108,
+      "sim_ns": 59819000000,
+      "real_ns": 111851146856,
+      "wall_ns": 111851498096,
+      "native_real_to_steady": 0.9999968597649027
+    },
+    "ALL_ACTIVE": {
+      "native_rtf": 0.5333343555459263,
+      "samples": 3373,
+      "sim_ns": 181791000000,
+      "real_ns": 340857471696,
+      "wall_ns": 340857806730,
+      "native_real_to_steady": 0.9999990170857367
+    }
+  },
+  "delta_pp": {
+    "ALL_ACTIVE": 9.239483499804424,
+    "TO_HOME": 0.37206179576949605,
+    "TO_RETURN": 20.606691090106054,
+    "TO_TABLE": -4.748302984906971
+  },
+  "configuration": {
+    "matched": true,
+    "keys": 13,
+    "mismatched_keys": []
+  },
+  "route": {
+    "length_m": 6.957649857370876,
+    "start": [
+      2.662214858680721,
+      -1.8128695879261505
+    ],
+    "end": [
+      -3.7307913434555258,
+      -0.5945131686323036
+    ],
+    "comparison_to_b1": {
+      "end_m": 0.0047190336940101715,
+      "length_relative": 0.002124976374271341,
+      "matched": true,
+      "max_resampled_m": 0.16492786117947864,
+      "start_m": 0.00432468481002736
+    },
+    "resampled_count": 101
+  },
+  "physical": {
+    "pass": true,
+    "completed_leg_count": 3,
+    "steps": {
+      "TO_TABLE": 44460,
+      "TO_RETURN": 68307,
+      "TO_HOME": 60904
+    },
+    "minimum_clearance_m": {
+      "TO_TABLE": 0.2971247861390941,
+      "TO_RETURN": 0.40123309361758347,
+      "TO_HOME": 0.34646126420249024
+    },
+    "ground_missing": 0,
+    "unexpected_pairs": 0,
+    "empty_ids": true
+  },
+  "ecm": {
+    "complete_rows": 208331,
+    "raw_sha256": "53daefbf77e16a555c77dccb134623791082b8bd49cc0fd6402fde696df18401",
+    "derivative_sha256": "1d196bf07aac21bb4675b40788263e9384d617f7940c0537875714d02679ee7c",
+    "excluded_post_route_tail": [
+      {
+        "line": 208333,
+        "fields": 12,
+        "sim_ns": 208332000000,
+        "sha256": "388bd43f61de2f8e1844747c841863f778af2af140f1926ea6c795789559a668"
+      }
+    ]
+  },
+  "control_guard_replay_only": {
+    "TO_TABLE": 54286,
+    "TO_RETURN": 84470,
+    "TO_HOME": 74900
+  },
+  "raw_stop": "RAW_STOP_DWELL_REPLAY_PASS",
+  "empty_wait_samples": [
+    310,
+    168
+  ],
+  "official_reviewer": "HOLD_P3_QA_OBSERVER_CLOSE",
+  "observer_identity": "RED_ARCH_CHANNEL_BIND_REJECTED",
+  "baab_eligible": false,
+  "goal_pass": false,
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "terminal_scope": "POST_MISSION_SHUTDOWN_RED_DIAGNOSTIC_ONLY",
+  "decision": "OPTION_A_RECOMMENDED_NOT_IMPLEMENTED",
+  "reason": "Large matched exploratory TO_RETURN contrast 20.606691 pp, above 3pp effect criterion; observer registration failure changes workload and cannot establish causality. Correct authenticated P3 EMPTY observer contract, regress product semantics, and assess same-PIN cohort. Do not promote A1, relax gates, or mix changed runtime."
+}

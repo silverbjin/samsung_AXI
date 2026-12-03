@@ -97,11 +97,12 @@
     },
     "job": "job_31e04342a9fd",
     "product_acceptance": false,
-    "next_action": "Preserve actual A1 archive and failed observer identity. Coordinate PR95 approved runtime repair scope; no reviewer bypass or A2 dispatch. Explicitly bind authenticated P3 arm to shadow identity contract, preserve loaded product default and all safety gates; assess same-PIN BAAB cohort impact before new run. Existing B1 remains valid historical evidence, not automatically mixable with changed runtime.",
+    "next_action": "Option B completed: recommend Option A authenticated EMPTY observer contract repair, not yet implemented. Coordinate PR95 runtime repair scope, preserve default product safety, CI regression and same-PIN cohort. No A1 promotion, no A2 or new runtime dispatch until repair/cohort and ownership resolved. User requested evaluation, not implementation of Option A.",
     "release_join": "167fdb8ed677af2e8117acad6bb8e6ed842d81be",
-    "evidence_status": "RAW_ARCHIVE_HASH_VERIFIED_REVIEWER_OBSERVER_CLOSE_RED",
+    "evidence_status": "EXPLORATORY_RTF_PHYSICS_COMPLETE_OFFICIAL_OBSERVER_HOLD",
     "first_fault": "ARCH_CHANNEL_BIND_REJECTED",
-    "repair_evidence_path": "docs/reports/smartdish/e/performance/evidence/p3_a1_20261203T050341Z-300005/observer_failure.json"
+    "repair_evidence_path": "docs/reports/smartdish/e/performance/evidence/p3_a1_20261203T050341Z-300005/observer_failure.json",
+    "exploratory_evidence_path": "docs/reports/smartdish/e/performance/evidence/p3_a1_20261203T050341Z-300005/exploratory_metric_physics_summary.json"
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -2883,7 +2884,24 @@
           },
           "failure_evidence_path": "docs/reports/smartdish/e/performance/evidence/p3_a1_20261203T050341Z-300005/observer_failure.json",
           "claim_status": "HELD_RUNTIME_CONTRACT_REPAIR_REQUIRED",
-          "failure_detected_at": "2026-12-03T05:51:43.668Z"
+          "failure_detected_at": "2026-12-03T05:51:43.668Z",
+          "exploratory_analysis": {
+            "status": "COMPLETE_SCOPE_LIMITED_NOT_JOIN",
+            "analysis_pin": "99c9bef2d570305dc4858f7e4e0396256df74033",
+            "evidence_path": "docs/reports/smartdish/e/performance/evidence/p3_a1_20261203T050341Z-300005/exploratory_metric_physics_summary.json",
+            "report_path": "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_A1_EXPLORATORY_METRIC_PHYSICS_EDU_KO.md",
+            "rtf_to_return": 0.5341709438408803,
+            "delta_pp": 20.606691090106054,
+            "configuration_match": true,
+            "route_match": true,
+            "physical_pass": true,
+            "stop_replay_pass": true,
+            "control_guard_replay_pass": true,
+            "observer_identity": "RED",
+            "baab_eligible": false,
+            "option_a_recommendation": "RECOMMENDED",
+            "actual_ai_repair_count": 0
+          }
         },
         "completed_arms": [
           {
