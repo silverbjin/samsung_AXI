@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U04",
-    "status": "READY_GOAL_FIRST_GUARD_TARGETED_NATIVE_REGRESSION"
+    "status": "HOLD_GOAL_FIRST_PRODUCT_AUTHORIZATION_REQUIRED"
   },
   "units": [
     {
@@ -240,7 +240,7 @@
         "U02",
         "U03"
       ],
-      "status": "GOAL_FIRST_STALE_REQUEST_GUARD_NATIVE_PENDING",
+      "status": "GOAL_FIRST_GUARD_NATIVE_PASS_LIVE_DISPATCH_FROZEN",
       "evidence": [
         "WSL2 isolated mailbox/receipt/transport scope 11/11 PASS; compile PASS",
         "GET new workflow registration 404, no POST; existing relay workflow id439064943 active; reused local_ack route; 11/11 regression PASS",
@@ -331,9 +331,36 @@
           "sentinelx_job": "script_job_4f53e3251eaa41b58430fcf608368f18",
           "product_acceptance": false
         },
-        "Product cohort freeze guard source; historical admission tests use retired cohort, latest and stale requests denied; no motion/claim authority."
+        "Product cohort freeze guard source; historical admission tests use retired cohort, latest and stale requests denied; no motion/claim authority.",
+        {
+          "source_sha": "cd1985dcf0516a0d76b3b7061ecf26576ef724e1",
+          "product_sha": "a04867ac78384c0b1089b2828b4cce6d6e57a671",
+          "run": 47080889290,
+          "job": 144164214453,
+          "artifact_id": 15705258695,
+          "artifact_sha256": "f4699bdd31a81c0a9185a3fdda3da16f32aec40e5dd47039f05ce741bf041747",
+          "zip_crc_verified": true,
+          "tests": {
+            "product_admission": 15,
+            "live_gate": 9,
+            "repair_execute": 17,
+            "reconcile": 16
+          },
+          "tests_pass": 57,
+          "actual_readonly_snapshot": "HOLD_GOAL_FIRST_PRODUCT_AUTHORIZATION_REQUIRED",
+          "actual_joined_arms": 3,
+          "active_ci_at_snapshot": 1,
+          "active_claim": null,
+          "approved_contract_count": 0,
+          "owner_cost_confirmed": true,
+          "dispatch_authorized": false,
+          "publication_authorized": false,
+          "motion_authorized": false,
+          "actual_ai_calls": 0,
+          "product_acceptance": false
+        }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_U06_GOAL_FIRST_GUARD_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_U06_GOAL_FIRST_GUARD_NATIVE_JOIN_EDU_KO.md",
       "limitations": [
         "Product batch is 5 actual chat-tool dispatches, 3 strict joins and 2 closed failures; no autonomous successor. Owner freeze prevents new A1/B2/P4/P5 request."
       ]
@@ -474,6 +501,33 @@
           "downstream_relay_runs": 0,
           "actual_ai_calls": 0,
           "product_acceptance": false
+        },
+        {
+          "source_sha": "cd1985dcf0516a0d76b3b7061ecf26576ef724e1",
+          "product_sha": "a04867ac78384c0b1089b2828b4cce6d6e57a671",
+          "run": 47080889290,
+          "job": 144164214453,
+          "artifact_id": 15705258695,
+          "artifact_sha256": "f4699bdd31a81c0a9185a3fdda3da16f32aec40e5dd47039f05ce741bf041747",
+          "zip_crc_verified": true,
+          "tests": {
+            "product_admission": 15,
+            "live_gate": 9,
+            "repair_execute": 17,
+            "reconcile": 16
+          },
+          "tests_pass": 57,
+          "actual_readonly_snapshot": "HOLD_GOAL_FIRST_PRODUCT_AUTHORIZATION_REQUIRED",
+          "actual_joined_arms": 3,
+          "active_ci_at_snapshot": 1,
+          "active_claim": null,
+          "approved_contract_count": 0,
+          "owner_cost_confirmed": true,
+          "dispatch_authorized": false,
+          "publication_authorized": false,
+          "motion_authorized": false,
+          "actual_ai_calls": 0,
+          "product_acceptance": false
         }
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U05_APPROVAL_PUSH_NATIVE_JOIN_EDU_KO.md",
@@ -490,7 +544,7 @@
       "depends_on": [
         "U05"
       ],
-      "status": "FRESH_INERT_RESTART_RECOVERY_JOIN_PASS_LIVE_HOLD",
+      "status": "GOAL_FIRST_LATE_ACK_GUARD_NATIVE_PASS_LIVE_HOLD",
       "evidence": [
         "WSL2 15/15 deterministic reconcile tests PASS",
         {
@@ -579,9 +633,36 @@
           "ai_calls": 0,
           "product_simulation": false,
           "product_acceptance": false
+        },
+        {
+          "source_sha": "cd1985dcf0516a0d76b3b7061ecf26576ef724e1",
+          "product_sha": "a04867ac78384c0b1089b2828b4cce6d6e57a671",
+          "run": 47080889290,
+          "job": 144164214453,
+          "artifact_id": 15705258695,
+          "artifact_sha256": "f4699bdd31a81c0a9185a3fdda3da16f32aec40e5dd47039f05ce741bf041747",
+          "zip_crc_verified": true,
+          "tests": {
+            "product_admission": 15,
+            "live_gate": 9,
+            "repair_execute": 17,
+            "reconcile": 16
+          },
+          "tests_pass": 57,
+          "actual_readonly_snapshot": "HOLD_GOAL_FIRST_PRODUCT_AUTHORIZATION_REQUIRED",
+          "actual_joined_arms": 3,
+          "active_ci_at_snapshot": 1,
+          "active_claim": null,
+          "approved_contract_count": 0,
+          "owner_cost_confirmed": true,
+          "dispatch_authorized": false,
+          "publication_authorized": false,
+          "motion_authorized": false,
+          "actual_ai_calls": 0,
+          "product_acceptance": false
         }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U06_FRESH_RESTART_RECOVERY_JOIN_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_U06_GOAL_FIRST_GUARD_NATIVE_JOIN_EDU_KO.md",
       "limitations": [
         "Actual new transport producer exit then separate recovery process discovers ACK and seals; no product motion/raw QA or AI repair",
         "Not a forced process crash; persistent dispatcher not installed; U07/U08 actual product cycles not credited",
@@ -637,12 +718,38 @@
           "draft": true,
           "mergeable": true,
           "product_acceptance": false
+        },
+        {
+          "scope": "POST_SYNC_PROTECTED_DIFF_AUDIT_NOT_U09_ACCEPTANCE",
+          "source_sha": "cd1985dcf0516a0d76b3b7061ecf26576ef724e1",
+          "product_sha": "a04867ac78384c0b1089b2828b4cce6d6e57a671",
+          "ahead": 42,
+          "behind": 0,
+          "changed_files": 84,
+          "protected_paths_checked": [
+            "docs/reports/smartdish/e/performance/QW_STAGE_STATE.json",
+            "scripts/smartdish_qw_to_return_p3_runtime.py",
+            "scripts/smartdish_qw_to_return_p3_driver.py",
+            "scripts/smartdish_qw_to_return_p3_review.py",
+            "scripts/smartdish_qw_to_return_p3_gate.py",
+            "scripts/smartdish_qw_to_return_p3_admission.py",
+            "scripts/smartdish_e_arch_safety_inputs.py",
+            "scripts/smartdish_e_arch_safety_process.py",
+            "scripts/smartdish_e_arch_session_shadow.py",
+            ".github/smartdish/qw_qualification/request.json",
+            ".github/smartdish/rtf51_recovery/level5_reconcile.py",
+            "tests/test_smartdish_qw_p3_observer_contract.py"
+          ],
+          "protected_diffs": 0,
+          "draft": true,
+          "product_acceptance": false
         }
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U09_PRELIMINARY_DIFF_ROLLBACK_EDU_KO.md",
       "limitations": [
         "Preliminary diff/rollback only; no merge candidate runtime test, U07/U08 live evidence missing",
-        "Do not merge or activate; recheck latest QW HEAD and runtime regression after U08"
+        "Do not merge or activate; recheck latest QW HEAD and runtime regression after U08",
+        "Actual L3 and real repair missing; U09 integration approval not ready. Protected product diff audit only; full integrated qualification not rerun."
       ]
     }
   ],
