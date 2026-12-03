@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U04",
-    "status": "READY_PRODUCT_DISPATCH_ADMISSION_IMPLEMENTATION"
+    "status": "READY_PRODUCT_ADMISSION_NATIVE_AND_LIVE_READONLY_CHECK"
   },
   "units": [
     {
@@ -200,7 +200,7 @@
         "U02",
         "U03"
       ],
-      "status": "INERT_LOCAL_TRANSPORT_ROUNDTRIP_PASS_PRODUCT_ADMISSION_HOLD",
+      "status": "PRODUCT_OWNER_ADMISSION_REQUEST_COMPONENT_PASS",
       "evidence": [
         "WSL2 isolated mailbox/receipt/transport scope 11/11 PASS; compile PASS",
         "GET new workflow registration 404, no POST; existing relay workflow id439064943 active; reused local_ack route; 11/11 regression PASS",
@@ -232,13 +232,15 @@
           "scope": "FRESH_INERT_TRANSPORT_RESTART_RECOVERY",
           "spool": "ACKED",
           "product_acceptance": false
-        }
+        },
+        "WSL2 12/12 new product admission tests using actual immutable B1 ledger and receipt; normal next A1 request without AI, busy claim/job/CI holds, no launch authority"
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_LOCAL_TRANSPORT_NATIVE_JOIN_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_PRODUCT_NEXT_ADMISSION_EDU_KO.md",
       "limitations": [
         "Actual WSL2 transport-only fixture, no product runtime, no product lock or live raw QA",
         "Persistent dispatcher/automatic mailbox polling not activated; one-off invocation",
-        "U00 quota/production claim HOLD unchanged"
+        "U00 quota/production claim HOLD unchanged",
+        "Request is deterministic only; actual exclusive product claim writer/launcher/autonomous polling not proven."
       ]
     },
     {
