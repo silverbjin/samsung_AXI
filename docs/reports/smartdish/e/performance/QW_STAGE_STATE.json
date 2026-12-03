@@ -3332,13 +3332,31 @@
         "product_acceptance": false
       },
       "observer_contract_repair": {
-        "status": "IMPLEMENTED_CI_PENDING",
+        "status": "CI_DEPENDENCY_FIX_PENDING",
         "source_parent": "f9c1c0af77f3f7b75374cfe28d9d887854f95560",
         "execution_origin": "DIRECT_CHAT_TOOL_PRODUCT_OWNER",
         "actual_ai_repair_count": 0,
         "cohort_policy": "NEW_SAME_PIN_BAAB_NO_MIXED_RUNTIME",
         "old_b1_preserved": true,
-        "old_a1_failed_preserved": true
+        "old_a1_failed_preserved": true,
+        "first_ci": {
+          "run_id": 47052030378,
+          "source_sha": "f07f9432572b64550338c37e6391783cbfaf5628",
+          "conclusion": "failure",
+          "existing_modules_pass": 21,
+          "new_module": "IMPORT_NUMPY_MISSING",
+          "contract_artifact": {
+            "id": 15692987512,
+            "sha256": "a80b4823aba20d944f014e1ed72a8655ae973c86403c692581bde06130aebbd2",
+            "crc": "PASS"
+          },
+          "terminal_artifact": {
+            "id": 15692513330,
+            "sha256": "307652dc09aeb300a1596442468f2f497c1004d034406d8e158b07e461d5875b",
+            "crc": "PASS"
+          },
+          "dds_tk": "skipped"
+        }
       }
     }
   }
