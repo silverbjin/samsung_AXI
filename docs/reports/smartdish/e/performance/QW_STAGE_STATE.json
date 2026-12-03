@@ -97,27 +97,14 @@
   ],
   "next": {
     "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "P3_ROUTE_ARM_RUNNING",
+    "status": "HOLD_P3_FORMAL_BAAB_GOAL_FOCUSED_HANDOFF",
     "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-    "run_id": "20261203T084840Z-300010",
-    "arm": "B2_LOADED",
-    "claim": {
-      "id": "P3_B2_7ad6a887_300010",
-      "parent_head": "8299c27da13c953164ed1a507d7c167f5858a62e",
-      "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-      "run_id": "20261203T084840Z-300010",
-      "arm": "B2_LOADED",
-      "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
-      "created_at": "2026-12-03T08:48:40.214Z",
-      "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
-      "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887",
-      "retry_of": "20261203T083302Z-300009",
-      "retry_index": 1
-    },
-    "job": "job_2309a9f112a4",
+    "claim": null,
+    "job": null,
     "product_acceptance": false,
-    "next_action": "Wait for terminal of bounded B2 retry. Verify full independent receipt and all observer ACK; close claim and execute pinned BAAB comparator. If probe failure repeats, preserve HOLD and no further automatic retry.",
-    "release_join": "f202a5f2679d7f9d1da1bbadfbbaf1a61fc650e8"
+    "first_fault": "TRAY_SUPPORT_STEP_UNPROVEN",
+    "repair_evidence_path": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
+    "next_action": "Scope-limited payload associated RTF diagnosis complete. No automatic rerun or unrelated instrumentation expansion. Formal BAAB missing fourth strict receipt. Owner may explicitly approve diagnostic-only post-output probe exception after independent review of original B2 or freeze formal P3 and authorize P4 using scope-limited evidence. No safety/physical waiver, no P4/P5/main before authorization."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1536,7 +1523,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_OBSERVER_REPAIR_B2_RETRY_RUNNING",
+    "status": "P3_SCOPE_LIMITED_DIAGNOSTIC_COMPLETE_FORMAL_BAAB_HOLD",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -1708,7 +1695,7 @@
       }
     },
     "p3": {
-      "status": "P3_OBSERVER_REPAIR_B2_RETRY_RUNNING",
+      "status": "P3_SCOPE_LIMITED_DIAGNOSTIC_COMPLETE_FORMAL_BAAB_HOLD",
       "gate_pin": "4a4f852ca6e8c90be14833146f63738204e5a190",
       "tests_pass": 7,
       "reference_sha256": "4722b38fdda9bca31fd9f98d9ca15e3b8106c67d5e9a46f2111d671f3ca6cefb",
@@ -4212,32 +4199,7 @@
             "full_review_receipt_sha256": "0c9c72e67a1303fe5e89607d539b594acfc81b2e333afd42f685f222c8ebe986"
           }
         ],
-        "active_arm": {
-          "arm": "B2_LOADED",
-          "run_id": "20261203T084840Z-300010",
-          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-          "status": "SENTINELX_RUNNING",
-          "claim": {
-            "id": "P3_B2_7ad6a887_300010",
-            "parent_head": "8299c27da13c953164ed1a507d7c167f5858a62e",
-            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-            "run_id": "20261203T084840Z-300010",
-            "arm": "B2_LOADED",
-            "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
-            "created_at": "2026-12-03T08:48:40.214Z",
-            "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
-            "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887",
-            "retry_of": "20261203T083302Z-300009",
-            "retry_index": 1
-          },
-          "product_acceptance": false,
-          "job": "job_2309a9f112a4",
-          "release_join": "f202a5f2679d7f9d1da1bbadfbbaf1a61fc650e8",
-          "dispatch_registered_at": "2026-12-03T08:49:29.564Z",
-          "execution_origin": "CHAT_TOOL_SENTINELX",
-          "archive": "~/.local/state/smartdish-e-product/7ad6a887ebcc5717909bbda1ab20af732fc7d6c6/runs/20261203T084840Z-300010/a04-live.tar.gz",
-          "terminal_receipt": "~/.local/state/smartdish-rtf-stage-evidence/qw07-native-20261203T084840Z-300010/terminal_receipt.json"
-        },
+        "active_arm": null,
         "completed_arms": [
           {
             "arm": "B1_LOADED",
@@ -4492,6 +4454,57 @@
             "failure_evidence_path": "docs/reports/smartdish/e/performance/evidence/p3_b2_20261203T083302Z-300009/probe_terminal_failure.json",
             "claim_closed_at": "2026-12-03T08:48:03.015Z",
             "failure_report_path": "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_B2_PROBE_FINALIZATION_RED_EDU_KO.md"
+          },
+          {
+            "arm": "B2_LOADED",
+            "run_id": "20261203T084840Z-300010",
+            "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+            "status": "TERMINAL_PHYSICAL_SUPPORT_RED_NOT_JOINED",
+            "claim": {
+              "id": "P3_B2_7ad6a887_300010",
+              "parent_head": "8299c27da13c953164ed1a507d7c167f5858a62e",
+              "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+              "run_id": "20261203T084840Z-300010",
+              "arm": "B2_LOADED",
+              "scope": "ONE_GUI_AI_OFF_DIAGNOSTIC_ARM",
+              "created_at": "2026-12-03T08:48:40.214Z",
+              "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+              "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887",
+              "retry_of": "20261203T083302Z-300009",
+              "retry_index": 1
+            },
+            "product_acceptance": false,
+            "job": "job_2309a9f112a4",
+            "release_join": "f202a5f2679d7f9d1da1bbadfbbaf1a61fc650e8",
+            "dispatch_registered_at": "2026-12-03T08:49:29.564Z",
+            "execution_origin": "CHAT_TOOL_SENTINELX",
+            "archive": "~/.local/state/smartdish-e-product/7ad6a887ebcc5717909bbda1ab20af732fc7d6c6/runs/20261203T084840Z-300010/a04-live.tar.gz",
+            "terminal_receipt": "~/.local/state/smartdish-rtf-stage-evidence/qw07-native-20261203T084840Z-300010/terminal_receipt.json",
+            "claim_status": "CLOSED_TERMINAL_FAILURE_PRESERVED_NOT_JOINED",
+            "claim_closed_at": "2026-12-03T09:36:50.203Z",
+            "terminal": {
+              "exit": 1,
+              "duration_s": 498.6,
+              "finished_at": "2026-12-03T08:57:25.681354+00:00",
+              "archive_sha256": "2586a37d859d072af588478325efa6f0d15607baf5d3db19c0a4018f0bb62b55",
+              "goals_succeeded": 3,
+              "stop_verified": 3,
+              "observer_ack": 9,
+              "observer_children_exit": {
+                "recorder": 0,
+                "tf": 0
+              },
+              "probe_child_exit": 0,
+              "remaining_processes": 0,
+              "shutdown": "RED",
+              "reviewer_join": "HOLD",
+              "reviewer_first_error": "P3_QA_PHYSICAL",
+              "physical_first_fault": "TRAY_SUPPORT_STEP_UNPROVEN",
+              "missing_tray_steps": 2,
+              "product_acceptance": false
+            },
+            "failure_evidence_path": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
+            "failure_report_path": "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_BAAB_FINAL_COMPARISON_EDU_KO.md"
           }
         ]
       },
@@ -5875,7 +5888,32 @@
           "cohort_status": "SUPERSEDED_BY_RUNTIME_OBSERVER_REPAIR_HISTORICAL_ONLY",
           "closed_at": "2026-12-03T06:50:28.614Z"
         }
-      ]
+      ],
+      "final_diagnostic": {
+        "status": "STRONG_REPEATABLE_PAYLOAD_ASSOCIATED_RTF_COST_DIAGNOSTIC_ONLY",
+        "formal_status": "NOT_RUN_MISSING_FOURTH_FULL_JOIN",
+        "formal_decision": "HOLD_INCOMPLETE",
+        "evidence_path": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
+        "manifest_path": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/arm_evidence_manifest.json",
+        "timing_path": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/timing_evidence.json",
+        "report_path": "docs/reports/smartdish/e/performance/QW_TO_RETURN_P3_BAAB_FINAL_COMPARISON_EDU_KO.md",
+        "initial_b2_arithmetic": {
+          "loaded_mean_rtf": 0.2984412166631114,
+          "empty_mean_rtf": 0.5452715498221911,
+          "effect_pp": 24.683033315907966,
+          "drift_pp": 1.923295864361968,
+          "formal": false
+        },
+        "retry_b2_sensitivity": {
+          "loaded_mean_rtf": 0.3222834329317242,
+          "empty_mean_rtf": 0.5452715498221911,
+          "effect_pp": 22.298811689046687,
+          "drift_pp": 2.8451473893605916,
+          "formal": false
+        },
+        "additional_retry": "FROZEN_GOAL_FIRST",
+        "product_acceptance": false
+      }
     }
   }
 }
