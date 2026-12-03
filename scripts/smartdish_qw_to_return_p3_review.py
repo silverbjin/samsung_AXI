@@ -128,7 +128,7 @@ def transfer_review(p,e,legs,odom,loaded):
                         samples=wait_replay(odom,x["wait_started_ns"],x["wait_finished_ns"],seconds)))
     return out
 
-def review(root,source,run,arm,archive_sha):
+def review(root,source,run,arm,archive_sha,*,p4=False):
     from smartdish_a04_ecm import verify_ticks
     from smartdish_a04_motion import contact_category
     import yaml
@@ -140,6 +140,7 @@ def review(root,source,run,arm,archive_sha):
     release=js(p/"p3_route_release.json")
     need(release["source_sha"]==source and release["run_id"]==run and release["arm"]==arm
          and release["policy"]["verdict"]=="DIAGNOSTIC_ROUTE_ENTRY_ELIGIBLE","RELEASE")
+    need((release.get("stage")=="P4")==p4 and ("p4_profile" in e)==p4,"REVIEW_STAGE")
     terminal=terminal_scope(e,js(root/"supervisor.json"),js(root/"archive_cleanup.json"))
     loaded=arm.endswith("LOADED")
     legs=m["legs"];need([r["leg"] for r in legs]==list(LEGS) and all(r["status"]=="SUCCEEDED" and r["stop_verified"] is True for r in legs),"LEGS")
@@ -198,18 +199,22 @@ def review(root,source,run,arm,archive_sha):
         params=normalized_params(static,e,source,run),map=e["map_sha256"],localization=e["localization_map_sha256"],observer=e["observer_plugin_sha256"],
         rviz_fps=e["qw02_rviz_fps"],perf_profile=e["perf_runtime_manifest"]["profile_contract"]["profile"],route_contract="P3_ROUTE_ADMISSION_V2")
     need(fp["rviz_fps"]==10 and fp["perf_profile"]=="ACCEPT","PROFILE")
-    return dict(scope="P3_INDEPENDENT_ROUTE_DIAGNOSTIC",source_sha=source,run_id=run,arm=arm,mode="LOADED" if loaded else "EMPTY",
+    result=dict(scope="P3_INDEPENDENT_ROUTE_DIAGNOSTIC",source_sha=source,run_id=run,arm=arm,mode="LOADED" if loaded else "EMPTY",
         archive_sha256=archive_sha,fingerprint=fp,leg="TO_RETURN",start_station="T03",destination_id="DISH_RETURN",goal_uuid=legs[1]["goal_uuid"],
         rtf=rtf,all_metrics=metrics,route=route,loaded_entity_ids=ids,stop_review=stop["verdict"],physical_review="P3_ECM_ROUTE_PASS",
         safety_review="P3_SAFETY_CHAIN_PASS",safety_samples=safety,transfer_review=transfer,physical=physical,ecm_tail=tail,
         terminal_scope=terminal,direct_velocity_commands=0,ai_enabled=False,product_acceptance=False,goal_pass=False)
+    if p4:
+        from smartdish_qw_p4_mppi import review_profile
+        result.update(scope="P4_INDEPENDENT_LOADED_ROUTE_DIAGNOSTIC",p4_profile=review_profile(e,release,yaml.safe_load((static/"live_nav2.yaml").read_text()),fp["params"]))
+    return result
 
-def archive(source,run,arm):
+def archive(source,run,arm,*,p4=False):
     need(re.fullmatch("[0-9a-f]{40}",source) and re.fullmatch("[0-9]{8}T[0-9]{6}Z-[0-9]+",run) and arm in ARMS,"ARGS")
     root=Path.home()/".local/state/smartdish-e-product"/source/"runs"/run
     with tempfile.TemporaryDirectory(prefix="p3-qa-") as d:
         p,i=intake_qw08(root/"a04-live.tar.gz",root/"a04-live.tar.gz.sha256",d)
-        return review(p,source,run,arm,i["tar_sha256"])|i
+        return review(p,source,run,arm,i["tar_sha256"],p4=p4)|i
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--pin",required=True);p.add_argument("--run",required=True);p.add_argument("--arm",required=True)

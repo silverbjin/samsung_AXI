@@ -1,0 +1,130 @@
+{
+  "provenance": "SELECTED_ACTUAL_SENTINELX_STDOUT_VALUES_NOT_BYTE_EXACT_RECEIPT",
+  "native_ci": {
+    "run_id": 47083388777,
+    "source_sha": "c02428d46b255f1cea36b643666841b8fe487e94",
+    "conclusion": "success",
+    "modules_pass": 23,
+    "modules_total": 23,
+    "new_tests_pass": 4,
+    "dds_tk": {
+      "job": 144173189661,
+      "received": 4,
+      "rendered": 3,
+      "duplicate_skips": 1,
+      "file_wakeups": 1,
+      "goal_count": 0
+    },
+    "artifacts": [
+      {
+        "id": 15706164916,
+        "sha256": "f4e71ada02106a975a735dd286730b21e4f076160c4db110e360debf9d15de0e",
+        "members": 1
+      },
+      {
+        "id": 15706553475,
+        "sha256": "b2847f0d9e0cab76de2f80da9ae5c4c3b8736b52c6e0e680b8f35cf77b08de43",
+        "members": 24
+      },
+      {
+        "id": 15707288448,
+        "sha256": "05adfa6ed080d5d619c7ee4c2dc77a3a93a96057428b97d0e6accddaffb370dc",
+        "members": 1
+      }
+    ],
+    "artifact_sha_crc": "PASS_3_OF_3",
+    "product_acceptance": false
+  },
+  "local_unit": {
+    "pass": 4,
+    "elapsed_s": 4.42
+  },
+  "offline_first_attempt": {
+    "exit": 1,
+    "error": "liblibstatistics_collector.so not found",
+    "disposition": "Existing Jazzy LD_LIBRARY_PATH set only in replay; no product change"
+  },
+  "offline_replay": {
+    "exit": 0,
+    "elapsed_s": 10.34,
+    "scope": "EXACT_ACTUAL_B1_LOADED_CONTACT_REPLAY_NOT_RTF",
+    "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+    "candidate_sha": "c02428d46b255f1cea36b643666841b8fe487e94",
+    "run": "20261203T065106Z-300006",
+    "spool_sha256": "7c82bf87e909c8b76dd93ddb8cc2cec18342d05c797838b23ab799cb3fee1063",
+    "library_sha256": "9fd0c3d9461ef5168394e4730f8f24b597d15973a61af45f66e9eaa5674e648e",
+    "raw_rows": 479327,
+    "selected_rows": 132508,
+    "selected_bytes": 236750072,
+    "field_equal": true,
+    "state_equal": true,
+    "contact_counts": {
+      "/smartdish/a04/contact/c025": 66254,
+      "/smartdish/a04/contact/c000": 66254
+    },
+    "contact_categories": {
+      "TRAY_DISH": 66254,
+      "GROUND_SUPPORT": 264615
+    },
+    "contact_fault": null,
+    "abba": [
+      {
+        "mode": "BASE",
+        "cpu_s": 1.329821131,
+        "wall_s": 1.329937227,
+        "rows": 132508
+      },
+      {
+        "mode": "CANDIDATE",
+        "cpu_s": 1.089279256,
+        "wall_s": 1.089353245,
+        "rows": 132508
+      },
+      {
+        "mode": "CANDIDATE",
+        "cpu_s": 1.101375496,
+        "wall_s": 1.101421643,
+        "rows": 132508
+      },
+      {
+        "mode": "BASE",
+        "cpu_s": 1.328721893,
+        "wall_s": 1.32879566,
+        "rows": 132508
+      }
+    ],
+    "baseline_mean_cpu_s": 1.329271512,
+    "candidate_mean_cpu_s": 1.095327376,
+    "cpu_reduction_percent": 17.599424488380976,
+    "product_acceptance": false
+  },
+  "assessment": {
+    "component_pass": true,
+    "absolute_cpu_saved_s": 0.23394413600000008,
+    "observed_b1_return_wall_s": 215.01158029,
+    "observed_b1_return_process_cpu_s": 1949.56,
+    "whole_runtime_rtf_effect": "NOT_MEASURED",
+    "decision": "PARK_COMPONENT_PASS_NO_SOLE_LIVE_DISPATCH_LOW_ABSOLUTE_CPU_COST",
+    "candidate_preserved_at": "c02428d46b255f1cea36b643666841b8fe487e94",
+    "baseline_not_promoted": true
+  },
+  "next_candidate_screen": {
+    "elapsed_s": 0.65,
+    "scope": "P4_EXISTING_QW06_CANDIDATE_SCREEN_NOT_RUNTIME",
+    "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+    "run": "20261203T065106Z-300006",
+    "nav2_yaml_sha256": "140d9f9f0c607dfabe9a9e15e44dbd4e97e7b3bbb12b4a126838e1c2b3da83c1",
+    "single_factor_verified": true,
+    "baseline_batch": 2000,
+    "candidate_batch": 1500,
+    "candidate_canonical_sha256": "006e958d56ebee2a0ef79f8fcaea8fa1e1a4f4fc424e8ee0f55aef6de7986d57",
+    "time_steps": 56,
+    "model_dt": 0.05,
+    "iteration_count": 1,
+    "trajectory_samples_reduction_fraction": 0.25,
+    "speed_accel_limits_unchanged": true,
+    "all_other_yaml_values_equal": true,
+    "actual_candidate_runtime": false,
+    "product_acceptance": false
+  }
+}

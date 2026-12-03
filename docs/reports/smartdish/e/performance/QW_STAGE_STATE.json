@@ -96,15 +96,25 @@
     }
   ],
   "next": {
-    "task": "P3_IDENTICAL_RETURN_ROUTE_EMPTY_LOADED",
-    "status": "HOLD_P3_FORMAL_BAAB_GOAL_FOCUSED_HANDOFF",
-    "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
-    "claim": null,
-    "job": null,
+    "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
+    "status": "P4_MPPI_ARM_RUNNING_JOIN_RAW_BEFORE_NEXT",
+    "claim": {
+      "id": "P4_MPPI_23569ed_300012",
+      "parent_head": "86b10ce1fe9f69b0ab3bfcf6257db8750ee77ae1",
+      "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+      "baseline_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+      "run_id": "20261203T133800Z-300012",
+      "arm": "B1_LOADED",
+      "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
+      "factor": "MPPI_BATCH_1500",
+      "created_at": "2026-12-03T13:38:00Z",
+      "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+      "retry_of": "20261203T125818Z-300011",
+      "retry_index": 1
+    },
+    "job": "job_db1d16176dd8",
     "product_acceptance": false,
-    "first_fault": "TRAY_SUPPORT_STEP_UNPROVEN",
-    "repair_evidence_path": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
-    "next_action": "Scope-limited payload associated RTF diagnosis complete. No automatic rerun or unrelated instrumentation expansion. Formal BAAB missing fourth strict receipt. Owner may explicitly approve diagnostic-only post-output probe exception after independent review of original B2 or freeze formal P3 and authorize P4 using scope-limited evidence. No safety/physical waiver, no P4/P5/main before authorization."
+    "next_action": "Recover bounded retry job_db1d16176dd8 terminal and original archive. Strict independent P4 review and comparison if valid. No further automatic retry after this one; reassess first fault and goal relevance. No P3 rerun."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -1523,7 +1533,7 @@
   "qw_to_return_payload_physics": {
     "task": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
     "priority": 1,
-    "status": "P3_SCOPE_LIMITED_DIAGNOSTIC_COMPLETE_FORMAL_BAAB_HOLD",
+    "status": "P4_ACTIVE_P3_FORMAL_HOLD_FROZEN",
     "plan": "docs/plans/QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK_KO.md",
     "entry": "R08 terminal comparison evidence joined; record effect or HOLD without falsely granting acceptance; no overlapping owner run",
     "steps": [
@@ -5913,6 +5923,264 @@
         },
         "additional_retry": "FROZEN_GOAL_FIRST",
         "product_acceptance": false
+      }
+    },
+    "p4": {
+      "status": "P4_MPPI_ARM_RUNNING_JOIN_RAW_BEFORE_NEXT",
+      "owner_authorization": "OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203",
+      "p3_formal_hold_preserved": true,
+      "p3_diagnostic_basis": "docs/reports/smartdish/e/performance/evidence/p3_baab_observer_repair_7ad6a887/scope_limited_comparison.json",
+      "baseline_runtime": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+      "baseline_report_head": "a04867ac78384c0b1089b2828b4cce6d6e57a671",
+      "scope": "SINGLE_FACTOR_NATIVE_CONTACT_PYTHON_ADAPTER_OBJECT_ELISION",
+      "candidate_status": "COMPONENT_PASS_NOT_PROMOTED_LOW_ABSOLUTE_COST",
+      "first_factor": "CONTACT_FIELDS_DIRECT",
+      "actual_cpu_profile_path": "docs/reports/smartdish/e/performance/evidence/p4_contact_fields/p3_cpu_profile_summary.json",
+      "next": "Native CI, exact actual native-spool offline parity/ABBA CPU replay; if useful, P4 same-condition loaded runtime regression with explicit release; if subthreshold, freeze candidate and select existing next candidate. No P3 rerun or unrelated infrastructure.",
+      "product_acceptance": false,
+      "candidate_sha": "c02428d46b255f1cea36b643666841b8fe487e94",
+      "ci": {
+        "run_id": 47083388777,
+        "source_sha": "c02428d46b255f1cea36b643666841b8fe487e94",
+        "conclusion": "success",
+        "modules_pass": 23,
+        "modules_total": 23,
+        "new_tests_pass": 4,
+        "dds_tk": {
+          "job": 144173189661,
+          "received": 4,
+          "rendered": 3,
+          "duplicate_skips": 1,
+          "file_wakeups": 1,
+          "goal_count": 0
+        },
+        "artifacts": [
+          {
+            "id": 15706164916,
+            "sha256": "f4e71ada02106a975a735dd286730b21e4f076160c4db110e360debf9d15de0e",
+            "members": 1
+          },
+          {
+            "id": 15706553475,
+            "sha256": "b2847f0d9e0cab76de2f80da9ae5c4c3b8736b52c6e0e680b8f35cf77b08de43",
+            "members": 24
+          },
+          {
+            "id": 15707288448,
+            "sha256": "05adfa6ed080d5d619c7ee4c2dc77a3a93a96057428b97d0e6accddaffb370dc",
+            "members": 1
+          }
+        ],
+        "artifact_sha_crc": "PASS_3_OF_3",
+        "product_acceptance": false
+      },
+      "component_join_evidence": "docs/reports/smartdish/e/performance/evidence/p4_contact_fields/component_join_summary.json",
+      "component_join_report": "docs/reports/smartdish/e/performance/QW_TO_RETURN_P4_CONTACT_FIELDS_COMPONENT_JOIN_EDU_KO.md",
+      "offline_replay": {
+        "rows": 132508,
+        "field_equal": true,
+        "state_equal": true,
+        "cpu_reduction_percent": 17.599424488380976,
+        "absolute_cpu_saved_s": 0.233944136,
+        "whole_rtf_measured": false
+      },
+      "next_factor": {
+        "id": "P4_02_EXISTING_MPPI_BATCH_1500",
+        "screen": {
+          "scope": "P4_EXISTING_QW06_CANDIDATE_SCREEN_NOT_RUNTIME",
+          "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run": "20261203T065106Z-300006",
+          "nav2_yaml_sha256": "140d9f9f0c607dfabe9a9e15e44dbd4e97e7b3bbb12b4a126838e1c2b3da83c1",
+          "single_factor_verified": true,
+          "baseline_batch": 2000,
+          "candidate_batch": 1500,
+          "candidate_canonical_sha256": "006e958d56ebee2a0ef79f8fcaea8fa1e1a4f4fc424e8ee0f55aef6de7986d57",
+          "time_steps": 56,
+          "model_dt": 0.05,
+          "iteration_count": 1,
+          "trajectory_samples_reduction_fraction": 0.25,
+          "speed_accel_limits_unchanged": true,
+          "all_other_yaml_values_equal": true,
+          "actual_candidate_runtime": false,
+          "product_acceptance": false
+        },
+        "priority": "EXISTING_SINGLE_FACTOR_CANDIDATE_NOT_PAYLOAD_CAUSAL_PROOF",
+        "baseline_pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+        "scope": "REUSE_EXISTING_QW06_GENERATOR_NO_MIXED_FACTOR",
+        "next": "Review actual runtime parameter wiring and admitted P4-only release; isolate from parked P4-01, implement minimum integration and qualify same-condition loaded comparison. Do not alter P3 admission or run P3 again. If higher-impact safe existing candidate is proven by source/actual evidence, prefer it and document why.",
+        "status": "P4_MPPI_ARM_RUNNING_JOIN_RAW_BEFORE_NEXT",
+        "integration_scope": "P4 distinct claim on existing loaded route machinery; frozen P3 read-only readiness reuse; exact normalized params baseline and live batch verification; parked adapter restored"
+      },
+      "mppi_release": {
+        "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
+        "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+        "reviewer_source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+        "baseline_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+        "factor": "MPPI_BATCH_1500",
+        "ci": {
+          "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+          "run_id": 47098992211,
+          "conclusion": "success",
+          "jobs": [
+            144227438787,
+            144227605975,
+            144227973682
+          ],
+          "artifact_sha_crc": "PASS",
+          "artifacts": [
+            {
+              "id": 15714407540,
+              "sha256": "9c514f4f8345acda28f22030c446c96e44242477667d4142fbd05aeb1260d3fd",
+              "members": 24
+            },
+            {
+              "id": 15715410542,
+              "sha256": "e06f1b3eed06553dcbab02040f9a4b23ed379d8c21d34aae64332d22efe3c604",
+              "members": 1
+            },
+            {
+              "id": 15714747137,
+              "sha256": "05b32610d00ca49f0a75479d5bfaa667bdd740ca9220c18ab6c9f09ae8dc8f4e",
+              "members": 1
+            }
+          ],
+          "modules_pass": 23,
+          "modules_total": 23,
+          "new_tests_pass": 4,
+          "dds_tk": {
+            "received": 4,
+            "rendered": 3,
+            "duplicate_skips": 1,
+            "file_wakeups": 1,
+            "goal_count": 0
+          },
+          "scope": "COMPONENT_REGRESSION_ONLY",
+          "product_acceptance": false
+        },
+        "local_component_pass": true,
+        "local": {
+          "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+          "host": "DESKTOP-EDHHFAG",
+          "execution": "ACTUAL_WSL2_PINNED_CHECKOUT",
+          "python": "3.12.3",
+          "exit": 0,
+          "tests_pass": 32,
+          "tests_by_module": {
+            "p4_mppi": 4,
+            "qw06_profile": 3,
+            "p3_runtime": 12,
+            "p3_review": 13
+          },
+          "diff_scope_pass": true,
+          "duration_s": 2.35,
+          "preflight": {
+            "exit": 0,
+            "duration_s": 1.21,
+            "owner_lock_available_at_observation": true,
+            "sim_idle": true,
+            "renderer": "OpenGL renderer string: D3D12 (NVIDIA GeForce RTX 3060)",
+            "display": ":0",
+            "distro": "Ubuntu-24.04",
+            "launcher_sha256": "8779ad43112b72b69055b3f9043a055bd42dac72c5c4c8f5244f404da95f3904"
+          },
+          "harness_failures": [
+            "PowerShell WSL CRLF transport exit2 (two attempts, no tests)",
+            "temporary checkout discovery exit1 (lock available)"
+          ],
+          "scope": "COMPONENT_PREFLIGHT_NOT_ACTUAL_ROUTE"
+        },
+        "active_claim": {
+          "id": "P4_MPPI_23569ed_300012",
+          "parent_head": "86b10ce1fe9f69b0ab3bfcf6257db8750ee77ae1",
+          "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+          "baseline_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "run_id": "20261203T133800Z-300012",
+          "arm": "B1_LOADED",
+          "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
+          "factor": "MPPI_BATCH_1500",
+          "created_at": "2026-12-03T13:38:00Z",
+          "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+          "retry_of": "20261203T125818Z-300011",
+          "retry_index": 1
+        },
+        "product_acceptance": false,
+        "failed_attempts": [
+          {
+            "status": "TERMINAL_NAV_NOT_READY_NO_GOAL_NOT_JOINED",
+            "claim": {
+              "id": "P4_MPPI_23569ed_300011",
+              "parent_head": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+              "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+              "baseline_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+              "run_id": "20261203T125818Z-300011",
+              "arm": "B1_LOADED",
+              "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
+              "factor": "MPPI_BATCH_1500",
+              "created_at": "2026-12-03T12:58:18Z",
+              "execution_origin": "CHAT_TOOL_PRODUCT_OWNER"
+            },
+            "dispatch": {
+              "job": "job_1b4ade042755",
+              "run_id": "20261203T125818Z-300011",
+              "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+              "release_join": "b5cf33657451e83edf36f2715d022d74b4cf2334",
+              "claim_id": "P4_MPPI_23569ed_300011",
+              "status": "DISPATCH_ACCEPTED_RUNNING",
+              "execution_origin": "CHAT_TOOL_SENTINELX",
+              "product_acceptance": false
+            },
+            "terminal": {
+              "job_id": "job_1b4ade042755",
+              "exit": 1,
+              "duration_s": 100.15,
+              "started_at": "2026-12-03T13:00:03.314749+00:00",
+              "finished_at": "2026-12-03T13:01:43.460169+00:00",
+              "consent_entered": true,
+              "first_error": "NAV_NOT_READY",
+              "archive_sha256": "ed217bb5de5ae9d44307364ac4884612e0ffa1759ddd3dab7d7f1e607901245f",
+              "archive_bytes": 1060130,
+              "internal_manifest_hashes_pass": 132,
+              "navigate_to_pose_goals_sent": 0,
+              "accepted": 0,
+              "velocity_commands_published": 0,
+              "transfers": 0,
+              "route_complete": false,
+              "nav_quiescent": true,
+              "recorder_exit": 0,
+              "tf_exit": 0,
+              "lifecycle_ack": 3,
+              "remaining_processes": 0,
+              "live_batch": 1500,
+              "baseline_params": "424a1e15861feb460e773884929cbe5c5cd0050748e283c74c4ed9e13227722b",
+              "candidate_params": "2d09be1e912f2b07862a27caa68ae6d28f380f8d3fdfe9c781a77e6102987ca5",
+              "last_guard": {
+                "scan_age_s": 0.0809975040028803,
+                "odom_age_s": 0.026386220008134842,
+                "clock_age_s": 0.01594058098271489,
+                "cm_age_s": 0.2836228460073471,
+                "stop": true,
+                "cm_active": true
+              },
+              "fault_steady_ns": 205760702463697,
+              "last_guard_steady_ns": 205759996389557,
+              "rtf_comparison": "NOT_RUN_NO_ROUTE",
+              "product_acceptance": false
+            },
+            "claim_status": "CLOSED_TERMINAL_FAILURE_PRESERVED_NOT_JOINED",
+            "evidence_path": "docs/reports/smartdish/e/performance/evidence/p4_mppi/300011_first_fault.json"
+          }
+        ],
+        "dispatch": {
+          "job": "job_db1d16176dd8",
+          "run_id": "20261203T133800Z-300012",
+          "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+          "release_join": "6e4962628185c9c36d879a43fa4ca42cec5d2d24",
+          "claim_id": "P4_MPPI_23569ed_300012",
+          "status": "DISPATCH_ACCEPTED_RUNNING",
+          "execution_origin": "CHAT_TOOL_SENTINELX",
+          "retry_index": 1,
+          "product_acceptance": false
+        }
       }
     }
   }

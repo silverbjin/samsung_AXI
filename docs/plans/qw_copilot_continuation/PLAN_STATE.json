@@ -6,11 +6,11 @@
   "seed_sha": "0a0687e26811aac5f2ba9d8b8961776f66c14beb",
   "base_branch": "feat/smartdish-rtf-qw-recovery",
   "base_pr": 94,
-  "status": "DEVELOPMENT_INACTIVE_GOAL_FIRST_PRODUCT_AUTHORIZATION_HOLD",
+  "status": "DEVELOPMENT_INACTIVE_P4_OWNER_TRANSITION",
   "activation": false,
   "next": {
     "unit": "U04",
-    "status": "HOLD_GOAL_FIRST_PRODUCT_AUTHORIZATION_REQUIRED"
+    "status": "WAIT_P4_EXISTING_PRODUCT_CLAIM_TERMINAL_JOIN"
   },
   "units": [
     {
@@ -112,7 +112,7 @@
       ],
       "report": "docs/reports/smartdish/e/automation/QW_COPILOT_R01_R03_P3_BATCH_HANDOFF_GOAL_FIRST_EDU_KO.md",
       "activation_blockers": [
-        "OWNER_GOAL_FIRST_FREEZE_PRODUCT_AUTHORIZATION_REQUIRED",
+        "P4_EXISTING_PRODUCT_CLAIM_TERMINAL_JOIN_REQUIRED",
         "PRODUCT_DISPATCHER_LOCK_ADMISSION_AND_AUTONOMOUS_POLLING_NOT_PROVEN",
         "GENUINE_REGISTERED_UNRESOLVED_REPAIR_CONTRACT_MISSING"
       ]
@@ -240,7 +240,7 @@
         "U02",
         "U03"
       ],
-      "status": "GOAL_FIRST_GUARD_NATIVE_PASS_LIVE_DISPATCH_FROZEN",
+      "status": "P4_OWNER_TRANSITION_ACTIVE_CLAIM_WAIT",
       "evidence": [
         "WSL2 isolated mailbox/receipt/transport scope 11/11 PASS; compile PASS",
         "GET new workflow registration 404, no POST; existing relay workflow id439064943 active; reused local_ack route; 11/11 regression PASS",
@@ -358,9 +358,47 @@
           "motion_authorized": false,
           "actual_ai_calls": 0,
           "product_acceptance": false
+        },
+        {
+          "scope": "OWNER_AUTHORIZED_P4_TRANSITION_P3_FORMAL_HOLD_PRESERVED",
+          "product_head": "891af6087fbd2d649c9bf3ee93470892cae380ab",
+          "baseline_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+          "owner_authorization": "OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203",
+          "first_candidate": {
+            "status": "COMPONENT_PASS_NOT_PROMOTED_LOW_ABSOLUTE_COST",
+            "cpu_reduction_percent": 17.599424488380976,
+            "absolute_cpu_saved_s": 0.233944136,
+            "whole_rtf_measured": false
+          },
+          "factor": "MPPI_BATCH_1500",
+          "runtime_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+          "ci_run": 47098992211,
+          "native_modules_pass": 23,
+          "local_tests_pass": 32,
+          "failed_run": "20261203T125818Z-300011",
+          "failed_job": "job_1b4ade042755",
+          "first_fault": "NAV_NOT_READY",
+          "archive_sha256": "ed217bb5de5ae9d44307364ac4884612e0ffa1759ddd3dab7d7f1e607901245f",
+          "archive_bytes": 1060130,
+          "exit_code": 1,
+          "goal_count": 0,
+          "direct_velocity": 0,
+          "cleanup": true,
+          "live_batch": 1500,
+          "failed_attempt_closed": true,
+          "active_claim": "P4_MPPI_23569ed_300012",
+          "active_run": "20261203T133800Z-300012",
+          "active_job": "job_db1d16176dd8",
+          "retry_index": 1,
+          "observed_job_status": "running",
+          "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+          "autonomous_cycles": 0,
+          "actual_ai_repair_count": 0,
+          "dispatch_authorized": false,
+          "product_acceptance": false
         }
       ],
-      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_U06_GOAL_FIRST_GUARD_NATIVE_JOIN_EDU_KO.md",
+      "report": "docs/reports/smartdish/e/automation/QW_COPILOT_U04_P4_OWNER_TRANSITION_EDU_KO.md",
       "limitations": [
         "Product batch is 5 actual chat-tool dispatches, 3 strict joins and 2 closed failures; no autonomous successor. Owner freeze prevents new A1/B2/P4/P5 request."
       ]
@@ -675,11 +713,12 @@
       "depends_on": [
         "U06"
       ],
-      "status": "HOLD_ACTUAL_FAULT_OUTSIDE_SCOPE_GOAL_FIRST_FREEZE",
+      "status": "HOLD_P4_NAV_READINESS_OUTSIDE_APPROVED_REPAIR_SCOPE",
       "evidence": [],
       "report": null,
       "limitations": [
-        "Actual first B2 P3_QA_PROBE and retry TRAY_SUPPORT_STEP_UNPROVEN/P3_QA_PHYSICAL, not approved schema read changes; no more automatic retry or infrastructure expansion."
+        "Actual first B2 P3_QA_PROBE and retry TRAY_SUPPORT_STEP_UNPROVEN/P3_QA_PHYSICAL, not approved schema read changes; no more automatic retry or infrastructure expansion.",
+        "P4 initial NAV_NOT_READY, no goal, not approved reviewer schema repair. Existing owner retry index1 active; no concurrent launch."
       ]
     },
     {
@@ -890,6 +929,44 @@
     "actual_event_driven_cycles": 0,
     "actual_ai_repair_count": 0,
     "sentinelx_job": "script_job_4f53e3251eaa41b58430fcf608368f18",
+    "product_acceptance": false
+  },
+  "product_p4_handoff": {
+    "scope": "OWNER_AUTHORIZED_P4_TRANSITION_P3_FORMAL_HOLD_PRESERVED",
+    "product_head": "891af6087fbd2d649c9bf3ee93470892cae380ab",
+    "baseline_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+    "owner_authorization": "OWNER_APPROVED_P3_FREEZE_P4_TRANSITION_20261203",
+    "first_candidate": {
+      "status": "COMPONENT_PASS_NOT_PROMOTED_LOW_ABSOLUTE_COST",
+      "cpu_reduction_percent": 17.599424488380976,
+      "absolute_cpu_saved_s": 0.233944136,
+      "whole_rtf_measured": false
+    },
+    "factor": "MPPI_BATCH_1500",
+    "runtime_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+    "ci_run": 47098992211,
+    "native_modules_pass": 23,
+    "local_tests_pass": 32,
+    "failed_run": "20261203T125818Z-300011",
+    "failed_job": "job_1b4ade042755",
+    "first_fault": "NAV_NOT_READY",
+    "archive_sha256": "ed217bb5de5ae9d44307364ac4884612e0ffa1759ddd3dab7d7f1e607901245f",
+    "archive_bytes": 1060130,
+    "exit_code": 1,
+    "goal_count": 0,
+    "direct_velocity": 0,
+    "cleanup": true,
+    "live_batch": 1500,
+    "failed_attempt_closed": true,
+    "active_claim": "P4_MPPI_23569ed_300012",
+    "active_run": "20261203T133800Z-300012",
+    "active_job": "job_db1d16176dd8",
+    "retry_index": 1,
+    "observed_job_status": "running",
+    "execution_origin": "CHAT_TOOL_PRODUCT_OWNER",
+    "autonomous_cycles": 0,
+    "actual_ai_repair_count": 0,
+    "dispatch_authorized": false,
     "product_acceptance": false
   }
 }

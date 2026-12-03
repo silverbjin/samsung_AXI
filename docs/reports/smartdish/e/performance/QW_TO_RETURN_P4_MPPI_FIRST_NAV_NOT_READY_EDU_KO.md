@@ -1,0 +1,5 @@
+# P4-02 MPPI 첫 실제 실행 — NAV_NOT_READY 및 제한 재검수
+
+- 원본 300011, PIN 23569ed12ce01dd37564d8d4ac92b375fa5db793, job job_1b4ade042755, 종료 exit1 100.15s. Archive 1060130 bytes SHA256 ed217bb5de5ae9d44307364ac4884612e0ffa1759ddd3dab7d7f1e607901245f, Local SHA256SUMS 132/132 PASS. 원본 그대로 보존. 제품/Owner HOLD.
+- P4 release 검증, live FollowPath.batch_size=1500, normalized baseline hash 동일. Nav2/localization STARTUP_ACK, CM active, STOP verified. 최종 send guard scan 81ms, odom 26ms, clock 16ms, CM age 284ms. 마지막 guard→NAV_NOT_READY 약 706ms (fault timestamp까지, preflight 실제 호출 시간은 미확인). NavigationBoundary.start 의 preflight 또는 action readiness가 false; 세부 predicate 원본 미계측, 특정 원인 확정 금지. 목표 0/accepted 0/직접 속도 명령 0/transfer 0. RTF 비교 불성립. Observer child exit0/0, lifecycle ACK3, 잔존 프로세스0, Lock available 재확인. Gazebo exit -2 on cleanup, 정상 제품 종료 PASS 아님.
+- 기존 P3 동결 및 P4-01 보류 유지. 초기 실패가 실제 성능 요인의 회귀인지 일시적 readiness인지 아직 구분 불가. Goal-first에 따라 안전·물리·시간 계약 및 소스 변경 없이 동일 PIN 단 한 차례 제한 재검수 300012를 등록. 실패 시 원본 분석 후 판단, 반복 자동 확대 금지. Native CI 재실행 없음. 유료 AI 호출 없음. P4 정식 비교는 미실행. Local raw archive는 장비에 보존, 이 보고서는 실제 읽기 결과 요약이며 archive 원본의 별도 외부 복제는 아님.

@@ -1,0 +1,69 @@
+{
+  "scope": "P3_EXISTING_EXTRACTED_RESOURCE_DIAGNOSTIC_NOT_FUNCTION_ATTRIBUTION",
+  "provenance": "SELECTED_ACTUAL_PINNED_SENTINELX_STDOUT",
+  "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "elapsed_s": 1.36,
+  "native_probe_sha_checked": true,
+  "resource_identity_checked": true,
+  "resource_files_from_previously_verified_archives": true,
+  "thread_truncated": 0,
+  "results": [
+    {
+      "arm": "B1_LOADED",
+      "run": "20261203T065106Z-300006",
+      "rtf": 0.3080576959849212,
+      "sim_s": 66.236,
+      "wall_s": 215.01158029,
+      "cpu_s": 1949.56,
+      "cpu_s_per_sim_s": 29.43354067274592,
+      "ruby_cpu_s": 492.84,
+      "python_cpu_s": 484.86,
+      "controller_cpu_s": 98.34,
+      "coverage": 0.9928032398305573,
+      "thread_sample_count": 108
+    },
+    {
+      "arm": "A1_EMPTY",
+      "run": "20261203T070613Z-300007",
+      "rtf": 0.5397164402015732,
+      "sim_s": 65.29,
+      "wall_s": 120.970813874,
+      "cpu_s": 1202.95,
+      "cpu_s_per_sim_s": 18.42472047786797,
+      "ruby_cpu_s": 271.16,
+      "python_cpu_s": 276.06,
+      "controller_cpu_s": 64.1,
+      "coverage": 0.9908448002412089,
+      "thread_sample_count": 61
+    },
+    {
+      "arm": "A2_EMPTY",
+      "run": "20261203T081950Z-300008",
+      "rtf": 0.550826659442809,
+      "sim_s": 67.857,
+      "wall_s": 123.191063246,
+      "cpu_s": 1222.85,
+      "cpu_s_per_sim_s": 18.02098530733749,
+      "ruby_cpu_s": 276.56,
+      "python_cpu_s": 281.87,
+      "controller_cpu_s": 64.23,
+      "coverage": 0.990752289833516,
+      "thread_sample_count": 62
+    },
+    {
+      "arm": "B2_INITIAL_NONJOIN",
+      "run": "20261203T083302Z-300009",
+      "rtf": 0.28882473734130154,
+      "sim_s": 65.318,
+      "wall_s": 226.150976093,
+      "cpu_s": 2081.87,
+      "cpu_s_per_sim_s": 31.87283750267918,
+      "ruby_cpu_s": 520.33,
+      "python_cpu_s": 511.17,
+      "controller_cpu_s": 110.01,
+      "coverage": 0.9917398245531701,
+      "thread_sample_count": 113
+    }
+  ],
+  "product_acceptance": false
+}

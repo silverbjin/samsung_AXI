@@ -21,3 +21,7 @@ R08 BAAB가 종료될 때까지 P1~P5 dispatch 금지. P0는 기존 종료 원�
 - P3 진단 주행은 기존 Local NO_GOAL 정상 종료 PASS를 선행 조건으로 요구하지 않는다. 독립 JOIN된 실제 준비 상태 PASS와 원본 무결성, known post-readiness 종료 RED의 범위 확인 및 잔존 없음은 유지한다. 신규/불명확 장애, 준비 실패, 증거 손실은 차단한다.
 - 실제 P3 arm은 별도 고정 PIN 진단 런타임, Native CI, Local exclusive lock·idle, 동일 세션 CM/Scan/Odom/Clock/STOP·UUID·물리 및 취소 계약을 충족해야 한다. AI OFF Gazebo GUI 한정, 실제 주행 진단 허용 정책이며 제품 인수 또는 임의 goal 권한이 아니다. 기존 제품 명령 경로를 우회하지 않는다.
 - 제품 P5/Owner 정상 종료 PASS, B 독립 QA 및 RTF80 조건은 그대로 필수. 기존 ECM RED와 원본은 보존, 추가 종료 디버깅 동결. 진단 결과는 최종 제품 PASS로 승격 금지. CI → 동일 PIN Local → 독립 JOIN.
+
+## 2026-12-03 사용자 결정 — P3 동결 및 P4 진입
+- 정식 P3 3/4 JOIN, BAAB HOLD 및 두 B2 실패 원본을 그대로 보존한다. 추가 P3 재검수/종료 인프라 확장 동결. 범위 한정 증거 (최초 B2 effect 24.683033pp, drift 1.923296pp; 재검수 민감도 effect 22.298812pp)를 P4 후보 선택 근거로 사용한다. 정식 BAAB PASS로 승격하지 않는다.
+- P4 첫 단일 요인은 기존 C++ Native Contact 투영의 Python 객체 중간 변환 제거. 원본 CDR, 순서/중복, 계측, Topic/QoS, 물리/STOP/제어 및 fault 기준 유지. 실제 원본 replay CPU·상태 동등성 및 Native CI 이후에만 실제 matched regression 진입. 측정 효과 미미하면 후보 동결하고 기존 후보 우선. P5/AI ON/main은 별도 승인.

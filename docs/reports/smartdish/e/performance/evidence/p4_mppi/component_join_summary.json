@@ -1,0 +1,88 @@
+{
+  "ci": {
+    "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+    "run_id": 47098992211,
+    "conclusion": "success",
+    "jobs": [
+      144227438787,
+      144227605975,
+      144227973682
+    ],
+    "artifact_sha_crc": "PASS",
+    "artifacts": [
+      {
+        "id": 15714407540,
+        "sha256": "9c514f4f8345acda28f22030c446c96e44242477667d4142fbd05aeb1260d3fd",
+        "members": 24
+      },
+      {
+        "id": 15715410542,
+        "sha256": "e06f1b3eed06553dcbab02040f9a4b23ed379d8c21d34aae64332d22efe3c604",
+        "members": 1
+      },
+      {
+        "id": 15714747137,
+        "sha256": "05b32610d00ca49f0a75479d5bfaa667bdd740ca9220c18ab6c9f09ae8dc8f4e",
+        "members": 1
+      }
+    ],
+    "modules_pass": 23,
+    "modules_total": 23,
+    "new_tests_pass": 4,
+    "dds_tk": {
+      "received": 4,
+      "rendered": 3,
+      "duplicate_skips": 1,
+      "file_wakeups": 1,
+      "goal_count": 0
+    },
+    "scope": "COMPONENT_REGRESSION_ONLY",
+    "product_acceptance": false
+  },
+  "local": {
+    "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+    "host": "DESKTOP-EDHHFAG",
+    "execution": "ACTUAL_WSL2_PINNED_CHECKOUT",
+    "python": "3.12.3",
+    "exit": 0,
+    "tests_pass": 32,
+    "tests_by_module": {
+      "p4_mppi": 4,
+      "qw06_profile": 3,
+      "p3_runtime": 12,
+      "p3_review": 13
+    },
+    "diff_scope_pass": true,
+    "duration_s": 2.35,
+    "preflight": {
+      "exit": 0,
+      "duration_s": 1.21,
+      "owner_lock_available_at_observation": true,
+      "sim_idle": true,
+      "renderer": "OpenGL renderer string: D3D12 (NVIDIA GeForce RTX 3060)",
+      "display": ":0",
+      "distro": "Ubuntu-24.04",
+      "launcher_sha256": "8779ad43112b72b69055b3f9043a055bd42dac72c5c4c8f5244f404da95f3904"
+    },
+    "harness_failures": [
+      "PowerShell WSL CRLF transport exit2 (two attempts, no tests)",
+      "temporary checkout discovery exit1 (lock available)"
+    ],
+    "scope": "COMPONENT_PREFLIGHT_NOT_ACTUAL_ROUTE"
+  },
+  "claim": {
+    "id": "P4_MPPI_23569ed_300011",
+    "parent_head": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+    "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+    "baseline_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+    "run_id": "20261203T125818Z-300011",
+    "arm": "B1_LOADED",
+    "scope": "ONE_P4_GUI_AI_OFF_LOADED_REGRESSION",
+    "factor": "MPPI_BATCH_1500",
+    "created_at": "2026-12-03T12:58:18Z",
+    "execution_origin": "CHAT_TOOL_PRODUCT_OWNER"
+  },
+  "raw_scope": "ZIP bytes independently hashed and CRC checked; local stdout selected summary, not byte-exact full output",
+  "product_acceptance": false,
+  "goal_pass": false
+}
