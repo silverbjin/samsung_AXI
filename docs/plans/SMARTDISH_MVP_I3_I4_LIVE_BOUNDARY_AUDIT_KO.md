@@ -1,0 +1,5 @@
+# MVP I3/I4 실제 통합 경계 감사 및 최소 구현 준비
+
+현재 live Safety process(scripts/smartdish_e_arch_safety_process.py, blob 0bb5b259410e8bc5542c770ad716936b34598926)는 P4 admit 결과와 config를 일치시키고 B_NATIVE일 때만 LiveSafetyInputs에 native_diagnostic 전달한다. SafetyInputState 및 기존 PersistentSafetyExecutor는 그대로 유지해야 한다. C++ native_ingress.cpp의 depth16은 domain231/prefix 한정이므로 실제 제품 경로에서 사용하려면 별도 MVP 전용 admission과 정확한 실행 scope를 구현/검수해야 한다. 기존 P4 권한 및 환경 flag 재사용 금지.
+
+MPPI1500 수동 승인 원장은 반영되어 있으나 현재 smartdish_mvp_owner_ecm_diag.release는 i2_admission을 통해 I2 전용 release와 native_ingress HOLD_FULL_ROUTE를 강제하고, smartdish_a04_no_goal.py 205/294/644행의 I2 configuration/live read는 그 admission에 종속되어 있다. P4 native route 경로는 batch2000을 요구하므로 그대로 섞을 수 없다. 신규 pure config adapter는 기존 candidate/normalized digest/live review 재사용 및 수동 승인 범위만 검증하며 어떠한 runtime release/권한도 부여하지 않는다. 새 exact MVP 통합 release에서 이 경계를 연결하고 실제 NoGoal 검수 후 full route에서 확인한다. 과거 I2 RED/기존 QA_FULL/STOP/CM, I1 공유 Odom 유지. 실제 Depth16 3구간 JOIN 전 live code activation 금지. 본 준비 커밋은 활성 source 또는 자동화 원장을 변경하지 않는다.
