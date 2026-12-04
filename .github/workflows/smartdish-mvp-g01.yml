@@ -1,7 +1,7 @@
 name: SmartDish MVP G01 component qualification
 on:
   push:
-    branches: [feat/smartdish-mvp-runtime-lightweight]
+    branches: [feat/smartdish-mvp-runtime-lightweight, feat/smartdish-mvp-i1-ecm-ab-prep]
     paths:
       - 'scripts/smartdish_mvp_g01_camera.py'
       - 'scripts/smartdish_mvp_g01_runtime.py'
@@ -17,6 +17,12 @@ on:
       - 'scripts/smartdish_e_product_owner_off_ui.py'
       - 'scripts/smartdish_e_sentinelx_off_profile.py'
       - 'tests/test_smartdish_mvp_owner_ecm_diag.py'
+      - 'scripts/smartdish_mvp_ecm_ab.py'
+      - 'scripts/smartdish_mvp_ecm_ab_raw.py'
+      - 'tests/test_smartdish_mvp_ecm_ab_raw.py'
+      - 'scripts/smartdish_e_product_odom.py'
+      - 'tests/test_smartdish_e_product_odom.py'
+      - 'tests/test_smartdish_mvp_ecm_ab.py'
       - 'scripts/smartdish_e_product_pose_window.py'
       - 'scripts/smartdish_a04_motion.py'
       - 'tests/test_smartdish_mvp_fresh_original_pose.py'
@@ -48,6 +54,8 @@ jobs:
           python3 -m unittest discover -s tests -p "test_smartdish_e_rtf07_passive_rviz.py" -v 2>&1 | tee proof/rviz.log
           python3 -m unittest discover -s tests -p "test_smartdish_e_arch_contact_admission.py" -v 2>&1 | tee proof/contact.log
           python3 -m unittest discover -s tests -p "test_smartdish_e_qw02_ui_event_bridge.py" -v 2>&1 | tee proof/ui_event.log
+          python3 -m unittest discover -s tests -p test_smartdish_mvp_ecm_ab.py -v 2>&1 | tee proof/ecm_ab.log
+          python3 -m unittest discover -s tests -p test_smartdish_mvp_ecm_ab_raw.py -v 2>&1 | tee proof/ecm_ab_raw.log
           python3 -m unittest discover -s tests -p test_smartdish_mvp_fresh_original_pose.py -v 2>&1 | tee proof/fresh_original_pose.log
           python3 -m unittest discover -s tests -p test_smartdish_mvp_odom_consumption.py -v 2>&1 | tee proof/odom_consumption.log
           python3 -m unittest discover -s tests -p test_smartdish_mvp_stop_odom_ingress.py -v 2>&1 | tee proof/stop_odom.log

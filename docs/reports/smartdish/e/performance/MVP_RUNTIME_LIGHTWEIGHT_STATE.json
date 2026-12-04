@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I1_E_COMPONENT_PORT_AND_RAW_REVIEW",
+    "status": "WAIT_MVP_I1_E_PORTED_COMPONENT_CI_JOIN",
     "claim": null,
     "job": null
   },
@@ -803,11 +803,20 @@
       "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_owner_20261204T055037Z-306003/join.json"
     },
     "i1_e": {
-      "status": "READY_I1_E_COMPONENT_PORT_AND_RAW_REVIEW",
+      "status": "PORTED_COMPONENT_CI_PENDING",
       "policy": "docs/plans/SMARTDISH_MVP_LIGHT_INTEGRATED_PROFILE_KO.md",
       "prep_branch": "feat/smartdish-mvp-i1-ecm-ab-prep",
       "prep_sha": "58d16b4c0176e6cc3c071775f1e2ea2073a0f737",
-      "prep_ci": 47282216731
+      "prep_ci": 47282216731,
+      "raw_intake_real_archive": {
+        "source_sha": "97ac57c9f784a62d06def0f9179bcf8894f337b9",
+        "run_id": "20261204T062500Z-306004",
+        "archive_sha256": "9d7cfa21ba05f09efc1e5a7ad62aea66168d17ef456a7a446d89faa318b81a5f",
+        "files": 149,
+        "fingerprint": "PASS",
+        "stop_prefix": "PASS",
+        "scope": "LEGACY_I1_ADAPTER_COMPATIBILITY_NOT_AB_ARM"
+      }
     },
     "i1_pose_repair": {
       "status": "ACTUAL_FULL_ROUTE_PASS_NO_RESELECT_SHUTDOWN_RED",

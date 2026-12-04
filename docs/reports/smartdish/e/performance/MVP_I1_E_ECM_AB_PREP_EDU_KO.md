@@ -1,0 +1,3 @@
+# I1-E ECM A/B 준비 — 독립 branch, no Local admission
+- Existing I1 active repair is not modified. Explicit same-PIN two-run release contract, A detailed ECM ON / B OFF. Existing Owner admission/flags/lock and diagnostic result scope reused. Separate comparison identity, exact detail file presence, B requires A terminal archive, both keep pose transport and safety.
+- Legacy one-run and QA_FULL unchanged. Preparation component only; actual raw archive-to-receipt adapter and normalized world/fingerprint extraction still required; comparison function consumes independently joined receipts, does not create evidence. No motion, no promotion, no extra controller framework.

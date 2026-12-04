@@ -11,14 +11,18 @@ def review(root,repo,source,run):
     from smartdish_e_perf_runtime_binding import verify as runtime_manifest
     p=root/"session";e=js(p/"evidence.json");m=e["moving"]
     need(e["source_sha"]==source and str(e["run_id"])==run and e["scope"]==SCOPE and e["verdict"]==VERDICT and e["first_error"] is None and e["ai_enabled"] is False and e["product_acceptance"] is False and e["owner_acceptance"]=="HOLD","MVP_OWNER_RTF_SCOPE")
-    d=e["mvp_ecm_screen"];need(d["scope"]==SCOPE and d["strict_b"]=="NOT_RUN" and d["detailed_ecm"] is False and d["compact_qa"] is False and m["ecm_review"]["pass"] is False,"MVP_OWNER_RTF_ECM")
-    need(not (p/"ecm_ticks.tsv").exists() and not (p/"ecm_pairs.tsv").exists(),"MVP_OWNER_RTF_ECM_PRESENT")
+    from smartdish_mvp_ecm_ab import arm_for_run,detail_files_ok
+    release=js(repo/"docs/reports/smartdish/e/performance/MVP_G06_OWNER_DIAGNOSTIC_RELEASE.json")
+    arm=arm_for_run(release,run) if release.get("ecm_comparison") is not None else None
+    expected=arm["detailed_ecm"] if arm is not None else False
+    need(e.get("mvp_ecm_comparison")==arm,"MVP_OWNER_RTF_ECM_ARM")
+    d=e["mvp_ecm_screen"];need(d["scope"]==SCOPE and d["strict_b"]=="NOT_RUN" and d["detailed_ecm"] is expected and d["compact_qa"] is False and m["ecm_review"]["pass"] is False,"MVP_OWNER_RTF_ECM")
+    detail_files_ok(expected,(p/"ecm_ticks.tsv").is_file(),(p/"ecm_pairs.tsv").is_file())
     manifest=verify(root,repo,source,run,"off")
     need(runtime_manifest(e,source,run,True,acceptance=False)["profile_contract"]["profile"]=="DEV","MVP_OWNER_RTF_PROFILE")
     start=startup(root,source,run,owner=True);stop=audit(p/"raw_stop",source,run)
     from smartdish_mvp_owner_ecm_diag import BASE,INTEGRATED,OPT_FLAGS
     profile=e.get("mvp_owner_execution_profile",BASE)
-    release=js(repo/"docs/reports/smartdish/e/performance/MVP_G06_OWNER_DIAGNOSTIC_RELEASE.json")
     need(profile==release.get("sentinelx_profile",BASE) and profile in (BASE,INTEGRATED),"MVP_OWNER_RTF_PROFILE_RELEASE")
     optimized=None
     if profile==INTEGRATED:
@@ -46,7 +50,7 @@ def review(root,repo,source,run):
     events=[json.loads(x) for x in (p/"raw_stop/nav_events.jsonl").read_text().splitlines()]
     spans={leg:(events[3*i]["steady_ns"],events[3*i+1]["steady_ns"]) for i,leg in enumerate(LEGS)}
     metric=measure(json.loads(b),spans,source,run)
-    return dict(scope=SCOPE,execution_profile=profile,optimization_evidence=optimized,metric=metric,stop=stop,startup=start,renderer=(root/"renderer.log").read_text(),manifest=manifest,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD",goal_pass=False,motion_authorization="NONE")
+    return dict(scope=SCOPE,ecm_comparison=arm,execution_profile=profile,optimization_evidence=optimized,metric=metric,stop=stop,startup=start,renderer=(root/"renderer.log").read_text(),manifest=manifest,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD",goal_pass=False,motion_authorization="NONE")
 def main():
     p=argparse.ArgumentParser()
     for k in ("tar","sidecar","repo","out"):p.add_argument("--"+k,type=Path,required=True)

@@ -48,3 +48,18 @@ def test_duplicate_cannot_renew(tmp_path):
     p.write_text("".join(json.dumps(r)+"\n" for r in rs))
     m=tmp_path/"odom_manifest.json";d=json.loads(m.read_text());d["odom_sha256"]=sha(p);m.write_text(json.dumps(d))
     with pytest.raises(ValueError,match="CONTINUOUS_NOT_PROVEN"):audit(tmp_path,PIN,"test")
+
+def test_diagnostic_prefix_canceled_preserves_full_gate(tmp_path):
+    trace=RawOdomTrace(tmp_path,PIN,"test")
+    for i,leg in enumerate(LEGS[:2]):
+        t=10+i*20;status="SUCCEEDED" if i==0 else "CANCELED"
+        body=dict(request_id="mission",leg=leg,goal_uuid=str(i+1)*32)
+        trace.nav("accepted",body,t-1,{})
+        trace.nav("terminal",body,t,dict(terminal_status=status))
+        for j in range(13):trace.odom(message((t*10+j)*100_000_000),t+j/10)
+        trace.nav("stop_verified",body,t+1.21,dict(terminal_status=status))
+    trace.close()
+    with pytest.raises(ValueError,match="NAV_EVENT_COUNT"):audit(tmp_path,PIN,"test")
+    result=audit(tmp_path,PIN,"test",diagnostic_prefix=True)
+    assert result["verdict"]=="DIAGNOSTIC_PREFIX_STOP_REVIEW_ONLY"
+    assert [r["stop_review"] for r in result["legs"]]==["RAW_STOP_DWELL_REPLAY_PASS","CANCELED_STOP_REPLAY_PASS"]
