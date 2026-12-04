@@ -2109,7 +2109,31 @@
         "active_job": "job_6644cd4c3f03",
         "b_dispatch_authorized_after_a_terminal_only": true
       },
-      "reuse_policy": "HISTORY_FIRST_REUSE_IDENTICAL_EVIDENCE_NO_RED_OR_SAFETY_BYPASS"
+      "reuse_policy": "HISTORY_FIRST_REUSE_IDENTICAL_EVIDENCE_NO_RED_OR_SAFETY_BYPASS",
+      "i1_e_offline_pair_review": {
+        "status": "TARGETED_CI_6_PASS_LOG_VERIFIED_ARTIFACT_JOIN_PENDING",
+        "reviewer_pin": "1714514a22bfd200025c2cf14485076ab186d004",
+        "ci_run": 47285749198,
+        "ci_job": 144881900290,
+        "artifact_id": 15817282259,
+        "artifact_sha256_metadata": "ffaa8ddaee72541a96b6544e8d1480520a7ee96439fa4c8cdb0f3986e13861b8",
+        "tests": 6,
+        "prior_runtime_ci_reused": 47283176405,
+        "prior_tests_reused": 109,
+        "full_ci_repeat": false,
+        "runtime_pin_unchanged": true
+      },
+      "i2_reuse_plan": {
+        "status": "BASELINE_REUSE_CONDITIONAL",
+        "baseline_candidate": "I1_E_A_ON",
+        "requirements": [
+          "independent physical QA from original ECM ON archive",
+          "actual MPPI 2000 config and matching normalized fingerprint",
+          "same runtime behavior except authorized MPPI batch",
+          "new MPPI1500 live parameter and strict physical proof"
+        ],
+        "repeat_existing_baseline_only_if_contract_mismatch": true
+      }
     },
     "i0_actual": {
       "source_sha": "43fe9986af2cea300a068d9c242478b5895a1e30",
