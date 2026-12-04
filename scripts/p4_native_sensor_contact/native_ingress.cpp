@@ -16,6 +16,7 @@
 #include <iomanip>
 #include <array>
 #include <regex>
+#include "i3_diagnostic_qos.hpp"
 using U=uint64_t;
 U ns(clockid_t id){timespec t{};if(clock_gettime(id,&t))throw std::runtime_error("CLOCK");return U(t.tv_sec)*1000000000+t.tv_nsec;}
 void need(bool b,const char*s){if(!b)throw std::runtime_error(s);}
@@ -25,13 +26,16 @@ int main(int argc,char**argv){U n=0,committed=0,events=0;std::string receipt=arg
 try{
 std::string domain=std::getenv("ROS_DOMAIN_ID")?:""; bool owner=std::string(std::getenv("SMARTDISH_P4_NATIVE_MODE")?:"")=="B_NATIVE" && (std::string(std::getenv("SMARTDISH_QW_P3_PHASE")?:"")=="NO_GOAL" || (std::string(std::getenv("SMARTDISH_QW_P3_PHASE")?:"")=="ROUTE" && std::string(std::getenv("SMARTDISH_QW_P4_FACTOR")?:"")=="NATIVE_SENSOR_CONTACT" && std::string(std::getenv("SMARTDISH_QW_P3_ARM")?:"")=="B1_LOADED")) && std::string(std::getenv("SMARTDISH_E_MODEL_MODE")?:"")=="off" && std::regex_match(domain,std::regex("[0-9]+")) && std::stoi(domain)>=80 && std::stoi(domain)<=179; need(getuid()!=0&&(domain=="231"||owner)&&std::string(std::getenv("ROS_AUTOMATIC_DISCOVERY_RANGE")?:"")=="LOCALHOST","SCOPE");
 need(argc>=8 && argc<=78 && argc%2==0,"ARGS");fd=std::stoi(argv[1]);U expected=std::stoull(argv[2]),session=std::stoull(argv[5]);need(expected<=30000&&session!=0,"COUNT");
+const auto depth=mvp_i3::diagnostic_depth(std::getenv("SMARTDISH_MVP_I3_DIAGNOSTIC_DEPTH")?:"",domain,owner,expected);
+auto qos=rclcpp::SensorDataQoS();if(depth!=5)qos.keep_last(depth);
+if(depth!=5)std::cerr<<"MVP_I3_DIAGNOSTIC_DEPTH="<<depth<<std::endl;
 rclcpp::init(0,nullptr);auto node=std::make_shared<rclcpp::Node>("p4_contract_ingress");rclcpp::executors::SingleThreadedExecutor ex;ex.add_node(node);
 std::vector<rclcpp::GenericSubscription::SharedPtr> subs;std::vector<U> per((argc-6)/2);std::vector<unsigned char> frame;frame.reserve(2000060);U last=0;
-for(int i=6;i<argc;i+=2){std::string t=argv[i],typ=argv[i+1];need(owner ? ((t=="/scan"&&typ=="sensor_msgs/msg/LaserScan")||(t=="/odom"&&typ=="nav_msgs/msg/Odometry")||(t=="/clock"&&typ=="rosgraph_msgs/msg/Clock")||(std::regex_match(t,std::regex("/smartdish/a04/contact/c[0-9]{3}"))&&typ=="ros_gz_interfaces/msg/Contacts")) : (t.rfind("/p4_contract/",0)==0 && t.find("/tf")==std::string::npos && t.find("/gz_pose/")==std::string::npos),"TOPIC");U ix=(i-6)/2;
+for(int i=6;i<argc;i+=2){std::string t=argv[i],typ=argv[i+1];need(owner ? ((t=="/scan"&&typ=="sensor_msgs/msg/LaserScan")||(t=="/odom"&&typ=="nav_msgs/msg/Odometry")||(t=="/clock"&&typ=="rosgraph_msgs/msg/Clock")||(std::regex_match(t,std::regex("/smartdish/a04/contact/c[0-9]{3}"))&&typ=="ros_gz_interfaces/msg/Contacts")) : (t.rfind("/p4_contract/",0)==0 && t.find("/tf")==std::string::npos && t.find("/gz_pose/")==std::string::npos),"TOPIC");U ix=(i-6)/2;need(depth==5||mvp_i3::diagnostic_topic(t),"MVP_I3_DIAGNOSTIC_DEPTH_TOPIC");
 rclcpp::SubscriptionOptions opt;
 opt.event_callbacks.message_lost_callback=[&,t,ix](rclcpp::QOSMessageLostInfo &info){++events;std::cerr<<"DDS_EVENT topic="<<t<<" kind=message_lost total_count="<<info.total_count<<" total_count_change="<<info.total_count_change<<" callback_count="<<per[ix]<<" received="<<n<<" committed="<<committed<<" steady_ns="<<ns(CLOCK_MONOTONIC)<<std::endl;throw std::runtime_error("DDS_MESSAGE_LOST");};
 opt.event_callbacks.incompatible_qos_callback=[&,t,ix](rclcpp::QOSRequestedIncompatibleQoSInfo &info){++events;std::cerr<<"DDS_EVENT topic="<<t<<" kind=incompatible_qos total_count="<<info.total_count<<" total_count_change="<<info.total_count_change<<" last_policy_kind="<<info.last_policy_kind<<" callback_count="<<per[ix]<<" steady_ns="<<ns(CLOCK_MONOTONIC)<<std::endl;throw std::runtime_error("DDS_INCOMPATIBLE_QOS");};
-subs.push_back(node->create_generic_subscription(t,typ,rclcpp::SensorDataQoS(),[&,ix](std::shared_ptr<rclcpp::SerializedMessage> msg){
+subs.push_back(node->create_generic_subscription(t,typ,qos,[&,ix](std::shared_ptr<rclcpp::SerializedMessage> msg){
  U at=ns(CLOCK_MONOTONIC);need(at>=last&&(expected==0||n<expected),"ORDER");last=at;const auto&r=msg->get_rcl_serialized_message();need(r.buffer_length>=4&&r.buffer_length<=2000000,"LENGTH");
  frame.clear();append(frame,0x53444932,4);append(frame,session,8);append(frame,ix,4);append(frame,++n,8);append(frame,++per[ix],8);append(frame,at,8);append(frame,r.buffer_length,4);append(frame,crc32(0,r.buffer,r.buffer_length),8);frame.insert(frame.end(),r.buffer,r.buffer+r.buffer_length);bounded(fd,frame.data(),frame.size());++committed;
 },opt));}

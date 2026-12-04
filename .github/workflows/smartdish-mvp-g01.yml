@@ -6,6 +6,9 @@ on:
       - 'scripts/smartdish_mvp_i3_trace_attribution.py'
       - 'tests/test_smartdish_mvp_i3_trace_attribution.py'
       - 'tests/test_smartdish_mvp_i3_startup_settle.py'
+      - 'scripts/p4_native_sensor_contact/native_ingress.cpp'
+      - 'scripts/p4_native_sensor_contact/i3_diagnostic_qos.hpp'
+      - 'tests/test_smartdish_mvp_i3_diagnostic_qos.py'
       - 'scripts/smartdish_mvp_i3_trace.py'
       - 'tests/test_smartdish_mvp_i3_trace.py'
       - 'scripts/smartdish_mvp_i3_state_parity.py'
@@ -55,6 +58,7 @@ jobs:
         run: |
           set -eo pipefail
           mkdir -p proof
+          python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_diagnostic_qos.py' -v 2>&1 | tee proof/i3_diagnostic_qos.log
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_trace.py' -v 2>&1 | tee proof/i3_trace.log
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_trace_attribution.py' -v 2>&1 | tee proof/i3_trace_attribution.log
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_startup_settle.py' -v 2>&1 | tee proof/i3_startup_settle.log
