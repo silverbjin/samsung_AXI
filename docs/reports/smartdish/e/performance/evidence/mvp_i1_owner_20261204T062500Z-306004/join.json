@@ -1,0 +1,119 @@
+{
+  "source_sha": "97ac57c9f784a62d06def0f9179bcf8894f337b9",
+  "run_id": "20261204T062500Z-306004",
+  "job_id": "job_58de1ec736ac",
+  "exit_code": 1,
+  "wall_s": 610.63,
+  "archive_sha256": "9d7cfa21ba05f09efc1e5a7ad62aea66168d17ef456a7a446d89faa318b81a5f",
+  "archive_bytes": 140142838,
+  "internal_files": 149,
+  "index_verified": true,
+  "sidecar_match": true,
+  "scope": "ACTUAL_WSL2_GUI_DIAGNOSTIC_FULL_ROUTE_SHUTDOWN_RED_NOT_ACCEPTANCE",
+  "route": [
+    "SUCCEEDED",
+    "SUCCEEDED",
+    "SUCCEEDED"
+  ],
+  "rtf_native": {
+    "TO_TABLE": {
+      "native_rtf": 0.4802523476603236,
+      "steady_rtf": 0.4802527723227104,
+      "samples": 882,
+      "sim_ns": 42844000000,
+      "real_ns": 89211432716
+    },
+    "TO_RETURN": {
+      "native_rtf": 0.2893125713228688,
+      "steady_rtf": 0.28931257032404106,
+      "samples": 2204,
+      "sim_ns": 64945000000,
+      "real_ns": 224480394001
+    },
+    "TO_HOME": {
+      "native_rtf": 0.47171098234410463,
+      "steady_rtf": 0.47171276683132146,
+      "samples": 1343,
+      "sim_ns": 64111000000,
+      "real_ns": 135911611982
+    },
+    "ALL_ACTIVE": {
+      "native_rtf": 0.386995700355315,
+      "steady_rtf": 0.3869957799761234,
+      "samples": 4734,
+      "sim_ns": 186466000000,
+      "real_ns": 481829642626
+    }
+  },
+  "metric_gate": "RTF80_TARGET_NOT_MET",
+  "first_error": "E_LAUNCH_CHILD_EXIT_UNPROVEN",
+  "shutdown_fault": "Gazebo server Segmentation fault",
+  "rviz_exit": 0,
+  "cleanup_remaining": 0,
+  "raw_stop_replay": {
+    "verdict": "RAW_STOP_DWELL_REPLAY_PASS",
+    "received": 9697,
+    "unique": 9697,
+    "dwell_s": [
+      1.341744238,
+      1.345139523,
+      1.303512579
+    ],
+    "goal_uuid": [
+      "b1d35679390a49b4ade159d3b11e7316",
+      "52e7404c3e0b4531bfd8761683ac15f2",
+      "66cf44f927034463950a5f988ce7ed4d"
+    ]
+  },
+  "odom": {
+    "count": 10699,
+    "runtime_count": 9800,
+    "guard_checks": 91918,
+    "max_guard_age_s": 0.1597463800000014,
+    "max_consume_delay_s": 3.5084791129999076,
+    "received": 10824,
+    "drained": 10699,
+    "pending": 125,
+    "reported_lost": 0,
+    "thread_joined": true
+  },
+  "pose_reselect_count": 0,
+  "pose_fault_recurred": false,
+  "causal_fix_proven": false,
+  "load_unload_ids": [
+    158,
+    163,
+    168
+  ],
+  "lifecycle_ack": 3,
+  "direct_velocity_commands": 0,
+  "recorder": {
+    "received": 492270,
+    "written": 492270,
+    "dropped": 0,
+    "spool_sha256": "1b0734068d08ee91788e188c93a9cf5ac80e9180f66a1c22d8466ffb9441b513"
+  },
+  "contact": {
+    "attempted": 246248,
+    "decoded": 246248,
+    "failed": 0
+  },
+  "ui": {
+    "posted": 2427,
+    "delivered": 2427,
+    "pending": 0
+  },
+  "ecm_detail": false,
+  "ecm_detail_files_absent": true,
+  "raw_sha256": {
+    "native_stats": "9bd7d359a777782d69670d08fc7d7dcc0b7bbd53964cd6aaa27ce471d94a6271",
+    "odom_consumption": "5a3ce424edbfb237cb43093837b9931be66d17b58f74669bf246c8a7a9fe2593",
+    "stop_ingress": "11d4d8d95b7113b4dd7b1037add4a21805c61dd5a3cf429feaa7a160a02ead19",
+    "archive_cleanup": "34a32714d5d5ef2835cd35bfbdb59236c5d0268078dc789ea44283ccc66213ed"
+  },
+  "strict_b": "NOT_RUN",
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "goal_pass": false,
+  "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_owner_20261204T062500Z-306004/join.json"
+}
