@@ -25,23 +25,24 @@ def delta(first,last):
         d["runqueue_wait_ns"]=None
     return d
 
+def read_schedstat(row, proc=Path("/proc")):
+    pid,tid=row["pid"],row["tid"]
+    tasks=proc/str(pid)/"task"
+    try:
+        sched=parse_schedstat((tasks/str(tid)/"schedstat").read_text())
+        if (proc_stat(pid,proc)["start_ticks"]!=row["pid_start_ticks"] or
+            proc_stat(tid,tasks)["start_ticks"]!=row["tid_start_ticks"]):
+            raise ValueError("SCHEDSTAT_IDENTITY_CHANGED")
+    except (OSError,ValueError,IndexError) as exc:
+        return dict(schedstat=None,schedstat_unavailable=type(exc).__name__)
+    return dict(schedstat=sched)
+
 def snapshot(root,proc=Path("/proc"),limit=256):
     if not 1<=limit<=4096 or root<=0:
         raise ValueError("P2_PROC_SCOPE")
     start=time.monotonic_ns()
     data=thread_snapshot(root,proc,limit)
     for row in data["rows"]:
-        pid,tid=row["pid"],row["tid"]
-        tasks=proc/str(pid)/"task"
-        try:
-            sched=parse_schedstat((tasks/str(tid)/"schedstat").read_text())
-            if (proc_stat(pid,proc)["start_ticks"]!=row["pid_start_ticks"] or
-                proc_stat(tid,tasks)["start_ticks"]!=row["tid_start_ticks"]):
-                raise ValueError("SCHEDSTAT_IDENTITY_CHANGED")
-        except (OSError,ValueError,IndexError) as exc:
-            row["schedstat"]=None
-            row["schedstat_unavailable"]=type(exc).__name__
-        else:
-            row["schedstat"]=sched
+        row.update(read_schedstat(row,proc))
     return dict(data,start_steady_ns=start,end_steady_ns=time.monotonic_ns(),
                 scope="READ_ONLY_HOST_SCHEDSTAT_NOT_SOLVER_ATTRIBUTION")

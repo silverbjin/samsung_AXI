@@ -36,6 +36,16 @@ class ECMAB(unittest.TestCase):
         require_previous_terminal(release(),"a"*40,A,None,False)
         with self.assertRaises(ValueError):require_previous_terminal(release(),"a"*40,B,None,False)
         require_previous_terminal(release(),"a"*40,B,dict(source_sha="a"*40,run_id=A,exit_code=1,consent_entered=True),True)
+    def test_reverse_requires_the_exact_off_terminal_before_on(self):
+        r=dict(release(),local_runtime=REVERSE_SCHEDSTAT)
+        pin="a"*40
+        require_previous_terminal(r,pin,B,None,False)
+        prior=dict(source_sha=pin,run_id=B,exit_code=1,consent_entered=True)
+        with self.assertRaisesRegex(ValueError,"PREVIOUS_TERMINAL_REQUIRED"):
+            require_previous_terminal(r,pin,A,dict(prior,run_id=A),True)
+        with self.assertRaisesRegex(ValueError,"PREVIOUS_TERMINAL_REQUIRED"):
+            require_previous_terminal(r,pin,A,prior,False)
+        require_previous_terminal(r,pin,A,prior,True)
     def test_matched(self):
         x=compare(receipt("A_ON"),receipt("B_OFF"))
         self.assertEqual(x["decision"],"MATCHED_AB_DIAGNOSTIC")

@@ -47,6 +47,13 @@ def release(root,pin):
         from smartdish_mvp_ecm_ab import arm_for_run
         need(delegated(os.environ) and os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE")==INTEGRATED,"MVP_OWNER_ECM_AB_SCOPE")
         arm_for_run(row,os.environ.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID"))
+    from smartdish_mvp_ecm_ab import REVERSE_SCHEDSTAT,SCHEDSTAT_FLAG
+    schedstat=row.get("local_runtime")==REVERSE_SCHEDSTAT
+    need(os.environ.get(SCHEDSTAT_FLAG)==("1" if schedstat else None),"MVP_OWNER_DIAG_SCHEDSTAT_RELEASE")
+    if schedstat:
+        need(row.get("ecm_comparison") is not None and row.get("qualified_baseline_pin")=="846eb0055fb16d8eaebd6cbc913592fc24774e1e"
+             and row.get("scheduler_scope")=="READ_ONLY_GAZEBO_LEADER_SCHEDSTAT"
+             and row.get("local_dispatch_authorized") is True,"MVP_OWNER_DIAG_SCHEDSTAT_SCOPE")
     if os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE")==INTEGRATED:
         need(row.get("optimization_flags")==OPT_FLAGS and row.get("mppi_batch")==2000 and row.get("native_ingress")=="HOLD_FULL_ROUTE" and row.get("odom_boundary")=="I1_SHARED_ORIGINAL_ODOM","MVP_OWNER_DIAG_INTEGRATED_RELEASE")
     return row

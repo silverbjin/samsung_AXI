@@ -2,6 +2,34 @@
 """Bounded delegated GUI OFF operator for authorized MVP ECM diagnostic only."""
 import os,sys,pty,select,time,subprocess,signal,errno,json,re
 from pathlib import Path
+
+def host_sample(pin,run):
+    def read(path):
+        try:return path.read_text().strip()
+        except OSError:return None
+    at=time.monotonic_ns()
+    thermals={p.name:{"type":read(p/"type"),"millideg_c":read(p/"temp")}
+              for p in Path("/sys/class/thermal").glob("thermal_zone*")}
+    cpu_frequencies={p.parent.parent.name:read(p)
+                     for p in Path("/sys/devices/system/cpu").glob("cpu*/cpufreq/scaling_cur_freq")}
+    residual=[]
+    for p in Path("/proc").glob("[0-9]*/comm"):
+        comm=read(p)
+        if comm in {"ruby","gz","gz-sim","controller_serv","parameter_bridg","rviz2"}:
+            residual.append(dict(pid=int(p.parent.name),comm=comm))
+    try:
+        p=subprocess.run(["/usr/lib/wsl/lib/nvidia-smi",
+                          "--query-gpu=name,utilization.gpu,temperature.gpu,clocks.current.graphics,clocks.current.sm",
+                          "--format=csv,noheader,nounits"],text=True,capture_output=True,timeout=3)
+        gpu=p.stdout.strip() if p.returncode==0 else None
+    except (OSError,subprocess.TimeoutExpired):gpu=None
+    return dict(scope="PRE_ARM_READ_ONLY_HOST_SAMPLE",source_sha=pin,run_id=run,
+                utc_ns=time.time_ns(),start_steady_ns=at,end_steady_ns=time.monotonic_ns(),
+                boot_id=read(Path("/proc/sys/kernel/random/boot_id")),
+                kernel=read(Path("/proc/sys/kernel/osrelease")),loadavg=read(Path("/proc/loadavg")),
+                thermal_zones=thermals,cpu_khz=cpu_frequencies,
+                gpu_csv_name_percent_c_graphics_mhz_sm_mhz=gpu,residual_processes=residual)
+
 def main():
     if len(sys.argv)!=3:raise SystemExit("usage: launcher PIN RUN")
     pin,run=sys.argv[1:]
@@ -14,21 +42,30 @@ def main():
     for k in ("LIBGL_ALWAYS_SOFTWARE","LIBGL_ALWAYS_INDIRECT","MESA_LOADER_DRIVER_OVERRIDE","SMARTDISH_E_ARCH_CONTACT_NATIVE","SMARTDISH_E_RTF04_CI_NATIVE_RECORDER","SMARTDISH_E_OWNER_CONSENT"):env.pop(k,None)
     env.update(GALLIUM_DRIVER="d3d12",MESA_D3D12_DEFAULT_ADAPTER_NAME="NVIDIA",SMARTDISH_E_EXPECT_GPU="NVIDIA",SMARTDISH_E_SOURCE_SHA=pin,SMARTDISH_E_OWNER_RELEASE_SHA=pin,SMARTDISH_E_DIAGNOSTIC_RUN_ID=run,SMARTDISH_E_MVP_OWNER_ECM_DIAG="1",SMARTDISH_E_SENTINELX_OFF_PROFILE="MVP_ECM_DIAG",SMARTDISH_E_SENTINELX_DEV_OFF="1")
     from smartdish_mvp_owner_ecm_diag import release,selected,RELEASE,BASE,INTEGRATED,OPT_FLAGS
-    declared=json.loads((root/RELEASE).read_text()).get("sentinelx_profile")
+    from smartdish_mvp_ecm_ab import REVERSE_SCHEDSTAT,SCHEDSTAT_FLAG,previous_run,require_previous_terminal
+    contract=json.loads((root/RELEASE).read_text())
+    declared=contract.get("sentinelx_profile")
     if declared not in (BASE,INTEGRATED):raise RuntimeError("MVP_ECM_RELEASE_PROFILE")
     env["SMARTDISH_E_SENTINELX_OFF_PROFILE"]=declared
     if declared==INTEGRATED:env.update(OPT_FLAGS)
+    env.pop(SCHEDSTAT_FLAG,None)
+    if contract.get("local_runtime")==REVERSE_SCHEDSTAT:env[SCHEDSTAT_FLAG]="1"
     selected(env)
-    os.environ.update({k:env[k] for k in ("SMARTDISH_E_MVP_OWNER_ECM_DIAG","SMARTDISH_E_SENTINELX_OFF_PROFILE","SMARTDISH_E_SENTINELX_DEV_OFF","SMARTDISH_E_DIAGNOSTIC_RUN_ID",*OPT_FLAGS) if k in env})
+    os.environ.pop(SCHEDSTAT_FLAG,None)
+    os.environ.update({k:env[k] for k in ("SMARTDISH_E_MVP_OWNER_ECM_DIAG","SMARTDISH_E_SENTINELX_OFF_PROFILE",
+                      "SMARTDISH_E_SENTINELX_DEV_OFF","SMARTDISH_E_DIAGNOSTIC_RUN_ID",SCHEDSTAT_FLAG,*OPT_FLAGS) if k in env})
     released=release(root,pin)
-    if released.get("ecm_comparison") is not None:
-        from smartdish_mvp_ecm_ab import pair,require_previous_terminal
-        first=pair(released)["A_ON"]
+    first=previous_run(released,run)
+    if first is not None:
         prev=state.parent/("mvp-ecm-"+first)/"terminal_receipt.json"
         archive=Path.home()/".local/state/smartdish-e-product"/pin/"runs"/first/"a04-live.tar.gz"
         require_previous_terminal(released,pin,run,json.loads(prev.read_text()) if prev.is_file() else None,
                                   archive.is_file() and archive.with_name(archive.name+".sha256").is_file())
     state.mkdir(parents=True,exist_ok=False)
+    if SCHEDSTAT_FLAG in env:
+        sample=host_sample(pin,run)
+        (state/"pre_arm_host.json").write_text(json.dumps(sample,indent=2)+"\n")
+        if sample["residual_processes"]:raise RuntimeError("MVP_ECM_RESIDUAL_PROCESSES")
     pid,fd=pty.fork()
     if pid==0:os.execve("/bin/bash",["bash",str(root/"scripts/smartdish_e_product_owner_once.sh"),"--off-test"],env)
     prompt="실행 승인 대기: YES-E-OFF-TEST-GO 를 입력하고 Enter를 누르십시오.".encode()

@@ -88,6 +88,43 @@ def thread_delta(a,b,elapsed_ns):
         rows.append(dict(r,cpu_percent=100*(r["cpu_ticks"]-old["cpu_ticks"])*1e9/b["ticks_per_s"]/elapsed_ns))
     return sorted(rows,key=lambda r:-r["cpu_percent"])
 
+def gazebo_leader_schedstat(snapshot, proc=Path("/proc")):
+    """Sample the Ruby process leaders. Roles are resolved from launch and PPID at review."""
+    from smartdish_qw_to_return_p2_schedstat import read_schedstat
+    leaders=[]
+    for row in snapshot["rows"]:
+        if row["pid"]!=row["tid"] or row["comm"]!="ruby":
+            continue
+        start=time.monotonic_ns()
+        measurement=read_schedstat(row,proc)
+        leaders.append(dict(row,**measurement,start_steady_ns=start,end_steady_ns=time.monotonic_ns()))
+    return leaders
+
+
+def gazebo_renderer_evidence(snapshot, observed, proc=Path("/proc")):
+    """Capture one Linux renderer fingerprint per live Ruby process identity."""
+    for leader in snapshot["rows"]:
+        pid=leader["pid"]
+        key=(pid,leader["pid_start_ticks"])
+        if pid!=leader["tid"] or leader["comm"]!="ruby" or key in observed:
+            continue
+        threads=[r["comm"] for r in snapshot["rows"] if r["pid"]==pid
+                 and (":gdrv" in r["comm"] or r["comm"].startswith("llvmpipe-"))]
+        if not threads:
+            continue
+        task=proc/str(pid)
+        try:
+            start=time.monotonic_ns()
+            d3d12=any("libd3d12" in line for line in (task/"maps").read_text().splitlines())
+            env=(task/"environ").read_bytes().split(b"\0")
+            flags=[x.decode() for x in env if x.startswith((b"GALLIUM_DRIVER=",b"MESA_D3D12_DEFAULT_ADAPTER_NAME="))]
+            if proc_stat(pid,proc)["start_ticks"]!=key[1]:
+                continue
+            observed[key]=dict(pid=pid,start_ticks=key[1],driver_threads=threads,
+                               d3d12_library_mapped=d3d12,renderer_env=flags,steady_ns=start)
+        except (OSError,ValueError,IndexError):
+            continue
+
 
 def gpu_snapshot():
     try:
@@ -147,7 +184,7 @@ class Collector:
                         contacts={c:v.result() for c,v in self.counters.items()})
 
 
-def collect(world,contacts,root_pid,duration,source_sha,run_id,stop=None):
+def collect(world,contacts,root_pid,duration,source_sha,run_id,stop=None,*,server_schedstat=False):
     stop=threading.Event() if stop is None else stop
     if not PIN.fullmatch(source_sha) or not re.fullmatch(r"[A-Za-z0-9_-]{1,96}",run_id):
         raise ValueError("PROBE_IDENTITY")
@@ -157,16 +194,27 @@ def collect(world,contacts,root_pid,duration,source_sha,run_id,stop=None):
     if not 1<=duration<=2000 or root_pid<=0:raise ValueError("PROBE_BOUNDS")
     c=Collector(world,contacts);c.subscribe()
     start=time.monotonic_ns();prev=None;prev_at=None; samples=[]
+    renderers={}
     while not stop.is_set() and time.monotonic_ns()-start<duration*1e9:
         at=time.monotonic_ns();t=thread_snapshot(root_pid)
+        scheduler={}
+        if server_schedstat:
+            sched_start=time.monotonic_ns()
+            cpu_start=time.process_time_ns()
+            leaders=gazebo_leader_schedstat(t)
+            gazebo_renderer_evidence(t,renderers)
+            scheduler=dict(gazebo_leader_schedstat=leaders,scheduler_probe_wall_ns=time.monotonic_ns()-sched_start,
+                           scheduler_probe_cpu_ns=time.process_time_ns()-cpu_start)
         gpu=gpu_snapshot();end=time.monotonic_ns()
         samples.append(dict(steady_ns=at,probe_wall_ns=end-at,thread_snapshot=t,
                             thread_cpu=thread_delta(prev,t,at-prev_at)[:30] if prev is not None else [],
-                            gpu=gpu))
+                            gpu=gpu,**scheduler))
         prev,prev_at=t,at
         # Avoid busy loop; work time is separately measured.
         stop.wait(max(0,min(2-(end-at)/1e9,duration-(end-start)/1e9)))
     result=c.snapshot()
+    if server_schedstat:
+        result.update(scheduler_scope="READ_ONLY_GAZEBO_LEADER_SCHEDSTAT",renderer_processes=list(renderers.values()))
     return dict(result,scope="PERF_DIAGNOSTIC_ONLY",motion_authorization="NONE",acceptance=False,
                 source_sha=source_sha,run_id=run_id,world=world,partition=partition,
                 root_pid=root_pid,elapsed_ns=time.monotonic_ns()-start,samples=samples,
@@ -179,9 +227,10 @@ def collect(world,contacts,root_pid,duration,source_sha,run_id,stop=None):
 
 class ProbeChild:
     """Lifecycle of one optional diagnostic child; no control or QA authority."""
-    def __init__(self,root,source,run,world,contacts,root_pid=None):
+    def __init__(self,root,source,run,world,contacts,root_pid=None,*,server_schedstat=False):
         self.root=Path(root);self.source=source;self.run=run;self.world=world
         self.contacts=tuple(contacts);self.root_pid=os.getpid() if root_pid is None else root_pid
+        self.server_schedstat=server_schedstat
         self.process=None;self.log=None;self.error=None;self.forced=False
         self.stop_requested=False;self.closed=False
         if not PIN.fullmatch(source) or not re.fullmatch(r"[A-Za-z0-9_-]{1,96}",run):
@@ -196,6 +245,7 @@ class ProbeChild:
                   "--duration","2000","--root-pid",str(self.root_pid),
                   "--out",str(self.root/"perf_native.json")]
             for topic in self.contacts:args.extend(("--contact",topic))
+            if self.server_schedstat:args.append("--server-schedstat")
             self.process=subprocess.Popen(args,stdout=self.log,stderr=subprocess.STDOUT)
         except (OSError,ValueError) as e:self.error=type(e).__name__
     def request_stop(self):
@@ -238,13 +288,15 @@ def main():
     p.add_argument("--root-pid",required=True,type=int);p.add_argument("--duration",required=True,type=int)
     p.add_argument("--source-sha",required=True);p.add_argument("--run-id",required=True)
     p.add_argument("--out",required=True,type=Path)
+    p.add_argument("--server-schedstat",action="store_true")
     a=p.parse_args()
     stop=threading.Event()
     def on_stop(*_):stop.set()
     old={sig:signal.signal(sig,on_stop) for sig in (signal.SIGINT,signal.SIGTERM)}
     try:
         with a.out.open("x") as f:
-            r=collect(a.world,a.contact,a.root_pid,a.duration,a.source_sha,a.run_id,stop)
+            r=collect(a.world,a.contact,a.root_pid,a.duration,a.source_sha,a.run_id,stop,
+                      server_schedstat=a.server_schedstat)
             json.dump(r,f,allow_nan=False,separators=(",",":"));f.write("\n")
     finally:
         for sig,h in old.items():signal.signal(sig,h)

@@ -4,6 +4,8 @@ from xml.etree import ElementTree as ET
 from smartdish_qw_to_return_p3_gate import geometry_match,route_geometry
 SCOPE="OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY"
 ARMS=("A_ON","B_OFF")
+REVERSE_SCHEDSTAT="EXACT_PAIR_B_THEN_A_SCHEDSTAT_ONLY"
+SCHEDSTAT_FLAG="SMARTDISH_E_MVP_ECM_SCHEDSTAT"
 RUN=r"[0-9]{8}T[0-9]{6}Z-[0-9]+"
 LEGS=("TO_TABLE","TO_RETURN","TO_HOME")
 FINGERPRINT_KEYS=("host","renderer","packages","robot","normalized_world","bridge","params","map","localization","observer","rviz_fps","profile","route_contract")
@@ -45,13 +47,18 @@ def normalized_world(raw,pin,run,detailed):
     outputs[0].text=outputs[0].text[:-len(suffix)]+"/"+pin+"/runs/EXACT_RUN/a04_live/session/ecm"
     need(plugin.findtext("pose_transport_diagnostics")=="true","WORLD_TRANSPORT")
     return hashlib.sha256(ET.tostring(root,encoding="utf-8")).hexdigest()
-def require_previous_terminal(row,pin,run,terminal,archive_exists):
+def previous_run(row,run):
     arm=arm_for_run(row,run)
-    if arm is None or arm["arm"]=="A_ON":return
-    first=pair(row)["A_ON"]
+    if arm is None:return None
+    first,second=ARMS[::-1] if row.get("local_runtime")==REVERSE_SCHEDSTAT else ARMS
+    return pair(row)[first] if arm["arm"]==second else None
+
+def require_previous_terminal(row,pin,run,terminal,archive_exists):
+    first=previous_run(row,run)
+    if first is None:return
     need(isinstance(terminal,dict) and terminal.get("source_sha")==pin and terminal.get("run_id")==first
          and type(terminal.get("exit_code")) is int and terminal.get("consent_entered") is True
-         and archive_exists is True,"A_TERMINAL_REQUIRED")
+         and archive_exists is True,"PREVIOUS_TERMINAL_REQUIRED")
 def compare(a,b):
     """Compare independently joined receipts, preserving partial/invalid legs.
     Caller must derive fingerprints and path from actual archived raw data.
