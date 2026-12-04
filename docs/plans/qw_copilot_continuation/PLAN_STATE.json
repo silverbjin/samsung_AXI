@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "WAIT_MVP_I3_ISOLATED_DEPTH16_COMPONENT_CI",
+    "next": "WAIT_MVP_I3_DEPTH16_TABLE_TERMINAL_JOIN",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -2063,7 +2063,29 @@
       "strict_b": "NOT_RUN",
       "owner_acceptance": "HOLD"
     },
-    "active_local_diagnostic": null,
+    "active_local_diagnostic": {
+      "job_id": "job_d481dff891ef",
+      "claim_id": "MVP_I3_DEPTH16_TABLE_3883423_306023",
+      "source_sha": "3883423cf6061407a39b79aab525b16a0e1c1cf5",
+      "product_claim_head": "95a186a0e6780430c25a7a6fb3f9ebe58e8e65b3",
+      "source_run": "20261204T100315Z-306023",
+      "scope": "ISOLATED_DDS_DEPTH16_TABLE_ONLY",
+      "leg": "TO_TABLE",
+      "host": "DESKTOP-EDHHFAG",
+      "domain": 231,
+      "wall_limit_s": 1200,
+      "output": "~/.local/state/smartdish-rtf-stage-evidence/mvp-i3-depth16-table-3883423-306023",
+      "status": "SENTINELX_BACKGROUND_REQUEST_ACCEPTED",
+      "component_run": 47345824503,
+      "binary_sha256": "f9d81fae1570bae2bad61784aa020a9e934df2a71eebc5e1592b55eeda8dfe25",
+      "build_receipt_sha256": "823401ba9320fd8a3263bff525cb66a91046f86f13858a5368159be9ca5c3db8",
+      "diagnostic_depth": 16,
+      "startup_settle_s": 0.25,
+      "reviewer_pin": "97b2e37bd6320a7cf1ab0046132c3503151797df",
+      "motion_authorization": "NONE",
+      "product_acceptance": false,
+      "dispatch_route": "DIRECT_EXISTING_SENTINELX_OPERATOR_NOT_EVENT_DRIVEN_REPAIR"
+    },
     "integration_plan": {
       "path": "docs/plans/SMARTDISH_MVP_LIGHT_INTEGRATED_PROFILE_KO.md",
       "required": [
