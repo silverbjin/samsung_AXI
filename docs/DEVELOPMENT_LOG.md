@@ -156,3 +156,5 @@
 - 2026-12-04 · MVP ECM-R05~R08 · [정지 GUI 요인과 I2 재개](reports/tasks/2026-12-04_MVP_ECM_R05_GUI_FACTOR_AND_I2_HANDOFF.md) · 정지 +2.06%p, 제품 승격 보류
 
 - 2026-12-04 · MVP GPU G0–G3 · [정지 렌더러 교차 검수](reports/tasks/2026-12-04_MVP_GPU_STATIONARY_RENDER_CONTRAST.md) · D3D12 비용 절감 실측, 통합 원인 OPEN, I2 재개 지점 유지
+
+- 2026-12-04 · MVP ECM 통합 주행 · [역전 원본 재분석](reports/tasks/2026-12-04_MVP_ECM_INTEGRATED_ROUTE_REVERSAL_REVIEW.md) · TO_RETURN 전 진행률 스텝 증가, 실행 원인 OPEN
