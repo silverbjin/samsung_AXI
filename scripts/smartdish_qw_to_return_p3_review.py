@@ -128,7 +128,7 @@ def transfer_review(p,e,legs,odom,loaded):
                         samples=wait_replay(odom,x["wait_started_ns"],x["wait_finished_ns"],seconds)))
     return out
 
-def review(root,source,run,arm,archive_sha,*,p4=False):
+def review(root,source,run,arm,archive_sha,*,p4=False,native=False):
     from smartdish_a04_ecm import verify_ticks
     from smartdish_a04_motion import contact_category
     import yaml
@@ -140,7 +140,7 @@ def review(root,source,run,arm,archive_sha,*,p4=False):
     release=js(p/"p3_route_release.json")
     need(release["source_sha"]==source and release["run_id"]==run and release["arm"]==arm
          and release["policy"]["verdict"]=="DIAGNOSTIC_ROUTE_ENTRY_ELIGIBLE","RELEASE")
-    need((release.get("stage")=="P4")==p4 and ("p4_profile" in e)==p4,"REVIEW_STAGE")
+    need(not(p4 and native) and (release.get("stage")=="P4")==bool(p4 or native) and ("p4_profile" in e)==p4 and ("p4_native_profile" in e)==native,"REVIEW_STAGE")
     terminal=terminal_scope(e,js(root/"supervisor.json"),js(root/"archive_cleanup.json"))
     loaded=arm.endswith("LOADED")
     legs=m["legs"];need([r["leg"] for r in legs]==list(LEGS) and all(r["status"]=="SUCCEEDED" and r["stop_verified"] is True for r in legs),"LEGS")
@@ -207,14 +207,25 @@ def review(root,source,run,arm,archive_sha,*,p4=False):
     if p4:
         from smartdish_qw_p4_mppi import review_profile
         result.update(scope="P4_INDEPENDENT_LOADED_ROUTE_DIAGNOSTIC",p4_profile=review_profile(e,release,yaml.safe_load((static/"live_nav2.yaml").read_text()),fp["params"]))
+    if native:
+        from smartdish_qw_p4_native_owner import FACTOR
+        from smartdish_qw_p4_mppi import BASELINE_PARAMS
+        mode=release["claim"]["mode"];profile=e["p4_native_profile"]
+        need(release["factor"]==FACTOR and mode in ("A_PYTHON","B_NATIVE") and profile==dict(factor=FACTOR,mode=mode,params=BASELINE_PARAMS,batch=2000) and fp["params"]==BASELINE_PARAMS and e["p4_native_live_batch"]==2000,"NATIVE_PROFILE")
+        s=a/"safety";n=None
+        if mode=="B_NATIVE":
+            n=js(s/"native_ingress/native.json");t=js(s/"native_terminal.json");q=js(s/"native_ingress/pump_receipt.json")
+            need(t["source_sha"]==source and t["run_id"]==run and t["error"] is None and t["fault"] is None and n["status"]=="COMPLETE" and n["qos_events"]==0 and n["received"]==n["committed"]==t["accepted"] and n["received"]>0 and q["error"] is None and 0<q["high_water_chunks"]<=q["capacity_chunks"]==128,"NATIVE_TERMINAL")
+        else:need(not(s/"native_terminal.json").exists(),"UNEXPECTED_NATIVE")
+        result.update(scope="P4_INDEPENDENT_NATIVE_LOADED_ROUTE_DIAGNOSTIC",native_mode=mode,native=n,claim_id=release["claim"]["id"])
     return result
 
-def archive(source,run,arm,*,p4=False):
+def archive(source,run,arm,*,p4=False,native=False):
     need(re.fullmatch("[0-9a-f]{40}",source) and re.fullmatch("[0-9]{8}T[0-9]{6}Z-[0-9]+",run) and arm in ARMS,"ARGS")
     root=Path.home()/".local/state/smartdish-e-product"/source/"runs"/run
     with tempfile.TemporaryDirectory(prefix="p3-qa-") as d:
         p,i=intake_qw08(root/"a04-live.tar.gz",root/"a04-live.tar.gz.sha256",d)
-        return review(p,source,run,arm,i["tar_sha256"],p4=p4)|i
+        return review(p,source,run,arm,i["tar_sha256"],p4=p4,native=native)|i
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--pin",required=True);p.add_argument("--run",required=True);p.add_argument("--arm",required=True)

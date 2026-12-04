@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_NATIVE_FULL_ROUTE_COMPONENT_QUALIFICATION",
+    "status": "WAIT_P4_NATIVE_FULL_ROUTE_COMPONENT_CI",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "Qualify one P4 Native-only loaded route with frozen B1 baseline, exact CI and existing guarded motion admission. No P3 reopen or MPPI changes."
+    "next_action": "Current same-PIN loaded A/B; old B1 is historical only (system package drift). Exact source CI artifact and local build required before guarded route claim."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",

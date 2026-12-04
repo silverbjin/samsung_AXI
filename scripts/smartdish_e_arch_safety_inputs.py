@@ -137,7 +137,7 @@ class LiveSafetyInputs:
         self.subs=[]
         self.native_input=None
         if native_diagnostic is not None:
-            if p3_arm is not None:
+            if p3_arm is not None and not (p3_arm=="B1_LOADED" and (native_diagnostic.get("owner_release") or {}).get("factor")=="NATIVE_SENSOR_CONTACT"):
                 raise ValueError("ARCH_NATIVE_DIAGNOSTIC_SCOPE")
             from p4_native_sensor_contact.product_input import make_native_input
             self.native_input=make_native_input(self.state,self.sources,contact_projection,**native_diagnostic)

@@ -57,7 +57,8 @@ fi
 [[ "$(git -C "$WORK" rev-parse HEAD)" == "$PIN" && -z "$(git -C "$WORK" status --porcelain --untracked-files=no)" ]] || { echo E_OWNER_PIN_DRIFT_NO_RESET;exit 2; }
 cd "$WORK"
 if [[ -n "${SMARTDISH_P4_NATIVE_MODE:-}" ]]; then
-  [[ "$P3" == NO_GOAL && "$MODE" == --off-test && "${SMARTDISH_P4_NATIVE_RELEASE:-}" =~ ^[0-9a-f]{40}$ ]] || exit 2
+  [[ "$MODE" == --off-test && "${SMARTDISH_P4_NATIVE_RELEASE:-}" =~ ^[0-9a-f]{40}$ ]] || exit 2
+  [[ "$P3" == NO_GOAL || ( "$P3" == ROUTE && "${SMARTDISH_QW_P4_FACTOR:-}" == NATIVE_SENSOR_CONTACT && "${SMARTDISH_QW_P3_ARM:-}" == B1_LOADED && "$SMARTDISH_P4_NATIVE_RELEASE" == "${SMARTDISH_QW_P3_RELEASE_JOIN:-}" ) ]] || exit 2
   git fetch -q --no-tags origin "$SMARTDISH_P4_NATIVE_RELEASE"
 fi
 cmp -s "$RUNNER" scripts/smartdish_e_product_owner_once.sh || { echo E_OWNER_RUNNER_BYTES_MISMATCH;exit 2; }

@@ -25,7 +25,8 @@ def need(ok, code):
 
 def requested(env):
     from smartdish_qw_p4_mppi import requested as p4_requested
-    p4_requested(env)
+    from smartdish_qw_p4_native_owner import route_requested
+    if not route_requested(env):p4_requested(env)
     value = env.get("SMARTDISH_QW_P3_PHASE")
     if value is None:
         return None
@@ -78,8 +79,13 @@ def verify_route_release(env, owner, *, root=None):
     raw=git("show",join+":docs/reports/smartdish/e/performance/QW_STAGE_STATE.json")
     ledger=json.loads(raw)
     from smartdish_qw_p4_mppi import requested as p4_requested, release_claim as p4_claim, FROZEN_HEAD, verify_diff
-    factor=p4_requested(env)
-    if factor:
+    from smartdish_qw_p4_native_owner import route_requested,route_claim,FACTOR
+    factor=FACTOR if route_requested(env) else p4_requested(env)
+    if factor==FACTOR:
+        original=json.loads(git("show",FROZEN_HEAD+":docs/reports/smartdish/e/performance/QW_STAGE_STATE.json"))
+        c=route_claim(ledger,original,owner,arm,env["SMARTDISH_P4_NATIVE_MODE"])
+        admission_ledger=original
+    elif factor:
         original=json.loads(git("show",FROZEN_HEAD+":docs/reports/smartdish/e/performance/QW_STAGE_STATE.json"))
         c=p4_claim(ledger,original,owner,arm)
         verify_diff(git("diff","--name-only",c["baseline_sha"],owner["pin"]).decode().splitlines())
@@ -326,7 +332,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             phase("P3_NO_GOAL_READY",False)
             from smartdish_qw_p4_native_owner import admit
             p4=admit(os.environ,e["source_sha"],str(e["run_id"]))
-            if p4 is not None:
+            if p4 is not None and not route:
                 phase("P4_NATIVE_STATIONARY_MEASURE",False)
                 start=time.monotonic_ns()
                 while time.monotonic_ns()-start<30_000_000_000:
@@ -345,6 +351,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 tf_check=state.get("_tf_check",lambda:None)
                 with (out/"p3_route_safety.jsonl").open("x",buffering=1) as safety:
                     def guard(*,send):
+                        if p4 is not None:need(all(p.poll() is None for p,_ in shadow.children.values()),"P4_OBSERVER_EXIT")
                         tf_check();runtime.sync_scan()
                         now=time.monotonic()
                         graph_row=graph();cm_row=lease.snapshot()
