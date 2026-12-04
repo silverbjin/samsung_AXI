@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "READY_MVP_G01_CAPTURE_COMMON_STALL_EXISTING_SOURCE_DIAGNOSTIC",
+    "next": "WAIT_MVP_AI_OFF_NATIVE_BASELINE_TERMINAL_JOIN",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -1421,18 +1421,14 @@
       "ack": false
     },
     "active_product_ci": {
-      "source_sha": "5d0490ca8db91e5889e12ef73f2fdaabf1a27609",
-      "run_id": 47257370965,
-      "job_id": 144787959129,
-      "status": "TERMINAL_FAILURE_JOINED",
+      "source_sha": "5ce403f99daf6afc60e4ee18777ee064527b5a2b",
+      "run_id": 47261093066,
+      "job_id": 144800425263,
+      "status": "ACTUAL_NATIVE_IN_PROGRESS_AT_LAST_OBSERVATION",
       "preflight": "PASS",
-      "pose_tests": 3,
-      "stop_odom_tests": 6,
       "static_regression": "PASS",
-      "scope": "MVP_STOP_ODOM_FIFO_HISTORY_FIRST_CI_ONLY",
-      "local_claim": null,
-      "first_fault": "RuntimeError('QW08_STOP_OR_AUTHORITY')",
-      "receiver_run": 47258203732
+      "scope": "MVP_AI_OFF_HEADLESS_BASELINE_FULL_LIVE_GUARDS",
+      "local_claim": null
     },
     "watchdog_report": "docs/reports/smartdish/e/automation/MVP_U04_WATCHDOG_AND_CI_TERMINAL_CYCLE2_EDU_KO.md",
     "prior_native_ci": {
@@ -1785,6 +1781,15 @@
         "product_acceptance": false,
         "ai_calls": 0
       }
+    },
+    "product_first_policy": {
+      "status": "ACTIVE",
+      "automation_extension": "PARK_UNTIL_PRODUCT_COMPLETE",
+      "product_plan": "docs/plans/SMARTDISH_MVP_RTF80_PRODUCT_FIRST_KO.md",
+      "product_pin": "5ce403f99daf6afc60e4ee18777ee064527b5a2b",
+      "rtf_target": 0.8,
+      "existing_relay_only": true,
+      "ai_on_capture_hold": true
     }
   }
 }
