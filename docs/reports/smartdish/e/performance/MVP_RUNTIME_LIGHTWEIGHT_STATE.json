@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I1_E_A_ON_DISPATCH",
+    "status": "WAIT_MVP_I1_E_A_ON_TERMINAL_JOIN",
     "claim": {
       "run_id": "20261204T064200Z-306005",
       "tested_source_sha": "e8f92c5e14090e6c33c564a9ff406e89a8d8fbe8",
@@ -41,7 +41,7 @@
       "host": "DESKTOP-EDHHFAG",
       "wall_limit_s": 1200
     },
-    "job": null
+    "job": "job_9fc7b9503345"
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -809,7 +809,7 @@
       "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_owner_20261204T055037Z-306003/join.json"
     },
     "i1_e": {
-      "status": "COMPONENT_PASS_EXACT_PAIR_RELEASE",
+      "status": "A_ON_REQUEST_ACCEPTED_B_OFF_WAIT_A_TERMINAL",
       "policy": "docs/plans/SMARTDISH_MVP_LIGHT_INTEGRATED_PROFILE_KO.md",
       "prep_branch": "feat/smartdish-mvp-i1-ecm-ab-prep",
       "prep_sha": "58d16b4c0176e6cc3c071775f1e2ea2073a0f737",
@@ -834,7 +834,10 @@
       "scope": "OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY",
       "local_dispatch_authorized": true,
       "product_acceptance": false,
-      "strict_b": "NOT_RUN"
+      "strict_b": "NOT_RUN",
+      "release_pin": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+      "active_job": "job_9fc7b9503345",
+      "automation_mirror": "e20d15ead5c144c90aaa293b25aa0eb417569463"
     },
     "i1_pose_repair": {
       "status": "ACTUAL_FULL_ROUTE_PASS_NO_RESELECT_SHUTDOWN_RED",
