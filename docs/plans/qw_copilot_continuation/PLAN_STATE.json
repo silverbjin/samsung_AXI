@@ -1360,8 +1360,8 @@
     "actual_event_driven_cycles": 0,
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
-    "stage_status": "EXPLICIT_MVP_TERMINAL_REPLAY_PASS_LIVE_REPAIR_HOLD",
-    "next": "WAIT_MVP_POSE_INDEPENDENT_VALIDATION_REPLAY",
+    "stage_status": "POSE_MODEL_RESPONSE_AND_INDEPENDENT_CANDIDATE_PASS_NATIVE_HOLD",
+    "next": "READY_MVP_POSE_NATIVE_SINGLE_FACTOR_QUALIFICATION",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -1493,7 +1493,7 @@
       "join_receipt": "docs/reports/smartdish/e/automation/evidence/mvp_native_relay_47252659902/join.json"
     },
     "pose_repair": {
-      "status": "MODEL_RESPONSE_RECEIVED_PATCH_FORMAT_RED_REPLAY",
+      "status": "ACTUAL_MODEL_CANDIDATE_STATIC_PASS_NATIVE_PENDING",
       "request": ".github/smartdish/mvp_g01/pose_repair_request.json",
       "source": "b92f86e9708cca3c5a6d16f7701ab7805fa77dad",
       "failed_run": 47250693994,
@@ -1502,7 +1502,7 @@
       "paid_fallback": false,
       "product_acceptance": false,
       "ai_calls": 1,
-      "publication_authorized": false,
+      "publication_authorized": "EXACT_CANDIDATE_MVP_BRANCH_ONLY",
       "startup_failure": {
         "run_id": 47254093166,
         "job_count": 0,
@@ -1524,7 +1524,32 @@
         "actual_model_calls": 1,
         "validate_fault": "CORRUPT_PATCH_MISSING_FINAL_NEWLINE",
         "paid_fallback": false
-      }
+      },
+      "independent": {
+        "status": "MVP_EXACT_CANDIDATE_STATIC_PASS",
+        "source_sha": "b92f86e9708cca3c5a6d16f7701ab7805fa77dad",
+        "target": "scripts/smartdish_a04_no_goal.py",
+        "candidate_sha256": "96333a03cc72b3639b9f3db07f43e8ed9b18dd3e824ca84ad82122b623589b8b",
+        "patch_sha256": "bc3f754404d4d8b34e26ac9e3df680948dce45f125581ae313fac1f49aa71898",
+        "raw_patch_sha256": "ee5c90393321be9312469a478b4b122b87659a540da220d05e8227eb85d905a0",
+        "final_newline_added": true,
+        "origin_run": 47254189996,
+        "origin_gate_artifact": 15803192916,
+        "origin_model_artifact": 15803492714,
+        "origin_model_receipt_sha256": "d46ed9ced574e4220ed3d793a616600ebc1f309ffc1b95ba08fe00d8863915a1",
+        "validate_run": 47254569788,
+        "validate_job": 144778489435,
+        "validate_artifact": 15802293505,
+        "validate_zip_sha256": "c040296cba2761c0174e8784834dc76bbc6f499d8fa3e20ce7d88d8f19f18c4c",
+        "validate_receipt_sha256": "0a6149098fd775157bd0c741b0d81d20e640d0bc1e5d902815d46ef824f19c6a",
+        "crc_verified": true,
+        "actual_model_calls": 1,
+        "additional_model_calls": 0,
+        "product_acceptance": false,
+        "motion_authorized": false,
+        "independent_runtime_pass": false
+      },
+      "independent_receipt": "docs/reports/smartdish/e/automation/evidence/mvp_pose_candidate_47254569788/join.json"
     }
   }
 }
