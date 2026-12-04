@@ -248,6 +248,10 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             from smartdish_a04_motion import instrument,moving_params,localization_map
             require(a.mode=="candidate","MOTION_REQUIRES_CANDIDATE")
             sources=instrument(static/"world.sdf",robot,bridge,scene,a.observer_plugin,pose_transport_diagnostics=product_session is not None,detailed_ecm=not ecm_screen)
+            if owner_diag:
+                from smartdish_mvp_owner_ecm_diag import BASE,OPT_FLAGS
+                evidence["mvp_owner_execution_profile"]=os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE",BASE)
+                evidence["mvp_owner_optimization_flags"]={k:os.environ.get(k) for k in OPT_FLAGS}
             if ecm_screen:evidence["mvp_ecm_screen"]=dict(scope=OWNER_DIAG_SCOPE if owner_diag else "ISOLATED_OFF_HEADLESS_DIAGNOSTIC_NOT_ACCEPTANCE",detailed_ecm=False,pose_transport=True,live_guards_unchanged=True,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD",compact_qa=compact_qa)
             evidence["observer_plugin_sha256"]=sha(a.observer_plugin)
         bridgefile=static/"live_bridge.yaml";bridgefile.write_text(yaml.safe_dump(bridge,sort_keys=False))

@@ -5,7 +5,10 @@ FLAG="SMARTDISH_E_MVP_OWNER_ECM_DIAG"
 SCOPE="OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY"
 VERDICT="E_MVP_OWNER_OFF_ECM_DIAGNOSTIC_COMPLETE_NOT_ACCEPTANCE"
 RELEASE="docs/reports/smartdish/e/performance/MVP_G06_OWNER_DIAGNOSTIC_RELEASE.json"
-FORBIDDEN=("SMARTDISH_E_MVP_PROFILE","SMARTDISH_E_MVP_ECM_SCREEN","SMARTDISH_E_MVP_QA_COMPACT","SMARTDISH_E_MVP_OFF_BASELINE","SMARTDISH_E_QW08_CAMERA_MODE","SMARTDISH_QW_P3_PHASE","SMARTDISH_P4_NATIVE_MODE","SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER","SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT","SMARTDISH_E_RTF05_OFFLINE_TF","SMARTDISH_E_RTF06_TF_INGRESS","SMARTDISH_E_RTF07_PASSIVE_RVIZ")
+BASE="MVP_ECM_DIAG"
+INTEGRATED="MVP_LIGHT_INTEGRATED"
+OPT_FLAGS={"SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER":"1","SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT":"1","SMARTDISH_E_RTF05_OFFLINE_TF":"1","SMARTDISH_E_RTF07_PASSIVE_RVIZ":"1","SMARTDISH_E_QW02_RVIZ_FPS":"10"}
+FORBIDDEN=("SMARTDISH_E_MVP_PROFILE","SMARTDISH_E_MVP_ECM_SCREEN","SMARTDISH_E_MVP_QA_COMPACT","SMARTDISH_E_MVP_OFF_BASELINE","SMARTDISH_E_QW08_CAMERA_MODE","SMARTDISH_QW_P3_PHASE","SMARTDISH_P4_NATIVE_MODE","SMARTDISH_E_RTF06_TF_INGRESS","SMARTDISH_QW_P4_FACTOR","SMARTDISH_P4_NATIVE_RELEASE","SMARTDISH_E_ARCH_CONTACT_NATIVE","SMARTDISH_E_RTF04_CI_NATIVE_RECORDER")
 def need(ok,code):
     if not ok:raise ValueError(code)
 def selected(env):
@@ -13,11 +16,16 @@ def selected(env):
     if v is None:return False
     need(v=="1" and not any(env.get(k) not in (None,"","0") for k in FORBIDDEN),"MVP_OWNER_DIAG_FLAG")
     delegated(env)
+    name=env.get("SMARTDISH_E_SENTINELX_OFF_PROFILE",BASE)
+    if name==INTEGRATED:
+        need(all(env.get(k)==v for k,v in OPT_FLAGS.items()),"MVP_OWNER_DIAG_INTEGRATED_FLAGS")
+    else:
+        need(all(env.get(k) in (None,"","0") for k in OPT_FLAGS if k!="SMARTDISH_E_QW02_RVIZ_FPS") and env.get("SMARTDISH_E_QW02_RVIZ_FPS","30")=="30","MVP_OWNER_DIAG_FLAG")
     return True
 def delegated(env):
     flag=env.get("SMARTDISH_E_SENTINELX_DEV_OFF","0")
     name=env.get("SMARTDISH_E_SENTINELX_OFF_PROFILE")
-    need((flag=="0" and name is None) or (flag=="1" and name=="MVP_ECM_DIAG" and env.get(FLAG)=="1"),"MVP_OWNER_DIAG_FLAG")
+    need((flag=="0" and name is None) or (flag=="1" and name in (BASE,INTEGRATED) and env.get(FLAG)=="1"),"MVP_OWNER_DIAG_FLAG")
     return flag=="1"
 def check(env,kernel,tty,owner,*,product,ai_off,p3,fixture,container):
     need(selected(env) and product is True and ai_off is True and not p3 and not fixture and not container and isinstance(owner,dict) and owner.get("off") is True and owner.get("fixture") is False and owner.get("checkpoint") is None,"MVP_OWNER_DIAG_SCOPE")
@@ -34,7 +42,9 @@ def release(root,pin):
     need(set(git("diff","--name-only","HEAD^","HEAD").splitlines())<={RELEASE,"docs/reports/smartdish/e/performance/MVP_RUNTIME_LIGHTWEIGHT_STATE.json","docs/reports/smartdish/e/performance/MVP_G06_OWNER_DIAGNOSTIC_COMPONENT_JOIN_EDU_KO.md"},"MVP_OWNER_DIAG_RELEASE_DIFF")
     need(row["component_conclusion"]=="success" and row["component_artifact_verified"] is True and row["ecm_reference_run"]==47263276014,"MVP_OWNER_DIAG_RELEASE_EVIDENCE")
     if delegated(os.environ):
-        need(row.get("local_dispatch_authorized") is True and row.get("sentinelx_profile")=="MVP_ECM_DIAG" and row.get("run_id")==os.environ.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID"),"MVP_OWNER_DIAG_DELEGATED_RELEASE")
+        need(row.get("local_dispatch_authorized") is True and row.get("sentinelx_profile")==os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE") and row.get("run_id")==os.environ.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID"),"MVP_OWNER_DIAG_DELEGATED_RELEASE")
+    if os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE")==INTEGRATED:
+        need(row.get("optimization_flags")==OPT_FLAGS and row.get("mppi_batch")==2000 and row.get("native_ingress")=="HOLD_FULL_ROUTE" and row.get("odom_boundary")=="EXISTING_GUARD_UNCHANGED","MVP_OWNER_DIAG_INTEGRATED_RELEASE")
     return row
 def requested(env,*,owner,product,ai_off,p3,fixture,container):
     if not selected(env):return False

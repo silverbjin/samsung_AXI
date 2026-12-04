@@ -3,9 +3,10 @@ PROFILE_FLAG="SMARTDISH_E_SENTINELX_OFF_PROFILE"
 D="RTF07_D"
 QW="QW03_05_NATIVE"
 MVP="MVP_ECM_DIAG"
+MVP_INTEGRATED="MVP_LIGHT_INTEGRATED"
 def profile(env):
     p=env.get(PROFILE_FLAG,D)
-    if p==MVP:
+    if p in (MVP,MVP_INTEGRATED):
         from smartdish_mvp_owner_ecm_diag import selected,delegated
         if not selected(env) or not delegated(env):raise RuntimeError("E_SENTINELX_OFF_PROFILE")
         return p

@@ -218,7 +218,7 @@ fi
 if [[ "${SMARTDISH_E_SENTINELX_DEV_OFF:-0}" != 0 ]]; then
   [[ "${SMARTDISH_E_SENTINELX_DEV_OFF}" == 1 && "$MODE" == --off-test &&
      "$EUID" != 0 && "$(hostname | tr '[:upper:]' '[:lower:]')" == desktop-edhhfag &&
-     ( ( "$MVP_DIAG" == 1 && "${SMARTDISH_E_SENTINELX_OFF_PROFILE:-}" == MVP_ECM_DIAG ) ||
+     ( ( "$MVP_DIAG" == 1 && ( "${SMARTDISH_E_SENTINELX_OFF_PROFILE:-}" == MVP_ECM_DIAG || "${SMARTDISH_E_SENTINELX_OFF_PROFILE:-}" == MVP_LIGHT_INTEGRATED ) ) ||
      ( "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" == 1 &&
      "${SMARTDISH_E_RTF05_OFFLINE_TF:-0}" == 1 &&
      "${SMARTDISH_E_RTF06_TF_INGRESS:-0}" == 1 &&

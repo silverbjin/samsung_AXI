@@ -40,7 +40,7 @@ def run(out):
             raise RuntimeError("E_SENTINELX_DEV_OFF_SCOPE")
         from smartdish_e_sentinelx_off_profile import profile
         delegated_profile=profile(os.environ)
-        if delegated_profile=="MVP_ECM_DIAG":
+        if delegated_profile in ("MVP_ECM_DIAG","MVP_LIGHT_INTEGRATED"):
             from smartdish_mvp_owner_ecm_diag import release
             release(Path(__file__).resolve().parents[1],os.environ["SMARTDISH_E_SOURCE_SHA"])
         elif any(os.environ.get(k)!="1" for k in required):raise RuntimeError("E_SENTINELX_DEV_OFF_SCOPE")

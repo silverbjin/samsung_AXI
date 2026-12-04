@@ -10,7 +10,7 @@
     "G03": "COMPACT_QA_ROUTE_PASS_RTF_NO_GAIN_PARK",
     "G04": "ECM_SCREEN_ACTUAL_ROUTE_PASS_POSITIVE_DIAGNOSTIC_NOT_ACCEPTANCE",
     "G05": "NOT_RUN",
-    "G06": "ACTUAL_WSL2_PARTIAL_RTF_RED_EXISTING_PROFILE_AUDIT",
+    "G06": "INTEGRATED_EXISTING_OPTIMIZATION_COMPONENT_REQUESTED",
     "G07": "NOT_RUN"
   },
   "policy": {
@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_G06_EXISTING_OPTIMIZATION_PROFILE_CONSOLIDATION",
+    "status": "WAIT_MVP_G06_INTEGRATED_PROFILE_COMPONENT_JOIN",
     "claim": null,
     "job": null
   },
@@ -638,5 +638,23 @@
     "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_g06_owner_20261204T050610Z-306001/join.json",
     "first_fault": "E_MOVING_SENSOR_OR_GRAPH",
     "job_id": "job_6c83a494e491"
+  },
+  "integrated_profile": {
+    "name": "MVP_LIGHT_INTEGRATED",
+    "status": "IMPLEMENTED_COMPONENT_PENDING",
+    "flags": {
+      "native_recorder": true,
+      "native_contact": true,
+      "offline_tf": true,
+      "passive_rviz": true,
+      "rviz_fps": 10,
+      "mppi_batch": 2000
+    },
+    "mppi1500": "PLANNED_REQUIRED_SCOPE_QUALIFICATION",
+    "odom_boundary": "PLANNED_REQUIRED_ORIGINAL_RECEIPT_JOIN",
+    "native_ingress": "PLANNED_REQUIRED_FULL_ROUTE_DDS_CONTRACT",
+    "strict_b": "NOT_RUN",
+    "product_acceptance": false,
+    "owner_acceptance": "HOLD"
   }
 }

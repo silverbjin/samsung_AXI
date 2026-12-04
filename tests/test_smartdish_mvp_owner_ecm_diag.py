@@ -24,6 +24,16 @@ class OwnerDiagTest(unittest.TestCase):
         for k in ("SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER","SMARTDISH_E_MVP_QA_COMPACT","SMARTDISH_QW_P3_PHASE"):
             with self.assertRaises(ValueError):profile(env|{k:"1"})
         with self.assertRaises(RuntimeError):profile({"SMARTDISH_E_SENTINELX_OFF_PROFILE":"MVP_ECM_DIAG"})
+    def test_integrated_exact_flags(self):
+        from smartdish_mvp_owner_ecm_diag import INTEGRATED,OPT_FLAGS
+        from smartdish_e_sentinelx_off_profile import profile
+        env={FLAG:"1","SMARTDISH_E_SENTINELX_DEV_OFF":"1","SMARTDISH_E_SENTINELX_OFF_PROFILE":INTEGRATED,**OPT_FLAGS}
+        self.assertEqual(profile(env),INTEGRATED)
+        for k in OPT_FLAGS:
+            with self.assertRaises(ValueError):profile({a:b for a,b in env.items() if a!=k})
+        for k in ("SMARTDISH_QW_P4_FACTOR","SMARTDISH_P4_NATIVE_MODE","SMARTDISH_E_RTF06_TF_INGRESS","SMARTDISH_E_MVP_QA_COMPACT","SMARTDISH_E_ARCH_CONTACT_NATIVE"):
+            with self.assertRaises(ValueError):profile(env|{k:"1"})
+        with self.assertRaises(ValueError):profile(env|{"SMARTDISH_E_SENTINELX_OFF_PROFILE":"MVP_ECM_DIAG"})
     def test_release_fail_closed(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/RELEASE;p.parent.mkdir(parents=True);p.write_text(json.dumps({"status":"HOLD"}))

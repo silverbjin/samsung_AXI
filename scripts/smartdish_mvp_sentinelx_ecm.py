@@ -14,9 +14,13 @@ def main():
     env=os.environ.copy()
     for k in ("LIBGL_ALWAYS_SOFTWARE","LIBGL_ALWAYS_INDIRECT","MESA_LOADER_DRIVER_OVERRIDE","SMARTDISH_E_ARCH_CONTACT_NATIVE","SMARTDISH_E_RTF04_CI_NATIVE_RECORDER","SMARTDISH_E_OWNER_CONSENT"):env.pop(k,None)
     env.update(GALLIUM_DRIVER="d3d12",MESA_D3D12_DEFAULT_ADAPTER_NAME="NVIDIA",SMARTDISH_E_EXPECT_GPU="NVIDIA",SMARTDISH_E_SOURCE_SHA=pin,SMARTDISH_E_OWNER_RELEASE_SHA=pin,SMARTDISH_E_DIAGNOSTIC_RUN_ID=run,SMARTDISH_E_MVP_OWNER_ECM_DIAG="1",SMARTDISH_E_SENTINELX_OFF_PROFILE="MVP_ECM_DIAG",SMARTDISH_E_SENTINELX_DEV_OFF="1")
-    from smartdish_mvp_owner_ecm_diag import release,selected
+    from smartdish_mvp_owner_ecm_diag import release,selected,RELEASE,BASE,INTEGRATED,OPT_FLAGS
+    declared=json.loads((root/RELEASE).read_text()).get("sentinelx_profile")
+    if declared not in (BASE,INTEGRATED):raise RuntimeError("MVP_ECM_RELEASE_PROFILE")
+    env["SMARTDISH_E_SENTINELX_OFF_PROFILE"]=declared
+    if declared==INTEGRATED:env.update(OPT_FLAGS)
     selected(env)
-    os.environ.update({k:env[k] for k in ("SMARTDISH_E_MVP_OWNER_ECM_DIAG","SMARTDISH_E_SENTINELX_OFF_PROFILE","SMARTDISH_E_SENTINELX_DEV_OFF","SMARTDISH_E_DIAGNOSTIC_RUN_ID")})
+    os.environ.update({k:env[k] for k in ("SMARTDISH_E_MVP_OWNER_ECM_DIAG","SMARTDISH_E_SENTINELX_OFF_PROFILE","SMARTDISH_E_SENTINELX_DEV_OFF","SMARTDISH_E_DIAGNOSTIC_RUN_ID",*OPT_FLAGS) if k in env})
     release(root,pin)
     pid,fd=pty.fork()
     if pid==0:os.execve("/bin/bash",["bash",str(root/"scripts/smartdish_e_product_owner_once.sh"),"--off-test"],env)
@@ -38,7 +42,7 @@ def main():
                     if delegated in buf:mark=True
                     if not sent and mark and prompt in buf:
                         os.write(fd,b"YES-E-OFF-TEST-GO\n");sent=True
-                        (state/"delegated_consent.json").write_text(json.dumps(dict(scope="SENTINELX_DEV_OFF",execution_profile="MVP_ECM_DIAG",source_sha=pin,run_id=run,entered=True,owner_acceptance="HOLD"))+"\n")
+                        (state/"delegated_consent.json").write_text(json.dumps(dict(scope="SENTINELX_DEV_OFF",execution_profile=declared,source_sha=pin,run_id=run,entered=True,owner_acceptance="HOLD"))+"\n")
                         print("MVP_ECM_DELEGATED_CONSENT_ENTERED",flush=True)
             else:raise TimeoutError("MVP_ECM_OPERATOR_WALL")
             _,status=os.waitpid(pid,0);rc=os.waitstatus_to_exitcode(status)
