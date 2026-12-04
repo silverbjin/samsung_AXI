@@ -188,6 +188,9 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
     from smartdish_mvp_g01_runtime import requested as mvp_requested,VERDICT as MVP_VERDICT
     mvp_light=mvp_requested(os.environ,product=product_session is not None,owner=owner,p3=p3_no_goal or p3_route,ci_fixture=ci_fixture,container=Path("/.dockerenv").is_file())
     if mvp_light:product_verdict=MVP_VERDICT
+    from smartdish_mvp_ecm_screen import requested as ecm_screen_requested, SCREEN_VERDICT
+    ecm_screen=ecm_screen_requested(os.environ,mvp_light=mvp_light,ai_off=ai_off,product=product_session is not None,owner=owner,p3=p3_no_goal or p3_route,fixture=ci_fixture,container=Path("/.dockerenv").is_file())
+    if ecm_screen:product_verdict=SCREEN_VERDICT
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     evidence={"scope":"ACTUAL_NAV2_COMPUTE_PATH_ONLY_NO_MOTION","mode":a.mode,
               "source_sha":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
@@ -238,7 +241,8 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         if a.motion:
             from smartdish_a04_motion import instrument,moving_params,localization_map
             require(a.mode=="candidate","MOTION_REQUIRES_CANDIDATE")
-            sources=instrument(static/"world.sdf",robot,bridge,scene,a.observer_plugin,pose_transport_diagnostics=product_session is not None)
+            sources=instrument(static/"world.sdf",robot,bridge,scene,a.observer_plugin,pose_transport_diagnostics=product_session is not None,detailed_ecm=not ecm_screen)
+            if ecm_screen:evidence["mvp_ecm_screen"]=dict(scope="ISOLATED_OFF_HEADLESS_DIAGNOSTIC_NOT_ACCEPTANCE",detailed_ecm=False,pose_transport=True,live_guards_unchanged=True,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD")
             evidence["observer_plugin_sha256"]=sha(a.observer_plugin)
         bridgefile=static/"live_bridge.yaml";bridgefile.write_text(yaml.safe_dump(bridge,sort_keys=False))
         params=static/"live_nav2.yaml";config=overlay(a.params,params)
@@ -292,7 +296,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         evidence["launch_argv"]=cmd
         if product_session is not None:
             from smartdish_e_perf_runtime_binding import attach
-            attach(evidence,os.environ.get("SMARTDISH_E_PERF_PROFILE"),ai_off)
+            attach(evidence,"DEV" if ecm_screen else os.environ.get("SMARTDISH_E_PERF_PROFILE"),ai_off)
         proc=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
         rclpy.init(domain_id=int(os.environ["ROS_DOMAIN_ID"]));initialized=True
         node=rclpy.create_node("smartdish_navigation_adapter" if product_session is not None else "smartdish_a04_no_goal",parameter_overrides=[Parameter("use_sim_time",value=True)])
@@ -804,6 +808,27 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                     evidence["p3_ecm_audit"]=audit_ecm(out/"ecm_ticks.tsv")
                     require(evidence["p3_ecm_audit"]["bad"]==0 and evidence["p3_ecm_audit"]["gaps"]==0,"P3_ECM_SHUTDOWN_RED")
                     evidence["verdict"]=product_verdict
+                except Exception as exc:
+                    evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
+        elif ecm_screen and "moving" in evidence:
+            # Explicit isolated diagnostic only; never fabricate exact-step or B QA.
+            evidence["moving"]["ecm_review"]={"pass":False,"scope":"ECM_DETAIL_OFF_DIAGNOSTIC_NOT_RUN","completed_leg_count":sum(x.get("status")=="SUCCEEDED" for x in evidence["moving"]["legs"])}
+            save(out/"ecm_review.json",evidence["moving"]["ecm_review"])
+            if evidence["verdict"]=="ACTUAL_E_MISSION_COMPLETE_PENDING_SHUTDOWN":
+                try:
+                    from smartdish_a04_ecm import dynamics
+                    from smartdish_e_product_pose_diagnostics import transport_summary
+                    require(not (out/"ecm_ticks.tsv").exists() and not (out/"ecm_pairs.tsv").exists(),"MVP_ECM_SCREEN_DETAIL_PRESENT")
+                    require(evidence["navigate_to_pose_goals_sent"]==3 and evidence["moving"]["nav_quiescent"] is True and all(x["status"]=="SUCCEEDED" for x in evidence["moving"]["legs"]) and len(evidence["moving"]["legs"])==3,"MVP_ECM_SCREEN_ROUTE")
+                    require(len(evidence.get("lifecycle_shutdown",{}))==3 and all(v=="ACK" for v in evidence["lifecycle_shutdown"].values()),"LIFECYCLE_SHUTDOWN_NOT_ACKED")
+                    launchlog=(out/"launch.log").read_text()
+                    require("SIGKILL" not in launchlog and "exit code -9" not in launchlog and evidence["launch_child_review"]["pass"],"E_LAUNCH_CHILD_EXIT_UNPROVEN")
+                    require(evidence.get("quiescence",{}).get("paused") and evidence["quiescence"].get("clock_quiescent"),"WORLD_NOT_QUIESCENT")
+                    evidence["pose_transport_review"]=transport_summary(out/"ecm_pose_transport.tsv")
+                    require(evidence["pose_transport_review"]["robot_rows"]>0 and not evidence["pose_transport_review"]["errors"],"E_TRANSPORT_DIAGNOSTICS_INCOMPLETE")
+                    save(out/"motion_dynamics.json",dynamics(out/"motion_pose.jsonl"))
+                    evidence["verdict"]=SCREEN_VERDICT;evidence["moving"]["verdict"]=SCREEN_VERDICT
+                    evidence["clearance_gate"]="HOLD_REDUCED_ECM_NOT_STRICT_PHYSICAL_QA"
                 except Exception as exc:
                     evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
         elif product_session is not None and "moving" in evidence and evidence["verdict"]=="FAIL":

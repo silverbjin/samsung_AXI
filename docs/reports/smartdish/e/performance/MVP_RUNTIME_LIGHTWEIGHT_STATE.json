@@ -8,7 +8,7 @@
     "G01": "OFF_FULL_ROUTE_NATIVE_CI_CANDIDATE_PASS_AI_ON_HOLD",
     "G02": "LIVE_AUTHORITY_AUDIT_STARTED",
     "G03": "CONTACT_NORMAL_DETAIL_PREP_COMPONENT_PASS_PARK",
-    "G04": "ECM_SINGLE_FACTOR_PREP_COMPONENT_PASS",
+    "G04": "ECM_SINGLE_FACTOR_NATIVE_DIAGNOSTIC_REQUESTED",
     "G05": "NOT_RUN",
     "G06": "NOT_RUN",
     "G07": "NOT_RUN"
@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_G04_ECM_SINGLE_FACTOR_DIAGNOSTIC",
+    "status": "WAIT_MVP_G04_ECM_SCREEN_NATIVE_TERMINAL_JOIN",
     "claim": null,
     "job": null
   },
@@ -476,6 +476,16 @@
         "parallel_preparation": "b78eaa3acf2d6690b44625107603d5fa4fc7470d",
         "receipt_path": "docs/reports/smartdish/e/performance/evidence/mvp_off_baseline_47261093066/join.json",
         "status": "FULL_ROUTE_NATIVE_CI_PASS_DDS_DIAGNOSTIC_BASELINE_JOINED"
+      },
+      "ecm_screen": {
+        "status": "REQUESTED",
+        "scope": "CI_OFF_DETAILED_ECM_ONLY_NOT_ACCEPTANCE",
+        "baseline_run": 47261093066,
+        "prepared_source": "0a442db29a13cf3494ab1fe9bcf61c1d24806454",
+        "qa_full_unchanged": true,
+        "contact_detail": "FULL_RETAINED",
+        "strict_b": "NOT_RUN",
+        "product_acceptance": false
       }
     }
   },

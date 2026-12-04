@@ -70,6 +70,15 @@ jobs:
               assert f["actual_first_fault"]=="test_real_gap_and_motion_reset: AssertionError: False is not true"
               assert f["terminal_receipt_sha256"]==c["terminal_receipt_sha256"]
               assert subprocess.check_output(["git","diff","HEAD^","HEAD","--","src/smartdish_robot/smartdish_robot","scripts/smartdish_a04_no_goal.py","scripts/smartdish_e_product_session.py","scripts/smartdish_mvp_g01_runtime.py"]).strip()==b""
+          if r.get("ecm_screen") is not None:
+              c=r["ecm_screen"]
+              f=json.loads(Path(c["receipt_path"]).read_text())
+              assert c["kind"]=="ECM_DETAIL_OFF_SINGLE_FACTOR_NOT_ACCEPTANCE"
+              assert f["run_id"]==47261093066 and f["source_sha"]=="5ce403f99daf6afc60e4ee18777ee064527b5a2b" and f["result"]=="success" and f["crc_verified"] is True and f["runtime_ecm_pass"] is True
+              assert f["terminal_receipt_sha256"]==c["terminal_receipt_sha256"] and f["actual_goal_count"]==3 and f["camera_frames"]==0
+              assert r["product_acceptance"] is False and r["local_dispatch_authorized"] is False and not any(k in r for k in ("ai_off_baseline","retry","pose_repair","stop_odom_repair","stop_odom_retry"))
+              assert subprocess.check_output(["git","diff","HEAD^","HEAD","--","src/smartdish_robot","src/smartdish_service","scripts/smartdish_e_product_session.py","scripts/smartdish_e_product_mode.py","scripts/smartdish_e_product_pose_window.py"]).strip()==b""
+              with open(os.environ["GITHUB_ENV"],"a") as env:env.write("SMARTDISH_E_MVP_OFF_BASELINE=1\nSMARTDISH_E_MVP_ECM_SCREEN=1\n")
           if r.get("ai_off_baseline") is not None:
               assert r["ai_off_baseline"]=={"mode":"OFF","scope":"FULL_ROUTE_BASELINE_QA_FULL_LIVE_GUARDS","capture_count":0,"rtf_owner_acceptance":False}
               assert not any(k in r for k in ("retry","pose_repair","stop_odom_repair","stop_odom_retry"))
@@ -84,6 +93,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p test_smartdish_mvp_pose_candidate.py -v
           python3 -m unittest discover -s tests -p test_smartdish_mvp_stop_odom_ingress.py -v
+          python3 -m unittest discover -s tests -p test_smartdish_mvp_ecm_screen.py -v
           python3 -m py_compile scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_session.py scripts/smartdish_mvp_g01_runtime.py src/smartdish_robot/smartdish_robot/product_stop_odom_ingress.py src/smartdish_robot/smartdish_robot/product_runtime.py src/smartdish_robot/smartdish_robot/product_physics.py
       - name: Prepare and run one actual native ROS Jazzy/Gazebo mission (CI predictor double)
         shell: bash
@@ -141,7 +151,12 @@ jobs:
           if os.environ["UPSTREAM"]=="success":
               assert e["source_sha"]==os.environ["GITHUB_SHA"]
               assert str(e["run_id"])==os.environ["GITHUB_RUN_ID"]
-              assert e["verdict"]=="E_MVP_G01_RUNTIME_CANDIDATE_NOT_ACCEPTANCE"
+              if e.get("mvp_ecm_screen") is not None:
+                  assert e["verdict"]=="E_MVP_OFF_ECM_SCREEN_COMPLETE_NOT_ACCEPTANCE"
+                  assert e["ai_enabled"] is False and e["mvp_ecm_screen"]["strict_b"]=="NOT_RUN"
+                  assert e["moving"]["ecm_review"]["pass"] is False and e["moving"]["ecm_review"]["scope"]=="ECM_DETAIL_OFF_DIAGNOSTIC_NOT_RUN"
+                  assert e["perf_runtime_manifest"]["profile_contract"]["profile"]=="DEV"
+              else:assert e["verdict"]=="E_MVP_G01_RUNTIME_CANDIDATE_NOT_ACCEPTANCE"
               assert e["product_acceptance"] is False
               expected=0 if e.get("ai_enabled") is False else 1
               assert e["mvp_camera_observer"]["frames"]==expected

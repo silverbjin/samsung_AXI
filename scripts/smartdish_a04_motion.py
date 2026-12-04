@@ -87,7 +87,7 @@ def moving_params(p):
     behavior.update(max_rotational_vel=ANGULAR,min_rotational_vel=.15,rotational_acc_lim=ANGULAR_ACCEL)
     return p
 
-def instrument(world_path,robot_path,bridge,scene,observer_plugin,*,pose_transport_diagnostics=False):
+def instrument(world_path,robot_path,bridge,scene,observer_plugin,*,pose_transport_diagnostics=False,detailed_ecm=True):
     """Add observation sensors only; retain originals and generated diff provenance."""
     roots=[ET.parse(world_path),ET.parse(robot_path)]
     world=roots[0].getroot().find("world")
@@ -95,7 +95,8 @@ def instrument(world_path,robot_path,bridge,scene,observer_plugin,*,pose_transpo
     require(observer_plugin is not None and Path(observer_plugin).is_file(),"ECM_OBSERVER_PLUGIN_MISSING")
     observer=ET.SubElement(world,"plugin",filename=str(Path(observer_plugin).resolve()),name="smartdish::A04Observer")
     ET.SubElement(observer,"output").text=str((world_path.parent.parent/"ecm").resolve())
-    if pose_transport_diagnostics:ET.SubElement(observer,"pose_transport_diagnostics").text="true"
+    from smartdish_mvp_ecm_screen import configure_observer
+    configure_observer(observer,detailed_ecm=detailed_ecm,pose_transport_diagnostics=pose_transport_diagnostics)
     sources={}
     for root,models in ((roots[0],world.findall("model")),(roots[1],roots[1].getroot().findall("model"))):
         for model in models:
