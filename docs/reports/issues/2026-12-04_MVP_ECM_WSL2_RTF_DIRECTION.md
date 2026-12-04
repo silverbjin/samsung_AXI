@@ -6,3 +6,4 @@
 - 최소 수정은 진단 빌드에만 적용하는 Observer 함수 타이머입니다. 기존 제품의 주행과 안전 경계는 R05 이후 별도 검수합니다.
 - R04 첫 검수 job_f81579822e7f에서 실제 WSL2 계측 빌드는 완료되었으며 ON_BASE는 ECM_FIXTURE_CLEAN_EXIT에서 중단되었습니다. 12,961 iteration까지 보존된 Native 원본에서 같은 정지 시간창을 회수했습니다. 8,100/8,100 step 지지 및 89.5640% Native RTF를 확인했습니다. 최초 종료 코드는 Receipt에 없으므로 종료는 HOLD입니다. 기존 정지 기준을 재사용하고 계측 ON/OFF만 후속 검수하며, 후속 arm 시작 전 Gazebo 잔류 여부를 확인합니다.
 - R04 후속과 R05 정지 GUI 재검의 동일 바이너리에서는 OFF가 각각 +0.79%p, +2.06%p였습니다. 두 조건 모두 Server -11 RED입니다. GUI만 추가한 정지 검수에서 통합 주행의 개선 역전은 재현되지 않았습니다. 해당 통합 주행의 원인은 OPEN을 유지하고 +3%p 미만인 현재 ECM 진단 후보의 제품 승격을 보류했습니다.
+- GPU 교차 검수의 Server D3D12 효과는 ECM ON +3.38%p, OFF +1.27%p이며 두 렌더러에서 ECM OFF도 양수였습니다. 정지 범위에서 렌더러 선택만으로 제품의 역전을 재현하지 못했고, 통합 주행의 원인은 OPEN입니다. D3D12 Server 2/2 exit −11과 llvmpipe 2/2 exit 0은 종료 경계의 별도 관측입니다. [GPU 검수](../smartdish/e/performance/MVP_WSL2_GPU_ECM_CAUSAL_REVIEW_EDU_KO.md)

@@ -1,0 +1,740 @@
+{
+  "scope": "STATIONARY_DIAGNOSTIC_NO_NAVIGATION",
+  "job_id": "job_6e15ea14b000",
+  "receipt_sha256": "7cebec52085fa36b90e0a86abf00157bc20273e3933b409007d81ac1790101c5",
+  "windows_gpu_counter_trace_sha256": "3442ca9ffc6c13c1ab6d49cf304436fef215181c9ce04525aadb33346c71211c",
+  "windows_gpu_counter_trace_samples": 37,
+  "clock_brackets_ms": [
+    [
+      1796373063132,
+      1796373067133,
+      1796373067139
+    ],
+    [
+      1796373067144,
+      1796373067211,
+      1796373067255
+    ],
+    [
+      1796373067256,
+      1796373067327,
+      1796373067369
+    ],
+    [
+      1796373109616,
+      1796373109687,
+      1796373109740
+    ]
+  ],
+  "gpu_engine_context_peaks": [
+    {
+      "arm": "LLVMPIPE",
+      "samples": 7,
+      "contexts": [
+        {
+          "utc_ms": 1796373078738,
+          "peak_3d_context_pct": 26.9547,
+          "peak_copy_context_pct": 0.0487
+        },
+        {
+          "utc_ms": 1796373079996,
+          "peak_3d_context_pct": 27.4184,
+          "peak_copy_context_pct": 0.0195
+        },
+        {
+          "utc_ms": 1796373081223,
+          "peak_3d_context_pct": 28.1403,
+          "peak_copy_context_pct": 0.0104
+        },
+        {
+          "utc_ms": 1796373082474,
+          "peak_3d_context_pct": 27.7808,
+          "peak_copy_context_pct": 0.0309
+        },
+        {
+          "utc_ms": 1796373083708,
+          "peak_3d_context_pct": 27.0652,
+          "peak_copy_context_pct": 0.1696
+        },
+        {
+          "utc_ms": 1796373084978,
+          "peak_3d_context_pct": 28.0778,
+          "peak_copy_context_pct": 0.1014
+        },
+        {
+          "utc_ms": 1796373086236,
+          "peak_3d_context_pct": 27.0668,
+          "peak_copy_context_pct": 0.0114
+        }
+      ]
+    },
+    {
+      "arm": "D3D12",
+      "samples": 7,
+      "contexts": [
+        {
+          "utc_ms": 1796373098488,
+          "peak_3d_context_pct": 26.2785,
+          "peak_copy_context_pct": 0.0244
+        },
+        {
+          "utc_ms": 1796373099712,
+          "peak_3d_context_pct": 25.776,
+          "peak_copy_context_pct": 0.0118
+        },
+        {
+          "utc_ms": 1796373100951,
+          "peak_3d_context_pct": 26.0613,
+          "peak_copy_context_pct": 0.0236
+        },
+        {
+          "utc_ms": 1796373102175,
+          "peak_3d_context_pct": 26.0006,
+          "peak_copy_context_pct": 0.018
+        },
+        {
+          "utc_ms": 1796373103406,
+          "peak_3d_context_pct": 26.145,
+          "peak_copy_context_pct": 0.0125
+        },
+        {
+          "utc_ms": 1796373104639,
+          "peak_3d_context_pct": 25.8466,
+          "peak_copy_context_pct": 0.0132
+        },
+        {
+          "utc_ms": 1796373105872,
+          "peak_3d_context_pct": 26.3617,
+          "peak_copy_context_pct": 0.032
+        }
+      ]
+    }
+  ],
+  "all_arm_file_sha256_verified": true,
+  "normalized_cross_cell_world_sha256": "9d18b9ab96613787898bb73cff567e37e347d6e7413d4d93acad34db208c3ce6",
+  "bins_mean_iteration_us": [
+    {
+      "run": "mvp-ecm-detail-20261204T082706Z-413",
+      "arm": "D3D12",
+      "bins": 97,
+      "p50_us": 1159.700103448276,
+      "p95_us": 1529.8777575757576,
+      "p99_us": 1701.2176610169493
+    },
+    {
+      "run": "mvp-ecm-detail-20261204T082706Z-413",
+      "arm": "LLVMPIPE",
+      "bins": 101,
+      "p50_us": 1198.295369047619,
+      "p95_us": 1670.7490166666666,
+      "p99_us": 1852.8464259259258
+    },
+    {
+      "run": "mvp-ecm-detail-20261204T083107Z-420",
+      "arm": "LLVMPIPE",
+      "bins": 97,
+      "p50_us": 1153.8687471264368,
+      "p95_us": 1599.1290793650794,
+      "p99_us": 1668.8887166666666
+    },
+    {
+      "run": "mvp-ecm-detail-20261204T083107Z-420",
+      "arm": "D3D12",
+      "bins": 95,
+      "p50_us": 1143.09625,
+      "p95_us": 1480.3973529411765,
+      "p99_us": 1543.6300461538463
+    }
+  ],
+  "rviz_probe": {
+    "scope": "ISOLATED_PASSIVE_RVIZ_D3D12",
+    "source_sha": "64cf92b8087d0d5e4076956c04ab0ef7b4efd8d3",
+    "render": [
+      {
+        "pid": 414,
+        "start_ticks": 352,
+        "driver_threads": [
+          "rviz2:gdrv0"
+        ],
+        "libraries": [
+          "libd3d12.so",
+          "libd3d12core.so",
+          "libdxcore.so",
+          "libgallium-25.2.8-0ubuntu0.24.04.5.so"
+        ],
+        "dxg_open": true,
+        "renderer_env": [
+          "MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA",
+          "GALLIUM_DRIVER=d3d12"
+        ]
+      }
+    ],
+    "exit_code": -6,
+    "cleanup_forced": false,
+    "cfg_sha256": "ed493d45e0fde3e6dcee2dbb28661b62578d9276d00fca5034332d0d82b22f2d",
+    "same_cfg_after": true,
+    "log_sha256": "f319ca1e8701ca0a502c68464990fdd19104c5de7d9ed6a222af0695827b5ffd",
+    "opengl": [
+      "[INFO] [1796373193.429853892] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)"
+    ]
+  },
+  "gazebo_idle": true,
+  "terminal_receipt": {
+    "scope": "ECM_STATIONARY_EPISODE_NO_NAVIGATION",
+    "source_sha": "64cf92b8087d0d5e4076956c04ab0ef7b4efd8d3",
+    "reference_run": "20261204T064200Z-306005",
+    "reference_archive_sha256": "5abc7cde0e0c634e89afe5740375e0e322e70379578e68a6f4bf2ff0913a2c20",
+    "motion_authorization": "NONE",
+    "product_acceptance": false,
+    "arms": [
+      {
+        "arm": "LLVMPIPE",
+        "plugin_sha256": "de796421570dda5870531bad8c0fd61caca8129630c8c732bf91849e4265bc4f",
+        "world_sha256": "0a72fb9102f51e0beb3aa881259f0921fd79ed8780fbe5e11b65b1bfa3a88868",
+        "detailed_ecm": false,
+        "instrumented": false,
+        "gui": true,
+        "requested_drivers": {
+          "server": "llvmpipe",
+          "gui": "d3d12"
+        },
+        "clock_anchor": {
+          "utc_ns": 1796373069520223200,
+          "steady_ns": 6066811541
+        },
+        "gui_config_sha256_at_start": "2b2502d7826d50762b96cda492c8d884b9aa578b9a1365f9a9a8dd887b9c35de",
+        "gui_render_ready_ns": 7911724578,
+        "server_rc": 0,
+        "server_cpu_s": 29.646791,
+        "proc_probe_joined": true,
+        "sensor_rc": 0,
+        "sensor_cleanup_escalated": false,
+        "gui_rc": 0,
+        "gui_cleanup_escalated": false,
+        "shutdown": "CLEAN",
+        "rtf": {
+          "native_rtf": 0.831380543429782,
+          "steady_rtf": 0.83140865558887,
+          "native_real_to_steady": 1.000033813828469,
+          "sim_ns": 8116000000,
+          "real_ns": 9762075940,
+          "wall_ns": 9761745858,
+          "samples": 98,
+          "start_ns": 14108324982,
+          "end_ns": 23870070840,
+          "covered_start_ns": 14108324982,
+          "covered_end_ns": 23870070840
+        },
+        "renderer_processes": {
+          "gui": [
+            {
+              "pid": 469,
+              "start_ticks": 607,
+              "driver_threads": [
+                "gui.conf:gdrv0"
+              ],
+              "libraries": [
+                "libd3d12.so",
+                "libd3d12core.so",
+                "libdxcore.so",
+                "libgallium-25.2.8-0ubuntu0.24.04.5.so"
+              ],
+              "dxg_open": true,
+              "renderer_env": [
+                "GALLIUM_DRIVER=d3d12",
+                "MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA"
+              ]
+            }
+          ],
+          "server": [
+            {
+              "pid": 468,
+              "start_ticks": 606,
+              "driver_threads": [
+                "llvmpipe-0",
+                "llvmpipe-1",
+                "llvmpipe-10",
+                "llvmpipe-11",
+                "llvmpipe-12",
+                "llvmpipe-13",
+                "llvmpipe-14",
+                "llvmpipe-15",
+                "llvmpipe-2",
+                "llvmpipe-3",
+                "llvmpipe-4",
+                "llvmpipe-5",
+                "llvmpipe-6",
+                "llvmpipe-7",
+                "llvmpipe-8",
+                "llvmpipe-9"
+              ],
+              "libraries": [
+                "libgallium-25.2.8-0ubuntu0.24.04.5.so"
+              ],
+              "dxg_open": false,
+              "renderer_env": [
+                "GALLIUM_DRIVER=llvmpipe",
+                "MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA"
+              ]
+            }
+          ]
+        },
+        "scan": {
+          "count": 82,
+          "sim_hz": 10,
+          "wall_hz": 8.315115278475158,
+          "shapes": [
+            [
+              360,
+              1,
+              360
+            ]
+          ],
+          "min_finite_ranges": 162,
+          "strict_sim_stamps": true
+        },
+        "image_callbacks": 0,
+        "proc": {
+          "samples": 9,
+          "covered_wall_s": 8.001439695,
+          "probe_cpu_accounting": "MATCHED_THREADS_IN_OBSERVED_WINDOW",
+          "total_probe_wall_ms": 147.671268,
+          "roles": {
+            "server": {
+              "threads_matched": 53,
+              "cpu_s": 14.42,
+              "cpu_s_per_wall_s": 1.8021756770860722,
+              "cpu_s_per_sim_s_estimate": 2.167690465369043,
+              "runnable_wait_thread_s": 0.046197233,
+              "sched_threads": 53,
+              "top_threads": [
+                {
+                  "tid": 468,
+                  "name": "ruby",
+                  "leader": true,
+                  "cpu_s": 6.26,
+                  "runnable_wait_s": 0.001744204
+                },
+                {
+                  "tid": 505,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 2.49,
+                  "runnable_wait_s": 0.001179356
+                },
+                {
+                  "tid": 540,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.66,
+                  "runnable_wait_s": 0.002751971
+                },
+                {
+                  "tid": 542,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.62,
+                  "runnable_wait_s": 0.002796897
+                },
+                {
+                  "tid": 539,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.5,
+                  "runnable_wait_s": 0.003011964
+                },
+                {
+                  "tid": 545,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.45,
+                  "runnable_wait_s": 0.003696535
+                },
+                {
+                  "tid": 544,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.36,
+                  "runnable_wait_s": 0.004154513
+                },
+                {
+                  "tid": 541,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.35,
+                  "runnable_wait_s": 0.003110587
+                }
+              ],
+              "truncated": false
+            },
+            "gui": {
+              "threads_matched": 37,
+              "cpu_s": 6.24,
+              "cpu_s_per_wall_s": 0.7798596549942504,
+              "cpu_s_per_sim_s_estimate": 0.9380297159433307,
+              "runnable_wait_thread_s": 0.004190641,
+              "sched_threads": 37,
+              "top_threads": [
+                {
+                  "tid": 538,
+                  "name": "gz::gui::plugin",
+                  "leader": false,
+                  "cpu_s": 2.97,
+                  "runnable_wait_s": 0.000514845
+                },
+                {
+                  "tid": 527,
+                  "name": "QSGRenderThread",
+                  "leader": false,
+                  "cpu_s": 1.92,
+                  "runnable_wait_s": 0.001894994
+                },
+                {
+                  "tid": 526,
+                  "name": "gui.conf:gdrv0",
+                  "leader": false,
+                  "cpu_s": 0.55,
+                  "runnable_wait_s": 0.000105876
+                },
+                {
+                  "tid": 469,
+                  "name": "ruby",
+                  "leader": true,
+                  "cpu_s": 0.49,
+                  "runnable_wait_s": 0.000454593
+                },
+                {
+                  "tid": 487,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.08,
+                  "runnable_wait_s": 2.1302e-05
+                },
+                {
+                  "tid": 485,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.07,
+                  "runnable_wait_s": 0.00016411
+                },
+                {
+                  "tid": 486,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.06,
+                  "runnable_wait_s": 0.000161619
+                },
+                {
+                  "tid": 495,
+                  "name": "QXcbEventQueue",
+                  "leader": false,
+                  "cpu_s": 0.04,
+                  "runnable_wait_s": 0.000272593
+                }
+              ],
+              "truncated": false
+            }
+          }
+        },
+        "files_sha256": {
+          "ecm_pose_transport.tsv": "631040eb639d1ebb111fd0f1230bb9a3d425560632d4f67420d002d3273f9a6b",
+          "gui.config": "2b2502d7826d50762b96cda492c8d884b9aa578b9a1365f9a9a8dd887b9c35de",
+          "gui.log": "b7fd37cbe6fe041e2ed88a14b43761385e6c62bd8d9c0a4b6e83c284aae4f4ad",
+          "proc_samples.json": "9713f74fe071deb37a016dab7d1544e0ec7392a61f41c9d920853d1e85db0ef6",
+          "sensor.jsonl": "ef9d39e4e4c8b70b9c8d286aff19ca7d0d5ca1808737f022d130b28a68f9d383",
+          "server.log": "6fdcfa489881b79e5a121fb9e8cd29d3e9a47351132044b4e95825d427270d64",
+          "stats.jsonl": "fef893d89a0ed8b22ecfe74f7e5493669aebccb559ea7efd145564240bf550a6",
+          "world.sdf": "0a72fb9102f51e0beb3aa881259f0921fd79ed8780fbe5e11b65b1bfa3a88868"
+        }
+      },
+      {
+        "arm": "D3D12",
+        "plugin_sha256": "de796421570dda5870531bad8c0fd61caca8129630c8c732bf91849e4265bc4f",
+        "world_sha256": "d82a19dde0fa6c48aeca1f5a1455d354d195cd1460d9dd65d124ae075848983e",
+        "detailed_ecm": false,
+        "instrumented": false,
+        "gui": true,
+        "requested_drivers": {
+          "server": "d3d12",
+          "gui": "d3d12"
+        },
+        "clock_anchor": {
+          "utc_ns": 1796373089104587800,
+          "steady_ns": 25651175978
+        },
+        "gui_config_sha256_at_start": "2b2502d7826d50762b96cda492c8d884b9aa578b9a1365f9a9a8dd887b9c35de",
+        "gui_render_ready_ns": 27089958003,
+        "server_rc": -11,
+        "server_cpu_s": 23.022626000000002,
+        "proc_probe_joined": true,
+        "sensor_rc": 0,
+        "sensor_cleanup_escalated": false,
+        "gui_rc": 0,
+        "gui_cleanup_escalated": false,
+        "shutdown": "RED",
+        "rtf": {
+          "native_rtf": 0.8440585120356828,
+          "steady_rtf": 0.8440904348060236,
+          "native_real_to_steady": 1.000037820565619,
+          "sim_ns": 8069000000,
+          "real_ns": 9559763790,
+          "wall_ns": 9559402248,
+          "samples": 96,
+          "start_ns": 33557645021,
+          "end_ns": 43117047269,
+          "covered_start_ns": 33557645021,
+          "covered_end_ns": 43117047269
+        },
+        "renderer_processes": {
+          "gui": [
+            {
+              "pid": 647,
+              "start_ticks": 2565,
+              "driver_threads": [
+                "gui.conf:gdrv0"
+              ],
+              "libraries": [
+                "libd3d12.so",
+                "libd3d12core.so",
+                "libdxcore.so",
+                "libgallium-25.2.8-0ubuntu0.24.04.5.so"
+              ],
+              "dxg_open": true,
+              "renderer_env": [
+                "GALLIUM_DRIVER=d3d12",
+                "MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA"
+              ]
+            }
+          ],
+          "server": [
+            {
+              "pid": 646,
+              "start_ticks": 2565,
+              "driver_threads": [
+                "world.sd:gdrv0"
+              ],
+              "libraries": [
+                "libd3d12.so",
+                "libd3d12core.so",
+                "libdxcore.so",
+                "libgallium-25.2.8-0ubuntu0.24.04.5.so"
+              ],
+              "dxg_open": true,
+              "renderer_env": [
+                "GALLIUM_DRIVER=d3d12",
+                "MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA"
+              ]
+            }
+          ]
+        },
+        "scan": {
+          "count": 81,
+          "sim_hz": 10,
+          "wall_hz": 8.441115905916773,
+          "shapes": [
+            [
+              360,
+              1,
+              360
+            ]
+          ],
+          "min_finite_ranges": 162,
+          "strict_sim_stamps": true
+        },
+        "image_callbacks": 0,
+        "proc": {
+          "samples": 10,
+          "covered_wall_s": 9.001510584,
+          "probe_cpu_accounting": "MATCHED_THREADS_IN_OBSERVED_WINDOW",
+          "total_probe_wall_ms": 123.614648,
+          "roles": {
+            "server": {
+              "threads_matched": 28,
+              "cpu_s": 12.7,
+              "cpu_s_per_wall_s": 1.410874306205226,
+              "cpu_s_per_sim_s_estimate": 1.6715361388898367,
+              "runnable_wait_thread_s": 0.040415782,
+              "sched_threads": 28,
+              "top_threads": [
+                {
+                  "tid": 646,
+                  "name": "ruby",
+                  "leader": true,
+                  "cpu_s": 7.02,
+                  "runnable_wait_s": 0.002310002
+                },
+                {
+                  "tid": 715,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.77,
+                  "runnable_wait_s": 0.003391352
+                },
+                {
+                  "tid": 717,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.72,
+                  "runnable_wait_s": 0.002911391
+                },
+                {
+                  "tid": 714,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.55,
+                  "runnable_wait_s": 0.003175269
+                },
+                {
+                  "tid": 720,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.5,
+                  "runnable_wait_s": 0.002650479
+                },
+                {
+                  "tid": 716,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.4,
+                  "runnable_wait_s": 0.004435616
+                },
+                {
+                  "tid": 719,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.39,
+                  "runnable_wait_s": 0.003954623
+                },
+                {
+                  "tid": 718,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.36,
+                  "runnable_wait_s": 0.002523865
+                }
+              ],
+              "truncated": false
+            },
+            "gui": {
+              "threads_matched": 35,
+              "cpu_s": 6.53,
+              "cpu_s_per_wall_s": 0.7254337968126084,
+              "cpu_s_per_sim_s_estimate": 0.8594591328307587,
+              "runnable_wait_thread_s": 0.006013671,
+              "sched_threads": 35,
+              "top_threads": [
+                {
+                  "tid": 713,
+                  "name": "gz::gui::plugin",
+                  "leader": false,
+                  "cpu_s": 3.37,
+                  "runnable_wait_s": 0.000474823
+                },
+                {
+                  "tid": 702,
+                  "name": "QSGRenderThread",
+                  "leader": false,
+                  "cpu_s": 1.71,
+                  "runnable_wait_s": 0.00226158
+                },
+                {
+                  "tid": 701,
+                  "name": "gui.conf:gdrv0",
+                  "leader": false,
+                  "cpu_s": 0.58,
+                  "runnable_wait_s": 8.556e-05
+                },
+                {
+                  "tid": 647,
+                  "name": "ruby",
+                  "leader": true,
+                  "cpu_s": 0.51,
+                  "runnable_wait_s": 0.00061624
+                },
+                {
+                  "tid": 665,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.09,
+                  "runnable_wait_s": 0.000169798
+                },
+                {
+                  "tid": 663,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.08,
+                  "runnable_wait_s": 0.00016298
+                },
+                {
+                  "tid": 664,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.07,
+                  "runnable_wait_s": 0.000179925
+                },
+                {
+                  "tid": 673,
+                  "name": "QXcbEventQueue",
+                  "leader": false,
+                  "cpu_s": 0.05,
+                  "runnable_wait_s": 0.000332643
+                }
+              ],
+              "truncated": false
+            }
+          }
+        },
+        "files_sha256": {
+          "ecm_pose_transport.tsv": "315d45766e9b5795cf9d3508d0498046df0b3f25be32e6dfc2c13536ebe629a8",
+          "gui.config": "2b2502d7826d50762b96cda492c8d884b9aa578b9a1365f9a9a8dd887b9c35de",
+          "gui.log": "b7fd37cbe6fe041e2ed88a14b43761385e6c62bd8d9c0a4b6e83c284aae4f4ad",
+          "proc_samples.json": "6ec6f75db6028eac49bb9b26a0de1d361947ca14b3234e303613373a2977bec7",
+          "sensor.jsonl": "e51fe921f26317c5b798c4f9d05d8f8317b3b7c3719201d12adf5dda79b72c1c",
+          "server.log": "afb9003e25812de81ae2a26ac28b59272627ab4c38f69cd3cc45f7fe7b682bf6",
+          "stats.jsonl": "5f44e8a87c1fe38675396780b0e7708f20b0c640b53deecc373cb4139fbb5029",
+          "world.sdf": "d82a19dde0fa6c48aeca1f5a1455d354d195cd1460d9dd65d124ae075848983e"
+        }
+      }
+    ]
+  },
+  "rviz_ready_recheck": {
+    "scope": "ISOLATED_PASSIVE_RVIZ_D3D12",
+    "source_sha": "64cf92b8087d0d5e4076956c04ab0ef7b4efd8d3",
+    "render": [
+      {
+        "pid": 410,
+        "start_ticks": 9679,
+        "driver_threads": [
+          "rviz2:gdrv0"
+        ],
+        "libraries": [
+          "libd3d12.so",
+          "libd3d12core.so",
+          "libdxcore.so",
+          "libgallium-25.2.8-0ubuntu0.24.04.5.so"
+        ],
+        "dxg_open": true,
+        "renderer_env": [
+          "MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA",
+          "GALLIUM_DRIVER=d3d12"
+        ]
+      }
+    ],
+    "exit_code": 0,
+    "cleanup_forced": false,
+    "cfg_sha256": "ed493d45e0fde3e6dcee2dbb28661b62578d9276d00fca5034332d0d82b22f2d",
+    "same_cfg_after": true,
+    "log_sha256": "4f0e725e7a47f1bf4827a6a0f95801639064641dce38d589f60bd82a271e309d",
+    "render_steady_before_close": true,
+    "tail": [
+      "[INFO] [1796373287.053537204] [rviz]: Subscribing to: /mobile_base/sensors/bumper_pointcloud",
+      "",
+      "[INFO] [1796373287.056616487] [rviz]: Subscribing to: /global_costmap/voxel_marked_cloud",
+      "",
+      "[INFO] [1796373287.057818127] [rviz]: Subscribing to: /local_costmap/voxel_marked_cloud",
+      "",
+      "[INFO] [1796373290.060238477] [rclcpp]: signal_handler(SIGINT/SIGTERM)"
+    ],
+    "gazebo_idle": true
+  }
+}

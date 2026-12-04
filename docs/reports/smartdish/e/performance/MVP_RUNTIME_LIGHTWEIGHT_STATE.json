@@ -577,6 +577,21 @@
     "existing_orchestrator": "USE_AVAILABLE_ONLY",
     "g01_ai_on": "HOLD_CAPTURE_STOP_COMMON_STALL",
     "priority": "I2_MPPI_1500_CANDIDATE_ADMISSION",
+    "gpu_ecm_investigation": {
+      "status": "STATIONARY_GPU_RENDERER_CONTRAST_JOINED_NO_PRODUCT_CHANGE",
+      "ecm_on_job": "job_bd09016b672f",
+      "ecm_off_job": "job_6e15ea14b000",
+      "g1_receipt_sha256": "da08dabe46108ca5b39ca815766b47b4cc3e0330705f8fd5a5a6ada27766babb",
+      "g2_receipt_sha256": "7cebec52085fa36b90e0a86abf00157bc20273e3933b409007d81ac1790101c5",
+      "d3d12_rtf_gain_ecm_on_pp": 3.3794276049141,
+      "d3d12_rtf_gain_ecm_off_pp": 1.2677968605901,
+      "ecm_render_interaction_pp": -2.1116307443240,
+      "full_runtime_cause": "OPEN",
+      "product_runtime_candidate": "NOT_RUN",
+      "d3d12_stationary_server_shutdown": "RED",
+      "local_dispatch_authorized": false,
+      "report": "docs/reports/smartdish/e/performance/MVP_WSL2_GPU_ECM_CAUSAL_REVIEW_EDU_KO.md"
+    },
     "ecm_recovery": {
       "plan": "docs/plans/SMARTDISH_MVP_ECM_PERFORMANCE_RECOVERY_KO.md",
       "i2_resume_status": "READY_MVP_I2_CANDIDATE_ADMISSION_IMPLEMENTATION",
