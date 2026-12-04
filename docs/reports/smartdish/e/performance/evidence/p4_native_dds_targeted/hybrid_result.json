@@ -1,0 +1,34 @@
+{
+  "scope": "ISOLATED_ORIGINAL_FAILED_ROUTE_WINDOW_NOT_PRODUCT",
+  "source_records": 14823,
+  "sent": {
+    "/smartdish/a04/contact/c000": 7196,
+    "/clock": 7195,
+    "/odom": 360,
+    "/scan": 72
+  },
+  "accepted": {
+    "/clock": 5103,
+    "/smartdish/a04/contact/c000": 7195,
+    "/odom": 360,
+    "/scan": 72
+  },
+  "per_topic_exact": false,
+  "native": {
+    "status": "COMPLETE",
+    "received": 7627,
+    "committed": 7627,
+    "qos_events": 0,
+    "process_cpu_ns": 1898171604
+  },
+  "native_log": "",
+  "errors": [
+    "TimeoutError('REPLAY_RECEIPT_TIMEOUT')"
+  ],
+  "input_faults": {},
+  "pump_high_water": 5,
+  "diagnostic_batch": false,
+  "python_clock": true,
+  "product_acceptance": false,
+  "motion": false
+}

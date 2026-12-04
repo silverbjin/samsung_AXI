@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_NATIVE_DDS_EVENT_TARGETED_REPRODUCTION",
+    "status": "READY_P4_OWNER_RUNTIME_STEP_FUNCTION_COST_OPTIMIZATION",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "Use actual DDS source/receipt evidence to attribute loss and isolate Native ingress cost. No blind route replay or weakening safety."
+    "next_action": "Preserve native route HOLD; prioritize Owner step and real expensive functions with no repeated archived loss investigation. Exact safety contract. SentinelX 1200s."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -7116,6 +7116,65 @@
         "scope": "EVENT_TELEMETRY_ONLY",
         "product_acceptance": false,
         "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_DDS_EVENT_ATTRIBUTION_EDU_KO.md"
+      },
+      "sentinelx_job_timeout_s": 1200,
+      "native_dds_targeted_initial": {
+        "job": "job_b1c356cbc1b5",
+        "scope": "ISOLATED_ORIGINAL_FAILED_ROUTE_WINDOW_NOT_PRODUCT",
+        "source_records": 14823,
+        "accepted": 14822,
+        "missing_topic": "/clock",
+        "dds_event_observed": false,
+        "original_fault_attributed": false,
+        "receipt_sha256": "ad1a89155b12c26fa7b2e4baa5e2f7c4a387dd557e83b1d9dc6e91fc8699e073",
+        "decision": "BOUNDED_DIAGNOSTIC_EXECUTOR_BATCH_CANDIDATE",
+        "product_acceptance": false
+      },
+      "native_dds_batch_diagnostic": {
+        "job": "job_7e16c9cdb112",
+        "receipt_sha256": "6b53699abf6a6cff324d74c122013950daf5a5bd536666384b3fdafa574d26b2",
+        "native_received": 14822,
+        "missing_topic": "/clock",
+        "qos_events": 0,
+        "decision": "PARK_NO_IMPROVEMENT",
+        "product_acceptance": false
+      },
+      "native_dds_hybrid_diagnostic": {
+        "job": "job_6a157880727a",
+        "receipt_sha256": "47b03cfec661440ffad8561591edd79ab65448c16eb48d5842574bdfa7c1e432",
+        "source_records": 14823,
+        "accepted": 12730,
+        "native": {
+          "status": "COMPLETE",
+          "received": 7627,
+          "committed": 7627,
+          "qos_events": 0,
+          "process_cpu_ns": 1898171604
+        },
+        "decision": "PARK_HYBRID_NO_PARITY",
+        "product_acceptance": false
+      },
+      "native_full_route_disposition": {
+        "status": "HOLD_DDS_LOSS_NO_QUALIFIED_FIX",
+        "stationary_effect_preserved": true,
+        "A_preserved": true,
+        "actual_original_event_cause": "UNKNOWN",
+        "additional_replay": "PARK_GOAL_FIRST",
+        "product_acceptance": false
+      },
+      "current_A_cpu_screen": {
+        "receipt_sha256": "83f1c5b070b03670d46cfb8fdf81745c113db681e7af0e0a036ea6acf6cefe94",
+        "source": "87c349722c14d34f19e00dbd483e4feae5152074",
+        "run": "20261204T001429Z-300017",
+        "scope": "ARCHIVED_PROCFS_SCREEN_NOT_CAUSAL"
+      },
+      "sync_scan_cost_screen": {
+        "receipt_sha256": "a4fc7ee0ac1e7debae2d2fe800132a1591c66a88b47614925645e2454ccf2321",
+        "calls": 900000,
+        "cpu_us_per_call": 0.48841352777777786,
+        "guard_calls": 281302,
+        "projection_cpu_s": 0.13739170219094446,
+        "decision": "PARK_SYNC_SCAN_ONLY"
       }
     }
   }

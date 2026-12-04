@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U04",
-    "status": "READY_P4_NATIVE_DDS_TARGETED_REPRODUCTION_DIRECT_JOIN"
+    "status": "READY_P4_OWNER_RUNTIME_STEP_DIRECT_JOIN"
   },
   "units": [
     {
@@ -1010,7 +1010,8 @@
     "active_local_max": 1,
     "main_merge": false,
     "product_acceptance": false,
-    "merge_requires_owner": true
+    "merge_requires_owner": true,
+    "sentinelx_job_timeout_s": 1200
   },
   "targets": {
     "continuous_cycles": 3,
@@ -1323,5 +1324,29 @@
     "fault_review_sha256": "530bee050aa51b0cfe3df92ad0914862bb38e73bfcd5af3847e97fc3cd3da70d",
     "next_product": "READY_P4_NATIVE_DDS_EVENT_TARGETED_REPRODUCTION",
     "actual_product_local_qa_direct": 1
+  },
+  "p4_native_dds_targeted_handoff": {
+    "scope": "DIRECT_ACTUAL_DIAGNOSTIC_JOIN_NOT_EVENT_DRIVEN",
+    "product_pin": "50c5ecffd304e5489740e34240a1e122d65dd48f",
+    "joined": {
+      "native_dds_targeted_initial": "ad1a89155b12c26fa7b2e4baa5e2f7c4a387dd557e83b1d9dc6e91fc8699e073",
+      "native_dds_batch_diagnostic": "6b53699abf6a6cff324d74c122013950daf5a5bd536666384b3fdafa574d26b2",
+      "native_dds_hybrid_diagnostic": "47b03cfec661440ffad8561591edd79ab65448c16eb48d5842574bdfa7c1e432",
+      "current_A_cpu_screen": "83f1c5b070b03670d46cfb8fdf81745c113db681e7af0e0a036ea6acf6cefe94",
+      "sync_scan_cost_screen": "a4fc7ee0ac1e7debae2d2fe800132a1591c66a88b47614925645e2454ccf2321"
+    },
+    "jobs": [
+      "job_b1c356cbc1b5",
+      "job_7e16c9cdb112",
+      "job_6a157880727a"
+    ],
+    "timeout_s": 1200,
+    "actual_ai_repair_count": 0,
+    "actual_event_driven_cycles": 0,
+    "repair_scope": "P3_REVIEWER_SCHEMA_ONLY_NOT_DDS_CPP",
+    "approved_contracts": 0,
+    "next_product": "READY_P4_OWNER_RUNTIME_STEP_FUNCTION_COST_OPTIMIZATION",
+    "dispatch_authorized": false,
+    "product_acceptance": false
   }
 }
