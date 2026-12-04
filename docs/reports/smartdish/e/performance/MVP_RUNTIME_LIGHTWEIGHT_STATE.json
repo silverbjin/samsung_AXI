@@ -5,7 +5,7 @@
   "scope": "MVP_ARCHITECTURE_DESIGN_AUDIT_NOT_PRODUCT_ACCEPTANCE",
   "gates": {
     "G00": "DESIGN_AUDIT_COMPLETE",
-    "G01": "NOT_RUN",
+    "G01": "COMPONENT_IMPLEMENTED_CI_PENDING_RUNTIME_HOLD",
     "G02": "NOT_RUN",
     "G03": "NOT_RUN",
     "G04": "NOT_RUN",
@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_G01_CAMERA_POLICY_AND_PHASE_CONTRACT",
+    "status": "READY_MVP_G01_COMPONENT_CI_JOIN_AND_RUNTIME_ADMISSION",
     "claim": null,
     "job": null
   },
@@ -41,5 +41,19 @@
   "owner_acceptance": "HOLD",
   "product_acceptance": false,
   "automation_activation": false,
-  "report": "docs/plans/SMARTDISH_MVP_RUNTIME_LIGHTWEIGHT_KO.md"
+  "report": "docs/plans/SMARTDISH_MVP_RUNTIME_LIGHTWEIGHT_KO.md",
+  "g01": {
+    "scope": "MVP_G01_CAMERA_COMPONENT_NOT_PRODUCT_ACCEPTANCE",
+    "component_ci": "PENDING",
+    "runtime_admission": false,
+    "actual_ros_gz": false,
+    "front_consumer_audit": "SOURCE_PARTIAL_LIVE_PENDING",
+    "native_quiet": "NOT_RUN",
+    "actual_capture": "NOT_RUN",
+    "ai_on_fixture": "NOT_RUN",
+    "rtf": "NOT_RUN",
+    "active_claim": null,
+    "active_job": null,
+    "report": "docs/reports/smartdish/e/performance/MVP_G01_CAMERA_COMPONENT_CYCLE1_EDU_KO.md"
+  }
 }

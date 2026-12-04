@@ -5,7 +5,7 @@ FRONT="camera"
 TRAY="smartdish_tray_rgb"
 TRIGGER="/smartdish/tray/trigger"
 PRODUCT_WIDTH,PRODUCT_HEIGHT=320,280
-MODES=("BASELINE","FRONT_OFF","TRAY_OFF","TRAY_2HZ","TRAY_TRIGGERED","PRODUCT_CANDIDATE","TRAY_320_RETAIN_SENSORS")
+MODES=("BASELINE","FRONT_OFF","TRAY_OFF","TRAY_2HZ","TRAY_TRIGGERED","PRODUCT_CANDIDATE","TRAY_320_RETAIN_SENSORS","MVP_LIGHT_640")
 def need(ok,code):
     if not ok:raise ValueError(code)
 def sensors(root):
@@ -22,10 +22,10 @@ def prepare(root,mode):
         need(s.get("type")=="camera" and s.findtext("update_rate")==hz and s.findtext("topic")==topic and s.findtext("camera/image/width")=="640" and s.findtext("camera/image/height")=="480","QW02_CAMERA_BASELINE")
     lidar=one(root,"hls_lfcd_lds")[1]
     need(lidar.get("type")=="gpu_lidar" and lidar.findtext("update_rate")=="10","QW02_LIDAR_BASELINE")
-    if mode in ("FRONT_OFF","PRODUCT_CANDIDATE"):front_link.remove(front)
+    if mode in ("FRONT_OFF","PRODUCT_CANDIDATE","MVP_LIGHT_640"):front_link.remove(front)
     if mode=="TRAY_OFF":tray_link.remove(tray)
     if mode=="TRAY_2HZ":tray.find("update_rate").text="2"
-    if mode in ("TRAY_TRIGGERED","PRODUCT_CANDIDATE"):
+    if mode in ("TRAY_TRIGGERED","PRODUCT_CANDIDATE","MVP_LIGHT_640"):
         cam=tray.find("camera")
         need(cam.find("triggered") is None and cam.find("trigger_topic") is None,"QW02_TRIGGER_ALREADY_PRESENT")
         ET.SubElement(cam,"triggered").text="true"
