@@ -837,7 +837,7 @@
       "strict_b": "NOT_RUN",
       "release_pin": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
       "active_job": "job_6644cd4c3f03",
-      "automation_mirror": "760e4a8e5972d92d80c31b74481a7ed29a46b25a",
+      "automation_mirror": "f86820187970a739d9ef05c4f2720dc2c57a19e9",
       "a_on": {
         "source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
         "run_id": "20261204T064200Z-306005",
@@ -892,11 +892,20 @@
         "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_e_20261204T064200Z-306005/join.json"
       },
       "offline_pair_review": {
-        "status": "IMPLEMENTED_TARGETED_TEST_PENDING_AFTER_LOCAL_TERMINAL",
+        "status": "TARGETED_CI_6_PASS_LOG_VERIFIED_ARTIFACT_JOIN_PENDING",
         "path": "scripts/smartdish_mvp_ecm_ab_pair_review.py",
         "runtime_pin_unchanged": true,
         "normalization": "EXACT_ARCHIVED_BT_PATH_ONLY_REUSE_P4_NORMALIZED_DIGEST",
-        "full_regression_repeat": false
+        "full_regression_repeat": false,
+        "reviewer_pin": "1714514a22bfd200025c2cf14485076ab186d004",
+        "ci_run": 47285749198,
+        "ci_job": 144881900290,
+        "artifact_id": 15817282259,
+        "artifact_sha256_metadata": "ffaa8ddaee72541a96b6544e8d1480520a7ee96439fa4c8cdb0f3986e13861b8",
+        "tests": 6,
+        "prior_runtime_ci_reused": 47283176405,
+        "prior_tests_reused": 109,
+        "full_ci_repeat": false
       }
     },
     "i1_pose_repair": {
