@@ -38,6 +38,7 @@ class ProcSampler:
     def __init__(self, pids):
         self.pids = pids
         self.rows = []
+        self.backends = {}
         self.stop = threading.Event()
         self.worker = threading.Thread(target=self.sample, daemon=True)
         self.worker.start()
@@ -46,6 +47,11 @@ class ProcSampler:
         while not self.stop.is_set():
             start = time.monotonic_ns()
             entry = {role: snapshot(pid, limit=512) for role, pid in self.pids.items()}
+            for role, data in entry.items():
+                if role not in self.backends:
+                    evidence = renderer_processes(data)
+                    if evidence:
+                        self.backends[role] = evidence
             end = time.monotonic_ns()
             self.rows.append({"begin_ns": start, "end_ns": end, "roles": entry})
             self.stop.wait(max(0, 1 - (end - start) / 1e9))
@@ -90,14 +96,29 @@ class ProcSampler:
                 "roles": out}
 
 
-def render_log(path):
-    log = path / ".gz/rendering/ogre2.log"
-    if not log.exists():
-        return {"status": "NOT_MEASURED"}
-    lines = [ln for ln in log.read_text(errors="replace").splitlines()
-             if any(token in ln for token in ("GL_RENDERER", "GL_VENDOR", "GL_VERSION", "FSAA"))][:20]
-    return {"status": "MEASURED" if any("GL_RENDERER" in ln for ln in lines) else "NO_RENDERER_LINE",
-            "lines": lines}
+def renderer_processes(snapshot_data):
+    """Identify live driver use via driver threads, mapped libraries and device FDs."""
+    rows = {}
+    for r in snapshot_data["rows"]:
+        name = r["comm"]
+        if name.startswith("llvmpipe-") or ":gdrv" in name:
+            rows.setdefault((r["pid"], r["pid_start_ticks"]), set()).add(name)
+    evidence = []
+    for (pid, start), threads in rows.items():
+        proc = Path("/proc") / str(pid)
+        try:
+            maps = (proc / "maps").read_text()
+            libs = sorted({Path(ln.split()[-1]).name for ln in maps.splitlines() if
+                           any(s in ln.lower() for s in ("libd3d12", "libdxcore", "libgallium"))})
+            devices = [os.readlink(p) for p in (proc / "fd").iterdir() if p.is_symlink()]
+            raw_env = (proc / "environ").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        allowed = (b"GALLIUM_DRIVER=", b"MESA_D3D12_DEFAULT_ADAPTER_NAME=")
+        evidence.append({"pid": pid, "start_ticks": start, "driver_threads": sorted(threads),
+                         "libraries": libs, "dxg_open": "/dev/dxg" in devices,
+                         "renderer_env": [s.decode() for s in raw_env if s.startswith(allowed)]})
+    return evidence
 
 
 def capture(path):

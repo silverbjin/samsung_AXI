@@ -1,0 +1,589 @@
+{
+  "scope": "STATIONARY_DIAGNOSTIC_NO_NAVIGATION",
+  "job_id": "job_bd09016b672f",
+  "receipt_sha256": "da08dabe46108ca5b39ca815766b47b4cc3e0330705f8fd5a5a6ada27766babb",
+  "windows_gpu_counter_trace_sha256": "3146a15fa248f8aac88ee2e92e7853662e48c33f5ed593dfc55046b9aef89820",
+  "windows_gpu_counter_trace_samples": 37,
+  "clock_bracket_ms": [
+    1796372822862,
+    1796372826410,
+    1796372826419
+  ],
+  "gpu_engine_context_peaks": [
+    {
+      "arm": "D3D12",
+      "samples": 7,
+      "contexts": [
+        {
+          "utc_ms": 1796372838003,
+          "peak_3d_context_pct": 25.1469,
+          "peak_copy_context_pct": 0.0501
+        },
+        {
+          "utc_ms": 1796372839235,
+          "peak_3d_context_pct": 27.083,
+          "peak_copy_context_pct": 0.0062
+        },
+        {
+          "utc_ms": 1796372840468,
+          "peak_3d_context_pct": 27.5147,
+          "peak_copy_context_pct": 0.0113
+        },
+        {
+          "utc_ms": 1796372841699,
+          "peak_3d_context_pct": 27.1842,
+          "peak_copy_context_pct": 0.0239
+        },
+        {
+          "utc_ms": 1796372842946,
+          "peak_3d_context_pct": 26.5539,
+          "peak_copy_context_pct": 0.0354
+        },
+        {
+          "utc_ms": 1796372844178,
+          "peak_3d_context_pct": 26.8374,
+          "peak_copy_context_pct": 0.034
+        },
+        {
+          "utc_ms": 1796372845452,
+          "peak_3d_context_pct": 27.4478,
+          "peak_copy_context_pct": 0.0245
+        }
+      ]
+    },
+    {
+      "arm": "LLVMPIPE",
+      "samples": 7,
+      "contexts": [
+        {
+          "utc_ms": 1796372860617,
+          "peak_3d_context_pct": 27.9313,
+          "peak_copy_context_pct": 0.0115
+        },
+        {
+          "utc_ms": 1796372861855,
+          "peak_3d_context_pct": 27.7603,
+          "peak_copy_context_pct": 0.0198
+        },
+        {
+          "utc_ms": 1796372863128,
+          "peak_3d_context_pct": 28.447,
+          "peak_copy_context_pct": 0.0107
+        },
+        {
+          "utc_ms": 1796372864360,
+          "peak_3d_context_pct": 27.8461,
+          "peak_copy_context_pct": 0.1887
+        },
+        {
+          "utc_ms": 1796372865602,
+          "peak_3d_context_pct": 28.2811,
+          "peak_copy_context_pct": 0.04
+        },
+        {
+          "utc_ms": 1796372866849,
+          "peak_3d_context_pct": 27.7234,
+          "peak_copy_context_pct": 0.0513
+        },
+        {
+          "utc_ms": 1796372868091,
+          "peak_3d_context_pct": 27.1331,
+          "peak_copy_context_pct": 0.0143
+        }
+      ]
+    }
+  ],
+  "normalized_world_sha256": "0c9aa92840ee9f256a9a28c342f693d24e7b5eb811fbf468d247faa1040e363b",
+  "all_arm_file_sha256_verified": true,
+  "live_thread_renderer_evidence": {
+    "d3d12_server": {
+      "pid": 461,
+      "threads": [
+        "world.sd:gdrv0"
+      ]
+    },
+    "llvmpipe_server": {
+      "pid": 591,
+      "threads": "llvmpipe-0..15"
+    },
+    "gui_both": "gui.conf:gdrv0 + QSGRenderThread"
+  },
+  "terminal_receipt": {
+    "scope": "ECM_STATIONARY_EPISODE_NO_NAVIGATION",
+    "source_sha": "a8fc6d784396129de01bc0698c58ce5ff61284f1",
+    "reference_run": "20261204T064200Z-306005",
+    "reference_archive_sha256": "5abc7cde0e0c634e89afe5740375e0e322e70379578e68a6f4bf2ff0913a2c20",
+    "motion_authorization": "NONE",
+    "product_acceptance": false,
+    "arms": [
+      {
+        "arm": "D3D12",
+        "plugin_sha256": "de796421570dda5870531bad8c0fd61caca8129630c8c732bf91849e4265bc4f",
+        "world_sha256": "0855349186132daf7edc024ba3baa264bb4e738d4f83228f720445a285d245b1",
+        "detailed_ecm": true,
+        "instrumented": false,
+        "gui": true,
+        "requested_drivers": {
+          "server": "d3d12",
+          "gui": "d3d12"
+        },
+        "clock_anchor": {
+          "utc_ns": 1796372828665260000,
+          "steady_ns": 5484183176
+        },
+        "gui_config_sha256_at_start": "2b2502d7826d50762b96cda492c8d884b9aa578b9a1365f9a9a8dd887b9c35de",
+        "gui_render_ready_ns": 7125772578,
+        "server_rc": -11,
+        "server_cpu_s": 24.053636,
+        "proc_probe_joined": true,
+        "sensor_rc": 0,
+        "sensor_cleanup_escalated": false,
+        "gui_rc": 0,
+        "gui_cleanup_escalated": false,
+        "shutdown": "RED",
+        "rtf": {
+          "native_rtf": 0.8295940968482223,
+          "steady_rtf": 0.8296276085832005,
+          "native_real_to_steady": 1.0000403953392456,
+          "sim_ns": 8092000000,
+          "real_ns": 9754167768,
+          "wall_ns": 9753773761,
+          "samples": 98,
+          "start_ns": 13720182901,
+          "end_ns": 23473956662,
+          "covered_start_ns": 13720182901,
+          "covered_end_ns": 23473956662
+        },
+        "renderer": {
+          "server": {
+            "status": "NOT_MEASURED"
+          },
+          "gui": {
+            "status": "NOT_MEASURED"
+          }
+        },
+        "scan": {
+          "count": 81,
+          "sim_hz": 10,
+          "wall_hz": 8.31104552549729,
+          "shapes": [
+            [
+              360,
+              1,
+              360
+            ]
+          ],
+          "min_finite_ranges": 162,
+          "strict_sim_stamps": true
+        },
+        "image_callbacks": 0,
+        "proc": {
+          "samples": 10,
+          "covered_wall_s": 9.001528399,
+          "probe_cpu_accounting": "MATCHED_THREADS_IN_OBSERVED_WINDOW",
+          "total_probe_wall_ms": 126.817108,
+          "roles": {
+            "server": {
+              "threads_matched": 28,
+              "cpu_s": 12.87,
+              "cpu_s_per_wall_s": 1.4297571956146644,
+              "cpu_s_per_sim_s_estimate": 1.7234418627694796,
+              "runnable_wait_thread_s": 0.037659077,
+              "sched_threads": 28,
+              "top_threads": [
+                {
+                  "tid": 461,
+                  "name": "ruby",
+                  "leader": true,
+                  "cpu_s": 6.96,
+                  "runnable_wait_s": 0.001256516
+                },
+                {
+                  "tid": 536,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 1.04,
+                  "runnable_wait_s": 0.002442037
+                },
+                {
+                  "tid": 533,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.66,
+                  "runnable_wait_s": 0.003772275
+                },
+                {
+                  "tid": 535,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.63,
+                  "runnable_wait_s": 0.002456781
+                },
+                {
+                  "tid": 532,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.51,
+                  "runnable_wait_s": 0.003040014
+                },
+                {
+                  "tid": 538,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.47,
+                  "runnable_wait_s": 0.002718123
+                },
+                {
+                  "tid": 537,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.37,
+                  "runnable_wait_s": 0.002978761
+                },
+                {
+                  "tid": 534,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.36,
+                  "runnable_wait_s": 0.00422486
+                }
+              ],
+              "truncated": false
+            },
+            "gui": {
+              "threads_matched": 37,
+              "cpu_s": 6.87,
+              "cpu_s_per_wall_s": 0.7632037244656368,
+              "cpu_s_per_sim_s_estimate": 0.9199724628769486,
+              "runnable_wait_thread_s": 0.0043131110000000005,
+              "sched_threads": 37,
+              "top_threads": [
+                {
+                  "tid": 531,
+                  "name": "gz::gui::plugin",
+                  "leader": false,
+                  "cpu_s": 3.34,
+                  "runnable_wait_s": 0.000414272
+                },
+                {
+                  "tid": 520,
+                  "name": "QSGRenderThread",
+                  "leader": false,
+                  "cpu_s": 2.05,
+                  "runnable_wait_s": 0.002083557
+                },
+                {
+                  "tid": 519,
+                  "name": "gui.conf:gdrv0",
+                  "leader": false,
+                  "cpu_s": 0.6,
+                  "runnable_wait_s": 0.000067033
+                },
+                {
+                  "tid": 462,
+                  "name": "ruby",
+                  "leader": true,
+                  "cpu_s": 0.51,
+                  "runnable_wait_s": 0.000746778
+                },
+                {
+                  "tid": 480,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.08,
+                  "runnable_wait_s": 0.000129461
+                },
+                {
+                  "tid": 481,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.08,
+                  "runnable_wait_s": 0.000056847
+                },
+                {
+                  "tid": 482,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.08,
+                  "runnable_wait_s": 0.000067129
+                },
+                {
+                  "tid": 488,
+                  "name": "QXcbEventQueue",
+                  "leader": false,
+                  "cpu_s": 0.06,
+                  "runnable_wait_s": 0.000141397
+                }
+              ],
+              "truncated": false
+            }
+          }
+        },
+        "stationary_contact_pose": {
+          "steps": 8093,
+          "ids": [
+            110,
+            156,
+            161,
+            166
+          ],
+          "ground_steps": 8093,
+          "tray_steps": 8093,
+          "max_robot_drift_m": 0,
+          "max_robot_turn_rad": 2.9802322387695312e-8,
+          "max_dish_center_m": 0.003415260942956148,
+          "max_dish_tilt_rad": 0.0000016263441621832557,
+          "max_dish_zerr_m": 0.003851974019411508,
+          "malformed_after_window": [],
+          "scope": "STATIC_ECM_SUPPORT_AND_POSE_NOT_FINAL_B_QA"
+        },
+        "files_sha256": {
+          "ecm_pairs.tsv": "281c55a923b267e78b57ba087f2ef511cb06a9753315e0d9587d276036e3f303",
+          "ecm_pose_transport.tsv": "733526868768e0e118560cab4ef7c745715e4fdda1b4a1cdce1f6dda66ab99dc",
+          "ecm_ticks.tsv": "19556bfdaff1e324c601a8fefacc0d65db20bebcd5350a47146fcced490abc81",
+          "gui.config": "2b2502d7826d50762b96cda492c8d884b9aa578b9a1365f9a9a8dd887b9c35de",
+          "gui.log": "b7fd37cbe6fe041e2ed88a14b43761385e6c62bd8d9c0a4b6e83c284aae4f4ad",
+          "proc_samples.json": "88676f3d0dd5f54e06dee2d9913d7c8860105e9a17a8c1ccdb242bb657494ce0",
+          "sensor.jsonl": "c538bb527caadc6b71bee6b791497484e644f365c273a34462fa8f8f840ec37f",
+          "server.log": "1a8f2b821cc18af4ac280c10454591232b795f1258809d01dababd71cd6e352d",
+          "stats.jsonl": "6dc2812189f6222a7ceca9889b4c1bdceb0a5c649728bfac3bed3c9168185b2b",
+          "world.sdf": "0855349186132daf7edc024ba3baa264bb4e738d4f83228f720445a285d245b1"
+        }
+      },
+      {
+        "arm": "LLVMPIPE",
+        "plugin_sha256": "de796421570dda5870531bad8c0fd61caca8129630c8c732bf91849e4265bc4f",
+        "world_sha256": "2798ee1e7cacf84a5a605dfe7b629fc1506f5e7f8639c122b21e8e6aec5d9b4d",
+        "detailed_ecm": true,
+        "instrumented": false,
+        "gui": true,
+        "requested_drivers": {
+          "server": "llvmpipe",
+          "gui": "d3d12"
+        },
+        "clock_anchor": {
+          "utc_ns": 1796372850399209000,
+          "steady_ns": 27218132692
+        },
+        "gui_config_sha256_at_start": "2b2502d7826d50762b96cda492c8d884b9aa578b9a1365f9a9a8dd887b9c35de",
+        "gui_render_ready_ns": 28449370560,
+        "server_rc": 0,
+        "server_cpu_s": 31.277287,
+        "proc_probe_joined": true,
+        "sensor_rc": 0,
+        "sensor_cleanup_escalated": false,
+        "gui_rc": 0,
+        "gui_cleanup_escalated": false,
+        "shutdown": "CLEAN",
+        "rtf": {
+          "native_rtf": 0.7957998207990814,
+          "steady_rtf": 0.7957959457270167,
+          "native_real_to_steady": 0.9999951305944492,
+          "sim_ns": 8090000000,
+          "real_ns": 10165873111,
+          "wall_ns": 10165922613,
+          "samples": 102,
+          "start_ns": 35468604676,
+          "end_ns": 45634527289,
+          "covered_start_ns": 35468604676,
+          "covered_end_ns": 45634527289
+        },
+        "renderer": {
+          "server": {
+            "status": "NOT_MEASURED"
+          },
+          "gui": {
+            "status": "NOT_MEASURED"
+          }
+        },
+        "scan": {
+          "count": 81,
+          "sim_hz": 10,
+          "wall_hz": 7.952633247157119,
+          "shapes": [
+            [
+              360,
+              1,
+              360
+            ]
+          ],
+          "min_finite_ranges": 162,
+          "strict_sim_stamps": true
+        },
+        "image_callbacks": 0,
+        "proc": {
+          "samples": 10,
+          "covered_wall_s": 9.001426988,
+          "probe_cpu_accounting": "MATCHED_THREADS_IN_OBSERVED_WINDOW",
+          "total_probe_wall_ms": 161.92903,
+          "roles": {
+            "server": {
+              "threads_matched": 53,
+              "cpu_s": 16.37,
+              "cpu_s_per_wall_s": 1.8186005420944042,
+              "cpu_s_per_sim_s_estimate": 2.285248745429855,
+              "runnable_wait_thread_s": 0.059317059,
+              "sched_threads": 53,
+              "top_threads": [
+                {
+                  "tid": 591,
+                  "name": "ruby",
+                  "leader": true,
+                  "cpu_s": 6.96,
+                  "runnable_wait_s": 0.001542691
+                },
+                {
+                  "tid": 645,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 2.75,
+                  "runnable_wait_s": 0.003337106
+                },
+                {
+                  "tid": 665,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 1.08,
+                  "runnable_wait_s": 0.003246515
+                },
+                {
+                  "tid": 662,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.64,
+                  "runnable_wait_s": 0.003106467
+                },
+                {
+                  "tid": 664,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.64,
+                  "runnable_wait_s": 0.003174497
+                },
+                {
+                  "tid": 661,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.52,
+                  "runnable_wait_s": 0.003121369
+                },
+                {
+                  "tid": 667,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.48,
+                  "runnable_wait_s": 0.003082745
+                },
+                {
+                  "tid": 663,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.36,
+                  "runnable_wait_s": 0.004506595
+                }
+              ],
+              "truncated": false
+            },
+            "gui": {
+              "threads_matched": 37,
+              "cpu_s": 6.97,
+              "cpu_s_per_wall_s": 0.7743216724739155,
+              "cpu_s_per_sim_s_estimate": 0.9730106142728215,
+              "runnable_wait_thread_s": 0.005393599,
+              "sched_threads": 37,
+              "top_threads": [
+                {
+                  "tid": 660,
+                  "name": "gz::gui::plugin",
+                  "leader": false,
+                  "cpu_s": 3.33,
+                  "runnable_wait_s": 0.000544199
+                },
+                {
+                  "tid": 649,
+                  "name": "QSGRenderThread",
+                  "leader": false,
+                  "cpu_s": 2.15,
+                  "runnable_wait_s": 0.001763015
+                },
+                {
+                  "tid": 648,
+                  "name": "gui.conf:gdrv0",
+                  "leader": false,
+                  "cpu_s": 0.59,
+                  "runnable_wait_s": 0.000077248
+                },
+                {
+                  "tid": 592,
+                  "name": "ruby",
+                  "leader": true,
+                  "cpu_s": 0.52,
+                  "runnable_wait_s": 0.00053969
+                },
+                {
+                  "tid": 608,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.09,
+                  "runnable_wait_s": 0.000086427
+                },
+                {
+                  "tid": 609,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.09,
+                  "runnable_wait_s": 0.000040945
+                },
+                {
+                  "tid": 610,
+                  "name": "ruby",
+                  "leader": false,
+                  "cpu_s": 0.08,
+                  "runnable_wait_s": 0.000446897
+                },
+                {
+                  "tid": 612,
+                  "name": "QXcbEventQueue",
+                  "leader": false,
+                  "cpu_s": 0.06,
+                  "runnable_wait_s": 0.000415239
+                }
+              ],
+              "truncated": false
+            }
+          }
+        },
+        "stationary_contact_pose": {
+          "steps": 8091,
+          "ids": [
+            110,
+            156,
+            161,
+            166
+          ],
+          "ground_steps": 8091,
+          "tray_steps": 8091,
+          "max_robot_drift_m": 0,
+          "max_robot_turn_rad": 2.9802322387695312e-8,
+          "max_dish_center_m": 0.003415260960335581,
+          "max_dish_tilt_rad": 0.0000016262758958007804,
+          "max_dish_zerr_m": 0.003871969830454569,
+          "malformed_after_window": [],
+          "scope": "STATIC_ECM_SUPPORT_AND_POSE_NOT_FINAL_B_QA"
+        },
+        "files_sha256": {
+          "ecm_pairs.tsv": "281c55a923b267e78b57ba087f2ef511cb06a9753315e0d9587d276036e3f303",
+          "ecm_pose_transport.tsv": "1ae749d3ce0650e29791fa729587ada4946508128ffbccfea1d64ca5c331d184",
+          "ecm_ticks.tsv": "ade0344c6f0022f585b9306f6dcc90fe6cecd2d54d3c09ba3df9f4a7a4c0a619",
+          "gui.config": "2b2502d7826d50762b96cda492c8d884b9aa578b9a1365f9a9a8dd887b9c35de",
+          "gui.log": "b7fd37cbe6fe041e2ed88a14b43761385e6c62bd8d9c0a4b6e83c284aae4f4ad",
+          "proc_samples.json": "09b9b42738741de17a8554ee102d5e58bebf1d66cf39b8ca8c57b1fc0d5917ff",
+          "sensor.jsonl": "f4a6a60c93590f8487c88dee493d36c1dd1729e9e8c007099c9b94bb6279e2f7",
+          "server.log": "6552c6320e74a6a1c6a44791137847984cb819d7c8db2cb09c5179fe2bc604e2",
+          "stats.jsonl": "7d40933ea3a263d1514131c139c67e3433c0a3c65958f132691c8ba7909bdc80",
+          "world.sdf": "2798ee1e7cacf84a5a605dfe7b629fc1506f5e7f8639c122b21e8e6aec5d9b4d"
+        }
+      }
+    ]
+  }
+}

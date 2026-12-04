@@ -116,12 +116,8 @@ def arm(name, path, base, plugin, enabled, instrumented, gui_config, server_driv
               "detailed_ecm": enabled, "instrumented": instrumented, "gui": gui_config is not None}
     server_env = gui_env = env
     if server_driver is not None:
-        from smartdish_mvp_ecm_gpu_probe import ProcSampler, read_sensor_rows, render_log, scan_summary
-        server_home, gui_home = path / "server-render", path / "gui-render"
-        server_home.mkdir()
-        gui_home.mkdir()
-        server_env = env | {"GALLIUM_DRIVER": server_driver, "GZ_HOMEDIR": str(server_home)}
-        gui_env = env | {"GZ_HOMEDIR": str(gui_home)}
+        from smartdish_mvp_ecm_gpu_probe import ProcSampler, read_sensor_rows, scan_summary
+        server_env = env | {"GALLIUM_DRIVER": server_driver}
         result["requested_drivers"] = {"server": server_driver, "gui": env["GALLIUM_DRIVER"]}
         result["clock_anchor"] = {"utc_ns": time.time_ns(), "steady_ns": time.monotonic_ns()}
     rows = []
@@ -192,7 +188,7 @@ def arm(name, path, base, plugin, enabled, instrumented, gui_config, server_driv
         metric = result["rtf"]
         need(result["proc_probe_joined"], "ECM_GPU_PROBE_JOIN")
         (path / "proc_samples.json").write_text(json.dumps(sampler.rows) + "\n")
-        result["renderer"] = {"server": render_log(server_home), "gui": render_log(gui_home)}
+        result["renderer_processes"] = sampler.backends
         sensor_rows = read_sensor_rows(path / "sensor.jsonl", metric["start_ns"], metric["end_ns"])
         result["scan"] = scan_summary(sensor_rows["scan"])
         result["image_callbacks"] = len(sensor_rows["image"])
@@ -206,10 +202,7 @@ def arm(name, path, base, plugin, enabled, instrumented, gui_config, server_driv
     else:
         need(not (path / "ecm_ticks.tsv").exists() and not (path / "ecm_pairs.tsv").exists(),
              "ECM_FIXTURE_OFF_FILES")
-    files = list(path.iterdir())
-    if server_driver is not None:
-        files.extend(home / ".gz/rendering/ogre2.log" for home in (server_home, gui_home))
-    result["files_sha256"] = {str(p.relative_to(path)): sha(p) for p in sorted(files) if p.is_file()}
+    result["files_sha256"] = {p.name: sha(p) for p in sorted(path.iterdir()) if p.is_file()}
     return result
 
 
