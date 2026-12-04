@@ -6,3 +6,9 @@
 ## I1-E exact same-PIN A/B component JOIN
 
 CI 47283176405: component + terminal success, 109 tests, ZIP CRC and SHA256 and exact receipt linkage verified. Actual legacy I1 archive 149/149, fingerprint and STOP prefix adapter verified without fabricating A/B identity. A_ON 20261204T064200Z-306005, B_OFF 20261204T064200Z-306006. B requires A terminal and archive; existing host lock and 1200s bound retained. No change to safety or QA_FULL. DDS clock and GPU/Disk attribution remain measurement limitations until raw evidence supports them. No product or owner acceptance.
+
+## I2 exact component JOIN / pre-dispatch equivalence
+
+- Tested source 1d7e9f5575d5a3301a68c40cb50d902540c94d57; CI 47312181955 component and terminal SUCCESS. 97 unique unittest names + 15 pytest cases; both ZIP SHA256 match API digest, CRC verified, source/run/attempt and terminal receipt linkage exact. Generic G01 workflow result does not constitute I2 runtime PASS.
+- Existing ECM ON baseline 846eb0055fb16d8eaebd6cbc913592fc24774e1e / 20261204T064200Z-306005: archive SHA256 and sidecar rechecked; existing independent physical replay reused. Baseline and candidate Observer.cc compiled with the same original WSL2 flags, profile macro OFF, exact assembly SHA256 match. ContactPairs.hh unchanged; runtime source diff limited to I2 admission, detailed ECM evidence, batch overlay and live readback; other changes offline diagnostics/tests. Static pre-dispatch equivalence only, not candidate actual runtime or physical QA.
+- Exact release run 20261204T100315Z-306023; MPPI1500 single factor, original full ECM detail, all integrated flags retained. No native ingress promotion, no P3/P4 mutation, no threshold relaxation, no paid AI. Existing lock observed free then released; launcher must reacquire. Prior shutdown RED remains; strict B NOT_RUN; acceptance HOLD.

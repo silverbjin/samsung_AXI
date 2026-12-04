@@ -33,8 +33,15 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I2_CANDIDATE_ADMISSION_COMPONENT_CI",
-    "claim": null,
+    "status": "READY_MVP_I2_EXACT_LOCAL_DIAGNOSTIC_DISPATCH",
+    "claim": {
+      "scope": "OWNER_WSL2_GUI_MVP_I2_MPPI1500_PHYSICAL_DIAGNOSTIC_ONLY",
+      "run_id": "20261204T100315Z-306023",
+      "tested_source_sha": "1d7e9f5575d5a3301a68c40cb50d902540c94d57",
+      "wall_limit_s": 1200,
+      "owner_acceptance": "HOLD",
+      "product_acceptance": false
+    },
     "job": null
   },
   "goal_pass": false,
@@ -1270,18 +1277,37 @@
       }
     },
     "i2_runtime_admission": {
-      "status": "SOURCE_IMPLEMENTED_PENDING_COMPONENT_CI_AND_BASELINE_EQUIVALENCE",
+      "status": "COMPONENT_JOIN_AND_STATIC_EQUIVALENCE_PASS_EXACT_DIAGNOSTIC_RELEASE",
       "scope": "OWNER_WSL2_GUI_MVP_I2_MPPI1500_PHYSICAL_DIAGNOSTIC_ONLY",
       "baseline_source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
       "baseline_run_id": "20261204T064200Z-306005",
-      "baseline_reuse": "HOLD_UNTIL_OBSERVER_AND_RUNTIME_EQUIVALENCE_PROOF",
+      "baseline_reuse": "STATIC_EQUIVALENCE_PASS_EXISTING_ARCHIVE_REUSED",
       "equivalence_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i2_admission/baseline_runtime_equivalence.json",
-      "component_ci": "PENDING",
+      "component_ci": {
+        "component_run": 47312181955,
+        "component_job": 144970040831,
+        "terminal_job": 144970259915,
+        "component_conclusion": "success",
+        "component_artifact_verified": true,
+        "component_artifact_id": 15829161437,
+        "terminal_artifact_id": 15828763140,
+        "component_zip_sha256": "71d65094c06a14f524ec0400f44dde31228858ff8aab8ff0288b28d2e227ed31",
+        "terminal_zip_sha256": "f961c1c0fdaaf7891c9dd5aa754d0ff5b80ef673402b58b1f9aa32eac64c624f",
+        "component_receipt_sha256": "02ededd360175ec3ab5f3627b7b84919766d853f90d351cb2927d8389758329b",
+        "terminal_receipt_sha256": "6b9c172a18e654bb0eef7b2a8f7b7275105f8125a5257bc73a838a37805687f5",
+        "unique_tests": 112,
+        "crc_verified": true
+      },
       "runtime_activation": false,
-      "local_dispatch_authorized": false,
+      "local_dispatch_authorized": true,
       "strict_b": "NOT_RUN",
       "product_acceptance": false,
-      "owner_acceptance": "HOLD"
+      "owner_acceptance": "HOLD",
+      "tested_source_sha": "1d7e9f5575d5a3301a68c40cb50d902540c94d57",
+      "equivalence_receipt_sha256": "914396d7049d0fad2055c5858356af9a017c721b71c8bf6569ddb6e1073f2674",
+      "run_id": "20261204T100315Z-306023",
+      "live_candidate_parameter": "NOT_MEASURED",
+      "candidate_physical_qa": "NOT_RUN"
     }
   },
   "ecm_route_reversal": {

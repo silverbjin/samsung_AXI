@@ -1,0 +1,46 @@
+{
+  "scope": "MVP_I2_BASELINE_RUNTIME_EQUIVALENCE_ONLY",
+  "baseline_source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+  "baseline_run_id": "20261204T064200Z-306005",
+  "baseline_archive_sha256": "5abc7cde0e0c634e89afe5740375e0e322e70379578e68a6f4bf2ff0913a2c20",
+  "candidate_tested_source_sha": "1d7e9f5575d5a3301a68c40cb50d902540c94d57",
+  "decision": "RUNTIME_EQUIVALENCE_VERIFIED",
+  "verification_boundary": "PRE_DISPATCH_STATIC_RUNTIME_CODE_BUILD_AND_ARCHIVED_INPUT_EQUIVALENCE_ONLY",
+  "observer_semantic_parity": "PASS",
+  "observer_parity_receipt_sha256": "61e7dc3e1a71bd884718e86029a35c53b6cf65a2f04868ecd4ff5de18f88b47f",
+  "observer_parity_receipt": {
+    "assembly_exact": true,
+    "assembly_sha256": "20190811d9e960e2eea7fd1d2f172979e38986143c1138252f9787be1d7c2dc3",
+    "baseline_binary_sha256": "de796421570dda5870531bad8c0fd61caca8129630c8c732bf91849e4265bc4f",
+    "baseline_flags_macro_disabled": true,
+    "baseline_source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+    "candidate_source_sha": "1d7e9f5575d5a3301a68c40cb50d902540c94d57",
+    "contact_pairs_blob_unchanged": true,
+    "host": "DESKTOP-EDHHFAG",
+    "motion": false,
+    "scope": "OBSERVER_DEFAULT_OFF_ASSEMBLY_PARITY_ONLY",
+    "source_verified": true
+  },
+  "baseline_params": "424a1e15861feb460e773884929cbe5c5cd0050748e283c74c4ed9e13227722b",
+  "candidate_params": "2d09be1e912f2b07862a27caa68ae6d28f380f8d3fdfe9c781a77e6102987ca5",
+  "source_compare": {
+    "ahead": 22,
+    "non_doc_changed_files": 16,
+    "reviewed_runtime_changes": [
+      "scripts/smartdish_a04_no_goal.py",
+      "scripts/smartdish_mvp_owner_ecm_diag.py",
+      "scripts/smartdish_mvp_i2_mppi_profile.py",
+      "scripts/smartdish_a04_observer/Observer.cc",
+      "scripts/smartdish_a04_observer/CMakeLists.txt",
+      "scripts/smartdish_a04_observer/DetailProfile.hh"
+    ],
+    "classification": "I2_ADMISSION_EVIDENCE_AND_BATCH_ONLY; OBSERVER_OPTION_DEFAULT_OFF_COMPILED_ASSEMBLY_IDENTICAL; REMAINING_CHANGES_OFFLINE_REVIEW_TEST_WORKFLOW"
+  },
+  "baseline_archive_rehash": "MATCH_157810778_BYTES_AND_SIDECAR",
+  "live_candidate_parameter": "NOT_MEASURED",
+  "live_candidate_physical_qa": "NOT_RUN",
+  "full_product_b": "NOT_RUN",
+  "owner_acceptance": "HOLD",
+  "product_acceptance": false,
+  "shutdown_red_preserved": true
+}
