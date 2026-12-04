@@ -890,6 +890,13 @@
         "product_acceptance": false,
         "goal_pass": false,
         "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_e_20261204T064200Z-306005/join.json"
+      },
+      "offline_pair_review": {
+        "status": "IMPLEMENTED_TARGETED_TEST_PENDING_AFTER_LOCAL_TERMINAL",
+        "path": "scripts/smartdish_mvp_ecm_ab_pair_review.py",
+        "runtime_pin_unchanged": true,
+        "normalization": "EXACT_ARCHIVED_BT_PATH_ONLY_REUSE_P4_NORMALIZED_DIGEST",
+        "full_regression_repeat": false
       }
     },
     "i1_pose_repair": {
@@ -1035,6 +1042,17 @@
       "owner_acceptance": "HOLD",
       "goal_pass": false,
       "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_owner_20261204T062500Z-306004/join.json"
+    },
+    "i2_reuse_plan": {
+      "status": "BASELINE_REUSE_CONDITIONAL",
+      "baseline_candidate": "I1_E_A_ON",
+      "requirements": [
+        "independent physical QA from original ECM ON archive",
+        "actual MPPI 2000 config and matching normalized fingerprint",
+        "same runtime behavior except authorized MPPI batch",
+        "new MPPI1500 live parameter and strict physical proof"
+      ],
+      "repeat_existing_baseline_only_if_contract_mismatch": true
     }
   }
 }
