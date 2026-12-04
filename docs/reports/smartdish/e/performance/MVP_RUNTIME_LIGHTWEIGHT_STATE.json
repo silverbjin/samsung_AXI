@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "ECM_R00_SOURCE_AND_ARCHIVE_AUDIT_ACTIVE",
+    "status": "ECM_R04_STATIONARY_FUNCTION_COST_DIAGNOSTIC_READY",
     "claim": null,
     "job": null
   },
@@ -581,6 +581,12 @@
       "plan": "docs/plans/SMARTDISH_MVP_ECM_PERFORMANCE_RECOVERY_KO.md",
       "i2_resume_status": "READY_MVP_I2_CANDIDATE_ADMISSION_IMPLEMENTATION",
       "i2_i3_new_actual_qualification": "PARKED_DURING_ECM_RECOVERY",
+      "r00": "PASS_FOUR_VERIFIED_ORIGINAL_ARCHIVES",
+      "r01": "ACTUAL_EXECUTION_PROFILE_DIFFERENCES_VERIFIED",
+      "r02": "ORIGINAL_PROCESS_AND_THREAD_COST_REPLAYED_CAUSAL_ATTRIBUTION_OPEN",
+      "r03": "DDS_NATIVE_SAME_WINDOW_DIRECTION_REPRODUCED",
+      "r04": "OPT_IN_STATIONARY_FIXTURE_READY_NOT_PRODUCT_ROUTE",
+      "report": "docs/reports/smartdish/e/performance/MVP_ECM_CI_WSL2_PERFORMANCE_RECOVERY_EDU_KO.md",
       "local_dispatch_authorized": false
     },
     "prior_native_run": 47257370965,

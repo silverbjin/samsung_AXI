@@ -150,3 +150,5 @@
 - 2026-12-02 · QW P2 · [스케줄러 읽기 전용 계측](reports/tasks/2026-12-02_QW_P2_SCHEDSTAT.md) · 로컬 단위 검수 완료 / WSL2 미실행
 
 - 2026-12-02 · QW P2 · [정지 GUI 분리 검수](reports/tasks/2026-12-02_QW_P2_ISOLATION_FIXTURE.md) · CI 및 실제 검수 대기
+
+- 2026-12-04 · MVP ECM-R00~R04 · [원본 재분석·정지 계측 준비](reports/tasks/2026-12-04_MVP_ECM_R00_R04_ORIGINAL_EVIDENCE.md) · 원본 검증, DDS/Native 정합 완료
