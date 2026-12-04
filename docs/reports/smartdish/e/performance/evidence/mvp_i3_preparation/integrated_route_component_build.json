@@ -1,0 +1,19 @@
+{
+  "scope": "I3_C_I4_COMPONENT_ONLY",
+  "source_sha": "2eb2fbca180c9ae508ab69695d22f6d98e26277f",
+  "binary_sha256": "45eea8abb66330a41d6b7179a3aec9965ae606d717fb0938f5d5321615c17098",
+  "cpp_blob": "77738c04a70dea562c35a099ca132d8de21d8f06",
+  "build_receipt_sha256": "d7154f85135dca5c2de951bda5ffddaea1fa261c547c85a51a5102f0a38f5a31",
+  "tests": {
+    "route_admission": 10,
+    "stationary_admission": 10,
+    "owner_diag": 8,
+    "teardown": 8,
+    "stationary_review": 5
+  },
+  "cpp_release": "PASS",
+  "py_compile": "PASS",
+  "bash_syntax": "PASS",
+  "product_acceptance": false,
+  "motion_authorization": "NONE"
+}
