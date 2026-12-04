@@ -33,8 +33,19 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I3_STATIONARY_OPERATOR_REVIEW_COMPONENT_CI",
-    "claim": null,
+    "status": "MVP_I3_LIVE_NO_GOAL_CLAIMED",
+    "claim": {
+      "id": "MVP_I3_STATIONARY_231b53c_306024",
+      "run_id": "20261204T151807Z-306024",
+      "tested_source_sha": "231b53c4d8c8677b1b302f5cb917a4e5d86540e4",
+      "scope": "MVP_I3_OWNER_GUI_OFF_NATIVE_STATIONARY_ONLY",
+      "host": "DESKTOP-EDHHFAG",
+      "wall_limit_s": 1200,
+      "operator_wall_s": 1080,
+      "motion_authorized": false,
+      "product_acceptance": false,
+      "output": "~/.local/state/smartdish-rtf-stage-evidence/mvp-i3-stationary-20261204T151807Z-306024"
+    },
     "job": null
   },
   "goal_pass": false,
@@ -2128,7 +2139,7 @@
         "component_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/live_evidence_component_join.json"
       },
       "stationary_wiring": {
-        "status": "COMPONENT_CI_JOIN_PASS_LAUNCHER_REVIEW_PREPARED",
+        "status": "OPERATOR_REVIEW_CI_AND_EXACT_BUILD_JOIN_PASS_STATIONARY_CLAIMED",
         "scope": "MVP_I3_OWNER_GUI_OFF_NATIVE_STATIONARY_ONLY",
         "tests": 10,
         "cpp_release_build": "PASS",
@@ -2139,7 +2150,7 @@
         "report": "docs/reports/smartdish/e/performance/MVP_I3_STATIONARY_WIRING_EDU_KO.md",
         "prior_ci_join": "PASS",
         "scope_limit": "LEGACY_P3_NO_GOAL_HARNESS_ONLY_NEW_MVP_ADMISSION_NO_P4_AUTHORITY",
-        "live_dispatch_authorized": false,
+        "live_dispatch_authorized": true,
         "shared_odom_actual": "NOT_RUN",
         "product_full_route": "NOT_RUN",
         "actual_rtf": "NOT_RUN",
@@ -2171,7 +2182,41 @@
         "component_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/stationary_wiring_component_join.json",
         "reviewer_prepared_sha": "06caa2e4fa910bafd9f24d5a042e07e7126cbf73",
         "reviewer_local_tests": 5,
-        "operator_wall_s": 1080
+        "operator_wall_s": 1080,
+        "operator_ci": {
+          "scope": "MVP_I3_STATIONARY_OPERATOR_REVIEW_COMPONENT_ONLY",
+          "source_sha": "231b53c4d8c8677b1b302f5cb917a4e5d86540e4",
+          "run_id": 47362907859,
+          "attempt": 1,
+          "jobs": [
+            145144914791,
+            145145253439
+          ],
+          "artifact_ids": [
+            15856271232,
+            15854757765
+          ],
+          "zip_sha256": [
+            "2d5cca3c8b8cd39d5876265d2da8528b75aec85e80ad7105eb186c202c6cb174",
+            "d45fd777af6f090c5d5b2b8bea7431720eaaab4ae448174e9b5790d48a538878"
+          ],
+          "crc_verified": true,
+          "component_receipt_sha256": "3fe16cf39e1f5557b1f1328ed5c2c2bf45535d8c488734b268d1e045ac20ad28",
+          "terminal_receipt_sha256": "5051d1835e331e60643f001d2b955a025e017281da10f45bfc521612f6ed1079",
+          "review_tests": 5,
+          "conclusion": "success",
+          "product_acceptance": false,
+          "motion_authorization": "NONE"
+        },
+        "exact_build": {
+          "source_sha": "231b53c4d8c8677b1b302f5cb917a4e5d86540e4",
+          "cpp_blob": "1bc47f8201ea457fcbce267d6805421949e65d34",
+          "binary_sha256": "80edfa287ecd09bad01014c6838b781c42d1da6ea6c6c4b19ea0747f79f06062",
+          "build_receipt_sha256": "92b3a85f2baae3ca3f4d8a84088caaff19c680a6ab89a130858877d075645fad",
+          "negative_scope": "PASS",
+          "scope": "STATIONARY_COMPONENT_BUILD_ONLY"
+        },
+        "release": "docs/reports/smartdish/e/performance/MVP_I3_LIVE_NO_GOAL_RELEASE.json"
       }
     }
   },
