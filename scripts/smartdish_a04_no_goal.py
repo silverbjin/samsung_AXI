@@ -197,6 +197,14 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
     if ecm_screen:product_verdict=SCREEN_VERDICT
     if owner_diag:
         mvp_light=True;ecm_screen=True;product_scope=OWNER_DIAG_SCOPE;product_verdict=OWNER_DIAG_VERDICT
+    ecm_pair_arm=None
+    if owner_diag:
+        from smartdish_mvp_owner_ecm_diag import release as owner_diag_release
+        from smartdish_mvp_ecm_ab import arm_for_run
+        _release=owner_diag_release(Path(__file__).resolve().parents[1],owner["pin"])
+        if _release.get("ecm_comparison") is not None:
+            ecm_pair_arm=arm_for_run(_release,os.environ["SMARTDISH_E_DIAGNOSTIC_RUN_ID"])
+    detailed_ecm=ecm_pair_arm["detailed_ecm"] if ecm_pair_arm is not None else not ecm_screen
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     evidence={"scope":"ACTUAL_NAV2_COMPUTE_PATH_ONLY_NO_MOTION","mode":a.mode,
               "source_sha":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
@@ -247,12 +255,13 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         if a.motion:
             from smartdish_a04_motion import instrument,moving_params,localization_map
             require(a.mode=="candidate","MOTION_REQUIRES_CANDIDATE")
-            sources=instrument(static/"world.sdf",robot,bridge,scene,a.observer_plugin,pose_transport_diagnostics=product_session is not None,detailed_ecm=not ecm_screen)
+            sources=instrument(static/"world.sdf",robot,bridge,scene,a.observer_plugin,pose_transport_diagnostics=product_session is not None,detailed_ecm=detailed_ecm)
             if owner_diag:
                 from smartdish_mvp_owner_ecm_diag import BASE,OPT_FLAGS
                 evidence["mvp_owner_execution_profile"]=os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE",BASE)
                 evidence["mvp_owner_optimization_flags"]={k:os.environ.get(k) for k in OPT_FLAGS}
-            if ecm_screen:evidence["mvp_ecm_screen"]=dict(scope=OWNER_DIAG_SCOPE if owner_diag else "ISOLATED_OFF_HEADLESS_DIAGNOSTIC_NOT_ACCEPTANCE",detailed_ecm=False,pose_transport=True,live_guards_unchanged=True,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD",compact_qa=compact_qa)
+            if ecm_screen:evidence["mvp_ecm_screen"]=dict(scope=OWNER_DIAG_SCOPE if owner_diag else "ISOLATED_OFF_HEADLESS_DIAGNOSTIC_NOT_ACCEPTANCE",detailed_ecm=detailed_ecm,pose_transport=True,live_guards_unchanged=True,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD",compact_qa=compact_qa)
+            if ecm_pair_arm is not None:evidence["mvp_ecm_comparison"]=ecm_pair_arm
             evidence["observer_plugin_sha256"]=sha(a.observer_plugin)
         bridgefile=static/"live_bridge.yaml";bridgefile.write_text(yaml.safe_dump(bridge,sort_keys=False))
         params=static/"live_nav2.yaml";config=overlay(a.params,params)
@@ -829,13 +838,14 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                     evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
         elif ecm_screen and "moving" in evidence:
             # Explicit isolated diagnostic only; never fabricate exact-step or B QA.
-            evidence["moving"]["ecm_review"]={"pass":False,"scope":"ECM_DETAIL_OFF_DIAGNOSTIC_NOT_RUN","completed_leg_count":sum(x.get("status")=="SUCCEEDED" for x in evidence["moving"]["legs"])}
+            evidence["moving"]["ecm_review"]={"pass":False,"scope":"ECM_DETAIL_ON_DIAGNOSTIC_NOT_RUN" if detailed_ecm else "ECM_DETAIL_OFF_DIAGNOSTIC_NOT_RUN","completed_leg_count":sum(x.get("status")=="SUCCEEDED" for x in evidence["moving"]["legs"])}
             save(out/"ecm_review.json",evidence["moving"]["ecm_review"])
             if evidence["verdict"]=="ACTUAL_E_MISSION_COMPLETE_PENDING_SHUTDOWN":
                 try:
                     from smartdish_a04_ecm import dynamics
                     from smartdish_e_product_pose_diagnostics import transport_summary
-                    require(not (out/"ecm_ticks.tsv").exists() and not (out/"ecm_pairs.tsv").exists(),"MVP_ECM_SCREEN_DETAIL_PRESENT")
+                    from smartdish_mvp_ecm_ab import detail_files_ok
+                    detail_files_ok(detailed_ecm,(out/"ecm_ticks.tsv").is_file(),(out/"ecm_pairs.tsv").is_file())
                     require(evidence["navigate_to_pose_goals_sent"]==3 and evidence["moving"]["nav_quiescent"] is True and all(x["status"]=="SUCCEEDED" for x in evidence["moving"]["legs"]) and len(evidence["moving"]["legs"])==3,"MVP_ECM_SCREEN_ROUTE")
                     require(len(evidence.get("lifecycle_shutdown",{}))==3 and all(v=="ACK" for v in evidence["lifecycle_shutdown"].values()),"LIFECYCLE_SHUTDOWN_NOT_ACKED")
                     launchlog=(out/"launch.log").read_text()

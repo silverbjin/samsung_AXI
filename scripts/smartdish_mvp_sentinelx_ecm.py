@@ -21,7 +21,14 @@ def main():
     if declared==INTEGRATED:env.update(OPT_FLAGS)
     selected(env)
     os.environ.update({k:env[k] for k in ("SMARTDISH_E_MVP_OWNER_ECM_DIAG","SMARTDISH_E_SENTINELX_OFF_PROFILE","SMARTDISH_E_SENTINELX_DEV_OFF","SMARTDISH_E_DIAGNOSTIC_RUN_ID",*OPT_FLAGS) if k in env})
-    release(root,pin)
+    released=release(root,pin)
+    if released.get("ecm_comparison") is not None:
+        from smartdish_mvp_ecm_ab import pair,require_previous_terminal
+        first=pair(released)["A_ON"]
+        prev=state.parent/("mvp-ecm-"+first)/"terminal_receipt.json"
+        archive=Path.home()/".local/state/smartdish-e-product"/pin/"runs"/first/"a04-live.tar.gz"
+        require_previous_terminal(released,pin,run,json.loads(prev.read_text()) if prev.is_file() else None,
+                                  archive.is_file() and archive.with_name(archive.name+".sha256").is_file())
     pid,fd=pty.fork()
     if pid==0:os.execve("/bin/bash",["bash",str(root/"scripts/smartdish_e_product_owner_once.sh"),"--off-test"],env)
     prompt="실행 승인 대기: YES-E-OFF-TEST-GO 를 입력하고 Enter를 누르십시오.".encode()

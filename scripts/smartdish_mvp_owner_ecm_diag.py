@@ -42,7 +42,11 @@ def release(root,pin):
     need(set(git("diff","--name-only","HEAD^","HEAD").splitlines())<={RELEASE,"docs/reports/smartdish/e/performance/MVP_RUNTIME_LIGHTWEIGHT_STATE.json","docs/reports/smartdish/e/performance/MVP_G06_OWNER_DIAGNOSTIC_COMPONENT_JOIN_EDU_KO.md"},"MVP_OWNER_DIAG_RELEASE_DIFF")
     need(row["component_conclusion"]=="success" and row["component_artifact_verified"] is True and row["ecm_reference_run"]==47263276014,"MVP_OWNER_DIAG_RELEASE_EVIDENCE")
     if delegated(os.environ):
-        need(row.get("local_dispatch_authorized") is True and row.get("sentinelx_profile")==os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE") and row.get("run_id")==os.environ.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID"),"MVP_OWNER_DIAG_DELEGATED_RELEASE")
+        need(row.get("local_dispatch_authorized") is True and row.get("sentinelx_profile")==os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE") and (row.get("ecm_comparison") is not None or row.get("run_id")==os.environ.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID")),"MVP_OWNER_DIAG_DELEGATED_RELEASE")
+    if row.get("ecm_comparison") is not None:
+        from smartdish_mvp_ecm_ab import arm_for_run
+        need(delegated(os.environ) and os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE")==INTEGRATED,"MVP_OWNER_ECM_AB_SCOPE")
+        arm_for_run(row,os.environ.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID"))
     if os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE")==INTEGRATED:
         need(row.get("optimization_flags")==OPT_FLAGS and row.get("mppi_batch")==2000 and row.get("native_ingress")=="HOLD_FULL_ROUTE" and row.get("odom_boundary")=="I1_SHARED_ORIGINAL_ODOM","MVP_OWNER_DIAG_INTEGRATED_RELEASE")
     return row
