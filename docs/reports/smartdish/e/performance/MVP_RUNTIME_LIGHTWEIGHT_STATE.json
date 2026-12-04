@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_READONLY_INTENT_REPLAY_RECEIVER",
+    "status": "READY_MVP_G01_FIRST_FAULT_REPAIR_ADMISSION",
     "claim": null,
     "job": null
   },
@@ -130,7 +130,7 @@
       "join_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_g01_wiring_ci_47249978112/join.json"
     },
     "native_ci": {
-      "status": "NATIVE_FIRST_FAULT_JOINED_REPLAY_PENDING",
+      "status": "FIRST_FAULT_JOINED_EXPLICIT_RELAY_REPLAY_PASS",
       "scope": "ONE_CI_DOUBLE_ACTUAL_GAZEBO_CANDIDATE_NOT_ACCEPTANCE",
       "workflow": ".github/workflows/smartdish-mvp-g01-native.yml",
       "claim_id": null,
@@ -189,9 +189,45 @@
       "relay_replay": {
         "first_run": 47252305039,
         "first_job": 144770853641,
-        "first_fault": "GITHUB_REF_CREATE_403",
+        "first_fault": "E_POSE_PENDING_GAP",
         "dispatch_attempted": false,
-        "retry": "AUTO08_READONLY_INTENT"
+        "retry": "AUTO08_READONLY_INTENT",
+        "status": "EXPLICIT_REPLAY_RECEIVER_PASS",
+        "origin_run": 47250693994,
+        "origin_source": "9bab6a9663fcb2a47e273d4f1017903ceda7ad9a",
+        "relay_pin": "62b7833f7425e2f5443ca633c8f2e683d531f332",
+        "controller_pin": "9a522913ca275f43a6ca4eef2e5aa736e89b4b42",
+        "relay_run": 47252607481,
+        "relay_job": 144771868026,
+        "receiver_run": 47252659902,
+        "receiver_job": 144772053506,
+        "relay_artifact_id": 15802671557,
+        "relay_zip_sha256": "dc224f0dbac91209808d97b32e8bb4757f5b273b53960bdfb1f13e94c623df28",
+        "relay_receipt_sha256": "e4f800894df67ca1040472279e0d29f3f74f69539ab9025118cd7828afbeeebe",
+        "intent_artifact_id": 15802142652,
+        "intent_zip_sha256": "e1430c6de85a8ad55e45edeb15db56e13fa4da3d648f55316cb8a16e77a0f130",
+        "intent_receipt_sha256": "a7e8134e4bd269ffc6f37f7efd1d9df3b84cbac1a63c7deec709bc83d089ebff",
+        "receiver_artifact_id": 15802912664,
+        "receiver_zip_sha256": "b3e73fa279178eca76a7869d7a4db8c3303adee6f04dba417af8c2a156d2bef4",
+        "receiver_receipt_sha256": "9de296756f33fbee2b31379719ffb1526cecc38e7baf40dd579caef6a7320007",
+        "raw_files": 109,
+        "crc_verified": true,
+        "proof_match": true,
+        "replay": true,
+        "explicit_dispatch": true,
+        "receiver_created_utc": "2026-12-04T02:34:40Z",
+        "relay_completed_utc": "2026-12-04T02:34:43Z",
+        "receiver_completed_utc": "2026-12-04T02:35:00Z",
+        "receiver_elapsed_s": 20,
+        "receiver_completed_after_relay_s": 17,
+        "next": "READY_MVP_G01_FIRST_FAULT_REPAIR_ADMISSION",
+        "actual_live_cycles": 0,
+        "ai_calls": 0,
+        "repair_authorized": false,
+        "motion_authorized": false,
+        "product_acceptance": false,
+        "automation_report_head": "d65aa07d8d9994985c1dba73d34fd9254fe8fa42",
+        "join_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_native_relay_47252659902/join.json"
       }
     }
   }
