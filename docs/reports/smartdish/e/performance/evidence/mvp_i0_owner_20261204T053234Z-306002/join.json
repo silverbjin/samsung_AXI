@@ -1,0 +1,137 @@
+{
+  "source_sha": "43fe9986af2cea300a068d9c242478b5895a1e30",
+  "run_id": "20261204T053234Z-306002",
+  "job_id": "job_ee1f106327b5",
+  "exit_code": 1,
+  "wall_s": 607.52,
+  "archive_sha256": "de9bc91637461cafa9048aee8265eed85aa8a127c2ce6da03a37e627df1c1067",
+  "archive_bytes": 132283787,
+  "internal_files": 148,
+  "index_verified": true,
+  "scope": "ACTUAL_WSL2_GUI_DIAGNOSTIC_NOT_ACCEPTANCE",
+  "first_error": "E_LAUNCH_CHILD_EXIT_UNPROVEN",
+  "shutdown_fault": "Gazebo server Segmentation fault",
+  "rtf_native": {
+    "TO_TABLE": {
+      "native_rtf": 0.4837158004133722,
+      "steady_rtf": 0.48371519991128836,
+      "samples": 873,
+      "sim_ns": 42755000000,
+      "real_ns": 88388677739
+    },
+    "TO_RETURN": {
+      "native_rtf": 0.28882392900918935,
+      "steady_rtf": 0.2888240524373466,
+      "samples": 2233,
+      "sim_ns": 65699000000,
+      "real_ns": 227470764716
+    },
+    "TO_HOME": {
+      "native_rtf": 0.4525331511663349,
+      "steady_rtf": 0.45253357171738473,
+      "samples": 1283,
+      "sim_ns": 58816000000,
+      "real_ns": 129970588560
+    },
+    "ALL_ACTIVE": {
+      "native_rtf": 0.38030645427718385,
+      "steady_rtf": 0.38030643850726603,
+      "samples": 4690,
+      "sim_ns": 181558000000,
+      "real_ns": 477399207818
+    }
+  },
+  "native_stats_sha256": "9c550ee14ea039eae43995423b0f56a62732ab1d9d5dad2f5cb0166196abc984",
+  "native_stats_received": 4829,
+  "route": [
+    "SUCCEEDED",
+    "SUCCEEDED",
+    "SUCCEEDED"
+  ],
+  "goal_uuids": [
+    "160009be73934078be7841bac8e45063",
+    "520db82e13ce47a9b75d05b01085b8ec",
+    "f98d39bf9b7747c38a8ece46404b2a10"
+  ],
+  "transfer_ids": [
+    "158",
+    "163",
+    "168"
+  ],
+  "raw_stop": {
+    "verdict": "RAW_STOP_DWELL_REPLAY_PASS",
+    "dwell_s": [
+      1.302006391,
+      1.320888265,
+      1.327910909
+    ],
+    "callbacks": 9424,
+    "unique": 9424
+  },
+  "native_recorder": {
+    "received": 485675,
+    "written": 485675,
+    "dropped": 0,
+    "spool_bytes": 520761085,
+    "spool_sha256": "abb3b8413ae38279f9e94128321f4ef99feb4f656973761e68601b377673e21a",
+    "original_records_verified": 485675,
+    "canonical_postprocess": "NOT_RUN_DUE_SHUTDOWN_RED"
+  },
+  "native_contact": {
+    "attempted": 243411,
+    "decoded": 243411,
+    "failed": 0,
+    "manifest_receipt_verified": true
+  },
+  "offline_tf": {
+    "requested": true,
+    "reconstruction": "NOT_RUN_DUE_SHUTDOWN_RED"
+  },
+  "rviz": {
+    "fps": 10,
+    "receipt_verified": true,
+    "exit": 0
+  },
+  "ui": {
+    "posted": 2406,
+    "delivered": 2406,
+    "pending": 0,
+    "cpu_s": 7.048786094,
+    "wall_s": 484.098615678
+  },
+  "cpu_return": {
+    "covered_s": 226.337631,
+    "server": 307.2,
+    "owner": 272.65,
+    "safety": 238.29,
+    "gui": 198.9,
+    "controller": 107.85,
+    "bridge": 95.74,
+    "recorder": 84.52,
+    "rviz": 74.63
+  },
+  "camera": 0,
+  "ai_enabled": false,
+  "lifecycle_ack": 3,
+  "cleanup_remaining": 0,
+  "strict_b": "NOT_RUN",
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "i1_prep": {
+    "sha": "6433570dfdd247f5d30c6c09ece9d139b30ec32d",
+    "run_id": 47275928371,
+    "artifact_id": 15813014916,
+    "zip_sha256": "b25c47c22ad67dc4bdce590cbf3567825b4d16bd806d680c54556f8d0026c692",
+    "crc_verified": true,
+    "tests": 21,
+    "first_red": 47275715899,
+    "first_red_reason": "PYTEST_HARNESS_MISSING"
+  },
+  "i2_actual_config": {
+    "sha256": "d715d6f0b2a264358dd154e79afab8624c150f0a7a6a02e672354256f3e928ac",
+    "base": 2000,
+    "candidate": 1500,
+    "only_batch_changed": true,
+    "scope": "OFFLINE_NO_MOTION"
+  }
+}

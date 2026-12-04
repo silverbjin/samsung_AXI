@@ -10,7 +10,7 @@
     "G03": "COMPACT_QA_ROUTE_PASS_RTF_NO_GAIN_PARK",
     "G04": "ECM_SCREEN_ACTUAL_ROUTE_PASS_POSITIVE_DIAGNOSTIC_NOT_ACCEPTANCE",
     "G05": "NOT_RUN",
-    "G06": "INTEGRATED_PROFILE_COMPONENT_PASS_EXACT_RUN_RELEASED",
+    "G06": "I0_FULL_ROUTE_DIAGNOSTIC_RTF38_SHUTDOWN_RED_JOINED",
     "G07": "NOT_RUN"
   },
   "policy": {
@@ -33,14 +33,8 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_G06_INTEGRATED_PROFILE_ONE_RUN_DISPATCH",
-    "claim": {
-      "run_id": "20261204T053234Z-306002",
-      "tested_source_sha": "86a4eef9c5bb9f00cadcbc5d1d65324cb73b0a32",
-      "scope": "OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY",
-      "host": "DESKTOP-EDHHFAG",
-      "wall_limit_s": 1200
-    },
+    "status": "READY_MVP_I1_QUALIFIED_PREP_PORT",
+    "claim": null,
     "job": null
   },
   "goal_pass": false,
@@ -647,7 +641,7 @@
   },
   "integrated_profile": {
     "name": "MVP_LIGHT_INTEGRATED",
-    "status": "COMPONENT_PASS_EXACT_RUN_RELEASED",
+    "status": "I0_ACTUAL_THREE_LEGS_PASS_SHUTDOWN_RED",
     "flags": {
       "native_recorder": true,
       "native_contact": true,
@@ -656,16 +650,48 @@
       "rviz_fps": 10,
       "mppi_batch": 2000
     },
-    "mppi1500": "PLANNED_REQUIRED_SCOPE_QUALIFICATION",
-    "odom_boundary": "PLANNED_REQUIRED_ORIGINAL_RECEIPT_JOIN",
-    "native_ingress": "PLANNED_REQUIRED_FULL_ROUTE_DDS_CONTRACT",
+    "mppi1500": "EXACT_ACTUAL_CONFIG_OFFLINE_PASS_PENDING_PHYSICAL",
+    "odom_boundary": "I1_PREP_COMPONENT_PASS",
+    "native_ingress": "EXISTING_FULL_ROUTE_HOLD_PENDING_I3",
     "strict_b": "NOT_RUN",
     "product_acceptance": false,
     "owner_acceptance": "HOLD",
     "run_id": "20261204T053234Z-306002",
     "component_run": 47274439549,
     "tested_source_sha": "86a4eef9c5bb9f00cadcbc5d1d65324cb73b0a32",
-    "local_dispatch_authorized": true,
-    "rtf_native": "NOT_MEASURED"
+    "local_dispatch_authorized": false,
+    "rtf_native": {
+      "TO_TABLE": {
+        "native_rtf": 0.4837158004133722,
+        "steady_rtf": 0.48371519991128836,
+        "samples": 873,
+        "sim_ns": 42755000000,
+        "real_ns": 88388677739
+      },
+      "TO_RETURN": {
+        "native_rtf": 0.28882392900918935,
+        "steady_rtf": 0.2888240524373466,
+        "samples": 2233,
+        "sim_ns": 65699000000,
+        "real_ns": 227470764716
+      },
+      "TO_HOME": {
+        "native_rtf": 0.4525331511663349,
+        "steady_rtf": 0.45253357171738473,
+        "samples": 1283,
+        "sim_ns": 58816000000,
+        "real_ns": 129970588560
+      },
+      "ALL_ACTIVE": {
+        "native_rtf": 0.38030645427718385,
+        "steady_rtf": 0.38030643850726603,
+        "samples": 4690,
+        "sim_ns": 181558000000,
+        "real_ns": 477399207818
+      }
+    },
+    "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i0_owner_20261204T053234Z-306002/join.json",
+    "job_id": "job_ee1f106327b5",
+    "first_error": "E_LAUNCH_CHILD_EXIT_UNPROVEN"
   }
 }
