@@ -26,7 +26,7 @@
     "TO_HOME": 0.41502
   },
   "baseline_native_rtf": null,
-  "next": "RTF05_OFFLINE_TF_EVIDENCE_PRODUCT_INTEGRATION",
+  "next": "RTF07_MATCHED_LOCAL_PERFORMANCE_AB",
   "motion_authorization": "NONE",
   "owner_acceptance": "HOLD",
   "policy": {
@@ -274,7 +274,7 @@
       }
     },
     "RTF06": {
-      "status": "PASS_ORIGINAL_EDGE_REPLAY_CAUSAL_HYPOTHESIS_NOT_PRODUCT_FIX",
+      "status": "PASS_ACTUAL_CI_OFF_OWNER_AB_HOLD",
       "scope": "INDEPENDENT_RECORDER_TF_REPLAY_NOT_MAIN_BUFFER_RECEIPT",
       "source_run": "20261201T094853Z-4956",
       "rows": 407210,
@@ -298,10 +298,16 @@
         "error": null,
         "motion_authorization": "NONE",
         "duration_s": 2.74
+      },
+      "ci_off": {
+        "status": "PASS",
+        "run": 46793488727,
+        "source": "f20172ee8f37de987e27db4f579f1cc46edbce53",
+        "terminal_run": 46795175467
       }
     },
     "RTF05": {
-      "status": "RUNTIME_CANDIDATE_PENDING_ACTUAL_OFF",
+      "status": "PASS_ACTUAL_CI_OFF_OWNER_COMPARISON_HOLD",
       "historical": {
         "result": "RTF05_OFFLINE_TF_RECONSTRUCTION_PASS",
         "source_sha": "447e5995046f7d9c8de25cee938aadd58861f7aa",
@@ -338,7 +344,35 @@
         "motion_authorization": "NONE",
         "scope": "RTF05_RUNTIME_OFF_ONLY",
         "paid_ai": false
+      },
+      "ci_off": {
+        "status": "PASS",
+        "source": "f3185b76aeff48799aa8ce24219bb2774b199073",
+        "run": 46786968314,
+        "terminal_run": 46790962734,
+        "terminal_artifact": 15561658448
       }
+    },
+    "RTF07": {
+      "status": "PASSIVE_RVIZ_CANDIDATE_PENDING_CI_AND_OWNER_GUI"
     }
+  },
+  "owner_baseline_diagnostic": {
+    "source": "f3185b76aeff48799aa8ce24219bb2774b199073",
+    "run": "20261202T015656Z-17385",
+    "archive_sha256": "47771ceffebd11664806012b9bda1e3551d2eb881591a38cbe99a5ace6dd76ab",
+    "verdict": "FAIL",
+    "first_error": "E_LAUNCH_CHILD_EXIT_UNPROVEN",
+    "native_rtf": {
+      "ALL_ACTIVE": 0.33318761809162933,
+      "TO_TABLE": 0.422863984966599,
+      "TO_RETURN": 0.25047844413114795,
+      "TO_HOME": 0.4051360696385725
+    },
+    "strict_b": "NOT_RUN",
+    "arms_completed": [
+      "A"
+    ],
+    "motion_authorization": "NONE"
   }
 }

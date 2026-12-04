@@ -1,0 +1,44 @@
+{
+  "empty_executor": {
+    "calls": 1000,
+    "cpu_s": 0.074721373,
+    "wall_s": 0.135571026
+  },
+  "graph": {
+    "arms": [
+      {
+        "cpu_s": 0.547151488,
+        "wall_s": 0.544292271
+      },
+      {
+        "cpu_s": 0.543411176,
+        "wall_s": 0.543298516
+      }
+    ],
+    "calls_per_arm": 4220,
+    "publisher_queries_per_call": 31,
+    "scope": "EMPTY_LOCALHOST_GRAPH_NO_PRODUCT_ENTITIES"
+  },
+  "motion_authorization": "NONE",
+  "product_acceptance": false,
+  "run_id": "20261203T065106Z-300006",
+  "scope": "ISOLATED_REAL_ROS_GRAPH_AND_ARCHIVED_TF_PROBE_NOT_LIVE_PROFILE",
+  "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "tf": {
+    "completeness_pairs": {
+      "('False', 'False')": 401,
+      "('False', 'True')": 21,
+      "('True', 'False')": 2,
+      "('True', 'True')": 3796
+    },
+    "cpu_s": 0.268986823,
+    "insert_errors": {},
+    "mean_us": 63.74095331753555,
+    "probe_calls": 4220,
+    "scope": "ORIGINAL_RECORDER_CDR_RECEIPT_ORDER_NOT_ORIGINAL_SHADOW_BUFFER",
+    "transform_insert_counts": {
+      "/tf": 12317,
+      "/tf_static": 9
+    }
+  }
+}

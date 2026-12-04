@@ -130,3 +130,12 @@ def explicit_navigation_start(discovery,probe_inactive,startup,guard,receipt,*,d
         raise RuntimeError("E_NAV_STARTUP_RESPONSE_UNPROVEN")
     receipt["outcome"]="STARTUP_ACK"
     return True
+
+
+def explicit_localization_start(discovery,probe_inactive,startup,guard,receipt,*,deadline,now=time.monotonic):
+    """P3-only: one manager-owned STARTUP; no retry of uncertain mutations.
+    Uses the same stable discovery and response gates as navigation and shares
+    its original aggregate startup deadline. No safety thresholds change.
+    """
+    receipt["policy"]="P3_EXPLICIT_LOCALIZATION_STARTUP_ONCE"
+    return explicit_navigation_start(discovery,probe_inactive,startup,guard,receipt,deadline=deadline,now=now)

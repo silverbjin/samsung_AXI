@@ -1,0 +1,3 @@
+# P3 고정 PIN 주행 드라이버 1차 구현
+
+Admission V2 CI/Local JOIN 계승. 기존 A NavigationBoundary, ProductTransferController, runtime preflight, Witness 및 RawOdomTrace/SessionShadow의 실제 API를 사용하는 별도 RouteDriver 구현. Empty 대비군은 제품 transfer stage를 변조하지 않고 별도 진단 순서에서 실제 Nav2 boundary만 사용. Loaded는 기존 can_start_leg 및 실물 시뮬레이션 LOAD/UNLOAD ACK, wire ID 정규화. 세 leg 실제 UUID, pre-send guard, active guard, 원본 STOP 및 정확한 취소 drain, single-use, 제품 인수 false. 공개 command/D FSM 경로는 변경 없음. 기존 shell/runtime의 ROUTE hard block 유지: 이 커밋은 실제 움직임을 활성화하지 않는다. 별도 admission/driver session wiring, 독립 원본 reviewer 및 실제 WSL2 GUI 검수는 후속. 9개 단위 테스트 추가, 19 modules 예상. CI → Local 순서, 종료 RED 동결.

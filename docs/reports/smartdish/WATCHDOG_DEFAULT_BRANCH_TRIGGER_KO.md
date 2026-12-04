@@ -1,0 +1,9 @@
+# Watchdog independent default-branch trigger
+Only infra files, no product source or product main merge. Immediate workflow_run completion events from exact controller branch plus 15-min fallback schedule when event is missed. Schedule may be delayed by GitHub; it is not a real-time guarantee. Trusted default branch code verifies actual repository, branch, run attempt and durable product ledger. No checkout or execution of producer files. Goal PASS or explicit evidence block stops dispatch; active run/claim/active watchdog prevents duplicate; at most two watchdog invocations before a claim. The branch push test is read-only and expects existing completed PERF06 to cause no dispatch. Default branch merge is required to activate independent workflow_run/schedule. See GitHub Actions events documentation. No model or motion and no new paid API. Ambiguous claim with no recovery run is not automatically repeated; explicit uncertainty is retained rather than risking duplicate physical work.
+
+
+## Deployment qualification
+One immutable non-ROS crash fixture at controller commit ac1e20746cbb3942a762c86c6c16c4932fbef356, seed 75001. Default branch workflow_run validates actual terminal crash and durable checkpoint, explicitly dispatches fixture-event; separate watchdog atomically claims and calls fixture-resume. All other watchdog events ignored. This fixture is isolated from production state; current PERF06 GOAL_PASS must not be rerun. No new paid AI.
+
+## Deployed event observation and fallback
+After #75 deployment, actual bot-dispatched crash 46614724701 completed but no workflow_run was observed. GitHub GITHUB_TOKEN chained-event suppression is a candidate, not established exclusive cause. Qualify the scheduled fallback against that same immutable failed checkpoint; no second crash or physical run. The one-time fixture is skipped once its durable claim or active recovery exists. No external token, no paid service. Keep 15-minute fallback.

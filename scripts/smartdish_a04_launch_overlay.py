@@ -59,12 +59,44 @@ def patch_navigation_autostart(source):
     result="".join(lines);ast.parse(result)
     return result
 
-def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False):
+def patch_localization_autostart(source):
+    """P3-only: defer localization manager STARTUP until discovery is stable."""
+    tree=ast.parse(source)
+    assignments=[n.value for n in ast.walk(tree) if isinstance(n,ast.Assign)
+                 and any(isinstance(t,ast.Name) and t.id=="lifecycle_nodes" for t in n.targets)]
+    if len(assignments)!=1 or ast.literal_eval(assignments[0])!=['map_server','amcl']:
+        raise RuntimeError("LOCALIZATION_MANAGER_NODE_LIST_DRIFT")
+    targets=[]
+    for n in ast.walk(tree):
+        if not isinstance(n,ast.Call):continue
+        kw={k.arg:k.value for k in n.keywords if k.arg}
+        name=kw.get("name")
+        if not isinstance(name,ast.Constant) or name.value!="lifecycle_manager_localization":continue
+        params=kw.get("parameters")
+        if params is None:raise RuntimeError("LOCALIZATION_MANAGER_AUTOSTART_DRIFT")
+        values=[v for d in ast.walk(params) if isinstance(d,ast.Dict)
+                for k,v in zip(d.keys,d.values) if isinstance(k,ast.Constant) and k.value=="autostart"]
+        if len(values)!=1 or not isinstance(values[0],ast.Name) or values[0].id!="autostart":
+            raise RuntimeError("LOCALIZATION_MANAGER_AUTOSTART_DRIFT")
+        targets.append(values[0])
+    if len(targets)!=2:raise RuntimeError("LOCALIZATION_MANAGER_DECLARATION_COUNT")
+    lines=source.splitlines(keepends=True)
+    for v in sorted(targets,key=lambda q:q.lineno,reverse=True):
+        if v.lineno!=v.end_lineno:raise RuntimeError("LOCALIZATION_MANAGER_AUTOSTART_MULTILINE")
+        i=v.lineno-1;lines[i]=lines[i][:v.col_offset]+"False"+lines[i][v.end_col_offset:]
+    result="".join(lines);ast.parse(result)
+    return result
+
+def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False,passive_rviz=False,rviz_fps=30,explicit_localization_start=False):
+    if rviz_fps!=30 and not passive_rviz:raise ValueError("QW02_RVIZ_REQUIRES_PASSIVE")
     from ament_index_python.packages import get_package_share_directory
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
     nav=Path(get_package_share_directory("nav2_bringup"))/"launch"
     restaurant=Path(get_package_share_directory("restaurant_bringup"))/"launch/navigation.launch.py"
     originals={"nav_navigation":nav/"navigation_launch.py","nav_bringup":nav/"bringup_launch.py","restaurant":restaurant}
+    if explicit_localization_start:
+        if not explicit_nav_start:raise ValueError("P3_LOCALIZATION_REQUIRES_EXPLICIT_NAV")
+        originals["nav_localization"]=nav/"localization_launch.py"
     sources={k:v.read_text() for k,v in originals.items()}
     generated={k:out/(k+".launch.py") for k in originals}
     patched={"nav_navigation":patch_docking(sources["nav_navigation"])}
@@ -72,6 +104,11 @@ def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False):
     old="os.path.join(launch_dir, 'navigation_launch.py')"
     if sources["nav_bringup"].count(old)!=1:raise RuntimeError("NAV_BRINGUP_SOURCE_DRIFT")
     patched["nav_bringup"]=sources["nav_bringup"].replace(old,repr(str(generated["nav_navigation"])))
+    if explicit_localization_start:
+        patched["nav_localization"]=patch_localization_autostart(sources["nav_localization"])
+        old="os.path.join(launch_dir, 'localization_launch.py')"
+        if patched["nav_bringup"].count(old)!=1:raise RuntimeError("LOCALIZATION_BRINGUP_SOURCE_DRIFT")
+        patched["nav_bringup"]=patched["nav_bringup"].replace(old,repr(str(generated["nav_localization"])))
     old="os.path.join(nav,'launch','bringup_launch.py')"
     if sources["restaurant"].count(old)!=2:raise RuntimeError("RESTAURANT_LAUNCH_SOURCE_DRIFT")
     patched["restaurant"]=sources["restaurant"].replace(old,repr(str(generated["nav_bringup"])))
@@ -88,6 +125,13 @@ def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False):
             "        Node(package='nav2_lifecycle_manager',executable='lifecycle_manager',name='a04_clearance_lifecycle',\n"
             "             parameters=[{'use_sim_time':False,'autostart':True,'node_names':['a04_clearance_map_server']}],output='screen'),\n")
         patched["restaurant"]="from launch_ros.actions import Node\n"+patched["restaurant"].replace(anchor,extra)
+    rviz_receipt=None
+    if passive_rviz:
+        from smartdish_e_rtf07_passive_rviz import prepare
+        rviz_receipt=prepare(nav.parent/"rviz/nav2_default_view.rviz",out,fps=rviz_fps)
+        anchor="launch_arguments={'use_sim_time':'true'}.items()"
+        if patched["restaurant"].count(anchor)!=1:raise RuntimeError("RTF07_RVIZ_LAUNCH_DRIFT")
+        patched["restaurant"]=patched["restaurant"].replace(anchor,"launch_arguments={'use_sim_time':'true','rviz_config':"+repr(str(out/"passive.rviz"))+"}.items()")
     manifest={}
     for k in originals:
         ast.parse(patched[k])
@@ -96,5 +140,6 @@ def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False):
         (out/(k+".diff")).write_text("".join(difflib.unified_diff(sources[k].splitlines(True),patched[k].splitlines(True),fromfile=str(originals[k]),tofile=str(generated[k]))))
         manifest[k]={"installed_path":str(originals[k]),"source_sha256":sha256(sources[k].encode()).hexdigest(),"generated_sha256":sha256(patched[k].encode()).hexdigest()}
         if originals[k].read_text()!=sources[k]:raise RuntimeError("INSTALLED_SOURCE_MUTATED")
+    if rviz_receipt is not None:manifest["passive_rviz"]=rviz_receipt
     (out/"launch_overlay_manifest.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
     return generated["restaurant"],manifest

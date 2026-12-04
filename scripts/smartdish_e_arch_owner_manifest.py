@@ -41,7 +41,9 @@ def verify(root,repo,source,run,mode):
         vals=[x.split(":=",1)[1] for x in e["launch_argv"] if x.startswith(arg+":=")]
         need(len(vals)==1 and "/static/" in vals[0],"OWNER_MANIFEST_LAUNCH_ARG:"+arg)
         rel=Path(vals[0].split("/static/",1)[1]);need(not rel.is_absolute() and ".." not in rel.parts and sha(p/"static"/rel)==e[field],"OWNER_MANIFEST_RESOLVED:"+arg)
-    return m|{"resolved_runtime":{k:e[k] for k in ("world_sha256","robot_sha256","bridge_sha256","map_sha256","localization_map_sha256","params_sha256","observer_plugin_sha256")}}
+    from smartdish_e_rtf07_passive_rviz import verify as verify_rviz
+    rviz=verify_rviz(p,e,mode)
+    return m|{"passive_rviz":rviz,"resolved_runtime":{k:e[k] for k in ("world_sha256","robot_sha256","bridge_sha256","map_sha256","localization_map_sha256","params_sha256","observer_plugin_sha256")}}
 def main():
     p=argparse.ArgumentParser()
     for k in ("root","repo","observer"):p.add_argument("--"+k,type=Path,required=True)

@@ -1,0 +1,3 @@
+# QW04 — Safety Shadow executor 단일 스레드 지속 등록
+이전 recorder ABBA 실제 DDS에서 main CPU/row 3.90% 감소. 새 Safety Shadow 개선의 근거는 현재 rclpy.spin_once가 매 반복 node add/remove를 수행하는 구조이며, 실제 이 process의 개선율은 아직 미측정. 지속 SingleThreadedExecutor에 단 한 번 node 등록. 한 번의 callback, timeout .02s, .05s snapshot gate, drain 순서, TF/Contact/graph freshness 및 fault latch 불변. shutdown 실패는 예외로 전파, writer receipt 보존, node/ROS/socket 정리는 finally. 기존 native recorder에는 중복 변경하지 않음.
+격리 실제 DDS 15개 기존 nominal/negative fixture의 관찰자만 같은 executor로 구동; fixture velocity publish 0, 기존 service/read-only graph 계약 유지. 순차 검수에서 mock lifecycle 및 실제 DDS 검수 예정. QW03 분리 정책 포함 manifest hash. 아직 Owner RTF 개선 주장 없음.

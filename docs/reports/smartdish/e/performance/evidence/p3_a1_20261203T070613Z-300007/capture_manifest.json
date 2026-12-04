@@ -1,0 +1,18 @@
+{
+  "scope": "CHAT_TOOL_CAPTURE_OF_ACTUAL_PINNED_REVIEWER_STDOUT",
+  "runtime_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "reviewer_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "run_id": "20261203T070613Z-300007",
+  "arm": "A1_EMPTY",
+  "claim_id": "P3_A1_7ad6a887_300007",
+  "job_id": "job_7e0e07b2e05e",
+  "archive_sha256": "fc02e733be4a27ce04a6fe7c18d02b3de13a6d98c23c80cd762f0e3a1820e0ca",
+  "full_review_receipt_sha256": "f37dcefb3038383935e0d9aaf022cfec2ac9e2ab8974bcbba3f60b2a5adfad05",
+  "observer_identity_sha256": "57188e90c22aff8ca7abd60c72ec3fba3f4eb266acb6099ec1cfa6c71d8ffe39",
+  "reviewer_exit": 0,
+  "reviewer_duration_s": 13.6,
+  "review_capture_started_at": "2026-12-03T08:18:38.385Z",
+  "review_capture_finished_at": "2026-12-03T08:18:56.689Z",
+  "product_acceptance": false,
+  "goal_pass": false
+}

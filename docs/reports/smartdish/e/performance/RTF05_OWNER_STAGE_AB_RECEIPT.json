@@ -1,0 +1,137 @@
+{
+  "scope": "NO_ROBOT_GAZEBO_ARCHIVED_SAFETY_WRITER_ABBA_NOT_PRODUCT",
+  "product_source": "f3185b76aeff48799aa8ce24219bb2774b199073",
+  "archive_sha256": "1291dd7987d3d13c070c8f0865e7effd76803f4540b8a8234288776d44fc1f8b",
+  "results": [
+    {
+      "mode": "legacy",
+      "rows": 196,
+      "cpu_ns": 147756346,
+      "cpu_per_row_ns": 753858.9081632653,
+      "offline_reconstruction_cpu_ns": null,
+      "rtf": {
+        "native_rtf": 1.0000007163896278,
+        "steady_rtf": 1.000022891060138,
+        "native_real_to_steady": 1.0000221746546247,
+        "sim_ns": 9848000000,
+        "real_ns": 9847992945,
+        "wall_ns": 9847774574,
+        "samples": 99,
+        "start_ns": 79062938013133,
+        "end_ns": 79072888077419,
+        "covered_start_ns": 79063028150537,
+        "covered_end_ns": 79072875925111
+      },
+      "drop": 0,
+      "logical_sha256": "0211daf5e5558a8b1965f7c000815c37c61b62a0239121daa5c25bcae168abb0",
+      "history_sha256": "050fe121b764fca1f6ade9b784cdd8442ff38755697d51221fa0cd0ce2d94955",
+      "snapshot_sha256": "32f21aa81d26920d587a6d24ac859c5c140f1315c080fad799849c0c90eb9744",
+      "workload_sha256": "9969b5c6df6989e8aee4dc01943b7a495026a59432b174f93c8aeb32be096ddd",
+      "world_sha256": "8223078fe7870145aea7372b6be19b501d96f31bd83ee37ceb03f8d0fbf2e450",
+      "scope": "NO_ROBOT_GAZEBO_ARCHIVED_SAFETY_WRITER_ABBA_NOT_PRODUCT",
+      "motion_authorization": "NONE"
+    },
+    {
+      "mode": "offline",
+      "rows": 196,
+      "cpu_ns": 113540044,
+      "cpu_per_row_ns": 579285.9387755102,
+      "offline_reconstruction_cpu_ns": 33422961,
+      "rtf": {
+        "native_rtf": 0.9999998931723763,
+        "steady_rtf": 1.0000348468062228,
+        "native_real_to_steady": 1.0000349536375805,
+        "sim_ns": 9857000000,
+        "real_ns": 9857001053,
+        "wall_ns": 9856656527,
+        "samples": 99,
+        "start_ns": 79075911600054,
+        "end_ns": 79085861894763,
+        "covered_start_ns": 79075982405839,
+        "covered_end_ns": 79085839062366
+      },
+      "drop": 0,
+      "logical_sha256": "0211daf5e5558a8b1965f7c000815c37c61b62a0239121daa5c25bcae168abb0",
+      "history_sha256": "050fe121b764fca1f6ade9b784cdd8442ff38755697d51221fa0cd0ce2d94955",
+      "snapshot_sha256": "32f21aa81d26920d587a6d24ac859c5c140f1315c080fad799849c0c90eb9744",
+      "workload_sha256": "9969b5c6df6989e8aee4dc01943b7a495026a59432b174f93c8aeb32be096ddd",
+      "world_sha256": "8223078fe7870145aea7372b6be19b501d96f31bd83ee37ceb03f8d0fbf2e450",
+      "scope": "NO_ROBOT_GAZEBO_ARCHIVED_SAFETY_WRITER_ABBA_NOT_PRODUCT",
+      "motion_authorization": "NONE"
+    },
+    {
+      "mode": "offline",
+      "rows": 196,
+      "cpu_ns": 125454062,
+      "cpu_per_row_ns": 640071.7448979592,
+      "offline_reconstruction_cpu_ns": 37142300,
+      "rtf": {
+        "native_rtf": 0.9998827860159468,
+        "steady_rtf": 0.9998183541905593,
+        "native_real_to_steady": 0.9999355606214162,
+        "sim_ns": 9854000000,
+        "real_ns": 9855155162,
+        "wall_ns": 9855790263,
+        "samples": 99,
+        "start_ns": 79088887846071,
+        "end_ns": 79098838004366,
+        "covered_start_ns": 79088979423525,
+        "covered_end_ns": 79098835213788
+      },
+      "drop": 0,
+      "logical_sha256": "0211daf5e5558a8b1965f7c000815c37c61b62a0239121daa5c25bcae168abb0",
+      "history_sha256": "050fe121b764fca1f6ade9b784cdd8442ff38755697d51221fa0cd0ce2d94955",
+      "snapshot_sha256": "32f21aa81d26920d587a6d24ac859c5c140f1315c080fad799849c0c90eb9744",
+      "workload_sha256": "9969b5c6df6989e8aee4dc01943b7a495026a59432b174f93c8aeb32be096ddd",
+      "world_sha256": "8223078fe7870145aea7372b6be19b501d96f31bd83ee37ceb03f8d0fbf2e450",
+      "scope": "NO_ROBOT_GAZEBO_ARCHIVED_SAFETY_WRITER_ABBA_NOT_PRODUCT",
+      "motion_authorization": "NONE"
+    },
+    {
+      "mode": "legacy",
+      "rows": 196,
+      "cpu_ns": 144269147,
+      "cpu_per_row_ns": 736067.0765306122,
+      "offline_reconstruction_cpu_ns": null,
+      "rtf": {
+        "native_rtf": 1.000010505942608,
+        "steady_rtf": 1.000014639731511,
+        "native_real_to_steady": 1.000004133745474,
+        "sim_ns": 9859000000,
+        "real_ns": 9858896423,
+        "wall_ns": 9858855669,
+        "samples": 99,
+        "start_ns": 79101875624427,
+        "end_ns": 79111825736828,
+        "covered_start_ns": 79101939501939,
+        "covered_end_ns": 79111798357608
+      },
+      "drop": 0,
+      "logical_sha256": "0211daf5e5558a8b1965f7c000815c37c61b62a0239121daa5c25bcae168abb0",
+      "history_sha256": "050fe121b764fca1f6ade9b784cdd8442ff38755697d51221fa0cd0ce2d94955",
+      "snapshot_sha256": "32f21aa81d26920d587a6d24ac859c5c140f1315c080fad799849c0c90eb9744",
+      "workload_sha256": "9969b5c6df6989e8aee4dc01943b7a495026a59432b174f93c8aeb32be096ddd",
+      "world_sha256": "8223078fe7870145aea7372b6be19b501d96f31bd83ee37ceb03f8d0fbf2e450",
+      "scope": "NO_ROBOT_GAZEBO_ARCHIVED_SAFETY_WRITER_ABBA_NOT_PRODUCT",
+      "motion_authorization": "NONE"
+    }
+  ],
+  "medians": {
+    "legacy": {
+      "rtf": 1.000005611166118,
+      "cpu_per_row_ns": 744962.9923469387
+    },
+    "offline": {
+      "rtf": 0.9999413395941615,
+      "cpu_per_row_ns": 609678.8418367347
+    }
+  },
+  "rtf_delta_pp": -0.0064271571956431295,
+  "cpu_reduction_pct": 18.159848462271057,
+  "goal_pass": false,
+  "owner_acceptance": "HOLD",
+  "motion_authorization": "NONE",
+  "job": "job_19a0a0c2cea1",
+  "host": "DESKTOP-EDHHFAG",
+  "local_summary_sha256": "d88fa690157bbf69e26b9b8bcf5ef3288f836b6e9748dd79531bb7aa41c3adb4"
+}

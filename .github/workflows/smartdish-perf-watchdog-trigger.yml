@@ -1,0 +1,36 @@
+name: SmartDish PERF watchdog independent trigger
+on:
+  workflow_run:
+    workflows: ['SmartDish PERF06 persistent goal continuation', 'SmartDish PERF watchdog']
+    branches: [feat/smartdish-perf-orchestrator]
+    types: [completed]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [infra/smartdish-perf-watchdog-trigger, infra/smartdish-watchdog-missed-event]
+    paths: ['.github/workflows/smartdish-perf-watchdog-trigger.yml','.github/smartdish/watchdog_trigger.py','.github/smartdish/test_watchdog_trigger.py']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-perf-watchdog-independent-trigger
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      # Default-branch trusted code only; never checkout the producer ref.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Independent trigger policy and exact API state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python .github/smartdish/test_watchdog_trigger.py -v
+          python .github/smartdish/watchdog_trigger.py

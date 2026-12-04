@@ -1,0 +1,3 @@
+# QW05 — ECM exact-step Contact hot path
+기존 Observer는 매 물리 tick에서 각 Contact collision name 두 개를 복사하고 known map에 pair를 생성하며, observed std::set 할당을 반복. 변경 후보는 기존 protobuf const string reference, try_emplace(신규 identity에서만 이름 복사), 재사용 vector + sorted unique. 모든 hit의 ID/name 제약과 identity drift 검사, 최초 identity 기록 순서/flush, 매 tick 정렬된 pair set, 38열 schema, pose/iteration/dt 및 기존 flush cadence 보존. 한 물리 step도 decimation하지 않음. 새 header는 동일 CMake target에 포함.
+10,000 step deterministic legacy parity 및 5 invalid/drift negative, ABBA 50,000 step/arm synthetic throughput fixture 추가. actual Gazebo plugin build 및 실제 full product B 재검수와 RTF 측정 필요; synthetic 시간은 RTF 근거 아님. 원본 RED archive 변경 없음.

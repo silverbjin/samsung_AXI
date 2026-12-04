@@ -1,0 +1,222 @@
+{
+  "scope": "GOAL_FOCUSED_DIAGNOSTIC_CONCLUSION_NOT_FORMAL_BAAB",
+  "provenance": "SELECTED_VALUES_FROM_ACTUAL_PINNED_OFFLINE_SENTINELX_OUTPUTS_NOT_BYTE_EXACT_STDOUT",
+  "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "reviewer_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "cohort_id": "P3_OBSERVER_REPAIR_7ad6a887",
+  "joined_arms": [
+    {
+      "arm": "B1_LOADED",
+      "run_id": "20261203T065106Z-300006",
+      "rtf": 0.3080576959849212,
+      "samples": 2114,
+      "goal_uuid": "74059fbdb66140bba4fcddc66335ec68",
+      "archive_sha256": "57d9fbf1e480e2d6dfa401c8e8d0f87935f477301c479ae174eda02eebdcb07e",
+      "receipt": "docs/reports/smartdish/e/performance/evidence/p3_b1_20261203T065106Z-300006/full_review.json",
+      "receipt_sha256": "9d60c6452f139a2479ac29b6c25df8e4d29b949c2e1bb72cf936823ec481e148",
+      "full_join": true
+    },
+    {
+      "arm": "A1_EMPTY",
+      "run_id": "20261203T070613Z-300007",
+      "rtf": 0.5397164402015732,
+      "samples": 1198,
+      "goal_uuid": "dfd61e006be543c89c4e89a7b9267340",
+      "archive_sha256": "fc02e733be4a27ce04a6fe7c18d02b3de13a6d98c23c80cd762f0e3a1820e0ca",
+      "receipt": "docs/reports/smartdish/e/performance/evidence/p3_a1_20261203T070613Z-300007/full_review.json",
+      "receipt_sha256": "f37dcefb3038383935e0d9aaf022cfec2ac9e2ab8974bcbba3f60b2a5adfad05",
+      "full_join": true
+    },
+    {
+      "arm": "A2_EMPTY",
+      "run_id": "20261203T081950Z-300008",
+      "rtf": 0.550826659442809,
+      "samples": 1220,
+      "goal_uuid": "623048bdf9fc4e14b64645e662ccd4be",
+      "archive_sha256": "b7bd69d4466472ad4b1c7b77bed4d4018e259fb2a910e48e1ad4691e7de3e18f",
+      "receipt": "docs/reports/smartdish/e/performance/evidence/p3_a2_20261203T081950Z-300008/full_review.json",
+      "receipt_sha256": "0c9c72e67a1303fe5e89607d539b594acfc81b2e333afd42f685f222c8ebe986",
+      "full_join": true
+    }
+  ],
+  "initial_b2": {
+    "arm": "B2_LOADED_INITIAL_NONJOIN",
+    "run_id": "20261203T083302Z-300009",
+    "archive_sha256": "4295b31a51421127ccf529002be3eeb3e61da1591d9b9d23b29e2e6d7b50a098",
+    "rtf": 0.28882473734130154,
+    "samples": 2220,
+    "native_real_to_steady": 1.0000000571122893,
+    "goal_uuid": "ed8aababa8d5499f830b6c71a39df438",
+    "route_length_m": 6.96455806189725,
+    "archive_internal_files": 140,
+    "ecm_rows": 222100,
+    "ecm_sha256": "6af1f41ef643c5dfa2fcee59ee0893a1eb099010fec2a0fe04ed786c898cddf3",
+    "physical": {
+      "pass": true,
+      "steps": [
+        44306,
+        65972,
+        67276
+      ],
+      "tray_positive": 65972,
+      "ground_missing": 0,
+      "tray_missing": 0,
+      "unexpected_pairs": 0,
+      "max_center_m": 0.0029769873635087257,
+      "minimum_mast_clearance_m": 0.010036246401989524
+    },
+    "probe_exit": -6,
+    "strict_reviewer": "P3_QA_PROBE",
+    "full_join": false,
+    "fingerprint_match": true,
+    "offline_physical_metric_duration_s": 12.7,
+    "offline_geometry_fingerprint_duration_s": 4.56
+  },
+  "retry_b2": {
+    "arm": "B2_LOADED_RETRY_NONJOIN",
+    "run_id": "20261203T084840Z-300010",
+    "archive_sha256": "2586a37d859d072af588478325efa6f0d15607baf5d3db19c0a4018f0bb62b55",
+    "archive_bytes": 179075545,
+    "archive_internal_files": 140,
+    "rtf": 0.33650916987852714,
+    "samples": 1922,
+    "native_real_to_steady": 0.9999989164230999,
+    "goal_uuid": "caee9695361b4a4a81af5347211eab8a",
+    "ecm_rows": 217600,
+    "ecm_sha256": "89877a5583f74eb8333ad043ce7d5686af0048a35c3337f7094d95e3dedc8070",
+    "physical": {
+      "pass": false,
+      "steps": [
+        45512,
+        66415,
+        59079
+      ],
+      "tray_positive": 66413,
+      "ground_missing": 0,
+      "tray_missing": 2,
+      "missing_sim_ns": [
+        82134000000,
+        82955000000
+      ],
+      "max_consecutive_missing_steps": 1,
+      "unexpected_pairs": 0,
+      "max_center_m": 0.002946912501182712,
+      "max_z_error_m": 0.000009867712742250845,
+      "max_tilt_rad": 0.000036172184375658836,
+      "minimum_mast_clearance_m": 0.010035111454953394,
+      "errors": [
+        "TRAY_SUPPORT_STEP_UNPROVEN"
+      ]
+    },
+    "probe_exit": 0,
+    "probe_sha256": "44f282cd7d00006678da3afa0ee417eee9f6a12686afaf46f17a26c8a002c1a6",
+    "strict_reviewer": "P3_QA_PHYSICAL",
+    "full_join": false,
+    "offline_physical_metric_duration_s": 11.55,
+    "metrics": {
+      "TO_TABLE": 0.5242732437160132,
+      "TO_RETURN": 0.33650916987852714,
+      "TO_HOME": 0.5958967732765723,
+      "ALL_ACTIVE": 0.45302789332457843
+    }
+  },
+  "initial_b2_fingerprint_match": true,
+  "initial_b2_fingerprint": {
+    "host": "DESKTOP-EDHHFAG",
+    "renderer": "OpenGL renderer string: D3D12 (NVIDIA GeForce RTX 3060)",
+    "packages": "69c45f226249dfa3dc5d62560cb6f73a8d2e59cd068381e491b81026e341d427",
+    "robot": "15f443b1022361460d7238dd2aeca6a320c157f00175924e493a4c2dc75418d3",
+    "world": "074a29381cd769547f7015b19110c7cab48fe2384532642fcaad8e332573d10f",
+    "bridge": "f0641c7e00f6b5549db7003f582c9bbfb90435af1fb4a1c4fefee91d67e145da",
+    "params": "424a1e15861feb460e773884929cbe5c5cd0050748e283c74c4ed9e13227722b",
+    "map": "b73920d77e7e40577958b672dbf6a6fcc5e3bb1bcaeb4b018663bc5d101ef87a",
+    "localization": "67b40b1cbdb2eba004c8374676bb3f9cfb255d88b9be3809cd5c5f2cb8f7fc21",
+    "observer": "c78a698511d0c47a6531a62a786b0a5943a57af670d658aa214205a91c5b28dd",
+    "rviz_fps": 10,
+    "perf_profile": "ACCEPT",
+    "route_contract": "P3_ROUTE_ADMISSION_V2"
+  },
+  "initial_b2_geometry_matches": [
+    {
+      "a": "B1_LOADED",
+      "b": "A1_EMPTY",
+      "start_m": 0.003155650713406415,
+      "end_m": 0.01852613293841259,
+      "max_resampled_m": 0.07136473161362637,
+      "length_relative": 0.0020981889755602705,
+      "matched": true
+    },
+    {
+      "a": "B1_LOADED",
+      "b": "A2_EMPTY",
+      "start_m": 0.006197286974364017,
+      "end_m": 0.017132452127592908,
+      "max_resampled_m": 0.16713268710709614,
+      "length_relative": 0.00006846997972414689,
+      "matched": true
+    },
+    {
+      "a": "B1_LOADED",
+      "b": "B2_INITIAL_NONJOIN",
+      "start_m": 0.011430123464838755,
+      "end_m": 0.017757771562570166,
+      "max_resampled_m": 0.021842218149361593,
+      "length_relative": 0.002280726466464035,
+      "matched": true
+    },
+    {
+      "a": "A1_EMPTY",
+      "b": "A2_EMPTY",
+      "start_m": 0.009218582992372295,
+      "end_m": 0.007674361127773786,
+      "max_resampled_m": 0.23098268826564655,
+      "length_relative": 0.0021665152923278034,
+      "matched": true
+    },
+    {
+      "a": "A1_EMPTY",
+      "b": "B2_INITIAL_NONJOIN",
+      "start_m": 0.008432499601043896,
+      "end_m": 0.00546894552968459,
+      "max_resampled_m": 0.06542053194463206,
+      "length_relative": 0.00018292129434695862,
+      "matched": true
+    },
+    {
+      "a": "A2_EMPTY",
+      "b": "B2_INITIAL_NONJOIN",
+      "start_m": 0.017611945307421467,
+      "end_m": 0.0023034096637766237,
+      "max_resampled_m": 0.17106874460705895,
+      "length_relative": 0.002349040284893267,
+      "matched": true
+    }
+  ],
+  "geometry_function": "PINNED_smartdish_qw_to_return_p3_gate.geometry_match",
+  "initial_b2_arithmetic": {
+    "loaded_mean_rtf": 0.2984412166631114,
+    "empty_mean_rtf": 0.5452715498221911,
+    "effect_pp": 24.683033315907966,
+    "drift_pp": 1.923295864361968,
+    "formal": false
+  },
+  "retry_b2_sensitivity_arithmetic": {
+    "loaded_mean_rtf": 0.3222834329317242,
+    "empty_mean_rtf": 0.5452715498221911,
+    "effect_pp": 22.298811689046687,
+    "drift_pp": 2.8451473893605916,
+    "formal": false
+  },
+  "formal_baab_status": "NOT_RUN_MISSING_FOURTH_FULL_JOIN",
+  "formal_baab_decision": "HOLD_INCOMPLETE",
+  "diagnostic_decision": "STRONG_REPEATABLE_PAYLOAD_ASSOCIATED_RTF_COST_DIAGNOSTIC_ONLY",
+  "product_acceptance": false,
+  "goal_pass": false,
+  "owner_acceptance": "HOLD",
+  "shutdown_red_preserved": true,
+  "additional_simulations_this_turn": 0,
+  "additional_runtime_changes": 0,
+  "actual_ai_repair_count": 0,
+  "actual_event_driven_cycles": 0,
+  "policy": "QW_EXPERIMENT_GOAL_FIRST_ERROR_RESPONSE_V1"
+}

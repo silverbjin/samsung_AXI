@@ -15,6 +15,14 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):check_scope(env,False,source,run)
         self.assertFalse(requested({}))
         with self.assertRaises(ValueError):requested({FLAG:"yes"})
+    def test_qw03_registration_policy(self):
+        self.assertEqual(registration_policy(owner=True),"DISABLED")
+        self.assertEqual(registration_policy(owner=False),"BOUNDED_ORIGINAL_V1")
+        self.assertFalse(retry_from_manifest(None))
+        self.assertFalse(retry_from_manifest({"registration_retry":registration_policy(owner=True)}))
+        self.assertTrue(retry_from_manifest({"registration_retry":registration_policy(owner=False)}))
+        for invalid in ({},{"registration_retry":"OTHER"}):
+            with self.assertRaisesRegex(ValueError,"REGISTRATION_POLICY"):retry_from_manifest(invalid)
     def test_artifact_receipt(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)/"root";repo=Path(d)/"repo";p=root/"contact_projection";p.mkdir(parents=True)
@@ -25,6 +33,16 @@ class Tests(unittest.TestCase):
             source="a"*40;run="123";m=expected(root,source,run,repo)
             (p/"manifest.json").write_text(json.dumps(m))
             self.assertEqual(verify(root,source,run,repo),m)
+            self.assertEqual(m["registration_retry"],"BOUNDED_ORIGINAL_V1")
+            (root/"owner_packages.tsv").write_text("packages")
+            own=expected(root,source,run,repo,owner=True)
+            self.assertEqual(own["registration_retry"],"DISABLED")
+            self.assertFalse(retry_from_manifest(own))
+            (p/"manifest.json").write_text(json.dumps(own))
+            self.assertEqual(verify(root,source,run,repo,owner=True),own)
+            (p/"manifest.json").write_text(json.dumps(own|{"registration_retry":"BOUNDED_ORIGINAL_V1"}))
+            with self.assertRaisesRegex(ValueError,"MANIFEST"):verify(root,source,run,repo,owner=True)
+            (p/"manifest.json").write_text(json.dumps(m))
             self.assertRaisesRegex(ValueError,"UNDECLARED",verify_receipt,root,source,run,repo,{})
             r=root/"session/architecture_shadow/safety/contact_projection_receipt.json";r.parent.mkdir(parents=True)
             row=dict(scope=SCOPE,abi=ABI,source_sha=source,run_id=run,library_sha256=m["library_sha256"],motion_authorization="NONE",complete=True,failed=0,attempted=1,decoded=1,contact_counts={"/c":1})

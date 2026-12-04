@@ -34,6 +34,11 @@ def run(a):
             tr=tf_audit(root,a.source_sha,a.run_id,mode=a.mode)
             if tr is not None:save(a.out/"rtf05_tf_evidence_review.json",tr|identity)
             result["stages"][stage]="PASS" if tr is not None else "NOT_REQUESTED"
+            stage="RTF06_TF_INGRESS"
+            from smartdish_e_rtf06_product_ingress import audit as ingress_audit
+            ir=ingress_audit(root,a.source_sha,a.run_id,owner=True)
+            if ir is not None:save(a.out/"rtf06_tf_ingress_review.json",ir|identity)
+            result["stages"][stage]="PASS" if ir is not None else "NOT_REQUESTED"
             stage="SHADOW";s=audit(root,a.source_sha,a.run_id,b,owner_mode=a.mode)|identity;save(a.out/"arch_safety_live_review.json",s)
             if s["result"]!="NOMINAL_SHADOW_COMPARISON_PASS":raise ValueError("OWNER_SHADOW_HOLD")
             result["stages"][stage]="PASS"

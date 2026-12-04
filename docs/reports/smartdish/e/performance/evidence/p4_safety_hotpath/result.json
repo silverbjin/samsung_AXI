@@ -1,0 +1,331 @@
+{
+  "evaluate_profile_top": [
+    {
+      "calls": 4220,
+      "file": "smartdish_e_arch_safety_shadow.py",
+      "function": "evaluate",
+      "inclusive_cpu_s": 3.004269018,
+      "line": 36,
+      "self_cpu_s": 0.203506555
+    },
+    {
+      "calls": 29540,
+      "file": "smartdish_e_arch_safety_shadow.py",
+      "function": "attempt",
+      "inclusive_cpu_s": 1.9620237820000002,
+      "line": 42,
+      "self_cpu_s": 0.043070164
+    },
+    {
+      "calls": 12660,
+      "file": "smartdish_e_arch_safety_shadow.py",
+      "function": "relative",
+      "inclusive_cpu_s": 0.937838974,
+      "line": 138,
+      "self_cpu_s": 0.018860359
+    },
+    {
+      "calls": 12660,
+      "file": "smartdish_a04_motion.py",
+      "function": "dish_measure",
+      "inclusive_cpu_s": 0.9189786150000001,
+      "line": 146,
+      "self_cpu_s": 0.162249109
+    },
+    {
+      "calls": 81868,
+      "file": "~",
+      "function": "<built-in method builtins.all>",
+      "inclusive_cpu_s": 0.704239817,
+      "line": 0,
+      "self_cpu_s": 0.18158311600000002
+    },
+    {
+      "calls": 64988,
+      "file": "smartdish_e_arch_safety_shadow.py",
+      "function": "vector",
+      "inclusive_cpu_s": 0.671227655,
+      "line": 20,
+      "self_cpu_s": 0.108356987
+    },
+    {
+      "calls": 16880,
+      "file": "smartdish_e_arch_safety_shadow.py",
+      "function": "valid_pose",
+      "inclusive_cpu_s": 0.6050702950000001,
+      "line": 28,
+      "self_cpu_s": 0.086620262
+    },
+    {
+      "calls": 4220,
+      "file": "smartdish_e_arch_safety_shadow.py",
+      "function": "clearance",
+      "inclusive_cpu_s": 0.444244619,
+      "line": 85,
+      "self_cpu_s": 0.010194675
+    },
+    {
+      "calls": 4220,
+      "file": "smartdish_a04_motion.py",
+      "function": "clearance_world",
+      "inclusive_cpu_s": 0.397727215,
+      "line": 130,
+      "self_cpu_s": 0.17383414300000002
+    },
+    {
+      "calls": 288226,
+      "file": "smartdish_e_arch_safety_shadow.py",
+      "function": "<genexpr>",
+      "inclusive_cpu_s": 0.397158395,
+      "line": 21,
+      "self_cpu_s": 0.16941534500000002
+    },
+    {
+      "calls": 12660,
+      "file": "product_gazebo_backend.py",
+      "function": "relative_xyz",
+      "inclusive_cpu_s": 0.35823717000000005,
+      "line": 176,
+      "self_cpu_s": 0.12217960800000001
+    },
+    {
+      "calls": 316078,
+      "file": "smartdish_e_arch_safety_shadow.py",
+      "function": "number",
+      "inclusive_cpu_s": 0.321314665,
+      "line": 16,
+      "self_cpu_s": 0.22508587200000002
+    },
+    {
+      "calls": 4220,
+      "file": "smartdish_e_arch_safety_shadow.py",
+      "function": "registration",
+      "inclusive_cpu_s": 0.31309113,
+      "line": 89,
+      "self_cpu_s": 0.030620849000000002
+    },
+    {
+      "calls": 21100,
+      "file": "smartdish_a04_motion.py",
+      "function": "tilt",
+      "inclusive_cpu_s": 0.199459719,
+      "line": 142,
+      "self_cpu_s": 0.068735722
+    },
+    {
+      "calls": 12660,
+      "file": "~",
+      "function": "<method 'inv' of 'scipy.spatial.transform._rotation.Rotation' objects>",
+      "inclusive_cpu_s": 0.157694467,
+      "line": 0,
+      "self_cpu_s": 0.157694467
+    },
+    {
+      "calls": 4220,
+      "file": "smartdish_e_arch_safety_shadow.py",
+      "function": "speed",
+      "inclusive_cpu_s": 0.14511653500000002,
+      "line": 110,
+      "self_cpu_s": 0.021388515
+    },
+    {
+      "calls": 36714,
+      "file": "~",
+      "function": "<built-in method builtins.sum>",
+      "inclusive_cpu_s": 0.137017036,
+      "line": 0,
+      "self_cpu_s": 0.081434632
+    },
+    {
+      "calls": 442678,
+      "file": "~",
+      "function": "<built-in method math.isfinite>",
+      "inclusive_cpu_s": 0.133316771,
+      "line": 0,
+      "self_cpu_s": 0.133316771
+    },
+    {
+      "calls": 46420,
+      "file": "~",
+      "function": "<built-in method from_quat>",
+      "inclusive_cpu_s": 0.13306804,
+      "line": 0,
+      "self_cpu_s": 0.13306804
+    },
+    {
+      "calls": 139260,
+      "file": "product_gazebo_backend.py",
+      "function": "<genexpr>",
+      "inclusive_cpu_s": 0.11858599,
+      "line": 179,
+      "self_cpu_s": 0.08149801200000001
+    }
+  ],
+  "evaluation_parity": 4220,
+  "hashes": {
+    "config": "630602c81509390086ca259b35e9d21a70248e8abe96a3dde010843cbded6e2e",
+    "geometry": "5c2411cb0ac0c16c99ab3ba6cf303ecf442ae03a40365a26ab76acbc4308e909",
+    "history": "8fd997748e54b3acf53f8eddce7b1c040155502f36969cb1864ea0d71806d5e3",
+    "projection": "9fd0c3d9461ef5168394e4730f8f24b597d15973a61af45f66e9eaa5674e648e",
+    "raw_receipt": "f2e7a9f4a6c4cfbeccd32cd7ac08e41f068752a1519a016201c3521756b48d59",
+    "sources": "3407edf4d8023702d99dc2c7060a109d2b6c1951c3e20b7454001fbf53950aa9",
+    "spool": "7c82bf87e909c8b76dd93ddb8cc2cec18342d05c797838b23ab799cb3fee1063",
+    "writer": "c6e5763bb88595ea62881185ddf73a2dd44a0811364ba26a5b7e2068553ff518"
+  },
+  "history_rows": 9177,
+  "limitations": [
+    "Original history inputs, exact evaluator result check; state reconstructed from logged inputs; registration replay starts at loaded window, not seeded live handoff.",
+    "Raw recorder subscription differs from safety subscription. Sequential offline callback replay; on_pose/on_tf use replay monotonic timestamps; state not compared to live.",
+    "No DDS executor waitset, real graph lookup, live TF buffer probe, socket, concurrent queue, or thread contention measured. CPU times not whole-system RTF."
+  ],
+  "loaded_snapshot_rows": 4220,
+  "motion_authorization": "NONE",
+  "product_acceptance": false,
+  "raw_selected_counts": {
+    "/clock": 66254,
+    "/odom": 3313,
+    "/scan": 662,
+    "/smartdish/a04/contact/c000": 66254,
+    "/smartdish/a04/contact/c025": 66254,
+    "/smartdish/product/gz_pose/smartdish_product_dish_00": 1325,
+    "/smartdish/product/gz_pose/smartdish_product_dish_01": 1325,
+    "/smartdish/product/gz_pose/smartdish_product_dish_02": 1325,
+    "/smartdish/product/gz_pose/waffle_pi": 1325,
+    "/tf": 5300
+  },
+  "raw_spool_rows": 479327,
+  "registration_exact_match": 4220,
+  "registration_mismatch": {},
+  "registration_status": {
+    "EXACT_CURRENT": 3798,
+    "RECENT_ORIGINAL_TF_PENDING": 422
+  },
+  "run_id": "20261203T065106Z-300006",
+  "scope": "OFFLINE_ACTUAL_EVIDENCE_FUNCTION_COST_NOT_LIVE_PROFILE",
+  "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "state_snapshot_parity": 4220,
+  "timing": {
+    "FaultLatch.fields": {
+      "calls": 4220,
+      "cpu_s": 0.004217187,
+      "mean_us": 0.9993334123222749
+    },
+    "FaultLatch.observe": {
+      "calls": 4220,
+      "cpu_s": 0.005575575,
+      "mean_us": 1.3212263033175355
+    },
+    "LatestPoseTf.on_pose": {
+      "calls": 5300,
+      "cpu_s": 0.036322414,
+      "mean_us": 6.853285660377359
+    },
+    "LatestPoseTf.on_tf": {
+      "calls": 5300,
+      "cpu_s": 0.018696001,
+      "mean_us": 3.5275473584905663
+    },
+    "Projection.decode": {
+      "calls": 132508,
+      "cpu_s": 1.727312019,
+      "mean_us": 13.035530073655929
+    },
+    "RegistrationWindow.observe": {
+      "calls": 4220,
+      "cpu_s": 0.194082147,
+      "mean_us": 45.99103009478673
+    },
+    "SafetyInputState.on_clock": {
+      "calls": 66254,
+      "cpu_s": 0.282494825,
+      "mean_us": 4.263815392278202
+    },
+    "SafetyInputState.on_contact": {
+      "calls": 132508,
+      "cpu_s": 0.391664047,
+      "mean_us": 2.95577660971413
+    },
+    "SafetyInputState.on_odom": {
+      "calls": 3313,
+      "cpu_s": 0.059241076,
+      "mean_us": 17.881399335949293
+    },
+    "SafetyInputState.on_scan": {
+      "calls": 662,
+      "cpu_s": 0.015030583,
+      "mean_us": 22.7048081570997
+    },
+    "SafetyInputState.snapshot": {
+      "calls": 4220,
+      "cpu_s": 0.071370881,
+      "mean_us": 16.912531042654027
+    },
+    "deserialize:/clock": {
+      "calls": 66254,
+      "cpu_s": 0.672307425,
+      "mean_us": 10.14742392912126
+    },
+    "deserialize:/odom": {
+      "calls": 3313,
+      "cpu_s": 0.17771868,
+      "mean_us": 53.642825233926956
+    },
+    "deserialize:/scan": {
+      "calls": 662,
+      "cpu_s": 0.017426368,
+      "mean_us": 26.323818731117825
+    },
+    "deserialize:/smartdish/product/gz_pose/smartdish_product_dish_00": {
+      "calls": 1325,
+      "cpu_s": 0.036719462,
+      "mean_us": 27.712801509433962
+    },
+    "deserialize:/smartdish/product/gz_pose/smartdish_product_dish_01": {
+      "calls": 1325,
+      "cpu_s": 0.035843131,
+      "mean_us": 27.051419622641507
+    },
+    "deserialize:/smartdish/product/gz_pose/smartdish_product_dish_02": {
+      "calls": 1325,
+      "cpu_s": 0.037293228,
+      "mean_us": 28.145832452830188
+    },
+    "deserialize:/smartdish/product/gz_pose/waffle_pi": {
+      "calls": 1325,
+      "cpu_s": 0.035244809,
+      "mean_us": 26.599855849056603
+    },
+    "deserialize:/tf": {
+      "calls": 5300,
+      "cpu_s": 0.164080501,
+      "mean_us": 30.95858509433962
+    },
+    "evaluate": {
+      "calls": 4220,
+      "cpu_s": 0.683060328,
+      "mean_us": 161.86263696682465
+    },
+    "writer.digest_update": {
+      "calls": 4220,
+      "cpu_s": 0.032257754,
+      "mean_us": 7.644017535545024
+    },
+    "writer.gzip_flush": {
+      "calls": 1,
+      "cpu_s": 0.000229691,
+      "mean_us": 229.691
+    },
+    "writer.gzip_write": {
+      "calls": 4220,
+      "cpu_s": 0.166858566,
+      "mean_us": 39.539944549763035
+    },
+    "writer.json_encode": {
+      "calls": 4220,
+      "cpu_s": 0.495686147,
+      "mean_us": 117.46117227488152
+    }
+  },
+  "writer_logical_parity": 4220,
+  "writer_logical_sha256": "6f9bf6d5b666e1608484209b069ca12146716c4282b204948e5a3f5f6e70418e"
+}

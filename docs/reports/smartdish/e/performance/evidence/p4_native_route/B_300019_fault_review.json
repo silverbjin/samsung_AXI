@@ -1,0 +1,53 @@
+{
+  "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+  "run_id": "20261204T002554Z-300019",
+  "claim_id": "P4_NATIVE_ROUTE_B_RETRY_20261204T002554Z",
+  "archive": {
+    "tar_sha256": "c32642f9c924a7a2dab8e29595dbb079409c9c0ed77096fa64b2df5666eeea03",
+    "internal_files": 135,
+    "expanded_bytes": 43775860,
+    "raw_spool_bytes": 22762242,
+    "intake_scope": "QW08_EXACT_NATIVE_SPOOL_CAP_STREAMED_HASHES"
+  },
+  "first_error": "RuntimeError('P3_RUNTIME_P4_OBSERVER_EXIT')",
+  "native": {
+    "status": "FAULT",
+    "fault": "DDS_MESSAGE_LOST",
+    "received": 16240,
+    "committed": 16240,
+    "qos_events": 1
+  },
+  "native_terminal": {
+    "error": "IngressFault('ARCH_NATIVE_INGRESS_CHILD_EXIT')",
+    "accepted": 16240,
+    "fault": "ARCH_NATIVE_INGRESS_CHILD_EXIT",
+    "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+    "run_id": "20261204T002554Z-300019"
+  },
+  "goal_count": 1,
+  "direct_velocity": 0,
+  "route_complete": false,
+  "cancel": [
+    {
+      "goal_uuid": "1e363dea58af4822aef6948300f1cd47",
+      "leg": "TO_TABLE",
+      "profile": "OWNER_PRODUCT_RECOVERY",
+      "reason": "",
+      "request_id": "p3-20261204T002554Z-300019",
+      "schema_version": 2,
+      "status": "ACK",
+      "stop_verified": true,
+      "terminal_status": "CANCELED"
+    }
+  ],
+  "nav_quiescent": true,
+  "cleanup": {
+    "before": [],
+    "forced_pids": [],
+    "remaining": [],
+    "clean": true
+  },
+  "native_qos_topic": "UNKNOWN_NOT_RECORDED",
+  "product_acceptance": false,
+  "goal_pass": false
+}

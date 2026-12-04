@@ -35,11 +35,13 @@ def main():
             require_candidate(dict(pin=source,run_id=run,off=receipt["mode"]=="off",fixture=receipt["mode"]=="fixture"),product=True)
     elif c.get("owner_observation") is not None or source!=os.environ["GITHUB_SHA"] or run!=os.environ["GITHUB_RUN_ID"]:
         raise RuntimeError("ARCH_SAFETY_CONFIG_ID")
+    from smartdish_qw_to_return_p3_runtime import verify_observer_release
+    p3_arm=verify_observer_release(c,os.environ,receipt,owner=owner,nominal=a.nominal_transition_shadow,preaccept=a.preaccept_shadow)
     if digest(c["geometry_path"])!=c["geometry_sha256"] or digest(c["contact_sources_path"])!=c["contact_sources_sha256"]:
         raise RuntimeError("ARCH_SAFETY_CONFIG_ID")
     geom=json.loads(Path(c["geometry_path"]).read_text());sources=json.loads(Path(c["contact_sources_path"]).read_text())
-    from smartdish_e_arch_contact_admission import requested,admit,verify,LIBRARY
-    projection=None
+    from smartdish_e_arch_contact_admission import requested,admit,verify,LIBRARY,retry_from_manifest
+    projection=None;manifest=None
     if requested(os.environ) or "contact_projection" in c:
         if a.preaccept_shadow or not a.nominal_transition_shadow or not requested(os.environ):
             raise ValueError("ARCH_CONTACT_PROJECTION_CHILD_SCOPE")
@@ -69,7 +71,17 @@ def main():
     if receipt is not None:(a.safety_out/"owner_admission.json").write_text(json.dumps(receipt,indent=2)+"\n")
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     node=rclpy.create_node("smartdish_e_arch_safety_shadow")
-    observer=LiveSafetyInputs(node,geom,sources,source,run,contact_projection=projection,retry_original_pairs=projection is not None)
+    from smartdish_qw_p4_native_owner import admit
+    p4=admit(os.environ,source,run)
+    if p4!=c.get("p4_native_release"):raise ValueError("P4_NATIVE_CONFIG")
+    native_args=None
+    if p4 and p4["mode"]=="B_NATIVE":
+        root=a.config.resolve().parent.parent.parent
+        binary=root/"native_ingress/p4_native_ingress"
+        if not binary.is_file() or binary.is_symlink():raise ValueError("P4_NATIVE_BINARY")
+        nd=a.safety_out/"native_ingress";nd.mkdir()
+        native_args=dict(binary=binary,out=nd,session=int(hashlib.sha256(run.encode()).hexdigest()[:16],16),prefix="",owner_release=p4)
+    observer=LiveSafetyInputs(node,geom,sources,source,run,contact_projection=projection,retry_original_pairs=retry_from_manifest(manifest),p3_arm=p3_arm,native_diagnostic=native_args)
     inbox=IdentityInbox(source,run,observer.bind,observer.close_goal)
     pre=None
     if a.preaccept_shadow:
@@ -101,11 +113,23 @@ def main():
                 if row["kind"]=="accepted":
                     if pre.accepted(row,t):seed=pre.handoff_registration(row,t,observer.registration)
                 elif row["kind"]=="stop_verified":pre.close(row,t);seed=None
+    from smartdish_e_arch_safety_executor import PersistentSafetyExecutor
+    executor=None;native_error=None
     try:
+        executor=PersistentSafetyExecutor(node)
+        if observer.native_input:
+            ing=observer.native_input;deadline=time.monotonic()+10
+            while not (ing.out/"ready").exists():
+                if ing.child.poll() is not None or time.monotonic()>deadline:raise RuntimeError("P4_NATIVE_READY")
+                time.sleep(.02)
+            ing.start()
         (a.tf_out/"ready.json").write_text(json.dumps(dict(scope="SHADOW",robot="waffle_pi",safety_inputs=True)))
         while not stop:
             drain()
-            rclpy.spin_once(node,timeout_sec=.02)
+            observer.drain_native()
+            executor.spin_once(timeout_sec=.002 if observer.native_input else .02)
+            observer.drain_native()
+            if observer.native_input and observer.native_input.reader.fault:raise RuntimeError(observer.native_input.reader.fault)
             now=time.monotonic()
             if now-last<.05:continue
             row=observer.snapshot();last=now
@@ -145,17 +169,31 @@ def main():
                 last_beat=now;last_id=row["identity"]
         drain()
     finally:
-        r=writer.close()
-        (a.safety_out/"identity_events.json").write_text(json.dumps(inbox.receipt(),indent=2)+"\n")
-        (a.safety_out/"heartbeat_sent.json").write_text(json.dumps(dict(source_sha=source,run_id=run,
-            sent=sent,lost=lost,immediate_fault_beats=immediate_fault_beats,**latch.fields(),motion_authorization="NONE"),indent=2)+"\n")
-        (a.safety_out/"cm_lease.json").write_text(json.dumps(list(observer.cm_rows),indent=2)+"\n")
-        if pre is not None:(a.safety_out/"preaccept_events.json").write_text(json.dumps(pre.receipt(),indent=2)+"\n")
-        projection_complete=True
-        if projection is not None:
-            pr=projection.receipt(source,run,observer.state.contact_counts)
-            (a.safety_out/"contact_projection_receipt.json").write_text(json.dumps(pr,indent=2)+"\n")
-            projection_complete=pr["complete"]
-        node.destroy_node();rclpy.shutdown();sock.close()
-    return 0 if projection_complete and r["complete"] and not inbox.fault and inbox.active is None and lost==0 and (pre is None or (pre.phase=="IDLE" and pre.lost==0)) else 1
+        try:
+            if observer.native_input:
+                try:observer.native_input.close(None)
+                except Exception as exc:
+                    native_error=repr(exc);observer.state.fault("ARCH_NATIVE_INGRESS_TERMINAL")
+                finally:observer.native_input.abort()
+                (a.safety_out/"native_terminal.json").write_text(json.dumps(dict(error=native_error,accepted=observer.native_input.reader.sequence,fault=observer.native_input.reader.fault,source_sha=source,run_id=run)))
+            r=writer.close()
+            (a.safety_out/"identity_events.json").write_text(json.dumps(inbox.receipt(),indent=2)+"\n")
+            (a.safety_out/"heartbeat_sent.json").write_text(json.dumps(dict(source_sha=source,run_id=run,
+                sent=sent,lost=lost,immediate_fault_beats=immediate_fault_beats,**latch.fields(),motion_authorization="NONE"),indent=2)+"\n")
+            (a.safety_out/"cm_lease.json").write_text(json.dumps(list(observer.cm_rows),indent=2)+"\n")
+            if pre is not None:(a.safety_out/"preaccept_events.json").write_text(json.dumps(pre.receipt(),indent=2)+"\n")
+            projection_complete=True
+            if projection is not None:
+                pr=projection.receipt(source,run,observer.state.contact_counts)
+                (a.safety_out/"contact_projection_receipt.json").write_text(json.dumps(pr,indent=2)+"\n")
+                projection_complete=pr["complete"]
+        finally:
+            try:
+                if executor is not None:executor.close()
+            finally:
+                try:node.destroy_node()
+                finally:
+                    try:rclpy.shutdown()
+                    finally:sock.close()
+    return 0 if native_error is None and projection_complete and r["complete"] and not inbox.fault and inbox.active is None and lost==0 and (pre is None or (pre.phase=="IDLE" and pre.lost==0)) else 1
 if __name__=="__main__":raise SystemExit(main())

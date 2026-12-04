@@ -1,0 +1,79 @@
+{
+  "scope": "ACTUAL_RECORDED_TIMINGS_NO_INFERRED_ACK_OR_EVENT_CYCLES",
+  "entries": [
+    {
+      "arm": "B1_LOADED",
+      "run_id": "20261203T065106Z-300006",
+      "claim_created_at": "2026-12-03T06:51:06.110Z",
+      "dispatch_registered_at": "2026-12-03T06:51:49.654Z",
+      "local_started_at": "2026-12-03T06:51:30.915138+00:00",
+      "local_finished_at": "2026-12-03T07:01:21.974750+00:00",
+      "review_capture_started_at": "2026-12-03T07:04:57.588Z",
+      "review_capture_finished_at": "2026-12-03T07:05:21.161Z",
+      "claim_closed_at": null,
+      "commit_at": "2026-12-03T07:05:45Z",
+      "execution_origin": "CHAT_TOOL_SENTINELX"
+    },
+    {
+      "arm": "A1_EMPTY",
+      "run_id": "20261203T070613Z-300007",
+      "claim_created_at": "2026-12-03T07:06:13.586Z",
+      "dispatch_registered_at": "2026-12-03T07:06:53.786Z",
+      "local_started_at": "2026-12-03T07:06:39.239909+00:00",
+      "local_finished_at": "2026-12-03T07:13:25.654480+00:00",
+      "review_capture_started_at": "2026-12-03T08:18:38.385Z",
+      "review_capture_finished_at": "2026-12-03T08:18:56.689Z",
+      "claim_closed_at": null,
+      "commit_at": "2026-12-03T08:19:19Z",
+      "execution_origin": "CHAT_TOOL_SENTINELX"
+    },
+    {
+      "arm": "A2_EMPTY",
+      "run_id": "20261203T081950Z-300008",
+      "claim_created_at": "2026-12-03T08:19:50.551Z",
+      "dispatch_registered_at": "2026-12-03T08:20:34.648Z",
+      "local_started_at": "2026-12-03T08:20:17.993940+00:00",
+      "local_finished_at": "2026-12-03T08:26:56.833772+00:00",
+      "review_capture_started_at": "2026-12-03T08:31:54.816Z",
+      "review_capture_finished_at": "2026-12-03T08:32:13.180Z",
+      "claim_closed_at": null,
+      "commit_at": "2026-12-03T08:32:31Z",
+      "execution_origin": "CHAT_TOOL_SENTINELX"
+    },
+    {
+      "arm": "B2_LOADED",
+      "run_id": "20261203T083302Z-300009",
+      "claim_created_at": "2026-12-03T08:33:02.346Z",
+      "dispatch_registered_at": "2026-12-03T08:33:45.340Z",
+      "local_started_at": "2026-12-03T08:33:28.909118+00:00",
+      "local_finished_at": "2026-12-03T08:43:10.516555+00:00",
+      "review_capture_started_at": null,
+      "review_capture_finished_at": null,
+      "claim_closed_at": "2026-12-03T08:48:03.015Z",
+      "commit_at": "2026-12-03T08:48:14Z",
+      "execution_origin": "CHAT_TOOL_SENTINELX"
+    },
+    {
+      "arm": "B2_LOADED",
+      "run_id": "20261203T084840Z-300010",
+      "claim_created_at": "2026-12-03T08:48:40.214Z",
+      "dispatch_registered_at": "2026-12-03T08:49:29.564Z",
+      "local_started_at": "2026-12-03T08:49:07.079657+00:00",
+      "local_finished_at": "2026-12-03T08:57:25.681354+00:00",
+      "review_capture_started_at": null,
+      "review_capture_finished_at": null,
+      "claim_closed_at": "2026-12-03T09:36:50.203Z",
+      "commit_at": null,
+      "execution_origin": "CHAT_TOOL_SENTINELX"
+    }
+  ],
+  "terminal_detection_time": "EXACT_NOT_CAPTURED_FOR_ALL_ARMS",
+  "ack_wall_time": "NOT_CAPTURED_SEPARATELY; MONOTONIC_ACK_IN_ARM_OBSERVER_RECEIPTS",
+  "successor_eligible": "NOT_INDEPENDENTLY_CAPTURED; JOIN_COMMIT_TIME_IS_CHECKPOINT",
+  "automatic_successor_count": 0,
+  "actual_event_driven_cycles": 0,
+  "chat_tool_dispatches": 5,
+  "actual_ai_repair_count": 0,
+  "duplicate_dispatch_count": 0,
+  "failed_retry_closure_at": "2026-12-03T09:36:50.203Z"
+}

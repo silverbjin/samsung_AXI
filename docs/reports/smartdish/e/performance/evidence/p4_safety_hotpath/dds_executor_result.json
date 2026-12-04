@@ -1,0 +1,330 @@
+{
+  "arms": [
+    {
+      "callback_cpu_s": 0.077834169,
+      "counts": {
+        "/clock": 1273,
+        "/odom": 63,
+        "/scan": 12,
+        "/smartdish/a04/contact/c000": 1273,
+        "/smartdish/a04/contact/c025": 1274,
+        "/smartdish/product/gz_pose/smartdish_product_dish_00": 25,
+        "/smartdish/product/gz_pose/smartdish_product_dish_01": 25,
+        "/smartdish/product/gz_pose/smartdish_product_dish_02": 26,
+        "/smartdish/product/gz_pose/waffle_pi": 25,
+        "/tf": 100
+      },
+      "profiled": false,
+      "publish_cpu_s": 0.042496821,
+      "records": 4096,
+      "spin_calls": 4096,
+      "spin_excluding_callback_cpu_s": 1.577450557,
+      "spin_inclusive_cpu_s": 1.655284726,
+      "thread_cpu_s": 1.705736548,
+      "wall_s": 1.705839355
+    },
+    {
+      "callback_cpu_s": 0.077755776,
+      "counts": {
+        "/clock": 1273,
+        "/odom": 63,
+        "/scan": 12,
+        "/smartdish/a04/contact/c000": 1273,
+        "/smartdish/a04/contact/c025": 1274,
+        "/smartdish/product/gz_pose/smartdish_product_dish_00": 25,
+        "/smartdish/product/gz_pose/smartdish_product_dish_01": 25,
+        "/smartdish/product/gz_pose/smartdish_product_dish_02": 26,
+        "/smartdish/product/gz_pose/waffle_pi": 25,
+        "/tf": 100
+      },
+      "profiled": false,
+      "publish_cpu_s": 0.04342792,
+      "records": 4096,
+      "spin_calls": 4096,
+      "spin_excluding_callback_cpu_s": 1.593296288,
+      "spin_inclusive_cpu_s": 1.671052064,
+      "thread_cpu_s": 1.722375311,
+      "wall_s": 1.723446458
+    },
+    {
+      "callback_cpu_s": 0.214072023,
+      "counts": {
+        "/clock": 1273,
+        "/odom": 63,
+        "/scan": 12,
+        "/smartdish/a04/contact/c000": 1273,
+        "/smartdish/a04/contact/c025": 1274,
+        "/smartdish/product/gz_pose/smartdish_product_dish_00": 25,
+        "/smartdish/product/gz_pose/smartdish_product_dish_01": 25,
+        "/smartdish/product/gz_pose/smartdish_product_dish_02": 26,
+        "/smartdish/product/gz_pose/waffle_pi": 25,
+        "/tf": 100
+      },
+      "profiled": true,
+      "publish_cpu_s": 0.06535451,
+      "records": 4096,
+      "spin_calls": 4096,
+      "spin_excluding_callback_cpu_s": 10.710543964,
+      "spin_inclusive_cpu_s": 10.924615987,
+      "thread_cpu_s": 11.008980465,
+      "top": [
+        {
+          "calls": 303104,
+          "file": "waitable.py",
+          "function": "__add__",
+          "inclusive_cpu_s": 3.5693016340000003,
+          "line": 37,
+          "self_cpu_s": 1.8497212180000002
+        },
+        {
+          "calls": 20480,
+          "file": "~",
+          "function": "<method 'extend' of 'list' objects>",
+          "inclusive_cpu_s": 1.3172153160000002,
+          "line": 0,
+          "self_cpu_s": 0.34247642100000003
+        },
+        {
+          "calls": 495616,
+          "file": "contextlib.py",
+          "function": "_push_cm_exit",
+          "inclusive_cpu_s": 1.163852665,
+          "line": 543,
+          "self_cpu_s": 0.487179163
+        },
+        {
+          "calls": 3641344,
+          "file": "~",
+          "function": "<built-in method builtins.getattr>",
+          "inclusive_cpu_s": 1.058302834,
+          "line": 0,
+          "self_cpu_s": 1.058302834
+        },
+        {
+          "calls": 479232,
+          "file": "executors.py",
+          "function": "can_execute",
+          "inclusive_cpu_s": 0.836302112,
+          "line": 622,
+          "self_cpu_s": 0.30057241700000004
+        },
+        {
+          "calls": 8192,
+          "file": "guard_condition.py",
+          "function": "trigger",
+          "inclusive_cpu_s": 0.6593509550000001,
+          "line": 32,
+          "self_cpu_s": 0.031481829
+        },
+        {
+          "calls": 1818624,
+          "file": "~",
+          "function": "<built-in method builtins.setattr>",
+          "inclusive_cpu_s": 0.5739858330000001,
+          "line": 0,
+          "self_cpu_s": 0.5739858330000001
+        },
+        {
+          "calls": 483328,
+          "file": "callback_groups.py",
+          "function": "can_execute",
+          "inclusive_cpu_s": 0.5441619600000001,
+          "line": 101,
+          "self_cpu_s": 0.40241363300000005
+        },
+        {
+          "calls": 4096,
+          "file": "executors.py",
+          "function": "handler",
+          "inclusive_cpu_s": 0.5367969930000001,
+          "line": 583,
+          "self_cpu_s": 0.014547885000000002
+        },
+        {
+          "calls": 495616,
+          "file": "contextlib.py",
+          "function": "_push_exit_callback",
+          "inclusive_cpu_s": 0.47740680700000004,
+          "line": 548,
+          "self_cpu_s": 0.313378755
+        },
+        {
+          "calls": 303104,
+          "file": "event_handler.py",
+          "function": "get_num_entities",
+          "inclusive_cpu_s": 0.35336056000000005,
+          "line": 118,
+          "self_cpu_s": 0.261393986
+        },
+        {
+          "calls": 303104,
+          "file": "event_handler.py",
+          "function": "__enter__",
+          "inclusive_cpu_s": 0.345978047,
+          "line": 127,
+          "self_cpu_s": 0.345978047
+        },
+        {
+          "calls": 4096,
+          "file": "executors.py",
+          "function": "_execute",
+          "inclusive_cpu_s": 0.278460523,
+          "line": 487,
+          "self_cpu_s": 0.008376621
+        },
+        {
+          "calls": 4096,
+          "file": "executors.py",
+          "function": "await_or_execute",
+          "inclusive_cpu_s": 0.268859991,
+          "line": 109,
+          "self_cpu_s": 0.005543495000000001
+        },
+        {
+          "calls": 4096,
+          "file": "dds_executor_screen.py",
+          "function": "<lambda>",
+          "inclusive_cpu_s": 0.224161257,
+          "line": 53,
+          "self_cpu_s": 0.0035291330000000003
+        },
+        {
+          "calls": 4096,
+          "file": "dds_executor_screen.py",
+          "function": "callback",
+          "inclusive_cpu_s": 0.220632124,
+          "line": 39,
+          "self_cpu_s": 0.016655719
+        },
+        {
+          "calls": 495616,
+          "file": "contextlib.py",
+          "function": "_create_exit_wrapper",
+          "inclusive_cpu_s": 0.19926669500000002,
+          "line": 471,
+          "self_cpu_s": 0.19926669500000002
+        },
+        {
+          "calls": 610304,
+          "file": "waitable.py",
+          "function": "__init__",
+          "inclusive_cpu_s": 0.182428,
+          "line": 26,
+          "self_cpu_s": 0.182428
+        },
+        {
+          "calls": 523983,
+          "file": "~",
+          "function": "<method 'append' of 'list' objects>",
+          "inclusive_cpu_s": 0.176154739,
+          "line": 0,
+          "self_cpu_s": 0.176154739
+        },
+        {
+          "calls": 614400,
+          "file": "node.py",
+          "function": "waitables",
+          "inclusive_cpu_s": 0.172062655,
+          "line": 278,
+          "self_cpu_s": 0.172062655
+        },
+        {
+          "calls": 4096,
+          "file": "executors.py",
+          "function": "_take_subscription",
+          "inclusive_cpu_s": 0.164257224,
+          "line": 475,
+          "self_cpu_s": 0.141507811
+        },
+        {
+          "calls": 495616,
+          "file": "~",
+          "function": "<method 'append' of 'collections.deque' objects>",
+          "inclusive_cpu_s": 0.164028052,
+          "line": 0,
+          "self_cpu_s": 0.164028052
+        },
+        {
+          "calls": 532480,
+          "file": "~",
+          "function": "<method '__exit__' of '_thread.lock' objects>",
+          "inclusive_cpu_s": 0.15902453800000002,
+          "line": 0,
+          "self_cpu_s": 0.15902453800000002
+        },
+        {
+          "calls": 495616,
+          "file": "~",
+          "function": "<method 'pop' of 'collections.deque' objects>",
+          "inclusive_cpu_s": 0.151670773,
+          "line": 0,
+          "self_cpu_s": 0.151670773
+        },
+        {
+          "calls": 2547,
+          "file": "smartdish_e_arch_contact_projection.py",
+          "function": "decode",
+          "inclusive_cpu_s": 0.13156250900000002,
+          "line": 25,
+          "self_cpu_s": 0.09382093000000001
+        },
+        {
+          "calls": 450560,
+          "file": "subscription.py",
+          "function": "handle",
+          "inclusive_cpu_s": 0.121510686,
+          "line": 88,
+          "self_cpu_s": 0.121510686
+        },
+        {
+          "calls": 303104,
+          "file": "node.py",
+          "function": "subscriptions",
+          "inclusive_cpu_s": 0.08757358300000001,
+          "line": 253,
+          "self_cpu_s": 0.08757358300000001
+        },
+        {
+          "calls": 4096,
+          "file": "executors.py",
+          "function": "_make_handler",
+          "inclusive_cpu_s": 0.07463146000000001,
+          "line": 567,
+          "self_cpu_s": 0.017081415000000003
+        },
+        {
+          "calls": 8192,
+          "file": "inspect.py",
+          "function": "iscoroutinefunction",
+          "inclusive_cpu_s": 0.06481253000000001,
+          "line": 420,
+          "self_cpu_s": 0.0076906200000000004
+        },
+        {
+          "calls": 4096,
+          "file": "timer.py",
+          "function": "__init__",
+          "inclusive_cpu_s": 0.060508227000000005,
+          "line": 30,
+          "self_cpu_s": 0.01144525
+        }
+      ],
+      "wall_s": 11.011534512
+    }
+  ],
+  "domain": 231,
+  "limitations": [
+    "One outstanding message, no product rate, no concurrent publisher contention, no TF listener buffer duplicate subscriptions, no lifecycle service or timer. Captured CDR input, not live Safety Shadow delivery schedule.",
+    "Main thread CPU measured, includes instrumentation and callback; profile arm separate. Not a whole-system RTF estimate."
+  ],
+  "motion_authorization": "NONE",
+  "namespace": "/p4_cost_isolated",
+  "product_acceptance": false,
+  "publisher_count": 36,
+  "run_id": "20261203T065106Z-300006",
+  "scope": "ISOLATED_DDS_SERIAL_DELIVERY_NOT_PRODUCT_PROFILE",
+  "selected_seq_first": 126458,
+  "selected_seq_last": 130554,
+  "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "subscriptions": 36
+}

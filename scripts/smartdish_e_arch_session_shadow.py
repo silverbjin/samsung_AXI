@@ -44,12 +44,14 @@ def manifest(sources,ai_enabled=True):
     return rows
 
 class SessionShadow:
-    def __init__(self,root,source,run,sources,*,geometry=None,safety=False,negative_case=None,preaccept=False,ai_enabled=True,owner_observation=None):
+    def __init__(self,root,source,run,sources,*,geometry=None,safety=False,negative_case=None,preaccept=False,ai_enabled=True,owner_observation=None,p3_release=None):
         self.root=Path(root).resolve()
         self.source=source;self.run=run;self.sources=sources
         self.children={};self.errors=[];self.started_ns=None
         self.geometry=geometry;self.safety=safety;self.socket=None;self.health=None;self.nav_events=[];self.resource=None;self.perf=None
         self.negative_case=negative_case;self.ai_enabled=ai_enabled;self.owner_observation=owner_observation
+        self.p3_release=p3_release
+        if p3_release is not None and (not safety or ai_enabled or preaccept or negative_case is not None or owner_observation is None or owner_observation["mode"]!="off" or p3_release["source_sha"]!=source or p3_release["run_id"]!=run):raise ValueError("ARCH_P3_SHADOW_SCOPE")
         if owner_observation is not None and (not safety or negative_case is not None or preaccept):raise ValueError("ARCH_OWNER_SHADOW_SCOPE")
         self.nominal_transition=os.environ.get("SMARTDISH_E_ARCH_NOMINAL_TRANSITION_SHADOW")=="1"
         if self.nominal_transition and (not safety or preaccept or negative_case is not None):raise ValueError("ARCH_NOMINAL_TRANSITION_SCOPE_CONFLICT")
@@ -114,8 +116,12 @@ class SessionShadow:
                     geometry_path=str(gp),geometry_sha256=hashlib.sha256(gp.read_bytes()).hexdigest(),
                     contact_sources_path=str(cp),contact_sources_sha256=hashlib.sha256(cp.read_bytes()).hexdigest())
                 if self.owner_observation is not None:config_data["owner_observation"]=self.owner_observation
+                if self.p3_release is not None:config_data["p3_release"]=self.p3_release
                 if native is not None:config_data["contact_projection"]=native
                 if offline_tf:config_data["tf_evidence_mode"]="OFFLINE_AFTER_CLEAN_SUPERVISOR"
+                from smartdish_qw_p4_native_owner import admit
+                p4=admit(os.environ,self.source,self.run)
+                if p4 is not None:config_data["p4_native_release"]=p4
                 cfg.write_text(json.dumps(config_data,indent=2)+"\n")
                 self.socket,child=pair()
                 try:

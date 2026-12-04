@@ -1,0 +1,43 @@
+{
+  "scope": "ACTUAL_CODE_RAW_SCAN_FIXED_RECEIPT_MICROBENCH_NOT_LIVE",
+  "scan_source_count": 72,
+  "source_receipt": {
+    "received": 72,
+    "unique": 72,
+    "invalid": 0,
+    "duplicates": 0,
+    "error": null,
+    "max_gap_s": 0.29636553000000276,
+    "last_stamp_ns": 31000000000,
+    "last_receive_s": 1083.230779959
+  },
+  "calls_per_trial": 300000,
+  "trials": [
+    {
+      "cpu_s": 0.15359506,
+      "wall_s": 0.15379777
+    },
+    {
+      "cpu_s": 0.145246837,
+      "wall_s": 0.14536662
+    },
+    {
+      "cpu_s": 0.140730278,
+      "wall_s": 0.140953152
+    }
+  ],
+  "cpu_us_per_call": 0.48841352777777786,
+  "guard_phase_counts": {
+    "startup": 1,
+    "p3_TO_TABLE": 55670,
+    "LOAD": 1,
+    "p3_TO_RETURN": 150930,
+    "UNLOAD": 1,
+    "p3_TO_HOME": 74699
+  },
+  "guard_calls": 281302,
+  "guard_only_cpu_projection_s": 0.13739170219094446,
+  "decision": "PARK_SYNC_SCAN_ONLY",
+  "product_acceptance": false,
+  "motion": false
+}

@@ -3,6 +3,20 @@
 set -Eeuo pipefail
 MODE="${1:---run}"
 [[ $# -le 1 && "$MODE" =~ ^--(preflight|run|integration-test|off-test)$ ]] || { echo E_OWNER_BAD_MODE; exit 2; }
+P3="${SMARTDISH_QW_P3_PHASE:-}"
+if [[ -n "$P3" ]]; then
+  [[ "$MODE" == --off-test ]] || { echo P3_RUNTIME_SCOPE_DENIED;exit 2; }
+  if [[ "$P3" == NO_GOAL ]]; then
+    [[ -z "${SMARTDISH_QW_P3_ARM:-}" && -z "${SMARTDISH_QW_P3_RELEASE_JOIN:-}" ]] || { echo P3_RUNTIME_SCOPE_DENIED;exit 2; }
+  elif [[ "$P3" == ROUTE ]]; then
+    [[ "${SMARTDISH_QW_P3_ARM:-}" =~ ^(B1_LOADED|A1_EMPTY|A2_EMPTY|B2_LOADED)$ && "${SMARTDISH_QW_P3_RELEASE_JOIN:-}" =~ ^[0-9a-f]{40}$ ]] || { echo P3_RUNTIME_SCOPE_DENIED;exit 2; }
+  else echo P3_RUNTIME_SCOPE_DENIED;exit 2
+  fi
+  LOCK="$HOME/.local/state/smartdish-rtf-stage-evidence/delegated-d.lock"
+  [[ -f "$LOCK" && ! -L "$LOCK" ]] || { echo P3_OWNER_LOCK_MISSING;exit 2; }
+  exec 7<"$LOCK"
+  flock -n -x 7 || { echo P3_OWNER_LOCK_BUSY;exit 2; }
+fi
 PIN="${SMARTDISH_E_SOURCE_SHA:-}"
 L2_PIN=28dd5150b96ae842bebab1cd2ee1a3ce78cc4a33
 UP_PIN=45633014a14e8f438495b532a723e4ad45cbbd31
@@ -42,6 +56,11 @@ fi
 [[ -d "$WORK/.git" && "$(git -C "$WORK" remote get-url origin)" == "$REPO" ]] || { echo E_OWNER_REPO_ORIGIN;exit 2; }
 [[ "$(git -C "$WORK" rev-parse HEAD)" == "$PIN" && -z "$(git -C "$WORK" status --porcelain --untracked-files=no)" ]] || { echo E_OWNER_PIN_DRIFT_NO_RESET;exit 2; }
 cd "$WORK"
+if [[ -n "${SMARTDISH_P4_NATIVE_MODE:-}" ]]; then
+  [[ "$MODE" == --off-test && "${SMARTDISH_P4_NATIVE_RELEASE:-}" =~ ^[0-9a-f]{40}$ ]] || exit 2
+  [[ "$P3" == NO_GOAL || ( "$P3" == ROUTE && "${SMARTDISH_QW_P4_FACTOR:-}" == NATIVE_SENSOR_CONTACT && "${SMARTDISH_QW_P3_ARM:-}" == B1_LOADED && "$SMARTDISH_P4_NATIVE_RELEASE" == "${SMARTDISH_QW_P3_RELEASE_JOIN:-}" ) ]] || exit 2
+  git fetch -q --no-tags origin "$SMARTDISH_P4_NATIVE_RELEASE"
+fi
 cmp -s "$RUNNER" scripts/smartdish_e_product_owner_once.sh || { echo E_OWNER_RUNNER_BYTES_MISMATCH;exit 2; }
 source scripts/smartdish_e_owner_pin_history.sh
 smartdish_owner_history "$WORK" "$PIN" "$L2_PIN"
@@ -77,7 +96,7 @@ finish() {
   fi
   echo "E_OWNER_EVIDENCE=$EVD/a04-live.tar.gz"
   cat "$EVD/a04-live.tar.gz.sha256"
-  if [[ "$MODE" != --preflight && "$rc" == 0 ]]; then
+  if [[ "$MODE" != --preflight && "$rc" == 0 && -z "$P3" ]]; then
     /usr/bin/python3 scripts/smartdish_e_arch_owner_review.py --mode "$SMARTDISH_E_MODEL_MODE" --tar "$EVD/a04-live.tar.gz" \
       --sidecar "$EVD/a04-live.tar.gz.sha256" --repo "$WORK" --out "$EVD/qa" --source-sha "$PIN" --run-id "$RUN" 2>&1 | tee "$EVD/qa_console.log"
     qrc=${PIPESTATUS[0]}
@@ -179,6 +198,18 @@ if [[ "$MODE" == --integration-test ]]; then
   CONSENT=YES-E-INTEGRATION-TEST-GO
   echo '합성 모델 통합 검수 전용: 실제 AI 품질/Owner L3 인수 불가.'
 fi
+# Delegated development run only. The explicit user authorization is entered
+# through the original TTY prompt by the bounded SentinelX operator.
+if [[ "${SMARTDISH_E_SENTINELX_DEV_OFF:-0}" != 0 ]]; then
+  [[ "${SMARTDISH_E_SENTINELX_DEV_OFF}" == 1 && "$MODE" == --off-test &&
+     "$EUID" != 0 && "$(hostname | tr '[:upper:]' '[:lower:]')" == desktop-edhhfag &&
+     "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" == 1 &&
+     "${SMARTDISH_E_RTF05_OFFLINE_TF:-0}" == 1 &&
+     "${SMARTDISH_E_RTF06_TF_INGRESS:-0}" == 1 &&
+     "${SMARTDISH_E_RTF07_PASSIVE_RVIZ:-0}" == 1 ]] || { echo E_SENTINELX_DEV_OFF_SCOPE; exit 2; }
+  PYTHONPATH="$WORK/scripts" /usr/bin/python3 -c 'from smartdish_e_sentinelx_off_profile import profile; import os; print("E_SENTINELX_OFF_PROFILE="+profile(os.environ))' || { echo E_SENTINELX_DEV_OFF_SCOPE; exit 2; }
+  echo 'E_SENTINELX_DEV_OFF_DELEGATED_TTY; final_owner_acceptance=HOLD'
+fi
 printf '\n실행 승인 대기: %s 를 입력하고 Enter를 누르십시오.\n' "$CONSENT"
 read -r consent </dev/tty
 [[ "$consent" == "$CONSENT" ]] || { echo E_OWNER_CONSENT_DENIED;exit 2; }
@@ -208,6 +239,19 @@ if [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" == 1 ]]; then
   cp "$STATE/rtf04_native/rtf04_native_protocol" "$ROOT/native_recorder/rtf04_native_protocol"
 elif [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" != 0 ]]; then
   echo RTF04_NATIVE_FLAG_INVALID;exit 2
+fi
+if [[ -n "$P3" ]]; then
+  /usr/bin/python3 -c 'import sys;sys.path.insert(0,"scripts");from smartdish_qw02_auto_sensor_route import idle;sys.exit(0 if idle() else 2)' || { echo P3_OTHER_SIM_PRESENT;exit 2; }
+fi
+if [[ -n "${SMARTDISH_P4_NATIVE_MODE:-}" ]]; then
+  PYTHONPATH="$WORK/scripts" /usr/bin/python3 -c 'import os;from smartdish_qw_p4_native_owner import admit; print(admit(os.environ,os.environ["SMARTDISH_E_SOURCE_SHA"],os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"]))'
+  if [[ "$SMARTDISH_P4_NATIVE_MODE" == B_NATIVE ]]; then
+    mkdir "$ROOT/native_ingress"
+    cmake -S scripts/p4_native_sensor_contact -B "$STATE/p4_native_ingress" -DCMAKE_BUILD_TYPE=Release > "$ROOT/native_ingress/build.log" 2>&1
+    cmake --build "$STATE/p4_native_ingress" -j2 >> "$ROOT/native_ingress/build.log" 2>&1
+    cp "$STATE/p4_native_ingress/p4_native_ingress" "$ROOT/native_ingress/p4_native_ingress"
+    sha256sum "$ROOT/native_ingress/p4_native_ingress" > "$ROOT/native_ingress/binary.sha256"
+  fi
 fi
 STARTED=1
 /usr/bin/python3 -u scripts/smartdish_e_product_supervisor.py --owner \

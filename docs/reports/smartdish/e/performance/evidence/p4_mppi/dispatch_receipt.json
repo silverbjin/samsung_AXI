@@ -1,0 +1,10 @@
+{
+  "job": "job_1b4ade042755",
+  "run_id": "20261203T125818Z-300011",
+  "source_sha": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+  "release_join": "b5cf33657451e83edf36f2715d022d74b4cf2334",
+  "claim_id": "P4_MPPI_23569ed_300011",
+  "status": "DISPATCH_ACCEPTED_RUNNING",
+  "execution_origin": "CHAT_TOOL_SENTINELX",
+  "product_acceptance": false
+}

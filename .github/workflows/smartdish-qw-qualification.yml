@@ -1,0 +1,81 @@
+name: SmartDish QW common qualification
+on:
+  push:
+    branches: [feat/smartdish-rtf-qw-recovery, integration/smartdish-qw-main-sync]
+    paths:
+      - '.github/smartdish/qw_qualification/request.json'
+permissions:
+  contents: read
+concurrency:
+  group: qw-common-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m venv "$RUNNER_TEMP/qw-contract-venv"
+          "$RUNNER_TEMP/qw-contract-venv/bin/python" -m pip install PyYAML numpy==2.2.6 scipy==1.15.3 Pillow==11.2.1
+          PYTHONNOUSERSITE=1 "$RUNNER_TEMP/qw-contract-venv/bin/python" -c 'import sys,numpy,scipy,PIL,yaml; print(sys.executable, numpy.__version__, scipy.__version__, PIL.__version__)'
+      - run: PYTHONNOUSERSITE=1 "$RUNNER_TEMP/qw-contract-venv/bin/python" scripts/smartdish_qw_qualification.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qw-common-contract-${{ github.run_id }}
+          path: proof/
+          if-no-files-found: error
+  dds-tk:
+    needs: contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3-tk xvfb xauth
+      - run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          export ROS_DOMAIN_ID=187 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+          mkdir -p proof
+          xvfb-run -a python3 tests/smartdish_qw02_actual_dds_tk.py 2>&1 | tee proof/actual.log
+          grep -q ACTUAL_DDS_TK_EVENT_PASS proof/actual.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qw-common-dds-tk-${{ github.run_id }}
+          path: proof/
+          if-no-files-found: error
+  terminal:
+    needs: [contract,dds-tk]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          CONTRACT: ${{ needs.contract.result }}
+          DDS_TK: ${{ needs.dds-tk.result }}
+        run: |
+          mkdir -p terminal
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          jobs={k:os.environ[k] for k in ("CONTRACT","DDS_TK")}
+          green=all(v=="success" for v in jobs.values())
+          Path("terminal/result.json").write_text(json.dumps(dict(source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],jobs=jobs,component_pass=green,scope="REGRESSION_NOT_PRODUCT_ACCEPTANCE",next_task="JOIN_REGRESSION_EVIDENCE" if green else "ANALYZE_FIRST_RED",goal_pass=False,product_acceptance=False),indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-common-terminal-${{ github.run_id }}
+          path: terminal/
+          if-no-files-found: error

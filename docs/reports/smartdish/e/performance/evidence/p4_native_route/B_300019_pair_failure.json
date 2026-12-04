@@ -1,0 +1,7 @@
+{
+  "run_id": "20261204T002554Z-300019",
+  "launch_exit": 1,
+  "review_exit": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/home/jinho/.local/state/smartdish-rtf-stage-evidence/p4-native-route-87c3497/source/scripts/smartdish_qw_to_return_p3_review.py\", line 228, in archive\n    return review(p,source,run,arm,i[\"tar_sha256\"],p4=p4,native=native)|i\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jinho/.local/state/smartdish-rtf-stage-evidence/p4-native-route-87c3497/source/scripts/smartdish_qw_to_return_p3_review.py\", line 136, in review\n    need(e[\"source_sha\"]==source and e[\"run_id\"]==run and e[\"scope\"]==SCOPE and m[\"arm\"]==arm\n  File \"/home/jinho/.local/state/smartdish-rtf-stage-evidence/p4-native-route-87c3497/source/scripts/smartdish_qw_to_return_p3_review.py\", line 20, in need\n    if not ok:raise ValueError(\"P3_QA_\"+code)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P3_QA_IDENTITY\n",
+  "product_acceptance": false
+}

@@ -1,0 +1,3 @@
+# P3 Admission V2 — Local 원본 재검수 JOIN
+
+CI PIN deaf43e5437077b5e91ed41bb676614a00140176, CI Run 47003873794 / JOIN 642799d906493b9d60c25cf2e4ada21db8b4ca9f. SentinelX script_job_80005b280b0242d493eea15987dc7771, exit0, 0.59s. Windows Python에서 WSL UNC 원본을 읽기 전용으로 검사. 이전 차단된 호출은 사용하지 않았으며 권한·설정 확대 없음. 임시 폴더에 GitHub에서 읽은 정확한 소스/테스트/원장 bytes를 기록하고 Git blob SHA 3/3 재계산 일치, 단위 테스트 15/15 PASS. 실제 P2 상태와 P3 reference 및 NO_GOAL tar SHA256 재검증, DIAGNOSTIC_ROUTE_ENTRY_ELIGIBLE 판정. 기존 shutdown RED 진단 진입 차단 조건 제외, 제품 종료 게이트 유지. Local WSL2 원본 기반 읽기 전용 정책 검수이며 WSL2 실제 ROUTE 런타임 실행은 아님. 신규 Gazebo 실행 없음. 다음은 별도 pinned ROUTE driver 및 독립 검수 구현 후 CI → Local BAAB. 실제 Goal 발행 금지 상태 유지, 사용자 인수 HOLD.

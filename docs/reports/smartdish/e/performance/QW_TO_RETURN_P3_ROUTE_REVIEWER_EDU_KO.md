@@ -1,0 +1,5 @@
+# P3 실제 ROUTE Session CI JOIN 및 독립 원본 검수기
+
+Session PIN 06e3bcb67488ef7bf08ddb746140996dbd8ce637, CI 47005791900, 19 modules, runtime 12/12, driver 9/9, 3 ZIP SHA/CRC 및 source/run 확인. Local Windows Python 7 pinned blob/compile, 20 tests PASS + POSIX flock 1 skip (Linux CI PASS). 실제 GUI 미실행.
+
+Reviewer: R08 bounded tar intake, internal SHA set, actual three UUID/STOP raw audit, per-step ECM physical product-mode thresholds, geometry/Native clock, CM/Scan/Odom/Clock active trace, real LOAD/UNLOAD journal + B service replay, empty same wait raw stop. Known post-mission Gazebo crash only permits diagnostic review; original truncated tail retained and copy excludes only one provably post-route row. No product acceptance. Route matching fingerprint preserves 640×480 and sensors. Driver adds exact wait timestamps for raw replay. 9 reviewer tests added. No release until CI + Local preflight and explicit per-arm claim. Strict archive cap retained, failure holds safely. Independent final B QA not performed.

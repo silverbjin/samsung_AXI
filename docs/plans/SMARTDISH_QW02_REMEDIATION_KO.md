@@ -1,0 +1,20 @@
+# QW02 보완 개발 실행 명세 — 2026-12-02
+목표 OWNER_OFF_RTF80 유지. QW03~05 실제 GUI RED 진단 ALL_ACTIVE .3950076101562048, TO_TABLE .49805812776719105, TO_RETURN .2809776619685167, TO_HOME .5408374235641753; 세 UUID success/stop, UI COMPLETED, ECM tail RED. QW02 이전 .3688718697383578. 비교 이력이지 인과 효과 아님.
+사용자 확정: 전방 RGB camera 30Hz 센서 제거 (link/visual/collision/inertial 보존). 트레이 RGB는 테이블 정지 적재와 적재 직후 capture에만 활성; IDLE/TO_TABLE/TO_RETURN/TO_HOME/UNLOAD에서 이미지 생성 금지. 5Hz 상시 업데이트 금지. GPU LiDAR10Hz/IMU/Contact/물리/STOP/TF/기록 기준 불변. 카메라 trigger 후보 SDF camera/triggered true + trigger_topic, 실제 Harmonic 버전 지원 및 무트리거 0 frames/trigger fresh RGB/이후 0 frames를 증명해야 함. 0Hz는 무제한이므로 사용하지 않음.
+R01 UI ON/OFF (실제 RecoveryView read-only no-goal fixture); R02 UI persistent executor/갱신/기록 최적화; R03 전방 카메라 제거; R04 주파수 30/10/5Hz 후보는 제거 확정 요구에 의해 SUPERSEDED (실행하지 않음); R05 tray presence contrast; R06 tray rate/triggered (2Hz는 비교용, 최종 trigger); R07 영상 Bridge 실제 발행/구독 의존성 및 비용; R08 실제 LOAD/정지/capture phase trigger, 기존 startup RGB 검수는 삭제/위조 금지: preflight topic/type/identity + post-load 실제 frame evidence로 명시적인 새 계약과 독립 B 검수, AI ON 신선도 및 실패 negative; R09 RViz display 및 최종 조합; R10 actual GUI full product RTF and QA.
+오케스트레이터: 동일 호스트 한 세션만, 원본 SHA, 단계별 append 결과, 자동 next/HOLD, 실제 RTF sim/native real/steady, no-goal 진단은 acceptance 금지; 80 samples/window, drift<=3pp, effect>=3pp 우선, 동일 실패 반복 금지. 각 단계 교육용 md, SHA, 결과 파일, 결정 기록. 제품 코드 활성화는 실제 트리거 + startup/LOAD/B QA까지 성공 후. 종료 오류와 성능 판정 분리하되 잔존 시 다음 실행 금지. CI 및 SentinelX 병행. 기존 위임 및 접근 제한 보존. 비용 추가 없음.
+참고 Gazebo Sensors 8 CameraSensor API https://gazebosim.org/api/sensors/8/classgz_1_1sensors_1_1CameraSensor.html ; SDFormat 1.9 https://sdformat.org/spec/1.9/sensor/ . 실제 로컬 호환성 미확인.
+
+## 2026-12-02 사용자 변경 지시
+UI R01/R02 최우선. 최종 트레이 카메라 320x280 RGB 268800 bytes, 640x480 기존 증거/진단 기준선 보존. FRONT_OFF legacy runtime은 아직 640x480 startup 계약, PRODUCT_CANDIDATE는 320x280 + triggered. 활성화 전 PhysicalOperations/FrameCache/CaptureStore, A startup/B independent QA, C inference/preprocessing/model validation, D FSM/preview, raw hash/stride/metadata 전체 연동 검수. 종횡비 4:3 -> 8:7 변화의 촬영 범위/AI 검증 필요. 기존 모델 결과나 640x480 trigger PASS를 신규 해상도 증거로 재사용 금지. 
+
+## 계약 변경별 필수 성능 검수
+# QW02 contract-change product measurement policy
+Each changed executable contract requires actual product RTF, comparison and report. CI 46842608404 all three jobs success; artifact verification pending. Existing full product QW07 launcher (already executed successfully at dispatch) is a distinct actual product test, not the previously blocked standalone UI fixture. Front-only PIN 3ab41464e3cedad6a123deeb3add4b3376a9435f then UI+front PIN b30d579cf46958c8cd3f231249820f970dee043b. Same host, original 640x480 tray active (320x280 triggered runtime still pending), same RViz10/native/physics/safety. Prior both-camera RTF 39.500761% is historical diagnostic, not matched strict result. One simulation at a time; if actual mission incomplete, evidence invalid or residual, stop. A shutdown RED may retain credible RTF diagnostic if all 3 UUID STOP and archive hash/index/probe verified; no PASS. New join script only reads actual archive. No headless repeat or UI-only blocked request reroute. User approved existing product execution scope. No paid usage. 
+
+
+## 최신 사용자 지시 — 제품 센서 보존 및 ECM 개발 동결
+이 절은 앞선 FRONT_OFF 제품 활성화 지시보다 우선한다. 진단용 전방 센서 제거는 최종 제품에 반영하지 않는다. 기존 제품 센서 및 안전 계약을 보존하고 트레이 RGB 320×280 후보를 실제 GUI AI OFF 제품에 통합한다. 해상도 단독 효과는 동일 센서/주파수/UI/미션 조건의 640×480 대조군과 비교한다. Trigger 변경은 별도 요인으로 검증한다. ECM 종료 근본 원인 추가 개발은 동결하며 기존 RED 증거 및 최종 인수 HOLD를 유지한다. 이벤트 UI 독립 JOIN job_4a80c4253165 성공, 145개 파일 검증, 제품 인수 아님. 다음 작업은 실제 카메라 실행 경로 활성화 및 독립 검수이다.
+
+## 2026-12-02 최신 지시 — R08 우선 적용
+640×480 RGB, packed 921600 bytes 유지. 320×280 보류, 전방 RGB/LiDAR/IMU/Contact/물리/안전 계약 유지. TRAY_TRIGGERED만 동일 baseline과 비교한다. 320×280 증거는 역사적 명시 옵션으로 보존한다. ProductRuntime.arm_verified 상시 RGB 의존 및 startup/B QA를 phase-aware 계약으로 검증한 후 후보에서만 활성화한다. 검증된 LOAD 후 trigger, fresh RGB, no-frame 구간, UUID/transfer/stack 결합 필수. AI OFF에 C/AI/capture 요청 토픽을 추가하지 않는다. 최종 인수 HOLD.

@@ -1,0 +1,53 @@
+{
+  "scope": "ACTUAL_RESOURCE_COUNTER_SCREEN_NOT_FUNCTION_CAUSAL_ATTRIBUTION",
+  "runs": [
+    {
+      "run": "20261203T065106Z-300006",
+      "pin": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+      "resource_sha256": "7f140020f543af827d00824e8afd1cb9195bd73e03bbb150362916839721d453",
+      "safety_sha256": "2ba9620f249e597856c285794dad663f3d2c1359f1eb2245ec9c35ca3f39ba42",
+      "coverage": 0.9925254077771775,
+      "samples": 177,
+      "covered_s": 213.464193513,
+      "total_cpu_s": 1949.56,
+      "process_cpu_s": {
+        "ruby_266759": 304.58,
+        "owner_runtime_266700": 251.19,
+        "safety_shadow_267297": 224.29,
+        "ruby_266762": 188.26,
+        "controller_server": 98.34,
+        "parameter_bridge": 90.49,
+        "native_recorder_267282": 76.69,
+        "rviz": 72.33
+      },
+      "safety_shadow_cores": 1.0507,
+      "guard_rows": 148744,
+      "guard_bytes": 93826221
+    },
+    {
+      "run": "20261203T133800Z-300012",
+      "pin": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+      "resource_sha256": "5b9ba40c7a1168b281654d0852f2c004f6dd13df3281c80be0fd4c5c8d2ea4f9",
+      "safety_sha256": "db7a350276d92a059584b4aeaf70e7865ba1fc6b41e43fab0a2a2fcadff36c4c",
+      "coverage": 0.994100061538907,
+      "samples": 158,
+      "covered_s": 192.912790063,
+      "total_cpu_s": 1740.07,
+      "process_cpu_s": {
+        "ruby_281300": 280.87,
+        "owner_runtime_281235": 226.43,
+        "safety_shadow_281839": 203.68,
+        "ruby_281302": 171.1,
+        "controller_server": 75.47,
+        "parameter_bridge": 84.15,
+        "native_recorder_281824": 70.25,
+        "rviz": 58.21
+      },
+      "safety_shadow_cores": 1.0558,
+      "guard_rows": 156170,
+      "guard_bytes": 98535320
+    }
+  ],
+  "identity": "processes.json children.tf PID matched; session_shadow launches smartdish_e_arch_safety_process.py with offline TF mode; CPU is process aggregate not TF-only or proof of critical path",
+  "product_acceptance": false
+}

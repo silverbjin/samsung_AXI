@@ -1,0 +1,132 @@
+name: SmartDish RTF80 scoped stage continuation
+on:
+  workflow_run:
+    workflows: ['SmartDish RTF04 native product protocol']
+    branches: [feat/smartdish-e-observation-performance]
+    types: [completed]
+  push:
+    branches: [main, infra/smartdish-rtf80-stage-continuation]
+    paths: ['.github/workflows/smartdish-rtf80-stage-continuation.yml','.github/smartdish/rtf80_continue/**']
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-rtf80-stage-continuation
+  cancel-in-progress: false
+jobs:
+  controller-l0:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          cd .github/smartdish/rtf80_continue
+          python -m unittest test_gate test_offline_tf -v
+  route:
+    needs: controller-l0
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      route: ${{ steps.route.outputs.route }}
+      candidate: ${{ steps.route.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: route
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/smartdish/rtf80_continue/gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtf80-terminal-decision-${{ github.run_id }}
+          path: decision/
+          if-no-files-found: warn
+  historical:
+    needs: route
+    if: needs.route.outputs.route == 'GREEN_RTF05'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/smartdish/rtf80_continue/historical.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtf05-historical-${{ github.run_id }}
+          path: historical_result.json
+  publish:
+    needs: [route,historical]
+    if: needs.route.outputs.route == 'GREEN_RTF05'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      candidate: ${{ steps.publish.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c64477fe378084a1c8b88101498360eeec51125d
+          path: product
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: rtf80-terminal-decision-${{ github.run_id }}
+          path: decision
+      - uses: actions/download-artifact@v4
+        with:
+          name: rtf05-historical-${{ github.run_id }}
+          path: historical
+      - id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/smartdish/rtf80_continue/publish.py
+  verify:
+    needs: [route,publish]
+    if: ${{ always() && (needs.publish.result == 'success' || needs.route.outputs.route == 'VERIFY_SUCCESSOR') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.candidate || needs.route.outputs.candidate }}
+          path: product
+          persist-credentials: false
+      - name: Independently verify exact product successor and actual historical archive
+        env:
+          PIN: ${{ needs.publish.outputs.candidate || needs.route.outputs.candidate }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C product rev-parse HEAD)" = "$PIN"
+          cmp product/scripts/smartdish_e_rtf05_offline_tf.py .github/smartdish/rtf80_continue/offline_tf.py
+          python -m unittest discover -s product/tests -p test_smartdish_e_rtf05_offline_tf.py -v
+          python .github/smartdish/rtf80_continue/historical.py
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads(Path("historical_result.json").read_text());r.update(candidate=os.environ["PIN"],result="RTF05_AUTO_SUCCESSOR_INDEPENDENT_REPLAY_PASS")
+          Path("verified.json").write_text(json.dumps(r,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtf05-verified-${{ needs.publish.outputs.candidate || needs.route.outputs.candidate }}
+          path: verified.json

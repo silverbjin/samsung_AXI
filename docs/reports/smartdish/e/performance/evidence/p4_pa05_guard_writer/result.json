@@ -1,0 +1,26 @@
+{
+  "scope": "ACTUAL_RAW_GUARD_WRITER_COST_SCREEN_NOT_LIVE_CRITICAL_PATH",
+  "source_sha": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+  "source_run": "20261203T065106Z-300006",
+  "source_sha256": "2ba9620f249e597856c285794dad663f3d2c1359f1eb2245ec9c35ca3f39ba42",
+  "phase": "p3_TO_RETURN",
+  "rows": 152426,
+  "bytes": 96145469,
+  "selected_sha256": "fc18764a34b7d463e874bc319b2a74ce9b6ff49c7e791fd37ec71f085f7aaf16",
+  "replay_sha256": "fc18764a34b7d463e874bc319b2a74ce9b6ff49c7e791fd37ec71f085f7aaf16",
+  "exact_bytes": true,
+  "encode_cpu_s": 1.134179657,
+  "encode_wall_s": 1.134291383,
+  "write_cpu_s": 0.175680507,
+  "write_wall_s": 0.175843178,
+  "guard_interval_median_ms": 0.968144,
+  "guard_interval_p99_ms": 6.473445,
+  "critical_path_gate_wall_s": 19.08,
+  "decision": "PARK_WRITER_ONLY_IF_ABSOLUTE_COST_SUBTHRESHOLD",
+  "limitations": [
+    "Offline read-only raw replay, encode/write timed separately; not live graph, TF or sync_scan cost.",
+    "Existing line buffering preserved; no flush policy or safety checks changed.",
+    "No claim of RTF improvement."
+  ],
+  "product_acceptance": false
+}

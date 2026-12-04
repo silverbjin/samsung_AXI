@@ -15,6 +15,12 @@ from smartdish_e_arch_safety_shadow import evaluate,vector
 from smartdish_e_arch_registration_shadow import RegistrationWindow,identity_key,KEYS
 from smartdish_e_product_cm_lease import CmLease
 
+def expected_loaded_count(leg,p3_arm=None):
+    """Only a verified P3 empty arm changes the legacy loaded count."""
+    if leg not in ("TO_TABLE","TO_RETURN","TO_HOME") or p3_arm not in (None,"B1_LOADED","B2_LOADED","A1_EMPTY","A2_EMPTY"):
+        raise ValueError("ARCH_SAFETY_PAYLOAD_SCOPE")
+    return 3 if leg=="TO_RETURN" and p3_arm not in ("A1_EMPTY","A2_EMPTY") else 0
+
 def stamp(t):
     return int(t.sec)*1_000_000_000+int(t.nanosec)
 
@@ -105,7 +111,7 @@ class SafetyInputState:
 
 class LiveSafetyInputs:
     """Must be called by the owning executor only; no control outputs."""
-    def __init__(self,node,geom,sources,source_sha,run_id,*,contact_projection=None,retry_original_pairs=False):
+    def __init__(self,node,geom,sources,source_sha,run_id,*,contact_projection=None,retry_original_pairs=False,p3_arm=None,native_diagnostic=None):
         from rclpy.qos import qos_profile_sensor_data
         from rclpy.clock import Clock,ClockType
         from sensor_msgs.msg import LaserScan
@@ -120,6 +126,8 @@ class LiveSafetyInputs:
         self.pose=LatestPoseTf(node,[ROBOT,*DISH_NAMES])
         self.state=SafetyInputState()
         self.retry_original_pairs=retry_original_pairs
+        expected_loaded_count("TO_TABLE",p3_arm)
+        self.p3_arm=p3_arm
         self.seq=0;self.identity=None;self.registration=None;self.closed=set();self.ids=None
         self.identity_fault=None
         self.cm_rows=deque(maxlen=4096)
@@ -127,22 +135,37 @@ class LiveSafetyInputs:
         self.cm=node.create_client(GetState,"/collision_monitor/get_state")
         self.get_state=GetState;self.future=None;self.future_seq=None
         self.subs=[]
-        for topic,typ,fn in (("/scan",LaserScan,self.state.on_scan),("/odom",Odometry,self.state.on_odom),("/clock",ClockMsg,self.state.on_clock)):
-            self.subs.append(node.create_subscription(typ,topic,lambda m,cb=fn:cb(m,time.monotonic()),qos_profile_sensor_data))
-        for topic,source in self.sources.items():
-            if contact_projection is None:
-                self.subs.append(node.create_subscription(Contacts,topic,lambda m,t=topic,s=source:self.state.on_contact(m,t,s,time.monotonic()),qos_profile_sensor_data))
-            else:
-                def projected(raw,t=topic,s=source):
-                    at=time.monotonic()
-                    try:m=contact_projection.decode(raw)
-                    except Exception:
-                        self.state.fault("ARCH_CONTACT_PROJECTION_DECODE")
-                        self.state.contact_fault=self.state.contact_fault or "ARCH_CONTACT_PROJECTION_DECODE"
-                        raise
-                    self.state.on_contact(m,t,s,at)
-                self.subs.append(node.create_subscription(Contacts,topic,projected,qos_profile_sensor_data,raw=True))
+        self.native_input=None
+        if native_diagnostic is not None:
+            if p3_arm is not None and not (p3_arm=="B1_LOADED" and (native_diagnostic.get("owner_release") or {}).get("factor")=="NATIVE_SENSOR_CONTACT"):
+                raise ValueError("ARCH_NATIVE_DIAGNOSTIC_SCOPE")
+            from p4_native_sensor_contact.product_input import make_native_input
+            self.native_input=make_native_input(self.state,self.sources,contact_projection,**native_diagnostic)
+        else:
+            for topic,typ,fn in (("/scan",LaserScan,self.state.on_scan),("/odom",Odometry,self.state.on_odom),("/clock",ClockMsg,self.state.on_clock)):
+                self.subs.append(node.create_subscription(typ,topic,lambda m,cb=fn:cb(m,time.monotonic()),qos_profile_sensor_data))
+            for topic,source in self.sources.items():
+                if contact_projection is None:
+                    self.subs.append(node.create_subscription(Contacts,topic,lambda m,t=topic,s=source:self.state.on_contact(m,t,s,time.monotonic()),qos_profile_sensor_data))
+                else:
+                    def projected(raw,t=topic,s=source):
+                        at=time.monotonic()
+                        try:m=contact_projection.decode(raw)
+                        except Exception:
+                            self.state.fault("ARCH_CONTACT_PROJECTION_DECODE")
+                            self.state.contact_fault=self.state.contact_fault or "ARCH_CONTACT_PROJECTION_DECODE"
+                            raise
+                        self.state.on_contact(m,t,s,at)
+                    self.subs.append(node.create_subscription(Contacts,topic,projected,qos_profile_sensor_data,raw=True))
         self.timer=node.create_timer(.4,self.poll_cm,clock=Clock(clock_type=ClockType.STEADY_TIME))
+    def drain_native(self):
+        if self.native_input is not None:
+            from p4_native_sensor_contact.ingress_reader import IngressFault
+            try:self.native_input.drain()
+            except IngressFault:
+                # The transport already recorded a sticky input fault. The
+                # unchanged snapshot evaluation reports it as FAIL.
+                pass
     def poll_cm(self):
         if self.future is not None and self.future.done():
             try:s=int(self.future.result().current_state.id)
@@ -160,7 +183,7 @@ class LiveSafetyInputs:
             self.identity_fault="ARCH_SAFETY_ID_MISMATCH";return False
         if not isinstance(ids,(list,tuple)) or len(ids) not in (0,3) or any(type(i) is not int or i<=0 for i in ids) or len(set(ids))!=len(ids):
             self.identity_fault="ARCH_SAFETY_LOADED_ID_INVALID";return False
-        if (identity["leg"]=="TO_RETURN")!=(len(ids)==3):
+        if len(ids)!=expected_loaded_count(identity["leg"],getattr(self,"p3_arm",None)):
             self.identity_fault="ARCH_SAFETY_LOADED_LEG_MISMATCH";return False
         self.identity=dict(zip(KEYS,key));self.ids=list(ids);self.registration=RegistrationWindow(self.identity,retry_original_pairs=self.retry_original_pairs)
         self.state.active=True

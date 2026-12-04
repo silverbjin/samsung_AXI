@@ -60,8 +60,17 @@ def phase_timeout(path,now,budget=45.):
     if d.get("initializing") is True and now-float(d["steady_s"])>=budget:return d["stage"]
     return None
 
+def child_pass_fds(owner,env):
+    # Default product and CI paths retain their original fd isolation.
+    from smartdish_qw_to_return_p3_runtime import requested,verify_lock
+    if requested(env) is None:return ()
+    if not owner:raise RuntimeError("P3_SUPERVISOR_OWNER_REQUIRED")
+    verify_lock(Path.home()/".local/state/smartdish-rtf-stage-evidence/delegated-d.lock")
+    return (7,)
+
 def supervise(args):
     value=token(args.owner);env=os.environ|{ENV:value}
+    inherited=child_pass_fds(args.owner,env)
     from smartdish_e_product_timing_policy import policy
     timing=policy(owner_verified=args.owner)
     if owned(value):raise RuntimeError("E_PRIOR_OWNED_PROCESSES")
@@ -71,7 +80,7 @@ def supervise(args):
     previous={sig:signal.signal(sig,on_signal) for sig in (signal.SIGINT,signal.SIGTERM)}
     begin=time.monotonic();reason=None;stalled=None;proc=None
     try:
-        proc=subprocess.Popen(args.command,env=env,start_new_session=True)
+        proc=subprocess.Popen(args.command,env=env,start_new_session=True,pass_fds=inherited)
         while proc.poll() is None:
             if interrupted:reason="E_SUPERVISOR_SIGNAL";break
             stalled=phase_timeout(args.phase,time.monotonic(),timing.startup_phase_s)
