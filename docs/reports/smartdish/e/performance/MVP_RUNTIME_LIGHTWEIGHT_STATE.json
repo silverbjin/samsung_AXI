@@ -386,5 +386,18 @@
         "full_autonomous_repair_cycles": 0
       }
     }
+  },
+  "product_first": {
+    "status": "RTF80_PRIMARY_AUTOMATION_DEVELOPMENT_PARKED",
+    "policy": "docs/plans/SMARTDISH_MVP_RTF80_PRODUCT_FIRST_KO.md",
+    "goal_rtf": 0.8,
+    "full_mvp_rtf": null,
+    "automation_new_development": "PARK",
+    "existing_orchestrator": "USE_AVAILABLE_ONLY",
+    "g01_ai_on": "HOLD_CAPTURE_STOP_COMMON_STALL",
+    "priority": "AI_OFF_ADMISSION_AND_G02_G04_QA_RUNTIME_BOUNDARY_THEN_EARLY_G06",
+    "prior_native_run": 47257370965,
+    "controller_reference": "8d299cabe78b04becd0cef662c6479cebebbdf0b",
+    "no_new_runtime_changes": true
   }
 }
