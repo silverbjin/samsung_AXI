@@ -119,9 +119,9 @@
         }
       }
     },
-    "job": null,
+    "job": "job_5e94cac6f95c",
     "product_acceptance": false,
-    "next_action": "Resume B only; A archived QA PASS. Separate 1800s budget for B, then independent review and final comparison."
+    "next_action": "Collect B-only terminal, independent raw QA and pair comparison; publish actual result or failure. No additional retry without terminal analysis."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -7057,6 +7057,35 @@
         "lock": "FREE_OBSERVED",
         "automatic_successor_count": 1,
         "actual_event_driven_cycles": 0,
+        "product_acceptance": false
+      },
+      "native_owner_route_retry_dispatch": {
+        "job": "job_5e94cac6f95c",
+        "scope": "B_ONLY_SAME_PIN",
+        "timeout_s": 1800,
+        "claim": {
+          "source": "87c349722c14d34f19e00dbd483e4feae5152074",
+          "join": "f9669a1995d791bfe532476c6020cd5ae7ca3786",
+          "arms": {
+            "B_NATIVE": {
+              "id": "P4_NATIVE_ROUTE_B_RETRY_20261204T002554Z",
+              "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+              "arm": "B1_LOADED",
+              "mode": "B_NATIVE",
+              "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+              "run_id": "20261204T002554Z-300019"
+            }
+          },
+          "baseline_claim": {
+            "id": "P4_NATIVE_ROUTE_A_PYTHON_20261204T001429Z",
+            "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+            "arm": "B1_LOADED",
+            "mode": "A_PYTHON",
+            "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+            "run_id": "20261204T001429Z-300017"
+          }
+        },
+        "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_ROUTE_TIMEOUT_RECOVERY_EDU_KO.md",
         "product_acceptance": false
       }
     }
