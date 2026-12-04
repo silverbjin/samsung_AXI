@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "READY_MVP_G01_STOP_ODOM_HISTORY_REUSE_CANDIDATE",
+    "next": "WAIT_MVP_G01_STOP_ODOM_NATIVE_RETRY_TERMINAL_JOIN",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -1421,17 +1421,11 @@
       "ack": false
     },
     "active_product_ci": {
-      "source_sha": "d92c74f11a01850396176eab25fe0bc6090df2aa",
-      "run_id": 47254853807,
-      "job_id": 144779430840,
-      "component_run": 47254853859,
-      "status": "TERMINAL_FAILURE_JOINED",
-      "preflight": "PASS",
-      "static_regression": "PASS",
-      "scope": "MVP_LIGHT_ISOLATED_TF_SINGLE_FACTOR_NOT_ACCEPTANCE",
-      "local_claim": null,
-      "first_fault": "RuntimeError('QW08_STOP_OR_AUTHORITY')",
-      "receiver_run": 47255709847
+      "source_sha": "b0871cb5d0ddc4f8e02ea9153fb45b86c0b51daa",
+      "run_id": 47257037752,
+      "job_id": 144786817102,
+      "status": "PRE_MISSION_RED_JOINED",
+      "receiver_run": 47257147283
     },
     "watchdog_report": "docs/reports/smartdish/e/automation/MVP_U04_WATCHDOG_AND_CI_TERMINAL_CYCLE2_EDU_KO.md",
     "prior_native_ci": {
@@ -1577,6 +1571,12 @@
       },
       "latest_terminal": "docs/reports/smartdish/e/automation/evidence/mvp_live_terminal_47255709847/join.json"
     },
-    "actual_live_terminal_transports": 1
+    "actual_live_terminal_transports": 2,
+    "stop_odom_repair": {
+      "status": "PRE_MISSION_FIXTURE_RED_JOINED_RETRY_REQUESTED",
+      "receipt": "docs/reports/smartdish/e/automation/evidence/mvp_stop_preflight_47257147283/join.json",
+      "model_calls": 0,
+      "original_safety_contract_unchanged": true
+    }
   }
 }
