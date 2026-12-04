@@ -2015,7 +2015,7 @@
       "status": "ACTIVE",
       "automation_extension": "PARK_UNTIL_PRODUCT_COMPLETE",
       "product_plan": "docs/plans/SMARTDISH_MVP_RTF80_PRODUCT_FIRST_KO.md",
-      "product_pin": "31aceaa7072fa2fe411fa1a579780f88eccb5366",
+      "product_pin": "97ac57c9f784a62d06def0f9179bcf8894f337b9",
       "rtf_target": 0.8,
       "existing_relay_only": true,
       "ai_on_capture_hold": true,
@@ -2038,7 +2038,21 @@
       "strict_b": "NOT_RUN",
       "owner_acceptance": "HOLD"
     },
-    "active_local_diagnostic": null,
+    "active_local_diagnostic": {
+      "source_sha": "97ac57c9f784a62d06def0f9179bcf8894f337b9",
+      "tested_source_sha": "4370ab5f279d1beffa252f836eb0fe62c31341a9",
+      "run_id": "20261204T062500Z-306004",
+      "job_id": "job_58de1ec736ac",
+      "host": "DESKTOP-EDHHFAG",
+      "status": "SENTINELX_BACKGROUND_REQUEST_ACCEPTED",
+      "wall_limit_s": 1200,
+      "profile": "MVP_LIGHT_INTEGRATED",
+      "scope": "OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY",
+      "product_acceptance": false,
+      "owner_acceptance": "HOLD",
+      "strict_b": "NOT_RUN",
+      "archive_expected": "~/.local/state/smartdish-e-product/97ac57c9f784a62d06def0f9179bcf8894f337b9/runs/20261204T062500Z-306004/a04-live.tar.gz"
+    },
     "integration_plan": {
       "path": "docs/plans/SMARTDISH_MVP_LIGHT_INTEGRATED_PROFILE_KO.md",
       "required": [
@@ -2052,7 +2066,7 @@
       "i1_prep_run": 47275928371,
       "i1_product_pin": "b025330e6895a69b99697363141d5662b4e9ba3e",
       "i1_component_run": 47276636858,
-      "i1_status": "ACTUAL_TERMINAL_RED_JOINED_POSE_REPAIR_PENDING",
+      "i1_status": "FRESH_ORIGINAL_POSE_COMPONENT_PASS_LOCAL_REQUEST_ACCEPTED",
       "i2_offline_actual_config": "PASS_ONLY_BATCH_1500",
       "i3_status": "EXISTING_FULL_ROUTE_HOLD",
       "i2_preparation": {
@@ -2076,7 +2090,9 @@
         "full_route": "HOLD"
       },
       "i1_e_status": "PREP_ONLY_PENDING_I1_QUALIFICATION",
-      "product_plan_pin": "11ba492ad7dd30bd4e7ab5e2b145c3e24d14752d"
+      "product_plan_pin": "11ba492ad7dd30bd4e7ab5e2b145c3e24d14752d",
+      "i1_repair_ci": 47280384843,
+      "i1_repair_source": "4370ab5f279d1beffa252f836eb0fe62c31341a9"
     },
     "i0_actual": {
       "source_sha": "43fe9986af2cea300a068d9c242478b5895a1e30",
