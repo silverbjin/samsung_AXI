@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "branch": "feat/smartdish-mvp-runtime-lightweight",
+  "base_sha": "50c5ecffd304e5489740e34240a1e122d65dd48f",
+  "scope": "MVP_ARCHITECTURE_DESIGN_AUDIT_NOT_PRODUCT_ACCEPTANCE",
+  "gates": {
+    "G00": "DESIGN_AUDIT_COMPLETE",
+    "G01": "NOT_RUN",
+    "G02": "NOT_RUN",
+    "G03": "NOT_RUN",
+    "G04": "NOT_RUN",
+    "G05": "NOT_RUN",
+    "G06": "NOT_RUN",
+    "G07": "NOT_RUN"
+  },
+  "policy": {
+    "front_rgb": "REMOVE_CANDIDATE",
+    "tray_rgb": "POST_LOAD_CAPTURE_ONLY_640X480",
+    "qa_full": "PRESERVE",
+    "mvp_light": "CANDIDATE_NOT_ACTIVE",
+    "dynamic_dishes": 3,
+    "gui": true,
+    "safety": "EXISTING_UNTIL_QUALIFIED_REPLACEMENT",
+    "sentinelx_job_timeout_s": 1200,
+    "paid_fallback": false
+  },
+  "camera_history": {
+    "front_removed": "3ab41464e3cedad6a123deeb3add4b3376a9435f",
+    "front_restored": "ad35cd1d22494430448d623f41855f692fcefeff",
+    "trigger_opt_in": "3aae4c64ef6fb6959160a75a86becbedd3a7387c",
+    "p3_baseline": "4b883d2c84c48be67e842d69405de6d416cc632a",
+    "r08_baseline_rtf": 0.459386,
+    "r08_trigger_rtf": 0.457368
+  },
+  "next": {
+    "status": "READY_MVP_G01_CAMERA_POLICY_AND_PHASE_CONTRACT",
+    "claim": null,
+    "job": null
+  },
+  "goal_pass": false,
+  "owner_acceptance": "HOLD",
+  "product_acceptance": false,
+  "automation_activation": false,
+  "report": "docs/plans/SMARTDISH_MVP_RUNTIME_LIGHTWEIGHT_KO.md"
+}
