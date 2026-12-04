@@ -12,6 +12,10 @@ on:
       - 'scripts/smartdish_qw02_camera_policy.py'
       - 'tests/test_smartdish_mvp_g01_camera.py'
       - '.github/workflows/smartdish-mvp-g01.yml'
+      - 'scripts/smartdish_mvp_owner_ecm_diag.py'
+      - 'scripts/smartdish_mvp_sentinelx_ecm.py'
+      - 'scripts/smartdish_e_product_owner_off_ui.py'
+      - 'scripts/smartdish_e_sentinelx_off_profile.py'
 permissions:
   contents: read
 jobs:
@@ -33,7 +37,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_g01_runtime.py' -v 2>&1 | tee proof/runtime.log
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_owner_ecm_diag.py' -v 2>&1 | tee proof/owner_diag.log
           bash -n scripts/smartdish_e_product_owner_once.sh
-          python3 -m py_compile scripts/smartdish_mvp_owner_ecm_diag.py scripts/smartdish_mvp_owner_ecm_review.py scripts/smartdish_e_product_supervisor.py
+          python3 -m py_compile scripts/smartdish_mvp_owner_ecm_diag.py scripts/smartdish_mvp_owner_ecm_review.py scripts/smartdish_e_product_supervisor.py scripts/smartdish_mvp_sentinelx_ecm.py scripts/smartdish_e_product_owner_off_ui.py scripts/smartdish_e_product_mode.py
           python3 -m py_compile scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_session.py src/smartdish_robot/smartdish_robot/product_runtime.py
       - name: Record bounded CI result
         if: always()

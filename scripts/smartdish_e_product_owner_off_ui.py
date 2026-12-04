@@ -36,10 +36,14 @@ def run(out):
     if delegated:
         import socket
         required=("SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER","SMARTDISH_E_RTF05_OFFLINE_TF","SMARTDISH_E_RTF06_TF_INGRESS","SMARTDISH_E_RTF07_PASSIVE_RVIZ")
-        if os.geteuid()==0 or socket.gethostname().lower()!="desktop-edhhfag" or any(os.environ.get(k)!="1" for k in required) or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST":
+        if os.geteuid()==0 or socket.gethostname().lower()!="desktop-edhhfag" or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST":
             raise RuntimeError("E_SENTINELX_DEV_OFF_SCOPE")
         from smartdish_e_sentinelx_off_profile import profile
         delegated_profile=profile(os.environ)
+        if delegated_profile=="MVP_ECM_DIAG":
+            from smartdish_mvp_owner_ecm_diag import release
+            release(Path(__file__).resolve().parents[1],os.environ["SMARTDISH_E_SOURCE_SHA"])
+        elif any(os.environ.get(k)!="1" for k in required):raise RuntimeError("E_SENTINELX_DEV_OFF_SCOPE")
         from smartdish_e_arch_request_transport import snapshot
     import tkinter as tk
     import rclpy

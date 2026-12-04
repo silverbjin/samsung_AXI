@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_G06_WSL2_OWNER_ECM_DIAGNOSTIC_LOCAL_EXECUTION_HOLD",
+    "status": "WAIT_MVP_G06_SENTINELX_DELEGATED_COMPONENT_JOIN",
     "claim": null,
     "job": null
   },
@@ -592,7 +592,7 @@
     "full_automation_development": "PARK"
   },
   "owner_diagnostic": {
-    "status": "COMPONENT_PASS_RELEASED_DIAGNOSTIC_ONLY_LOCAL_HOLD",
+    "status": "SENTINELX_NAMED_PROFILE_COMPONENT_PENDING",
     "ecm_reference_run": 47263276014,
     "compact": "PARK",
     "scope": "OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY",
@@ -603,7 +603,17 @@
     "release_path": "docs/reports/smartdish/e/performance/MVP_G06_OWNER_DIAGNOSTIC_RELEASE.json",
     "tested_source_sha": "bc65e048a38828616e01f63728738cdd068d01d8",
     "component_run": 47270052903,
-    "local_blocker": "SENTINELX_WSL_NOT_ALLOWLISTED_NO_APPROVED_ACTIVE_SMARTDISH_SCHEDULED_TASK_OR_FLOCK_PROOF",
-    "rtf_native": "NOT_MEASURED"
+    "local_blocker": "COMPONENT_AND_EXACT_RUN_RELEASE",
+    "rtf_native": "NOT_MEASURED",
+    "sentinelx_preflight": {
+      "host": "DESKTOP-EDHHFAG",
+      "uid": 1000,
+      "distro": "Ubuntu-24.04",
+      "display": true,
+      "lock_probe": "FREE_THEN_RELEASED",
+      "sim_process_count": 0,
+      "script_run": "APPROVED_POWERSHELL_WSL_PATH",
+      "policy_changed": false
+    }
   }
 }

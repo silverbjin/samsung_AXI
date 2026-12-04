@@ -38,8 +38,10 @@ def no_ai_session(p, evidence, dds, d_events, ui, ui_result, request_id, *, owne
             require(ui_result.get("operator_scope")=="SENTINELX_DEV_OFF" and ui_result.get("owner_acceptance")=="REVIEW_REQUIRED" and len(delegation)==1,"E_SENTINELX_DEV_OFF_RECEIPT")
             mark=delegation[0];body=mark["body"]
             require(body.get("scope")=="SENTINELX_DEV_OFF" and body.get("source_sha")==evidence.get("source_sha") and body.get("run_id")==evidence.get("run_id") and body.get("table_id")=="T03" and body.get("ai_enabled") is False and body.get("owner_acceptance")=="HOLD" and body.get("transport",{}).get("ready") is True,"E_SENTINELX_DEV_OFF_IDENTITY")
-            from smartdish_e_sentinelx_off_profile import D,QW
-            require(body.get("execution_profile",D) in (D,QW),"E_SENTINELX_OFF_PROFILE_RECEIPT")
+            from smartdish_e_sentinelx_off_profile import D,QW,MVP
+            from smartdish_mvp_owner_ecm_diag import SCOPE
+            chosen=body.get("execution_profile",D)
+            require(chosen in (D,QW) or (chosen==MVP and evidence.get("scope")==SCOPE and evidence.get("product_acceptance") is False),"E_SENTINELX_OFF_PROFILE_RECEIPT")
             publish=[x for x in ui if x["event"]=="request_transport_at_publish"]
             request=[x for x in ui if x["event"]=="request"][0]
             require(len(publish)==1 and publish[0]["body"].get("ready") is True and mark["steady_s"]<=publish[0]["steady_s"]<=request["steady_s"],"E_SENTINELX_DEV_OFF_TRANSPORT")

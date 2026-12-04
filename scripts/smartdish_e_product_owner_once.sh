@@ -218,10 +218,11 @@ fi
 if [[ "${SMARTDISH_E_SENTINELX_DEV_OFF:-0}" != 0 ]]; then
   [[ "${SMARTDISH_E_SENTINELX_DEV_OFF}" == 1 && "$MODE" == --off-test &&
      "$EUID" != 0 && "$(hostname | tr '[:upper:]' '[:lower:]')" == desktop-edhhfag &&
-     "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" == 1 &&
+     ( ( "$MVP_DIAG" == 1 && "${SMARTDISH_E_SENTINELX_OFF_PROFILE:-}" == MVP_ECM_DIAG ) ||
+     ( "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" == 1 &&
      "${SMARTDISH_E_RTF05_OFFLINE_TF:-0}" == 1 &&
      "${SMARTDISH_E_RTF06_TF_INGRESS:-0}" == 1 &&
-     "${SMARTDISH_E_RTF07_PASSIVE_RVIZ:-0}" == 1 ]] || { echo E_SENTINELX_DEV_OFF_SCOPE; exit 2; }
+     "${SMARTDISH_E_RTF07_PASSIVE_RVIZ:-0}" == 1 ) ) ]] || { echo E_SENTINELX_DEV_OFF_SCOPE; exit 2; }
   PYTHONPATH="$WORK/scripts" /usr/bin/python3 -c 'from smartdish_e_sentinelx_off_profile import profile; import os; print("E_SENTINELX_OFF_PROFILE="+profile(os.environ))' || { echo E_SENTINELX_DEV_OFF_SCOPE; exit 2; }
   echo 'E_SENTINELX_DEV_OFF_DELEGATED_TTY; final_owner_acceptance=HOLD'
 fi

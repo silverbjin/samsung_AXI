@@ -2,8 +2,13 @@
 PROFILE_FLAG="SMARTDISH_E_SENTINELX_OFF_PROFILE"
 D="RTF07_D"
 QW="QW03_05_NATIVE"
+MVP="MVP_ECM_DIAG"
 def profile(env):
     p=env.get(PROFILE_FLAG,D)
+    if p==MVP:
+        from smartdish_mvp_owner_ecm_diag import selected,delegated
+        if not selected(env) or not delegated(env):raise RuntimeError("E_SENTINELX_OFF_PROFILE")
+        return p
     if p not in (D,QW):raise RuntimeError("E_SENTINELX_OFF_PROFILE")
     if any(env.get(k)!="1" for k in ("SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER","SMARTDISH_E_RTF05_OFFLINE_TF","SMARTDISH_E_RTF06_TF_INGRESS","SMARTDISH_E_RTF07_PASSIVE_RVIZ")):
         raise RuntimeError("E_SENTINELX_OFF_FLAGS")
