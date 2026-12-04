@@ -7,10 +7,10 @@
     "G00": "DESIGN_AUDIT_COMPLETE",
     "G01": "OFF_FULL_ROUTE_NATIVE_CI_CANDIDATE_PASS_AI_ON_HOLD",
     "G02": "LIVE_AUTHORITY_AUDIT_STARTED",
-    "G03": "COMPACT_CONTACT_AND_WAIT_DETAIL_NATIVE_SCREEN_REQUESTED",
+    "G03": "COMPACT_QA_ROUTE_PASS_RTF_NO_GAIN_PARK",
     "G04": "ECM_SCREEN_ACTUAL_ROUTE_PASS_POSITIVE_DIAGNOSTIC_NOT_ACCEPTANCE",
     "G05": "NOT_RUN",
-    "G06": "NOT_RUN",
+    "G06": "OWNER_ECM_DIAGNOSTIC_ADMISSION_PREPARATION",
     "G07": "NOT_RUN"
   },
   "policy": {
@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_G03_G04_COMPACT_QA_NATIVE_TERMINAL_JOIN",
+    "status": "READY_MVP_G06_OWNER_ECM_NATIVE_RTF_DIAGNOSTIC_PREPARATION",
     "claim": null,
     "job": null
   },
@@ -522,13 +522,49 @@
         "receiver_run": 47264864388
       },
       "compact_qa": {
-        "status": "REQUESTED",
+        "status": "ACTUAL_ROUTE_PASS_NO_RTF_GAIN_PARK",
         "parent": "dc64f4fb2f1f42e6528b6c092c189805701886c6",
         "source_ecm_screen": "863892095413f517ef2786708d69fbe2fe6ea7a1",
         "scope": "ECM_OFF_CONTACT_NORMAL_AGGREGATE_AND_WAIT_DIAGNOSTIC_AGGREGATE_NOT_ACCEPTANCE",
         "live_guards": "UNCHANGED",
         "owner_acceptance": "HOLD",
-        "strict_b": "NOT_RUN"
+        "strict_b": "NOT_RUN",
+        "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_compact_qa_47267615061/join.json",
+        "run_id": 47267615061,
+        "dds_rtf": {
+          "TO_TABLE": {
+            "samples": 44027,
+            "sim_s": 44.26,
+            "wall_s": 53.789891115,
+            "rtf": 0.822831187841121,
+            "cpu_s": 197.88763,
+            "avg_cores": 3.798911620140851
+          },
+          "TO_RETURN": {
+            "samples": 64554,
+            "sim_s": 64.686,
+            "wall_s": 110.924552187,
+            "rtf": 0.5831531317877251,
+            "cpu_s": 393.408913,
+            "avg_cores": 3.6046129332273615
+          },
+          "TO_HOME": {
+            "samples": 51131,
+            "sim_s": 51.444,
+            "wall_s": 63.570834779,
+            "rtf": 0.8092390194157726,
+            "cpu_s": 240.089302,
+            "avg_cores": 3.8039829576613973
+          },
+          "ALL_ACTIVE": {
+            "samples": 180101,
+            "sim_s": 180.887,
+            "wall_s": 256.460127826,
+            "rtf": 0.7053221158913485,
+            "cpu_s": 941.113259,
+            "avg_cores": 3.6848846318188486
+          }
+        }
       }
     }
   },

@@ -1,0 +1,116 @@
+{
+  "source_sha": "f89f2838ecd48a1fb6fce7fa1818719ef35e805c",
+  "run_id": 47267615061,
+  "attempt": 1,
+  "job_id": 144822021387,
+  "terminal_job_id": 144825673392,
+  "artifact_id": 15810540313,
+  "terminal_artifact_id": 15809044184,
+  "artifact_sha256": "c12ef130688c99799ced0650e56e6fd66dcc767b00d2e0781f18386ee98a0bf2",
+  "terminal_artifact_sha256": "4d3d93f495c799263ad69ba70fb7ab34341cbdc45be5ab55a138a39338a154a7",
+  "archive_sha256": "1691958e79b89dfb7140dfea6bb86ceea110a21ed07935e228539b8186e022ed",
+  "terminal_receipt_sha256": "20cb8c3ed58e7fb0211de0d928335b8c78fb65deb31b0a453b0ffb05e4d2cd92",
+  "evidence_sha256": "5f4fba56c268b9bbd7bd3f59404bc905f53aea07624a045b2c3971ad01614512",
+  "raw_files": 117,
+  "crc_verified": true,
+  "result": "success",
+  "first_fault": null,
+  "scope": "HEADLESS_CI_DDS_CLOCK_DIAGNOSTIC_NOT_OWNER_NATIVE_RTF_ACCEPTANCE",
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "mode": "OFF",
+  "camera_frames": 0,
+  "trigger_count": 0,
+  "ai_dds_events": 0,
+  "ai_artifacts": 0,
+  "actual_goal_count": 3,
+  "direct_velocity_commands": 0,
+  "loaded_unloaded_ids": [
+    "158",
+    "163",
+    "168"
+  ],
+  "runtime_ecm_pass": false,
+  "strict_b_independent_qa": "NOT_RUN",
+  "runtime_raw_stop_dwell_s": [
+    1.310698118,
+    1.319786908,
+    1.31120918
+  ],
+  "lifecycle_ack": 3,
+  "cleanup_exit": 0,
+  "rtf_native": "NOT_MEASURED",
+  "dds_metrics": {
+    "TO_TABLE": {
+      "samples": 44027,
+      "sim_s": 44.26,
+      "wall_s": 53.789891115,
+      "rtf": 0.822831187841121,
+      "cpu_s": 197.88763,
+      "avg_cores": 3.798911620140851
+    },
+    "TO_RETURN": {
+      "samples": 64554,
+      "sim_s": 64.686,
+      "wall_s": 110.924552187,
+      "rtf": 0.5831531317877251,
+      "cpu_s": 393.408913,
+      "avg_cores": 3.6046129332273615
+    },
+    "TO_HOME": {
+      "samples": 51131,
+      "sim_s": 51.444,
+      "wall_s": 63.570834779,
+      "rtf": 0.8092390194157726,
+      "cpu_s": 240.089302,
+      "avg_cores": 3.8039829576613973
+    },
+    "ALL_ACTIVE": {
+      "samples": 180101,
+      "sim_s": 180.887,
+      "wall_s": 256.460127826,
+      "rtf": 0.7053221158913485,
+      "cpu_s": 941.113259,
+      "avg_cores": 3.6848846318188486
+    }
+  },
+  "route_match": {
+    "TO_TABLE": {
+      "start_m": 0,
+      "end_m": 0.008310196,
+      "max_m": 0.054395296,
+      "length_delta_pct": 0.022310414,
+      "pass": true
+    },
+    "TO_RETURN": {
+      "start_m": 0.008310196,
+      "end_m": 0.004233709,
+      "max_m": 0.087637715,
+      "length_delta_pct": 0.274127446,
+      "pass": true
+    },
+    "TO_HOME": {
+      "start_m": 0.004233709,
+      "end_m": 0.014306984,
+      "max_m": 0.038779933,
+      "length_delta_pct": 1.859663686,
+      "pass": true
+    }
+  },
+  "raw_bytes": 43760279,
+  "ecm_screen_raw_bytes": 85651874,
+  "contact_omitted": 116909,
+  "retained_contact_rows": 0,
+  "wait_counts": {
+    "TF_WAIT": 2671,
+    "DISH_QUEUE_WAIT": 13307
+  },
+  "receiver_run": 47268764326,
+  "receiver_artifact": 15810052445,
+  "receiver_receipt_sha256": "caae0e226348f8ec7154dd98bd4e3ec6d6b76ca6736ad655e883052addd030ee",
+  "auto_reconcile": "ee8d73df3e3a801078e697d684f6eafe734bbac8",
+  "auto_seal": "744ebaecde5bb5d3c4b0b6b9cb62cfffc76f3332",
+  "next_run": 47268885942,
+  "next_result": "HOLD_UNREGISTERED_RAW_REVIEW",
+  "decision": "PARK_COMPACT_QA_KEEP_ECM_SCREEN_REFERENCE"
+}
