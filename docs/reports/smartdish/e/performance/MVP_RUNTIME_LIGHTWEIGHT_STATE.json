@@ -33,15 +33,8 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I2_EXACT_LOCAL_DIAGNOSTIC_DISPATCH",
-    "claim": {
-      "scope": "OWNER_WSL2_GUI_MVP_I2_MPPI1500_PHYSICAL_DIAGNOSTIC_ONLY",
-      "run_id": "20261204T100315Z-306023",
-      "tested_source_sha": "1d7e9f5575d5a3301a68c40cb50d902540c94d57",
-      "wall_limit_s": 1200,
-      "owner_acceptance": "HOLD",
-      "product_acceptance": false
-    },
+    "status": "READY_MVP_I3_NATIVE_INGRESS_ISOLATED_QUALIFICATION_PREPARATION",
+    "claim": null,
     "job": null
   },
   "goal_pass": false,
@@ -1277,7 +1270,7 @@
       }
     },
     "i2_runtime_admission": {
-      "status": "COMPONENT_JOIN_AND_STATIC_EQUIVALENCE_PASS_EXACT_DIAGNOSTIC_RELEASE",
+      "status": "ACTUAL_TERMINAL_JOINED_PHYSICAL_HOLD",
       "scope": "OWNER_WSL2_GUI_MVP_I2_MPPI1500_PHYSICAL_DIAGNOSTIC_ONLY",
       "baseline_source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
       "baseline_run_id": "20261204T064200Z-306005",
@@ -1298,16 +1291,163 @@
         "unique_tests": 112,
         "crc_verified": true
       },
-      "runtime_activation": false,
-      "local_dispatch_authorized": true,
+      "runtime_activation": true,
+      "local_dispatch_authorized": false,
       "strict_b": "NOT_RUN",
       "product_acceptance": false,
       "owner_acceptance": "HOLD",
       "tested_source_sha": "1d7e9f5575d5a3301a68c40cb50d902540c94d57",
       "equivalence_receipt_sha256": "914396d7049d0fad2055c5858356af9a017c721b71c8bf6569ddb6e1073f2674",
       "run_id": "20261204T100315Z-306023",
-      "live_candidate_parameter": "NOT_MEASURED",
-      "candidate_physical_qa": "NOT_RUN"
+      "live_candidate_parameter": 1500,
+      "candidate_physical_qa": "FAIL_TRAY_SUPPORT_STEP_UNPROVEN",
+      "promotion": false,
+      "actual": {
+        "scope": "MVP_I2_ACTUAL_MATCHED_RTF_PHYSICAL_HOLD_NOT_ACCEPTANCE",
+        "source_sha": "34a27362e104d8c4b358b11e023f23012c19010d",
+        "run_id": "20261204T100315Z-306023",
+        "job_id": "job_2cee08df01cf",
+        "claim": {
+          "scope": "OWNER_WSL2_GUI_MVP_I2_MPPI1500_PHYSICAL_DIAGNOSTIC_ONLY",
+          "run_id": "20261204T100315Z-306023",
+          "tested_source_sha": "1d7e9f5575d5a3301a68c40cb50d902540c94d57",
+          "wall_limit_s": 1200,
+          "owner_acceptance": "HOLD",
+          "product_acceptance": false
+        },
+        "controller_parent": "0ff3e88eb02499d2c98e450eba9b7edcd81791c0",
+        "component_run": 47312181955,
+        "exit_code": 1,
+        "duration_s": 513.55,
+        "archive_sha256": "c2918715b0baf5c2bcb8010353a6c0f5de369c355f8c3d7fd35cdce8891c7b11",
+        "archive_bytes": 154245116,
+        "archive_index_verified": true,
+        "internal_files": 151,
+        "evidence_sha256": "b315cc8aac406684f00f67743679bc932ea19cfbcabbb337d917a40588297364",
+        "terminal_receipt_sha256": "2b9499b50226a50b3c3ab51877e69dee24d10960485aaeabc5b09f5d032d064e",
+        "raw_review_sha256": "cc71e58dde967aff2880fd6c1fad297576d6c33666576ce4e974b70ed007b235",
+        "strict_step_receipt_sha256": "b19ff4b08b23a733ba875e303cd8971ccfeda05bfaf7686a15d1267a4f9c7685",
+        "baseline_source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+        "baseline_run_id": "20261204T064200Z-306005",
+        "baseline_archive_sha256": "5abc7cde0e0c634e89afe5740375e0e322e70379578e68a6f4bf2ff0913a2c20",
+        "normalized_world_sha256": "30a3395f64d2e41ee1522b510fd9d8e920eb756d051a81992a70d1278ffbe46c",
+        "observer_binary_identical": "de796421570dda5870531bad8c0fd61caca8129630c8c732bf91849e4265bc4f",
+        "exact_yaml_single_factor": true,
+        "live_batch": 1500,
+        "route_contract_equal": true,
+        "goal_uuids": [
+          "9dc0d0aca4f94e76ab5ab4b019741b61",
+          "b46432194a9c42fdb0acaafb57f5ba63",
+          "cb893c06bf1f4258a5cd482b33c4ab38"
+        ],
+        "raw_stop_replay": "3_OF_3_PASS",
+        "stop_callbacks": 9658,
+        "transfer_ids": [
+          158,
+          163,
+          168
+        ],
+        "zero_camera": true,
+        "zero_ai": true,
+        "direct_velocity_commands": 0,
+        "lifecycle_ack": 3,
+        "residual": 0,
+        "first_error": "E_LAUNCH_CHILD_EXIT_UNPROVEN",
+        "strict_physical": "FAIL_TRAY_SUPPORT_STEP_UNPROVEN",
+        "missing_tray_stamps_ns": [
+          79407000000,
+          79820000000
+        ],
+        "max_consecutive_missing": 1,
+        "loaded_center_max_m": 0.002932634525381192,
+        "loaded_clearance_min_m": 0.40969686689463586,
+        "loaded_mast_min_m": 0.010035139398289983,
+        "tail": {
+          "raw_sha256": "ba29b04934897a1edb9c1ecc2b2a42ebb50bc5fa4861e43c2b74d30b5020ec6b",
+          "derivative_sha256": "9659d24490fda667185db4c25417ba8978f742e6f5f08f975375bed53e247852",
+          "excluded_line": 216833,
+          "fields": 22,
+          "sim_ns": 216832000000,
+          "sha256": "339adaa3bb77fc3d9c7448710a037f2373a36762ebee5c282d295cd68d932c78"
+        },
+        "legs": [
+          {
+            "leg": "TO_TABLE",
+            "baseline_rtf": 0.5054615125336596,
+            "candidate_rtf": 0.6042837446900386,
+            "delta_pp": 9.882223215637909,
+            "route": {
+              "start_m": 0,
+              "end_m": 0.04969249830458813,
+              "max_resampled_m": 0.06950678759541477,
+              "length_relative": 0.011071769792318976,
+              "matched": true
+            },
+            "physics_samples": 44726,
+            "tray_support_steps": 0,
+            "ground_support_steps": 44726
+          },
+          {
+            "leg": "TO_RETURN",
+            "baseline_rtf": 0.3070544552721036,
+            "candidate_rtf": 0.35050872160952484,
+            "delta_pp": 4.345426633742122,
+            "route": {
+              "start_m": 0.04969249830458813,
+              "end_m": 0.0034122651858880504,
+              "max_resampled_m": 0.05639566900400995,
+              "length_relative": 0.007095137444390677,
+              "matched": true
+            },
+            "physics_samples": 68405,
+            "tray_support_steps": 68403,
+            "ground_support_steps": 68405
+          },
+          {
+            "leg": "TO_HOME",
+            "baseline_rtf": 0.5480052143886113,
+            "candidate_rtf": 0.6129899858159773,
+            "delta_pp": 6.498477142736602,
+            "route": {
+              "start_m": 0.0034122651858880504,
+              "end_m": 0.008075948216721501,
+              "max_resampled_m": 0.09459308480588761,
+              "length_relative": 0.0237783345477604,
+              "matched": true
+            },
+            "physics_samples": 60610,
+            "tray_support_steps": 0,
+            "ground_support_steps": 60610
+          }
+        ],
+        "all_active": {
+          "baseline_rtf": 0.4169015230064736,
+          "candidate_rtf": 0.4745452967454994,
+          "delta_pp": 5.76437737390258
+        },
+        "history": {
+          "classification": "KNOWN_INTERMITTENT_POSITIVE_CONTACT_EVIDENCE_GAP_NOT_VERIFIER_REGRESSION",
+          "dbg43": "4a32ac019406a2b496efc5b386e9e79c3a76aa65",
+          "p4_repeat": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+          "strict_verifier_blob": "0056c6ceb8d9a3ced37dac94cb06263befa939eb",
+          "same_blob_refs": [
+            "ce5c5b2b9cd7f17a8bb5601bce4a531c829b0b8b",
+            "50c5ecffd304e5489740e34240a1e122d65dd48f"
+          ],
+          "main_lookup": "ECM_FILE_NOT_FOUND",
+          "cause": "NOT_ESTABLISHED"
+        },
+        "decision": "I2_OBSERVED_POSITIVE_RTF_HOLD_STRICT_PHYSICAL_NO_PROMOTION_NO_BLIND_RETRY",
+        "strict_b": "NOT_RUN",
+        "owner_acceptance": "HOLD",
+        "product_acceptance": false,
+        "goal_pass": false,
+        "next": "READY_MVP_I3_NATIVE_INGRESS_ISOLATED_QUALIFICATION_PREPARATION",
+        "local_dispatch_authorized": false,
+        "automatic_repair_cycles_added": 0
+      },
+      "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i2_20261204T100315Z-306023/join.json",
+      "report": "docs/reports/smartdish/e/performance/MVP_I2_MPPI1500_ACTUAL_PHYSICAL_HOLD_EDU_KO.md"
     }
   },
   "ecm_route_reversal": {
