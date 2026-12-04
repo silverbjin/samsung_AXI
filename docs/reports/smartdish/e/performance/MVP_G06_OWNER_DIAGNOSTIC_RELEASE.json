@@ -1,6 +1,6 @@
 {
   "status": "COMPONENT_QUALIFIED_EXPLICIT_DIAGNOSTIC_ONLY",
-  "tested_source_sha": "e8f92c5e14090e6c33c564a9ff406e89a8d8fbe8",
+  "tested_source_sha": "e42865b79f0c3e683ad3f661598434299a432905",
   "component_run": 47283176405,
   "component_job": 144873447478,
   "terminal_job": 144873610216,
@@ -33,12 +33,16 @@
   "host": "DESKTOP-EDHHFAG",
   "wall_limit_s": 1200,
   "owner_acceptance": "HOLD",
-  "local_runtime": "EXACT_PAIR_A_THEN_B_ONLY",
+  "local_runtime": "EXACT_PAIR_B_THEN_A_SCHEDSTAT_ONLY",
   "ecm_comparison": {
     "scope": "OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY",
     "arms": {
-      "A_ON": "20261204T064200Z-306005",
-      "B_OFF": "20261204T064200Z-306006"
+      "A_ON": "20261204T092400Z-306022",
+      "B_OFF": "20261204T092400Z-306021"
     }
-  }
+  },
+  "component_source_sha": "e8f92c5e14090e6c33c564a9ff406e89a8d8fbe8",
+  "qualified_baseline_pin": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+  "scheduler_scope": "READ_ONLY_GAZEBO_LEADER_SCHEDSTAT",
+  "local_regression_tests": 30
 }
