@@ -34,6 +34,7 @@ class A04Observer final : public gz::sim::System,
   std::array<std::string,4> models{{"waffle_pi","smartdish_product_dish_00","smartdish_product_dish_01","smartdish_product_dish_02"}};
   uint64_t rows=0;
   bool invalid=false;
+  bool detailedEcm=true;
   std::ofstream transportRows;
   std::mutex transportMutex;
   uint64_t transportCount=0;
@@ -59,12 +60,16 @@ class A04Observer final : public gz::sim::System,
   void Configure(const Entity &,const std::shared_ptr<const sdf::Element>&s,ECM &,gz::sim::EventManager &)override {
     if(!s||!s->HasElement("output"))return;
     auto prefix=s->Get<std::string>("output");
+    // Explicit diagnostic opt-out only. Default remains the strict full witness.
+    detailedEcm=!s->HasElement("detailed_ecm")||s->Get<bool>("detailed_ecm");
+    if(detailedEcm){
     ticks.open(prefix+"_ticks.tsv",std::ios::out|std::ios::trunc);
     identities.open(prefix+"_pairs.tsv",std::ios::out|std::ios::trunc);
     ticks<<"sim_ns\titeration\tdt_ns\tcontact_components\tpair_count\tpairs";
     for(const auto &n:models)for(const auto *k:{"id","x","y","z","qx","qy","qz","qw"})ticks<<'\t'<<n<<'_'<<k;
     ticks<<'\n'<<std::setprecision(17);
     identities<<"id1\tid2\tname1\tname2\n";
+    }
     if(s->HasElement("pose_transport_diagnostics")&&s->Get<bool>("pose_transport_diagnostics")){
       transportRows.open(prefix+"_pose_transport.tsv",std::ios::out|std::ios::trunc);
       transportRows<<"topic_model\tpose_name\tpose_stamp_ns\tvector_stamp_ns\treceive_steady_ns\tx\ty\tz\tqx\tqy\tqz\tqw\n"<<std::setprecision(17);
@@ -79,7 +84,7 @@ class A04Observer final : public gz::sim::System,
     }
   }
   void PostUpdate(const gz::sim::UpdateInfo &info,const ECM &ecm)override {
-    if(info.paused||!ticks||!identities||invalid)return;
+    if(!detailedEcm||info.paused||!ticks||!identities||invalid)return;
     auto ns=std::chrono::duration_cast<std::chrono::nanoseconds>(info.simTime).count();
     auto dt=std::chrono::duration_cast<std::chrono::nanoseconds>(info.dt).count();
     if(dt<=0)return;
