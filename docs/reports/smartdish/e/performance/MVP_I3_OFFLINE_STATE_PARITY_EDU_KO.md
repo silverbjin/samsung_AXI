@@ -1,0 +1,3 @@
+# I3 원본 기반 Decoder 및 SafetyInputState 동등성 검수
+
+6adad9ac063e312a009d0bc565739f8f71b3e8bc의 exact script blob을 검증하여 WSL2에서 기존 I2 archive 원본 419105개를 오프라인으로 처리했다. TO_TABLE 89740, TO_RETURN 206771, TO_HOME 122594. 원본 수신 시각, 기존 Python decoder와 C++ Contact Projection의 stamp/pair 순서, 기존 SafetyInputState의 상태를 1000개마다 및 구간 종료에서 대조했다. Contact 238219/238219, 실패0, 세 구간 state equal, input fault 없음. 기존 archive index에 있는 projection binary SHA 일치. SentinelX job_9a50cc8bba1d exit0 78.97초, result/terminal SHA256 독립 대조. 실제 DDS 수신 손실 64개 RED는 보존하며 이 결과는 transport 무손실, 실시간 CM/TF/STOP parity 또는 제품 인수가 아니다. 새로운 주행 없음. 기존 P4/QW 보존. 다음은 trace component CI 후 TO_RETURN 제한 진단으로 발행/수신 경계를 계측한다.

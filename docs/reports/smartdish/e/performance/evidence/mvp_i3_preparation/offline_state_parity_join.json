@@ -1,0 +1,48 @@
+{
+  "scope": "MVP_I3_OFFLINE_DECODER_STATE_PARITY_ONLY",
+  "tested_source_sha": "6adad9ac063e312a009d0bc565739f8f71b3e8bc",
+  "script_blob": "f9ed5c622ca7b28808a139709ed4ee0c27403d43",
+  "job_id": "job_9a50cc8bba1d",
+  "exit_code": 0,
+  "duration_s": 78.97,
+  "result_sha256": "9dfe8114db3b60266c107c1862d6492d98f93d8f89781f3b6415fa83b5087cb2",
+  "terminal_sha256": "db36b8a7f19663b36f65feeb8d096f34fae1c141a67e4bd1b0f1136b13666d91",
+  "source_sha": "34a27362e104d8c4b358b11e023f23012c19010d",
+  "source_run": "20261204T100315Z-306023",
+  "archive_sha256": "c2918715b0baf5c2bcb8010353a6c0f5de369c355f8c3d7fd35cdce8891c7b11",
+  "projection_sha256": "9fd0c3d9461ef5168394e4730f8f24b597d15973a61af45f66e9eaa5674e648e",
+  "windows": [
+    {
+      "leg": "TO_TABLE",
+      "records": 89740,
+      "contacts": 43563,
+      "equal": true
+    },
+    {
+      "leg": "TO_RETURN",
+      "records": 206771,
+      "contacts": 135144,
+      "equal": true
+    },
+    {
+      "leg": "TO_HOME",
+      "records": 122594,
+      "contacts": 59512,
+      "equal": true
+    }
+  ],
+  "records": 419105,
+  "projection": {
+    "attempted": 238219,
+    "decoded": 238219,
+    "failed": 0,
+    "complete": true
+  },
+  "all_input_faults_empty": true,
+  "contact_faults": null,
+  "hashes_verified": true,
+  "dds_zero_loss": "FAIL_FIRST_ACTUAL_REPLAY_64_MISSING",
+  "live_safety": "NOT_RUN",
+  "product_acceptance": false,
+  "motion_authorization": "NONE"
+}
