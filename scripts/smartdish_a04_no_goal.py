@@ -325,6 +325,10 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)
         latched=QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)
         state={"scan":0,"odom":0,"amcl":None,"footprints":{},"map":None,"odom_first":None,"odom_max":0.,"cmd_nonzero":0,"times":{}}
+        if owner_diag and evidence.get("mvp_owner_execution_profile")=="MVP_LIGHT_INTEGRATED":
+            from smartdish_mvp_odom_consumption import OdomConsumption
+            state["_odom_consumer"]=OdomConsumption(state)
+            phys.odom_consumer=state["_odom_consumer"].apply
         from smartdish_e_perf_scan_ingress import enabled,admit,ScanReceiver
         if enabled():
             admit(product=product_session is not None,owner=owner)
@@ -347,10 +351,10 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         def cmdvel(m):
             if max(abs(m.linear.x),abs(m.linear.y),abs(m.angular.z))>1e-5:state["cmd_nonzero"]+=1
         subs=[node.create_subscription(Clock,"/clock",clk,qos),
-              node.create_subscription(Odometry,"/odom",odom,qos_profile_sensor_data),
               node.create_subscription(PoseWithCovarianceStamped,"/amcl_pose",amcl,qos),
               node.create_subscription(OccupancyGrid,"/map",lambda m:state.update(map=m),latched),
               node.create_subscription(Twist,"/cmd_vel",cmdvel,qos)]
+        if "_odom_consumer" not in state:subs.append(node.create_subscription(Odometry,"/odom",odom,qos_profile_sensor_data))
         if scan_receiver is None:subs.append(node.create_subscription(LaserScan,"/scan",scan,qos_profile_sensor_data))
         if a.motion:
             subs.append(node.create_subscription(OccupancyGrid,"/a04/clearance_map",lambda m:state.update(clearance_map=m),latched))
@@ -792,6 +796,9 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         if stop_odom_ingress is not None:
             try:
                 sr=stop_odom_ingress.close();evidence["mvp_stop_odom_ingress"]=sr
+                if "_odom_consumer" in state:
+                    evidence["mvp_odom_consumption"]=state["_odom_consumer"].summary()
+                    save(out/"mvp_odom_consumption_receipt.json",evidence["mvp_odom_consumption"])
                 save(out/"mvp_stop_odom_ingress_receipt.json",sr)
                 require(sr["thread_joined"] and sr["error"] is None and sr["reported_lost"]==0,"MVP_STOP_ODOM_SHUTDOWN")
             except Exception as exc:

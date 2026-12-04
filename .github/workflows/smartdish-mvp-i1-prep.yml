@@ -1,0 +1,28 @@
+name: SmartDish MVP I1 Odom preparation
+on:
+  push:
+    branches: [feat/smartdish-mvp-i1-odom-prep]
+permissions:
+  contents: read
+jobs:
+  component:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -eo pipefail
+          mkdir -p proof
+          python3 -m unittest discover -s tests -p test_smartdish_mvp_odom_consumption.py -v 2>&1 | tee proof/consumption.log
+          python3 -m unittest discover -s tests -p test_smartdish_mvp_stop_odom_ingress.py -v 2>&1 | tee proof/stop.log
+          python3 -m unittest discover -s tests -p test_smartdish_e_product_odom.py -v 2>&1 | tee proof/raw_stop.log
+          python3 -m unittest discover -s tests -p test_smartdish_qw06_profile_candidate.py -v 2>&1 | tee proof/mppi.log
+          python3 -m unittest discover -s tests -p test_smartdish_qw_p4_mppi.py -v 2>&1 | tee proof/mppi_p4.log
+          python3 -m py_compile scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_session.py scripts/smartdish_mvp_odom_consumption.py src/smartdish_robot/smartdish_robot/product_runtime.py src/smartdish_robot/smartdish_robot/product_physics.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mvp-i1-prep-${{ github.run_id }}
+          path: proof/

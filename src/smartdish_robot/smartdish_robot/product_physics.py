@@ -24,6 +24,7 @@ class PhysicalOperations:
         self.guard=lambda:None
         # E opt-in witness only: observe original message at the same clock used by StopMonitor.
         self.odom_witness=None
+        self.odom_consumer=None
         self.odom_ingress=None
         self._odom_apply=None
 
@@ -60,6 +61,7 @@ class PhysicalOperations:
                 v=m.twist.twist.linear;w=m.twist.twist.angular
                 self.stop.observe(stamp,received,math.sqrt(v.x*v.x+v.y*v.y+v.z*v.z),
                                   math.sqrt(w.x*w.x+w.y*w.y+w.z*w.z))
+                if self.odom_consumer is not None:self.odom_consumer(m,received)
             except (ContractError,ValueError) as exc:self.callback_error=str(exc)
         def image(m):
             try:
