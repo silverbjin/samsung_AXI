@@ -73,12 +73,17 @@ elif [[ "$MODE" == cold ]]; then
   printf '%s\n' "$UP_PIN" > "$EVD/upstream_sha.txt"
   NAME="smartdish-e-cold-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT:-1}-$SMARTDISH_E_COLD_SLOT"
   # Same image ID, distinct fresh container + distinct job/partition, no apt inside cold runs.
+  DOMAIN=197; DISCOVERY=SUBNET
+  if [[ "${SMARTDISH_E_MVP_OFF_BASELINE:-0}" == 1 ]]; then
+    [[ "${GITHUB_REF_NAME:-}" == feat/smartdish-mvp-runtime-lightweight && "${SMARTDISH_E_MVP_PROFILE:-}" == MVP_LIGHT && "$SMARTDISH_E_COLD_SLOT" == 1 ]] || exit 2
+    DOMAIN=198; DISCOVERY=LOCALHOST
+  fi
   docker run --rm --name "$NAME" --entrypoint /bin/bash \
     -v "$ROOT:/work" -w /work \
     -e GITHUB_ACTIONS=true -e CI=true -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_SHA \
-    -e GITHUB_REF_NAME -e SMARTDISH_E_MVP_PROFILE \
+    -e GITHUB_REF_NAME -e SMARTDISH_E_MVP_PROFILE -e SMARTDISH_E_MVP_OFF_BASELINE \
     -e GITHUB_WORKSPACE=/work -e RESTAURANT_ROOT=/work -e SMARTDISH_E_COLD_SLOT -e SMARTDISH_E_STRESS_PROFILE \
-    -e ROS_DOMAIN_ID=197 -e GZ_PARTITION="smartdish_a04_e_${GITHUB_RUN_ID}_cold_${SMARTDISH_E_COLD_SLOT}_motion" \
+    -e ROS_DOMAIN_ID="$DOMAIN" -e ROS_AUTOMATIC_DISCOVERY_RANGE="$DISCOVERY" -e GZ_PARTITION="smartdish_a04_e_${GITHUB_RUN_ID}_cold_${SMARTDISH_E_COLD_SLOT}_motion" \
     -e LIBGL_ALWAYS_SOFTWARE=1 -e GALLIUM_DRIVER=llvmpipe -e LP_NUM_THREADS=2 -e QT_QPA_PLATFORM=xcb \
     "$TAG" scripts/smartdish_e_ci_cold_run.sh
 else

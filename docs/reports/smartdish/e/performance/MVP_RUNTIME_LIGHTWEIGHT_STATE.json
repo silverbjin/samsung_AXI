@@ -5,10 +5,10 @@
   "scope": "MVP_ARCHITECTURE_DESIGN_AUDIT_NOT_PRODUCT_ACCEPTANCE",
   "gates": {
     "G00": "DESIGN_AUDIT_COMPLETE",
-    "G01": "RUNTIME_WIRING_COMPONENT_PASS_NATIVE_CI_PENDING",
-    "G02": "NOT_RUN",
-    "G03": "NOT_RUN",
-    "G04": "NOT_RUN",
+    "G01": "AI_ON_CAPTURE_HOLD_OFF_BASELINE_REQUESTED",
+    "G02": "LIVE_AUTHORITY_AUDIT_STARTED",
+    "G03": "LIVE_AUTHORITY_AUDIT_STARTED",
+    "G04": "QA_ONLY_BOUNDARY_AUDIT_STARTED",
     "G05": "NOT_RUN",
     "G06": "NOT_RUN",
     "G07": "NOT_RUN"
@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_G01_CAPTURE_COMMON_STALL_EXISTING_SOURCE_DIAGNOSTIC",
+    "status": "WAIT_MVP_AI_OFF_NATIVE_BASELINE_TERMINAL_JOIN",
     "claim": null,
     "job": null
   },
@@ -130,7 +130,7 @@
       "join_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_g01_wiring_ci_47249978112/join.json"
     },
     "native_ci": {
-      "status": "STOP_ODOM_NATIVE_RED_COMMON_MULTISTREAM_STALL_JOINED",
+      "status": "AI_OFF_BASELINE_REQUESTED",
       "scope": "ONE_CI_DOUBLE_ACTUAL_GAZEBO_CANDIDATE_NOT_ACCEPTANCE",
       "workflow": ".github/workflows/smartdish-mvp-g01-native.yml",
       "claim_id": null,
@@ -384,6 +384,16 @@
         "automatic_controller_ledger": true,
         "automatic_product_mirror": false,
         "full_autonomous_repair_cycles": 0
+      },
+      "ai_off_baseline": {
+        "status": "REQUESTED",
+        "request": ".github/smartdish/mvp_g01/native_request.json",
+        "scope": "HEADLESS_NATIVE_CI_NOT_WSL2_GUI_RTF_ACCEPTANCE",
+        "camera_frames_expected": 0,
+        "ai_calls_expected": 0,
+        "live_guards": "UNCHANGED",
+        "ecm": "FULL_RETAINED_FOR_FIRST_BASELINE",
+        "ai_on_capture_hold": true
       }
     }
   },

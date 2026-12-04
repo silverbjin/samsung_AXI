@@ -70,6 +70,11 @@ jobs:
               assert f["actual_first_fault"]=="test_real_gap_and_motion_reset: AssertionError: False is not true"
               assert f["terminal_receipt_sha256"]==c["terminal_receipt_sha256"]
               assert subprocess.check_output(["git","diff","HEAD^","HEAD","--","src/smartdish_robot/smartdish_robot","scripts/smartdish_a04_no_goal.py","scripts/smartdish_e_product_session.py","scripts/smartdish_mvp_g01_runtime.py"]).strip()==b""
+          if r.get("ai_off_baseline") is not None:
+              assert r["ai_off_baseline"]=={"mode":"OFF","scope":"FULL_ROUTE_BASELINE_QA_FULL_LIVE_GUARDS","capture_count":0,"rtf_owner_acceptance":False}
+              assert not any(k in r for k in ("retry","pose_repair","stop_odom_repair","stop_odom_retry"))
+              assert subprocess.check_output(["git","diff","HEAD^","HEAD","--","src/smartdish_robot","scripts/smartdish_a04_no_goal.py","scripts/smartdish_a04_motion.py","scripts/smartdish_e_product_session.py","scripts/smartdish_e_product_mode.py"]).strip()==b""
+              with open(os.environ["GITHUB_ENV"],"a") as env:env.write("SMARTDISH_E_MVP_OFF_BASELINE=1\n")
           assert j["crc_verified"] is True and j["product_acceptance"] is False
           assert j["terminal_receipt_sha256"]==r["terminal_receipt_sha256"]
           assert subprocess.check_output(["git","rev-parse","HEAD^"],text=True).strip()==r["source_parent"]
@@ -138,7 +143,15 @@ jobs:
               assert str(e["run_id"])==os.environ["GITHUB_RUN_ID"]
               assert e["verdict"]=="E_MVP_G01_RUNTIME_CANDIDATE_NOT_ACCEPTANCE"
               assert e["product_acceptance"] is False
-              assert e["mvp_camera_observer"]["frames"]==1
+              expected=0 if e.get("ai_enabled") is False else 1
+              assert e["mvp_camera_observer"]["frames"]==expected
+              assert e["mvp_camera_observer"]["trigger_count"]==expected
+              if expected==0:
+                  assert e["moving"]["mode_review"]["ai_dds_events"]==0
+                  assert e["moving"]["mode_review"]["ai_artifacts"]==0
+                  assert len(e["moving"]["legs"])==3 and all(x["status"]=="SUCCEEDED" for x in e["moving"]["legs"])
+                  assert len(e["moving"]["transfers"])==2
+                  assert e["moving"]["mvp_camera"]["trigger_count"]==0
           Path("terminal/route.json").write_text(json.dumps(dict(
               source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
               run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],result=os.environ["UPSTREAM"],

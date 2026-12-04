@@ -36,4 +36,14 @@ case "$SMARTDISH_E_STRESS_PROFILE" in
   baseline|recover|block) ;;
   *) echo E_STRESS_PROFILE_INVALID >&2; exit 2 ;;
 esac
-xvfb-run -a -s '-screen 0 1280x720x24' python3 -u scripts/smartdish_e_product_supervisor.py --phase "$EVD/session/startup_phase.json" --report "$EVD/supervisor.json" -- python3 -u "$entry" --observer-plugin /tmp/a04-observer/libsmartdish_a04_observer.so --out "$EVD/session" --robot-source "$ROBOT" --bridge-source src/restaurant_bringup/config/bridge.yaml --world-source src/restaurant_world/worlds/restaurant.sdf --map maps/restaurant_map.yaml --poses src/smartdish_robot/config/table_poses.yaml --params "$PARAMS"
+MODE_ARGS=()
+if [[ "${SMARTDISH_E_MVP_OFF_BASELINE:-0}" == 1 ]]; then
+  [[ "${GITHUB_REF_NAME:-}" == feat/smartdish-mvp-runtime-lightweight && "${SMARTDISH_E_MVP_PROFILE:-}" == MVP_LIGHT && "${SMARTDISH_E_STRESS_PROFILE:-}" == baseline && "${ROS_DOMAIN_ID:-}" == 198 ]] || exit 2
+  # The wrapper has already verified the cold slot and pinned image. Existing
+  # OFF runtime deliberately rejects COLD_SLOT; never mix OFF and predictor double.
+  unset SMARTDISH_E_COLD_SLOT
+  export SMARTDISH_E_CI_PRODUCT_OFF=1
+  PYTHONPATH=scripts python3 -c 'import os; from smartdish_e_product_mode import off_ci; off_ci(os.environ,container=True)'
+  MODE_ARGS=(--ai-off)
+fi
+xvfb-run -a -s '-screen 0 1280x720x24' python3 -u scripts/smartdish_e_product_supervisor.py --phase "$EVD/session/startup_phase.json" --report "$EVD/supervisor.json" -- python3 -u "$entry" "${MODE_ARGS[@]}" --observer-plugin /tmp/a04-observer/libsmartdish_a04_observer.so --out "$EVD/session" --robot-source "$ROBOT" --bridge-source src/restaurant_bringup/config/bridge.yaml --world-source src/restaurant_world/worlds/restaurant.sdf --map maps/restaurant_map.yaml --poses src/smartdish_robot/config/table_poses.yaml --params "$PARAMS"
