@@ -1,0 +1,56 @@
+{
+  "scope": "I3_ISOLATED_DEPTH16_ALL_LEGS_ONLY",
+  "source_sha": "3883423cf6061407a39b79aab525b16a0e1c1cf5",
+  "source_run": "20261204T100315Z-306023",
+  "claim_id": "MVP_I3_DEPTH16_REMAINING_3883423_306023",
+  "job_id": "job_6f7a8d5f3c2d",
+  "exit_code": 0,
+  "duration_s": 310.81,
+  "terminal_sha256": "2087e9e8554fef61ef543ca82eb1fb280df1f08abf9309bebd9aa45216dcea7f",
+  "binary_sha256": "f9d81fae1570bae2bad61784aa020a9e934df2a71eebc5e1592b55eeda8dfe25",
+  "diagnostic_depth": 16,
+  "combined_review_sha256": "a9447f2796cf59bad8f721b2b02b43afdaff304cf03d1e5320eca5a4a729d22a",
+  "reviewer_pin": "fe7d49680df64d11b0a1867d642c7c10d18c45b0",
+  "review_sha256": {
+    "TO_TABLE": "21d524d138765529a44740753a6c5c3993ef141a20f35c45498dcc8520931ff6",
+    "TO_RETURN": "7011d560c27e894d8e543609ec02213488ba5b96a7317ea252f88a7c0a7dcdfa",
+    "TO_HOME": "2255dd678d0e4635554dbe5621a2d57a15ad6ab175e1f8edbbf2ab4121b82ef8"
+  },
+  "legs": {
+    "TO_TABLE": {
+      "records": 89740,
+      "terminal_sha256": "bf2731f8b14b5ad2004b24a46c8cfda2ed1b9596b3b7a4e6761f170ea7fd717b",
+      "trace_sha256": "94716f334b282c41a557bb4352440ab3ed96fc68e477fa7e86aad0f07494281c",
+      "pump_high_water": 11
+    },
+    "TO_RETURN": {
+      "records": 206771,
+      "terminal_sha256": "b9766800defba140e4e2eee40c422d528fd043facd6440f2705f520e1001e9ee",
+      "trace_sha256": "44d62d5c5026a6e6e0d84ec668cea9082d9b20b5c335f1d2327c3d42bdebe792",
+      "result_sha256": "c576f332efcea4cee89627a8af23b39a71c3a879e808ccbc2be483aa3df762c0",
+      "native_sha256": "0fc38562caf5bd767ab0cb017f36789c84c52dd52324d5d8c26e56b51b1bbe19",
+      "pump_sha256": "654bfdb0aa128a4f462e2b1b4125a71f6dc53245d3f9287a7462d4dcd1de75a1",
+      "pump_high_water": 9,
+      "process_cpu_ns": 35112126751,
+      "settle_elapsed_s": 0.25032171299999995
+    },
+    "TO_HOME": {
+      "records": 122594,
+      "terminal_sha256": "91750a77b1a56327e5dafc4700adb4031d01912054b4263ebd52d1532c102f71",
+      "trace_sha256": "efe54b658ee6cc970c5c6a7ebf4342b1ab428ad3a418299bcbd1d9c193e519f5",
+      "result_sha256": "cde91e9d9d5586bd54f6990314d3ccf595ff521dded52bc316a482ad2e68e652",
+      "native_sha256": "29ef721c4607a7b5953d3ba019c51862a1d9ff231dc019764fee3198b94d7460",
+      "pump_sha256": "654bfdb0aa128a4f462e2b1b4125a71f6dc53245d3f9287a7462d4dcd1de75a1",
+      "pump_high_water": 9,
+      "process_cpu_ns": 14907372203,
+      "settle_elapsed_s": 0.25030810000001225
+    }
+  },
+  "records": 419105,
+  "missing": 0,
+  "qos_events": 0,
+  "isolated_transport": "PASS",
+  "live_safety": "NOT_RUN",
+  "product_acceptance": false,
+  "motion_authorization": "NONE"
+}

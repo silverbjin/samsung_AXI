@@ -33,31 +33,8 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I3_DEPTH16_REMAINING_DISPATCH",
-    "claim": {
-      "id": "MVP_I3_DEPTH16_REMAINING_3883423_306023",
-      "source_sha": "3883423cf6061407a39b79aab525b16a0e1c1cf5",
-      "source_run": "20261204T100315Z-306023",
-      "scope": "ISOLATED_DDS_DEPTH16_REMAINING_ONLY",
-      "legs": [
-        "TO_RETURN",
-        "TO_HOME"
-      ],
-      "leg_claim_ids": {
-        "TO_RETURN": "MVP_I3_DEPTH16_RETURN_3883423_306023",
-        "TO_HOME": "MVP_I3_DEPTH16_HOME_3883423_306023"
-      },
-      "host": "DESKTOP-EDHHFAG",
-      "domain": 231,
-      "wall_limit_s": 1200,
-      "output": "~/.local/state/smartdish-rtf-stage-evidence/mvp-i3-depth16-remaining-3883423-306023",
-      "binary_sha256": "f9d81fae1570bae2bad61784aa020a9e934df2a71eebc5e1592b55eeda8dfe25",
-      "diagnostic_depth": 16,
-      "startup_settle_s": 0.25,
-      "stop_on_first_failure": true,
-      "product_acceptance": false,
-      "motion_authorization": "NONE"
-    },
+    "status": "READY_MVP_I3_EXACT_LIVE_ADMISSION_IMPLEMENTATION",
+    "claim": null,
     "job": null
   },
   "goal_pass": false,
@@ -1490,7 +1467,7 @@
       "manifest_sha256": "16037debf5b8057f0890f784965a71c9c28f93d6403542e8f4711c1801063315",
       "tests": 4,
       "scope": "MVP_I3_ORIGINAL_MIXED_WORKLOAD_OFFLINE_ONLY",
-      "dds_zero_loss": "DEPTH16_TABLE_PASS_DEPTH5_RETURN_PASS_NOT_SAME_CONFIGURATION",
+      "dds_zero_loss": "DEPTH16_SAME_BINARY_ALL_LEGS_ISOLATED_PASS",
       "motion_authorized": false,
       "component_ci": {
         "scope": "MVP_I3_WORKLOAD_COMPONENT_NOT_RUNTIME",
@@ -1939,7 +1916,7 @@
       "table_red_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/startup_settle_table_red_join.json",
       "table_red_report": "docs/reports/smartdish/e/performance/MVP_I3_TABLE_INTERIOR_BURST_LOSS_EDU_KO.md",
       "diagnostic_depth16": {
-        "status": "TABLE_ACTUAL_INDEPENDENT_PASS_REMAINING_CLAIMED",
+        "status": "ALL_LEGS_ISOLATED_INDEPENDENT_PASS",
         "prepared_sha": "3bd319b0661c2734030cd8d45e743a0a7964a1db",
         "scope": "ISOLATED_ONLY",
         "depth": 16,
@@ -2029,7 +2006,65 @@
           "motion_authorization": "NONE"
         },
         "actual_table_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/depth16_table_actual_join.json",
-        "report": "docs/reports/smartdish/e/performance/MVP_I3_DEPTH16_TABLE_PASS_EDU_KO.md"
+        "report": "docs/reports/smartdish/e/performance/MVP_I3_DEPTH16_TABLE_PASS_EDU_KO.md",
+        "all_legs": {
+          "scope": "I3_ISOLATED_DEPTH16_ALL_LEGS_ONLY",
+          "source_sha": "3883423cf6061407a39b79aab525b16a0e1c1cf5",
+          "source_run": "20261204T100315Z-306023",
+          "claim_id": "MVP_I3_DEPTH16_REMAINING_3883423_306023",
+          "job_id": "job_6f7a8d5f3c2d",
+          "exit_code": 0,
+          "duration_s": 310.81,
+          "terminal_sha256": "2087e9e8554fef61ef543ca82eb1fb280df1f08abf9309bebd9aa45216dcea7f",
+          "binary_sha256": "f9d81fae1570bae2bad61784aa020a9e934df2a71eebc5e1592b55eeda8dfe25",
+          "diagnostic_depth": 16,
+          "combined_review_sha256": "a9447f2796cf59bad8f721b2b02b43afdaff304cf03d1e5320eca5a4a729d22a",
+          "reviewer_pin": "fe7d49680df64d11b0a1867d642c7c10d18c45b0",
+          "review_sha256": {
+            "TO_TABLE": "21d524d138765529a44740753a6c5c3993ef141a20f35c45498dcc8520931ff6",
+            "TO_RETURN": "7011d560c27e894d8e543609ec02213488ba5b96a7317ea252f88a7c0a7dcdfa",
+            "TO_HOME": "2255dd678d0e4635554dbe5621a2d57a15ad6ab175e1f8edbbf2ab4121b82ef8"
+          },
+          "legs": {
+            "TO_TABLE": {
+              "records": 89740,
+              "terminal_sha256": "bf2731f8b14b5ad2004b24a46c8cfda2ed1b9596b3b7a4e6761f170ea7fd717b",
+              "trace_sha256": "94716f334b282c41a557bb4352440ab3ed96fc68e477fa7e86aad0f07494281c",
+              "pump_high_water": 11
+            },
+            "TO_RETURN": {
+              "records": 206771,
+              "terminal_sha256": "b9766800defba140e4e2eee40c422d528fd043facd6440f2705f520e1001e9ee",
+              "trace_sha256": "44d62d5c5026a6e6e0d84ec668cea9082d9b20b5c335f1d2327c3d42bdebe792",
+              "result_sha256": "c576f332efcea4cee89627a8af23b39a71c3a879e808ccbc2be483aa3df762c0",
+              "native_sha256": "0fc38562caf5bd767ab0cb017f36789c84c52dd52324d5d8c26e56b51b1bbe19",
+              "pump_sha256": "654bfdb0aa128a4f462e2b1b4125a71f6dc53245d3f9287a7462d4dcd1de75a1",
+              "pump_high_water": 9,
+              "process_cpu_ns": 35112126751,
+              "settle_elapsed_s": 0.25032171299999995
+            },
+            "TO_HOME": {
+              "records": 122594,
+              "terminal_sha256": "91750a77b1a56327e5dafc4700adb4031d01912054b4263ebd52d1532c102f71",
+              "trace_sha256": "efe54b658ee6cc970c5c6a7ebf4342b1ab428ad3a418299bcbd1d9c193e519f5",
+              "result_sha256": "cde91e9d9d5586bd54f6990314d3ccf595ff521dded52bc316a482ad2e68e652",
+              "native_sha256": "29ef721c4607a7b5953d3ba019c51862a1d9ff231dc019764fee3198b94d7460",
+              "pump_sha256": "654bfdb0aa128a4f462e2b1b4125a71f6dc53245d3f9287a7462d4dcd1de75a1",
+              "pump_high_water": 9,
+              "process_cpu_ns": 14907372203,
+              "settle_elapsed_s": 0.25030810000001225
+            }
+          },
+          "records": 419105,
+          "missing": 0,
+          "qos_events": 0,
+          "isolated_transport": "PASS",
+          "live_safety": "NOT_RUN",
+          "product_acceptance": false,
+          "motion_authorization": "NONE"
+        },
+        "all_legs_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/depth16_all_legs_join.json",
+        "all_legs_report": "docs/reports/smartdish/e/performance/MVP_I3_DEPTH16_ALL_LEGS_PASS_EDU_KO.md"
       }
     }
   },
