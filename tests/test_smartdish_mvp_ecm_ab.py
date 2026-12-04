@@ -13,7 +13,7 @@ def receipt(arm):
     f={k:"same" for k in FINGERPRINT_KEYS}|dict(rviz_fps=10,profile="MVP_LIGHT_INTEGRATED")
     return dict(scope=SCOPE,arm=arm,run_id=A if a else B,source_sha="a"*40,archive_sha256=("1" if a else "2")*64,
                 archive_index_verified=True,product_acceptance=False,owner_acceptance="HOLD",motion_authorization="NONE",
-                ai_enabled=False,direct_velocity_commands=0,detailed_ecm=a,fingerprint=f,legs={k:copy.deepcopy(l) for k in LEGS},all_active=dict(rtf=m))
+                ai_enabled=False,direct_velocity_commands=0,detailed_ecm=a,fingerprint=f,legs={k:(copy.deepcopy(l)|{"goal_uuid":str(i+(1 if a else 4))*32}) for i,k in enumerate(LEGS)},all_active=dict(rtf=m))
 class ECMAB(unittest.TestCase):
     def test_exact_two_arms(self):
         self.assertTrue(arm_for_run(release(),A)["detailed_ecm"])
@@ -50,6 +50,19 @@ class ECMAB(unittest.TestCase):
     def test_config_drift(self):
         a,b=receipt("A_ON"),receipt("B_OFF");b["fingerprint"]["params"]="other"
         with self.assertRaisesRegex(ValueError,"CONFIG_DRIFT"):compare(a,b)
+    def test_world_normalization(self):
+        pin="a"*40
+        def world(run,flag):
+            return ('<sdf><world><plugin name="smartdish::A04Observer"><output>/home/x/'+pin+'/runs/'+run+
+                    '/a04_live/session/ecm</output>'+flag+'<pose_transport_diagnostics>true</pose_transport_diagnostics></plugin></world></sdf>').encode()
+        on=world(A,"");off=world(B,"<detailed_ecm>false</detailed_ecm>")
+        self.assertEqual(normalized_world(on,pin,A,True),normalized_world(off,pin,B,False))
+        with self.assertRaises(ValueError):normalized_world(off,pin,B,True)
+        with self.assertRaises(ValueError):normalized_world(off,pin,A,False)
+    def test_duplicate_goal(self):
+        a,b=receipt("A_ON"),receipt("B_OFF")
+        b["legs"]["TO_RETURN"]["goal_uuid"]=b["legs"]["TO_TABLE"]["goal_uuid"]
+        with self.assertRaisesRegex(ValueError,"GOAL_UUID"):compare(a,b)
     def test_wrong_native_clock(self):
         a,b=receipt("A_ON"),receipt("B_OFF");b["legs"]["TO_TABLE"]["rtf"]["steady_rtf"]=.2
         with self.assertRaisesRegex(ValueError,"RTF"):compare(a,b)

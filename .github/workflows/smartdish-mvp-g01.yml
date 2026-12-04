@@ -18,6 +18,8 @@ on:
       - 'scripts/smartdish_e_sentinelx_off_profile.py'
       - 'tests/test_smartdish_mvp_owner_ecm_diag.py'
       - 'scripts/smartdish_mvp_ecm_ab.py'
+      - 'scripts/smartdish_e_product_odom.py'
+      - 'tests/test_smartdish_e_product_odom.py'
       - 'tests/test_smartdish_mvp_ecm_ab.py'
       - 'scripts/smartdish_e_product_pose_window.py'
       - 'scripts/smartdish_a04_motion.py'

@@ -74,7 +74,7 @@ def rows(path,identity,expected_count):
     need(len(out)==expected_count and bool(out),"TRACE_COUNT")
     return out
 
-def audit(root,source_sha,run_id):
+def audit(root,source_sha,run_id,*,diagnostic_prefix=False):
     root=Path(root)
     m=json.loads((root/"odom_manifest.json").read_text())
     identity=dict(source_sha=source_sha,run_id=run_id,profile=PROFILE)
@@ -93,15 +93,17 @@ def audit(root,source_sha,run_id):
             continue
         need(r.get("duplicate") is False and (not unique or r["sim_ns"]>unique[-1]["sim_ns"] and r["steady_ns"]>unique[-1]["steady_ns"]),"ODOM_EPOCH_REVERSED")
         unique.append(r)
-    need(len(events)==9,"NAV_EVENT_COUNT")
+    need((3<=len(events)<=9 and len(events)%3==0) if diagnostic_prefix else len(events)==9,"NAV_EVENT_COUNT")
     rid=events[0]["request_id"]; seen=set(); result=[]
-    for i,leg in enumerate(LEGS):
+    for i,leg in enumerate(LEGS[:len(events)//3]):
         acc,term,stop=events[3*i:3*i+3]
         uid=acc["goal_uuid"]
         need(isinstance(uid,str) and re.fullmatch("[0-9a-f]{32}",uid) and uid!="0"*32 and uid not in seen,"GOAL_UUID")
         seen.add(uid)
         need([x["kind"] for x in (acc,term,stop)]==["accepted","terminal","stop_verified"] and all(x["leg"]==leg and x["goal_uuid"]==uid and x["request_id"]==rid for x in (acc,term,stop)),"GOAL_EVENT_ID")
-        need(term.get("terminal_status")==stop.get("terminal_status")=="SUCCEEDED","GOAL_TERMINAL")
+        terminal=term.get("terminal_status")
+        need(terminal==stop.get("terminal_status") and (terminal in ("SUCCEEDED","CANCELED") if diagnostic_prefix else terminal=="SUCCEEDED"),"GOAL_TERMINAL")
+        if diagnostic_prefix:need(acc["steady_ns"]<term["steady_ns"]<stop["steady_ns"],"GOAL_EVENT_ORDER")
         start=None;last=None;count=0
         for r in unique:
             t=r["steady_ns"]
@@ -113,8 +115,11 @@ def audit(root,source_sha,run_id):
             else:start=None
             last=t;count+=1
         need(start is not None and last is not None and last-start>=DWELL_NS and 0<=stop["steady_ns"]-last<=MAX_GAP_NS,"B_STOP_DWELL_RAW_CONTINUOUS_NOT_PROVEN")
-        result.append(dict(leg=leg,goal_uuid=uid,postterminal_samples=count,continuous_stop_s=(last-start)/1e9,last_sample_age_s=(stop["steady_ns"]-last)/1e9))
-    return identity|dict(verdict="RAW_STOP_DWELL_REPLAY_PASS",legs=result,received_callbacks=len(data),unique_callbacks=len(unique),scope="RECEIVED_CALLBACK_CONTINUITY_NOT_DDS_PUBLICATION_COMPLETENESS")
+        row=dict(leg=leg,goal_uuid=uid,postterminal_samples=count,continuous_stop_s=(last-start)/1e9,last_sample_age_s=(stop["steady_ns"]-last)/1e9)
+        if diagnostic_prefix:
+            row.update(terminal=terminal,stop_review="RAW_STOP_DWELL_REPLAY_PASS" if terminal=="SUCCEEDED" else "CANCELED_STOP_REPLAY_PASS")
+        result.append(row)
+    return identity|dict(verdict="DIAGNOSTIC_PREFIX_STOP_REVIEW_ONLY" if diagnostic_prefix else "RAW_STOP_DWELL_REPLAY_PASS",legs=result,received_callbacks=len(data),unique_callbacks=len(unique),scope="RECEIVED_CALLBACK_CONTINUITY_NOT_DDS_PUBLICATION_COMPLETENESS")
 
 if __name__=="__main__":
     import argparse

@@ -1,5 +1,6 @@
 """I1-E explicit two-run ECM detail comparison contract (diagnostic, not acceptance)."""
-import math,re
+import hashlib,math,re
+from xml.etree import ElementTree as ET
 from smartdish_qw_to_return_p3_gate import geometry_match,route_geometry
 SCOPE="OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY"
 ARMS=("A_ON","B_OFF")
@@ -28,6 +29,22 @@ def arm_for_run(row,run):
 def detail_files_ok(detailed, ticks, pairs):
     need(type(detailed) is bool,"DETAIL_TYPE")
     need(bool(ticks)==detailed and bool(pairs)==detailed,"DETAIL_FILES")
+def normalized_world(raw,pin,run,detailed):
+    """Only remove the intended detail bit and exact run-specific observer output."""
+    root=ET.fromstring(raw)
+    observers=[x for x in root.findall("./world/plugin") if x.get("name")=="smartdish::A04Observer"]
+    need(len(observers)==1,"WORLD_OBSERVER")
+    plugin=observers[0];flags=plugin.findall("detailed_ecm")
+    need(len(flags)<=1 and (not flags or flags[0].text in ("true","false")),"WORLD_DETAIL")
+    actual=not flags or flags[0].text=="true"
+    need(type(detailed) is bool and actual==detailed,"WORLD_ACTIVATION")
+    if flags:plugin.remove(flags[0])
+    outputs=plugin.findall("output")
+    suffix="/"+pin+"/runs/"+run+"/a04_live/session/ecm"
+    need(len(outputs)==1 and (outputs[0].text or "").endswith(suffix),"WORLD_OUTPUT")
+    outputs[0].text=outputs[0].text[:-len(suffix)]+"/"+pin+"/runs/EXACT_RUN/a04_live/session/ecm"
+    need(plugin.findtext("pose_transport_diagnostics")=="true","WORLD_TRANSPORT")
+    return hashlib.sha256(ET.tostring(root,encoding="utf-8")).hexdigest()
 def require_previous_terminal(row,pin,run,terminal,archive_exists):
     arm=arm_for_run(row,run)
     if arm is None or arm["arm"]=="A_ON":return
@@ -52,6 +69,8 @@ def compare(a,b):
     need(a["source_sha"]==b["source_sha"] and a["run_id"]!=b["run_id"]
          and a["archive_sha256"]!=b["archive_sha256"],"PAIR_ID")
     need(a["fingerprint"]==b["fingerprint"],"CONFIG_DRIFT")
+    ids=[z["goal_uuid"] for x in (a,b) for z in x["legs"].values() if z.get("terminal")=="SUCCEEDED"]
+    need(len(set(ids))==len(ids) and all(re.fullmatch(r"[a-f0-9]{32}",v) and v!="0"*32 for v in ids),"GOAL_UUID")
     out={}
     def metric(x):
         m=x["rtf"];v=m["native_rtf"];s=m["steady_rtf"]

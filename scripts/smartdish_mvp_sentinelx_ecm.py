@@ -10,7 +10,6 @@ def main():
     if subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()!=pin:raise SystemExit("pin drift")
     if os.geteuid()==0 or os.uname().nodename.lower()!="desktop-edhhfag" or not os.environ.get("DISPLAY") or not os.environ.get("WSL_DISTRO_NAME") or "microsoft" not in Path("/proc/sys/kernel/osrelease").read_text().lower():raise SystemExit("host scope")
     state=Path.home()/".local/state/smartdish-rtf-stage-evidence"/("mvp-ecm-"+run)
-    state.mkdir(parents=True,exist_ok=False)
     env=os.environ.copy()
     for k in ("LIBGL_ALWAYS_SOFTWARE","LIBGL_ALWAYS_INDIRECT","MESA_LOADER_DRIVER_OVERRIDE","SMARTDISH_E_ARCH_CONTACT_NATIVE","SMARTDISH_E_RTF04_CI_NATIVE_RECORDER","SMARTDISH_E_OWNER_CONSENT"):env.pop(k,None)
     env.update(GALLIUM_DRIVER="d3d12",MESA_D3D12_DEFAULT_ADAPTER_NAME="NVIDIA",SMARTDISH_E_EXPECT_GPU="NVIDIA",SMARTDISH_E_SOURCE_SHA=pin,SMARTDISH_E_OWNER_RELEASE_SHA=pin,SMARTDISH_E_DIAGNOSTIC_RUN_ID=run,SMARTDISH_E_MVP_OWNER_ECM_DIAG="1",SMARTDISH_E_SENTINELX_OFF_PROFILE="MVP_ECM_DIAG",SMARTDISH_E_SENTINELX_DEV_OFF="1")
@@ -29,6 +28,7 @@ def main():
         archive=Path.home()/".local/state/smartdish-e-product"/pin/"runs"/first/"a04-live.tar.gz"
         require_previous_terminal(released,pin,run,json.loads(prev.read_text()) if prev.is_file() else None,
                                   archive.is_file() and archive.with_name(archive.name+".sha256").is_file())
+    state.mkdir(parents=True,exist_ok=False)
     pid,fd=pty.fork()
     if pid==0:os.execve("/bin/bash",["bash",str(root/"scripts/smartdish_e_product_owner_once.sh"),"--off-test"],env)
     prompt="실행 승인 대기: YES-E-OFF-TEST-GO 를 입력하고 Enter를 누르십시오.".encode()
