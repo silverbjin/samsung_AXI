@@ -10,7 +10,7 @@
     "G03": "COMPACT_QA_ROUTE_PASS_RTF_NO_GAIN_PARK",
     "G04": "ECM_SCREEN_ACTUAL_ROUTE_PASS_POSITIVE_DIAGNOSTIC_NOT_ACCEPTANCE",
     "G05": "NOT_RUN",
-    "G06": "I1_ACTUAL_PARTIAL_ROUTE_RED_JOINED",
+    "G06": "I1_FIRST_FAULT_REPAIR_COMPONENT_REQUESTED",
     "G07": "NOT_RUN"
   },
   "policy": {
@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I1_POSE_FRESH_ORIGINAL_REPAIR_PREP",
+    "status": "WAIT_MVP_I1_FRESH_ORIGINAL_POSE_COMPONENT_JOIN",
     "claim": null,
     "job": null
   },
@@ -805,6 +805,15 @@
     "i1_e": {
       "status": "PREP_ONLY_PENDING_I1_QUALIFICATION",
       "policy": "docs/plans/SMARTDISH_MVP_LIGHT_INTEGRATED_PROFILE_KO.md"
+    },
+    "i1_pose_repair": {
+      "status": "COMPONENT_REQUESTED_NO_LOCAL_ADMISSION",
+      "source_parent": "31aceaa7072fa2fe411fa1a579780f88eccb5366",
+      "first_fault": "RAW_DISH_POSE_STALE",
+      "scope": "MVP_INTEGRATED_OWNER_ONLY",
+      "threshold_change": false,
+      "product_acceptance": false,
+      "strict_b": "NOT_RUN"
     }
   }
 }

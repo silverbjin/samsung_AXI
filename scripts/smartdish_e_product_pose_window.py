@@ -46,7 +46,7 @@ class PoseWindow:
     def oldest(self):
         q=self.queues[self.robot]
         return q[0] if q else None
-    def choose(self):
+    def choose(self,*,fresh_at=None):
         robot=self.oldest()
         if robot is None:return None
         dishes=[]
@@ -63,7 +63,20 @@ class PoseWindow:
             else:limit=MAX_SKEW_NS
             candidates=[p for p in q if abs(p["sim_ns"]-target)<=limit]
             if not candidates:return None
-            dishes.append(min(candidates,key=lambda p:(abs(p["sim_ns"]-target),p["sim_ns"])))
+            nearest=min(candidates,key=lambda p:(abs(p["sim_ns"]-target),p["sim_ns"]))
+            # Explicit MVP Owner diagnostic only: preserve the old nearest rule
+            # unless it selects a stale original and a fresh original successor
+            # already exists in this same bracket. No fabricated timestamp, no
+            # extra skew/gap allowance, no robot skip or reuse. If no qualifying
+            # successor exists, keep old selection so the live age guard fails.
+            if self.bracket and fresh_at is not None and fresh_at-nearest["steady_s"]>MAX_AGE_S:
+                prior=self.last_accepted.get(name)
+                fresh=[p for p in candidates if p["sim_ns"]>nearest["sim_ns"]
+                       and 0<=fresh_at-p["steady_s"]<=MAX_AGE_S
+                       and (prior is None or 0<p["sim_ns"]-prior<=MAX_GAP_NS)]
+                if fresh:
+                    nearest=min(fresh,key=lambda p:(abs(p["sim_ns"]-target),p["sim_ns"]))
+            dishes.append(nearest)
         return robot,dishes
     def unresolved_gap(self):
         first=self.oldest()

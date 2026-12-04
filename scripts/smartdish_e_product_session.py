@@ -367,7 +367,10 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         from smartdish_e_product_pose_diagnostics import PoseDiagnostics
         compact_qa=e.get("mvp_ecm_screen",{}).get("compact_qa",False)
         pose_diag=PoseDiagnostics(out,dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"]),compact_waits=compact_qa)
-        witness=Witness(node,out,phys,g,sources,buffer,state,clock,diagnostics=pose_diag,owner=owner,compact_contact=compact_qa)
+        fresh_bracket=(e.get("mvp_owner_execution_profile")=="MVP_LIGHT_INTEGRATED" and
+                       e.get("mvp_ecm_screen",{}).get("scope")=="OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY")
+        e["mvp_fresh_bracket_policy"]=bool(fresh_bracket)
+        witness=Witness(node,out,phys,g,sources,buffer,state,clock,diagnostics=pose_diag,owner=owner,compact_contact=compact_qa,fresh_bracket=fresh_bracket)
         phase("DDS_OBSERVER_BEGIN")
         qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)
         def recv(key,msg):
