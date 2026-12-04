@@ -35,7 +35,7 @@
   "next": {
     "status": "WAIT_MVP_ECM_REVERSE_SCHEDSTAT_TERMINAL_JOIN",
     "claim": "MVP_ECM_REVERSE_20261204_306021_306022",
-    "job": null
+    "job": "job_e9cf9f612ed6"
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -1271,14 +1271,20 @@
     }
   },
   "ecm_route_reversal": {
-    "status": "REVERSE_SCHEDSTAT_LOCAL_ADMISSION_REGISTERED",
+    "status": "SENTINELX_REVERSE_PAIR_DISPATCHED",
     "claim_id": "MVP_ECM_REVERSE_20261204_306021_306022",
     "source_sha": "ee69e4c9ef5fa7bd3e52f2940d220fa4f280298d",
     "diagnostic_branch": "feat/smartdish-mvp-ecm-route-reversal-diag",
-    "arms_in_order": {
-      "A_ON": "20261204T092400Z-306022",
-      "B_OFF": "20261204T092400Z-306021"
-    },
+    "arms_in_order": [
+      {
+        "arm": "B_OFF",
+        "run_id": "20261204T092400Z-306021"
+      },
+      {
+        "arm": "A_ON",
+        "run_id": "20261204T092400Z-306022"
+      }
+    ],
     "i2_resume": {
       "status": "READY_MVP_I2_CANDIDATE_ADMISSION_IMPLEMENTATION",
       "claim": null,
@@ -1288,6 +1294,6 @@
     "max_seconds_per_arm": 1200,
     "host": "DESKTOP-EDHHFAG",
     "product_acceptance": false,
-    "job_id": null
+    "job_id": "job_e9cf9f612ed6"
   }
 }
