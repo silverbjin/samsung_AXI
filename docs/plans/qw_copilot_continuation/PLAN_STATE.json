@@ -2015,7 +2015,17 @@
       "status": "ACTIVE",
       "automation_extension": "PARK_UNTIL_PRODUCT_COMPLETE",
       "product_plan": "docs/plans/SMARTDISH_MVP_RTF80_PRODUCT_FIRST_KO.md",
-      "product_pin": "533390fca5a816b4e82afcf4b2a70ac4edff297b",
+      "product_pin": "6ba7d0c6999e92e08a6c9a15b57afa97d36a3662",
+      "gpu_ecm_investigation": {
+        "scope": "STATIONARY_GPU_RENDERER_CONTRAST_NOT_PRODUCT_ROUTE",
+        "ecm_on_job": "job_bd09016b672f",
+        "ecm_off_job": "job_6e15ea14b000",
+        "ecm_render_interaction_pp": -2.111630744324,
+        "full_runtime_cause": "OPEN",
+        "d3d12_stationary_server_shutdown": "RED",
+        "automatic_terminal_resume_verified_this_cycle": false,
+        "report": "docs/reports/smartdish/e/performance/MVP_WSL2_GPU_ECM_CAUSAL_REVIEW_EDU_KO.md"
+      },
       "active_product_goal": "I2_MPPI_1500_CANDIDATE_ADMISSION",
       "ecm_recovery_plan": "docs/plans/SMARTDISH_MVP_ECM_PERFORMANCE_RECOVERY_KO.md",
       "i2_resume_status": "READY_MVP_I2_CANDIDATE_ADMISSION_IMPLEMENTATION",
