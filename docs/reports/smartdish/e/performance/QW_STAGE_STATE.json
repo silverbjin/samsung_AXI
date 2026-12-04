@@ -97,27 +97,22 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "P4_NATIVE_OWNER_NO_GOAL_PAIR_CLAIMED",
+    "status": "P4_NATIVE_OWNER_NO_GOAL_B_RETRY_CLAIMED",
     "claim": {
-      "id": "P4_NATIVE_PAIR_6f5dabb6",
-      "source_sha": "6f5dabb6ce36f76d571670fc324db3e5c4b04b89",
+      "id": "P4_NATIVE_B_RETRY_15a53374_300016",
+      "source_sha": "15a533742cbd727013dbf08478d9a0b4a23a3af1",
       "scope": "P4_GUI_AI_OFF_STATIONARY_PAIR",
       "arms": {
-        "A_PYTHON": {
-          "id": "P4_NATIVE_A_PYTHON_6f5dabb6_300014",
-          "mode": "A_PYTHON",
-          "run_id": "20261203T235627Z-300014"
-        },
         "B_NATIVE": {
-          "id": "P4_NATIVE_B_NATIVE_6f5dabb6_300015",
+          "id": "P4_NATIVE_B_RETRY_15a53374_300016",
           "mode": "B_NATIVE",
-          "run_id": "20261203T235627Z-300015"
+          "run_id": "20261204T000224Z-300016"
         }
       }
     },
     "job": null,
     "product_acceptance": false,
-    "next_action": "Execute paired stationary actual GUI sessions sequentially with existing owner lock; verify actual raw stats and native termination. No goal or route authority."
+    "next_action": "One B-only repair run; compare to retained A with identical static fingerprint and audited native-only runtime diff. No motion."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -6745,29 +6740,112 @@
       },
       "native_owner_no_goal_release": {
         "scope": "P4_GUI_AI_OFF_STATIONARY_PAIR",
-        "source_sha": "6f5dabb6ce36f76d571670fc324db3e5c4b04b89",
+        "source_sha": "15a533742cbd727013dbf08478d9a0b4a23a3af1",
         "arms": {
-          "A_PYTHON": {
-            "id": "P4_NATIVE_A_PYTHON_6f5dabb6_300014",
-            "mode": "A_PYTHON",
-            "run_id": "20261203T235627Z-300014"
-          },
           "B_NATIVE": {
-            "id": "P4_NATIVE_B_NATIVE_6f5dabb6_300015",
+            "id": "P4_NATIVE_B_RETRY_15a53374_300016",
             "mode": "B_NATIVE",
-            "run_id": "20261203T235627Z-300015"
+            "run_id": "20261204T000224Z-300016"
           }
         },
         "motion_authorized": false,
         "product_acceptance": false,
         "duration_s": 30,
-        "local_build": "PASS",
-        "local_transport_tests": "5/5 PASS",
-        "order": [
-          "A_PYTHON",
-          "B_NATIVE"
-        ],
-        "retry_budget": 0
+        "retry_budget": 0,
+        "baseline_source": "6f5dabb6ce36f76d571670fc324db3e5c4b04b89",
+        "baseline_run": "20261203T235627Z-300014"
+      },
+      "native_owner_no_goal_initial": {
+        "release": {
+          "scope": "P4_GUI_AI_OFF_STATIONARY_PAIR",
+          "source_sha": "6f5dabb6ce36f76d571670fc324db3e5c4b04b89",
+          "arms": {
+            "A_PYTHON": {
+              "id": "P4_NATIVE_A_PYTHON_6f5dabb6_300014",
+              "mode": "A_PYTHON",
+              "run_id": "20261203T235627Z-300014"
+            },
+            "B_NATIVE": {
+              "id": "P4_NATIVE_B_NATIVE_6f5dabb6_300015",
+              "mode": "B_NATIVE",
+              "run_id": "20261203T235627Z-300015"
+            }
+          },
+          "motion_authorized": false,
+          "product_acceptance": false,
+          "duration_s": 30,
+          "local_build": "PASS",
+          "local_transport_tests": "5/5 PASS",
+          "order": [
+            "A_PYTHON",
+            "B_NATIVE"
+          ],
+          "retry_budget": 0
+        },
+        "A_review": {
+          "mode": "A_PYTHON",
+          "run_id": "20261203T235627Z-300014",
+          "source_sha": "6f5dabb6ce36f76d571670fc324db3e5c4b04b89",
+          "metrics": {
+            "native_rtf": 0.55455440436061,
+            "steady_rtf": 0.5545489673450511,
+            "native_real_to_steady": 0.9999901957039451,
+            "sim_ns": 16591000000,
+            "real_ns": 29917713879,
+            "wall_ns": 29918007204,
+            "samples": 297,
+            "start_ns": 245194171409610,
+            "end_ns": 245224173023070,
+            "covered_start_ns": 245194251267503,
+            "covered_end_ns": 245224169274707
+          },
+          "fingerprint": {
+            "world_sha256": "04ce9062501ab221adc6edfefaf88aaa18e070df356bd34f7c15c1fee3d212fe",
+            "robot_sha256": "450deb5d729ae08570ee77c33269d8ea9e1516ff4a5a7827e8ea34353423c482",
+            "bridge_sha256": "89aef8459a44ce19f23eb3906b9aca54aba70bd63a1aedcd04611926b239dade",
+            "map_sha256": "b73920d77e7e40577958b672dbf6a6fcc5e3bb1bcaeb4b018663bc5d101ef87a",
+            "localization_map_sha256": "67b40b1cbdb2eba004c8374676bb3f9cfb255d88b9be3809cd5c5f2cb8f7fc21",
+            "observer_plugin_sha256": "c78a698511d0c47a6531a62a786b0a5943a57af670d658aa214205a91c5b28dd",
+            "qw02_rviz_fps": 10,
+            "front_camera_policy": {
+              "candidate_sha256": "2669b097f5b4dda8a42172601fce4c38b157bb68cbbe6df142bb97aa555c0834",
+              "height": 480,
+              "original_sha256": "2669b097f5b4dda8a42172601fce4c38b157bb68cbbe6df142bb97aa555c0834",
+              "policy": "FRONT_RGB_30HZ_RETAINED_V2",
+              "scope": "E_PRODUCT_GENERATED_SDF_ONLY",
+              "sensor_names": [
+                "tb3_imu",
+                "hls_lfcd_lds",
+                "camera",
+                "smartdish_tray_rgb"
+              ],
+              "tray_mode": "BASELINE_640",
+              "width": 640
+            },
+            "params": "424a1e15861feb460e773884929cbe5c5cd0050748e283c74c4ed9e13227722b",
+            "packages": "36d80ca349ee46ddc26347905f1c31da93acc3e593155168ce54c19f98612078"
+          },
+          "health_samples": 590,
+          "native": null,
+          "shutdown": "RuntimeError('P3_SHUTDOWN_RED')",
+          "product_acceptance": false,
+          "tar_sha256": "a38d2b180de9e6bb5175751eb3137a79730bff50fda181efc8af5a7a7e4b10fd",
+          "internal_files": 126,
+          "expanded_bytes": 57798051,
+          "raw_spool_bytes": 37657624,
+          "intake_scope": "QW08_EXACT_NATIVE_SPOOL_CAP_STREAMED_HASHES"
+        },
+        "B_failure": {
+          "run_id": "20261203T235627Z-300015",
+          "archive_sha256": "a5e0c6e85671cdadbc3160496d4e182d548a071375aa336e14b0034bfea41580",
+          "fault": "IPC_BACKPRESSURE",
+          "received": 206,
+          "committed": 205,
+          "cleanup": "CLEAN",
+          "motion": false
+        },
+        "job": "job_e27bbc1d8eef",
+        "decision": "REPAIR_NATIVE_ONLY_RETAIN_BASELINE"
       }
     }
   }
