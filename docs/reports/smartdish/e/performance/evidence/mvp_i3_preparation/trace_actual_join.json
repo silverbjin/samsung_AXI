@@ -1,0 +1,68 @@
+{
+  "scope": "ISOLATED_DDS_TRACE_ONLY",
+  "source_sha": "8217b6921f49d550824b78909fc2bddf6b62ed17",
+  "source_run": "20261204T100315Z-306023",
+  "claim_id": "MVP_I3_TRACE_8217b69_306023",
+  "job_id": "job_e039f4829e4a",
+  "exit_code": 2,
+  "duration_s": 225.02,
+  "terminal_sha256": "9639c2b288428efd1db454db4797dbad160ad107eabedbdd26387624a30956e4",
+  "result_sha256": "8e9ee82a951fa972efdead5bba2f68373efa153aebcd324813f4313771f39610",
+  "trace_sha256": "aa1245c96aa6302824487d6d51b8dcae853451d42b812dbd2a8bc7d6a8a9b981",
+  "native_sha256": "e56b0011f1c9edc82d36dc3e8fbd9fabf24fcf86072f404300132ed2483065ee",
+  "attribution_sha256": "d77a3655ba146f9fe35116a97f010e4505bc91146be26327e3417a74e0a14592",
+  "analyzer_commit": "ee975c4a6f1cbccab2aec81278161a80a1a32293",
+  "analyzer_tests": 4,
+  "source_records": 206771,
+  "received": 206727,
+  "committed": 206727,
+  "missing": 44,
+  "extra": 0,
+  "qos_events": 0,
+  "pump_high_water": 8,
+  "first_error": "MVP_I3_REPLAY_DRAIN_TIMEOUT",
+  "native_terminal": "CONTROL_EOF_AFTER_ABORT",
+  "all_topics_suffix_order_exact": true,
+  "prefix_missing": [
+    {
+      "topic": "/smartdish/a04/contact/c000",
+      "count": 15,
+      "first_rx_ms": 40.500374,
+      "last_missing_send_ms": 37.452103
+    },
+    {
+      "topic": "/smartdish/a04/contact/c025",
+      "count": 15,
+      "first_rx_ms": 40.726709,
+      "last_missing_send_ms": 37.477713
+    },
+    {
+      "topic": "/clock",
+      "count": 14,
+      "first_rx_ms": 38.521317,
+      "last_missing_send_ms": 37.282843
+    },
+    {
+      "topic": "/odom",
+      "count": 0,
+      "first_rx_ms": 53.686032
+    },
+    {
+      "topic": "/scan",
+      "count": 0,
+      "first_rx_ms": 120.199793
+    }
+  ],
+  "compressed_gap_count": 0,
+  "history": {
+    "prior_targeted_runner": "scripts/p4_native_sensor_contact/qualify_failed_route_window.py",
+    "prior_runner_startup_settle_s": 0.25,
+    "classification": "REPLAY_HARNESS_STARTUP_SETTLE_OMITTED_PRIOR_IMPLEMENTATION",
+    "prior_targeted_loss": "14822/14823",
+    "causality": "STARTUP_PREFIX_LOCALIZED_NOT_DDS_INTERNAL_ROOT_CAUSE_PROVEN"
+  },
+  "decision": "REUSE_250MS_ISOLATED_SETTLE_AS_SINGLE_FACTOR_NO_PRODUCT_QOS_CHANGE",
+  "next": "READY_MVP_I3_ISOLATED_STARTUP_SETTLE_COMPONENT_IMPLEMENTATION",
+  "product_acceptance": false,
+  "motion_authorization": "NONE"
+}
