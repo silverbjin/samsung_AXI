@@ -1,0 +1,31 @@
+name: SmartDish MVP native terminal replay
+on:
+  push:
+    branches: [feat/smartdish-mvp-runtime-lightweight]
+    paths: ['.github/smartdish/mvp_g01/terminal_replay.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-mvp-native-terminal-replay
+  cancel-in-progress: false
+jobs:
+  mvp-relay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_ci_relay.py -v
+      - run: python3 scripts/smartdish_mvp_ci_relay.py dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-native-relay-${{ github.run_id }}
+          path: mvp-relay-result.json
+          if-no-files-found: error

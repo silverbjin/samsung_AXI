@@ -1,0 +1,20 @@
+{
+  "source_sha": "9bab6a9663fcb2a47e273d4f1017903ceda7ad9a",
+  "run_id": 47250693994,
+  "attempt": 1,
+  "job_id": 144765360860,
+  "terminal_job_id": 144768161674,
+  "artifact_id": 15802550601,
+  "terminal_artifact_id": 15801825684,
+  "artifact_sha256": "079060c4aa9e7c654eb92544fb7332ba405b64bf9a324e7eb5b37af5a8f32d2e",
+  "terminal_artifact_sha256": "afb7a6828d2bbb39dd9b75437180990b746d295e8ef2be8187c159fb4024de01",
+  "archive_sha256": "635aec0c303df3ca6728fd88aac59b415f0e00742463567206c055ebff4f2c59",
+  "terminal_receipt_sha256": "5da9d44806d0cae35c4fa4fba0cf456c13b58a6eac20920e6619a357a70042f7",
+  "raw_files": 109,
+  "crc_verified": true,
+  "result": "failure",
+  "first_fault": "RuntimeError('E_POSE_PENDING_GAP')",
+  "next_work": "ANALYZE_FIRST_RED",
+  "product_acceptance": false,
+  "scope": "DIRECT_JOIN_NO_PREISSUED_PRODUCT_CLAIM"
+}
