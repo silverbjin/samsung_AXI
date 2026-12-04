@@ -110,18 +110,18 @@
           "run_id": "20261204T001429Z-300017"
         },
         "B_NATIVE": {
-          "id": "P4_NATIVE_ROUTE_B_NATIVE_20261204T001429Z",
+          "id": "P4_NATIVE_ROUTE_B_RETRY_20261204T002554Z",
           "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
           "arm": "B1_LOADED",
           "mode": "B_NATIVE",
           "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
-          "run_id": "20261204T001429Z-300018"
+          "run_id": "20261204T002554Z-300019"
         }
       }
     },
-    "job": "job_9331a3a4f9fe",
+    "job": null,
     "product_acceptance": false,
-    "next_action": "Inspect actual route pair terminal; independently join raw A/B and compare only if both pass. Preserve P3 HOLD."
+    "next_action": "Resume B only; A archived QA PASS. Separate 1800s budget for B, then independent review and final comparison."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -6945,12 +6945,12 @@
             "run_id": "20261204T001429Z-300017"
           },
           "B_NATIVE": {
-            "id": "P4_NATIVE_ROUTE_B_NATIVE_20261204T001429Z",
+            "id": "P4_NATIVE_ROUTE_B_RETRY_20261204T002554Z",
             "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
             "arm": "B1_LOADED",
             "mode": "B_NATIVE",
             "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
-            "run_id": "20261204T001429Z-300018"
+            "run_id": "20261204T002554Z-300019"
           }
         },
         "product_acceptance": false,
@@ -6983,6 +6983,80 @@
         "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_FULL_ROUTE_ADMISSION_EDU_KO.md",
         "local_tests_pass": 82,
         "full_mission_rtf": "NOT_MEASURED",
+        "product_acceptance": false
+      },
+      "native_owner_route_interrupted": {
+        "job": "job_9331a3a4f9fe",
+        "terminal": "TIMEOUT_600S",
+        "A_review_path": "docs/reports/smartdish/e/performance/evidence/p4_native_route/A_PYTHON.review.json",
+        "A_review_sha256": "66a63b6f54b21ad5dce20ff4111b2030a9ac5aad7b4da746421edca52d67158e",
+        "A_archive_sha256": "d3d058d4499fe172aa1d55bc5ee7c1c2bc4d29fffd145c866bf0c1e7cac4de92",
+        "A_metrics": {
+          "TO_TABLE": {
+            "native_rtf": 0.5358327342117944,
+            "steady_rtf": 0.535858718987062,
+            "native_real_to_steady": 1.00004849419158,
+            "sim_ns": 42974000000,
+            "real_ns": 80200400715,
+            "wall_ns": 80196511650,
+            "samples": 794,
+            "start_ns": 415888423788,
+            "end_ns": 496127567553,
+            "covered_start_ns": 415910454770,
+            "covered_end_ns": 496106966420
+          },
+          "TO_RETURN": {
+            "native_rtf": 0.3123927681134026,
+            "steady_rtf": 0.31239314177170924,
+            "native_real_to_steady": 1.0000011961170192,
+            "sim_ns": 65961000000,
+            "real_ns": 211147653636,
+            "wall_ns": 211147401079,
+            "samples": 2077,
+            "start_ns": 521814477520,
+            "end_ns": 733025002251,
+            "covered_start_ns": 521852859674,
+            "covered_end_ns": 733000260753
+          },
+          "TO_HOME": {
+            "native_rtf": 0.5058204591034146,
+            "steady_rtf": 0.5058203298357129,
+            "native_real_to_steady": 0.999999744439555,
+            "sim_ns": 63364000000,
+            "real_ns": 125269745143,
+            "wall_ns": 125269777157,
+            "samples": 1239,
+            "start_ns": 749701679938,
+            "end_ns": 875152967983,
+            "covered_start_ns": 749799427715,
+            "covered_end_ns": 875069204872
+          },
+          "ALL_ACTIVE": {
+            "native_rtf": 0.4205416296027109,
+            "steady_rtf": 0.4205451817200574,
+            "native_real_to_steady": 1.000008446529657,
+            "sim_ns": 193097000000,
+            "real_ns": 459162628400,
+            "wall_ns": 459158750102,
+            "samples": 4519,
+            "start_ns": 415888423788,
+            "end_ns": 875152967983,
+            "covered_start_ns": 415910454770,
+            "covered_end_ns": 875069204872
+          }
+        },
+        "B": {
+          "id": "P4_NATIVE_ROUTE_B_NATIVE_20261204T001429Z",
+          "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+          "arm": "B1_LOADED",
+          "mode": "B_NATIVE",
+          "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+          "run_id": "20261204T001429Z-300018"
+        },
+        "B_status": "INTERRUPTED_BEFORE_DELEGATED_CONSENT_NO_COMPLETE_EVIDENCE",
+        "lock": "FREE_OBSERVED",
+        "automatic_successor_count": 1,
+        "actual_event_driven_cycles": 0,
         "product_acceptance": false
       }
     }

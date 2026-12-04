@@ -1,0 +1,22 @@
+{
+  "source": "87c349722c14d34f19e00dbd483e4feae5152074",
+  "join": "fb247a5ed386a41fbb6a719f738a015cbd4d4dad",
+  "arms": {
+    "A_PYTHON": {
+      "id": "P4_NATIVE_ROUTE_A_PYTHON_20261204T001429Z",
+      "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+      "arm": "B1_LOADED",
+      "mode": "A_PYTHON",
+      "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+      "run_id": "20261204T001429Z-300017"
+    },
+    "B_NATIVE": {
+      "id": "P4_NATIVE_ROUTE_B_NATIVE_20261204T001429Z",
+      "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+      "arm": "B1_LOADED",
+      "mode": "B_NATIVE",
+      "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+      "run_id": "20261204T001429Z-300018"
+    }
+  }
+}
