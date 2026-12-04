@@ -1,0 +1,140 @@
+{
+  "source_sha": "3366b6d386d5f3c2de2037a9cd68dac2674183df",
+  "run_id": "20261204T050610Z-306001",
+  "job_id": "job_6c83a494e491",
+  "exit": 1,
+  "wall_s": 430.56,
+  "archive_sha256": "8aa6badca5954d33485e74cecc290ce4ec54276ac6c91d938ce0af0bc87cba98",
+  "archive_bytes": 98727239,
+  "internal_files": 139,
+  "archive_index_verified": true,
+  "native_stats_sha256": "8d84678cb715287f53ac62de4b4f7a04bf4f7b9b4323b9b5b6f06ff0038f3726",
+  "native_samples": 3192,
+  "rtf": {
+    "TO_TABLE": {
+      "native_rtf": 0.39224427830002845,
+      "steady_rtf": 0.3922438217019546,
+      "sim_s": 43.387,
+      "real_s": 110.612193473,
+      "samples": 1089,
+      "terminal": "SUCCEEDED"
+    },
+    "TO_RETURN": {
+      "native_rtf": 0.24682260254240662,
+      "steady_rtf": 0.24682315320702866,
+      "sim_s": 45.02,
+      "real_s": 182.398206389,
+      "samples": 1786,
+      "terminal": "CANCELED"
+    },
+    "TO_HOME": "NOT_RUN",
+    "ALL_ACTIVE": "NOT_MEASURED"
+  },
+  "first_fault": "E_MOVING_SENSOR_OR_GRAPH",
+  "fault_steady_ns": 410849308827,
+  "odom_age_ms": 341.514091,
+  "scan_age_ms": 576.986904,
+  "graph_ok": true,
+  "raw_dds_at_fault": {
+    "odom_age_ms": 64.232699,
+    "odom_gap_ms": 192.227765,
+    "clock_age_ms": 0.677822,
+    "clock_gap_ms": 10.735146,
+    "scan_age_ms": 585.396617,
+    "scan_gap_ms": 740.26243
+  },
+  "stop_terminal": "CANCELED_STOP_VERIFIED",
+  "lifecycle_ack": 3,
+  "cleanup_remaining": 0,
+  "shutdown_red": [
+    "Gazebo server segfault",
+    "RViz exit -6"
+  ],
+  "camera_frames": 0,
+  "trigger_count": 0,
+  "ui": {
+    "policy": "TK_FILE_EVENT_ROS_BLOCKING_EXECUTOR_V2",
+    "posted": 1593,
+    "delivered": 1593,
+    "pending": 0,
+    "rendered": 321,
+    "duplicate_render_skips": 1272,
+    "cpu_s": 4.863860969,
+    "wall_s": 317.628354011,
+    "cpu_pct_one_core": 1.5313056619723429,
+    "prior_polling_cpu_s": 37.801691,
+    "prior_polling_wall_s": 218.040917,
+    "prior_polling_pct": 17.336971207106046,
+    "comparison": "UNMATCHED_PARTIAL_RUNS_NOT_CAUSAL_RTF",
+    "source_sha256": "6791a55e14bac04298ab6848d79482fb3ecbbc1291befc7de1f059a8dfcb5a18"
+  },
+  "cpu": {
+    "TO_TABLE": {
+      "covered_s": 108.250974501,
+      "owner": 126.97,
+      "gz_server": 126.87,
+      "recorder": 117.68,
+      "safety": 116.38,
+      "rviz": 89.8,
+      "gz_gui": 87,
+      "controller": 59.14,
+      "bridge": 53.14,
+      "gpu_mean_pct": 35.14545454545455
+    },
+    "TO_RETURN": {
+      "covered_s": 180.309213411,
+      "owner": 211.77,
+      "gz_server": 229.49,
+      "recorder": 195.33,
+      "safety": 193.41,
+      "rviz": 163.25,
+      "gz_gui": 152.23,
+      "controller": 87.59,
+      "bridge": 69.99,
+      "gpu_mean_pct": 36.417582417582416
+    }
+  },
+  "ancestry": {
+    "qw_head": "50c5ecffd304e5489740e34240a1e122d65dd48f",
+    "qw_ahead": 26,
+    "qw_behind": 0,
+    "e_head": "ce5c5b2b9cd7f17a8bb5601bce4a531c829b0b8b",
+    "e_ahead": 503,
+    "e_behind": 0,
+    "main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
+    "main_ahead": 710,
+    "main_behind": 0,
+    "ui": "f5b5c415d73469df7f39ab71d2535c2f476f836e",
+    "mppi": "23569ed12ce01dd37564d8d4ac92b375fa5db793",
+    "native_recorder": "62badc3",
+    "offline_tf": "f3185b76aeff48799aa8ce24219bb2774b199073",
+    "tf_ingress": "f20172ee8f37de987e27db4f579f1cc46edbce53",
+    "passive_rviz": "9962ca105c3ddb2310d91b2ffc688b0aee8e9869",
+    "native_ingress": "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6",
+    "nonancestor_test_only": [
+      "2aa72891a1105c5b78d576c6874ebb7680ccbc5b",
+      "b8639ce56ee85fa0c57689ed5128ea6c49e2a7d1"
+    ]
+  },
+  "activation": {
+    "event_ui": true,
+    "front_rgb": false,
+    "tray_trigger_only": true,
+    "ecm_detail": false,
+    "compact_qa": false,
+    "tf_ingress": true,
+    "scan_ingress": true,
+    "stop_odom_ingress": true,
+    "persistent_safety_executor": true,
+    "native_recorder": false,
+    "offline_tf": false,
+    "native_contact": false,
+    "passive_rviz": false,
+    "mppi_batch": 2000,
+    "p4_native_ingress": false
+  },
+  "strict_b": "NOT_RUN",
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "next": "READY_MVP_G06_EXISTING_OPTIMIZATION_PROFILE_CONSOLIDATION"
+}

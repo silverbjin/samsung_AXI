@@ -10,7 +10,7 @@
     "G03": "COMPACT_QA_ROUTE_PASS_RTF_NO_GAIN_PARK",
     "G04": "ECM_SCREEN_ACTUAL_ROUTE_PASS_POSITIVE_DIAGNOSTIC_NOT_ACCEPTANCE",
     "G05": "NOT_RUN",
-    "G06": "SENTINELX_DELEGATED_ECM_COMPONENT_PASS_EXACT_RUN_RELEASED",
+    "G06": "ACTUAL_WSL2_PARTIAL_RTF_RED_EXISTING_PROFILE_AUDIT",
     "G07": "NOT_RUN"
   },
   "policy": {
@@ -33,14 +33,8 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_G06_SENTINELX_ECM_ONE_RUN_DISPATCH",
-    "claim": {
-      "run_id": "20261204T050610Z-306001",
-      "tested_source_sha": "7e0482295ea6cd93b1f61f820f401e50176e5498",
-      "scope": "OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY",
-      "host": "DESKTOP-EDHHFAG",
-      "wall_limit_s": 1200
-    },
+    "status": "READY_MVP_G06_EXISTING_OPTIMIZATION_PROFILE_CONSOLIDATION",
+    "claim": null,
     "job": null
   },
   "goal_pass": false,
@@ -598,19 +592,38 @@
     "full_automation_development": "PARK"
   },
   "owner_diagnostic": {
-    "status": "DELEGATED_COMPONENT_PASS_EXACT_RUN_RELEASED",
+    "status": "TERMINAL_RED_JOINED",
     "ecm_reference_run": 47263276014,
     "compact": "PARK",
     "scope": "OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY",
     "strict_b": "NOT_RUN",
     "existing_shadow_and_startup_gate": "RETAINED",
-    "local_dispatch_authorized": true,
+    "local_dispatch_authorized": false,
     "owner_acceptance": "HOLD",
     "release_path": "docs/reports/smartdish/e/performance/MVP_G06_OWNER_DIAGNOSTIC_RELEASE.json",
     "tested_source_sha": "7e0482295ea6cd93b1f61f820f401e50176e5498",
     "component_run": 47271189701,
     "local_blocker": null,
-    "rtf_native": "NOT_MEASURED",
+    "rtf_native": {
+      "TO_TABLE": {
+        "native_rtf": 0.39224427830002845,
+        "steady_rtf": 0.3922438217019546,
+        "sim_s": 43.387,
+        "real_s": 110.612193473,
+        "samples": 1089,
+        "terminal": "SUCCEEDED"
+      },
+      "TO_RETURN": {
+        "native_rtf": 0.24682260254240662,
+        "steady_rtf": 0.24682315320702866,
+        "sim_s": 45.02,
+        "real_s": 182.398206389,
+        "samples": 1786,
+        "terminal": "CANCELED"
+      },
+      "TO_HOME": "NOT_RUN",
+      "ALL_ACTIVE": "NOT_MEASURED"
+    },
     "sentinelx_preflight": {
       "host": "DESKTOP-EDHHFAG",
       "uid": 1000,
@@ -621,6 +634,9 @@
       "script_run": "APPROVED_POWERSHELL_WSL_PATH",
       "policy_changed": false
     },
-    "run_id": "20261204T050610Z-306001"
+    "run_id": "20261204T050610Z-306001",
+    "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_g06_owner_20261204T050610Z-306001/join.json",
+    "first_fault": "E_MOVING_SENSOR_OR_GRAPH",
+    "job_id": "job_6c83a494e491"
   }
 }
