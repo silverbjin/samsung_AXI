@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "WATCHDOG_RETARGETED_INLINE_EXECUTED_CI_TERMINAL_AUTO_ROUTE_PASS_EXTERNAL_RESTART_HOLD",
-    "next": "WAIT_MVP_G01_NATIVE_CI_RETRY_TERMINAL_JOIN",
+    "next": "READY_MVP_G01_NATIVE_TERMINAL_REPLAY",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -1444,6 +1444,15 @@
       "terminal_artifact_sha256": "bb2ff2c797cc9873f56131dc20f877460e14450da0f01e65a88b55963a3b1a80",
       "motion_executed": false
     },
-    "recovery_report": "docs/reports/smartdish/e/automation/MVP_U04_NATIVE_CI_FIRST_RED_RECOVERY_EDU_KO.md"
+    "recovery_report": "docs/reports/smartdish/e/automation/MVP_U04_NATIVE_CI_FIRST_RED_RECOVERY_EDU_KO.md",
+    "relay_bridge": {
+      "status": "RECEIVER_IMPLEMENTED_REPLAY_PENDING",
+      "registered_workflow_id": 439064943,
+      "kind": "mvp_native",
+      "scope": "G01_NATIVE_TERMINAL_TRANSPORT_ONLY",
+      "activation": false,
+      "actual_live_cycles": 0,
+      "ai_calls": 0
+    }
   }
 }

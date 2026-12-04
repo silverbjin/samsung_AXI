@@ -14,7 +14,7 @@ on:
         type: string
       producer_kind:
         type: choice
-        options: [inert, qualification, local_ack, contract_check, candidate_check, product_admission_check, repair_adapter_check, repair_run]
+        options: [inert, qualification, local_ack, contract_check, candidate_check, product_admission_check, repair_adapter_check, repair_run, mvp_native]
         default: inert
       receipt_event_id:
         type: string
@@ -179,3 +179,24 @@ jobs:
     with:
       source_sha: ${{ github.sha }}
       event_id: ${{ inputs.repair_event_id }}
+  mvp-native-receiver:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'mvp_native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_ci_relay.py -v
+      - run: python3 scripts/smartdish_mvp_ci_relay.py receive --producer-run "$PRODUCER_RUN" --producer-sha "$PRODUCER_SHA" --relay-run "$RELAY_RUN" --controller-pin "$CONTROLLER_PIN"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCER_RUN: ${{ inputs.producer_run }}
+          PRODUCER_SHA: ${{ inputs.producer_sha }}
+          RELAY_RUN: ${{ inputs.receipt_event_id }}
+          CONTROLLER_PIN: ${{ inputs.receipt_commit }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-native-receiver-${{ github.run_id }}
+          path: mvp-relay-result.json
+          if-no-files-found: error
