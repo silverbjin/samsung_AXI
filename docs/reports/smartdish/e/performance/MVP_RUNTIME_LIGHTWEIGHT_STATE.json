@@ -8,7 +8,7 @@
     "G01": "OFF_FULL_ROUTE_NATIVE_CI_CANDIDATE_PASS_AI_ON_HOLD",
     "G02": "LIVE_AUTHORITY_AUDIT_STARTED",
     "G03": "CONTACT_NORMAL_DETAIL_PREP_COMPONENT_PASS_PARK",
-    "G04": "ECM_SINGLE_FACTOR_NATIVE_DIAGNOSTIC_REQUESTED",
+    "G04": "ECM_SCREEN_ACTUAL_ROUTE_PASS_POSITIVE_DIAGNOSTIC_NOT_ACCEPTANCE",
     "G05": "NOT_RUN",
     "G06": "NOT_RUN",
     "G07": "NOT_RUN"
@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_G04_ECM_SCREEN_NATIVE_TERMINAL_JOIN",
+    "status": "READY_MVP_G03_G04_COMPACT_QA_DIAGNOSTIC",
     "claim": null,
     "job": null
   },
@@ -478,14 +478,48 @@
         "status": "FULL_ROUTE_NATIVE_CI_PASS_DDS_DIAGNOSTIC_BASELINE_JOINED"
       },
       "ecm_screen": {
-        "status": "REQUESTED",
+        "status": "ACTUAL_ROUTE_PASS_RTF_POSITIVE_DIAGNOSTIC",
         "scope": "CI_OFF_DETAILED_ECM_ONLY_NOT_ACCEPTANCE",
         "baseline_run": 47261093066,
         "prepared_source": "0a442db29a13cf3494ab1fe9bcf61c1d24806454",
         "qa_full_unchanged": true,
         "contact_detail": "FULL_RETAINED",
         "strict_b": "NOT_RUN",
-        "product_acceptance": false
+        "product_acceptance": false,
+        "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_ecm_screen_47263276014/join.json",
+        "run_id": 47263276014,
+        "dds_rtf": {
+          "TO_TABLE": {
+            "samples": 45049,
+            "sim_s": 45.255,
+            "wall_s": 53.943973745,
+            "rtf": 0.8389259607370801,
+            "max_gap_ms": 17.346031
+          },
+          "TO_RETURN": {
+            "samples": 66551,
+            "sim_s": 66.624,
+            "wall_s": 110.229727745,
+            "rtf": 0.6044104558991987,
+            "max_gap_ms": 13.574831
+          },
+          "TO_HOME": {
+            "samples": 51274,
+            "sim_s": 51.613,
+            "wall_s": 62.216112708,
+            "rtf": 0.8295760977905555,
+            "max_gap_ms": 14.495868
+          },
+          "ALL_ACTIVE": {
+            "samples": 183751,
+            "sim_s": 184.452,
+            "wall_s": 254.652621521,
+            "rtf": 0.7243279055927141,
+            "max_gap_ms": 102.170346
+          }
+        },
+        "route_comparison": "TO_HOME_LENGTH_MISMATCH",
+        "receiver_run": 47264864388
       }
     }
   },

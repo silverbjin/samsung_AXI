@@ -1,0 +1,113 @@
+{
+  "source_sha": "863892095413f517ef2786708d69fbe2fe6ea7a1",
+  "run_id": 47263276014,
+  "attempt": 1,
+  "job_id": 144807723607,
+  "terminal_job_id": 144812663810,
+  "artifact_id": 15807613803,
+  "terminal_artifact_id": 15806879992,
+  "artifact_sha256": "a92f9ce8a269f3d3a4fbc156ba335478616d8a1bf1dfe5afaff0ec2611a4a690",
+  "terminal_artifact_sha256": "920b6a2b8b9901eb2a69dd3ac4e474abcc5df3470756f591fc33e8caf8d8e2af",
+  "archive_sha256": "df9cbf683796e2ddaeddbe6d05e3594c35c9cfd9fd6f65deb18d64ad68e07d28",
+  "terminal_receipt_sha256": "b51053410d68729b66109c600652712281a9a4f829928080f85428cacc661977",
+  "evidence_sha256": "31b067f69661aafc69144e9ef3a9b170c792e3c4d2ac36e1ca25b5dd8794e9a9",
+  "raw_files": 116,
+  "crc_verified": true,
+  "result": "success",
+  "first_fault": null,
+  "scope": "HEADLESS_CI_DDS_CLOCK_DIAGNOSTIC_NOT_OWNER_NATIVE_RTF_ACCEPTANCE",
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "mode": "OFF",
+  "camera_frames": 0,
+  "trigger_count": 0,
+  "ai_dds_events": 0,
+  "ai_artifacts": 0,
+  "actual_goal_count": 3,
+  "direct_velocity_commands": 0,
+  "loaded_unloaded_ids": [
+    "158",
+    "163",
+    "168"
+  ],
+  "runtime_ecm_pass": false,
+  "strict_b_independent_qa": "NOT_RUN",
+  "native_gz_quiet": "NOT_VERIFIED",
+  "runtime_raw_stop_dwell_s": [
+    1.325736436,
+    1.300084412,
+    1.311383824
+  ],
+  "lifecycle_ack": 3,
+  "cleanup_exit": 0,
+  "rtf_native": "NOT_MEASURED",
+  "dds_metrics": {
+    "TO_TABLE": {
+      "samples": 45049,
+      "sim_s": 45.255,
+      "wall_s": 53.943973745,
+      "rtf": 0.8389259607370801,
+      "max_gap_ms": 17.346031
+    },
+    "TO_RETURN": {
+      "samples": 66551,
+      "sim_s": 66.624,
+      "wall_s": 110.229727745,
+      "rtf": 0.6044104558991987,
+      "max_gap_ms": 13.574831
+    },
+    "TO_HOME": {
+      "samples": 51274,
+      "sim_s": 51.613,
+      "wall_s": 62.216112708,
+      "rtf": 0.8295760977905555,
+      "max_gap_ms": 14.495868
+    },
+    "ALL_ACTIVE": {
+      "samples": 183751,
+      "sim_s": 184.452,
+      "wall_s": 254.652621521,
+      "rtf": 0.7243279055927141,
+      "max_gap_ms": 102.170346
+    }
+  },
+  "route_match": {
+    "TO_TABLE": {
+      "start_m": 0,
+      "end_m": 0.043922967,
+      "max_m": 0.062058004,
+      "length_delta_pct": 1.1107403,
+      "pass": true
+    },
+    "TO_RETURN": {
+      "start_m": 0.043922967,
+      "end_m": 0.004413455,
+      "max_m": 0.102850448,
+      "length_delta_pct": 0.57966887,
+      "pass": true
+    },
+    "TO_HOME": {
+      "start_m": 0.004413455,
+      "end_m": 0.063068309,
+      "max_m": 0.23383393,
+      "length_delta_pct": 6.38012225,
+      "pass": false
+    }
+  },
+  "normalized_world_equal": true,
+  "packages_equal": true,
+  "contact_rows": 116399,
+  "contact_bytes": 32545678,
+  "wait_rows": 4175,
+  "wait_bytes": 8284918,
+  "raw_bytes": 85651874,
+  "baseline_raw_bytes": 184706191,
+  "receiver_run": 47264864388,
+  "receiver_artifact": 15806964901,
+  "receiver_receipt_sha256": "5e7510e65f1dd51f69afb7dc3a267194456381c82a0b9fedcd0395ecb3e51930",
+  "auto_reconcile": "62299ba473b3fcf7a9b0b981054eee0afb64729d",
+  "auto_seal": "b1138743c949a29590f5f167917413dcc99ab1b3",
+  "next_run": 47264961410,
+  "next_result": "HOLD_UNREGISTERED_RAW_REVIEW",
+  "decision": "RETAIN_ECM_DIAGNOSTIC_CANDIDATE_EFFECT_POSITIVE_ROUTE_LIMIT"
+}
