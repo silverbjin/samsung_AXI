@@ -1588,13 +1588,26 @@
       "product_pin": "5d0490ca8db91e5889e12ef73f2fdaabf1a27609"
     },
     "level5_continuation": {
-      "status": "IMPLEMENTED_BOOTSTRAP_PENDING",
+      "status": "AUTOMATIC_RECONCILE_AND_NEXT_WORK_PASS_SEAL_PENDING",
       "scope": "RECONCILE_CONTROLLER_LEDGER_AND_READ_ONLY_NEXT_WORK",
       "origin_run": 47257370965,
       "receiver_run": 47258203732,
-      "automatic_next_execution_verified": false,
-      "automatic_ledger_write_verified": false,
-      "full_repair_cycles": 0
+      "automatic_next_execution_verified": true,
+      "automatic_ledger_write_verified": true,
+      "full_repair_cycles": 0,
+      "reconcile_run": 47259111912,
+      "reconcile_job": 144793866646,
+      "auto_commit": "870d69de275525a52f9cca0df8822ac26b5edec9",
+      "next_run": 47259171521,
+      "next_job": 144794074363,
+      "next_artifact": 15805043454,
+      "next_artifact_sha256": "64b10c536143f0f6fe3cb6a64e52fdfcf18ceace3763808129fb6bfbb5d1cb99",
+      "next_receipt_sha256": "7920a1d588fb6e9386246d3d1dd1319a69d0528eae56fa8fd5ba8f3e8661fa61",
+      "adapter_regression": {
+        "run_id": 47259111904,
+        "reason": "EXACT_LEGACY_REGISTRY_EQUALITY",
+        "recovery": "SEPARATE_CONTINUATION_REGISTRY"
+      }
     },
     "live_reconcile_journal": {
       "47257370965": {

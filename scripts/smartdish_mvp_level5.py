@@ -7,6 +7,9 @@ from smartdish_mvp_ci_relay import (api,read,decode,need,sha,head,artifact,colle
     identity,jobs,verify_tar,number,REPO,PRODUCT,CONTROLLER,NATIVE,RECEIVER,PLAN)
 from smartdish_qw_copilot_reconcile import remote_bytes
 REG=".github/smartdish/qw_copilot/mvp_scope_registry.json"
+CONT_REG=".github/smartdish/qw_copilot/mvp_continuation_registry.json"
+SEAL_BOOT=".github/workflows/smartdish-mvp-level5-seal-bootstrap.yml"
+SEAL_REQUEST=".github/smartdish/mvp_g01/level5_seal_request.json"
 BOOT=".github/workflows/smartdish-mvp-reconcile-bootstrap.yml"
 REQUEST=".github/smartdish/mvp_g01/reconcile_bootstrap.json"
 BASE="docs/reports/smartdish/e/automation/"
@@ -14,7 +17,7 @@ def save(name,obj):Path(name).write_text(json.dumps(obj,indent=2,ensure_ascii=Fa
 def scope(pin):
     reg=decode(remote_bytes(REG,pin))
     need(reg["scope_id"]=="MVP_LIGHT_RUNTIME" and reg["controller_branch"]==CONTROLLER and reg["product_branch"]==PRODUCT and reg["activation"] is False and reg["repair_authorized"] is False and reg["dispatch_authorized"] is False,"LEGACY_SCOPE")
-    need(reg["continuation"]==dict(active=True,allowed=["HISTORY_FIRST_RAW_REVIEW","NATIVE_RAW_QA"],controller_ledger_write=True,product_write=False,ai=False,local=False),"CONTINUATION_SCOPE")
+    need(decode(remote_bytes(CONT_REG,pin))==dict(active=True,allowed=["HISTORY_FIRST_RAW_REVIEW","NATIVE_RAW_QA"],controller_ledger_write=True,product_write=False,ai=False,local=False),"CONTINUATION_SCOPE")
 def context(paths,events):
     pin=os.environ["GITHUB_SHA"];run=number(os.environ["GITHUB_RUN_ID"])
     need(os.environ["GITHUB_REPOSITORY"]==REPO and os.environ["GITHUB_REF_NAME"]==CONTROLLER and os.environ["GITHUB_RUN_ATTEMPT"]=="1","CONTEXT")
@@ -144,9 +147,56 @@ def next_job(origin,source,parent_run,receiver):
     result=audit_stop(raw) if e["proof"]["first_fault"]=="RuntimeError('QW08_STOP_OR_AUTHORITY')" and "a04_live/session/mvp_stop_odom_ingress_receipt.json" in raw else dict(classification="UNREGISTERED_BOUNDARY_REQUIRES_REVIEW",next="HOLD_UNREGISTERED_RAW_REVIEW",ai_calls=0,product_acceptance=False)
     result.update(status="MVP_LEVEL5_NEXT_EXECUTED",route=row["route"],event=e,history=hst,reconcile_run=parent_run,reconcile_artifact_id=aid,reconcile_zip_sha256=h,ledger_write=row["ledger_write"],next_run=run)
     return result
+def seal_next(next_run):
+    pin,run,path=context((SEAL_BOOT,RECEIVER),("push","workflow_dispatch"))
+    if path==SEAL_BOOT:
+        need(decode(remote_bytes(SEAL_REQUEST,pin))==dict(next_run=next_run),"SEAL_REQUEST")
+        need(read(f"actions/runs/{next_run}")["status"]=="completed","NEXT_NOT_TERMINAL")
+    else:need(next_run==run,"LIVE_NEXT")
+    meta=read(f"actions/runs/{next_run}")
+    identity(meta,next_run,meta["head_sha"],CONTROLLER,RECEIVER,"workflow_dispatch")
+    need(jobs(next_run)["mvp-next"]["conclusion"]=="success","NEXT_JOB")
+    aid,h,files=artifact(next_run,f"mvp-next-result-{next_run}")
+    need(set(files)=={"mvp-next-result.json"},"NEXT_MEMBERS")
+    result=decode(files["mvp-next-result.json"]);event=result["event"];p=event["proof"];origin=p["run_id"];source=p["source_sha"]
+    need(meta["display_title"]=="MVP next "+str(origin) and result["next_run"]==next_run and result["status"]=="MVP_LEVEL5_NEXT_EXECUTED" and result["product_acceptance"] is False and result["ai_calls"]==0,"NEXT_IDENTITY")
+    need(proof(event["receiver_run"],origin,source)==event,"ORIGINAL_JOIN")
+    old=remote_bytes(PLAN,pin);plan=decode(old);m=plan["mvp_runtime_lightweight"]
+    key=str(origin);j=m["live_reconcile_journal"];need(j[key]==event|dict(route=result["route"]),"DURABLE_RECONCILE")
+    need(m["active_product_ci"]["run_id"]==origin and m["active_product_ci"]["source_sha"]==source,"ACTIVE_CI")
+    journal=m.setdefault("next_result_journal",{})
+    digest=sha(files["mvp-next-result.json"])
+    if key in journal:
+        need(journal[key]["receipt_sha256"]==digest,"NEXT_CONFLICT")
+        return dict(status="DUPLICATE_NOOP",product_acceptance=False)
+    # Execute the immediately required source/bridge discrimination from archived
+    # independent streams. No extra Gazebo run; no assumed producer-send timestamp.
+    _,_,arc=artifact(origin,f"mvp-g01-native-{origin}-1")
+    raw=verify_tar(arc["a04-live.tar.gz"])
+    more={}
+    if result["classification"]=="COMMON_RECEIVE_GAP_NOT_ISOLATED_A_ONLY":
+        recomputed=audit_stop(raw)
+        need(all(result[k]==v for k,v in recomputed.items()),"AUDIT_DRIFT")
+        t=result["first_fault_ns"];clock=[dict(steady_ns=round(x["steady_s"]*1e9),sim_ns=x["sim_ns"]) for x in lines(raw["a04_live/stress/clock.jsonl"])]
+        scan=[x for x in lines(raw["a04_live/stress/sensor_dds.jsonl"]) if x["topic"]=="scan"]
+        c=window(clock,t);s=window(scan,t)
+        more=dict(clock=c,scan=s,clock_sim_delta_ns=c["next_stamp_ns"]-c["last_stamp_ns"],scan_sim_delta_ns=s["next_stamp_ns"]-s["last_stamp_ns"],classification="COMMON_CLOCK_ODOM_SCAN_RECEIVE_STALL" if c["gap_ns"]>300000000 and s["gap_ns"]>300000000 else "MULTISTREAM_UNRESOLVED",scope="INDEPENDENT_DDS_RECEIVE_NOT_SOURCE_SEND",root_cause="UNRESOLVED_GAZEBO_UPDATE_RENDER_BRIDGE_OR_SHARED_SCHEDULING")
+        # Same symptom on the existing isolated ingress: avoid repeated model
+        # invocation, retry or relaxing stop. Next must isolate source/bridge.
+        next_work="READY_MVP_G01_CAPTURE_COMMON_STALL_EXISTING_SOURCE_DIAGNOSTIC"
+    else:
+        next_work="HOLD_UNREGISTERED_RAW_REVIEW"
+    record=dict(result=result,receipt_sha256=digest,artifact_id=aid,artifact_zip_sha256=h,additional_source_review=more,seal_run=run,product_acceptance=False,ai_calls=0)
+    journal[key]=record;m["next"]=next_work
+    m["level5_continuation"].update(status="AUTOMATIC_RECONCILE_AND_NEXT_WORK_PROVEN",automatic_next_execution_verified=True,automatic_ledger_write_verified=True,history_result_sealed=True,latest_next_run=next_run,full_repair_cycles=0)
+    report=BASE+"MVP_LEVEL5_NEXT_"+key+"_EDU_KO.md"
+    body="# MVP Level5 — actual next task and independent source/bridge review\n- "+json.dumps(record,ensure_ascii=False)+"\n- NEXT "+next_work+"; product/AI/Local HOLD.\n"
+    c=atomic_report(pin,old,plan,report,body)
+    return dict(status="NEXT_RESULT_ATOMICALLY_SEALED",commit=c,report=report,source_review=more,next=next_work,product_acceptance=False)
 def main():
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=("reconcile","dispatch","next"));p.add_argument("--receiver");p.add_argument("--origin");p.add_argument("--source");p.add_argument("--parent-run");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=("reconcile","dispatch","next","seal"));p.add_argument("--receiver");p.add_argument("--origin");p.add_argument("--source");p.add_argument("--parent-run");p.add_argument("--next-run");a=p.parse_args()
     if a.mode=="dispatch":save("mvp-next-dispatch.json",dispatch())
+    elif a.mode=="seal":save("mvp-next-seal.json",seal_next(number(a.next_run)))
     elif a.mode=="reconcile":save("mvp-reconcile.json",reconcile(number(a.receiver),number(a.origin),a.source))
     else:save("mvp-next-result.json",next_job(number(a.origin),a.source,number(a.parent_run),number(a.receiver)))
 if __name__=="__main__":main()

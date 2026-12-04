@@ -255,3 +255,27 @@ jobs:
           name: mvp-next-result-${{ github.run_id }}
           path: mvp-next-result.json
           if-no-files-found: error
+  mvp-next-seal:
+    needs: mvp-next
+    if: inputs.producer_kind == 'mvp_next' && needs.mvp-next.result == 'success' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency:
+      group: smartdish-mvp-level5-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_mvp_level5.py seal --next-run "$NEXT_RUN"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT_RUN: ${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-next-seal-${{ github.run_id }}
+          path: mvp-next-seal.json
+          if-no-files-found: error
