@@ -197,6 +197,16 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
     if ecm_screen:product_verdict=SCREEN_VERDICT
     if owner_diag:
         mvp_light=True;ecm_screen=True;product_scope=OWNER_DIAG_SCOPE;product_verdict=OWNER_DIAG_VERDICT
+    from smartdish_mvp_i3_live_no_goal import requested as i3_requested,admit as i3_admit
+    i3_candidate=None;i3_ledger=None
+    if i3_requested(os.environ):
+        require(owner is not None and p3_no_goal and not p3_route and ai_off and not owner_diag and not ci_fixture,"MVP_I3_NO_GOAL_SCOPE")
+        from smartdish_qw_to_return_p3_runtime import verify_lock
+        verify_lock(Path.home()/".local/state/smartdish-rtf-stage-evidence/delegated-d.lock")
+        root=Path(__file__).resolve().parents[1]
+        from smartdish_mvp_i3_live_admission import read as i3_read,LEDGER
+        i3_candidate=i3_admit(os.environ,owner["pin"],owner["run_id"],root)
+        i3_ledger,_=i3_read(root,LEDGER)
     ecm_pair_arm=None;i2_candidate=None
     if owner_diag:
         from smartdish_mvp_owner_ecm_diag import release as owner_diag_release
@@ -265,6 +275,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             if ecm_screen:evidence["mvp_ecm_screen"]=dict(scope=OWNER_DIAG_SCOPE if owner_diag else "ISOLATED_OFF_HEADLESS_DIAGNOSTIC_NOT_ACCEPTANCE",detailed_ecm=detailed_ecm,pose_transport=True,live_guards_unchanged=True,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD",compact_qa=compact_qa)
             if ecm_pair_arm is not None:evidence["mvp_ecm_comparison"]=ecm_pair_arm
             if i2_candidate is not None:evidence["mvp_i2_admission"]=i2_candidate
+            if i3_candidate is not None:evidence["mvp_i3_stationary_admission"]=i3_candidate
             evidence["observer_plugin_sha256"]=sha(a.observer_plugin)
         bridgefile=static/"live_bridge.yaml";bridgefile.write_text(yaml.safe_dump(bridge,sort_keys=False))
         params=static/"live_nav2.yaml";config=overlay(a.params,params)
@@ -289,6 +300,9 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                     from smartdish_qw_to_return_p3_runtime import verify_route_release
                     release=verify_route_release(os.environ,owner)
                     config,evidence["p4_profile"]=apply_profile(config,evidence["nav_recovery_policy"],release)
+                elif i3_candidate is not None:
+                    from smartdish_mvp_promoted_mppi import prepare_promoted
+                    config,evidence["mvp_i3_promoted_profile"]=prepare_promoted(config,evidence["nav_recovery_policy"],i3_ledger,owner["pin"],owner["run_id"])
                 elif i2_candidate is not None:
                     require(owner_diag and detailed_ecm and not compact_qa,"MVP_I2_RUNTIME_SCOPE")
                     from smartdish_mvp_i2_mppi_profile import apply_runtime
@@ -641,6 +655,11 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                     values=future(controller.get_parameters(["FollowPath.batch_size"]),8,"P4_LIVE_MPPI_BATCH").values
                     require(len(values)==1 and values[0].type==2,"P4_LIVE_MPPI_TYPE")
                     evidence["p4_live_batch"]=live_batch_receipt(evidence["p4_profile"],values[0].integer_value)
+                if "mvp_i3_promoted_profile" in evidence:
+                    from smartdish_mvp_promoted_mppi import review_promoted
+                    values=future(controller.get_parameters(["FollowPath.batch_size"]),8,"MVP_I3_LIVE_MPPI_BATCH").values
+                    require(len(values)==1 and values[0].type==2,"MVP_I3_LIVE_MPPI_TYPE")
+                    evidence["mvp_i3_live_batch"]=review_promoted(config,expected_recovery,i3_ledger,evidence["mvp_i3_promoted_profile"],owner["pin"],owner["run_id"],values[0].integer_value)
                 if "mvp_i2_profile" in evidence:
                     from smartdish_mvp_i2_mppi_profile import review_runtime
                     values=future(controller.get_parameters(["FollowPath.batch_size"]),8,"MVP_I2_LIVE_MPPI_BATCH").values

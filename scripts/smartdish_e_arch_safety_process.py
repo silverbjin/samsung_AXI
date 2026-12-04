@@ -74,8 +74,17 @@ def main():
     from smartdish_qw_p4_native_owner import admit
     p4=admit(os.environ,source,run)
     if p4!=c.get("p4_native_release"):raise ValueError("P4_NATIVE_CONFIG")
+    from smartdish_mvp_i3_live_no_goal import admit as i3_admit,require_binary
+    i3=i3_admit(os.environ,source,run)
+    if i3!=c.get("mvp_i3_native_release"):raise ValueError("MVP_I3_NATIVE_CONFIG")
     native_args=None
-    if p4 and p4["mode"]=="B_NATIVE":
+    if i3 is not None:
+        if p4 is not None or p3_arm is not None or not owner or not a.nominal_transition_shadow or a.preaccept_shadow or projection is None:raise ValueError("MVP_I3_NATIVE_SCOPE")
+        root=a.config.resolve().parent.parent.parent
+        binary=require_binary(root/"native_ingress/p4_native_ingress",i3)
+        nd=a.safety_out/"native_ingress";nd.mkdir()
+        native_args=dict(binary=binary,out=nd,session=int(hashlib.sha256(run.encode()).hexdigest()[:16],16),prefix="",mvp_release=i3)
+    elif p4 and p4["mode"]=="B_NATIVE":
         root=a.config.resolve().parent.parent.parent
         binary=root/"native_ingress/p4_native_ingress"
         if not binary.is_file() or binary.is_symlink():raise ValueError("P4_NATIVE_BINARY")
@@ -123,6 +132,10 @@ def main():
                 if ing.child.poll() is not None or time.monotonic()>deadline:raise RuntimeError("P4_NATIVE_READY")
                 time.sleep(.02)
             ing.start()
+            if i3 is not None:
+                from smartdish_mvp_i3_replay import startup_settle
+                elapsed=startup_settle(ing.drain)
+                (ing.out/"startup_settle.json").write_text(json.dumps(dict(scope=i3["scope"],source_sha=source,run_id=run,elapsed_s=elapsed,depth=16)))
         (a.tf_out/"ready.json").write_text(json.dumps(dict(scope="SHADOW",robot="waffle_pi",safety_inputs=True)))
         while not stop:
             drain()

@@ -122,6 +122,12 @@ class SessionShadow:
                 from smartdish_qw_p4_native_owner import admit
                 p4=admit(os.environ,self.source,self.run)
                 if p4 is not None:config_data["p4_native_release"]=p4
+                from smartdish_mvp_i3_live_no_goal import admit as i3_admit,require_binary
+                i3=i3_admit(os.environ,self.source,self.run)
+                if i3 is not None:
+                    if p4 is not None or self.p3_release is not None or self.ai_enabled or self.owner_observation is None or native is None or not self.nominal_transition:raise ValueError("MVP_I3_SHADOW_SCOPE")
+                    require_binary(self.root.parent.parent/"native_ingress/p4_native_ingress",i3)
+                    config_data["mvp_i3_native_release"]=i3
                 cfg.write_text(json.dumps(config_data,indent=2)+"\n")
                 self.socket,child=pair()
                 try:

@@ -259,6 +259,16 @@ fi
 if [[ -n "$P3" || -n "$MVP_DIAG" ]]; then
   /usr/bin/python3 -c 'import sys;sys.path.insert(0,"scripts");from smartdish_qw02_auto_sensor_route import idle;sys.exit(0 if idle() else 2)' || { echo P3_OTHER_SIM_PRESENT;exit 2; }
 fi
+if [[ -n "${SMARTDISH_MVP_I3_LIVE_NO_GOAL:-}" ]]; then
+  [[ "$MODE" == --off-test && "$P3" == NO_GOAL && -z "${SMARTDISH_P4_NATIVE_MODE:-}" ]] || { echo MVP_I3_SCOPE;exit 2; }
+  PYTHONPATH="$WORK/scripts" /usr/bin/python3 -c 'import os;from smartdish_mvp_i3_live_no_goal import admit; print(admit(os.environ,os.environ["SMARTDISH_E_SOURCE_SHA"],os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"]))'
+  mkdir "$ROOT/native_ingress"
+  cmake -S scripts/p4_native_sensor_contact -B "$STATE/mvp_i3_native_ingress" -DCMAKE_BUILD_TYPE=Release > "$ROOT/native_ingress/build.log" 2>&1
+  cmake --build "$STATE/mvp_i3_native_ingress" -j2 >> "$ROOT/native_ingress/build.log" 2>&1
+  cp "$STATE/mvp_i3_native_ingress/p4_native_ingress" "$ROOT/native_ingress/p4_native_ingress"
+  PYTHONPATH="$WORK/scripts" /usr/bin/python3 -c 'import os,sys;from smartdish_mvp_i3_live_no_goal import admit,require_binary; require_binary(sys.argv[1],admit(os.environ,os.environ["SMARTDISH_E_SOURCE_SHA"],os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"]))' "$ROOT/native_ingress/p4_native_ingress"
+  sha256sum "$ROOT/native_ingress/p4_native_ingress" > "$ROOT/native_ingress/binary.sha256"
+fi
 if [[ -n "${SMARTDISH_P4_NATIVE_MODE:-}" ]]; then
   PYTHONPATH="$WORK/scripts" /usr/bin/python3 -c 'import os;from smartdish_qw_p4_native_owner import admit; print(admit(os.environ,os.environ["SMARTDISH_E_SOURCE_SHA"],os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"]))'
   if [[ "$SMARTDISH_P4_NATIVE_MODE" == B_NATIVE ]]; then

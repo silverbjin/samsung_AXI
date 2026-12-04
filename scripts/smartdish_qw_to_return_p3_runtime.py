@@ -332,15 +332,18 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             phase("P3_NO_GOAL_READY",False)
             from smartdish_qw_p4_native_owner import admit
             p4=admit(os.environ,e["source_sha"],str(e["run_id"]))
-            if p4 is not None and not route:
-                phase("P4_NATIVE_STATIONARY_MEASURE",False)
+            from smartdish_mvp_i3_live_no_goal import admit as i3_admit
+            i3=i3_admit(os.environ,e["source_sha"],str(e["run_id"]))
+            if i3 is not None:need(not route and p4 is None and "mvp_i3_live_batch" in e,"MVP_I3_STATIONARY_SCOPE")
+            if (p4 is not None or i3 is not None) and not route:
+                phase("MVP_I3_NATIVE_STATIONARY_MEASURE" if i3 else "P4_NATIVE_STATIONARY_MEASURE",False)
                 start=time.monotonic_ns()
                 while time.monotonic_ns()-start<30_000_000_000:
                     spin()
                     need(state["cmd_nonzero"]==0 and runtime.nav.active is None and not runtime.armed and not clock_fault[0],"P4_NO_GOAL")
                     need(not shadow.errors and all(p.poll() is None for p,_ in shadow.children.values()),"P4_OBSERVER_EXIT")
                 need(live(),"P4_STATIONARY_TERMINAL")
-                save(out/"p4_native_measure_window.json",p4|dict(start_ns=start,end_ns=time.monotonic_ns(),nav_goals=0,direct_velocity=0))
+                save(out/("mvp_i3_native_measure_window.json" if i3 else "p4_native_measure_window.json"),(i3 or p4)|dict(start_ns=start,end_ns=time.monotonic_ns(),nav_goals=0,direct_velocity=0))
             if route:
                 from smartdish_qw_to_return_p3_driver import RouteDriver
                 from smartdish_robot.product_contract import PROFILE

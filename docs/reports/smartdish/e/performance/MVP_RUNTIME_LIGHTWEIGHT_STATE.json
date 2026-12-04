@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I3_LIVE_ADMISSION_PREP_COMPONENT_CI",
+    "status": "WAIT_MVP_I3_LIVE_STATIONARY_WIRING_COMPONENT_CI",
     "claim": null,
     "job": null
   },
@@ -2094,6 +2094,15 @@
         "target_mppi_batch": 1500,
         "target_odom": "I1_SHARED_ORIGINAL_ODOM",
         "actual_legacy_flags_preserved": true
+      },
+      "stationary_wiring": {
+        "status": "SOURCE_PREPARED_LOCAL_COMPONENT_PASS",
+        "scope": "MVP_I3_OWNER_GUI_OFF_NATIVE_STATIONARY_ONLY",
+        "tests": 10,
+        "cpp_release_build": "PASS",
+        "actual_live": "NOT_RUN",
+        "motion_authorized": false,
+        "product_acceptance": false
       }
     }
   },

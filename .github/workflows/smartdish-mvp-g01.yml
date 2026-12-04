@@ -3,6 +3,13 @@ on:
   push:
     branches: [feat/smartdish-mvp-runtime-lightweight, feat/smartdish-mvp-i1-ecm-ab-prep]
     paths:
+      - 'scripts/smartdish_mvp_i3_live_no_goal.py'
+      - 'tests/test_smartdish_mvp_i3_live_no_goal.py'
+      - 'scripts/smartdish_e_arch_safety_process.py'
+      - 'scripts/smartdish_e_arch_session_shadow.py'
+      - 'scripts/p4_native_sensor_contact/product_input.py'
+      - 'scripts/smartdish_qw_to_return_p3_runtime.py'
+      - 'scripts/smartdish_e_product_owner_once.sh'
       - 'scripts/smartdish_mvp_i3_trace_attribution.py'
       - 'tests/test_smartdish_mvp_i3_trace_attribution.py'
       - 'tests/test_smartdish_mvp_i3_startup_settle.py'
@@ -59,6 +66,8 @@ jobs:
           set -eo pipefail
           mkdir -p proof
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_live_admission.py' -v 2>&1 | tee proof/i3_live_admission.log
+          python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_live_no_goal.py' -v 2>&1 | tee proof/i3_live_no_goal.log
+          python3 -m py_compile scripts/smartdish_mvp_i3_live_no_goal.py scripts/smartdish_e_arch_safety_process.py scripts/smartdish_e_arch_session_shadow.py scripts/p4_native_sensor_contact/product_input.py scripts/smartdish_qw_to_return_p3_runtime.py
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_promoted_mppi.py' -v 2>&1 | tee proof/promoted_mppi.log
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_depth16_eligibility.py' -v 2>&1 | tee proof/i3_depth16_eligibility.log
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_depth_review.py' -v 2>&1 | tee proof/i3_depth_review.log
