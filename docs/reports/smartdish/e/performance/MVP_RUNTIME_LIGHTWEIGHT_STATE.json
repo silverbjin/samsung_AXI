@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I2_REUSE_BASELINE_AND_CANDIDATE_ADMISSION_IMPLEMENTATION",
+    "status": "READY_MVP_I2_CANDIDATE_ADMISSION_IMPLEMENTATION",
     "claim": null,
     "job": null
   },
@@ -1158,7 +1158,7 @@
       "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_owner_20261204T062500Z-306004/join.json"
     },
     "i2_reuse_plan": {
-      "status": "PHYSICAL_REPLAY_PASS_RUNTIME_EQUIVALENCE_PENDING",
+      "status": "CONFIG_ASSET_PORTED_RUNTIME_ADMISSION_NOT_COMPLETED",
       "baseline_candidate": "I1_E_A_ON",
       "requirements": [
         "independent physical QA from original ECM ON archive",
@@ -1212,7 +1212,25 @@
         "shutdown": "RED",
         "remaining": "I2 runtime equivalence and candidate actual live batch / safety / independent physical QA"
       },
-      "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_e_20261204T064200Z-306006/i2_baseline_physical.json"
+      "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_e_20261204T064200Z-306006/i2_baseline_physical.json",
+      "configuration_port": {
+        "scope": "OFFLINE_CONFIG_ONLY_NOT_RUNTIME_ADMISSION",
+        "prep_sha": "8aa5fcbf3d70e17e7d7e40fd4ff4d75e24ec8be7",
+        "prep_ci": 47277367611,
+        "prep_ci_conclusion": "success",
+        "dependency_blobs_match": 4,
+        "source_blobs": [
+          {
+            "path": "scripts/smartdish_mvp_i2_mppi_profile.py",
+            "sha": "44b101cda709d18059ca0bcf1f5a0a245a3d8324"
+          },
+          {
+            "path": "tests/test_smartdish_mvp_i2_mppi_profile.py",
+            "sha": "fd65a1937dab244794ed09891e987cc6457554a8"
+          }
+        ],
+        "runtime_activated": false
+      }
     }
   }
 }
