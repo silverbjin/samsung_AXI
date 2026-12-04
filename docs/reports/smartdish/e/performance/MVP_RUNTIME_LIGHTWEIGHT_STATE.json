@@ -33,19 +33,27 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I3_STARTUP_SETTLE_DISPATCH",
+    "status": "READY_MVP_I3_STARTUP_SETTLE_REMAINING_DISPATCH",
     "claim": {
-      "id": "MVP_I3_SETTLE_33ef191_306023",
+      "id": "MVP_I3_SETTLE_REMAINING_33ef191_306023",
       "source_sha": "33ef19193dac0543bd9e43da4f3b10eea8759a1d",
       "source_run": "20261204T100315Z-306023",
-      "scope": "ISOLATED_DDS_STARTUP_SETTLE_ONLY",
-      "leg": "TO_RETURN",
+      "scope": "ISOLATED_DDS_STARTUP_SETTLE_REMAINING_ONLY",
+      "legs": [
+        "TO_TABLE",
+        "TO_HOME"
+      ],
+      "leg_claim_ids": {
+        "TO_TABLE": "MVP_I3_SETTLE_TABLE_33ef191_306023",
+        "TO_HOME": "MVP_I3_SETTLE_HOME_33ef191_306023"
+      },
       "host": "DESKTOP-EDHHFAG",
       "domain": 231,
       "wall_limit_s": 1200,
-      "output": "~/.local/state/smartdish-rtf-stage-evidence/mvp-i3-settle-33ef191-306023",
+      "output": "~/.local/state/smartdish-rtf-stage-evidence/mvp-i3-settle-remaining-33ef191-306023",
       "binary_sha256": "8e95f276e2a6d9339556f9eb2603f0c4212f1c5254860182e9f1b5ebc5652189",
       "startup_settle_s": 0.25,
+      "stop_on_first_failure": true,
       "product_acceptance": false,
       "motion_authorization": "NONE"
     },
@@ -1481,7 +1489,7 @@
       "manifest_sha256": "16037debf5b8057f0890f784965a71c9c28f93d6403542e8f4711c1801063315",
       "tests": 4,
       "scope": "MVP_I3_ORIGINAL_MIXED_WORKLOAD_OFFLINE_ONLY",
-      "dds_zero_loss": "FAIL_44_PREFIX_MISSING",
+      "dds_zero_loss": "TO_RETURN_ISOLATED_PASS_OTHER_LEGS_NOT_RUN",
       "motion_authorized": false,
       "component_ci": {
         "scope": "MVP_I3_WORKLOAD_COMPONENT_NOT_RUNTIME",
@@ -1788,7 +1796,7 @@
       "trace_actual_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/trace_actual_join.json",
       "trace_actual_report": "docs/reports/smartdish/e/performance/MVP_I3_DDS_STARTUP_PREFIX_LOSS_EDU_KO.md",
       "startup_settle": {
-        "status": "COMPONENT_JOIN_PASS_LOCAL_CLAIMED",
+        "status": "RETURN_ACTUAL_INDEPENDENT_PASS_REMAINING_CLAIMED",
         "scope": "ISOLATED_REPLAY_ONLY",
         "duration_s": 0.25,
         "original_workload_unchanged": true,
@@ -1823,7 +1831,42 @@
           "product_acceptance": false,
           "motion_authorization": "NONE"
         },
-        "component_join": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/startup_settle_component_join.json"
+        "component_join": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/startup_settle_component_join.json",
+        "actual_return": {
+          "scope": "I3_ISOLATED_DDS_RETURN_INDEPENDENT_REVIEW_ONLY",
+          "source_sha": "33ef19193dac0543bd9e43da4f3b10eea8759a1d",
+          "source_run": "20261204T100315Z-306023",
+          "claim_id": "MVP_I3_SETTLE_33ef191_306023",
+          "job_id": "job_b442dcd90fb4",
+          "exit_code": 0,
+          "duration_s": 205.75,
+          "terminal_sha256": "72c9bc2bd1005ea80830113c066e13942cfc1a0fceac4fbe83c13f45325ccd90",
+          "result_sha256": "0922423d42aacd86694d674e3dfd7ced36ef2cf420c21e41158e6b6ae20fbda7",
+          "trace_sha256": "9babe0d52ec904d6e979ea46332df332308337a1a418c8fd290ea025fafd9010",
+          "native_sha256": "e45b6a1eb63e58e5675e0ed570fee87ccd4e528900dc34181f9a3d87edc32567",
+          "pump_sha256": "ebfe2d5f8317ffb605536559943cd9a18cfd46e0d69b820777584b7b84ec1537",
+          "independent_review_sha256": "f263a2599f9a3fe259f488f1ed3beae42bbdf00bbd839f231ea3aa642708458d",
+          "reviewer_pin": "a08b5518387951f0437240dd49304ce82ad4a1d3",
+          "reviewer_unit_tests": 5,
+          "source_archive_sha256": "c2918715b0baf5c2bcb8010353a6c0f5de369c355f8c3d7fd35cdce8891c7b11",
+          "binary_sha256": "8e95f276e2a6d9339556f9eb2603f0c4212f1c5254860182e9f1b5ebc5652189",
+          "manifest_blob": "40c5ac4cddd500bf1cd15b85a55cc470e4c76d43",
+          "leg": "TO_RETURN",
+          "sent": 206771,
+          "received": 206771,
+          "committed": 206771,
+          "missing": 0,
+          "ordered_payload_parity": true,
+          "qos_events": 0,
+          "pump_high_water": 6,
+          "startup_settle_elapsed_s": 0.2503303719999934,
+          "process_cpu_ns": 38785206890,
+          "live_safety": "NOT_RUN",
+          "product_acceptance": false,
+          "motion_authorization": "NONE"
+        },
+        "actual_return_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/startup_settle_actual_join.json",
+        "report": "docs/reports/smartdish/e/performance/MVP_I3_STARTUP_SETTLE_RETURN_PASS_EDU_KO.md"
       }
     }
   },

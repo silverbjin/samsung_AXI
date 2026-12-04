@@ -1,0 +1,3 @@
+# I3 TO_RETURN 시작 안정화 실제 무손실 검수
+
+기존 RED 64/44개 보존. 동일 source I2 원본, 동일 C++ 바이너리 및 QoS, trace 계측을 유지하고 기존 P4 250ms 안정화를 재사용. 실제 job_b442dcd90fb4 exit0 205.75초, 206771/206771 발행/수신/committed, 토픽별 CDR ordered digest 전량 동일, QoS0, pump high-water6, 실제 settle 250.330ms. terminal/result/native/pump/trace 5개 SHA256 검증 및 독립 raw trace reviewer 5/5 단위 검수와 실제 PASS. 정확한 receipt f263a2599f9a3fe259f488f1ed3beae42bbdf00bbd839f231ea3aa642708458d. 이는 격리 재생 TO_RETURN만의 결과이며 live safety/product acceptance는 NOT_RUN/HOLD. DDS 내부 원인 확정 아님. 동일 exact source로 남은 TO_TABLE 89740 및 TO_HOME 122594만 검수, TO_RETURN 재실행 금지. 오프라인 상태 동등성 PASS 및 MPPI1500 수동 승인 보존. 제품 QoS/안전/기존 P4 변경 없음.
