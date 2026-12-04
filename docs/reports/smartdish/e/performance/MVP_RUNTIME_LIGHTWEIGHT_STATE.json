@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I3_DDS_REPLAY_TIMING_ATTRIBUTION_IMPLEMENTATION",
+    "status": "WAIT_MVP_I3_TRACE_AND_STATE_PARITY_COMPONENT_CI",
     "claim": null,
     "job": null
   },
@@ -1617,7 +1617,11 @@
         "next": "READY_MVP_I3_DDS_REPLAY_TIMING_ATTRIBUTION_IMPLEMENTATION"
       },
       "first_replay_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/isolated_replay_first_join.json",
-      "first_replay_report": "docs/reports/smartdish/e/performance/MVP_I3_ISOLATED_DDS_FIRST_RED_EDU_KO.md"
+      "first_replay_report": "docs/reports/smartdish/e/performance/MVP_I3_ISOLATED_DDS_FIRST_RED_EDU_KO.md",
+      "trace_candidate": "SOURCE_IMPLEMENTED_PENDING_CI",
+      "trace_mode": "ORIGINAL_ABSOLUTE_SCHEDULE_DIAGNOSTIC_ONLY",
+      "state_parity": "SOURCE_IMPLEMENTED_LOCAL_FIXTURE_PASS",
+      "new_local_tests": 13
     }
   },
   "ecm_route_reversal": {

@@ -3,6 +3,7 @@ import argparse,collections,hashlib,json,os,sys,threading,time
 from pathlib import Path
 from smartdish_mvp_i3_workload import build,LEGS,CORE,SPOOL,SOURCE,RUN,need
 from smartdish_e_rtf80_spool import records,sha
+from smartdish_mvp_i3_trace import Trace
 
 PREFIX="/p4_contract/mvp_i3"
 MAX_BYTES=512*1024*1024
@@ -34,7 +35,7 @@ def select(rows,w):
     need(all(v["exact"] for v in check.result().values()),"REPLAY_SOURCE_COUNTS_DIGEST")
     return out
 
-def run_window(rows,w,out,binary,session):
+def run_window(rows,w,out,binary,session,trace_enabled=False):
     import rclpy
     from rclpy.qos import qos_profile_sensor_data
     from rosidl_runtime_py.utilities import get_message
@@ -44,13 +45,17 @@ def run_window(rows,w,out,binary,session):
          and not any(os.environ.get(k) for k in ("SMARTDISH_QW_P3_PHASE","SMARTDISH_P4_NATIVE_MODE","SMARTDISH_P4_DIAGNOSTIC_BATCH","SMARTDISH_E_OWNER_PRODUCT_RUN")),"REPLAY_ISOLATION")
     topics=w["topics"];ledger=Ledger(topics);sent=collections.Counter();errors=[];faults=[];stop=threading.Event()
     out.mkdir(parents=True,exist_ok=False);ing=None;node=None;thread=None;native=None
+    trace=Trace(rows) if trace_enabled else None
+    def accept(t,b,at):
+        t=t[len(PREFIX):];ledger.accept(t,b,at)
+        if trace:trace.receive(t,hashlib.sha256(b).digest(),at)
     rclpy.init()
     try:
         node=rclpy.create_node("mvp_i3_original_replay")
         pubs={t:node.create_publisher(get_message(v["type"]),PREFIX+t,qos_profile_sensor_data) for t,v in topics.items()}
         need(node.count_publishers("/cmd_vel")==0,"REPLAY_COMMAND_PUBLISHER")
         ing=ContinuousIngress(binary,{PREFIX+t:v["type"] for t,v in topics.items()},session,out,
-            lambda t,b,at:ledger.accept(t[len(PREFIX):],b,at),faults.append,use_pump=True)
+            accept,faults.append,use_pump=True)
         deadline=time.monotonic()+15
         while not (out/"ready").exists() or not all(p.get_subscription_count()==1 for p in pubs.values()):
             need(ing.child.poll() is None and time.monotonic()<deadline,"REPLAY_DISCOVERY")
@@ -59,11 +64,12 @@ def run_window(rows,w,out,binary,session):
         def publish():
             try:
                 origin=rows[0][2];start=time.monotonic_ns()
-                for t,b,at in rows:
+                for i,(t,b,at) in enumerate(rows):
                     if stop.is_set():break
                     delay=(start+at-origin-time.monotonic_ns())/1e9
                     if delay>0 and stop.wait(delay):break
-                    pubs[t].publish(b);sent[t]+=1
+                    before=time.monotonic_ns();pubs[t].publish(b);after=time.monotonic_ns();sent[t]+=1
+                    if trace:trace.publish(i,before,after)
             except Exception as e:errors.append(repr(e))
         thread=threading.Thread(target=publish);thread.start()
         deadline=time.monotonic()+(w["end_ns"]-w["start_ns"])/1e9+20
@@ -91,19 +97,22 @@ def run_window(rows,w,out,binary,session):
             pump_high_water=ing.pump.high_water if ing and ing.pump else None,
             transport_pass=not errors and not faults and all(v["exact"] for v in ledger.result().values()),
             safety_state_parity="NOT_RUN",product_acceptance=False,motion_authorization="NONE")
+        if trace:
+            path=out/"trace.tsv";trace.export(path)
+            result["trace_sha256"]=sha(path);result["trace_summary"]=trace.summarize()
         (out/"result.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     return result
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--run-dir",type=Path,required=True);p.add_argument("--manifest",type=Path,required=True)
     p.add_argument("--binary",type=Path,required=True);p.add_argument("--binary-sha",required=True)
-    p.add_argument("--out",type=Path,required=True);p.add_argument("--leg",choices=LEGS,required=True);a=p.parse_args()
+    p.add_argument("--out",type=Path,required=True);p.add_argument("--leg",choices=LEGS,required=True);p.add_argument("--trace",action="store_true");a=p.parse_args()
     need(a.binary.is_file() and sha(a.binary)==a.binary_sha,"REPLAY_BINARY_SHA")
     m=build(a.run_dir);need(json.loads(a.manifest.read_bytes())==m,"REPLAY_MANIFEST")
     w=m["windows"][a.leg];sp=a.run_dir/"a04_live/session/architecture_shadow/raw/raw.spool"
     with sp.open("rb") as f:rows=select(records(f,m["spool_records"]),w)
     need(sha(sp)==SPOOL,"REPLAY_SOURCE_DRIFT")
-    result=run_window(rows,w,a.out,a.binary,30602300+LEGS.index(a.leg)+1)
+    result=run_window(rows,w,a.out,a.binary,30602300+LEGS.index(a.leg)+1,a.trace)
     print(json.dumps(result,allow_nan=False))
     return 0 if result["transport_pass"] else 2
 if __name__=="__main__":sys.exit(main())

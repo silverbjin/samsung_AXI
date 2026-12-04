@@ -3,6 +3,10 @@ on:
   push:
     branches: [feat/smartdish-mvp-runtime-lightweight, feat/smartdish-mvp-i1-ecm-ab-prep]
     paths:
+      - 'scripts/smartdish_mvp_i3_trace.py'
+      - 'tests/test_smartdish_mvp_i3_trace.py'
+      - 'scripts/smartdish_mvp_i3_state_parity.py'
+      - 'tests/test_smartdish_mvp_i3_state_parity.py'
       - 'scripts/smartdish_mvp_i3_replay.py'
       - 'tests/test_smartdish_mvp_i3_replay.py'
       - 'scripts/smartdish_mvp_i3_workload.py'
@@ -48,6 +52,8 @@ jobs:
         run: |
           set -eo pipefail
           mkdir -p proof
+          python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_trace.py' -v 2>&1 | tee proof/i3_trace.log
+          python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_state_parity.py' -v 2>&1 | tee proof/i3_state_parity.log
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_replay.py' -v 2>&1 | tee proof/i3_replay.log
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_workload.py' -v 2>&1 | tee proof/i3_workload.log
           python3 -m unittest discover -s tests -p 'test_smartdish_qw02_camera_policy.py' -v 2>&1 | tee proof/qw02.log
