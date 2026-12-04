@@ -1,0 +1,49 @@
+"""Exact combined I3-C/I4 OFF route admission. No new control authority."""
+import json,os,subprocess
+from pathlib import Path
+from smartdish_mvp_i3_live_no_goal import HEX40,HEX64,RUN,require_binary
+from smartdish_mvp_i3_live_admission import prepare,LEDGER,COMBINED,PARITY_RESULT
+FLAG="SMARTDISH_MVP_I3_LIVE_ROUTE"
+SCOPE="MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY"
+STATIONARY="c1c2a01e0b7cfe83cb8686aed8d87824ff7e29bf94cc38b99be9cd375e9737e5"
+STATIONARY_SOURCE="696198a0ae9a6ab5ce0b195ca0665322162f8159"
+FORBIDDEN=("SMARTDISH_MVP_I3_LIVE_NO_GOAL","SMARTDISH_MVP_I3_DIAGNOSTIC_DEPTH","SMARTDISH_QW_P3_PHASE","SMARTDISH_P4_NATIVE_MODE","SMARTDISH_P4_NATIVE_RELEASE","SMARTDISH_QW_P4_FACTOR","SMARTDISH_QW_P3_ARM","SMARTDISH_QW_P3_RELEASE_JOIN")
+def need(ok,why):
+    if not ok:raise ValueError("MVP_I3_ROUTE_"+why)
+def requested(env):
+    if FLAG not in env:return False
+    from smartdish_mvp_owner_ecm_diag import OPT_FLAGS
+    need(env[FLAG]=="1" and env.get("SMARTDISH_E_MVP_OWNER_ECM_DIAG")=="1" and env.get("SMARTDISH_E_SENTINELX_DEV_OFF")=="1" and env.get("SMARTDISH_E_SENTINELX_OFF_PROFILE")=="MVP_LIGHT_INTEGRATED" and not any(env.get(k) for k in FORBIDDEN) and all(env.get(k)==v for k,v in OPT_FLAGS.items()),"FLAG")
+    return True
+def check_release(row,ledger,prior,pin,run,parent):
+    from smartdish_mvp_owner_ecm_diag import OPT_FLAGS
+    need(HEX40.fullmatch(pin or "") and HEX40.fullmatch(parent or "") and pin!=parent and RUN.fullmatch(run or ""),"ID")
+    need(row["tested_source_sha"]==parent and row["run_id"]==run and row["scope"]==SCOPE and row["status"]=="COMPONENT_QUALIFIED_EXPLICIT_DIAGNOSTIC_ONLY","RELEASE")
+    need(row["component_conclusion"]=="success" and row["component_artifact_verified"] is True and type(row["component_run"]) is int and row["component_run"]>0 and HEX64.fullmatch(row["component_receipt_sha256"]),"CI")
+    need(row["local_dispatch_authorized"] is True and row["product_acceptance"] is False and row["owner_acceptance"]=="HOLD" and row["strict_b"]=="NOT_RUN" and row.get("i2_mppi") is None and row.get("ecm_comparison") is None,"AUTHORITY")
+    need(row["sentinelx_profile"]=="MVP_LIGHT_INTEGRATED" and row["optimization_flags"]==OPT_FLAGS and type(row["mppi_batch"]) is int and row["mppi_batch"]==1500 and row["native_ingress"]=="B_NATIVE_DEPTH16" and row["odom_boundary"]=="I1_SHARED_ORIGINAL_ODOM","PROFILE")
+    s=row["i3_route"];need(set(s)=={"claim_id","stationary_review_sha256","isolated_review_sha256","offline_parity_sha256","native_binary_sha256","depth","settle_s","detailed_ecm","teardown_policy"},"SPEC")
+    need(s["stationary_review_sha256"]==STATIONARY and s["isolated_review_sha256"]==prior["isolated_review_sha256"]==COMBINED and s["offline_parity_sha256"]==prior["offline_parity_sha256"]==PARITY_RESULT and HEX64.fullmatch(s["native_binary_sha256"]) and type(s["depth"]) is int and s["depth"]==16 and s["settle_s"]==.25 and s["detailed_ecm"] is True and s["teardown_policy"]=="OWNER_20261205_GAZEBO_TEARDOWN_DIAGNOSTIC_ONLY","PRIOR")
+    p=ledger["integrated_profile"];a=p["i3_preparation"]["stationary_wiring"]["actual"]
+    need(p["native_ingress"]=="STATIONARY_LIVE_PASS_FULL_ROUTE_PENDING" and a["source_sha"]==STATIONARY_SOURCE and a["independent_review_sha256"]==STATIONARY and a["decision"]=="STATIONARY_LIVE_PASS" and a["teardown"]["pass_gate"] is True and a["product_acceptance"] is False and a["activation"]["received"]==a["activation"]["committed"]==a["activation"]["accepted"]==45934 and a["activation"]["depth"]==16 and a["activation"]["mppi_batch"]==1500,"STATIONARY")
+    need(ledger["policy"]["gazebo_teardown"]=="OWNER_20261205_DIAGNOSTIC_ONLY_KEEP_OTHER_GATES","POLICY")
+    c=ledger["next"]["claim"]
+    need(ledger["next"]["status"]=="MVP_I3_C_I4_ROUTE_CLAIMED" and ledger["next"]["job"] is None and c["id"]==s["claim_id"] and c["scope"]==SCOPE and c["run_id"]==run and c["tested_source_sha"]==parent and c["product_acceptance"] is False,"CLAIM")
+    return dict(scope=SCOPE,mode="B_NATIVE",source_sha=pin,run_id=run,tested_source_sha=parent,claim_id=s["claim_id"],depth=16,settle_s=.25,mppi_batch=1500,native_binary_sha256=s["native_binary_sha256"],detailed_ecm=True,product_acceptance=False,motion_authorization="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY")
+def admit(env,pin,run,root=None):
+    if not requested(env):return None
+    need(os.geteuid()!=0 and env.get("SMARTDISH_E_SOURCE_SHA")==pin==env.get("SMARTDISH_E_OWNER_RELEASE_SHA") and env.get("SMARTDISH_E_OWNER_PRODUCT_RUN")==run==env.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID") and env.get("GZ_PARTITION")=="smartdish_a04_owner_"+run,"ENV_ID")
+    domain=env.get("ROS_DOMAIN_ID","")
+    need(env.get("SMARTDISH_E_MODEL_MODE")=="off" and env.get("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST" and bool(env.get("WSL_DISTRO_NAME")) and env.get("CI")!="true" and domain.isdecimal() and 80<=int(domain)<=179 and env.get("SMARTDISH_E_OWNER_CONSENT")=="YES-E-OFF-TEST-GO","ENV_SCOPE")
+    from smartdish_mvp_owner_ecm_diag import RELEASE
+    root=Path(root or Path(__file__).resolve().parents[1])
+    def git(*args):return subprocess.check_output(["git","-C",str(root),*args],text=True,timeout=10).strip()
+    need(git("rev-parse","HEAD")==pin and not git("status","--porcelain","--untracked-files=no"),"PIN")
+    parent=git("rev-parse","HEAD^")
+    need(set(git("diff","--name-only","HEAD^","HEAD").splitlines())<={RELEASE,LEDGER},"DIFF")
+    path=root/RELEASE;need(path.is_file() and not path.is_symlink(),"FILE")
+    return check_release(json.loads(path.read_bytes()),json.loads((root/LEDGER).read_bytes()),prepare(root),pin,run,parent)
+def admit_native(env,pin,run,root=None):
+    if FLAG in env:return admit(env,pin,run,root)
+    from smartdish_mvp_i3_live_no_goal import admit as stationary
+    return stationary(env,pin,run,root)
