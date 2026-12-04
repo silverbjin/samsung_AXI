@@ -9,6 +9,7 @@ import re
 import resource
 import shutil
 import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
@@ -92,7 +93,7 @@ def gui_render_ready(gui, server):
     raise RuntimeError("ECM_FIXTURE_GUI_RENDER_NOT_READY")
 
 
-def arm(name, path, base, plugin, enabled, instrumented, gui_config):
+def arm(name, path, base, plugin, enabled, instrumented, gui_config, server_driver=None):
     need(idle(), "ECM_FIXTURE_EXISTING_SIMULATION")
     path.mkdir()
     tree = scene(base)
@@ -113,8 +114,18 @@ def arm(name, path, base, plugin, enabled, instrumented, gui_config):
     env["GZ_SIM_RESOURCE_PATH"] = str(Path(share.strip()) / "models") + ":" + env.get("GZ_SIM_RESOURCE_PATH", "")
     result = {"arm": name, "plugin_sha256": sha(plugin), "world_sha256": sha(world),
               "detailed_ecm": enabled, "instrumented": instrumented, "gui": gui_config is not None}
+    server_env = gui_env = env
+    if server_driver is not None:
+        from smartdish_mvp_ecm_gpu_probe import ProcSampler, read_sensor_rows, render_log, scan_summary
+        server_home, gui_home = path / "server-render", path / "gui-render"
+        server_home.mkdir()
+        gui_home.mkdir()
+        server_env = env | {"GALLIUM_DRIVER": server_driver, "GZ_HOMEDIR": str(server_home)}
+        gui_env = env | {"GZ_HOMEDIR": str(gui_home)}
+        result["requested_drivers"] = {"server": server_driver, "gui": env["GALLIUM_DRIVER"]}
+        result["clock_anchor"] = {"utc_ns": time.time_ns(), "steady_ns": time.monotonic_ns()}
     rows = []
-    server = collector = thread = gui = None
+    server = collector = thread = gui = sampler = sensor = None
     with (path / "server.log").open("w") as log, (path / "stats.jsonl").open("w") as stats, \
             (path / "gui.log").open("w") as gui_log:
         try:
@@ -123,24 +134,35 @@ def arm(name, path, base, plugin, enabled, instrumented, gui_config):
                 env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, start_new_session=True)
             thread = threading.Thread(target=capture_stats, args=(collector, rows, stats), daemon=True)
             thread.start()
+            if server_driver is not None:
+                probe = Path(__file__).with_name("smartdish_mvp_ecm_gpu_probe.py")
+                sensor = subprocess.Popen([sys.executable, str(probe), str(path / "sensor.jsonl")],
+                                          env=env, stdout=log, stderr=subprocess.STDOUT,
+                                          start_new_session=True)
             before = resource.getrusage(resource.RUSAGE_CHILDREN)
             server = subprocess.Popen(["gz", "sim", "-s", "-r", "--iterations", "13000",
                                        "-v2", str(world), "--force-version", "8"],
-                                      env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+                                      env=server_env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
             if gui_config is not None:
                 config = path / "gui.config"
                 shutil.copyfile(gui_config, config)
                 result["gui_config_sha256_at_start"] = sha(config)
                 gui = subprocess.Popen(["gz", "sim", "-g", "--gui-config", str(config),
-                                        "-v2", "--force-version", "8"], env=env,
+                                        "-v2", "--force-version", "8"], env=gui_env,
                                        stdout=gui_log, stderr=subprocess.STDOUT, start_new_session=True)
                 result["gui_render_ready_ns"] = gui_render_ready(gui, server)
+            if server_driver is not None:
+                sampler = ProcSampler({"server": server.pid, "gui": gui.pid})
             result["server_rc"] = server.wait(timeout=150)
             after = resource.getrusage(resource.RUSAGE_CHILDREN)
             result["server_cpu_s"] = (after.ru_utime - before.ru_utime) + (after.ru_stime - before.ru_stime)
             if gui is not None:
                 need(gui.poll() is None, "ECM_FIXTURE_GUI_EARLY_EXIT")
         finally:
+            if sampler is not None:
+                result["proc_probe_joined"] = sampler.close()
+            if sensor is not None:
+                result["sensor_rc"], result["sensor_cleanup_escalated"] = finish(sensor)
             if gui is not None:
                 result["gui_rc"], result["gui_cleanup_escalated"] = finish(gui)
             if server is not None:
@@ -166,6 +188,16 @@ def arm(name, path, base, plugin, enabled, instrumented, gui_config):
              and not result["gui_cleanup_escalated"], "ECM_FIXTURE_GUI_WINDOW_COVERAGE")
     result["rtf"] = window(covered, covered[0]["steady_ns"], covered[-1]["steady_ns"])
     need(.95 <= result["rtf"]["native_real_to_steady"] <= 1.05, "ECM_FIXTURE_CLOCK_AGREEMENT")
+    if server_driver is not None:
+        metric = result["rtf"]
+        need(result["proc_probe_joined"], "ECM_GPU_PROBE_JOIN")
+        (path / "proc_samples.json").write_text(json.dumps(sampler.rows) + "\n")
+        result["renderer"] = {"server": render_log(server_home), "gui": render_log(gui_home)}
+        sensor_rows = read_sensor_rows(path / "sensor.jsonl", metric["start_ns"], metric["end_ns"])
+        result["scan"] = scan_summary(sensor_rows["scan"])
+        result["image_callbacks"] = len(sensor_rows["image"])
+        result["proc"] = sampler.summary(metric["start_ns"], metric["end_ns"], metric["real_ns"], metric["sim_ns"])
+        need(result["sensor_rc"] == 0 and not result["sensor_cleanup_escalated"], "ECM_GPU_SENSOR_PROBE_FAILED")
     if instrumented:
         result["profile"] = profile_delta(path / "ecm_detail_profile.tsv", enabled)
     if enabled:
@@ -174,7 +206,10 @@ def arm(name, path, base, plugin, enabled, instrumented, gui_config):
     else:
         need(not (path / "ecm_ticks.tsv").exists() and not (path / "ecm_pairs.tsv").exists(),
              "ECM_FIXTURE_OFF_FILES")
-    result["files_sha256"] = {p.name: sha(p) for p in sorted(path.iterdir()) if p.is_file()}
+    files = list(path.iterdir())
+    if server_driver is not None:
+        files.extend(home / ".gz/rendering/ogre2.log" for home in (server_home, gui_home))
+    result["files_sha256"] = {str(p.relative_to(path)): sha(p) for p in sorted(files) if p.is_file()}
     return result
 
 
@@ -185,7 +220,14 @@ def main():
     parser.add_argument("--metered-only", action="store_true",
                         help="Reuse an already recovered ON_BASE diagnostic outside this run")
     parser.add_argument("--gui", action="store_true", help="Apply only the separate Gazebo GUI client")
+    parser.add_argument("--gpu-contrast", choices=("on", "off"),
+                        help="Stationary matched server D3D12/llvmpipe comparison with fixed GPU GUI")
+    parser.add_argument("--server-driver", choices=("d3d12", "llvmpipe"),
+                        help="Select only the remaining arm of a GPU contrast")
     args = parser.parse_args()
+    if (args.gpu_contrast and (not args.gui or not args.metered_only)) or (
+            args.server_driver and not args.gpu_contrast):
+        parser.error("GPU contrast requires --gui --metered-only")
     repo = Path(__file__).resolve().parents[1]
     need(re.fullmatch(r"[a-f0-9]{40}", args.source)
          and subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip() == args.source
@@ -211,26 +253,32 @@ def main():
         gui_config = Path.home() / ".gz/sim/8/gui.config" if args.gui else None
         if gui_config is not None:
             need(args.metered_only and gui_config.is_file(), "ECM_FIXTURE_GUI_CONFIG")
-        with (args.out / "build.log").open("w") as log:
-            subprocess.run(["cmake", "-S", str(repo / "scripts/smartdish_a04_observer"),
-                            "-B", str(build), "-DSMARTDISH_A04_DETAIL_PROFILE=ON"],
-                           check=True, stdout=log, stderr=subprocess.STDOUT, timeout=80)
-            subprocess.run(["cmake", "--build", str(build), "-j2"], check=True,
-                           stdout=log, stderr=subprocess.STDOUT, timeout=100)
+        if not args.gpu_contrast:
+            with (args.out / "build.log").open("w") as log:
+                subprocess.run(["cmake", "-S", str(repo / "scripts/smartdish_a04_observer"),
+                                "-B", str(build), "-DSMARTDISH_A04_DETAIL_PROFILE=ON"],
+                               check=True, stdout=log, stderr=subprocess.STDOUT, timeout=80)
+                subprocess.run(["cmake", "--build", str(build), "-j2"], check=True,
+                               stdout=log, stderr=subprocess.STDOUT, timeout=100)
         metered = build / original.name
         receipt = {"scope": "ECM_STATIONARY_EPISODE_NO_NAVIGATION", "source_sha": args.source,
                    "reference_run": BASE_RUN, "reference_archive_sha256": ARCHIVE_SHA,
                    "motion_authorization": "NONE", "product_acceptance": False, "arms": []}
         arms = [
-            ("ON_METERED", metered, True, True),
-            ("OFF_METERED", metered, False, True),
+            ("ON_METERED", metered, True, True, None),
+            ("OFF_METERED", metered, False, True, None),
         ]
         if not args.metered_only:
-            arms.insert(0, ("ON_BASE", original, True, False))
-        for name, plugin, enabled, instrumented in arms:
+            arms.insert(0, ("ON_BASE", original, True, False, None))
+        if args.gpu_contrast:
+            enabled = args.gpu_contrast == "on"
+            drivers = ("d3d12", "llvmpipe") if enabled else ("llvmpipe", "d3d12")
+            arms = [(driver.upper(), original, enabled, False, driver) for driver in drivers
+                    if args.server_driver in (None, driver)]
+        for name, plugin, enabled, instrumented, driver in arms:
             print("ECM_DETAIL_START", name, flush=True)
             try:
-                receipt["arms"].append(arm(name, args.out / name, base, plugin, enabled, instrumented, gui_config))
+                receipt["arms"].append(arm(name, args.out / name, base, plugin, enabled, instrumented, gui_config, driver))
             except Exception as error:
                 receipt["first_fault"] = {"arm": name, "type": type(error).__name__, "reason": str(error)}
                 raise
