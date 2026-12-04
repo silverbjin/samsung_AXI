@@ -1,0 +1,16 @@
+{
+  "source": "6f5dabb6ce36f76d571670fc324db3e5c4b04b89",
+  "join": "9ac447191df97d4e70125bcd0f94a587685ece77",
+  "arms": {
+    "A_PYTHON": {
+      "id": "P4_NATIVE_A_PYTHON_6f5dabb6_300014",
+      "mode": "A_PYTHON",
+      "run_id": "20261203T235627Z-300014"
+    },
+    "B_NATIVE": {
+      "id": "P4_NATIVE_B_NATIVE_6f5dabb6_300015",
+      "mode": "B_NATIVE",
+      "run_id": "20261203T235627Z-300015"
+    }
+  }
+}

@@ -29,7 +29,7 @@ def admit(env,pin,run):
     ledger=json.loads(git("show",join+":"+LEDGER))
     p=ledger["qw_to_return_payload_physics"]["p4"]["native_owner_no_goal_release"]
     c=p["arms"][mode]
-    if (ledger["next"]["status"]!="P4_NATIVE_OWNER_NO_GOAL_PAIR_CLAIMED" or p["source_sha"]!=pin
+    if (ledger["next"]["status"] not in ("P4_NATIVE_OWNER_NO_GOAL_PAIR_CLAIMED","P4_NATIVE_OWNER_NO_GOAL_B_RETRY_CLAIMED") or p["source_sha"]!=pin
         or p["scope"]!="P4_GUI_AI_OFF_STATIONARY_PAIR" or c["run_id"]!=run or c["mode"]!=mode
         or p["motion_authorized"] is not False or ledger["goal_pass"] is not False
         or ledger["owner_acceptance"]!="HOLD"):
