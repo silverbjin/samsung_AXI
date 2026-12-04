@@ -2015,7 +2015,7 @@
       "status": "ACTIVE",
       "automation_extension": "PARK_UNTIL_PRODUCT_COMPLETE",
       "product_plan": "docs/plans/SMARTDISH_MVP_RTF80_PRODUCT_FIRST_KO.md",
-      "product_pin": "67655aeebfef3541fef0e5b64601de0b81b21f23",
+      "product_pin": "31aceaa7072fa2fe411fa1a579780f88eccb5366",
       "rtf_target": 0.8,
       "existing_relay_only": true,
       "ai_on_capture_hold": true,
@@ -2038,20 +2038,7 @@
       "strict_b": "NOT_RUN",
       "owner_acceptance": "HOLD"
     },
-    "active_local_diagnostic": {
-      "source_sha": "67655aeebfef3541fef0e5b64601de0b81b21f23",
-      "run_id": "20261204T055037Z-306003",
-      "job_id": "job_164231f34e1e",
-      "host": "DESKTOP-EDHHFAG",
-      "status": "SENTINELX_BACKGROUND_REQUEST_ACCEPTED",
-      "wall_limit_s": 1200,
-      "profile": "MVP_LIGHT_INTEGRATED",
-      "scope": "OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY",
-      "product_acceptance": false,
-      "owner_acceptance": "HOLD",
-      "strict_b": "NOT_RUN",
-      "archive_expected": "~/.local/state/smartdish-e-product/67655aeebfef3541fef0e5b64601de0b81b21f23/runs/20261204T055037Z-306003/a04-live.tar.gz"
-    },
+    "active_local_diagnostic": null,
     "integration_plan": {
       "path": "docs/plans/SMARTDISH_MVP_LIGHT_INTEGRATED_PROFILE_KO.md",
       "required": [
@@ -2065,7 +2052,7 @@
       "i1_prep_run": 47275928371,
       "i1_product_pin": "b025330e6895a69b99697363141d5662b4e9ba3e",
       "i1_component_run": 47276636858,
-      "i1_status": "ACTUAL_SENTINELX_REQUEST_ACCEPTED",
+      "i1_status": "ACTUAL_TERMINAL_RED_JOINED_POSE_REPAIR_PENDING",
       "i2_offline_actual_config": "PASS_ONLY_BATCH_1500",
       "i3_status": "EXISTING_FULL_ROUTE_HOLD",
       "i2_preparation": {
@@ -2087,7 +2074,9 @@
         "plan": "docs/reports/smartdish/e/performance/MVP_I2_I3_PARALLEL_PREPARATION_EDU_KO.md",
         "source_sha": "8aa5fcbf3d70e17e7d7e40fd4ff4d75e24ec8be7",
         "full_route": "HOLD"
-      }
+      },
+      "i1_e_status": "PREP_ONLY_PENDING_I1_QUALIFICATION",
+      "product_plan_pin": "11ba492ad7dd30bd4e7ab5e2b145c3e24d14752d"
     },
     "i0_actual": {
       "source_sha": "43fe9986af2cea300a068d9c242478b5895a1e30",
@@ -2104,6 +2093,33 @@
       "first_error": "E_LAUNCH_CHILD_EXIT_UNPROVEN",
       "archive_sha256": "de9bc91637461cafa9048aee8265eed85aa8a127c2ce6da03a37e627df1c1067",
       "product_acceptance": false
+    },
+    "i1_actual": {
+      "source_sha": "67655aeebfef3541fef0e5b64601de0b81b21f23",
+      "run_id": "20261204T055037Z-306003",
+      "job_id": "job_164231f34e1e",
+      "host": "DESKTOP-EDHHFAG",
+      "status": "TERMINAL_RED_JOINED",
+      "wall_limit_s": 1200,
+      "profile": "MVP_LIGHT_INTEGRATED",
+      "scope": "OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY",
+      "product_acceptance": false,
+      "owner_acceptance": "HOLD",
+      "strict_b": "NOT_RUN",
+      "archive_expected": "~/.local/state/smartdish-e-product/67655aeebfef3541fef0e5b64601de0b81b21f23/runs/20261204T055037Z-306003/a04-live.tar.gz",
+      "exit_code": 1,
+      "archive_sha256": "854f198a4d4e8eb26e6d1e0c0974ea14741855ae03f683493bf2c75ecfb415f3",
+      "first_fault": "RAW_DISH_POSE_STALE",
+      "product_join": "31aceaa7072fa2fe411fa1a579780f88eccb5366",
+      "route": [
+        "SUCCEEDED",
+        "CANCELED",
+        "NOT_RUN"
+      ],
+      "rtf_native": {
+        "TO_TABLE": 0.4581208924749058,
+        "TO_RETURN_PARTIAL": 0.2751319838395782
+      }
     }
   }
 }
