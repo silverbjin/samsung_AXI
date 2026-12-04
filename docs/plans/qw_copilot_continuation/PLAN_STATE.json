@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "POSE_MODEL_RESPONSE_AND_INDEPENDENT_CANDIDATE_PASS_NATIVE_HOLD",
-    "next": "READY_MVP_POSE_NATIVE_SINGLE_FACTOR_QUALIFICATION",
+    "next": "WAIT_MVP_G01_POSE_NATIVE_CI_TERMINAL_JOIN",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -1421,14 +1421,15 @@
       "ack": false
     },
     "active_product_ci": {
-      "source_sha": "9bab6a9663fcb2a47e273d4f1017903ceda7ad9a",
-      "run_id": 47250693994,
-      "status": "TERMINAL_FAILURE_JOINED",
-      "retry_index": 1,
-      "scope": "ONE_CI_DOUBLE_ACTUAL_GAZEBO_CANDIDATE_NOT_ACCEPTANCE",
-      "job_id": null,
-      "local_claim": null,
-      "first_fault": "E_POSE_PENDING_GAP"
+      "source_sha": "d92c74f11a01850396176eab25fe0bc6090df2aa",
+      "run_id": 47254853807,
+      "job_id": 144779430840,
+      "component_run": 47254853859,
+      "status": "NATIVE_ACTUAL_IN_PROGRESS_AT_LAST_OBSERVATION",
+      "preflight": "PASS",
+      "static_regression": "PASS",
+      "scope": "MVP_LIGHT_ISOLATED_TF_SINGLE_FACTOR_NOT_ACCEPTANCE",
+      "local_claim": null
     },
     "watchdog_report": "docs/reports/smartdish/e/automation/MVP_U04_WATCHDOG_AND_CI_TERMINAL_CYCLE2_EDU_KO.md",
     "prior_native_ci": {
@@ -1493,7 +1494,7 @@
       "join_receipt": "docs/reports/smartdish/e/automation/evidence/mvp_native_relay_47252659902/join.json"
     },
     "pose_repair": {
-      "status": "ACTUAL_MODEL_CANDIDATE_STATIC_PASS_NATIVE_PENDING",
+      "status": "CANDIDATE_COMMITTED_NATIVE_PRECHECK_PASS_ACTUAL_CI_RUNNING",
       "request": ".github/smartdish/mvp_g01/pose_repair_request.json",
       "source": "b92f86e9708cca3c5a6d16f7701ab7805fa77dad",
       "failed_run": 47250693994,
@@ -1549,7 +1550,8 @@
         "motion_authorized": false,
         "independent_runtime_pass": false
       },
-      "independent_receipt": "docs/reports/smartdish/e/automation/evidence/mvp_pose_candidate_47254569788/join.json"
+      "independent_receipt": "docs/reports/smartdish/e/automation/evidence/mvp_pose_candidate_47254569788/join.json",
+      "product_pin": "d92c74f11a01850396176eab25fe0bc6090df2aa"
     }
   }
 }
