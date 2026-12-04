@@ -33,25 +33,8 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I3_ISOLATED_DDS_REPLAY_DISPATCH",
-    "claim": {
-      "id": "MVP_I3_ISOLATED_69df365_306023",
-      "source_sha": "69df365d36cb605f3c48e5ee539e2de98c441896",
-      "source_run": "20261204T100315Z-306023",
-      "scope": "ISOLATED_DDS_TRANSPORT_ONLY",
-      "legs": [
-        "TO_RETURN",
-        "TO_TABLE",
-        "TO_HOME"
-      ],
-      "host": "DESKTOP-EDHHFAG",
-      "domain": 231,
-      "wall_limit_s": 1200,
-      "output": "~/.local/state/smartdish-rtf-stage-evidence/mvp-i3-replay-69df365-306023",
-      "product_acceptance": false,
-      "motion_authorization": "NONE",
-      "stop_on_first_failure": true
-    },
+    "status": "READY_MVP_I3_DDS_REPLAY_TIMING_ATTRIBUTION_IMPLEMENTATION",
+    "claim": null,
     "job": null
   },
   "goal_pass": false,
@@ -1484,7 +1467,7 @@
       "manifest_sha256": "16037debf5b8057f0890f784965a71c9c28f93d6403542e8f4711c1801063315",
       "tests": 4,
       "scope": "MVP_I3_ORIGINAL_MIXED_WORKLOAD_OFFLINE_ONLY",
-      "dds_zero_loss": "NOT_VERIFIED",
+      "dds_zero_loss": "FAIL_64_MISSING",
       "motion_authorized": false,
       "component_ci": {
         "scope": "MVP_I3_WORKLOAD_COMPONENT_NOT_RUNTIME",
@@ -1514,7 +1497,7 @@
       "component_join": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/workload_component_join.json",
       "replay_prepared_source": "9ee2384c5b9c1045e8c67ac038af6490d2dd7ae8",
       "replay_unit_tests_local": 6,
-      "replay_status": "COMPONENT_JOIN_PASS_ISOLATED_DDS_REPLAY_CLAIMED",
+      "replay_status": "ACTUAL_FIRST_RED_JOINED",
       "safety_state_parity": "NOT_RUN",
       "replay_component_ci": {
         "scope": "MVP_I3_ISOLATED_REPLAY_COMPONENT_NOT_DDS_RUNTIME",
@@ -1541,7 +1524,100 @@
         "product_acceptance": false,
         "motion_authorization": "NONE"
       },
-      "replay_component_join": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/replay_component_join.json"
+      "replay_component_join": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/replay_component_join.json",
+      "first_replay": {
+        "scope": "MVP_I3_ISOLATED_DDS_FIRST_RED_NO_MOTION",
+        "claim": {
+          "id": "MVP_I3_ISOLATED_69df365_306023",
+          "source_sha": "69df365d36cb605f3c48e5ee539e2de98c441896",
+          "source_run": "20261204T100315Z-306023",
+          "scope": "ISOLATED_DDS_TRANSPORT_ONLY",
+          "legs": [
+            "TO_RETURN",
+            "TO_TABLE",
+            "TO_HOME"
+          ],
+          "host": "DESKTOP-EDHHFAG",
+          "domain": 231,
+          "wall_limit_s": 1200,
+          "output": "~/.local/state/smartdish-rtf-stage-evidence/mvp-i3-replay-69df365-306023",
+          "product_acceptance": false,
+          "motion_authorization": "NONE",
+          "stop_on_first_failure": true
+        },
+        "source_sha": "69df365d36cb605f3c48e5ee539e2de98c441896",
+        "source_run": "20261204T100315Z-306023",
+        "job_id": "job_bd3a9cc341de",
+        "job_exit": 2,
+        "duration_s": 233.78,
+        "terminal_sha256": "bec00e0c5b333171577ccf1eba887be1511a35fb78d53f65484dc42cd22bada4",
+        "result_sha256": "29eb48cb53c8d4e45f1a6464949859928d1c662dbd97a8342b422bc2611e18c8",
+        "binary_sha256": "8e95f276e2a6d9339556f9eb2603f0c4212f1c5254860182e9f1b5ebc5652189",
+        "verified_hashes": true,
+        "leg": "TO_RETURN",
+        "sent": 206771,
+        "received": 206707,
+        "committed": 206707,
+        "missing": 64,
+        "topics": [
+          {
+            "topic": "/clock",
+            "sent": 67573,
+            "received": 67552
+          },
+          {
+            "topic": "/odom",
+            "sent": 3378,
+            "received": 3377
+          },
+          {
+            "topic": "/scan",
+            "sent": 676,
+            "received": 676
+          },
+          {
+            "topic": "/smartdish/a04/contact/c000",
+            "sent": 67573,
+            "received": 67552
+          },
+          {
+            "topic": "/smartdish/a04/contact/c025",
+            "sent": 67571,
+            "received": 67550
+          }
+        ],
+        "qos_events": 0,
+        "pump_high_water": 8,
+        "first_error": "MVP_I3_REPLAY_DRAIN_TIMEOUT",
+        "native_terminal": "CONTROL_EOF",
+        "control_eof_attribution": "ABORT_AFTER_DRAIN_TIMEOUT_NOT_PROVEN_FIRST_LOSS_CAUSE",
+        "unrun_legs": [
+          "TO_TABLE",
+          "TO_HOME"
+        ],
+        "history": {
+          "classification": "KNOWN_DDS_RECEIVE_DEFICIT_NOT_MISSING_P4_FIX",
+          "native_cpp_blob": "8a39d206220ac42056a3e3977963aa064fd089f5",
+          "qw_head": "50c5ecffd304e5489740e34240a1e122d65dd48f",
+          "qw_cpp_blob_equal": true,
+          "main_file": "NOT_FOUND",
+          "e_integration_file": "NOT_FOUND",
+          "old_targeted_report_blob": "0820cd89a068fe7dda3c47f78a64047d95366aa9",
+          "old_event_report_blob": "9d19185129929830d5e8efaa5f6b06d7e2c80712",
+          "old_targeted_count": "14822/14823",
+          "old_spin_some": "NO_IMPROVEMENT",
+          "old_hybrid": "FAIL",
+          "root_cause": "UNPROVEN",
+          "candidate": "REPLAY_PUBLISH_CATCHUP_AND_RECEIVE_TRACE_DIAGNOSTIC_NO_PRODUCT_QOS_CHANGE"
+        },
+        "decision": "HOLD_NATIVE_PRODUCT_ACTIVATION_NO_REPEAT_WITHOUT_NEW_MEASUREMENT",
+        "state_parity_prepared_sha": "a2bbb7c025e45c878a2e1908257b0e424f7f4d2e",
+        "product_acceptance": false,
+        "motion_authorization": "NONE",
+        "next": "READY_MVP_I3_DDS_REPLAY_TIMING_ATTRIBUTION_IMPLEMENTATION"
+      },
+      "first_replay_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/isolated_replay_first_join.json",
+      "first_replay_report": "docs/reports/smartdish/e/performance/MVP_I3_ISOLATED_DDS_FIRST_RED_EDU_KO.md"
     }
   },
   "ecm_route_reversal": {
