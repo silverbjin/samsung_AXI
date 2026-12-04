@@ -1493,7 +1493,7 @@
       "join_receipt": "docs/reports/smartdish/e/automation/evidence/mvp_native_relay_47252659902/join.json"
     },
     "pose_repair": {
-      "status": "APPROVED_ONE_SHOT_CANDIDATE_REVIEW",
+      "status": "RETRY_DIRECT_READONLY_WORKER_JOBS",
       "request": ".github/smartdish/mvp_g01/pose_repair_request.json",
       "source": "b92f86e9708cca3c5a6d16f7701ab7805fa77dad",
       "failed_run": 47250693994,
@@ -1502,7 +1502,13 @@
       "paid_fallback": false,
       "product_acceptance": false,
       "ai_calls": 0,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "startup_failure": {
+        "run_id": 47254093166,
+        "job_count": 0,
+        "actual_model_call": false,
+        "cause": "REUSABLE_PERMISSION_CONFLICT_SUSPECTED_NOT_ANNOTATION_VERIFIED"
+      }
     }
   }
 }
