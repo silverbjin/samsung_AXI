@@ -197,14 +197,16 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
     if ecm_screen:product_verdict=SCREEN_VERDICT
     if owner_diag:
         mvp_light=True;ecm_screen=True;product_scope=OWNER_DIAG_SCOPE;product_verdict=OWNER_DIAG_VERDICT
-    ecm_pair_arm=None
+    ecm_pair_arm=None;i2_candidate=None
     if owner_diag:
         from smartdish_mvp_owner_ecm_diag import release as owner_diag_release
         from smartdish_mvp_ecm_ab import arm_for_run
         _release=owner_diag_release(Path(__file__).resolve().parents[1],owner["pin"])
+        from smartdish_mvp_i2_mppi_profile import admission as i2_admission
+        i2_candidate=i2_admission(_release,owner["pin"],owner["run_id"],Path(__file__).resolve().parents[1])
         if _release.get("ecm_comparison") is not None:
             ecm_pair_arm=arm_for_run(_release,os.environ["SMARTDISH_E_DIAGNOSTIC_RUN_ID"])
-    detailed_ecm=ecm_pair_arm["detailed_ecm"] if ecm_pair_arm is not None else not ecm_screen
+    detailed_ecm=True if i2_candidate is not None else (ecm_pair_arm["detailed_ecm"] if ecm_pair_arm is not None else not ecm_screen)
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     evidence={"scope":"ACTUAL_NAV2_COMPUTE_PATH_ONLY_NO_MOTION","mode":a.mode,
               "source_sha":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
@@ -262,6 +264,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                 evidence["mvp_owner_optimization_flags"]={k:os.environ.get(k) for k in OPT_FLAGS}
             if ecm_screen:evidence["mvp_ecm_screen"]=dict(scope=OWNER_DIAG_SCOPE if owner_diag else "ISOLATED_OFF_HEADLESS_DIAGNOSTIC_NOT_ACCEPTANCE",detailed_ecm=detailed_ecm,pose_transport=True,live_guards_unchanged=True,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD",compact_qa=compact_qa)
             if ecm_pair_arm is not None:evidence["mvp_ecm_comparison"]=ecm_pair_arm
+            if i2_candidate is not None:evidence["mvp_i2_admission"]=i2_candidate
             evidence["observer_plugin_sha256"]=sha(a.observer_plugin)
         bridgefile=static/"live_bridge.yaml";bridgefile.write_text(yaml.safe_dump(bridge,sort_keys=False))
         params=static/"live_nav2.yaml";config=overlay(a.params,params)
@@ -286,6 +289,10 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                     from smartdish_qw_to_return_p3_runtime import verify_route_release
                     release=verify_route_release(os.environ,owner)
                     config,evidence["p4_profile"]=apply_profile(config,evidence["nav_recovery_policy"],release)
+                elif i2_candidate is not None:
+                    require(owner_diag and detailed_ecm and not compact_qa,"MVP_I2_RUNTIME_SCOPE")
+                    from smartdish_mvp_i2_mppi_profile import apply_runtime
+                    config,evidence["mvp_i2_profile"]=apply_runtime(config,evidence["nav_recovery_policy"],i2_candidate)
             params.write_text(yaml.safe_dump(config,sort_keys=False))
         map_path=a.map.resolve() if a.mode=="original" else static/"candidate.yaml"
         cfg,grid=read_map(map_path)
@@ -634,6 +641,11 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                     values=future(controller.get_parameters(["FollowPath.batch_size"]),8,"P4_LIVE_MPPI_BATCH").values
                     require(len(values)==1 and values[0].type==2,"P4_LIVE_MPPI_TYPE")
                     evidence["p4_live_batch"]=live_batch_receipt(evidence["p4_profile"],values[0].integer_value)
+                if "mvp_i2_profile" in evidence:
+                    from smartdish_mvp_i2_mppi_profile import review_runtime
+                    values=future(controller.get_parameters(["FollowPath.batch_size"]),8,"MVP_I2_LIVE_MPPI_BATCH").values
+                    require(len(values)==1 and values[0].type==2,"MVP_I2_LIVE_MPPI_TYPE")
+                    evidence["mvp_i2_live_batch"]=review_runtime(config,expected_recovery,evidence["mvp_i2_profile"],i2_candidate,values[0].integer_value)
                 if "p4_native_profile" in evidence:
                     values=future(controller.get_parameters(["FollowPath.batch_size"]),8,"P4_NATIVE_LIVE_BATCH").values
                     require(len(values)==1 and values[0].type==2 and values[0].integer_value==2000,"P4_NATIVE_BATCH")

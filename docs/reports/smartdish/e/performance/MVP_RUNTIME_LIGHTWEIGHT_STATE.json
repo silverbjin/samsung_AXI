@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I2_CANDIDATE_ADMISSION_IMPLEMENTATION",
+    "status": "WAIT_MVP_I2_CANDIDATE_ADMISSION_COMPONENT_CI",
     "claim": null,
     "job": null
   },
@@ -1268,6 +1268,20 @@
         ],
         "runtime_activated": false
       }
+    },
+    "i2_runtime_admission": {
+      "status": "SOURCE_IMPLEMENTED_PENDING_COMPONENT_CI_AND_BASELINE_EQUIVALENCE",
+      "scope": "OWNER_WSL2_GUI_MVP_I2_MPPI1500_PHYSICAL_DIAGNOSTIC_ONLY",
+      "baseline_source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+      "baseline_run_id": "20261204T064200Z-306005",
+      "baseline_reuse": "HOLD_UNTIL_OBSERVER_AND_RUNTIME_EQUIVALENCE_PROOF",
+      "equivalence_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i2_admission/baseline_runtime_equivalence.json",
+      "component_ci": "PENDING",
+      "runtime_activation": false,
+      "local_dispatch_authorized": false,
+      "strict_b": "NOT_RUN",
+      "product_acceptance": false,
+      "owner_acceptance": "HOLD"
     }
   },
   "ecm_route_reversal": {

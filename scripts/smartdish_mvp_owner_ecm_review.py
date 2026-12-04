@@ -14,8 +14,10 @@ def review(root,repo,source,run):
     from smartdish_mvp_ecm_ab import arm_for_run,detail_files_ok
     release=js(repo/"docs/reports/smartdish/e/performance/MVP_G06_OWNER_DIAGNOSTIC_RELEASE.json")
     arm=arm_for_run(release,run) if release.get("ecm_comparison") is not None else None
-    expected=arm["detailed_ecm"] if arm is not None else False
-    need(e.get("mvp_ecm_comparison")==arm,"MVP_OWNER_RTF_ECM_ARM")
+    from smartdish_mvp_i2_mppi_profile import admission as i2_admission,review_runtime
+    i2=i2_admission(release,source,run,repo)
+    expected=True if i2 is not None else (arm["detailed_ecm"] if arm is not None else False)
+    need(e.get("mvp_ecm_comparison")==arm and e.get("mvp_i2_admission")==i2,"MVP_OWNER_RTF_ECM_ARM")
     d=e["mvp_ecm_screen"];need(d["scope"]==SCOPE and d["strict_b"]=="NOT_RUN" and d["detailed_ecm"] is expected and d["compact_qa"] is False and m["ecm_review"]["pass"] is False,"MVP_OWNER_RTF_ECM")
     detail_files_ok(expected,(p/"ecm_ticks.tsv").is_file(),(p/"ecm_pairs.tsv").is_file())
     manifest=verify(root,repo,source,run,"off")
@@ -35,12 +37,17 @@ def review(root,repo,source,run):
         rv=manifest["passive_rviz"]
         need(e["mvp_owner_optimization_flags"]==OPT_FLAGS==release["optimization_flags"] and nr is not None and tr is not None and cr is not None and rv is not None and rv["frame_rate"]==10,"MVP_OWNER_RTF_OPTIMIZATION_RECEIPTS")
         need(e["mvp_tf_ingress_requested"] is True and e["tf_ingress"]["thread_joined"] and e["tf_ingress"]["error"] is None,"MVP_OWNER_RTF_TF_INGRESS")
-        need(yaml.safe_load((p/"static/live_nav2.yaml").read_text())["controller_server"]["ros__parameters"]["FollowPath"]["batch_size"]==2000,"MVP_OWNER_RTF_MPPI_BASE")
+        config=yaml.safe_load((p/"static/live_nav2.yaml").read_text())
+        if i2 is None:
+            need(config["controller_server"]["ros__parameters"]["FollowPath"]["batch_size"]==2000,"MVP_OWNER_RTF_MPPI_BASE")
+        else:
+            live=e["mvp_i2_live_batch"]
+            need(review_runtime(config,e["nav_recovery_policy"],e["mvp_i2_profile"],i2,live["live"]["actual"])==live,"MVP_I2_LIVE_REVIEW")
         ui=js(p/"ui_loop_metrics.json")
         need(ui["policy"]=="TK_FILE_EVENT_ROS_BLOCKING_EXECUTOR_V2" and ui["status_posted"]==ui["status_delivered"] and ui["status_pending"]==0,"MVP_OWNER_RTF_UI_EVENT")
         od=js(p/"mvp_odom_consumption_receipt.json")
         need(od==e["mvp_odom_consumption"] and od["guard_checks"]>0 and od["count"]>=od["runtime_count"]>0 and od["motion_authorization"]=="NONE" and release["odom_boundary"]=="I1_SHARED_ORIGINAL_ODOM","MVP_OWNER_RTF_ODOM_CONSUMPTION")
-        optimized=dict(recorder=nr,offline_tf=tr,contact=cr,rviz=rv,ui=ui,mppi_batch=2000,odom_consumption=od)
+        optimized=dict(recorder=nr,offline_tf=tr,contact=cr,rviz=rv,ui=ui,mppi_batch=1500 if i2 is not None else 2000,odom_consumption=od)
     need(e["navigate_to_pose_goals_sent"]==3 and e["velocity_commands_published"]==0 and m["nav_quiescent"] is True and len(m["legs"])==3 and all(v["status"]=="SUCCEEDED" for v in m["legs"]),"MVP_OWNER_RTF_ROUTE")
     transfers=m["transfers"];need(len(transfers)==2 and [v["operation"] for v in transfers]==["LOAD","UNLOAD"] and all(v["status"]=="ACK" for v in transfers) and len(set(transfers[0]["entity_ids"]))==3 and transfers[0]["entity_ids"]==transfers[1]["entity_ids"] and transfers[1]["tray_count"]==0,"MVP_OWNER_RTF_TRANSFER")
     need(e["mvp_camera_observer"]["frames"]==e["mvp_camera_observer"]["trigger_count"]==0 and m["mode_review"]["ai_dds_events"]==m["mode_review"]["ai_artifacts"]==0,"MVP_OWNER_RTF_OFF")
@@ -50,7 +57,7 @@ def review(root,repo,source,run):
     events=[json.loads(x) for x in (p/"raw_stop/nav_events.jsonl").read_text().splitlines()]
     spans={leg:(events[3*i]["steady_ns"],events[3*i+1]["steady_ns"]) for i,leg in enumerate(LEGS)}
     metric=measure(json.loads(b),spans,source,run)
-    return dict(scope=SCOPE,ecm_comparison=arm,execution_profile=profile,optimization_evidence=optimized,metric=metric,stop=stop,startup=start,renderer=(root/"renderer.log").read_text(),manifest=manifest,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD",goal_pass=False,motion_authorization="NONE")
+    return dict(scope=i2["scope"] if i2 is not None else SCOPE,ecm_comparison=arm,i2_admission=i2,execution_profile=profile,optimization_evidence=optimized,metric=metric,stop=stop,startup=start,renderer=(root/"renderer.log").read_text(),manifest=manifest,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD",goal_pass=False,motion_authorization="NONE")
 def main():
     p=argparse.ArgumentParser()
     for k in ("tar","sidecar","repo","out"):p.add_argument("--"+k,type=Path,required=True)

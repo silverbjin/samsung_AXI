@@ -39,7 +39,10 @@ def release(root,pin):
     row=json.loads((root/RELEASE).read_text())
     need(row.get("status")=="COMPONENT_QUALIFIED_EXPLICIT_DIAGNOSTIC_ONLY" and row.get("product_acceptance") is False and type(row.get("local_dispatch_authorized")) is bool and row.get("strict_b")=="NOT_RUN","MVP_OWNER_DIAG_RELEASE_HOLD")
     need(git("rev-parse","HEAD")==pin and git("rev-parse","HEAD^")==row["tested_source_sha"] and not git("status","--porcelain","--untracked-files=no"),"MVP_OWNER_DIAG_RELEASE_PIN")
-    need(set(git("diff","--name-only","HEAD^","HEAD").splitlines())<={RELEASE,"docs/reports/smartdish/e/performance/MVP_RUNTIME_LIGHTWEIGHT_STATE.json","docs/reports/smartdish/e/performance/MVP_G06_OWNER_DIAGNOSTIC_COMPONENT_JOIN_EDU_KO.md"},"MVP_OWNER_DIAG_RELEASE_DIFF")
+    from smartdish_mvp_i2_mppi_profile import admission as i2_admission,EQUIVALENCE_RECEIPT
+    allowed={RELEASE,"docs/reports/smartdish/e/performance/MVP_RUNTIME_LIGHTWEIGHT_STATE.json","docs/reports/smartdish/e/performance/MVP_G06_OWNER_DIAGNOSTIC_COMPONENT_JOIN_EDU_KO.md"}
+    if row.get("i2_mppi") is not None:allowed.add(EQUIVALENCE_RECEIPT)
+    need(set(git("diff","--name-only","HEAD^","HEAD").splitlines())<=allowed,"MVP_OWNER_DIAG_RELEASE_DIFF")
     need(row["component_conclusion"]=="success" and row["component_artifact_verified"] is True and row["ecm_reference_run"]==47263276014,"MVP_OWNER_DIAG_RELEASE_EVIDENCE")
     if delegated(os.environ):
         need(row.get("local_dispatch_authorized") is True and row.get("sentinelx_profile")==os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE") and (row.get("ecm_comparison") is not None or row.get("run_id")==os.environ.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID")),"MVP_OWNER_DIAG_DELEGATED_RELEASE")
@@ -47,8 +50,11 @@ def release(root,pin):
         from smartdish_mvp_ecm_ab import arm_for_run
         need(delegated(os.environ) and os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE")==INTEGRATED,"MVP_OWNER_ECM_AB_SCOPE")
         arm_for_run(row,os.environ.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID"))
+    if row.get("i2_mppi") is not None:
+        need(delegated(os.environ) and os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE")==INTEGRATED,"MVP_I2_DELEGATED_SCOPE")
+    i2=i2_admission(row,pin,os.environ.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID"),root)
     if os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE")==INTEGRATED:
-        need(row.get("optimization_flags")==OPT_FLAGS and row.get("mppi_batch")==2000 and row.get("native_ingress")=="HOLD_FULL_ROUTE" and row.get("odom_boundary")=="I1_SHARED_ORIGINAL_ODOM","MVP_OWNER_DIAG_INTEGRATED_RELEASE")
+        need(row.get("optimization_flags")==OPT_FLAGS and row.get("mppi_batch")== (1500 if i2 else 2000) and row.get("native_ingress")=="HOLD_FULL_ROUTE" and row.get("odom_boundary")=="I1_SHARED_ORIGINAL_ODOM","MVP_OWNER_DIAG_INTEGRATED_RELEASE")
     return row
 def requested(env,*,owner,product,ai_off,p3,fixture,container):
     if not selected(env):return False

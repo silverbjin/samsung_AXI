@@ -10,7 +10,8 @@ from smartdish_qw_to_return_p0 import cpu_interval,sha256
 KEEP={"SHA256SUMS","source_sha.txt","host.txt","renderer.log","runner_receipt.txt",
       "owner_common_input_manifest.json","owner_packages.tsv","ecm_binary.sha256",
       "session/evidence.json","session/first-fault.json","session/static/world.sdf",
-      "session/static/launch_overlay/passive_rviz_receipt.json",
+      "session/static/launch_overlay/passive_rviz_receipt.json","session/static/live_nav2.yaml",
+      "session/static/nav_recovery_manifest.json","session/static/nav_recovery.safe.xml","session/static/nav_recovery.original.xml",
       "session/raw_stop/odom_manifest.json","session/raw_stop/odom_full.jsonl","session/raw_stop/nav_events.jsonl",
       "session/motion_pose.jsonl","session/architecture_shadow/perf_native.json",
       "session/architecture_shadow/perf_native_receipt.json","session/architecture_shadow/resource_samples.jsonl",
@@ -91,8 +92,15 @@ def fingerprint(root,e,ident,arm):
         map=e["map_sha256"],localization=e["localization_map_sha256"],observer=observer,rviz_fps=10,
         profile=e["mvp_owner_execution_profile"],route_contract=route)
 def review(root,ident,release,source,run,*,clock_ticks):
-    p=root/"session";e=js(p/"evidence.json");arm=arm_for_run(release,run)
-    need(arm is not None and e.get("mvp_ecm_comparison")==arm,"ARM_ID")
+    p=root/"session";e=js(p/"evidence.json")
+    from smartdish_mvp_i2_mppi_profile import admission as i2_admission,review_runtime
+    i2=i2_admission(release,source,run,Path(__file__).resolve().parents[1])
+    if i2 is None:
+        arm=arm_for_run(release,run)
+        need(arm is not None and e.get("mvp_ecm_comparison")==arm and e.get("mvp_i2_admission") is None,"ARM_ID")
+    else:
+        arm=dict(scope=i2["scope"],arm="I2_MPPI1500",run_id=run,detailed_ecm=True)
+        need(e.get("mvp_i2_admission")==i2 and e.get("mvp_ecm_comparison") is None,"I2_ARM_ID")
     need(e["source_sha"]==source and e["run_id"]==run and (root/"source_sha.txt").read_text().strip()==source
          and e["ai_enabled"] is False and e["product_acceptance"] is False and e["velocity_commands_published"]==0,"EVIDENCE_ID")
     d=e["mvp_ecm_screen"];need(d["detailed_ecm"] is arm["detailed_ecm"] and d["pose_transport"] is True
@@ -102,6 +110,18 @@ def review(root,ident,release,source,run,*,clock_ticks):
     need(counts.get("session/ecm_pose_transport.tsv",0)>1,"POSE_TRANSPORT")
     if arm["detailed_ecm"]:need(counts.get("session/ecm_ticks.tsv",0)>1 and counts.get("session/ecm_pairs.tsv",0)>1,"DETAIL_EMPTY")
     fp=fingerprint(root,e,ident,arm)
+    if i2 is not None:
+        import yaml
+        raw_params=(p/"static/live_nav2.yaml").read_bytes()
+        recovery=js(p/"static/nav_recovery_manifest.json")
+        bt=e["live_nav_recovery_policy"]
+        need(sha(raw_params)==fp["params"]==e["params_sha256"] and recovery==e["nav_recovery_policy"]
+             and sha((p/"static/nav_recovery.safe.xml").read_bytes())==recovery["generated_sha256"]==bt["bt_sha256"]
+             and sha((p/"static/nav_recovery.original.xml").read_bytes())==recovery["original_sha256"]
+             and bt["bt_path"]==recovery["generated_path"],"I2_RAW_PARAMS_BT")
+        live=e["mvp_i2_live_batch"]
+        need(review_runtime(yaml.safe_load(raw_params),recovery,e["mvp_i2_profile"],i2,live["live"]["actual"])==live,"I2_RAW_LIVE_BATCH")
+        fp["params"]=e["mvp_i2_profile"]["candidate_params"]
     need(e["mvp_camera_observer"]["frames"]==0 and e["mvp_camera_observer"]["trigger_count"]==0,"OFF_CAMERA")
     native=js(p/"architecture_shadow/perf_native.json");nr=js(p/"architecture_shadow/perf_native_receipt.json")
     need(nr["source_sha"]==source and nr["run_id"]==run and nr["measurement_sha256"]==ident["index"]["session/architecture_shadow/perf_native.json"]
@@ -142,7 +162,9 @@ def review(root,ident,release,source,run,*,clock_ticks):
     return arm|dict(source_sha=source,archive_sha256=ident["archive_sha256"],archive_index_verified=True,
         fingerprint=fp,legs=legs,all_active=all_active,ai_enabled=False,direct_velocity_commands=0,product_acceptance=False,
         owner_acceptance="HOLD",motion_authorization="NONE",strict_b="NOT_RUN",first_error=e["first_error"],
-        raw_sizes=sizes,record_counts=counts,full_stop_replay=stop,scope=SCOPE)
+        raw_sizes=sizes,record_counts=counts,full_stop_replay=stop,
+        i2_admission=i2,i2_profile=e.get("mvp_i2_profile"),i2_live_batch=e.get("mvp_i2_live_batch"),
+        scope=i2["scope"] if i2 is not None else SCOPE)
 def main():
     p=argparse.ArgumentParser()
     for k in ("tar","sidecar","release","out"):p.add_argument("--"+k,required=True,type=Path)
