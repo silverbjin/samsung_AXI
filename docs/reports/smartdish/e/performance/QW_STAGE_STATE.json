@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_NATIVE_BOUNDED_EXECUTOR_BATCH_DIAGNOSTIC",
+    "status": "READY_P4_NATIVE_HYBRID_CLOCK_DIAGNOSTIC",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "One bounded isolated replay with native executor spin_some candidate; no product scope or safety changes. Preserve raw mismatch and no causal claim."
+    "next_action": "Keep clock in existing Python receiver, qualify Native other sensor/contact independently; no live admission, no historic loss investigation."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -7128,6 +7128,15 @@
         "original_fault_attributed": false,
         "receipt_sha256": "ad1a89155b12c26fa7b2e4baa5e2f7c4a387dd557e83b1d9dc6e91fc8699e073",
         "decision": "BOUNDED_DIAGNOSTIC_EXECUTOR_BATCH_CANDIDATE",
+        "product_acceptance": false
+      },
+      "native_dds_batch_diagnostic": {
+        "job": "job_7e16c9cdb112",
+        "receipt_sha256": "6b53699abf6a6cff324d74c122013950daf5a5bd536666384b3fdafa574d26b2",
+        "native_received": 14822,
+        "missing_topic": "/clock",
+        "qos_events": 0,
+        "decision": "PARK_NO_IMPROVEMENT",
         "product_acceptance": false
       }
     }
