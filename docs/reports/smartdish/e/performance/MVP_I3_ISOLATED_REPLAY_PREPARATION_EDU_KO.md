@@ -1,0 +1,3 @@
+# I3 혼합 DDS 검수 — 비동기 병행 개발
+
+기존 원본 workload component CI 47326444197 SUCCESS, artifact ZIP 2개 SHA256/CRC와 원본 result→route SHA 연결 독립 검수. 신규 4/4 테스트 PASS. 활성 PIN 동결 중 별도 고정 커밋 9ee2384c5b9c1045e8c67ac038af6490d2dd7ae8에 isolated DDS replay 구현과 local pure fixture 6/6 PASS를 보존했다. 기존 C++ generic receiver, Reader, SocketPump 재사용. domain231 + LOCALHOST + /p4_contract/mvp_i3 범위, 명시적 pump option, 기존 P4 default 불변. 실제 원본 시각 간격과 토픽별 ordered CDR digest/count, native receipt, QoS events, overflow/timeout fail-closed 검증. 본 단계는 transport 적격성 검수 전용이며 SafetyInputState parity와 실제 full route, MPPI1500 새 실행 활성화, 제품 인수는 아직 미완료. 기존 QA_FULL 및 STOP/CM 보존. 오케스트레이터 소스 변경 없음.

@@ -1,0 +1,25 @@
+{
+  "scope": "MVP_I3_WORKLOAD_COMPONENT_NOT_RUNTIME",
+  "source_sha": "345d84d2bbad921a124ecde5bd063753422f9a4c",
+  "run_id": 47326444197,
+  "attempt": 1,
+  "jobs": [
+    145018695852,
+    145018841329
+  ],
+  "artifact_ids": [
+    15837630389,
+    15837113493
+  ],
+  "zip_sha256": [
+    "6dc3ff05a507d7cc7f4a327cb231f69b9c2d9b670577c884a1bb02dadbf243fa",
+    "badd6d183fb2ba9aaa3d45955f2ba5e5ff64e1ef4d9173eb34c5591722477c5b"
+  ],
+  "crc_verified": true,
+  "component_receipt_sha256": "e56234a8c411082087dc963ad2cbef4ef8133e432b5c27f5de8d78a7c695683d",
+  "terminal_receipt_sha256": "7a7515a4ebcf5fd11a9b87840a4c06c7b0911dc1f907185c3229c8c13214c4fd",
+  "new_tests": 4,
+  "conclusion": "success",
+  "product_acceptance": false,
+  "dispatch_authorized": false
+}

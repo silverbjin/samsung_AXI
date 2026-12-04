@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I3_ISOLATED_DDS_REPLAY_IMPLEMENTATION",
+    "status": "WAIT_MVP_I3_ISOLATED_DDS_REPLAY_COMPONENT_CI",
     "claim": null,
     "job": null
   },
@@ -1468,7 +1468,37 @@
       "tests": 4,
       "scope": "MVP_I3_ORIGINAL_MIXED_WORKLOAD_OFFLINE_ONLY",
       "dds_zero_loss": "NOT_VERIFIED",
-      "motion_authorized": false
+      "motion_authorized": false,
+      "component_ci": {
+        "scope": "MVP_I3_WORKLOAD_COMPONENT_NOT_RUNTIME",
+        "source_sha": "345d84d2bbad921a124ecde5bd063753422f9a4c",
+        "run_id": 47326444197,
+        "attempt": 1,
+        "jobs": [
+          145018695852,
+          145018841329
+        ],
+        "artifact_ids": [
+          15837630389,
+          15837113493
+        ],
+        "zip_sha256": [
+          "6dc3ff05a507d7cc7f4a327cb231f69b9c2d9b670577c884a1bb02dadbf243fa",
+          "badd6d183fb2ba9aaa3d45955f2ba5e5ff64e1ef4d9173eb34c5591722477c5b"
+        ],
+        "crc_verified": true,
+        "component_receipt_sha256": "e56234a8c411082087dc963ad2cbef4ef8133e432b5c27f5de8d78a7c695683d",
+        "terminal_receipt_sha256": "7a7515a4ebcf5fd11a9b87840a4c06c7b0911dc1f907185c3229c8c13214c4fd",
+        "new_tests": 4,
+        "conclusion": "success",
+        "product_acceptance": false,
+        "dispatch_authorized": false
+      },
+      "component_join": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/workload_component_join.json",
+      "replay_prepared_source": "9ee2384c5b9c1045e8c67ac038af6490d2dd7ae8",
+      "replay_unit_tests_local": 6,
+      "replay_status": "SOURCE_IMPLEMENTED_PENDING_COMPONENT_CI",
+      "safety_state_parity": "NOT_RUN"
     }
   },
   "ecm_route_reversal": {
