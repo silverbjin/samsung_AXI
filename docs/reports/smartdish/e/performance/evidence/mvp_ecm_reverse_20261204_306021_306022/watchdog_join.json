@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "scope": "OWNER_WSL2_GUI_ECM_REVERSE_SCHEDSTAT_DIAGNOSTIC_ONLY",
+  "claim_id": "MVP_ECM_REVERSE_20261204_306021_306022",
+  "source_sha": "ee69e4c9ef5fa7bd3e52f2940d220fa4f280298d",
+  "job_id": "job_e9cf9f612ed6",
+  "job_terminal": {
+    "exit_code": 0,
+    "duration_s": 972.96,
+    "finished_at": "2026-12-04T09:31:40.851848+00:00"
+  },
+  "product_parent": "348e97ec1355ca43b95c021646daac8317d6d5db",
+  "controller_observed": "026aaecc5272d348b85cc9df1c4b060dfb6f3164",
+  "arms": [
+    {
+      "arm": "B_OFF",
+      "run_id": "20261204T092400Z-306021",
+      "exit_code": 1,
+      "archive_sha256": "d550ab39b3e58f5a155008846cb650854f57b99239fefcf5713344ddb748a4f6",
+      "raw_review_sha256": "538d8ae26a472ee61679ddc14402ecbf4548498472df788764f532b40b57a8c5",
+      "terminal_sha256": "1841b0d7ffa63090a4843a55c0cc430f7a5550e52cba3290488bfe5cb1372c3e",
+      "files": 149,
+      "goal_uuids": [
+        "f38f71ce5ba24818a441c0aa735611a5",
+        "eac13553282a49f08c3f0f117ca1bb94",
+        "09703157ddd84093aa21ebf8fb5159b4"
+      ],
+      "schedstat_samples": 194,
+      "perf_sha256": "89633581bb8e60beb3f225d437a4a7cd991a41fa9902ee28c820388bcb55190f"
+    },
+    {
+      "arm": "A_ON",
+      "run_id": "20261204T092400Z-306022",
+      "exit_code": 1,
+      "archive_sha256": "0548cd3278403775745dea83e712d173d1a638d97f021891ec797b07cc5d80a6",
+      "raw_review_sha256": "a6ddbfd4c17fff705c73ca99fe6e765225b9e73afd29931a7eba3fad56f89e30",
+      "terminal_sha256": "1fb59d3c6dbc23de541f2bf278aa2ffc9f47ba8200441d8f995798f675fc7bd5",
+      "files": 150,
+      "goal_uuids": [
+        "b83dba93478f4d87b1ea7325013a888c",
+        "a19c1c8c97dc425db57e578f44958eab",
+        "01b33ff7ac6846019a91a13b94ded576"
+      ],
+      "schedstat_samples": 204,
+      "perf_sha256": "5ac1dd6b5b86bab698ea942eea2afd5aa2a39af28ba1dcfda395702ee743de48"
+    }
+  ],
+  "independent_archive_sha_index_and_sidecars": true,
+  "raw_review_and_terminal_sha_verified": true,
+  "raw_review_stop_and_live_guard": "PASS_ALL_SIX_REUSED_VERIFIED_RECEIPTS_NOT_NEW_STOP_REPLAY",
+  "transfer_ack_ids": [
+    "158",
+    "163",
+    "168"
+  ],
+  "six_distinct_goal_uuids": true,
+  "normalized_exact_bt_path_raw_yaml_sha256": "130fa5d472e5888902f192adc443e017d2895107a1bf26eb1f538a220dbc764b",
+  "other_fingerprint_equal": true,
+  "route_geometry": [
+    {
+      "leg": "TO_TABLE",
+      "start_m": 0,
+      "end_m": 0.0024247424664437553,
+      "max_resampled_m": 0.01837104702423794,
+      "length_relative": 0.0002961206391945946
+    },
+    {
+      "leg": "TO_RETURN",
+      "start_m": 0.0024247424664437553,
+      "end_m": 0.00497952013104486,
+      "max_resampled_m": 0.056825221540084285,
+      "length_relative": 0.0025998827802493807
+    },
+    {
+      "leg": "TO_HOME",
+      "start_m": 0.00497952013104486,
+      "end_m": 0.02794978149339707,
+      "max_resampled_m": 0.05617892139776687,
+      "length_relative": 0.013272256641787165
+    }
+  ],
+  "rtf": {
+    "TO_TABLE": {
+      "on": 0.575591968991907,
+      "off": 0.6191962785240533,
+      "off_minus_on_pp": 4.3604309532146335
+    },
+    "TO_RETURN": {
+      "on": 0.3438033729376346,
+      "off": 0.34839714924853876,
+      "off_minus_on_pp": 0.4593776310904185
+    },
+    "TO_HOME": {
+      "on": 0.5956674719326418,
+      "off": 0.6190294128682596,
+      "off_minus_on_pp": 2.336194093561783
+    },
+    "ALL_ACTIVE": {
+      "on": 0.46368076883320986,
+      "off": 0.4769085553412192,
+      "off_minus_on_pp": 1.322778650800932
+    }
+  },
+  "scheduler_return_leader": {
+    "off": {
+      "pid": 1724,
+      "cpu_pct": 78.74536567358531,
+      "wait_pct": 1.7440593600264243,
+      "coverage": 0.9944704817830013
+    },
+    "on": {
+      "pid": 3985,
+      "cpu_pct": 77.57697833760915,
+      "wait_pct": 1.9258126855096631,
+      "coverage": 0.985089122080126
+    },
+    "scope": "LEADER_THREAD_NOT_ALL_GAZEBO_THREADS_OR_SOLVER"
+  },
+  "history": {
+    "prior_pin": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+    "ahead": 2,
+    "behind": 0,
+    "classification": "SAME_HISTORICAL_SHUTDOWN_RED_DIAGNOSTIC_INSTRUMENTATION_CHANGED_NO_CROSS_PAIR_CAUSAL_POOL",
+    "first_error": "E_LAUNCH_CHILD_EXIT_UNPROVEN",
+    "root_cause": "OPEN"
+  },
+  "lock_probe": "FREE_THEN_RELEASED",
+  "decision": "MATCHED_REVERSE_DIAGNOSTIC_SUBTHRESHOLD_ALL_ACTIVE_AND_LOADED_PARK_NO_PROMOTION",
+  "strict_b": "NOT_RUN",
+  "product_acceptance": false,
+  "goal_pass": false,
+  "owner_acceptance": "HOLD",
+  "shutdown": "RED",
+  "next": "READY_MVP_I2_CANDIDATE_ADMISSION_IMPLEMENTATION",
+  "automatic_repair_cycles_added": 0,
+  "ai_calls": 0,
+  "new_motion": false
+}

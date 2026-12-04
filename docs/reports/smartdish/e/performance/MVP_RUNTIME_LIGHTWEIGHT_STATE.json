@@ -33,9 +33,9 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_ECM_REVERSE_SCHEDSTAT_TERMINAL_JOIN",
-    "claim": "MVP_ECM_REVERSE_20261204_306021_306022",
-    "job": "job_e9cf9f612ed6"
+    "status": "READY_MVP_I2_CANDIDATE_ADMISSION_IMPLEMENTATION",
+    "claim": null,
+    "job": null
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -1271,7 +1271,7 @@
     }
   },
   "ecm_route_reversal": {
-    "status": "SENTINELX_REVERSE_PAIR_DISPATCHED",
+    "status": "TERMINAL_JOINED_MATCHED_REVERSE_DIAGNOSTIC_PARK_NO_PROMOTION",
     "claim_id": "MVP_ECM_REVERSE_20261204_306021_306022",
     "source_sha": "ee69e4c9ef5fa7bd3e52f2940d220fa4f280298d",
     "diagnostic_branch": "feat/smartdish-mvp-ecm-route-reversal-diag",
@@ -1294,6 +1294,39 @@
     "max_seconds_per_arm": 1200,
     "host": "DESKTOP-EDHHFAG",
     "product_acceptance": false,
-    "job_id": "job_e9cf9f612ed6"
+    "job_id": null,
+    "terminal_job_id": "job_e9cf9f612ed6",
+    "terminal_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_ecm_reverse_20261204_306021_306022/watchdog_join.json",
+    "terminal_receipt_sha256": "e6e4777efb9dd873a86e8bafb961f5fb3a4f1e8cf244565d8dd2b1ac66fbddea",
+    "comparison": {
+      "rtf": {
+        "TO_TABLE": {
+          "on": 0.575591968991907,
+          "off": 0.6191962785240533,
+          "off_minus_on_pp": 4.3604309532146335
+        },
+        "TO_RETURN": {
+          "on": 0.3438033729376346,
+          "off": 0.34839714924853876,
+          "off_minus_on_pp": 0.4593776310904185
+        },
+        "TO_HOME": {
+          "on": 0.5956674719326418,
+          "off": 0.6190294128682596,
+          "off_minus_on_pp": 2.336194093561783
+        },
+        "ALL_ACTIVE": {
+          "on": 0.46368076883320986,
+          "off": 0.4769085553412192,
+          "off_minus_on_pp": 1.322778650800932
+        }
+      },
+      "matched_all_three": true,
+      "strict_b": "NOT_RUN",
+      "shutdown": "RED",
+      "decision": "MATCHED_REVERSE_DIAGNOSTIC_SUBTHRESHOLD_ALL_ACTIVE_AND_LOADED_PARK_NO_PROMOTION",
+      "report": "docs/reports/smartdish/e/performance/MVP_ECM_REVERSE_SCHEDSTAT_WATCHDOG_JOIN_EDU_KO.md"
+    },
+    "claim_closed": true
   }
 }
