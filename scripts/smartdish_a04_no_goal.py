@@ -346,6 +346,13 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             tf_ingress=IsolatedTFIngress(buffer)
             state["_tf_check"]=lambda:check(tf_ingress)
             evidence["tf_ingress_requested"]=True
+        elif mvp_light:
+            # MVP_LIGHT is already admitted only for the isolated native CI product.
+            # Keep the original Buffer, exact timestamps, listener QoS and fail-closed checks.
+            from smartdish_e_rtf80_tf_ingress import IsolatedTFIngress
+            tf_ingress=IsolatedTFIngress(buffer)
+            state["_tf_check"]=lambda:check(tf_ingress)
+            evidence["mvp_tf_ingress_requested"]=True
         else:listener=TransformListener(buffer,node,spin_thread=False)
         action=ActionClient(node,ComputePathToPose,"/compute_path_to_pose")
         def spin():
@@ -746,6 +753,8 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             try:
                 from smartdish_e_rtf06_product_ingress import seal
                 tr=seal(tf_ingress,evidence["source_sha"],evidence["run_id"],owner=owner is not None)
+                if evidence.get("mvp_tf_ingress_requested"):
+                    tr["scope"]="CI_MVP_LIGHT_TF_INGRESS_NOT_ACCEPTANCE"
                 evidence["tf_ingress"]=tr;save(out/"tf_ingress_receipt.json",tr)
                 require(tr["thread_joined"] and tr["error"] is None and tr["health_fault"] is None,"RTF06_INGRESS_SHUTDOWN")
             except Exception as exc:
