@@ -1,0 +1,25 @@
+{
+  "scope": "MVP_I3_ISOLATED_REPLAY_COMPONENT_NOT_DDS_RUNTIME",
+  "source_sha": "69df365d36cb605f3c48e5ee539e2de98c441896",
+  "run_id": 47326826068,
+  "attempt": 1,
+  "jobs": [
+    145020004892,
+    145020171856
+  ],
+  "artifact_ids": [
+    15835094793,
+    15837631084
+  ],
+  "zip_sha256": [
+    "34b54c15edc5e34ec3795a507c2d569c051ec0d6ed7a503cbf8fa48fd9af88cf",
+    "fd567b7e172ab9bfb80b91720c0a596ffb62cc8acbfd690b5751531842432dbe"
+  ],
+  "crc_verified": true,
+  "component_receipt_sha256": "7013df44948a81463303eb0b4f5b4af938a945b158ab56eb21ac50a0f9da84c1",
+  "terminal_receipt_sha256": "ee3d4c51105726374bd740758b42e3eac3c51d24435db6919a45da918f19706e",
+  "new_tests": 6,
+  "conclusion": "success",
+  "product_acceptance": false,
+  "motion_authorization": "NONE"
+}
