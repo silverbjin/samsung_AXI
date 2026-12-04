@@ -1,0 +1,26 @@
+name: SmartDish MVP I2 independent configuration preparation
+on:
+  push:
+    branches: [feat/smartdish-mvp-i2-mppi-prep]
+permissions:
+  contents: read
+jobs:
+  component:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -eo pipefail
+          mkdir -p proof
+          python3 -m unittest discover -s tests -p test_smartdish_mvp_i2_mppi_profile.py -v 2>&1 | tee proof/i2.log
+          python3 -m unittest discover -s tests -p test_smartdish_qw06_profile_candidate.py -v 2>&1 | tee proof/qw06.log
+          python3 -m unittest discover -s tests -p test_smartdish_qw_p4_mppi.py -v 2>&1 | tee proof/p4.log
+          python3 -m py_compile scripts/smartdish_mvp_i2_mppi_profile.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mvp-i2-prep-${{ github.run_id }}
+          path: proof/
