@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "MVP_G01_POSE_ISOLATED_TF_SINGLE_CANDIDATE",
+  "approved_by": "OWNER_CURRENT_TASK_AND_INDEPENDENT_FIRST_FAULT_REVIEW",
+  "slot": 1,
+  "product_head": "b92f86e9708cca3c5a6d16f7701ab7805fa77dad",
+  "failed_source": "9bab6a9663fcb2a47e273d4f1017903ceda7ad9a",
+  "producer_run": 47250693994,
+  "receiver_run": 47252659902,
+  "receiver_artifact_id": 15802912664,
+  "receiver_zip_sha256": "b3e73fa279178eca76a7869d7a4db8c3303adee6f04dba417af8c2a156d2bef4",
+  "first_fault": "RuntimeError('E_POSE_PENDING_GAP')",
+  "target": "scripts/smartdish_a04_no_goal.py",
+  "edits": [
+    {
+      "before": "        else:listener=TransformListener(buffer,node,spin_thread=False)",
+      "after": "        elif mvp_light:\n            # MVP_LIGHT is already admitted only for the isolated native CI product.\n            # Keep the original Buffer, exact timestamps, listener QoS and fail-closed checks.\n            from smartdish_e_rtf80_tf_ingress import IsolatedTFIngress\n            tf_ingress=IsolatedTFIngress(buffer)\n            state[\"_tf_check\"]=lambda:check(tf_ingress)\n            evidence[\"mvp_tf_ingress_requested\"]=True\n        else:listener=TransformListener(buffer,node,spin_thread=False)"
+    },
+    {
+      "before": "                evidence[\"tf_ingress\"]=tr;save(out/\"tf_ingress_receipt.json\",tr)",
+      "after": "                if evidence.get(\"mvp_tf_ingress_requested\"):\n                    tr[\"scope\"]=\"CI_MVP_LIGHT_TF_INGRESS_NOT_ACCEPTANCE\"\n                evidence[\"tf_ingress\"]=tr;save(out/\"tf_ingress_receipt.json\",tr)"
+    }
+  ],
+  "paid_fallback": false,
+  "product_acceptance": false,
+  "threshold_change": false
+}

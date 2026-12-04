@@ -1,0 +1,22 @@
+name: SmartDish MVP bounded Pose repair admission
+on:
+  push:
+    branches: [feat/smartdish-qw-copilot-continuation]
+    paths: ['.github/smartdish/mvp_g01/pose_repair_request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-mvp-pose-repair-one-shot
+  cancel-in-progress: false
+jobs:
+  pose-review:
+    if: github.repository == 'silverbjin/samsung_AXI' && github.run_attempt == 1
+    permissions:
+      contents: read
+      actions: read
+      copilot-requests: write
+    uses: ./.github/workflows/smartdish-qw-copilot-worker.yml
+    with:
+      source_sha: ${{ github.sha }}
+      mvp_pose: true
