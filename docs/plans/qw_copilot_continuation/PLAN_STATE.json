@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "WAIT_MVP_I3_STARTUP_SETTLE_TERMINAL_JOIN",
+    "next": "WAIT_MVP_I3_STARTUP_SETTLE_REMAINING_TERMINAL_JOIN",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -2064,21 +2064,25 @@
       "owner_acceptance": "HOLD"
     },
     "active_local_diagnostic": {
-      "job_id": "job_b442dcd90fb4",
-      "claim_id": "MVP_I3_SETTLE_33ef191_306023",
+      "job_id": "job_654dded85d2d",
+      "claim_id": "MVP_I3_SETTLE_REMAINING_33ef191_306023",
       "source_sha": "33ef19193dac0543bd9e43da4f3b10eea8759a1d",
-      "product_claim_head": "e877d4fbbd660d1cde761d1169d6a00a05f9483d",
+      "product_claim_head": "e8f305ccbf2dcca1882b26290106ef02c73c13d2",
       "source_run": "20261204T100315Z-306023",
-      "scope": "ISOLATED_DDS_STARTUP_SETTLE_ONLY",
-      "leg": "TO_RETURN",
+      "scope": "ISOLATED_DDS_STARTUP_SETTLE_REMAINING_ONLY",
+      "legs": [
+        "TO_TABLE",
+        "TO_HOME"
+      ],
       "host": "DESKTOP-EDHHFAG",
       "domain": 231,
       "wall_limit_s": 1200,
-      "output": "~/.local/state/smartdish-rtf-stage-evidence/mvp-i3-settle-33ef191-306023",
+      "output": "~/.local/state/smartdish-rtf-stage-evidence/mvp-i3-settle-remaining-33ef191-306023",
       "status": "SENTINELX_BACKGROUND_REQUEST_ACCEPTED",
       "component_run": 47338411267,
       "binary_sha256": "8e95f276e2a6d9339556f9eb2603f0c4212f1c5254860182e9f1b5ebc5652189",
       "startup_settle_s": 0.25,
+      "stop_on_first_failure": true,
       "motion_authorization": "NONE",
       "product_acceptance": false,
       "dispatch_route": "DIRECT_EXISTING_SENTINELX_OPERATOR_NOT_EVENT_DRIVEN_REPAIR"
@@ -2354,6 +2358,15 @@
       "attribution_sha256": "d77a3655ba146f9fe35116a97f010e4505bc91146be26327e3417a74e0a14592",
       "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/trace_actual_join.json",
       "decision": "REUSE_250MS_ISOLATED_SETTLE_AS_SINGLE_FACTOR_NO_PRODUCT_QOS_CHANGE"
+    },
+    "i3_return_settle_join": {
+      "product_join_sha": "e8f305ccbf2dcca1882b26290106ef02c73c13d2",
+      "job_id": "job_b442dcd90fb4",
+      "source_sha": "33ef19193dac0543bd9e43da4f3b10eea8759a1d",
+      "terminal_sha256": "72c9bc2bd1005ea80830113c066e13942cfc1a0fceac4fbe83c13f45325ccd90",
+      "independent_review_sha256": "f263a2599f9a3fe259f488f1ed3beae42bbdf00bbd839f231ea3aa642708458d",
+      "records": 206771,
+      "decision": "ISOLATED_TO_RETURN_ZERO_LOSS_PASS_NOT_PRODUCT"
     }
   }
 }
