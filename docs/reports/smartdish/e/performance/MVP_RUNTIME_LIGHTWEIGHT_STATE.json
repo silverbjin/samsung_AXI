@@ -33,30 +33,8 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I3_STARTUP_SETTLE_REMAINING_DISPATCH",
-    "claim": {
-      "id": "MVP_I3_SETTLE_REMAINING_33ef191_306023",
-      "source_sha": "33ef19193dac0543bd9e43da4f3b10eea8759a1d",
-      "source_run": "20261204T100315Z-306023",
-      "scope": "ISOLATED_DDS_STARTUP_SETTLE_REMAINING_ONLY",
-      "legs": [
-        "TO_TABLE",
-        "TO_HOME"
-      ],
-      "leg_claim_ids": {
-        "TO_TABLE": "MVP_I3_SETTLE_TABLE_33ef191_306023",
-        "TO_HOME": "MVP_I3_SETTLE_HOME_33ef191_306023"
-      },
-      "host": "DESKTOP-EDHHFAG",
-      "domain": 231,
-      "wall_limit_s": 1200,
-      "output": "~/.local/state/smartdish-rtf-stage-evidence/mvp-i3-settle-remaining-33ef191-306023",
-      "binary_sha256": "8e95f276e2a6d9339556f9eb2603f0c4212f1c5254860182e9f1b5ebc5652189",
-      "startup_settle_s": 0.25,
-      "stop_on_first_failure": true,
-      "product_acceptance": false,
-      "motion_authorization": "NONE"
-    },
+    "status": "WAIT_MVP_I3_ISOLATED_DEPTH16_COMPONENT_CI",
+    "claim": null,
     "job": null
   },
   "goal_pass": false,
@@ -1489,7 +1467,7 @@
       "manifest_sha256": "16037debf5b8057f0890f784965a71c9c28f93d6403542e8f4711c1801063315",
       "tests": 4,
       "scope": "MVP_I3_ORIGINAL_MIXED_WORKLOAD_OFFLINE_ONLY",
-      "dds_zero_loss": "TO_RETURN_ISOLATED_PASS_OTHER_LEGS_NOT_RUN",
+      "dds_zero_loss": "RETURN_DEPTH5_PASS_TABLE_INTERIOR_3_LOSS_HOME_NOT_RUN",
       "motion_authorized": false,
       "component_ci": {
         "scope": "MVP_I3_WORKLOAD_COMPONENT_NOT_RUNTIME",
@@ -1867,6 +1845,85 @@
         },
         "actual_return_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/startup_settle_actual_join.json",
         "report": "docs/reports/smartdish/e/performance/MVP_I3_STARTUP_SETTLE_RETURN_PASS_EDU_KO.md"
+      },
+      "table_red": {
+        "scope": "I3_ISOLATED_TABLE_INTERIOR_LOSS_NOT_PRODUCT",
+        "source_sha": "33ef19193dac0543bd9e43da4f3b10eea8759a1d",
+        "source_run": "20261204T100315Z-306023",
+        "claim_id": "MVP_I3_SETTLE_REMAINING_33ef191_306023",
+        "leg_claim_id": "MVP_I3_SETTLE_TABLE_33ef191_306023",
+        "job_id": "job_654dded85d2d",
+        "exit_code": 2,
+        "duration_s": 104.37,
+        "terminal_sha256": "d9dc56153450e1a2d233948aff52d089cb2f044912d43012f86746eb77064083",
+        "leg_terminal_sha256": "c50863be3e072a80a3481f576fb116fc0324e7f7e7a6a3ac9292e8cdf0a125fa",
+        "result_sha256": "efee95069b89edc60cce9d07dcccbdad19d41fec30495f73977ed0034deab2f4",
+        "trace_sha256": "43be032400ab532eb356cefbf19cdf7a8b2354852c9268da16551d161417a40e",
+        "native_sha256": "6841e0c8176f6f98a6fbad5c572386e836f4141e8120a4ede7cc49ccfdc07bf3",
+        "binary_sha256": "8e95f276e2a6d9339556f9eb2603f0c4212f1c5254860182e9f1b5ebc5652189",
+        "all_terminal_referenced_hashes_verified": true,
+        "leg": "TO_TABLE",
+        "sent": 89740,
+        "received": 89737,
+        "committed": 89737,
+        "missing": 3,
+        "qos_events": 0,
+        "pump_high_water": 10,
+        "startup_settle_elapsed_s": 0.25033191300000013,
+        "first_receive_ms": {
+          "clock": 1.147031,
+          "contact": 0.908107
+        },
+        "losses": [
+          {
+            "topic": "/smartdish/a04/contact/c000",
+            "ordinal": 24313,
+            "elapsed_ms": 20235.382757
+          },
+          {
+            "topic": "/clock",
+            "ordinal": 24319,
+            "elapsed_ms": 20235.603322
+          },
+          {
+            "topic": "/clock",
+            "ordinal": 49858,
+            "elapsed_ms": 40501.577023
+          }
+        ],
+        "clock_burst_following_five_send_offsets_ms": [
+          0.023866,
+          0.042853,
+          0.061956,
+          0.080609,
+          0.099665
+        ],
+        "first_error": "MVP_I3_REPLAY_DRAIN_TIMEOUT",
+        "native_terminal": "CONTROL_EOF_AFTER_ABORT",
+        "history": {
+          "old_targeted": "14822/14823",
+          "spin_some": "NO_IMPROVEMENT",
+          "classification": "INTERIOR_BURST_DIFFERENT_FROM_STARTUP_PREFIX",
+          "causality": "KEEP_LAST_DEPTH_OVERWRITE_HYPOTHESIS_NOT_PROVEN"
+        },
+        "return_reuse_review_sha256": "f263a2599f9a3fe259f488f1ed3beae42bbdf00bbd839f231ea3aa642708458d",
+        "home": "NOT_RUN",
+        "product_acceptance": false,
+        "motion_authorization": "NONE",
+        "decision": "ISOLATED_ONLY_DEPTH16_SINGLE_FACTOR_CANDIDATE_NO_PRODUCT_QOS_CHANGE",
+        "next": "WAIT_MVP_I3_ISOLATED_DEPTH16_COMPONENT_CI"
+      },
+      "table_red_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/startup_settle_table_red_join.json",
+      "table_red_report": "docs/reports/smartdish/e/performance/MVP_I3_TABLE_INTERIOR_BURST_LOSS_EDU_KO.md",
+      "diagnostic_depth16": {
+        "status": "SOURCE_IMPLEMENTED_WSL2_BUILD_PASS_PENDING_CI",
+        "prepared_sha": "3bd319b0661c2734030cd8d45e743a0a7964a1db",
+        "scope": "ISOLATED_ONLY",
+        "depth": 16,
+        "default_depth": 5,
+        "product_qos_unchanged": true,
+        "local_fixture_pass": true,
+        "causality": "NOT_PROVEN"
       }
     }
   },
