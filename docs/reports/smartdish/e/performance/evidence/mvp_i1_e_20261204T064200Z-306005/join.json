@@ -1,0 +1,52 @@
+{
+  "source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+  "run_id": "20261204T064200Z-306005",
+  "job_id": "job_9fc7b9503345",
+  "arm": "A_ON",
+  "scope": "OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY",
+  "exit_code": 1,
+  "wall_s": 577.36,
+  "archive_sha256": "5abc7cde0e0c634e89afe5740375e0e322e70379578e68a6f4bf2ff0913a2c20",
+  "archive_bytes": 157810778,
+  "archive_index_verified": true,
+  "internal_files": 151,
+  "review_sha256": "b01a306880730744d11f70347a07cb70f29e6709694abe29284f87ed53b0f680",
+  "review_path": "i1_e_raw_review.json",
+  "first_error": "E_LAUNCH_CHILD_EXIT_UNPROVEN",
+  "route": [
+    "SUCCEEDED",
+    "SUCCEEDED",
+    "SUCCEEDED"
+  ],
+  "stop_review": "RAW_STOP_DWELL_REPLAY_PASS_ALL_THREE",
+  "stop_dwell_s": [
+    1.334142659,
+    1.332099602,
+    1.308570352
+  ],
+  "loaded_entity_ids": [
+    158,
+    163,
+    168
+  ],
+  "direct_velocity_commands": 0,
+  "rtf_native": {
+    "TO_TABLE": 0.5054615125336596,
+    "TO_RETURN": 0.3070544552721036,
+    "TO_HOME": 0.5480052143886113,
+    "ALL_ACTIVE": 0.4169015230064736
+  },
+  "cpu_per_sim_s": {
+    "TO_TABLE": 19.455827067669176,
+    "TO_RETURN": 29.759940652818965,
+    "TO_HOME": 17.920988407565588
+  },
+  "ecm_ticks_lines_including_header": 219632,
+  "ecm_pairs_lines_including_header": 8,
+  "normalized_world": "63e1869cdd338078f0ac71d9ca2d1cb558b38594f381944005585a96a424c204",
+  "params": "a5394d7f485a62a6f816122347166a3b298fdee09455e31dec4d5b0e9332d5c6",
+  "strict_b": "NOT_RUN",
+  "owner_acceptance": "HOLD",
+  "product_acceptance": false,
+  "goal_pass": false
+}
