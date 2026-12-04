@@ -119,9 +119,9 @@
         }
       }
     },
-    "job": null,
+    "job": "job_9331a3a4f9fe",
     "product_acceptance": false,
-    "next_action": "Run A then B sequentially through existing live guard and independently review archives; fail closed on first invalid arm."
+    "next_action": "Inspect actual route pair terminal; independently join raw A/B and compare only if both pass. Preserve P3 HOLD."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -6956,6 +6956,34 @@
         "product_acceptance": false,
         "baseline_policy": "CURRENT_SAME_PIN_PAIR",
         "historical_b1": "REFERENCE_ONLY_PACKAGE_DRIFT"
+      },
+      "native_owner_route_dispatch": {
+        "job": "job_9331a3a4f9fe",
+        "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+        "release_join": "fb247a5ed386a41fbb6a719f738a015cbd4d4dad",
+        "arms": {
+          "A_PYTHON": {
+            "id": "P4_NATIVE_ROUTE_A_PYTHON_20261204T001429Z",
+            "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+            "arm": "B1_LOADED",
+            "mode": "A_PYTHON",
+            "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+            "run_id": "20261204T001429Z-300017"
+          },
+          "B_NATIVE": {
+            "id": "P4_NATIVE_ROUTE_B_NATIVE_20261204T001429Z",
+            "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+            "arm": "B1_LOADED",
+            "mode": "B_NATIVE",
+            "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+            "run_id": "20261204T001429Z-300018"
+          }
+        },
+        "observed_status": "RUNNING_A_LAUNCH",
+        "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_FULL_ROUTE_ADMISSION_EDU_KO.md",
+        "local_tests_pass": 82,
+        "full_mission_rtf": "NOT_MEASURED",
+        "product_acceptance": false
       }
     }
   }
