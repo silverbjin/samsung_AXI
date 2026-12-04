@@ -1,0 +1,3 @@
+# I3 실제 제품 통합 준비 감사
+
+기존 P4 product_input.py make_native_input은 owner_release를 smartdish_qw_p4_native_owner.admit으로 재확인하고 B_NATIVE 및 projection을 강제한다. 기존 C++ native_ingress.cpp는 domain231 격리 또는 P3/P4 scope에 한해 허용한다. MVP owner_ecm_diag는 현재 native_ingress HOLD_FULL_ROUTE를 요구하고 P4 환경 flag를 금지한다. 따라서 기존 P4 authority를 빌리거나 환경변수를 위조하지 않는다. 새 MVP 전용 exact release/admission 경계가 필요하다. I1 공유 Odom 권한과 기존 안전 상태 소비·원본 timestamp, STOP 및 TF/CM 계약은 유지한다. 중복 구독이 없도록 Native input owner와 독립 raw recorder 역할을 구분한다. 먼저 3구간 격리 검수 receipt JOIN(TO_RETURN 재사용) 및 기존 offline parity 증거를 확인한다. 본 준비 모듈은 격리 proof 결합만 수행하고 live scope/승격 권한은 부여하지 않는다. 그 뒤 기존 no-goal 검수 경로로 실제 WSL2 live 수신 readiness/큐/종료 및 장애 전파를 확인하고, 별도 승인된 전체 경로에서 실제 RTF 및 안전을 검수한다. 현재 실행 중인 제품/자동화 PIN 및 기존 QW/P4는 변경하지 않는다.
