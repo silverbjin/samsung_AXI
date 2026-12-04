@@ -142,6 +142,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         if owner is not None:e["owner_acceptance"]="OFF_REVIEW_REQUIRED";e["test4_opened"]=False
     e["private_model_loaded"]=False;e["synthetic_model_loaded"]=False;e["model_performance_pass"]=False
     if fixture:e["owner_acceptance"]="NOT_APPLICABLE_CI_SYNTHETIC" if ci_fixture is not None else "NOT_APPLICABLE_SYNTHETIC";e["test4_opened"]=False
+    mvp=state.get("_mvp_phase")
     d_events=[];dds=[];workers=[];mailbox=OwnerMailbox();runtime=None;witness=None;ui=None;ui_log=None;c_proc=None;c_log=None;c=None;cap=None
     def phase(name,initializing=True):
         row=dict(stage=name,initializing=initializing,steady_s=time.monotonic())
@@ -329,7 +330,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         runtime=ProductRuntime(node,target,scene,static,out/"product_receipts",e["source_sha"],
             accepted_hook=lambda rid,leg,uid:accepted_hook(mailbox,d,rid,leg,uid),
             cm_active=cm_active,physical=phys,shared_clock=clock,
-            goal_ready_wait_s=GOAL_READY_WAIT_S,goal_gate=goal_gate,goal_authorize=authorize,scan_input=state.get("_scan_sync"),camera_phase=state.get("_qw08_phase"))
+            goal_ready_wait_s=GOAL_READY_WAIT_S,goal_gate=goal_gate,goal_authorize=authorize,scan_input=state.get("_scan_sync"),camera_phase=state.get("_qw08_phase"),camera_readiness=mvp.ready if mvp is not None else None)
         e["goal_ready_wait_s"]=GOAL_READY_WAIT_S
         if preaccept:runtime.nav.before_send=lambda req:arch_shadow.preaccept.dispatch(req,list(runtime.transfer.loaded_ids) if req["leg"]=="TO_RETURN" else [])
         runtime.nav.timeout=float(timing.nav_wall_s)
@@ -337,7 +338,19 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         e["nav_wall_timeout_s"]={"A":runtime.nav.timeout,"D":d.logic.nav_timeout_s}
         require(runtime.nav.timeout==d.logic.nav_timeout_s,"E_NAV_DEADLINE_DRIFT")
         runtime.nav.evidence_hook=trace.nav
-        if not ai_off:
+        if mvp is not None:
+            def authorize_capture(req):
+                def check():
+                    logic=d.logic
+                    if (logic.state!="CAPTURING" or not logic.ai_enabled or logic.deadline is None or
+                        not all(getattr(logic,k)==req[k] for k in ("request_id","stack_id","transfer_id","capture_id")) or
+                        logic.load_stamp!=req["min_sim_stamp_ns"] or
+                        not any(x["topic"]=="/collection/capture_request" and x["body"]==req for x in d_events)):
+                        return 0.
+                    return max(0.,logic.deadline-logic.clock())
+                return mailbox.call(check)
+            mvp.bind(runtime,authorize_capture)
+        elif not ai_off:
             phase("CAPTURE_NODE_BEGIN")
             cap=TrayCaptureNode(parameter_overrides=[Parameter("enabled",value=True),Parameter("evidence_dir",value=str(runtime.root.resolve()))])
         phase("WITNESS_BEGIN")
@@ -450,6 +463,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             tf_check()
             timed("runtime_step",runtime.step)
             tf_check()
+            if mvp is not None:timed("mvp_capture_tick",mvp.tick)
             if witness.active:
                 old=timed("motion_gate",lambda:motion_gate("E_MOVING_SENSOR_OR_GRAPH"))
                 timed("witness_sample",witness.sample)
@@ -477,6 +491,8 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         # Drain all actual topic callbacks before closing evidence.
         for _ in range(30):
             tf_check();runtime.step();tf_check()
+            if mvp is not None:mvp.tick()
+        if mvp is not None:m["mvp_camera"]=mvp.finish_mission()
         m["nav_quiescent"]=runtime.nav.active is None and phys.stop.verified(time.monotonic()) and graph()
         require(m["nav_quiescent"],"E_FINAL_QUIESCENCE")
         events=lambda topic:[r for r in dds if r["topic"]==topic]

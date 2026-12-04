@@ -185,6 +185,9 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         from smartdish_qw_to_return_p3_runtime import SCOPE
         product_scope=SCOPE;product_verdict="P3_ACTUAL_ROUTE_COMPLETE_NOT_ACCEPTANCE" if p3_route else "P3_ACTUAL_NO_GOAL_COMPLETE_NOT_ACCEPTANCE"
     if product_session is not None:require(a.motion and a.mode=="candidate" and a.mission=="product","E_PRODUCT_SCOPE")
+    from smartdish_mvp_g01_runtime import requested as mvp_requested,VERDICT as MVP_VERDICT
+    mvp_light=mvp_requested(os.environ,product=product_session is not None,owner=owner,p3=p3_no_goal or p3_route,ci_fixture=ci_fixture,container=Path("/.dockerenv").is_file())
+    if mvp_light:product_verdict=MVP_VERDICT
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     evidence={"scope":"ACTUAL_NAV2_COMPUTE_PATH_ONLY_NO_MOTION","mode":a.mode,
               "source_sha":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
@@ -193,7 +196,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
     if product_session is not None:
         evidence["scope"]=product_scope
         evidence["private_model_loaded"]=False;evidence["synthetic_model_loaded"]=False
-    proc=node=None;log=None;qw08=None;initialized=False;clock=deque(maxlen=4096);manager_clients={};scan_receiver=None;tf_ingress=None
+    proc=node=None;log=None;qw08=None;mvp=None;initialized=False;clock=deque(maxlen=4096);manager_clients={};scan_receiver=None;tf_ingress=None
     import rclpy
     from rclpy.qos import QoSProfile,ReliabilityPolicy,DurabilityPolicy,qos_profile_sensor_data
     from rclpy.parameter import Parameter
@@ -227,6 +230,10 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         if camera_mode is not None:
             require(product_session is not None,"QW08_PRODUCT_REQUIRED")
             evidence["qw08_camera"]=qw08_overlay(robot,bridge,camera_mode)
+        if mvp_light:
+            from smartdish_mvp_g01_runtime import apply_overlay
+            evidence["mvp_camera_policy"]=apply_overlay(robot,bridge)
+            evidence["product_acceptance"]=False
         sources=None
         if a.motion:
             from smartdish_a04_motion import instrument,moving_params,localization_map
@@ -293,6 +300,9 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         if camera_mode is not None:
             from smartdish_qw08_runtime import Phase
             qw08=Phase(camera_mode,out,evidence["source_sha"],evidence["run_id"],node)
+        if mvp_light:
+            from smartdish_mvp_g01_runtime import MVPPhase
+            mvp=MVPPhase(out,evidence["source_sha"],evidence["run_id"],node,ai_off)
         if a.motion:manager_clients=make_manager_clients(node,("lifecycle_manager_navigation","lifecycle_manager_localization","a04_clearance_lifecycle"))
         qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)
         latched=QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -357,6 +367,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             if tf_ingress is not None:check(tf_ingress)
             return all(buffer.can_transform("map",n,Time()) for n in ("odom","base_footprint","base_link"))
         def camera_ready():
+            if mvp is not None:return mvp.ready(phys)
             return qw08.ready(phys) if qw08 is not None else phys.cache.select(0,time.monotonic()) is not None
         def ready():
             return (len(clock)>=3 and state["scan"]>=3 and state["odom"]>=3 and state["amcl"] is not None and
@@ -399,7 +410,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                     amcl=state["amcl"] is not None,map=state["map"] is not None,
                     clearance=state.get("clearance_map") is not None,tf=tf_ready(),
                     pose=bool(phys.fresh_pose(ROBOT)),stop=phys.stop.verified(time.monotonic()),
-                    **({"trigger_transport":camera_ready()} if camera_mode=="TRIGGERED" else {"rgb":camera_ready()}))
+                    **({"trigger_transport":camera_ready()} if camera_mode=="TRIGGERED" or mvp_light else {"rgb":camera_ready()}))
             def discovery():
                 service_names={n for n,_ in node.get_service_names_and_types()}
                 flags=base_flags()
@@ -532,7 +543,10 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         require(FIXTURE in models and ROBOT in models and not any(n.startswith("smartdish_product_dish_") for n in models),"INITIAL_ENTITIES")
         evidence["initial_entities"]={"fixture_id":models[FIXTURE],"robot_id":models[ROBOT],"tray_dynamic_count":0}
         wait(ready,10,"FRESH_PREPATH")
-        if camera_mode=="TRIGGERED":
+        if mvp is not None:
+            require(mvp.ready(phys),"MVP_G01_STARTUP_TRANSPORT")
+            evidence["mvp_startup"]=dict(scope="TRANSPORT_ONLY_NO_RGB_FRAME",sim_ns=clock[-1],observer_received_frames=len(mvp.observer.frames))
+        elif camera_mode=="TRIGGERED":
             require(qw08.ready(phys),"QW08_STARTUP_TRANSPORT")
             evidence["qw08_startup"]=dict(scope="TRANSPORT_ONLY_NO_RGB_FRAME",sim_ns=clock[-1],
                 image_publishers=node.count_publishers("/smartdish/tray/image_raw"),trigger_subscribers=qw08.pub.get_subscription_count(),
@@ -671,6 +685,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                 evidence["verdict"]="ACTUAL_A_MOTION_DIAGNOSTIC_COMPLETE"
             else:
                 if qw08 is not None:state["_qw08_phase"]=qw08
+                if mvp is not None:state["_mvp_phase"]=mvp
                 product_session(node,out,phys,g,sources,buffer,state,clock,evidence,scene,static,target,spin,wait)
                 evidence["scope"]=product_scope
                 evidence["verdict"]="ACTUAL_E_MISSION_COMPLETE_PENDING_SHUTDOWN"
@@ -739,6 +754,10 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             try:
                 evidence["qw08_observer"]=qw08.close()
                 require(evidence["qw08_observer"]["reported_lost"]==0 and evidence["qw08_observer"]["error"] is None,"QW08_OBSERVER_LOSS")
+            except Exception as exc:
+                evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
+        if mvp is not None:
+            try:evidence["mvp_camera_observer"]=mvp.close()
             except Exception as exc:
                 evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
         if node:node.destroy_node()

@@ -5,7 +5,7 @@ import types
 import unittest
 from pathlib import Path
 from test_smartdish_qw02_camera_policy import XML
-from test_smartdish_qw08_runtime import Tests as QW08Fixture
+import test_smartdish_qw08_runtime as qw08_fixture
 from smartdish_mvp_g01_camera import *
 
 class MVPTests(unittest.TestCase):
@@ -33,7 +33,7 @@ class MVPTests(unittest.TestCase):
             for bad in ([dict(ros_topic_name=TRIGGER)], [dict(ros_topic_name="/camera/image_raw")]):
                 with self.assertRaises(RuntimeError): overlay_candidate(path,bad)
     def fixture(self):
-        runtime, ack = QW08Fixture().fixture()
+        runtime, ack = qw08_fixture.Tests().fixture()
         req = {k:ack[k] for k in ("request_id","stack_id","transfer_id")}
         req.update(capture_id="c",min_sim_stamp_ns=42)
         return runtime, ack, req

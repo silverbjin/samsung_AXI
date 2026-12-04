@@ -5,7 +5,7 @@
   "scope": "MVP_ARCHITECTURE_DESIGN_AUDIT_NOT_PRODUCT_ACCEPTANCE",
   "gates": {
     "G00": "DESIGN_AUDIT_COMPLETE",
-    "G01": "COMPONENT_CI_PASS_RUNTIME_INTEGRATION_HOLD",
+    "G01": "RUNTIME_WIRING_CANDIDATE_CI_PENDING",
     "G02": "NOT_RUN",
     "G03": "NOT_RUN",
     "G04": "NOT_RUN",
@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_G01_RUNTIME_ADMISSION_AND_CAPTURE_REQUEST_WIRING",
+    "status": "READY_MVP_G01_WIRING_CI_TERMINAL_JOIN",
     "claim": null,
     "job": null
   },
@@ -90,6 +90,16 @@
     "host_lock": "HOLD_FLOCK_NOT_VERIFIED",
     "actual_event_driven_cycles": 0,
     "component_join_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_g01_component_ci_47243055360/join.json",
-    "ci_report": "docs/reports/smartdish/e/performance/MVP_G01_CAMERA_COMPONENT_CI_JOIN_EDU_KO.md"
+    "ci_report": "docs/reports/smartdish/e/performance/MVP_G01_CAMERA_COMPONENT_CI_JOIN_EDU_KO.md",
+    "runtime_wiring": {
+      "status": "CI_ONLY_CANDIDATE",
+      "profile": "MVP_LIGHT",
+      "owner_runtime_admission": false,
+      "component_ci": "PENDING",
+      "native_runtime": "NOT_RUN",
+      "event_route": "SAME_WORKFLOW_TERMINAL",
+      "actual_event_driven_cycles": 0,
+      "report": "docs/reports/smartdish/e/performance/MVP_G01_RUNTIME_WIRING_CYCLE2_EDU_KO.md"
+    }
   }
 }

@@ -18,7 +18,7 @@ from .product_goal_gate import DeferredGoal
 class ProductRuntime:
     def __init__(self,node,poses,scene,world_dir,evidence_dir,source_sha,
                  *,accepted_hook,cm_active,transfer_timeout=20.,physical=None,shared_clock=None,
-                 goal_ready_wait_s=0.,goal_gate=lambda:True,goal_authorize=lambda _:True,scan_input=None,camera_phase=None):
+                 goal_ready_wait_s=0.,goal_gate=lambda:True,goal_authorize=lambda _:True,scan_input=None,camera_phase=None,camera_readiness=None):
         from rclpy.qos import QoSProfile,ReliabilityPolicy,DurabilityPolicy,qos_profile_sensor_data
         from rosgraph_msgs.msg import Clock
         from nav_msgs.msg import Odometry
@@ -31,7 +31,8 @@ class ProductRuntime:
         self.physics=physical if physical is not None else PhysicalOperations()
         self.clock=shared_clock if shared_clock is not None else deque(maxlen=4096)
         self.odom_xy=None;self.odom_n=0;self.odom_at=None;self.scan_n=0;self.scan_at=None
-        self.scan_input=scan_input;self.camera_phase=camera_phase
+        require(camera_phase is None or camera_readiness is None,"CAMERA_AUTHORITY_CONFLICT")
+        self.scan_input=scan_input;self.camera_phase=camera_phase;self.camera_readiness=camera_readiness
         self.amcl=None;self.amcl_at=None;self.motion=None;self.pending=None;self.armed=False
         self.clock_fault=False;self.current_request_id=None;self.nav_fault_logged=False
         self.closed_requests=set()
@@ -111,7 +112,7 @@ class ProductRuntime:
         home=resolve_pose(self.poses,"HOME")
         require(math.dist(self.amcl,(home.x,home.y))<=.8,"START_NOT_HOME")
         require(self.node.count_publishers("/smartdish/tray/image_raw")==1 and
-                (self.camera_phase.ready(self.physics) if self.camera_phase is not None else self.physics.cache.select(0,time.monotonic()) is not None),"TRAY_RGB_NOT_READY")
+                (self.camera_readiness(self.physics) if self.camera_readiness is not None else self.camera_phase.ready(self.physics) if self.camera_phase is not None else self.physics.cache.select(0,time.monotonic()) is not None),"TRAY_RGB_NOT_READY")
         receipt=self.transfer.arm_verified()
         self.armed=True;self.event("READY",receipt)
         return receipt

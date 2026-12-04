@@ -4,6 +4,11 @@ on:
     branches: [feat/smartdish-mvp-runtime-lightweight]
     paths:
       - 'scripts/smartdish_mvp_g01_camera.py'
+      - 'scripts/smartdish_mvp_g01_runtime.py'
+      - 'scripts/smartdish_a04_no_goal.py'
+      - 'scripts/smartdish_e_product_session.py'
+      - 'src/smartdish_robot/smartdish_robot/product_runtime.py'
+      - 'tests/test_smartdish_mvp_g01_runtime.py'
       - 'scripts/smartdish_qw02_camera_policy.py'
       - 'tests/test_smartdish_mvp_g01_camera.py'
       - '.github/workflows/smartdish-mvp-g01.yml'
@@ -25,6 +30,8 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_smartdish_qw02_camera_policy.py' -v 2>&1 | tee proof/qw02.log
           python3 -m unittest discover -s tests -p 'test_smartdish_qw08_runtime.py' -v 2>&1 | tee proof/qw08.log
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_g01_camera.py' -v 2>&1 | tee proof/mvp.log
+          python3 -m unittest discover -s tests -p 'test_smartdish_mvp_g01_runtime.py' -v 2>&1 | tee proof/runtime.log
+          python3 -m py_compile scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_session.py src/smartdish_robot/smartdish_robot/product_runtime.py
       - name: Record bounded CI result
         if: always()
         env:
@@ -45,4 +52,39 @@ jobs:
         with:
           name: mvp-g01-component-${{ github.run_id }}-${{ github.run_attempt }}
           path: proof/
+          if-no-files-found: error
+  terminal:
+    needs: component
+    if: ${{ always() && needs.component.result != 'cancelled' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mvp-g01-component-${{ github.run_id }}-${{ github.run_attempt }}
+          path: received
+      - name: Join exact component result and route next work
+        env:
+          UPSTREAM: ${{ needs.component.result }}
+        run: |
+          mkdir -p terminal
+          python3 - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          raw=Path("received/result.json").read_bytes()
+          r=json.loads(raw)
+          assert r["source_sha"]==os.environ["GITHUB_SHA"]
+          assert r["run_id"]==os.environ["GITHUB_RUN_ID"] and r["run_attempt"]==os.environ["GITHUB_RUN_ATTEMPT"]
+          assert r["scope"]=="MVP_G01_COMPONENT_NOT_PRODUCT_ACCEPTANCE" and r["result"]==os.environ["UPSTREAM"]
+          assert r["product_acceptance"] is False and r["dispatch_authorized"] is False
+          next_work="READY_MVP_G01_NATIVE_RUNTIME_CI" if r["result"]=="success" else "ANALYZE_FIRST_RED"
+          Path("terminal/route.json").write_text(json.dumps(dict(stage="G01",source_sha=r["source_sha"],
+              run_id=r["run_id"],attempt=r["run_attempt"],receipt_sha256=hashlib.sha256(raw).hexdigest(),
+              next_work=next_work,scope="SAME_WORKFLOW_COMPONENT_TERMINAL_NOT_EXTERNAL_RESTART",
+              dispatch_authorized=False,product_acceptance=False),indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-g01-terminal-${{ github.run_id }}-${{ github.run_attempt }}
+          path: terminal/
           if-no-files-found: error
