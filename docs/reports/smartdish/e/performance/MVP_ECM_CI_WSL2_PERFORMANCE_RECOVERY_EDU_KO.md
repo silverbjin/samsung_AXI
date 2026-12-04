@@ -55,6 +55,8 @@ Native Recorder와 Safety Shadow는 Bridge 발행을 각자 구독합니다.
 
 CI workflow는 ECM screen 변수만 추가하며 CI 컨테이너 실행기의 환경 전달 목록에 Architecture Live/Safety Shadow가 없습니다. WSL2 Owner launcher는 두 플래그를 명시적으로 활성화했습니다. 실동작은 Archive의 process tree, Native Spool, Safety/Contact Receipt로 확인했습니다.
 
+네 실행 모두 gz-sim vendor 0.0.13, gz-physics vendor 0.0.10, Nav2 MPPI 1.3.14, ros-gz-bridge 1.0.25, Fast DDS RMW 패키지 8.4.5의 정확한 패키지 리비전이 일치했습니다. 실제 Fast DDS 스레드 이름은 WSL2 원본에서 확인했습니다. CI의 사용 중인 RMW 런타임과 Physics 백엔드 이름은 원본으로 확인하지 못했습니다.
+
 ## ECM-R02 프로세스별 비용
 
 Goal Accept에서 같은 UUID의 Terminal까지 완전히 포함되는 샘플을 사용했습니다. PID와 시작 tick을 같이 비교해 자기 user/system tick을 차분했습니다. 자식 누적 tick은 합산하지 않습니다. launch.log의 서버·GUI 명령과 PPID로 Ruby 프로세스를 분리했고 processes.json에서 Recorder·Safety PID를 찾았습니다.
@@ -78,6 +80,8 @@ TO_RETURN 스레드별 CPU-s/Wall-s는 Gazebo Server 주 스레드 0.765→0.769
 
 TO_RETURN의 Recorder 수신은 Contact 615→560건/Wall-s 및 2,002→2,001건/Sim-s, Pose 24.6→22.4건/Wall-s 및 약 80건/Sim-s, 전체 995→908건/Wall-s입니다. 이 원본에서 OFF가 수신량을 늘려 개선을 상쇄했다는 가설은 기각합니다. Contact CDR은 약 1.064→1.001 MB/Wall-s였습니다. Spool 전체 504,215→465,506건, 큐 최대 19→183건, Recorder drop 0→0입니다. 큐 최대치는 지연 분포나 디스크 대기를 측정하지 않습니다.
 
+TO_RETURN 호스트 PSI의 CPU some 대기 시간 비율은 18.39%→19.39%, I/O some은 0.020%→0.026%였습니다. CPU cgroup quota 제한과 throttling은 관측되지 않았습니다. PSI는 호스트 수준이며 특정 Gazebo 스레드의 runnable 대기를 보여주지 않습니다. [구간별 CPU·시계·토픽 수치](evidence/mvp_ecm_recovery/original_archive_cpu_clock_review.json)
+
 ## ECM-R03 같은 구간의 시계 비교
 
 CI는 stress/clock.jsonl을 재계산했습니다. WSL2는 기존 smartdish_e_rtf80_spool.records로 각 CDR SHA256과 sequence를 검증한 뒤 DDS Clock의 초·나노초를 해독했습니다. 경계는 raw_stop/nav_events.jsonl의 Goal UUID를 사용했습니다.
@@ -98,3 +102,30 @@ PostUpdate의 OFF 분기 아래에는 Model·Name·Pose 순회, worldPose, Colli
 기존 P4의 TSV 변환 절감량은 약 0.258초/66,934행이므로 포맷부터 바꿀 근거가 부족했습니다. 함수 계측은 CMake 및 SDF 두 opt-in을 요구합니다. 호출을 누적하고 127 step 간격의 wall/thread CPU 및 명시적 flush 시간을 측정합니다. 4,096 step마다 누적치를 저장합니다. 중첩 구간은 합산할 수 없고 iostream 직렬화는 버퍼 삽입과 같은 항목입니다.
 
 검수 범위는 기존 A_ON World·로봇·동적 식기 3개를 이용하는 WSL2 정지 Gazebo 서버입니다. ON 원래 바이너리, ON 계측 빌드, OFF 계측 빌드를 한 차례만 비교합니다. R05 이후 적용 여부는 이 결과와 기존 제품 실행치의 범위를 각각 고려해 판정합니다.
+
+### WSL2 실제 정지 계측
+
+| Arm | Native RTF | 실측 범위 | 종료 |
+|---|---:|---|---|
+| ON_BASE 원래 바이너리 | 89.5640% | 8,100/8,100 정지 적재 지지 | 첫 종료 증명 HOLD |
+| ON_METERED | 90.7623% | 8,123/8,123 정지 적재 지지, 상세 계측 8,192 step | Server -11 RED |
+| OFF_METERED | 91.5483% | 같은 바이너리, 상세 계측 8,192 step에서 상세 처리 0회 | Server -11 RED |
+
+| 진단 함수 구간 | ON 호출 · 측정 표본 | 표본당 thread CPU | OFF 호출 |
+|---|---:|---:|---:|
+| 상세 PostUpdate 전체 | 8,192 · 64 | 50.080 µs | 0 |
+| Model·Name·Pose 순회 | 8,192 · 64 | 16.415 µs | 0 |
+| worldPose | 32,768 · 256 | 0.659 µs | 0 |
+| Collision·ContactSensorData 순회 | 8,192 · 64 | 13.870 µs | 0 |
+| Contact Pair 분류·검증 | 40,960 · 320 | 1.304 µs | 0 |
+| Contact Pair 정렬·중복 제거 | 8,192 · 64 | 1.747 µs | 0 |
+| Tick TSV 포맷과 스트림 | 8,192 · 64 | 15.504 µs | 0 |
+| 명시적 flush | 82 · 82 | 3.131 µs | 0 |
+
+빈 타이머 평균은 ON 0.472 µs, OFF 0.351 µs입니다. ON 계측/원래 바이너리 RTF 차이는 +1.1982%p였으며 같은 조건의 반복 분산이 없으므로 오버헤드 상한을 결정할 수 없습니다. 같은 계측 빌드에서 OFF 차이는 +0.7861%p로 제품 선별 기준 +3%p 미만입니다. Solver 함수 비용은 별도 직접 계측이 필요합니다. 정지 계측의 50.080 µs/step을 과거 TO_RETURN 67,400 step에 대입하면 약 3.38 CPU-s입니다. 이를 전부 원래 219.505초 구간의 Wall Time 감소로 가정해도 약 +0.48%p인 규모입니다. 정지 함수 비용을 이동에 대입한 참고치입니다.
+
+ON_BASE job_f81579822e7f, Source ff63e495fea583c8211f3a2e46b08cebf1066225, 실패 Receipt SHA256 42204935c53b373bdaad1b009e57467d3b6b8ea4bc61cc92c6b6d6018d6d94b6, 회수한 Native stats SHA256 367237edc27968d95ca332c89dbfd5a4f60dad523fea1fa161c44c43ed61db46입니다. 나머지 두 arm은 job_52773b2a7e10, Source c855755b772aa3d1189743d532ccd0ab8b78e18d, Receipt SHA256 b9e432ca71d9816e77c0142dc24b861dec0d134abccacb44adcb830d8c9aa923입니다. 동일 계측 Observer SHA256 982f0a43d832d17f10cb740d18d8a3ae54f419f1fff8e65bf23d9b25a16a0079입니다.
+
+## ECM-R05 환경 분리
+
+FIFO 수신량 증가와 시계 차이 가설을 기존 제품 원본에서 기각했습니다. 다수 프로세스가 함께 실행되는 최초 주행의 스케줄러 압력과 Gazebo GUI 경쟁을 분리할 필요가 있습니다. R04의 헤드리스 정지 후보를 재사용하고 같은 SDF·측정 범위에 별도 Gazebo GUI만 추가하는 두 검수를 선택했습니다. Nav2나 제품 안전을 끈 상태에서 주행시키는 구조는 사용하지 않으며, 정지 진단 결과를 제품 성능 합격으로 해석하지 않습니다.

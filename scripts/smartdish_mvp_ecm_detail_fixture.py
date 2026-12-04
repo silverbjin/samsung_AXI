@@ -7,6 +7,7 @@ import json
 import os
 import re
 import resource
+import shutil
 import subprocess
 import threading
 import time
@@ -17,6 +18,7 @@ from smartdish_qw02_auto_sensor_route import idle
 from smartdish_qw02_camera_screen import capture_stats
 from smartdish_qw02_shutdown_discriminator import call, finish, sha
 from smartdish_qw_to_return_p1 import POSE, need, pose_check
+from smartdish_e_arch_resource_probe import subtree
 from smartdish_e_rtf80_gate import window
 
 BASE_PIN = "846eb0055fb16d8eaebd6cbc913592fc24774e1e"
@@ -75,7 +77,22 @@ def profile_delta(path, enabled):
     return {"active_steps": 8192, "detail_cost": delta, "timer_overhead": start["timer_overhead"]}
 
 
-def arm(name, path, base, plugin, enabled, instrumented):
+def gui_render_ready(gui, server):
+    deadline = time.monotonic() + 12
+    while time.monotonic() < deadline and gui.poll() is None and server.poll() is None:
+        for row in subtree(gui.pid):
+            tasks = Path("/proc") / str(row["pid"]) / "task"
+            for task in tasks.glob("*/comm"):
+                try:
+                    if task.read_text().strip() == "QSGRenderThread":
+                        return time.monotonic_ns()
+                except OSError:
+                    continue
+        time.sleep(.2)
+    raise RuntimeError("ECM_FIXTURE_GUI_RENDER_NOT_READY")
+
+
+def arm(name, path, base, plugin, enabled, instrumented, gui_config):
     need(idle(), "ECM_FIXTURE_EXISTING_SIMULATION")
     path.mkdir()
     tree = scene(base)
@@ -95,10 +112,11 @@ def arm(name, path, base, plugin, enabled, instrumented):
     need(rc == 0 and Path(share.strip()).is_dir(), "ECM_FIXTURE_OVERLAY")
     env["GZ_SIM_RESOURCE_PATH"] = str(Path(share.strip()) / "models") + ":" + env.get("GZ_SIM_RESOURCE_PATH", "")
     result = {"arm": name, "plugin_sha256": sha(plugin), "world_sha256": sha(world),
-              "detailed_ecm": enabled, "instrumented": instrumented}
+              "detailed_ecm": enabled, "instrumented": instrumented, "gui": gui_config is not None}
     rows = []
-    server = collector = thread = None
-    with (path / "server.log").open("w") as log, (path / "stats.jsonl").open("w") as stats:
+    server = collector = thread = gui = None
+    with (path / "server.log").open("w") as log, (path / "stats.jsonl").open("w") as stats, \
+            (path / "gui.log").open("w") as gui_log:
         try:
             collector = subprocess.Popen(
                 ["stdbuf", "-oL", "gz", "topic", "-e", "-t", "/world/restaurant/stats", "--json-output"],
@@ -109,10 +127,22 @@ def arm(name, path, base, plugin, enabled, instrumented):
             server = subprocess.Popen(["gz", "sim", "-s", "-r", "--iterations", "13000",
                                        "-v2", str(world), "--force-version", "8"],
                                       env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            if gui_config is not None:
+                config = path / "gui.config"
+                shutil.copyfile(gui_config, config)
+                result["gui_config_sha256_at_start"] = sha(config)
+                gui = subprocess.Popen(["gz", "sim", "-g", "--gui-config", str(config),
+                                        "-v2", "--force-version", "8"], env=env,
+                                       stdout=gui_log, stderr=subprocess.STDOUT, start_new_session=True)
+                result["gui_render_ready_ns"] = gui_render_ready(gui, server)
             result["server_rc"] = server.wait(timeout=150)
             after = resource.getrusage(resource.RUSAGE_CHILDREN)
             result["server_cpu_s"] = (after.ru_utime - before.ru_utime) + (after.ru_stime - before.ru_stime)
+            if gui is not None:
+                need(gui.poll() is None, "ECM_FIXTURE_GUI_EARLY_EXIT")
         finally:
+            if gui is not None:
+                result["gui_rc"], result["gui_cleanup_escalated"] = finish(gui)
             if server is not None:
                 finish(server)
             if collector is not None:
@@ -131,6 +161,9 @@ def arm(name, path, base, plugin, enabled, instrumented):
     covered = [r for r in rows if 4096 <= r["iterations"] <= 12288 and not r["paused"]]
     need(len(covered) >= 60 and covered[-1]["sim_ns"] - covered[0]["sim_ns"] >= 7 * NS,
          "ECM_FIXTURE_NATIVE_COVERAGE")
+    if gui is not None:
+        need(result["gui_render_ready_ns"] <= covered[0]["steady_ns"]
+             and not result["gui_cleanup_escalated"], "ECM_FIXTURE_GUI_WINDOW_COVERAGE")
     result["rtf"] = window(covered, covered[0]["steady_ns"], covered[-1]["steady_ns"])
     need(.95 <= result["rtf"]["native_real_to_steady"] <= 1.05, "ECM_FIXTURE_CLOCK_AGREEMENT")
     if instrumented:
@@ -151,6 +184,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--metered-only", action="store_true",
                         help="Reuse an already recovered ON_BASE diagnostic outside this run")
+    parser.add_argument("--gui", action="store_true", help="Apply only the separate Gazebo GUI client")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
     need(re.fullmatch(r"[a-f0-9]{40}", args.source)
@@ -174,6 +208,9 @@ def main():
         base = state / "smartdish-e-product" / BASE_PIN
         original = base / "observer/libsmartdish_a04_observer.so"
         need(sha(original) == ORIGINAL_PLUGIN_SHA, "ECM_FIXTURE_ORIGINAL_PLUGIN")
+        gui_config = Path.home() / ".gz/sim/8/gui.config" if args.gui else None
+        if gui_config is not None:
+            need(args.metered_only and gui_config.is_file(), "ECM_FIXTURE_GUI_CONFIG")
         with (args.out / "build.log").open("w") as log:
             subprocess.run(["cmake", "-S", str(repo / "scripts/smartdish_a04_observer"),
                             "-B", str(build), "-DSMARTDISH_A04_DETAIL_PROFILE=ON"],
@@ -193,7 +230,7 @@ def main():
         for name, plugin, enabled, instrumented in arms:
             print("ECM_DETAIL_START", name, flush=True)
             try:
-                receipt["arms"].append(arm(name, args.out / name, base, plugin, enabled, instrumented))
+                receipt["arms"].append(arm(name, args.out / name, base, plugin, enabled, instrumented, gui_config))
             except Exception as error:
                 receipt["first_fault"] = {"arm": name, "type": type(error).__name__, "reason": str(error)}
                 raise

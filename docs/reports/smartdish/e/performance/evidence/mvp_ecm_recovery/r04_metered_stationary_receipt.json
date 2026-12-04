@@ -1,0 +1,244 @@
+{
+  "job_id": "job_52773b2a7e10",
+  "receipt_sha256": "b9e432ca71d9816e77c0142dc24b861dec0d134abccacb44adcb830d8c9aa923",
+  "terminal_receipt": {
+    "scope": "ECM_STATIONARY_EPISODE_NO_NAVIGATION",
+    "source_sha": "c855755b772aa3d1189743d532ccd0ab8b78e18d",
+    "reference_run": "20261204T064200Z-306005",
+    "reference_archive_sha256": "5abc7cde0e0c634e89afe5740375e0e322e70379578e68a6f4bf2ff0913a2c20",
+    "motion_authorization": "NONE",
+    "product_acceptance": false,
+    "arms": [
+      {
+        "arm": "ON_METERED",
+        "plugin_sha256": "982f0a43d832d17f10cb740d18d8a3ae54f419f1fff8e65bf23d9b25a16a0079",
+        "world_sha256": "df4f21acda83aa63e9dc816d821e8078c4c323bb2588a93909ff19467f1f0760",
+        "detailed_ecm": true,
+        "instrumented": true,
+        "server_rc": -11,
+        "server_cpu_s": 21.200255999999996,
+        "shutdown": "RED",
+        "rtf": {
+          "native_rtf": 0.9076226064847561,
+          "steady_rtf": 0.907617260372399,
+          "native_real_to_steady": 0.9999941097628916,
+          "sim_ns": 8122000000,
+          "real_ns": 8948653264,
+          "wall_ns": 8948705974,
+          "samples": 90,
+          "start_ns": 161141226081,
+          "end_ns": 170089932055,
+          "covered_start_ns": 161141226081,
+          "covered_end_ns": 170089932055
+        },
+        "profile": {
+          "active_steps": 8192,
+          "detail_cost": {
+            "post_update_detail": {
+              "calls": 8192,
+              "samples": 64,
+              "wall_ns": 3278503,
+              "thread_cpu_ns": 3205109,
+              "cpu_errors": 0
+            },
+            "model_traversal": {
+              "calls": 8192,
+              "samples": 64,
+              "wall_ns": 1050909,
+              "thread_cpu_ns": 1050534,
+              "cpu_errors": 0
+            },
+            "world_pose": {
+              "calls": 32768,
+              "samples": 256,
+              "wall_ns": 172204,
+              "thread_cpu_ns": 168728,
+              "cpu_errors": 0
+            },
+            "contact_traversal": {
+              "calls": 8192,
+              "samples": 64,
+              "wall_ns": 887011,
+              "thread_cpu_ns": 887669,
+              "cpu_errors": 0
+            },
+            "pair_add": {
+              "calls": 40960,
+              "samples": 320,
+              "wall_ns": 417451,
+              "thread_cpu_ns": 417416,
+              "cpu_errors": 0
+            },
+            "pair_finish": {
+              "calls": 8192,
+              "samples": 64,
+              "wall_ns": 111462,
+              "thread_cpu_ns": 111798,
+              "cpu_errors": 0
+            },
+            "identity_tsv_stream": {
+              "calls": 0,
+              "samples": 0,
+              "wall_ns": 0,
+              "thread_cpu_ns": 0,
+              "cpu_errors": 0
+            },
+            "tick_tsv_stream": {
+              "calls": 8192,
+              "samples": 64,
+              "wall_ns": 987907,
+              "thread_cpu_ns": 992252,
+              "cpu_errors": 0
+            },
+            "flush": {
+              "calls": 82,
+              "samples": 82,
+              "wall_ns": 349371,
+              "thread_cpu_ns": 256769,
+              "cpu_errors": 0
+            }
+          },
+          "timer_overhead": {
+            "calls": 256,
+            "samples": 256,
+            "wall_ns": 110078,
+            "thread_cpu_ns": 120921,
+            "cpu_errors": 0
+          }
+        },
+        "stationary_contact_pose": {
+          "steps": 8123,
+          "ids": [
+            110,
+            156,
+            161,
+            166
+          ],
+          "ground_steps": 8123,
+          "tray_steps": 8123,
+          "max_robot_drift_m": 0,
+          "max_robot_turn_rad": 2.9802322387695312e-8,
+          "max_dish_center_m": 0.003415260955109967,
+          "max_dish_tilt_rad": 0.0000016262758958007804,
+          "max_dish_zerr_m": 0.003865971087140596,
+          "malformed_after_window": [],
+          "scope": "STATIC_ECM_SUPPORT_AND_POSE_NOT_FINAL_B_QA"
+        },
+        "files_sha256": {
+          "ecm_detail_profile.tsv": "0a7ce6623270a23a2bb41fe68770e32db42d1e3bd01c1d6c4f844c39fae1e9f5",
+          "ecm_pairs.tsv": "281c55a923b267e78b57ba087f2ef511cb06a9753315e0d9587d276036e3f303",
+          "ecm_pose_transport.tsv": "5b760a0f300c373a53b8f26b0a74b27b13650b8c829939fd26d6e206d8fe0b30",
+          "ecm_ticks.tsv": "331315801e335cc4b213e380fe9a42b8105eb1ca57bb52b68609fe45463554b7",
+          "server.log": "04644c66dd4390c43a8cc6588cfc3012194018fedba3812aa52aea5c0a316c67",
+          "stats.jsonl": "b8d8a89f8edf2d40593720653fbd231a0a592b277bc681acce7b4b2fa29767fe",
+          "world.sdf": "df4f21acda83aa63e9dc816d821e8078c4c323bb2588a93909ff19467f1f0760"
+        }
+      },
+      {
+        "arm": "OFF_METERED",
+        "plugin_sha256": "982f0a43d832d17f10cb740d18d8a3ae54f419f1fff8e65bf23d9b25a16a0079",
+        "world_sha256": "53fa0f66c9b0c974fae6d9644255e79ea1b21b75e549c31c127ec363ffe316b0",
+        "detailed_ecm": false,
+        "instrumented": true,
+        "server_rc": -11,
+        "server_cpu_s": 20.590786,
+        "shutdown": "RED",
+        "rtf": {
+          "native_rtf": 0.9154834109313768,
+          "steady_rtf": 0.9154911134131973,
+          "native_real_to_steady": 1.0000084135678797,
+          "sim_ns": 8101000000,
+          "real_ns": 8848876892,
+          "wall_ns": 8848802442,
+          "samples": 89,
+          "start_ns": 180545755335,
+          "end_ns": 189394557777,
+          "covered_start_ns": 180545755335,
+          "covered_end_ns": 189394557777
+        },
+        "profile": {
+          "active_steps": 8192,
+          "detail_cost": {
+            "post_update_detail": {
+              "calls": 0,
+              "samples": 0,
+              "wall_ns": 0,
+              "thread_cpu_ns": 0,
+              "cpu_errors": 0
+            },
+            "model_traversal": {
+              "calls": 0,
+              "samples": 0,
+              "wall_ns": 0,
+              "thread_cpu_ns": 0,
+              "cpu_errors": 0
+            },
+            "world_pose": {
+              "calls": 0,
+              "samples": 0,
+              "wall_ns": 0,
+              "thread_cpu_ns": 0,
+              "cpu_errors": 0
+            },
+            "contact_traversal": {
+              "calls": 0,
+              "samples": 0,
+              "wall_ns": 0,
+              "thread_cpu_ns": 0,
+              "cpu_errors": 0
+            },
+            "pair_add": {
+              "calls": 0,
+              "samples": 0,
+              "wall_ns": 0,
+              "thread_cpu_ns": 0,
+              "cpu_errors": 0
+            },
+            "pair_finish": {
+              "calls": 0,
+              "samples": 0,
+              "wall_ns": 0,
+              "thread_cpu_ns": 0,
+              "cpu_errors": 0
+            },
+            "identity_tsv_stream": {
+              "calls": 0,
+              "samples": 0,
+              "wall_ns": 0,
+              "thread_cpu_ns": 0,
+              "cpu_errors": 0
+            },
+            "tick_tsv_stream": {
+              "calls": 0,
+              "samples": 0,
+              "wall_ns": 0,
+              "thread_cpu_ns": 0,
+              "cpu_errors": 0
+            },
+            "flush": {
+              "calls": 0,
+              "samples": 0,
+              "wall_ns": 0,
+              "thread_cpu_ns": 0,
+              "cpu_errors": 0
+            }
+          },
+          "timer_overhead": {
+            "calls": 256,
+            "samples": 256,
+            "wall_ns": 92600,
+            "thread_cpu_ns": 89760,
+            "cpu_errors": 0
+          }
+        },
+        "files_sha256": {
+          "ecm_detail_profile.tsv": "b1144be257c6fcf97b8d4b486300c621131d584e5597815701141df615b8e0ac",
+          "ecm_pose_transport.tsv": "5318ddf69017f0b03790584434c92970a99315b89fe426ee492170fc24a704ec",
+          "server.log": "693c4e345aae30153ca8756503d81568d62f8bb6880f2c008bb33fb52ee11a2a",
+          "stats.jsonl": "efc093f342eb12b3ce25e096dc79f5f14173394a6a578229b9ea491279ad89fc",
+          "world.sdf": "53fa0f66c9b0c974fae6d9644255e79ea1b21b75e549c31c127ec363ffe316b0"
+        }
+      }
+    ]
+  }
+}

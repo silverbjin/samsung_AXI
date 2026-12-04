@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "ECM_R04_STATIONARY_FUNCTION_COST_DIAGNOSTIC_READY",
+    "status": "ECM_R05_GUI_FACTOR_ISOLATION_READY",
     "claim": null,
     "job": null
   },
@@ -585,7 +585,10 @@
       "r01": "ACTUAL_EXECUTION_PROFILE_DIFFERENCES_VERIFIED",
       "r02": "ORIGINAL_PROCESS_AND_THREAD_COST_REPLAYED_CAUSAL_ATTRIBUTION_OPEN",
       "r03": "DDS_NATIVE_SAME_WINDOW_DIRECTION_REPRODUCED",
-      "r04": "OPT_IN_STATIONARY_FIXTURE_READY_NOT_PRODUCT_ROUTE",
+      "r04": "WSL2_STATIONARY_OBSERVER_CPU_MEASURED_OFF_ZERO_SHUTDOWN_RED",
+      "r04_job": "job_52773b2a7e10",
+      "r04_receipt_sha256": "b9e432ca71d9816e77c0142dc24b861dec0d134abccacb44adcb830d8c9aa923",
+      "r05": "EXACT_STATIONARY_GUI_FACTOR_REUSES_HEADLESS_PAIR",
       "report": "docs/reports/smartdish/e/performance/MVP_ECM_CI_WSL2_PERFORMANCE_RECOVERY_EDU_KO.md",
       "local_dispatch_authorized": false
     },

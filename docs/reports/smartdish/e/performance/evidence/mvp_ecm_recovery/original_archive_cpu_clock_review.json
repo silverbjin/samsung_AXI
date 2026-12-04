@@ -1,0 +1,1245 @@
+{
+  "scope": "EXISTING_ARCHIVE_OFFLINE_DIAGNOSTIC",
+  "product_acceptance": false,
+  "process_scope": "ROOT_SUBTREE_SELF_CPU_TICKS_MATCH_PID_AND_START_TICKS",
+  "rtf_scope": "GOAL_ACCEPT_THROUGH_SAME_UUID_TERMINAL",
+  "archives": {
+    "ci-on": "832875c89bfa98c8a5cb38140eaf32e3796431f4102ad386f5caaf52d532c315",
+    "ci-off": "df9cbf683796e2ddaeddbe6d05e3594c35c9cfd9fd6f65deb18d64ad68e07d28",
+    "local-0": "5abc7cde0e0c634e89afe5740375e0e322e70379578e68a6f4bf2ff0913a2c20",
+    "local-1": "f77b0cadf43af24488e41d22a927ec0c3fcb54fb291f7a62ca2bd4b0ca37c194"
+  },
+  "all_archive_indexes_verified": true,
+  "by_run": {
+    "ci-on": {
+      "TO_TABLE": {
+        "goal_uuid": "41d510fe0c834bfda1429fbebcdf4415",
+        "dds": {
+          "rtf": 0.6838824557509643,
+          "samples": 43102,
+          "first_steady_ns": 401714269967,
+          "last_steady_ns": 466833647757,
+          "sim_ns": 44534000000,
+          "wall_ns": 65119377790
+        }
+      },
+      "TO_RETURN": {
+        "goal_uuid": "e60146020fa64a4bb424fa20b154fc63",
+        "dds": {
+          "rtf": 0.5233875925738003,
+          "samples": 65308,
+          "first_steady_ns": 484871085378,
+          "last_steady_ns": 610762491546,
+          "sim_ns": 65890000000,
+          "wall_ns": 125891406168
+        }
+      },
+      "TO_HOME": {
+        "goal_uuid": "14b1c5228085453ab804738c5905c4a8",
+        "dds": {
+          "rtf": 0.6696890663567846,
+          "samples": 59215,
+          "first_steady_ns": 621909320362,
+          "last_steady_ns": 714007285072,
+          "sim_ns": 61677000000,
+          "wall_ns": 92097964710
+        }
+      },
+      "ALL_ACTIVE": {
+        "goal_uuid": null,
+        "dds": {
+          "rtf": 0.6115058319053082,
+          "samples": 186135,
+          "first_steady_ns": 401714269967,
+          "last_steady_ns": 714007285072,
+          "sim_ns": 190969000000,
+          "wall_ns": 312293015105
+        }
+      }
+    },
+    "ci-off": {
+      "TO_TABLE": {
+        "goal_uuid": "e259ea7b4c7f4179a36fa1fc8a37070b",
+        "dds": {
+          "rtf": 0.838925960737081,
+          "samples": 45049,
+          "first_steady_ns": 478016338566,
+          "last_steady_ns": 531960312311,
+          "sim_ns": 45255000000,
+          "wall_ns": 53943973745
+        }
+      },
+      "TO_RETURN": {
+        "goal_uuid": "38c280d695b4499fbb19a49326826b53",
+        "dds": {
+          "rtf": 0.6044104558991987,
+          "samples": 66551,
+          "first_steady_ns": 549216701160,
+          "last_steady_ns": 659446428905,
+          "sim_ns": 66624000000,
+          "wall_ns": 110229727745
+        }
+      },
+      "TO_HOME": {
+        "goal_uuid": "fc3a64c7794a479f90a8919c4ea7ceab",
+        "dds": {
+          "rtf": 0.829576097790555,
+          "samples": 51274,
+          "first_steady_ns": 670452847379,
+          "last_steady_ns": 732668960087,
+          "sim_ns": 51613000000,
+          "wall_ns": 62216112708
+        }
+      },
+      "ALL_ACTIVE": {
+        "goal_uuid": null,
+        "dds": {
+          "rtf": 0.724327905592714,
+          "samples": 183751,
+          "first_steady_ns": 478016338566,
+          "last_steady_ns": 732668960087,
+          "sim_ns": 184452000000,
+          "wall_ns": 254652621521
+        }
+      }
+    },
+    "local-0": {
+      "TO_TABLE": {
+        "goal_uuid": "a2a2f71f52a14026b4a4d3b630635271",
+        "native": {
+          "native_rtf": 0.5054615125336596,
+          "steady_rtf": 0.505461474251983,
+          "native_real_to_steady": 0.9999999242639139,
+          "sim_ns": 42560000000,
+          "real_ns": 84200278250,
+          "wall_ns": 84200284627,
+          "samples": 833,
+          "start_ns": 187831538146,
+          "end_ns": 272136938422,
+          "covered_start_ns": 187881604298,
+          "covered_end_ns": 272081888925,
+          "stats_field_mean": 0.5091633177334953,
+          "iterations": 42560
+        },
+        "dds": {
+          "rtf": 0.5054779390898982,
+          "samples": 42615,
+          "first_steady_ns": 187832313476,
+          "last_steady_ns": 272136685051,
+          "sim_ns": 42614000000,
+          "wall_ns": 84304371575
+        },
+        "cpu": {
+          "status": "DIAGNOSTIC_OBSERVED_PROCESS_TREE",
+          "samples": 46,
+          "covered_wall_s": 83.205632085,
+          "coverage_fraction": 0.9869549496544757,
+          "cpu_s": 828.0400000000002,
+          "cpu_s_per_wall_s": 9.951730180405374,
+          "cpu_s_per_sim_s_window": 19.455827067669176,
+          "ruby_cpu_s": 181.92000000000007,
+          "unmatched_process_intervals": 0,
+          "intervals_over_2s": 16,
+          "steps": 42560,
+          "by_role": {
+            "Gazebo GUI": {
+              "cpu_s": 70.34,
+              "user_s": 63.07,
+              "system_s": 7.27,
+              "per_sim_s": 1.6527255639097744,
+              "per_observed_wall_s": 0.8453754660278656,
+              "cpu_us_per_step": 1652.7255639097743
+            },
+            "Gazebo Server": {
+              "cpu_s": 111.58,
+              "user_s": 75.21,
+              "system_s": 36.37,
+              "per_sim_s": 2.6217105263157894,
+              "per_observed_wall_s": 1.3410149914613199,
+              "cpu_us_per_step": 2621.710526315789
+            },
+            "Native Recorder": {
+              "cpu_s": 34.82,
+              "user_s": 27.79,
+              "system_s": 7.03,
+              "per_sim_s": 0.8181390977443609,
+              "per_observed_wall_s": 0.41848128699303777,
+              "cpu_us_per_step": 818.1390977443609
+            },
+            "Nav2 Controller": {
+              "cpu_s": 43.03,
+              "user_s": 35.27,
+              "system_s": 7.76,
+              "per_sim_s": 1.0110432330827068,
+              "per_observed_wall_s": 0.5171524922260314,
+              "cpu_us_per_step": 1011.0432330827069
+            },
+            "Other": {
+              "cpu_s": 306.1,
+              "user_s": 246.5,
+              "system_s": 59.6,
+              "per_sim_s": 7.192199248120301,
+              "per_observed_wall_s": 3.6788375057027247,
+              "cpu_us_per_step": 7192.199248120301
+            },
+            "Owner Runtime": {
+              "cpu_s": 100.07,
+              "user_s": 90.65,
+              "system_s": 9.42,
+              "per_sim_s": 2.351268796992481,
+              "per_observed_wall_s": 1.2026830094598877,
+              "cpu_us_per_step": 2351.2687969924814
+            },
+            "ROS-Gazebo Bridge": {
+              "cpu_s": 45.16,
+              "user_s": 23.77,
+              "system_s": 21.39,
+              "per_sim_s": 1.0610902255639096,
+              "per_observed_wall_s": 0.542751720867478,
+              "cpu_us_per_step": 1061.0902255639098
+            },
+            "RViz": {
+              "cpu_s": 28.15,
+              "user_s": 23.55,
+              "system_s": 4.6,
+              "per_sim_s": 0.6614191729323308,
+              "per_observed_wall_s": 0.338318444251982,
+              "cpu_us_per_step": 661.4191729323308
+            },
+            "Safety Shadow + Native Contact": {
+              "cpu_s": 88.79,
+              "user_s": 87.02,
+              "system_s": 1.77,
+              "per_sim_s": 2.086231203007519,
+              "per_observed_wall_s": 1.0671152634150438,
+              "cpu_us_per_step": 2086.2312030075186
+            }
+          }
+        },
+        "dds_topic_counts": {
+          "/smartdish/a04/contact/c000": 42615,
+          "/clock": 42615,
+          "/tf": 3409,
+          "/odom": 2131,
+          "/smartdish/product/gz_pose/waffle_pi": 852,
+          "/collection/status": 421,
+          "/scan": 426,
+          "/amcl_pose": 112
+        },
+        "dds_topic_cdr_bytes": {
+          "/smartdish/a04/contact/c000": 74150100,
+          "/clock": 511380,
+          "/tf": 449964,
+          "/odom": 1542844,
+          "/smartdish/product/gz_pose/waffle_pi": 92016,
+          "/collection/status": 156612,
+          "/scan": 1254144,
+          "/amcl_pose": 40768
+        }
+      },
+      "TO_RETURN": {
+        "goal_uuid": "899020cc683a4c61a204b9de8b29ae53",
+        "native": {
+          "native_rtf": 0.3070544552721036,
+          "steady_rtf": 0.30705445557565386,
+          "native_real_to_steady": 1.0000000009885879,
+          "sim_ns": 67400000000,
+          "real_ns": 219505038415,
+          "wall_ns": 219505038198,
+          "samples": 2157,
+          "start_ns": 291890443142,
+          "end_ns": 511574842505,
+          "covered_start_ns": 291980807097,
+          "covered_end_ns": 511485845295,
+          "stats_field_mean": 0.3109584057065939,
+          "iterations": 67400
+        },
+        "dds": {
+          "rtf": 0.30706849780895795,
+          "samples": 67459,
+          "first_steady_ns": 291890953365,
+          "last_steady_ns": 511574836542,
+          "sim_ns": 67458000000,
+          "wall_ns": 219683883177
+        },
+        "cpu": {
+          "status": "DIAGNOSTIC_OBSERVED_PROCESS_TREE",
+          "samples": 116,
+          "covered_wall_s": 217.071027587,
+          "coverage_fraction": 0.9881039719544138,
+          "cpu_s": 2005.8199999999983,
+          "cpu_s_per_wall_s": 9.240385611553272,
+          "cpu_s_per_sim_s_window": 29.759940652818965,
+          "ruby_cpu_s": 496.03999999999996,
+          "unmatched_process_intervals": 0,
+          "intervals_over_2s": 44,
+          "steps": 67400,
+          "by_role": {
+            "Gazebo GUI": {
+              "cpu_s": 188.67,
+              "user_s": 169.51,
+              "system_s": 19.16,
+              "per_sim_s": 2.7992581602373883,
+              "per_observed_wall_s": 0.8691625137508636,
+              "cpu_us_per_step": 2799.258160237389
+            },
+            "Gazebo Server": {
+              "cpu_s": 307.37,
+              "user_s": 216.39,
+              "system_s": 90.98,
+              "per_sim_s": 4.560385756676558,
+              "per_observed_wall_s": 1.41598813723222,
+              "cpu_us_per_step": 4560.385756676558
+            },
+            "Native Recorder": {
+              "cpu_s": 80.04,
+              "user_s": 64.3,
+              "system_s": 15.74,
+              "per_sim_s": 1.1875370919881305,
+              "per_observed_wall_s": 0.3687272359178414,
+              "cpu_us_per_step": 1187.5370919881307
+            },
+            "Nav2 Controller": {
+              "cpu_s": 100.08,
+              "user_s": 86.82,
+              "system_s": 13.26,
+              "per_sim_s": 1.4848664688427298,
+              "per_observed_wall_s": 0.46104724850896506,
+              "cpu_us_per_step": 1484.8664688427298
+            },
+            "Other": {
+              "cpu_s": 677.91,
+              "user_s": 558.07,
+              "system_s": 119.84,
+              "per_sim_s": 10.0580118694362,
+              "per_observed_wall_s": 3.1229870127569193,
+              "cpu_us_per_step": 10058.0118694362
+            },
+            "Owner Runtime": {
+              "cpu_s": 261.49,
+              "user_s": 239.26,
+              "system_s": 22.23,
+              "per_sim_s": 3.879673590504451,
+              "per_observed_wall_s": 1.20462874712839,
+              "cpu_us_per_step": 3879.673590504451
+            },
+            "ROS-Gazebo Bridge": {
+              "cpu_s": 91.75,
+              "user_s": 53.42,
+              "system_s": 38.33,
+              "per_sim_s": 1.3612759643916912,
+              "per_observed_wall_s": 0.42267271233710574,
+              "cpu_us_per_step": 1361.2759643916913
+            },
+            "RViz": {
+              "cpu_s": 69.11,
+              "user_s": 60.0,
+              "system_s": 9.11,
+              "per_sim_s": 1.0253709198813055,
+              "per_observed_wall_s": 0.3183750534018243,
+              "cpu_us_per_step": 1025.3709198813058
+            },
+            "Safety Shadow + Native Contact": {
+              "cpu_s": 229.4,
+              "user_s": 225.27,
+              "system_s": 4.13,
+              "per_sim_s": 3.403560830860534,
+              "per_observed_wall_s": 1.0567969505191506,
+              "cpu_us_per_step": 3403.560830860534
+            }
+          }
+        },
+        "dds_topic_counts": {
+          "/smartdish/a04/contact/c000": 67459,
+          "/smartdish/a04/contact/c025": 67459,
+          "/clock": 67459,
+          "/smartdish/product/gz_pose/smartdish_product_dish_01": 1350,
+          "/smartdish/product/gz_pose/smartdish_product_dish_02": 1350,
+          "/tf": 5397,
+          "/odom": 3373,
+          "/collection/status": 1099,
+          "/smartdish/product/gz_pose/smartdish_product_dish_00": 1349,
+          "/smartdish/product/gz_pose/waffle_pi": 1349,
+          "/scan": 675,
+          "/amcl_pose": 158
+        },
+        "dds_topic_cdr_bytes": {
+          "/smartdish/a04/contact/c000": 117204212,
+          "/smartdish/a04/contact/c025": 116299316,
+          "/clock": 809508,
+          "/smartdish/product/gz_pose/smartdish_product_dish_01": 167400,
+          "/smartdish/product/gz_pose/smartdish_product_dish_02": 167400,
+          "/tf": 712372,
+          "/odom": 2442052,
+          "/collection/status": 413224,
+          "/smartdish/product/gz_pose/smartdish_product_dish_00": 167276,
+          "/smartdish/product/gz_pose/waffle_pi": 145692,
+          "/scan": 1987200,
+          "/amcl_pose": 57512
+        }
+      },
+      "TO_HOME": {
+        "goal_uuid": "0466c0f6c43549ae89a23c5c3657727e",
+        "native": {
+          "native_rtf": 0.5480052143886113,
+          "steady_rtf": 0.5480053617630326,
+          "native_real_to_steady": 1.0000002689288667,
+          "sim_ns": 65560000000,
+          "real_ns": 119633898143,
+          "wall_ns": 119633865970,
+          "samples": 1184,
+          "start_ns": 523400683371,
+          "end_ns": 643138996066,
+          "covered_start_ns": 523436737329,
+          "covered_end_ns": 643070603299,
+          "stats_field_mean": 0.5583713107036562,
+          "iterations": 65560
+        },
+        "dds": {
+          "rtf": 0.548040774286222,
+          "samples": 65622,
+          "first_steady_ns": 523401156284,
+          "last_steady_ns": 643138597509,
+          "sim_ns": 65621000000,
+          "wall_ns": 119737441225
+        },
+        "cpu": {
+          "status": "DIAGNOSTIC_OBSERVED_PROCESS_TREE",
+          "samples": 67,
+          "covered_wall_s": 117.601479749,
+          "coverage_fraction": 0.982154141828915,
+          "cpu_s": 1174.9,
+          "cpu_s_per_wall_s": 9.990520548785787,
+          "cpu_s_per_sim_s_window": 17.920988407565588,
+          "ruby_cpu_s": 263.43000000000006,
+          "unmatched_process_intervals": 0,
+          "intervals_over_2s": 24,
+          "steps": 65560,
+          "by_role": {
+            "Gazebo GUI": {
+              "cpu_s": 99.84,
+              "user_s": 90.17,
+              "system_s": 9.67,
+              "per_sim_s": 1.5228798047589993,
+              "per_observed_wall_s": 0.848968909346134,
+              "cpu_us_per_step": 1522.8798047589994
+            },
+            "Gazebo Server": {
+              "cpu_s": 163.59,
+              "user_s": 107.16,
+              "system_s": 56.43,
+              "per_sim_s": 2.4952715070164735,
+              "per_observed_wall_s": 1.3910539250794678,
+              "cpu_us_per_step": 2495.271507016473
+            },
+            "Native Recorder": {
+              "cpu_s": 49.37,
+              "user_s": 39.23,
+              "system_s": 10.14,
+              "per_sim_s": 0.7530506406345332,
+              "per_observed_wall_s": 0.41980764277262256,
+              "cpu_us_per_step": 753.0506406345331
+            },
+            "Nav2 Controller": {
+              "cpu_s": 58.77,
+              "user_s": 50.58,
+              "system_s": 8.19,
+              "per_sim_s": 0.8964307504575961,
+              "per_observed_wall_s": 0.4997386097984004,
+              "cpu_us_per_step": 896.4307504575962
+            },
+            "Other": {
+              "cpu_s": 428.11,
+              "user_s": 347.32,
+              "system_s": 80.79,
+              "per_sim_s": 6.530048810250152,
+              "per_observed_wall_s": 3.640345350362314,
+              "cpu_us_per_step": 6530.048810250153
+            },
+            "Owner Runtime": {
+              "cpu_s": 142.46,
+              "user_s": 130.28,
+              "system_s": 12.18,
+              "per_sim_s": 2.1729713239780355,
+              "per_observed_wall_s": 1.2113793151587566,
+              "cpu_us_per_step": 2172.9713239780353
+            },
+            "ROS-Gazebo Bridge": {
+              "cpu_s": 65.55,
+              "user_s": 33.28,
+              "system_s": 32.27,
+              "per_sim_s": 0.9998474679682733,
+              "per_observed_wall_s": 0.5573909455893338,
+              "cpu_us_per_step": 999.8474679682733
+            },
+            "RViz": {
+              "cpu_s": 40.78,
+              "user_s": 34.58,
+              "system_s": 6.2,
+              "per_sim_s": 0.6220256253813301,
+              "per_observed_wall_s": 0.3467643441820447,
+              "cpu_us_per_step": 622.0256253813301
+            },
+            "Safety Shadow + Native Contact": {
+              "cpu_s": 126.43,
+              "user_s": 124.14,
+              "system_s": 2.29,
+              "per_sim_s": 1.9284624771201953,
+              "per_observed_wall_s": 1.075071506496712,
+              "cpu_us_per_step": 1928.4624771201952
+            }
+          }
+        },
+        "dds_topic_counts": {
+          "/clock": 65622,
+          "/smartdish/a04/contact/c000": 65621,
+          "/tf": 5250,
+          "/odom": 3281,
+          "/smartdish/product/gz_pose/waffle_pi": 1313,
+          "/scan": 656,
+          "/collection/status": 598,
+          "/amcl_pose": 112
+        },
+        "dds_topic_cdr_bytes": {
+          "/clock": 787464,
+          "/smartdish/a04/contact/c000": 114157580,
+          "/tf": 693056,
+          "/odom": 2375444,
+          "/smartdish/product/gz_pose/waffle_pi": 141804,
+          "/scan": 1931264,
+          "/collection/status": 222456,
+          "/amcl_pose": 40768
+        }
+      },
+      "ALL_ACTIVE": {
+        "goal_uuid": null,
+        "native": {
+          "native_rtf": 0.4169015230064736,
+          "steady_rtf": 0.41690155169937027,
+          "native_real_to_steady": 1.0000000688241588,
+          "sim_ns": 189769000000,
+          "real_ns": 455189030329,
+          "wall_ns": 455188999001,
+          "samples": 4477,
+          "start_ns": 187831538146,
+          "end_ns": 643138996066,
+          "covered_start_ns": 187881604298,
+          "covered_end_ns": 643070603299,
+          "stats_field_mean": 0.4233526771591841,
+          "iterations": 189769
+        },
+        "dds": {
+          "rtf": 0.4169457059069292,
+          "samples": 189839,
+          "first_steady_ns": 187832313476,
+          "last_steady_ns": 643138597509,
+          "sim_ns": 189838000000,
+          "wall_ns": 455306284033
+        },
+        "cpu": {
+          "status": "DIAGNOSTIC_OBSERVED_PROCESS_TREE",
+          "samples": 250,
+          "covered_wall_s": 453.334620416,
+          "coverage_fraction": 0.9956670213288125,
+          "cpu_s": 4318.57,
+          "cpu_s_per_wall_s": 9.526230306516382,
+          "cpu_s_per_sim_s_window": 22.756983490454182,
+          "ruby_cpu_s": 1016.5300000000003,
+          "unmatched_process_intervals": 9,
+          "intervals_over_2s": 89,
+          "steps": 189769,
+          "by_role": {
+            "Gazebo GUI": {
+              "cpu_s": 388.13,
+              "user_s": 348.87,
+              "system_s": 39.26,
+              "per_sim_s": 2.045276098835953,
+              "per_observed_wall_s": 0.8561666868588916,
+              "cpu_us_per_step": 2045.2760988359532
+            },
+            "Gazebo Server": {
+              "cpu_s": 628.4,
+              "user_s": 428.98,
+              "system_s": 199.42,
+              "per_sim_s": 3.311394379482423,
+              "per_observed_wall_s": 1.3861725350324055,
+              "cpu_us_per_step": 3311.3943794824236
+            },
+            "Native Recorder": {
+              "cpu_s": 177.63,
+              "user_s": 141.85,
+              "system_s": 35.78,
+              "per_sim_s": 0.9360327556134036,
+              "per_observed_wall_s": 0.39182976988829754,
+              "cpu_us_per_step": 936.0327556134037
+            },
+            "Nav2 Controller": {
+              "cpu_s": 211.59,
+              "user_s": 180.3,
+              "system_s": 31.29,
+              "per_sim_s": 1.1149871686102577,
+              "per_observed_wall_s": 0.46674132190882667,
+              "cpu_us_per_step": 1114.9871686102576
+            },
+            "Other": {
+              "cpu_s": 1525.18,
+              "user_s": 1243.73,
+              "system_s": 281.45,
+              "per_sim_s": 8.037034499839278,
+              "per_observed_wall_s": 3.3643580951316427,
+              "cpu_us_per_step": 8037.0344998392775
+            },
+            "Owner Runtime": {
+              "cpu_s": 541.55,
+              "user_s": 494.53,
+              "system_s": 47.02,
+              "per_sim_s": 2.8537326960673237,
+              "per_observed_wall_s": 1.1945921966053454,
+              "cpu_us_per_step": 2853.732696067324
+            },
+            "ROS-Gazebo Bridge": {
+              "cpu_s": 219.25,
+              "user_s": 119.4,
+              "system_s": 99.85,
+              "per_sim_s": 1.1553520332614915,
+              "per_observed_wall_s": 0.483638332759158,
+              "cpu_us_per_step": 1155.3520332614914
+            },
+            "RViz": {
+              "cpu_s": 147.29,
+              "user_s": 125.72,
+              "system_s": 21.57,
+              "per_sim_s": 0.7761541663812318,
+              "per_observed_wall_s": 0.3249034893140086,
+              "cpu_us_per_step": 776.1541663812319
+            },
+            "Safety Shadow + Native Contact": {
+              "cpu_s": 479.55,
+              "user_s": 470.63,
+              "system_s": 8.92,
+              "per_sim_s": 2.52701969236282,
+              "per_observed_wall_s": 1.0578278790178073,
+              "cpu_us_per_step": 2527.01969236282
+            }
+          }
+        },
+        "dds_topic_counts": {
+          "/smartdish/a04/contact/c000": 189839,
+          "/clock": 189839,
+          "/tf": 15187,
+          "/odom": 9492,
+          "/smartdish/product/gz_pose/waffle_pi": 3797,
+          "/collection/status": 2280,
+          "/scan": 1898,
+          "/amcl_pose": 407,
+          "/collection/nav_result": 2,
+          "/collection/dish_transfer_request": 2,
+          "/smartdish/product/gz_pose/smartdish_product_dish_00": 1443,
+          "/smartdish/a04/contact/c025": 72948,
+          "/smartdish/product/gz_pose/smartdish_product_dish_01": 1447,
+          "/smartdish/product/gz_pose/smartdish_product_dish_02": 1453,
+          "/collection/dish_transfer_result": 2,
+          "/collection/nav_goal": 2
+        },
+        "dds_topic_cdr_bytes": {
+          "/smartdish/a04/contact/c000": 330117204,
+          "/clock": 2278068,
+          "/tf": 2004716,
+          "/odom": 6872208,
+          "/smartdish/product/gz_pose/waffle_pi": 410076,
+          "/collection/status": 852908,
+          "/scan": 5587712,
+          "/amcl_pose": 148148,
+          "/collection/nav_result": 524,
+          "/collection/dish_transfer_request": 528,
+          "/smartdish/product/gz_pose/smartdish_product_dish_00": 178932,
+          "/smartdish/a04/contact/c025": 125554416,
+          "/smartdish/product/gz_pose/smartdish_product_dish_01": 179428,
+          "/smartdish/product/gz_pose/smartdish_product_dish_02": 180172,
+          "/collection/dish_transfer_result": 924,
+          "/collection/nav_goal": 316
+        }
+      },
+      "SUM_NAV_WINDOWS": {
+        "native": {
+          "sim_ns": 175520000000,
+          "real_ns": 423339214808,
+          "wall_ns": 423339188795
+        },
+        "dds": {
+          "sim_ns": 175693000000,
+          "wall_ns": 423725695977
+        }
+      }
+    },
+    "local-1": {
+      "TO_TABLE": {
+        "goal_uuid": "b1da112fd31f40698f7178b06672e2eb",
+        "native": {
+          "native_rtf": 0.47516192162245313,
+          "steady_rtf": 0.4751628756864373,
+          "native_real_to_steady": 1.0000020078712977,
+          "sim_ns": 42482000000,
+          "real_ns": 89405312309,
+          "wall_ns": 89405132795,
+          "samples": 884,
+          "start_ns": 57596166278,
+          "end_ns": 147088521080,
+          "covered_start_ns": 57677217322,
+          "covered_end_ns": 147082350117,
+          "stats_field_mean": 0.5036565219692143,
+          "iterations": 42482
+        },
+        "dds": {
+          "rtf": 0.4751375696599424,
+          "samples": 42521,
+          "first_steady_ns": 57596417002,
+          "last_steady_ns": 147086288389,
+          "sim_ns": 42520000000,
+          "wall_ns": 89489871387
+        },
+        "cpu": {
+          "status": "DIAGNOSTIC_OBSERVED_PROCESS_TREE",
+          "samples": 44,
+          "covered_wall_s": 85.89590597,
+          "coverage_fraction": 0.9598127813268847,
+          "cpu_s": 856.11,
+          "cpu_s_per_wall_s": 9.96683125152676,
+          "cpu_s_per_sim_s_window": 20.15229979756132,
+          "ruby_cpu_s": 183.14,
+          "unmatched_process_intervals": 0,
+          "intervals_over_2s": 23,
+          "steps": 42482,
+          "by_role": {
+            "Gazebo GUI": {
+              "cpu_s": 74.18,
+              "user_s": 66.34,
+              "system_s": 7.84,
+              "per_sim_s": 1.7461513111435434,
+              "per_observed_wall_s": 0.8636034414248813,
+              "cpu_us_per_step": 1746.1513111435434
+            },
+            "Gazebo Server": {
+              "cpu_s": 108.96,
+              "user_s": 71.51,
+              "system_s": 37.45,
+              "per_sim_s": 2.5648509957158323,
+              "per_observed_wall_s": 1.2685121458298065,
+              "cpu_us_per_step": 2564.850995715832
+            },
+            "Native Recorder": {
+              "cpu_s": 35.71,
+              "user_s": 28.1,
+              "system_s": 7.61,
+              "per_sim_s": 0.8405913092603927,
+              "per_observed_wall_s": 0.41573576291834063,
+              "cpu_us_per_step": 840.5913092603927
+            },
+            "Nav2 Controller": {
+              "cpu_s": 46.08,
+              "user_s": 38.03,
+              "system_s": 8.05,
+              "per_sim_s": 1.084694694223436,
+              "per_observed_wall_s": 0.5364632863421208,
+              "cpu_us_per_step": 1084.6946942234356
+            },
+            "Other": {
+              "cpu_s": 320.51,
+              "user_s": 255.46,
+              "system_s": 65.05,
+              "per_sim_s": 7.544607127724683,
+              "per_observed_wall_s": 3.7313769076717263,
+              "cpu_us_per_step": 7544.607127724683
+            },
+            "Owner Runtime": {
+              "cpu_s": 103.34,
+              "user_s": 93.6,
+              "system_s": 9.74,
+              "per_sim_s": 2.432559672331811,
+              "per_observed_wall_s": 1.2030841148132545,
+              "cpu_us_per_step": 2432.5596723318113
+            },
+            "ROS-Gazebo Bridge": {
+              "cpu_s": 46.48,
+              "user_s": 24.52,
+              "system_s": 21.96,
+              "per_sim_s": 1.0941104467774587,
+              "per_observed_wall_s": 0.5411200857027295,
+              "cpu_us_per_step": 1094.1104467774587
+            },
+            "RViz": {
+              "cpu_s": 29.52,
+              "user_s": 24.95,
+              "system_s": 4.57,
+              "per_sim_s": 0.6948825384868885,
+              "per_observed_wall_s": 0.34367179281292115,
+              "cpu_us_per_step": 694.8825384868885
+            },
+            "Safety Shadow + Native Contact": {
+              "cpu_s": 91.33,
+              "user_s": 89.6,
+              "system_s": 1.73,
+              "per_sim_s": 2.149851701897274,
+              "per_observed_wall_s": 1.0632637140109786,
+              "cpu_us_per_step": 2149.8517018972743
+            }
+          }
+        },
+        "dds_topic_counts": {
+          "/tf": 3403,
+          "/clock": 42521,
+          "/odom": 2127,
+          "/smartdish/a04/contact/c000": 42520,
+          "/smartdish/product/gz_pose/waffle_pi": 850,
+          "/scan": 425,
+          "/collection/status": 447,
+          "/amcl_pose": 111
+        },
+        "dds_topic_cdr_bytes": {
+          "/tf": 449228,
+          "/clock": 510252,
+          "/odom": 1539948,
+          "/smartdish/a04/contact/c000": 73984800,
+          "/smartdish/product/gz_pose/waffle_pi": 91800,
+          "/scan": 1251200,
+          "/collection/status": 166284,
+          "/amcl_pose": 40404
+        }
+      },
+      "TO_RETURN": {
+        "goal_uuid": "e61c4a7903e040afa6bfdcbec5104588",
+        "native": {
+          "native_rtf": 0.28014004509959073,
+          "steady_rtf": 0.28014036458628316,
+          "native_real_to_steady": 1.0000011404534912,
+          "sim_ns": 64782000000,
+          "real_ns": 231248624155,
+          "wall_ns": 231248360427,
+          "samples": 2269,
+          "start_ns": 167392103108,
+          "end_ns": 398699451107,
+          "covered_start_ns": 167396608760,
+          "covered_end_ns": 398644969187,
+          "stats_field_mean": 0.28733174944262,
+          "iterations": 64782
+        },
+        "dds": {
+          "rtf": 0.2801559627351347,
+          "samples": 64801,
+          "first_steady_ns": 167393663492,
+          "last_steady_ns": 398696968149,
+          "sim_ns": 64801000000,
+          "wall_ns": 231303304657
+        },
+        "cpu": {
+          "status": "DIAGNOSTIC_OBSERVED_PROCESS_TREE",
+          "samples": 122,
+          "covered_wall_s": 228.544896474,
+          "coverage_fraction": 0.9880572253804408,
+          "cpu_s": 2112.569999999999,
+          "cpu_s_per_wall_s": 9.243566724056477,
+          "cpu_s_per_sim_s_window": 32.61044734648512,
+          "ruby_cpu_s": 513.08,
+          "unmatched_process_intervals": 0,
+          "intervals_over_2s": 45,
+          "steps": 64782,
+          "by_role": {
+            "Gazebo GUI": {
+              "cpu_s": 204.66,
+              "user_s": 183.1,
+              "system_s": 21.56,
+              "per_sim_s": 3.159210891914421,
+              "per_observed_wall_s": 0.8954914467901179,
+              "cpu_us_per_step": 3159.2108919144207
+            },
+            "Gazebo Server": {
+              "cpu_s": 308.42,
+              "user_s": 218.06,
+              "system_s": 90.36,
+              "per_sim_s": 4.760890370782008,
+              "per_observed_wall_s": 1.34949414648201,
+              "cpu_us_per_step": 4760.890370782008
+            },
+            "Native Recorder": {
+              "cpu_s": 82.36,
+              "user_s": 66.11,
+              "system_s": 16.25,
+              "per_sim_s": 1.2713408045444723,
+              "per_observed_wall_s": 0.3603668306343893,
+              "cpu_us_per_step": 1271.3408045444721
+            },
+            "Nav2 Controller": {
+              "cpu_s": 112.66,
+              "user_s": 95.57,
+              "system_s": 17.09,
+              "per_sim_s": 1.7390633200580408,
+              "per_observed_wall_s": 0.49294472000085354,
+              "cpu_us_per_step": 1739.0633200580407
+            },
+            "Other": {
+              "cpu_s": 720.45,
+              "user_s": 580.25,
+              "system_s": 140.2,
+              "per_sim_s": 11.12114476243401,
+              "per_observed_wall_s": 3.1523346664709297,
+              "cpu_us_per_step": 11121.144762434009
+            },
+            "Owner Runtime": {
+              "cpu_s": 273.91,
+              "user_s": 249.06,
+              "system_s": 24.85,
+              "per_sim_s": 4.22818066746936,
+              "per_observed_wall_s": 1.1984953688570372,
+              "cpu_us_per_step": 4228.180667469359
+            },
+            "ROS-Gazebo Bridge": {
+              "cpu_s": 94.56,
+              "user_s": 55.22,
+              "system_s": 39.34,
+              "per_sim_s": 1.4596647216819487,
+              "per_observed_wall_s": 0.4137480270129657,
+              "cpu_us_per_step": 1459.6647216819485
+            },
+            "RViz": {
+              "cpu_s": 75.23,
+              "user_s": 65.0,
+              "system_s": 10.23,
+              "per_sim_s": 1.1612793677256028,
+              "per_observed_wall_s": 0.32916945930822133,
+              "cpu_us_per_step": 1161.279367725603
+            },
+            "Safety Shadow + Native Contact": {
+              "cpu_s": 240.32,
+              "user_s": 235.27,
+              "system_s": 5.05,
+              "per_sim_s": 3.7096724398752743,
+              "per_observed_wall_s": 1.0515220584999567,
+              "cpu_us_per_step": 3709.672439875274
+            }
+          }
+        },
+        "dds_topic_counts": {
+          "/smartdish/a04/contact/c025": 64803,
+          "/smartdish/a04/contact/c000": 64803,
+          "/clock": 64801,
+          "/tf": 5184,
+          "/smartdish/product/gz_pose/smartdish_product_dish_00": 1296,
+          "/odom": 3240,
+          "/smartdish/product/gz_pose/smartdish_product_dish_01": 1296,
+          "/smartdish/product/gz_pose/waffle_pi": 1296,
+          "/collection/status": 1156,
+          "/smartdish/product/gz_pose/smartdish_product_dish_02": 1296,
+          "/scan": 648,
+          "/amcl_pose": 157
+        },
+        "dds_topic_cdr_bytes": {
+          "/smartdish/a04/contact/c025": 118950324,
+          "/smartdish/a04/contact/c000": 112640820,
+          "/clock": 777612,
+          "/tf": 684288,
+          "/smartdish/product/gz_pose/smartdish_product_dish_00": 160704,
+          "/odom": 2345760,
+          "/smartdish/product/gz_pose/smartdish_product_dish_01": 160704,
+          "/smartdish/product/gz_pose/waffle_pi": 139968,
+          "/collection/status": 434656,
+          "/smartdish/product/gz_pose/smartdish_product_dish_02": 160704,
+          "/scan": 1907712,
+          "/amcl_pose": 57148
+        }
+      },
+      "TO_HOME": {
+        "goal_uuid": "be5370692a684b949f2bafe00adb2966",
+        "native": {
+          "native_rtf": 0.45959277951412314,
+          "steady_rtf": 0.4595933552978404,
+          "native_real_to_steady": 1.0000012528128006,
+          "sim_ns": 55005000000,
+          "real_ns": 119682036907,
+          "wall_ns": 119681886968,
+          "samples": 1182,
+          "start_ns": 410465870861,
+          "end_ns": 530199147511,
+          "covered_start_ns": 410496169504,
+          "covered_end_ns": 530178056472,
+          "stats_field_mean": 0.4848727143422216,
+          "iterations": 55005
+        },
+        "dds": {
+          "rtf": 0.45960900327702353,
+          "samples": 55031,
+          "first_steady_ns": 410465881812,
+          "last_steady_ns": 530198088117,
+          "sim_ns": 55030000000,
+          "wall_ns": 119732206305
+        },
+        "cpu": {
+          "status": "DIAGNOSTIC_OBSERVED_PROCESS_TREE",
+          "samples": 62,
+          "covered_wall_s": 116.441372046,
+          "coverage_fraction": 0.9725063516500699,
+          "cpu_s": 1170.1600000000003,
+          "cpu_s_per_wall_s": 10.049349122558692,
+          "cpu_s_per_sim_s_window": 21.27370239069176,
+          "ruby_cpu_s": 250.10000000000005,
+          "unmatched_process_intervals": 0,
+          "intervals_over_2s": 29,
+          "steps": 55005,
+          "by_role": {
+            "Gazebo GUI": {
+              "cpu_s": 100.97,
+              "user_s": 90.47,
+              "system_s": 10.5,
+              "per_sim_s": 1.83565130442687,
+              "per_observed_wall_s": 0.8671316579824562,
+              "cpu_us_per_step": 1835.6513044268702
+            },
+            "Gazebo Server": {
+              "cpu_s": 149.13,
+              "user_s": 96.83,
+              "system_s": 52.3,
+              "per_sim_s": 2.711208071993455,
+              "per_observed_wall_s": 1.2807303570855073,
+              "cpu_us_per_step": 2711.208071993455
+            },
+            "Native Recorder": {
+              "cpu_s": 48.32,
+              "user_s": 38.36,
+              "system_s": 9.96,
+              "per_sim_s": 0.8784655940369057,
+              "per_observed_wall_s": 0.4149727811598721,
+              "cpu_us_per_step": 878.4655940369057
+            },
+            "Nav2 Controller": {
+              "cpu_s": 61.42,
+              "user_s": 53.5,
+              "system_s": 7.92,
+              "per_sim_s": 1.1166257612944277,
+              "per_observed_wall_s": 0.5274757495620724,
+              "cpu_us_per_step": 1116.6257612944278
+            },
+            "Other": {
+              "cpu_s": 438.76,
+              "user_s": 351.53,
+              "system_s": 87.23,
+              "per_sim_s": 7.976729388237432,
+              "per_observed_wall_s": 3.768076520316752,
+              "cpu_us_per_step": 7976.729388237433
+            },
+            "Owner Runtime": {
+              "cpu_s": 140.61,
+              "user_s": 127.11,
+              "system_s": 13.5,
+              "per_sim_s": 2.5563130624488686,
+              "per_observed_wall_s": 1.2075604875598016,
+              "cpu_us_per_step": 2556.3130624488685
+            },
+            "ROS-Gazebo Bridge": {
+              "cpu_s": 63.0,
+              "user_s": 33.61,
+              "system_s": 29.39,
+              "per_sim_s": 1.1453504226888465,
+              "per_observed_wall_s": 0.5410448098731776,
+              "cpu_us_per_step": 1145.3504226888465
+            },
+            "RViz": {
+              "cpu_s": 43.01,
+              "user_s": 36.54,
+              "system_s": 6.47,
+              "per_sim_s": 0.7819289155531315,
+              "per_observed_wall_s": 0.3693704328991328,
+              "cpu_us_per_step": 781.9289155531314
+            },
+            "Safety Shadow + Native Contact": {
+              "cpu_s": 124.94,
+              "user_s": 122.48,
+              "system_s": 2.46,
+              "per_sim_s": 2.271429870011817,
+              "per_observed_wall_s": 1.0729863261199175,
+              "cpu_us_per_step": 2271.429870011817
+            }
+          }
+        },
+        "dds_topic_counts": {
+          "/clock": 55031,
+          "/smartdish/a04/contact/c000": 55031,
+          "/odom": 2752,
+          "/tf": 4403,
+          "/smartdish/product/gz_pose/waffle_pi": 1100,
+          "/scan": 550,
+          "/collection/status": 599,
+          "/amcl_pose": 104
+        },
+        "dds_topic_cdr_bytes": {
+          "/clock": 660372,
+          "/smartdish/a04/contact/c000": 95739508,
+          "/odom": 1992448,
+          "/tf": 581228,
+          "/smartdish/product/gz_pose/waffle_pi": 118800,
+          "/scan": 1619200,
+          "/collection/status": 222828,
+          "/amcl_pose": 37856
+        }
+      },
+      "ALL_ACTIVE": {
+        "goal_uuid": null,
+        "native": {
+          "native_rtf": 0.371984516322385,
+          "steady_rtf": 0.37198452454854225,
+          "native_real_to_steady": 1.0000000221142464,
+          "sim_ns": 175763000000,
+          "real_ns": 472500849599,
+          "wall_ns": 472500839150,
+          "samples": 4641,
+          "start_ns": 57596166278,
+          "end_ns": 530199147511,
+          "covered_start_ns": 57677217322,
+          "covered_end_ns": 530178056472,
+          "stats_field_mean": 0.3885150631443422,
+          "iterations": 175763
+        },
+        "dds": {
+          "rtf": 0.37199826142218656,
+          "samples": 175807,
+          "first_steady_ns": 57596417002,
+          "last_steady_ns": 530198088117,
+          "sim_ns": 175807000000,
+          "wall_ns": 472601671115
+        },
+        "cpu": {
+          "status": "DIAGNOSTIC_OBSERVED_PROCESS_TREE",
+          "samples": 251,
+          "covered_wall_s": 468.835921651,
+          "coverage_fraction": 0.9920291243779886,
+          "cpu_s": 4487.279999999997,
+          "cpu_s_per_wall_s": 9.57110962018033,
+          "cpu_s_per_sim_s_window": 25.530287944561692,
+          "ruby_cpu_s": 1028.6100000000004,
+          "unmatched_process_intervals": 13,
+          "intervals_over_2s": 102,
+          "steps": 175763,
+          "by_role": {
+            "Gazebo GUI": {
+              "cpu_s": 413.34,
+              "user_s": 370.23,
+              "system_s": 43.11,
+              "per_sim_s": 2.3516894909622614,
+              "per_observed_wall_s": 0.8816303975694273,
+              "cpu_us_per_step": 2351.6894909622615
+            },
+            "Gazebo Server": {
+              "cpu_s": 615.27,
+              "user_s": 418.37,
+              "system_s": 196.9,
+              "per_sim_s": 3.5005661032185382,
+              "per_observed_wall_s": 1.3123354495392208,
+              "cpu_us_per_step": 3500.5661032185385
+            },
+            "Native Recorder": {
+              "cpu_s": 181.49,
+              "user_s": 144.57,
+              "system_s": 36.92,
+              "per_sim_s": 1.0325836495735736,
+              "per_observed_wall_s": 0.38710771000840805,
+              "cpu_us_per_step": 1032.5836495735737
+            },
+            "Nav2 Controller": {
+              "cpu_s": 231.9,
+              "user_s": 196.76,
+              "system_s": 35.14,
+              "per_sim_s": 1.3193903153678532,
+              "per_observed_wall_s": 0.4946293346793202,
+              "cpu_us_per_step": 1319.3903153678532
+            },
+            "Other": {
+              "cpu_s": 1608.11,
+              "user_s": 1289.56,
+              "system_s": 318.55,
+              "per_sim_s": 9.149309012704608,
+              "per_observed_wall_s": 3.4300059482154444,
+              "cpu_us_per_step": 9149.309012704607
+            },
+            "Owner Runtime": {
+              "cpu_s": 559.66,
+              "user_s": 507.64,
+              "system_s": 52.02,
+              "per_sim_s": 3.1841741435910853,
+              "per_observed_wall_s": 1.1937225245650207,
+              "cpu_us_per_step": 3184.174143591086
+            },
+            "ROS-Gazebo Bridge": {
+              "cpu_s": 222.66,
+              "user_s": 123.29,
+              "system_s": 99.37,
+              "per_sim_s": 1.266819524018138,
+              "per_observed_wall_s": 0.474920947217324,
+              "cpu_us_per_step": 1266.819524018138
+            },
+            "RViz": {
+              "cpu_s": 158.55,
+              "user_s": 135.36,
+              "system_s": 23.19,
+              "per_sim_s": 0.9020669879326139,
+              "per_observed_wall_s": 0.33817801213198023,
+              "cpu_us_per_step": 902.0669879326139
+            },
+            "Safety Shadow + Native Contact": {
+              "cpu_s": 496.3,
+              "user_s": 486.31,
+              "system_s": 9.99,
+              "per_sim_s": 2.8236887171930385,
+              "per_observed_wall_s": 1.0585792962541898,
+              "cpu_us_per_step": 2823.6887171930384
+            }
+          }
+        },
+        "dds_topic_counts": {
+          "/tf": 14066,
+          "/clock": 175807,
+          "/odom": 8791,
+          "/smartdish/a04/contact/c000": 175808,
+          "/smartdish/product/gz_pose/waffle_pi": 3516,
+          "/scan": 1758,
+          "/collection/status": 2367,
+          "/amcl_pose": 396,
+          "/collection/nav_result": 2,
+          "/collection/dish_transfer_request": 2,
+          "/smartdish/product/gz_pose/smartdish_product_dish_00": 1381,
+          "/smartdish/a04/contact/c025": 69757,
+          "/smartdish/product/gz_pose/smartdish_product_dish_01": 1383,
+          "/smartdish/product/gz_pose/smartdish_product_dish_02": 1388,
+          "/collection/dish_transfer_result": 2,
+          "/collection/nav_goal": 2
+        },
+        "dds_topic_cdr_bytes": {
+          "/tf": 1856768,
+          "/clock": 2109684,
+          "/odom": 6364684,
+          "/smartdish/a04/contact/c000": 305768528,
+          "/smartdish/product/gz_pose/waffle_pi": 379728,
+          "/scan": 5175552,
+          "/collection/status": 885500,
+          "/amcl_pose": 144144,
+          "/collection/nav_result": 524,
+          "/collection/dish_transfer_request": 528,
+          "/smartdish/product/gz_pose/smartdish_product_dish_00": 171244,
+          "/smartdish/a04/contact/c025": 127529036,
+          "/smartdish/product/gz_pose/smartdish_product_dish_01": 171492,
+          "/smartdish/product/gz_pose/smartdish_product_dish_02": 172112,
+          "/collection/dish_transfer_result": 924,
+          "/collection/nav_goal": 316
+        }
+      },
+      "SUM_NAV_WINDOWS": {
+        "native": {
+          "sim_ns": 162269000000,
+          "real_ns": 440335973371,
+          "wall_ns": 440335380190
+        },
+        "dds": {
+          "sim_ns": 162351000000,
+          "wall_ns": 440525382349
+        }
+      }
+    }
+  }
+}
