@@ -33,15 +33,9 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I1_E_B_OFF_TERMINAL_JOIN",
-    "claim": {
-      "run_id": "20261204T064200Z-306006",
-      "tested_source_sha": "e8f92c5e14090e6c33c564a9ff406e89a8d8fbe8",
-      "scope": "OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY",
-      "host": "DESKTOP-EDHHFAG",
-      "wall_limit_s": 1200
-    },
-    "job": "job_6644cd4c3f03"
+    "status": "READY_MVP_I2_REUSE_BASELINE_AND_CANDIDATE_ADMISSION_IMPLEMENTATION",
+    "claim": null,
+    "job": null
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -809,7 +803,7 @@
       "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_owner_20261204T055037Z-306003/join.json"
     },
     "i1_e": {
-      "status": "A_ON_JOINED_B_OFF_REQUEST_ACCEPTED",
+      "status": "CLOSED_SCOPE_LIMITED_HOLD_PARTIAL_COMPARISON",
       "policy": "docs/plans/SMARTDISH_MVP_LIGHT_INTEGRATED_PROFILE_KO.md",
       "prep_branch": "feat/smartdish-mvp-i1-ecm-ab-prep",
       "prep_sha": "58d16b4c0176e6cc3c071775f1e2ea2073a0f737",
@@ -832,11 +826,11 @@
         "B_OFF": "20261204T064200Z-306006"
       },
       "scope": "OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY",
-      "local_dispatch_authorized": true,
+      "local_dispatch_authorized": false,
       "product_acceptance": false,
       "strict_b": "NOT_RUN",
       "release_pin": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
-      "active_job": "job_6644cd4c3f03",
+      "active_job": null,
       "automation_mirror": "f86820187970a739d9ef05c4f2720dc2c57a19e9",
       "a_on": {
         "source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
@@ -892,7 +886,7 @@
         "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_e_20261204T064200Z-306005/join.json"
       },
       "offline_pair_review": {
-        "status": "TARGETED_CI_6_PASS_LOG_VERIFIED_ARTIFACT_JOIN_PENDING",
+        "status": "CI_AND_ARTIFACT_JOIN_PASS_ACTUAL_PAIR_REVIEW_COMPLETE",
         "path": "scripts/smartdish_mvp_ecm_ab_pair_review.py",
         "runtime_pin_unchanged": true,
         "normalization": "EXACT_ARCHIVED_BT_PATH_ONLY_REUSE_P4_NORMALIZED_DIGEST",
@@ -905,7 +899,118 @@
         "tests": 6,
         "prior_runtime_ci_reused": 47283176405,
         "prior_tests_reused": 109,
-        "full_ci_repeat": false
+        "full_ci_repeat": false,
+        "artifact_verified": true,
+        "artifact_receipt_sha256": "d1672947e001461f8dda06e52ddc71f2bf42d71cc5e5ae361286a7d7d761760e"
+      },
+      "b_off": {
+        "scope": "OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY",
+        "arm": "B_OFF",
+        "source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+        "run_id": "20261204T064200Z-306006",
+        "job_id": "job_6644cd4c3f03",
+        "exit_code": 1,
+        "wall_s": 553.74,
+        "archive_sha256": "f77b0cadf43af24488e41d22a927ec0c3fcb54fb291f7a62ca2bd4b0ca37c194",
+        "archive_bytes": 135402435,
+        "internal_files": 148,
+        "archive_index_verified": true,
+        "review_sha256": "abf46f6776ddf569b95f0e6b5b838be7257871c5267dab470bb1c7a39183725d",
+        "route": [
+          "SUCCEEDED",
+          "SUCCEEDED",
+          "SUCCEEDED"
+        ],
+        "stop_review": "RAW_STOP_DWELL_REPLAY_PASS_ALL_THREE",
+        "stop_dwell_s": [
+          1.314813375,
+          1.335747255,
+          1.311022134
+        ],
+        "loaded_entity_ids": [
+          158,
+          163,
+          168
+        ],
+        "direct_velocity_commands": 0,
+        "detailed_ecm": false,
+        "rtf_native": {
+          "TO_TABLE": 0.47516192162245313,
+          "TO_RETURN": 0.28014004509959073,
+          "TO_HOME": 0.45959277951412314,
+          "ALL_ACTIVE": 0.371984516322385
+        },
+        "cpu_per_sim_s": {
+          "TO_TABLE": 20.15229979756132,
+          "TO_RETURN": 32.61044734648512,
+          "TO_HOME": 21.27370239069176
+        },
+        "first_error": "E_LAUNCH_CHILD_EXIT_UNPROVEN",
+        "strict_b": "NOT_RUN",
+        "owner_acceptance": "HOLD",
+        "product_acceptance": false,
+        "goal_pass": false,
+        "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_e_20261204T064200Z-306006/join.json"
+      },
+      "comparison": {
+        "scope": "OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY",
+        "source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+        "reviewer_sha": "1714514a22bfd200025c2cf14485076ab186d004",
+        "review_sha256": "959aa073d0855524c42e53ebc64dca0e24ee982f174391e43fcfd88259a7e650",
+        "decision": "HOLD_PARTIAL_COMPARISON",
+        "fingerprint_match": 13,
+        "normalized_params_sha256": "424a1e15861feb460e773884929cbe5c5cd0050748e283c74c4ed9e13227722b",
+        "legs": {
+          "TO_TABLE": {
+            "decision": "MATCHED_DIAGNOSTIC",
+            "on": 0.5054615125336596,
+            "off": 0.47516192162245313,
+            "effect_pp": -3.0299590911206433,
+            "route": {
+              "start_m": 0,
+              "end_m": 0.006716211897502634,
+              "max_resampled_m": 0.018452119744948786,
+              "length_relative": 0.000860923604904692,
+              "matched": true
+            }
+          },
+          "TO_RETURN": {
+            "decision": "MATCHED_DIAGNOSTIC",
+            "on": 0.3070544552721036,
+            "off": 0.28014004509959073,
+            "effect_pp": -2.6914410172512895,
+            "route": {
+              "start_m": 0.006716211897502634,
+              "end_m": 0.005547009343717655,
+              "max_resampled_m": 0.05018564619013824,
+              "length_relative": 0.0035491663319863354,
+              "matched": true
+            }
+          },
+          "TO_HOME": {
+            "decision": "HOLD_ROUTE_MISMATCH",
+            "on": 0.5480052143886113,
+            "off": 0.45959277951412314,
+            "effect_pp": null,
+            "route": {
+              "start_m": 0.005547009343717655,
+              "end_m": 0.12033710542759019,
+              "max_resampled_m": 0.23210869690519487,
+              "length_relative": 0.07523877669274014,
+              "matched": false
+            }
+          }
+        },
+        "all_active": null,
+        "observed_all_active": {
+          "on": 0.4169015230064736,
+          "off": 0.371984516322385
+        },
+        "interpretation": "NO_WSL2_GAIN_REPRODUCED_IN_SINGLE_MATCHED_PAIR; CAUSAL_DIRECTION_NOT_ESTABLISHED",
+        "repeat": "PARK_EXTRA_BAAB_UNLESS_DECISION_REQUIRES",
+        "product_acceptance": false,
+        "owner_acceptance": "HOLD",
+        "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_e_20261204T064200Z-306006/pair.json"
       }
     },
     "i1_pose_repair": {
@@ -1053,7 +1158,7 @@
       "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_owner_20261204T062500Z-306004/join.json"
     },
     "i2_reuse_plan": {
-      "status": "BASELINE_REUSE_CONDITIONAL",
+      "status": "PHYSICAL_REPLAY_PASS_RUNTIME_EQUIVALENCE_PENDING",
       "baseline_candidate": "I1_E_A_ON",
       "requirements": [
         "independent physical QA from original ECM ON archive",
@@ -1061,7 +1166,53 @@
         "same runtime behavior except authorized MPPI batch",
         "new MPPI1500 live parameter and strict physical proof"
       ],
-      "repeat_existing_baseline_only_if_contract_mismatch": true
+      "repeat_existing_baseline_only_if_contract_mismatch": true,
+      "baseline": {
+        "scope": "I2_BASELINE_EXISTING_A_ON_PHYSICAL_REPLAY_ONLY",
+        "source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+        "run_id": "20261204T064200Z-306005",
+        "archive_sha256": "5abc7cde0e0c634e89afe5740375e0e322e70379578e68a6f4bf2ff0913a2c20",
+        "strict_step_receipt_sha256": "ce644b25725ed5a71149023b65ae366ed2d1899a8c8ee2204ad766dd51d4564d",
+        "independent_b_receipt_sha256": "dcd0d6bf5b2a04dfbe25fbc0089acf818e9c2e851593b43c4bd10708e1003233",
+        "status": "PHYSICAL_REPLAY_PASS_BASELINE_REUSE_CANDIDATE",
+        "samples": [
+          43538,
+          68125,
+          66668
+        ],
+        "ground_steps": [
+          43538,
+          68125,
+          66668
+        ],
+        "tray_steps_loaded": 68125,
+        "loaded_center_max_m": 0.0029760346683204925,
+        "loaded_mast_min_m": 0.010036517813366841,
+        "clearance_min_m": [
+          0.2971254111983572,
+          0.41310554708887126,
+          0.3600694779587836
+        ],
+        "registration_max_m": [
+          0.023687669398755263,
+          0.035193393279401027,
+          0.032386294487491224
+        ],
+        "tail": {
+          "line": 219633,
+          "sim_ns": 219632000000,
+          "last_leg_end_ns": 214528000000,
+          "fields": 12,
+          "sha256": "5245e0eee8e541312bd711d40caf811c7ffcd3f37c4cd96bad160448ecf57a78",
+          "raw_sha256": "ed983c6e3374d3bcc711e01ee50a00cf32d52fb9c1e5dba16206b1665c6aa84c",
+          "derivative_sha256": "8f35e20acb874e9cd9bd9264788fe505adf19f57fb570efb18d4e3ea67cdc591"
+        },
+        "full_product_b": "NOT_RUN",
+        "product_acceptance": false,
+        "shutdown": "RED",
+        "remaining": "I2 runtime equivalence and candidate actual live batch / safety / independent physical QA"
+      },
+      "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_e_20261204T064200Z-306006/i2_baseline_physical.json"
     }
   }
 }

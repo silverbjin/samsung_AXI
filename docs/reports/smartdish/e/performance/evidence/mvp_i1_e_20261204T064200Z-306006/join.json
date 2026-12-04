@@ -1,0 +1,48 @@
+{
+  "scope": "OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY",
+  "arm": "B_OFF",
+  "source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+  "run_id": "20261204T064200Z-306006",
+  "job_id": "job_6644cd4c3f03",
+  "exit_code": 1,
+  "wall_s": 553.74,
+  "archive_sha256": "f77b0cadf43af24488e41d22a927ec0c3fcb54fb291f7a62ca2bd4b0ca37c194",
+  "archive_bytes": 135402435,
+  "internal_files": 148,
+  "archive_index_verified": true,
+  "review_sha256": "abf46f6776ddf569b95f0e6b5b838be7257871c5267dab470bb1c7a39183725d",
+  "route": [
+    "SUCCEEDED",
+    "SUCCEEDED",
+    "SUCCEEDED"
+  ],
+  "stop_review": "RAW_STOP_DWELL_REPLAY_PASS_ALL_THREE",
+  "stop_dwell_s": [
+    1.314813375,
+    1.335747255,
+    1.311022134
+  ],
+  "loaded_entity_ids": [
+    158,
+    163,
+    168
+  ],
+  "direct_velocity_commands": 0,
+  "detailed_ecm": false,
+  "rtf_native": {
+    "TO_TABLE": 0.47516192162245313,
+    "TO_RETURN": 0.28014004509959073,
+    "TO_HOME": 0.45959277951412314,
+    "ALL_ACTIVE": 0.371984516322385
+  },
+  "cpu_per_sim_s": {
+    "TO_TABLE": 20.15229979756132,
+    "TO_RETURN": 32.61044734648512,
+    "TO_HOME": 21.27370239069176
+  },
+  "first_error": "E_LAUNCH_CHILD_EXIT_UNPROVEN",
+  "strict_b": "NOT_RUN",
+  "owner_acceptance": "HOLD",
+  "product_acceptance": false,
+  "goal_pass": false
+}

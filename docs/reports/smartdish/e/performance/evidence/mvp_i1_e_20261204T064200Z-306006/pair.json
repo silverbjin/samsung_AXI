@@ -1,0 +1,59 @@
+{
+  "scope": "OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY",
+  "source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+  "reviewer_sha": "1714514a22bfd200025c2cf14485076ab186d004",
+  "review_sha256": "959aa073d0855524c42e53ebc64dca0e24ee982f174391e43fcfd88259a7e650",
+  "decision": "HOLD_PARTIAL_COMPARISON",
+  "fingerprint_match": 13,
+  "normalized_params_sha256": "424a1e15861feb460e773884929cbe5c5cd0050748e283c74c4ed9e13227722b",
+  "legs": {
+    "TO_TABLE": {
+      "decision": "MATCHED_DIAGNOSTIC",
+      "on": 0.5054615125336596,
+      "off": 0.47516192162245313,
+      "effect_pp": -3.0299590911206433,
+      "route": {
+        "start_m": 0,
+        "end_m": 0.006716211897502634,
+        "max_resampled_m": 0.018452119744948786,
+        "length_relative": 0.000860923604904692,
+        "matched": true
+      }
+    },
+    "TO_RETURN": {
+      "decision": "MATCHED_DIAGNOSTIC",
+      "on": 0.3070544552721036,
+      "off": 0.28014004509959073,
+      "effect_pp": -2.6914410172512895,
+      "route": {
+        "start_m": 0.006716211897502634,
+        "end_m": 0.005547009343717655,
+        "max_resampled_m": 0.05018564619013824,
+        "length_relative": 0.0035491663319863354,
+        "matched": true
+      }
+    },
+    "TO_HOME": {
+      "decision": "HOLD_ROUTE_MISMATCH",
+      "on": 0.5480052143886113,
+      "off": 0.45959277951412314,
+      "effect_pp": null,
+      "route": {
+        "start_m": 0.005547009343717655,
+        "end_m": 0.12033710542759019,
+        "max_resampled_m": 0.23210869690519487,
+        "length_relative": 0.07523877669274014,
+        "matched": false
+      }
+    }
+  },
+  "all_active": null,
+  "observed_all_active": {
+    "on": 0.4169015230064736,
+    "off": 0.371984516322385
+  },
+  "interpretation": "NO_WSL2_GAIN_REPRODUCED_IN_SINGLE_MATCHED_PAIR; CAUSAL_DIRECTION_NOT_ESTABLISHED",
+  "repeat": "PARK_EXTRA_BAAB_UNLESS_DECISION_REQUIRES",
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD"
+}

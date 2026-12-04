@@ -1,0 +1,45 @@
+{
+  "scope": "I2_BASELINE_EXISTING_A_ON_PHYSICAL_REPLAY_ONLY",
+  "source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+  "run_id": "20261204T064200Z-306005",
+  "archive_sha256": "5abc7cde0e0c634e89afe5740375e0e322e70379578e68a6f4bf2ff0913a2c20",
+  "strict_step_receipt_sha256": "ce644b25725ed5a71149023b65ae366ed2d1899a8c8ee2204ad766dd51d4564d",
+  "independent_b_receipt_sha256": "dcd0d6bf5b2a04dfbe25fbc0089acf818e9c2e851593b43c4bd10708e1003233",
+  "status": "PHYSICAL_REPLAY_PASS_BASELINE_REUSE_CANDIDATE",
+  "samples": [
+    43538,
+    68125,
+    66668
+  ],
+  "ground_steps": [
+    43538,
+    68125,
+    66668
+  ],
+  "tray_steps_loaded": 68125,
+  "loaded_center_max_m": 0.0029760346683204925,
+  "loaded_mast_min_m": 0.010036517813366841,
+  "clearance_min_m": [
+    0.2971254111983572,
+    0.41310554708887126,
+    0.3600694779587836
+  ],
+  "registration_max_m": [
+    0.023687669398755263,
+    0.035193393279401027,
+    0.032386294487491224
+  ],
+  "tail": {
+    "line": 219633,
+    "sim_ns": 219632000000,
+    "last_leg_end_ns": 214528000000,
+    "fields": 12,
+    "sha256": "5245e0eee8e541312bd711d40caf811c7ffcd3f37c4cd96bad160448ecf57a78",
+    "raw_sha256": "ed983c6e3374d3bcc711e01ee50a00cf32d52fb9c1e5dba16206b1665c6aa84c",
+    "derivative_sha256": "8f35e20acb874e9cd9bd9264788fe505adf19f57fb570efb18d4e3ea67cdc591"
+  },
+  "full_product_b": "NOT_RUN",
+  "product_acceptance": false,
+  "shutdown": "RED",
+  "remaining": "I2 runtime equivalence and candidate actual live batch / safety / independent physical QA"
+}

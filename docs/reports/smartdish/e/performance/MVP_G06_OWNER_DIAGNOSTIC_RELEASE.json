@@ -17,7 +17,7 @@
   "scope": "OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY",
   "strict_b": "NOT_RUN",
   "product_acceptance": false,
-  "local_dispatch_authorized": true,
+  "local_dispatch_authorized": false,
   "sentinelx_profile": "MVP_LIGHT_INTEGRATED",
   "optimization_flags": {
     "SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER": "1",
@@ -33,12 +33,13 @@
   "host": "DESKTOP-EDHHFAG",
   "wall_limit_s": 1200,
   "owner_acceptance": "HOLD",
-  "local_runtime": "EXACT_PAIR_A_THEN_B_ONLY",
+  "local_runtime": "I1_E_PAIR_TERMINAL_JOINED_NO_REDISPATCH",
   "ecm_comparison": {
     "scope": "OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY",
     "arms": {
       "A_ON": "20261204T064200Z-306005",
       "B_OFF": "20261204T064200Z-306006"
     }
-  }
+  },
+  "terminal_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_e_20261204T064200Z-306006/pair.json"
 }
