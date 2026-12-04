@@ -1,0 +1,4 @@
+# G04 — ECM 상세 관측 분리 병행 준비
+- 활성 OFF CI 47261093066 / 5ce403f99daf6afc60e4ee18777ee064527b5a2b 변경 없음. 준비 branch feat/smartdish-mvp-ecm-screen-prep / candidate 0a442db29a13cf3494ab1fe9bcf61c1d24806454.
+- C++ Observer Configure와 PostUpdate에서 상세 TSV 옵션을 분리했다. 기본 true, 기존 full XML 유지. false는 transport tap을 유지하는 명시적 진단 후보; 실제 motion runtime에서는 미사용. 물리 solver/Contact sensor/bridge/정확한 Pose/TF/STOP guard는 불변. strict B/ECM acceptance gate 그대로 유지.
+- 독립 Python unittest 5/5 PASS: default exact XML(transport on/off), reduced retains transport, both-off rejection, invalid type, duplicate. 로컬 검수 파일 git blob SHA와 원격 tree 일치: module 1ed5fe8571a0b132b86e4073f05b57e1580c4f32, tests 771d41a7813538298be012239609eb9a2d598208. C++ Gazebo build 및 actual runtime 미검수. Source admission/strict evidence 분리 및 matched screen은 active terminal JOIN 이후. 실제 RTF 개선 없음/미측정, Owner HOLD. 새 오케스트레이터 개발 없음.
