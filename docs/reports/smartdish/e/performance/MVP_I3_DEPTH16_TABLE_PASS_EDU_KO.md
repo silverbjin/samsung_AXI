@@ -1,0 +1,3 @@
+# I3 Depth16 TO_TABLE 실제 격리 무손실 검수
+
+job_d481dff891ef exit0, 83.87초. 같은 I2 원본 89740개 전량 발행/수신/IPC committed, ordered CDR digest 일치. QoS0, pump high-water11, settle250.324ms. terminal 및 5개 참조 원본 SHA, exact binary 검증. 신규 reviewer 6+5 tests PASS. 기존 independent_review.json의 sorted-key canonical SHA 21d524d138765529a44740753a6c5c3993ef141a20f35c45498dcc8520931ff6; 재생성 결과와 JSON 값 및 canonical bytes 동일, 원본 보존. Depth5 TO_RETURN PASS와 합산하지 않는다. 동일 depth16 바이너리로 TO_RETURN/TO_HOME만 실행, TO_TABLE 재실행 금지. 이전 RED 및 MPPI1500 수동 승인, product QoS/STOP/CM 유지. 격리 성공은 live safety/product acceptance가 아니다. 다음 단계는 동일 설정 전체 격리 evidence JOIN 및 MVP 전용 live admission 준비.
