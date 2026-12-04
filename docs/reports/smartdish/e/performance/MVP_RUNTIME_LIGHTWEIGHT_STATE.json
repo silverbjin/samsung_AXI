@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_G01_STOP_ODOM_NATIVE_RETRY_TERMINAL_JOIN",
+    "status": "READY_MVP_G01_CAPTURE_COMMON_STALL_EXISTING_SOURCE_DIAGNOSTIC",
     "claim": null,
     "job": null
   },
@@ -130,7 +130,7 @@
       "join_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_g01_wiring_ci_47249978112/join.json"
     },
     "native_ci": {
-      "status": "STOP_ODOM_NATIVE_RETRY_REQUESTED",
+      "status": "STOP_ODOM_NATIVE_RED_COMMON_MULTISTREAM_STALL_JOINED",
       "scope": "ONE_CI_DOUBLE_ACTUAL_GAZEBO_CANDIDATE_NOT_ACCEPTANCE",
       "workflow": ".github/workflows/smartdish-mvp-g01-native.yml",
       "claim_id": null,
@@ -349,7 +349,7 @@
         "status": "REQUIRED_AND_CURRENT_FAULT_AUDITED"
       },
       "stop_odom_repair": {
-        "status": "PRE_MISSION_FIXTURE_RED_JOINED_TEST_ONLY_RETRY",
+        "status": "NATIVE_RETRY_RED_COMMON_RECEIVE_GAP_NOT_A_ONLY",
         "scope": "MVP_STOP_ODOM_FIFO",
         "additional_ai_calls": 0,
         "product_acceptance": false,
@@ -357,7 +357,34 @@
         "original_monitor_unchanged": true,
         "preflight_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_stop_preflight_47257147283/join.json"
       },
-      "actual_live_terminal_transports": 2
+      "actual_live_terminal_transports": 3,
+      "latest_terminal": {
+        "source_sha": "5d0490ca8db91e5889e12ef73f2fdaabf1a27609",
+        "run_id": 47257370965,
+        "attempt": 1,
+        "job_id": 144787959129,
+        "terminal_job_id": 144790455872,
+        "artifact_id": 15805558762,
+        "terminal_artifact_id": 15804272327,
+        "artifact_sha256": "85780c399f9c2f62bcefa89a0fa10a98edaa96767630091304682bbd24517d92",
+        "terminal_artifact_sha256": "66124fc33c07390a7484ddffd8e59183d233c758e73d8a7239b54f3a8022af10",
+        "archive_sha256": "ef5b17a2d3db661639b042987f1decbc21389716ee37470255f6097f96784b2b",
+        "terminal_receipt_sha256": "f5cb0e8f8b10e56b103735d12c076388f96e4a76d41dc84c16d34366ba2691af",
+        "raw_files": 119,
+        "crc_verified": true,
+        "result": "failure",
+        "first_fault": "RuntimeError('QW08_STOP_OR_AUTHORITY')",
+        "next_work": "ANALYZE_FIRST_RED",
+        "product_acceptance": false
+      },
+      "level5_continuation": {
+        "status": "AUTOMATIC_CONTROLLER_RECONCILE_AND_NEXT_WORK_PROVEN",
+        "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_level5_next_47259171521/join.json",
+        "controller_head": "8d299cabe78b04becd0cef662c6479cebebbdf0b",
+        "automatic_controller_ledger": true,
+        "automatic_product_mirror": false,
+        "full_autonomous_repair_cycles": 0
+      }
     }
   }
 }
