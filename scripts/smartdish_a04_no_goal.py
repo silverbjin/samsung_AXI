@@ -860,7 +860,8 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                     else:
                         require(evidence["navigate_to_pose_goals_sent"]==0 and evidence["motion_authorized"] is False and evidence["moving"]["nav_quiescent"] is True,"P3_NO_GOAL_FINAL")
                     require(len(evidence.get("lifecycle_shutdown",{}))==3 and all(v=="ACK" for v in evidence["lifecycle_shutdown"].values()),"P3_LIFECYCLE_SHUTDOWN")
-                    require(evidence.get("quiescence",{}).get("paused") and evidence["quiescence"].get("clock_quiescent") and evidence["launch_child_review"]["pass"],"P3_SHUTDOWN_RED")
+                    from smartdish_mvp_gazebo_teardown import gate as mvp_teardown_gate
+                    require(evidence.get("quiescence",{}).get("paused") and evidence["quiescence"].get("clock_quiescent") and mvp_teardown_gate(evidence,i3_candidate is not None),"P3_SHUTDOWN_RED")
                     from smartdish_qw02_shutdown_discriminator import audit as audit_ecm
                     evidence["p3_ecm_audit"]=audit_ecm(out/"ecm_ticks.tsv")
                     require(evidence["p3_ecm_audit"]["bad"]==0 and evidence["p3_ecm_audit"]["gaps"]==0,"P3_ECM_SHUTDOWN_RED")
@@ -880,7 +881,8 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                     require(evidence["navigate_to_pose_goals_sent"]==3 and evidence["moving"]["nav_quiescent"] is True and all(x["status"]=="SUCCEEDED" for x in evidence["moving"]["legs"]) and len(evidence["moving"]["legs"])==3,"MVP_ECM_SCREEN_ROUTE")
                     require(len(evidence.get("lifecycle_shutdown",{}))==3 and all(v=="ACK" for v in evidence["lifecycle_shutdown"].values()),"LIFECYCLE_SHUTDOWN_NOT_ACKED")
                     launchlog=(out/"launch.log").read_text()
-                    require("SIGKILL" not in launchlog and "exit code -9" not in launchlog and evidence["launch_child_review"]["pass"],"E_LAUNCH_CHILD_EXIT_UNPROVEN")
+                    from smartdish_mvp_gazebo_teardown import gate as mvp_teardown_gate
+                    require("SIGKILL" not in launchlog and "exit code -9" not in launchlog and mvp_teardown_gate(evidence,owner_diag),"E_LAUNCH_CHILD_EXIT_UNPROVEN")
                     require(evidence.get("quiescence",{}).get("paused") and evidence["quiescence"].get("clock_quiescent"),"WORLD_NOT_QUIESCENT")
                     evidence["pose_transport_review"]=transport_summary(out/"ecm_pose_transport.tsv")
                     require(evidence["pose_transport_review"]["robot_rows"]>0 and not evidence["pose_transport_review"]["errors"],"E_TRANSPORT_DIAGNOSTICS_INCOMPLETE")

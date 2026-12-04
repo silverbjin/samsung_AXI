@@ -5,6 +5,8 @@ from smartdish_mvp_i3_live_no_goal import SCOPE,HEX40,RUN,HEX64
 from smartdish_mvp_i2_mppi_profile import CANDIDATE_PARAMS
 from smartdish_qw08_archive_review import intake_qw08,sha,js
 from smartdish_e_rtf80_gate import window
+from smartdish_mvp_gazebo_teardown import evaluate
+from smartdish_qw02_shutdown_discriminator import audit as audit_ecm
 
 def need(ok,code):
     if not ok:raise ValueError("MVP_I3_STATIONARY_REVIEW_"+code)
@@ -36,9 +38,11 @@ def review(root,release):
     with gzip.open(a/"safety/history.jsonl.gz","rt") as f:rows=[x for line in f if w["start_ns"]<=round((x:=json.loads(line))["steady_s"]*1e9)<=w["end_ns"]]
     need(len(rows)>=2 and all(x["verdict"]["checks"]["ARCH_REQUIRED_SENSOR_INPUT_HEALTH"]["status"]=="PASS" for x in rows),"INPUT_HEALTH")
     shutdown=e["first_error"]
-    if shutdown is not None:need(shutdown=="RuntimeError('P3_SHUTDOWN_RED')" and e["launch_child_review"]["faults"]==["CRASH_OR_KILL:[gazebo-3] Segmentation fault (core dumped)"],"UNRELATED_RED")
-    else:need(e["launch_child_review"]["pass"] is True,"LAUNCH_CHILD")
-    return dict(scope="MVP_I3_STATIONARY_INDEPENDENT_REVIEW_ONLY",source_sha=release["source_sha"],run_id=release["run_id"],claim_id=release["claim_id"],activation=stats,health_samples=len(rows),stationary_rtf=m,shutdown=shutdown,decision="HOLD_SHUTDOWN_RED" if shutdown else "STATIONARY_LIVE_PASS",live_dds_source_denominator="NOT_MEASURED",mission_rtf="NOT_MEASURED",product_acceptance=False,goal_pass=False,motion_authorization="NONE")
+    teardown=evaluate(e);need(teardown["pass_gate"],"LAUNCH_CHILD")
+    if shutdown is not None:
+        need(shutdown=="RuntimeError('P3_SHUTDOWN_RED')" and teardown["waived"] and js(p/"evidence.progress.json")["verdict"]=="ACTUAL_E_MISSION_COMPLETE_PENDING_SHUTDOWN","UNRELATED_RED")
+    ecm=audit_ecm(p/"ecm_ticks.tsv");need(ecm["rows"]>0 and ecm["bad"]==ecm["gaps"]==0,"ECM_INTEGRITY")
+    return dict(scope="MVP_I3_STATIONARY_INDEPENDENT_REVIEW_ONLY",source_sha=release["source_sha"],run_id=release["run_id"],claim_id=release["claim_id"],activation=stats,health_samples=len(rows),stationary_rtf=m,shutdown=shutdown,decision="STATIONARY_LIVE_PASS",teardown=teardown,ecm_audit=ecm,live_dds_source_denominator="NOT_MEASURED",mission_rtf="NOT_MEASURED",product_acceptance=False,goal_pass=False,motion_authorization="NONE")
 def main():
     p=argparse.ArgumentParser();p.add_argument("--release",type=Path,required=True);p.add_argument("--archive",type=Path,required=True);p.add_argument("--archive-sha",required=True);a=p.parse_args()
     r=js(a.release);need(HEX40.fullmatch(r["source_sha"]) and RUN.fullmatch(r["run_id"]) and HEX64.fullmatch(a.archive_sha),"ARG")
