@@ -26,8 +26,11 @@ int main(int argc,char**argv){U n=0,committed=0,events=0;std::string receipt=arg
 try{
 std::string domain=std::getenv("ROS_DOMAIN_ID")?:""; bool legacy_owner=std::string(std::getenv("SMARTDISH_P4_NATIVE_MODE")?:"")=="B_NATIVE" && (std::string(std::getenv("SMARTDISH_QW_P3_PHASE")?:"")=="NO_GOAL" || (std::string(std::getenv("SMARTDISH_QW_P3_PHASE")?:"")=="ROUTE" && std::string(std::getenv("SMARTDISH_QW_P4_FACTOR")?:"")=="NATIVE_SENSOR_CONTACT" && std::string(std::getenv("SMARTDISH_QW_P3_ARM")?:"")=="B1_LOADED")) && std::string(std::getenv("SMARTDISH_E_MODEL_MODE")?:"")=="off" && std::regex_match(domain,std::regex("[0-9]+")) && std::stoi(domain)>=80 && std::stoi(domain)<=179;
 const auto flag=std::string(std::getenv("SMARTDISH_MVP_I3_LIVE_NO_GOAL")?:"");
-const bool mvp=flag=="1" && !legacy_owner && std::string(std::getenv("SMARTDISH_QW_P3_PHASE")?:"")=="NO_GOAL" && std::string(std::getenv("SMARTDISH_E_MODEL_MODE")?:"")=="off" && std::regex_match(domain,std::regex("[0-9]+")) && std::stoi(domain)>=80 && std::stoi(domain)<=179 && std::string(std::getenv("SMARTDISH_P4_NATIVE_MODE")?:"").empty() && std::string(std::getenv("SMARTDISH_MVP_I3_DIAGNOSTIC_DEPTH")?:"").empty();
-need(flag.empty()||mvp,"MVP_I3_LIVE_SCOPE");const bool owner=legacy_owner||mvp;
+const auto routeflag=std::string(std::getenv("SMARTDISH_MVP_I3_LIVE_ROUTE")?:"");
+const bool stationary=flag=="1" && routeflag.empty() && std::string(std::getenv("SMARTDISH_QW_P3_PHASE")?:"")=="NO_GOAL";
+const bool route=routeflag=="1" && flag.empty() && std::string(std::getenv("SMARTDISH_QW_P3_PHASE")?:"").empty() && std::string(std::getenv("SMARTDISH_E_MVP_OWNER_ECM_DIAG")?:"")=="1" && std::string(std::getenv("SMARTDISH_E_SENTINELX_OFF_PROFILE")?:"")=="MVP_LIGHT_INTEGRATED" && std::string(std::getenv("SMARTDISH_E_SENTINELX_DEV_OFF")?:"")=="1" && std::string(std::getenv("SMARTDISH_E_OWNER_CONSENT")?:"")=="YES-E-OFF-TEST-GO";
+const bool mvp=(stationary||route) && !legacy_owner && std::string(std::getenv("SMARTDISH_E_MODEL_MODE")?:"")=="off" && std::regex_match(domain,std::regex("[0-9]+")) && std::stoi(domain)>=80 && std::stoi(domain)<=179 && std::string(std::getenv("SMARTDISH_P4_NATIVE_MODE")?:"").empty() && std::string(std::getenv("SMARTDISH_MVP_I3_DIAGNOSTIC_DEPTH")?:"").empty();
+need((flag.empty()&&routeflag.empty())||mvp,"MVP_I3_LIVE_SCOPE");const bool owner=legacy_owner||mvp;
 need(getuid()!=0&&(domain=="231"||owner)&&std::string(std::getenv("ROS_AUTOMATIC_DISCOVERY_RANGE")?:"")=="LOCALHOST","SCOPE");
 need(argc>=8 && argc<=78 && argc%2==0,"ARGS");fd=std::stoi(argv[1]);U expected=std::stoull(argv[2]),session=std::stoull(argv[5]);need(expected<=30000&&session!=0,"COUNT");
 need(!mvp||expected==0,"MVP_I3_LIVE_CONTINUOUS");

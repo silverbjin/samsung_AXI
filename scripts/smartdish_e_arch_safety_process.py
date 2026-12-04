@@ -74,7 +74,7 @@ def main():
     from smartdish_qw_p4_native_owner import admit
     p4=admit(os.environ,source,run)
     if p4!=c.get("p4_native_release"):raise ValueError("P4_NATIVE_CONFIG")
-    from smartdish_mvp_i3_live_no_goal import admit as i3_admit,require_binary
+    from smartdish_mvp_i3_live_route import admit_native as i3_admit,require_binary
     i3=i3_admit(os.environ,source,run)
     if i3!=c.get("mvp_i3_native_release"):raise ValueError("MVP_I3_NATIVE_CONFIG")
     native_args=None

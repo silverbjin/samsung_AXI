@@ -52,6 +52,13 @@ def release(root,pin):
         arm_for_run(row,os.environ.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID"))
     if row.get("i2_mppi") is not None:
         need(delegated(os.environ) and os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE")==INTEGRATED,"MVP_I2_DELEGATED_SCOPE")
+    from smartdish_mvp_i3_live_route import requested as route_requested,check_release as route_check
+    from smartdish_mvp_i3_live_admission import prepare as prior_prepare,LEDGER
+    route=route_requested(os.environ)
+    need(route==(row.get("i3_route") is not None),"MVP_I3_ROUTE_FLAG_RELEASE")
+    if route:
+        route_check(row,json.loads((root/LEDGER).read_bytes()),prior_prepare(root),pin,os.environ.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID"),row["tested_source_sha"])
+        return row
     i2=i2_admission(row,pin,os.environ.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID"),root)
     if os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE")==INTEGRATED:
         need(row.get("optimization_flags")==OPT_FLAGS and row.get("mppi_batch")== (1500 if i2 else 2000) and row.get("native_ingress")=="HOLD_FULL_ROUTE" and row.get("odom_boundary")=="I1_SHARED_ORIGINAL_ODOM","MVP_OWNER_DIAG_INTEGRATED_RELEASE")

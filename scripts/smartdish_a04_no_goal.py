@@ -207,16 +207,23 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         from smartdish_mvp_i3_live_admission import read as i3_read,LEDGER
         i3_candidate=i3_admit(os.environ,owner["pin"],owner["run_id"],root)
         i3_ledger,_=i3_read(root,LEDGER)
-    ecm_pair_arm=None;i2_candidate=None
+    ecm_pair_arm=None;i2_candidate=None;i3_route=None
     if owner_diag:
         from smartdish_mvp_owner_ecm_diag import release as owner_diag_release
         from smartdish_mvp_ecm_ab import arm_for_run
         _release=owner_diag_release(Path(__file__).resolve().parents[1],owner["pin"])
         from smartdish_mvp_i2_mppi_profile import admission as i2_admission
-        i2_candidate=i2_admission(_release,owner["pin"],owner["run_id"],Path(__file__).resolve().parents[1])
+        if _release.get("i3_route") is not None:
+            from smartdish_mvp_i3_live_route import admit as route_admit
+            from smartdish_mvp_i3_live_admission import read as i3_read,LEDGER
+            root=Path(__file__).resolve().parents[1]
+            i3_route=route_admit(os.environ,owner["pin"],owner["run_id"],root)
+            require(i3_route is not None and i3_candidate is None,"MVP_I3_ROUTE_ADMISSION")
+            i3_ledger,_=i3_read(root,LEDGER)
+        else:i2_candidate=i2_admission(_release,owner["pin"],owner["run_id"],Path(__file__).resolve().parents[1])
         if _release.get("ecm_comparison") is not None:
             ecm_pair_arm=arm_for_run(_release,os.environ["SMARTDISH_E_DIAGNOSTIC_RUN_ID"])
-    detailed_ecm=True if i2_candidate is not None else (ecm_pair_arm["detailed_ecm"] if ecm_pair_arm is not None else not ecm_screen)
+    detailed_ecm=True if i2_candidate is not None or i3_route is not None else (ecm_pair_arm["detailed_ecm"] if ecm_pair_arm is not None else not ecm_screen)
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     evidence={"scope":"ACTUAL_NAV2_COMPUTE_PATH_ONLY_NO_MOTION","mode":a.mode,
               "source_sha":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
@@ -276,6 +283,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             if ecm_pair_arm is not None:evidence["mvp_ecm_comparison"]=ecm_pair_arm
             if i2_candidate is not None:evidence["mvp_i2_admission"]=i2_candidate
             if i3_candidate is not None:evidence["mvp_i3_stationary_admission"]=i3_candidate
+            if i3_route is not None:evidence["mvp_i3_route_admission"]=i3_route
             evidence["observer_plugin_sha256"]=sha(a.observer_plugin)
         bridgefile=static/"live_bridge.yaml";bridgefile.write_text(yaml.safe_dump(bridge,sort_keys=False))
         params=static/"live_nav2.yaml";config=overlay(a.params,params)
@@ -300,7 +308,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                     from smartdish_qw_to_return_p3_runtime import verify_route_release
                     release=verify_route_release(os.environ,owner)
                     config,evidence["p4_profile"]=apply_profile(config,evidence["nav_recovery_policy"],release)
-                elif i3_candidate is not None:
+                elif i3_candidate is not None or i3_route is not None:
                     from smartdish_mvp_promoted_mppi import prepare_promoted
                     config,evidence["mvp_i3_promoted_profile"]=prepare_promoted(config,evidence["nav_recovery_policy"],i3_ledger,owner["pin"],owner["run_id"])
                 elif i2_candidate is not None:

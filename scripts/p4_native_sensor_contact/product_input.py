@@ -9,7 +9,7 @@ from .ingress_reader import IngressFault
 
 def make_native_input(state, sources, projection, *, binary, out, session, prefix, owner_release=None, mvp_release=None):
     if mvp_release is not None:
-        from smartdish_mvp_i3_live_no_goal import admit,require_binary
+        from smartdish_mvp_i3_live_route import admit_native as admit,require_binary
         if owner_release is not None or prefix!="" or mvp_release!=admit(os.environ,mvp_release["source_sha"],mvp_release["run_id"]) or projection is None:
             raise ValueError("MVP_I3_NATIVE_INPUT_SCOPE")
         require_binary(binary,mvp_release)
