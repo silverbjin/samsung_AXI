@@ -24,7 +24,8 @@ if [[ "$MODE" == prepare ]]; then
   # Only the installer and evidence mount. No repository checkout, tokens or secrets inside this container.
   docker run --platform linux/amd64 --name "$NAME" --network host --entrypoint /bin/bash \
     -e GITHUB_ACTIONS=true -e SMARTDISH_CI_APT_LOG_DIR=/evidence \
-    -v "$ROOT/scripts/smartdish_e_ci_apt.sh:/ci/apt.sh:ro" -v "$EVD:/evidence" \
+    -v "$ROOT/scripts/smartdish_e_ci_apt.sh:/ci/apt.sh:ro" \
+    -v "$ROOT/scripts/smartdish_e_ci_apt_policy.sh:/ci/smartdish_e_ci_apt_policy.sh:ro" -v "$EVD:/evidence" \
     "$BASE" -Eeuo pipefail -c '
       bash /ci/apt.sh "$@"
       dpkg-query -W -f="\${binary:Package}\t\${Version}\n" | LC_ALL=C sort > /evidence/packages.tsv

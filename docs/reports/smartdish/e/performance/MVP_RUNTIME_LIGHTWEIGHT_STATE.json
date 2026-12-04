@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_G01_NATIVE_RUNTIME_CI_TERMINAL_JOIN",
+    "status": "READY_MVP_G01_NATIVE_RUNTIME_CI_RETRY_TERMINAL_JOIN",
     "claim": null,
     "job": null
   },
@@ -130,7 +130,7 @@
       "join_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_g01_wiring_ci_47249978112/join.json"
     },
     "native_ci": {
-      "status": "REQUESTED_ON_BRANCH_PUSH",
+      "status": "RETRY_REQUESTED_APT_POLICY_MOUNT_ONLY",
       "scope": "ONE_CI_DOUBLE_ACTUAL_GAZEBO_CANDIDATE_NOT_ACCEPTANCE",
       "workflow": ".github/workflows/smartdish-mvp-g01-native.yml",
       "claim_id": null,
@@ -138,7 +138,33 @@
       "run_id": null,
       "source_sha": null,
       "owner_admission": false,
-      "actual_event_driven_cycles": 0
+      "actual_event_driven_cycles": 0,
+      "prior_attempt": {
+        "source_sha": "c1d3ae6b7f62813185d55d832b61569efb4c66a8",
+        "run_id": 47250377307,
+        "attempt": 1,
+        "job_id": 144764279445,
+        "terminal_job_id": 144764499319,
+        "artifact_id": 15799300501,
+        "terminal_artifact_id": 15801265029,
+        "artifact_sha256": "41ab57f5616967dd68eef160e823e317699cde7a7399e1f630dbdadbef51754c",
+        "archive_sha256": "40b60c19f667d0c23eae2302d25878653149c0ab15c8e3a1e11a2b4ca2c7ac94",
+        "terminal_artifact_sha256": "bb2ff2c797cc9873f56131dc20f877460e14450da0f01e65a88b55963a3b1a80",
+        "terminal_receipt_sha256": "3b1c047a82df2336b40b0f4f3282dae43a4ce03ef0974a0cbb29ab9c318d55f9",
+        "crc_verified": true,
+        "raw_archive_scope": "PRE_MISSION_EMPTY_INDEX_ONLY",
+        "first_fault": "/ci/apt.sh: line 42: /ci/smartdish_e_ci_apt_policy.sh: No such file or directory",
+        "first_fault_source": "ACTUAL_CI_JOB_LOG",
+        "terminal_first_fault": null,
+        "result": "failure",
+        "terminal_result": "success",
+        "route": "ANALYZE_FIRST_RED",
+        "motion_executed": false,
+        "product_acceptance": false
+      },
+      "retry_index": 1,
+      "failure_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_g01_native_ci_47250377307/join.json",
+      "recovery_report": "docs/reports/smartdish/e/performance/MVP_G01_NATIVE_CI_APT_MOUNT_RECOVERY_EDU_KO.md"
     }
   }
 }

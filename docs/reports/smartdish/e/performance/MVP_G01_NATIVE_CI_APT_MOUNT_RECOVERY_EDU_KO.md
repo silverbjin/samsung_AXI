@@ -1,0 +1,4 @@
+# G01 Native CI — 실제 최초 장애 회수 및 최소 수정
+- PIN c1d3ae6b7f62813185d55d832b61569efb4c66a8, run 47250377307, job 144764279445 실패, terminal job 144764499319 성공 및 ANALYZE_FIRST_RED. 두 ZIP 원본 SHA/CRC 검증, TAR sidecar 일치. TAR에는 빈 SHA256SUMS만 존재, 실제 mission/pose/camera 증거 없음. terminal first_fault=null은 pre-mission 로그 누락이며 실제 job 로그에서 최초 오류 확인: /ci/apt.sh: line 42: /ci/smartdish_e_ci_apt_policy.sh: No such file or directory
+- 원인: 기존 apt.sh가 형제 policy 파일을 source하지만 dependency image prepare는 apt.sh만 단일 파일 bind mount. 수정: 동일 고정 source의 policy 파일을 지정 경로 read-only mount. 기존 apt 신뢰/미러/패키지/안전 계약 불변. 실패 로그 재회수 가능하도록 prepare console을 raw archive에 포함. 기존 component 테스트는 반복하지 않는다.
+- 기존 component route와 실패 terminal receipt를 함께 대조하고 정확한 retry parent를 검증한다. 한 번의 실제 재검수 요청. 이번 수정은 결정론적 mount 보완이며 Copilot 호출 0. 자동 external cycle/Local claim/Owner acceptance 없음. 다음: native retry terminal raw JOIN.
