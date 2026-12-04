@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/jinho/samsung_AXI_e_product_recovery/6f5dabb6ce36f76d571670fc324db3e5c4b04b89/scripts/smartdish_e_arch_safety_process.py", line 199, in <module>
+    if __name__=="__main__":raise SystemExit(main())
+                                             ^^^^^^
+  File "/home/jinho/samsung_AXI_e_product_recovery/6f5dabb6ce36f76d571670fc324db3e5c4b04b89/scripts/smartdish_e_arch_safety_process.py", line 132, in main
+    if observer.native_input and observer.native_input.reader.fault:raise RuntimeError(observer.native_input.reader.fault)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ARCH_NATIVE_INGRESS_EOF

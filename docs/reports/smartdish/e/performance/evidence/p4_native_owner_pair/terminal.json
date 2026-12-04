@@ -1,0 +1,32 @@
+{
+  "scope": "STATIONARY_PAIR_ONLY",
+  "source": "6f5dabb6ce36f76d571670fc324db3e5c4b04b89",
+  "terminals": [
+    {
+      "mode": "A_PYTHON",
+      "run": "20261203T235627Z-300014",
+      "exit_code": 1,
+      "window": true,
+      "perf": true,
+      "cleanup": {
+        "before": [],
+        "forced_pids": [],
+        "remaining": [],
+        "clean": true
+      }
+    },
+    {
+      "mode": "B_NATIVE",
+      "run": "20261203T235627Z-300015",
+      "exit_code": 1,
+      "window": false,
+      "perf": true,
+      "cleanup": {
+        "before": [],
+        "forced_pids": [],
+        "remaining": [],
+        "clean": true
+      }
+    }
+  ]
+}

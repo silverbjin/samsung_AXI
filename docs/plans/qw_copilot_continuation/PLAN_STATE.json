@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U04",
-    "status": "READY_P4_NATIVE_OWNER_NO_GOAL_EXECUTION_CONTRACT"
+    "status": "WAIT_P4_NATIVE_MATCHED_ROUTE_TERMINAL_DIRECT_JOIN"
   },
   "units": [
     {
@@ -1289,5 +1289,19 @@
     "dispatch_authorized": false,
     "product_acceptance": false,
     "report": "docs/reports/smartdish/e/automation/QW_P4_NATIVE_RTF_PRIORITY_DIRECT_JOIN_EDU_KO.md"
+  },
+  "p4_native_owner_route_handoff": {
+    "scope": "DIRECT_PRODUCT_EVIDENCE_JOIN_NOT_EVENT_DRIVEN",
+    "product_pin": "b79fee6ec0a9e3a9b6e77d907d3f9c4dca40c648",
+    "runtime_pin": "87c349722c14d34f19e00dbd483e4feae5152074",
+    "release_join": "fb247a5ed386a41fbb6a719f738a015cbd4d4dad",
+    "stationary_receipt_sha256": "93c3967d3fab61cc26ca4729b69ff0557a50b0e37d916c16f83f508d34277cd2",
+    "stationary_delta_pp": 3.8315356988184557,
+    "job": "job_9331a3a4f9fe",
+    "observed_status": "RUNNING_A_LAUNCH",
+    "actual_event_driven_cycles": 0,
+    "actual_ai_repair_count": 0,
+    "dispatch_authorized": false,
+    "product_acceptance": false
   }
 }

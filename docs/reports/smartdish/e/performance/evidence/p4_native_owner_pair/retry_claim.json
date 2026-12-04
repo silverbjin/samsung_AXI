@@ -1,0 +1,11 @@
+{
+  "source": "15a533742cbd727013dbf08478d9a0b4a23a3af1",
+  "join": "9e69e08c08268d14f65853d4301eb7068631ca6f",
+  "arms": {
+    "B_NATIVE": {
+      "id": "P4_NATIVE_B_RETRY_15a53374_300016",
+      "mode": "B_NATIVE",
+      "run_id": "20261204T000224Z-300016"
+    }
+  }
+}

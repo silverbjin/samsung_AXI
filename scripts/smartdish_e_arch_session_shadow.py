@@ -119,6 +119,9 @@ class SessionShadow:
                 if self.p3_release is not None:config_data["p3_release"]=self.p3_release
                 if native is not None:config_data["contact_projection"]=native
                 if offline_tf:config_data["tf_evidence_mode"]="OFFLINE_AFTER_CLEAN_SUPERVISOR"
+                from smartdish_qw_p4_native_owner import admit
+                p4=admit(os.environ,self.source,self.run)
+                if p4 is not None:config_data["p4_native_release"]=p4
                 cfg.write_text(json.dumps(config_data,indent=2)+"\n")
                 self.socket,child=pair()
                 try:

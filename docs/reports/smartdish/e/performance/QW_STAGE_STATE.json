@@ -97,11 +97,31 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_NATIVE_OWNER_GUI_NO_GOAL_LAUNCH_INTEGRATION",
-    "claim": null,
-    "job": null,
+    "status": "P4_NATIVE_ROUTE_PAIR_CLAIMED",
+    "claim": {
+      "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+      "arms": {
+        "A_PYTHON": {
+          "id": "P4_NATIVE_ROUTE_A_PYTHON_20261204T001429Z",
+          "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+          "arm": "B1_LOADED",
+          "mode": "A_PYTHON",
+          "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+          "run_id": "20261204T001429Z-300017"
+        },
+        "B_NATIVE": {
+          "id": "P4_NATIVE_ROUTE_B_NATIVE_20261204T001429Z",
+          "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+          "arm": "B1_LOADED",
+          "mode": "B_NATIVE",
+          "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+          "run_id": "20261204T001429Z-300018"
+        }
+      }
+    },
+    "job": "job_9331a3a4f9fe",
     "product_acceptance": false,
-    "next_action": "Minimal Owner no-goal GUI native launch integration with exact scope/PIN admission; measure paired AI OFF RTF when admitted. Preserve existing product authority, TF, CM, sensor rates, GUI, original 640x480 and P3 HOLD. No historic 103 root cause investigation or blanket replay."
+    "next_action": "Inspect actual route pair terminal; independently join raw A/B and compare only if both pass. Preserve P3 HOLD."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -6726,6 +6746,244 @@
         "execution_origin": "CHAT_TOOL_SENTINELX",
         "sentinelx_script_job": "script_job_8a7133b0ff40450bb93630e50738bdbf",
         "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_LIVE_SAFETY_INPUT_EDU_KO.md"
+      },
+      "native_owner_no_goal_release": {
+        "scope": "P4_GUI_AI_OFF_STATIONARY_PAIR",
+        "source_sha": "15a533742cbd727013dbf08478d9a0b4a23a3af1",
+        "arms": {
+          "B_NATIVE": {
+            "id": "P4_NATIVE_B_RETRY_15a53374_300016",
+            "mode": "B_NATIVE",
+            "run_id": "20261204T000224Z-300016"
+          }
+        },
+        "motion_authorized": false,
+        "product_acceptance": false,
+        "duration_s": 30,
+        "retry_budget": 0,
+        "baseline_source": "6f5dabb6ce36f76d571670fc324db3e5c4b04b89",
+        "baseline_run": "20261203T235627Z-300014"
+      },
+      "native_owner_no_goal_initial": {
+        "release": {
+          "scope": "P4_GUI_AI_OFF_STATIONARY_PAIR",
+          "source_sha": "6f5dabb6ce36f76d571670fc324db3e5c4b04b89",
+          "arms": {
+            "A_PYTHON": {
+              "id": "P4_NATIVE_A_PYTHON_6f5dabb6_300014",
+              "mode": "A_PYTHON",
+              "run_id": "20261203T235627Z-300014"
+            },
+            "B_NATIVE": {
+              "id": "P4_NATIVE_B_NATIVE_6f5dabb6_300015",
+              "mode": "B_NATIVE",
+              "run_id": "20261203T235627Z-300015"
+            }
+          },
+          "motion_authorized": false,
+          "product_acceptance": false,
+          "duration_s": 30,
+          "local_build": "PASS",
+          "local_transport_tests": "5/5 PASS",
+          "order": [
+            "A_PYTHON",
+            "B_NATIVE"
+          ],
+          "retry_budget": 0
+        },
+        "A_review": {
+          "mode": "A_PYTHON",
+          "run_id": "20261203T235627Z-300014",
+          "source_sha": "6f5dabb6ce36f76d571670fc324db3e5c4b04b89",
+          "metrics": {
+            "native_rtf": 0.55455440436061,
+            "steady_rtf": 0.5545489673450511,
+            "native_real_to_steady": 0.9999901957039451,
+            "sim_ns": 16591000000,
+            "real_ns": 29917713879,
+            "wall_ns": 29918007204,
+            "samples": 297,
+            "start_ns": 245194171409610,
+            "end_ns": 245224173023070,
+            "covered_start_ns": 245194251267503,
+            "covered_end_ns": 245224169274707
+          },
+          "fingerprint": {
+            "world_sha256": "04ce9062501ab221adc6edfefaf88aaa18e070df356bd34f7c15c1fee3d212fe",
+            "robot_sha256": "450deb5d729ae08570ee77c33269d8ea9e1516ff4a5a7827e8ea34353423c482",
+            "bridge_sha256": "89aef8459a44ce19f23eb3906b9aca54aba70bd63a1aedcd04611926b239dade",
+            "map_sha256": "b73920d77e7e40577958b672dbf6a6fcc5e3bb1bcaeb4b018663bc5d101ef87a",
+            "localization_map_sha256": "67b40b1cbdb2eba004c8374676bb3f9cfb255d88b9be3809cd5c5f2cb8f7fc21",
+            "observer_plugin_sha256": "c78a698511d0c47a6531a62a786b0a5943a57af670d658aa214205a91c5b28dd",
+            "qw02_rviz_fps": 10,
+            "front_camera_policy": {
+              "candidate_sha256": "2669b097f5b4dda8a42172601fce4c38b157bb68cbbe6df142bb97aa555c0834",
+              "height": 480,
+              "original_sha256": "2669b097f5b4dda8a42172601fce4c38b157bb68cbbe6df142bb97aa555c0834",
+              "policy": "FRONT_RGB_30HZ_RETAINED_V2",
+              "scope": "E_PRODUCT_GENERATED_SDF_ONLY",
+              "sensor_names": [
+                "tb3_imu",
+                "hls_lfcd_lds",
+                "camera",
+                "smartdish_tray_rgb"
+              ],
+              "tray_mode": "BASELINE_640",
+              "width": 640
+            },
+            "params": "424a1e15861feb460e773884929cbe5c5cd0050748e283c74c4ed9e13227722b",
+            "packages": "36d80ca349ee46ddc26347905f1c31da93acc3e593155168ce54c19f98612078"
+          },
+          "health_samples": 590,
+          "native": null,
+          "shutdown": "RuntimeError('P3_SHUTDOWN_RED')",
+          "product_acceptance": false,
+          "tar_sha256": "a38d2b180de9e6bb5175751eb3137a79730bff50fda181efc8af5a7a7e4b10fd",
+          "internal_files": 126,
+          "expanded_bytes": 57798051,
+          "raw_spool_bytes": 37657624,
+          "intake_scope": "QW08_EXACT_NATIVE_SPOOL_CAP_STREAMED_HASHES"
+        },
+        "B_failure": {
+          "run_id": "20261203T235627Z-300015",
+          "archive_sha256": "a5e0c6e85671cdadbc3160496d4e182d548a071375aa336e14b0034bfea41580",
+          "fault": "IPC_BACKPRESSURE",
+          "received": 206,
+          "committed": 205,
+          "cleanup": "CLEAN",
+          "motion": false
+        },
+        "job": "job_e27bbc1d8eef",
+        "decision": "REPAIR_NATIVE_ONLY_RETAIN_BASELINE"
+      },
+      "native_owner_no_goal_review": {
+        "scope": "MATCHED_OWNER_GUI_STATIONARY_ONLY",
+        "receipt_sha256": "93c3967d3fab61cc26ca4729b69ff0557a50b0e37d916c16f83f508d34277cd2",
+        "receipt_path": "docs/reports/smartdish/e/performance/evidence/p4_native_owner_pair/retry_pair_review.json",
+        "baseline_source": "6f5dabb6ce36f76d571670fc324db3e5c4b04b89",
+        "baseline_run": "20261203T235627Z-300014",
+        "candidate_source": "15a533742cbd727013dbf08478d9a0b4a23a3af1",
+        "candidate_run": "20261204T000224Z-300016",
+        "baseline_rtf": 0.55455440436061,
+        "candidate_rtf": 0.5928697613487945,
+        "delta_pp": 3.8315356988184557,
+        "native_received": 39252,
+        "decision": "READY_NATIVE_ROUTE_COMPONENT_QUALIFICATION",
+        "full_mission_rtf": "NOT_MEASURED",
+        "job": "job_b0ea2fa0173a",
+        "product_acceptance": false,
+        "goal_pass": false,
+        "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_OWNER_GUI_STATIONARY_RTF_EDU_KO.md"
+      },
+      "native_owner_route_release": {
+        "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+        "factor": "NATIVE_SENSOR_CONTACT",
+        "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+        "reviewer_source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+        "ci": {
+          "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+          "run_id": "47234231967",
+          "conclusion": "success",
+          "artifact_sha_crc": "PASS",
+          "artifacts": {
+            "qw-common-contract-47234231967": {
+              "id": 15788615425,
+              "sha256": "a2900de592364ef6edb46cc3f3bffbef23ad860313060e6caa4ad99327e3130e",
+              "files": [
+                "result.json",
+                "test_smartdish_e_arch_safety_executor.py.log",
+                "test_smartdish_e_product_owner_off.py.log",
+                "test_smartdish_e_qw02_ui_event_bridge.py.log",
+                "test_smartdish_e_qw02_ui_journal.py.log",
+                "test_smartdish_e_rtf80_gate.py.log",
+                "test_smartdish_qw02_camera_policy.py.log",
+                "test_smartdish_qw02_event_ui_rtf_join.py.log",
+                "test_smartdish_qw02_table_camera_contract.py.log",
+                "test_smartdish_qw06_profile_candidate.py.log",
+                "test_smartdish_qw08_archive_review.py.log",
+                "test_smartdish_qw08_runtime.py.log",
+                "test_smartdish_qw_p3_observer_contract.py.log",
+                "test_smartdish_qw_p4_mppi.py.log",
+                "test_smartdish_qw_p4_native_route.py.log",
+                "test_smartdish_qw_to_return_p1.py.log",
+                "test_smartdish_qw_to_return_p1_review.py.log",
+                "test_smartdish_qw_to_return_p2_schedstat.py.log",
+                "test_smartdish_qw_to_return_p3_admission.py.log",
+                "test_smartdish_qw_to_return_p2.py.log",
+                "test_smartdish_qw_to_return_p3_driver.py.log",
+                "test_smartdish_qw_to_return_p3_review.py.log",
+                "test_smartdish_qw_to_return_p3_gate.py.log",
+                "test_smartdish_qw_to_return_p3_localization_start.py.log",
+                "test_smartdish_qw_to_return_p3_runtime.py.log"
+              ]
+            },
+            "qw-common-dds-tk-47234231967": {
+              "id": 15788146259,
+              "sha256": "3ce18bdc88f27b3b2c172983efaed96c9b5b1a36f13f8788ba3b8606d9f49c1c",
+              "files": [
+                "actual.log"
+              ]
+            },
+            "qw-common-terminal-47234231967": {
+              "id": 15787462220,
+              "sha256": "2b0bf6a4cad15883b0d885a82c799c82259e7b5b5be8f079f88dbdb003e2022c",
+              "files": [
+                "result.json"
+              ]
+            }
+          }
+        },
+        "local_component_pass": true,
+        "stationary_receipt_sha256": "93c3967d3fab61cc26ca4729b69ff0557a50b0e37d916c16f83f508d34277cd2",
+        "arms": {
+          "A_PYTHON": {
+            "id": "P4_NATIVE_ROUTE_A_PYTHON_20261204T001429Z",
+            "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+            "arm": "B1_LOADED",
+            "mode": "A_PYTHON",
+            "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+            "run_id": "20261204T001429Z-300017"
+          },
+          "B_NATIVE": {
+            "id": "P4_NATIVE_ROUTE_B_NATIVE_20261204T001429Z",
+            "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+            "arm": "B1_LOADED",
+            "mode": "B_NATIVE",
+            "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+            "run_id": "20261204T001429Z-300018"
+          }
+        },
+        "product_acceptance": false,
+        "baseline_policy": "CURRENT_SAME_PIN_PAIR",
+        "historical_b1": "REFERENCE_ONLY_PACKAGE_DRIFT"
+      },
+      "native_owner_route_dispatch": {
+        "job": "job_9331a3a4f9fe",
+        "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+        "release_join": "fb247a5ed386a41fbb6a719f738a015cbd4d4dad",
+        "arms": {
+          "A_PYTHON": {
+            "id": "P4_NATIVE_ROUTE_A_PYTHON_20261204T001429Z",
+            "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+            "arm": "B1_LOADED",
+            "mode": "A_PYTHON",
+            "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+            "run_id": "20261204T001429Z-300017"
+          },
+          "B_NATIVE": {
+            "id": "P4_NATIVE_ROUTE_B_NATIVE_20261204T001429Z",
+            "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+            "arm": "B1_LOADED",
+            "mode": "B_NATIVE",
+            "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+            "run_id": "20261204T001429Z-300018"
+          }
+        },
+        "observed_status": "RUNNING_A_LAUNCH",
+        "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_FULL_ROUTE_ADMISSION_EDU_KO.md",
+        "local_tests_pass": 82,
+        "full_mission_rtf": "NOT_MEASURED",
+        "product_acceptance": false
       }
     }
   }

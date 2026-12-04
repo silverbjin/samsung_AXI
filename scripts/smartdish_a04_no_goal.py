@@ -243,7 +243,15 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                 from smartdish_e_product_localization import tune_sensor_model
                 evidence["amcl_sensor_policy"]=tune_sensor_model(config)
                 from smartdish_qw_p4_mppi import requested as p4_requested, apply_profile
-                if p4_requested(os.environ):
+                from smartdish_qw_p4_native_owner import route_requested
+                if route_requested(os.environ):
+                    require(p3_route and owner is not None,"P4_NATIVE_ROUTE_SCOPE")
+                    from smartdish_qw_to_return_p3_runtime import verify_route_release
+                    from smartdish_qw_p4_mppi import normalized_digest,BASELINE_PARAMS
+                    release=verify_route_release(os.environ,owner)
+                    require(config["controller_server"]["ros__parameters"]["FollowPath"]["batch_size"]==2000 and normalized_digest(config,evidence["nav_recovery_policy"])==BASELINE_PARAMS,"P4_NATIVE_PARAMS")
+                    evidence["p4_native_profile"]=dict(factor=release["factor"],mode=release["claim"]["mode"],params=BASELINE_PARAMS,batch=2000)
+                elif p4_requested(os.environ):
                     require(p3_route and owner is not None,"P4_ROUTE_SCOPE")
                     from smartdish_qw_to_return_p3_runtime import verify_route_release
                     release=verify_route_release(os.environ,owner)
@@ -572,6 +580,10 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                     values=future(controller.get_parameters(["FollowPath.batch_size"]),8,"P4_LIVE_MPPI_BATCH").values
                     require(len(values)==1 and values[0].type==2,"P4_LIVE_MPPI_TYPE")
                     evidence["p4_live_batch"]=live_batch_receipt(evidence["p4_profile"],values[0].integer_value)
+                if "p4_native_profile" in evidence:
+                    values=future(controller.get_parameters(["FollowPath.batch_size"]),8,"P4_NATIVE_LIVE_BATCH").values
+                    require(len(values)==1 and values[0].type==2 and values[0].integer_value==2000,"P4_NATIVE_BATCH")
+                    evidence["p4_native_live_batch"]=2000
                 bt=AsyncParameterClient(node,"/bt_navigator")
                 wait(bt.services_are_ready,10,"LIVE_E_BT_PARAM")
                 path=future(bt.get_parameters(["default_nav_to_pose_bt_xml"]),8,"LIVE_E_BT_PARAM").values[0].string_value

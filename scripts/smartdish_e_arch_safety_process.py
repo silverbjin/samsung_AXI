@@ -71,7 +71,17 @@ def main():
     if receipt is not None:(a.safety_out/"owner_admission.json").write_text(json.dumps(receipt,indent=2)+"\n")
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     node=rclpy.create_node("smartdish_e_arch_safety_shadow")
-    observer=LiveSafetyInputs(node,geom,sources,source,run,contact_projection=projection,retry_original_pairs=retry_from_manifest(manifest),p3_arm=p3_arm)
+    from smartdish_qw_p4_native_owner import admit
+    p4=admit(os.environ,source,run)
+    if p4!=c.get("p4_native_release"):raise ValueError("P4_NATIVE_CONFIG")
+    native_args=None
+    if p4 and p4["mode"]=="B_NATIVE":
+        root=a.config.resolve().parent.parent.parent
+        binary=root/"native_ingress/p4_native_ingress"
+        if not binary.is_file() or binary.is_symlink():raise ValueError("P4_NATIVE_BINARY")
+        nd=a.safety_out/"native_ingress";nd.mkdir()
+        native_args=dict(binary=binary,out=nd,session=int(hashlib.sha256(run.encode()).hexdigest()[:16],16),prefix="",owner_release=p4)
+    observer=LiveSafetyInputs(node,geom,sources,source,run,contact_projection=projection,retry_original_pairs=retry_from_manifest(manifest),p3_arm=p3_arm,native_diagnostic=native_args)
     inbox=IdentityInbox(source,run,observer.bind,observer.close_goal)
     pre=None
     if a.preaccept_shadow:
@@ -104,13 +114,22 @@ def main():
                     if pre.accepted(row,t):seed=pre.handoff_registration(row,t,observer.registration)
                 elif row["kind"]=="stop_verified":pre.close(row,t);seed=None
     from smartdish_e_arch_safety_executor import PersistentSafetyExecutor
-    executor=None
+    executor=None;native_error=None
     try:
         executor=PersistentSafetyExecutor(node)
+        if observer.native_input:
+            ing=observer.native_input;deadline=time.monotonic()+10
+            while not (ing.out/"ready").exists():
+                if ing.child.poll() is not None or time.monotonic()>deadline:raise RuntimeError("P4_NATIVE_READY")
+                time.sleep(.02)
+            ing.start()
         (a.tf_out/"ready.json").write_text(json.dumps(dict(scope="SHADOW",robot="waffle_pi",safety_inputs=True)))
         while not stop:
             drain()
-            executor.spin_once(timeout_sec=.02)
+            observer.drain_native()
+            executor.spin_once(timeout_sec=.002 if observer.native_input else .02)
+            observer.drain_native()
+            if observer.native_input and observer.native_input.reader.fault:raise RuntimeError(observer.native_input.reader.fault)
             now=time.monotonic()
             if now-last<.05:continue
             row=observer.snapshot();last=now
@@ -151,6 +170,12 @@ def main():
         drain()
     finally:
         try:
+            if observer.native_input:
+                try:observer.native_input.close(None)
+                except Exception as exc:
+                    native_error=repr(exc);observer.state.fault("ARCH_NATIVE_INGRESS_TERMINAL")
+                finally:observer.native_input.abort()
+                (a.safety_out/"native_terminal.json").write_text(json.dumps(dict(error=native_error,accepted=observer.native_input.reader.sequence,fault=observer.native_input.reader.fault,source_sha=source,run_id=run)))
             r=writer.close()
             (a.safety_out/"identity_events.json").write_text(json.dumps(inbox.receipt(),indent=2)+"\n")
             (a.safety_out/"heartbeat_sent.json").write_text(json.dumps(dict(source_sha=source,run_id=run,
@@ -170,5 +195,5 @@ def main():
                 finally:
                     try:rclpy.shutdown()
                     finally:sock.close()
-    return 0 if projection_complete and r["complete"] and not inbox.fault and inbox.active is None and lost==0 and (pre is None or (pre.phase=="IDLE" and pre.lost==0)) else 1
+    return 0 if native_error is None and projection_complete and r["complete"] and not inbox.fault and inbox.active is None and lost==0 and (pre is None or (pre.phase=="IDLE" and pre.lost==0)) else 1
 if __name__=="__main__":raise SystemExit(main())

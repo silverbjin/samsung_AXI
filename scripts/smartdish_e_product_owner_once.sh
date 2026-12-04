@@ -56,6 +56,11 @@ fi
 [[ -d "$WORK/.git" && "$(git -C "$WORK" remote get-url origin)" == "$REPO" ]] || { echo E_OWNER_REPO_ORIGIN;exit 2; }
 [[ "$(git -C "$WORK" rev-parse HEAD)" == "$PIN" && -z "$(git -C "$WORK" status --porcelain --untracked-files=no)" ]] || { echo E_OWNER_PIN_DRIFT_NO_RESET;exit 2; }
 cd "$WORK"
+if [[ -n "${SMARTDISH_P4_NATIVE_MODE:-}" ]]; then
+  [[ "$MODE" == --off-test && "${SMARTDISH_P4_NATIVE_RELEASE:-}" =~ ^[0-9a-f]{40}$ ]] || exit 2
+  [[ "$P3" == NO_GOAL || ( "$P3" == ROUTE && "${SMARTDISH_QW_P4_FACTOR:-}" == NATIVE_SENSOR_CONTACT && "${SMARTDISH_QW_P3_ARM:-}" == B1_LOADED && "$SMARTDISH_P4_NATIVE_RELEASE" == "${SMARTDISH_QW_P3_RELEASE_JOIN:-}" ) ]] || exit 2
+  git fetch -q --no-tags origin "$SMARTDISH_P4_NATIVE_RELEASE"
+fi
 cmp -s "$RUNNER" scripts/smartdish_e_product_owner_once.sh || { echo E_OWNER_RUNNER_BYTES_MISMATCH;exit 2; }
 source scripts/smartdish_e_owner_pin_history.sh
 smartdish_owner_history "$WORK" "$PIN" "$L2_PIN"
@@ -237,6 +242,16 @@ elif [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" != 0 ]]; then
 fi
 if [[ -n "$P3" ]]; then
   /usr/bin/python3 -c 'import sys;sys.path.insert(0,"scripts");from smartdish_qw02_auto_sensor_route import idle;sys.exit(0 if idle() else 2)' || { echo P3_OTHER_SIM_PRESENT;exit 2; }
+fi
+if [[ -n "${SMARTDISH_P4_NATIVE_MODE:-}" ]]; then
+  PYTHONPATH="$WORK/scripts" /usr/bin/python3 -c 'import os;from smartdish_qw_p4_native_owner import admit; print(admit(os.environ,os.environ["SMARTDISH_E_SOURCE_SHA"],os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"]))'
+  if [[ "$SMARTDISH_P4_NATIVE_MODE" == B_NATIVE ]]; then
+    mkdir "$ROOT/native_ingress"
+    cmake -S scripts/p4_native_sensor_contact -B "$STATE/p4_native_ingress" -DCMAKE_BUILD_TYPE=Release > "$ROOT/native_ingress/build.log" 2>&1
+    cmake --build "$STATE/p4_native_ingress" -j2 >> "$ROOT/native_ingress/build.log" 2>&1
+    cp "$STATE/p4_native_ingress/p4_native_ingress" "$ROOT/native_ingress/p4_native_ingress"
+    sha256sum "$ROOT/native_ingress/p4_native_ingress" > "$ROOT/native_ingress/binary.sha256"
+  fi
 fi
 STARTED=1
 /usr/bin/python3 -u scripts/smartdish_e_product_supervisor.py --owner \
