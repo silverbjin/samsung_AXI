@@ -1,0 +1,25 @@
+{
+  "scope": "MVP_GAZEBO_TEARDOWN_POLICY_COMPONENT_NOT_PRODUCT_ACCEPTANCE",
+  "source_sha": "e7091ebef512375d658bec920b1e7c0fcb020704",
+  "run_id": 47445676833,
+  "attempt": 1,
+  "jobs": [
+    145434400486,
+    145434487360
+  ],
+  "artifact_ids": [
+    15899353513,
+    15899906673
+  ],
+  "zip_sha256": [
+    "457919c10a91806aebfea26f1afca54eca7a2caed1039f94080fee87c04029b9",
+    "2e5e4b90720e47665d194cf5962769bea707ac277057701af3ac2d444f14a7c8"
+  ],
+  "crc_verified": true,
+  "component_receipt_sha256": "13cd0faea9f8d246942d14e35dc3239ec7a96de6adc82b3bf13f57f97ae200fe",
+  "terminal_receipt_sha256": "c9bddaabc11b0ed3c860422841268839cbb2d754dce701ee830be0336c2ac809",
+  "tests": 8,
+  "conclusion": "success",
+  "product_acceptance": false,
+  "dispatch_authorized": false
+}
