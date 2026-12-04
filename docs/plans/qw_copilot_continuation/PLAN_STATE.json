@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "READY_MVP_I1_E_B_OFF_DISPATCH",
+    "next": "WAIT_MVP_I1_E_B_OFF_TERMINAL_JOIN",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -2038,7 +2038,22 @@
       "strict_b": "NOT_RUN",
       "owner_acceptance": "HOLD"
     },
-    "active_local_diagnostic": null,
+    "active_local_diagnostic": {
+      "source_sha": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+      "tested_source_sha": "e8f92c5e14090e6c33c564a9ff406e89a8d8fbe8",
+      "run_id": "20261204T064200Z-306006",
+      "job_id": "job_6644cd4c3f03",
+      "host": "DESKTOP-EDHHFAG",
+      "status": "SENTINELX_BACKGROUND_REQUEST_ACCEPTED",
+      "wall_limit_s": 1200,
+      "profile": "MVP_LIGHT_INTEGRATED",
+      "scope": "OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY",
+      "arm": "B_OFF",
+      "product_acceptance": false,
+      "owner_acceptance": "HOLD",
+      "strict_b": "NOT_RUN",
+      "archive_expected": "~/.local/state/smartdish-e-product/846eb0055fb16d8eaebd6cbc913592fc24774e1e/runs/20261204T064200Z-306006/a04-live.tar.gz"
+    },
     "integration_plan": {
       "path": "docs/plans/SMARTDISH_MVP_LIGHT_INTEGRATED_PROFILE_KO.md",
       "required": [
@@ -2075,7 +2090,7 @@
         "source_sha": "8aa5fcbf3d70e17e7d7e40fd4ff4d75e24ec8be7",
         "full_route": "HOLD"
       },
-      "i1_e_status": "A_ON_TERMINAL_JOINED_B_OFF_READY",
+      "i1_e_status": "A_ON_JOINED_B_OFF_REQUEST_ACCEPTED",
       "product_plan_pin": "11ba492ad7dd30bd4e7ab5e2b145c3e24d14752d",
       "i1_repair_ci": 47280384843,
       "i1_repair_source": "4370ab5f279d1beffa252f836eb0fe62c31341a9",
@@ -2091,7 +2106,7 @@
           "A_ON": "20261204T064200Z-306005",
           "B_OFF": "20261204T064200Z-306006"
         },
-        "active_job": null,
+        "active_job": "job_6644cd4c3f03",
         "b_dispatch_authorized_after_a_terminal_only": true
       },
       "reuse_policy": "HISTORY_FIRST_REUSE_IDENTICAL_EVIDENCE_NO_RED_OR_SAFETY_BYPASS"
