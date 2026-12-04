@@ -33,8 +33,8 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I2_CANDIDATE_ADMISSION_IMPLEMENTATION",
-    "claim": null,
+    "status": "WAIT_MVP_ECM_REVERSE_SCHEDSTAT_TERMINAL_JOIN",
+    "claim": "MVP_ECM_REVERSE_20261204_306021_306022",
     "job": null
   },
   "goal_pass": false,
@@ -585,7 +585,7 @@
       "g2_receipt_sha256": "7cebec52085fa36b90e0a86abf00157bc20273e3933b409007d81ac1790101c5",
       "d3d12_rtf_gain_ecm_on_pp": 3.3794276049141,
       "d3d12_rtf_gain_ecm_off_pp": 1.2677968605901,
-      "ecm_render_interaction_pp": -2.1116307443240,
+      "ecm_render_interaction_pp": -2.111630744324,
       "full_runtime_cause": "OPEN",
       "product_runtime_candidate": "NOT_RUN",
       "d3d12_stationary_server_shutdown": "RED",
@@ -1269,5 +1269,25 @@
         "runtime_activated": false
       }
     }
+  },
+  "ecm_route_reversal": {
+    "status": "REVERSE_SCHEDSTAT_LOCAL_ADMISSION_REGISTERED",
+    "claim_id": "MVP_ECM_REVERSE_20261204_306021_306022",
+    "source_sha": "ee69e4c9ef5fa7bd3e52f2940d220fa4f280298d",
+    "diagnostic_branch": "feat/smartdish-mvp-ecm-route-reversal-diag",
+    "arms_in_order": {
+      "A_ON": "20261204T092400Z-306022",
+      "B_OFF": "20261204T092400Z-306021"
+    },
+    "i2_resume": {
+      "status": "READY_MVP_I2_CANDIDATE_ADMISSION_IMPLEMENTATION",
+      "claim": null,
+      "job": null
+    },
+    "baseline_pin": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+    "max_seconds_per_arm": 1200,
+    "host": "DESKTOP-EDHHFAG",
+    "product_acceptance": false,
+    "job_id": null
   }
 }
