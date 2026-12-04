@@ -4,3 +4,4 @@
 - WSL2 DDS 복원 결과 Native와 같은 방향입니다. Recorder 관측 메시지 수도 OFF에서 감소했습니다.
 - WSL2 Server 주 스레드의 Wall-s당 CPU-s는 TO_RETURN에서 0.765→0.769였습니다. GUI와 Controller의 관측 CPU가 증가했지만 스케줄러 대기와 함수 비용이 미측정입니다.
 - 최소 수정은 진단 빌드에만 적용하는 Observer 함수 타이머입니다. 기존 제품의 주행과 안전 경계는 R05 이후 별도 검수합니다.
+- R04 첫 검수 job_f81579822e7f에서 실제 WSL2 계측 빌드는 완료되었으며 ON_BASE는 ECM_FIXTURE_CLEAN_EXIT에서 중단되었습니다. 12,961 iteration까지 보존된 Native 원본에서 같은 정지 시간창을 회수했습니다. 8,100/8,100 step 지지 및 89.5640% Native RTF를 확인했습니다. 최초 종료 코드는 Receipt에 없으므로 종료는 HOLD입니다. 기존 정지 기준을 재사용하고 계측 ON/OFF만 후속 검수하며, 후속 arm 시작 전 Gazebo 잔류 여부를 확인합니다.

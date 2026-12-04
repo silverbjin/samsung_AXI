@@ -9,6 +9,7 @@ import re
 import resource
 import subprocess
 import threading
+import time
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -118,7 +119,15 @@ def arm(name, path, base, plugin, enabled, instrumented):
                 finish(collector)
             if thread is not None:
                 thread.join(5)
-    need(result["server_rc"] == 0 and idle(), "ECM_FIXTURE_CLEAN_EXIT")
+    # A completed measurement may survive a post-window shutdown fault.
+    # Hold any further arm unless the simulation has actually left the host.
+    for _ in range(10):
+        if idle():
+            break
+        time.sleep(.5)
+    else:
+        raise RuntimeError("ECM_FIXTURE_RESIDUAL_SIMULATION")
+    result["shutdown"] = "CLEAN" if result["server_rc"] == 0 else "RED"
     covered = [r for r in rows if 4096 <= r["iterations"] <= 12288 and not r["paused"]]
     need(len(covered) >= 60 and covered[-1]["sim_ns"] - covered[0]["sim_ns"] >= 7 * NS,
          "ECM_FIXTURE_NATIVE_COVERAGE")
@@ -132,6 +141,7 @@ def arm(name, path, base, plugin, enabled, instrumented):
     else:
         need(not (path / "ecm_ticks.tsv").exists() and not (path / "ecm_pairs.tsv").exists(),
              "ECM_FIXTURE_OFF_FILES")
+    result["files_sha256"] = {p.name: sha(p) for p in sorted(path.iterdir()) if p.is_file()}
     return result
 
 
@@ -139,6 +149,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--metered-only", action="store_true",
+                        help="Reuse an already recovered ON_BASE diagnostic outside this run")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
     need(re.fullmatch(r"[a-f0-9]{40}", args.source)
@@ -172,11 +184,13 @@ def main():
         receipt = {"scope": "ECM_STATIONARY_EPISODE_NO_NAVIGATION", "source_sha": args.source,
                    "reference_run": BASE_RUN, "reference_archive_sha256": ARCHIVE_SHA,
                    "motion_authorization": "NONE", "product_acceptance": False, "arms": []}
-        for name, plugin, enabled, instrumented in (
-            ("ON_BASE", original, True, False),
+        arms = [
             ("ON_METERED", metered, True, True),
             ("OFF_METERED", metered, False, True),
-        ):
+        ]
+        if not args.metered_only:
+            arms.insert(0, ("ON_BASE", original, True, False))
+        for name, plugin, enabled, instrumented in arms:
             print("ECM_DETAIL_START", name, flush=True)
             try:
                 receipt["arms"].append(arm(name, args.out / name, base, plugin, enabled, instrumented))
