@@ -51,15 +51,24 @@ def normalized_params(files,receipt):
     need(live["controller"]==recovery["expected_controller_params"],"BT_LIVE_CONTROLLER")
     need(digest(raw)==e["params_sha256"]==receipt["fingerprint"]["params"],"RAW_PARAMS_SHA")
     need(cfg["controller_server"]["ros__parameters"]["FollowPath"]["batch_size"]==2000,"MPPI_BASELINE")
-    transfers=e["moving"]["transfers"]
-    need(len(transfers)==2 and [x["operation"] for x in transfers]==["LOAD","UNLOAD"]
-         and all(x["status"]=="ACK" for x in transfers),"TRANSFER")
-    ids=transfers[0]["entity_ids"]
-    need(len(ids)==len(set(ids))==3 and ids==transfers[1]["entity_ids"],"TRANSFER_ID")
-    loaded=[x for x in e["moving"]["legs"] if x["leg"]=="TO_RETURN"]
-    if loaded:
-        need(set(map(str,loaded[0]["loaded_entity_ids"]))==set(ids),"LOADED_ID")
     return normalized_digest(cfg,recovery)
+
+def transfer_scope(files):
+    """Only gate the leg that needs a transfer, retaining valid earlier legs."""
+    moving=json.loads(files["session/evidence.json"])["moving"]
+    events=moving["transfers"]
+    load=[x for x in events if x.get("operation")=="LOAD"]
+    unload=[x for x in events if x.get("operation")=="UNLOAD"]
+    loaded=[x for x in moving["legs"] if x.get("leg")=="TO_RETURN"]
+    ids=load[0].get("entity_ids",[]) if len(load)==1 else []
+    load_ok=(len(load)==1 and load[0].get("status")=="ACK"
+             and len(ids)==len(set(ids))==3 and len(loaded)==1
+             and set(map(str,loaded[0].get("loaded_entity_ids") or []))==set(ids))
+    unload_ok=(load_ok and len(unload)==1 and unload[0].get("status")=="ACK"
+               and unload[0].get("entity_ids")==ids
+               and events.index(load[0])<events.index(unload[0]))
+    return {"TO_TABLE":"NOT_REQUIRED","TO_RETURN":"PASS" if load_ok else "HOLD_LOAD_ID",
+            "TO_HOME":"PASS" if unload_ok else "HOLD_UNLOAD_ID"}
 
 def joined(directory,receipt_sha,release):
     d=Path(directory);raw=(d/"i1_e_raw_review.json").read_bytes()
@@ -71,8 +80,12 @@ def joined(directory,receipt_sha,release):
     files=load_selected(arc,r["archive_sha256"])
     normalized=normalized_params(files,r)
     x=copy.deepcopy(r);x["fingerprint"]["params"]=normalized
+    transfer=transfer_scope(files)
+    for leg,status in transfer.items():
+        if status.startswith("HOLD") and x["legs"][leg].get("terminal")=="SUCCEEDED":
+            x["legs"][leg]["safety_review"]=status
     return x,dict(source_sha=r["source_sha"],run_id=r["run_id"],archive_sha256=r["archive_sha256"],
-        original_review_sha256=receipt_sha,raw_params_sha256=r["fingerprint"]["params"],normalized_params_sha256=normalized)
+        original_review_sha256=receipt_sha,raw_params_sha256=r["fingerprint"]["params"],normalized_params_sha256=normalized,transfer_review=transfer)
 
 def main():
     p=argparse.ArgumentParser()

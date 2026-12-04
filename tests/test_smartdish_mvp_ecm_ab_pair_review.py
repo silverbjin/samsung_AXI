@@ -2,7 +2,7 @@ import sys,json,copy,unittest
 from pathlib import Path
 import yaml
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from smartdish_mvp_ecm_ab_pair_review import normalized_params,digest,STATIC
+from smartdish_mvp_ecm_ab_pair_review import normalized_params,digest,STATIC,transfer_scope
 PIN="a"*40
 def fixture(run,*,batch=2000,other=1):
     original=b"<root/>";safe=b"<root>safe</root>"
@@ -34,4 +34,14 @@ class PairReview(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"BT_CONTENT"):normalized_params(f,r)
     def test_batch_drift(self):
         with self.assertRaisesRegex(ValueError,"MPPI_BASELINE"):normalized_params(*fixture("20261204T064200Z-1",batch=1500))
+    def test_missing_unload_does_not_discard_prior_legs(self):
+        f,r=fixture("20261204T064200Z-1")
+        e=json.loads(f["session/evidence.json"]);e["moving"]["transfers"].pop()
+        f["session/evidence.json"]=json.dumps(e).encode()
+        self.assertEqual(transfer_scope(f),{"TO_TABLE":"NOT_REQUIRED","TO_RETURN":"PASS","TO_HOME":"HOLD_UNLOAD_ID"})
+    def test_bad_load_keeps_table(self):
+        f,r=fixture("20261204T064200Z-1")
+        e=json.loads(f["session/evidence.json"]);e["moving"]["legs"][0]["loaded_entity_ids"]=[4,5,6]
+        f["session/evidence.json"]=json.dumps(e).encode()
+        self.assertEqual(transfer_scope(f),{"TO_TABLE":"NOT_REQUIRED","TO_RETURN":"HOLD_LOAD_ID","TO_HOME":"HOLD_UNLOAD_ID"})
 if __name__=="__main__":unittest.main()
