@@ -97,11 +97,31 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "WAIT_P4_NATIVE_FULL_ROUTE_COMPONENT_CI",
-    "claim": null,
+    "status": "P4_NATIVE_ROUTE_PAIR_CLAIMED",
+    "claim": {
+      "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+      "arms": {
+        "A_PYTHON": {
+          "id": "P4_NATIVE_ROUTE_A_PYTHON_20261204T001429Z",
+          "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+          "arm": "B1_LOADED",
+          "mode": "A_PYTHON",
+          "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+          "run_id": "20261204T001429Z-300017"
+        },
+        "B_NATIVE": {
+          "id": "P4_NATIVE_ROUTE_B_NATIVE_20261204T001429Z",
+          "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+          "arm": "B1_LOADED",
+          "mode": "B_NATIVE",
+          "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+          "run_id": "20261204T001429Z-300018"
+        }
+      }
+    },
     "job": null,
     "product_acceptance": false,
-    "next_action": "Current same-PIN loaded A/B; old B1 is historical only (system package drift). Exact source CI artifact and local build required before guarded route claim."
+    "next_action": "Run A then B sequentially through existing live guard and independently review archives; fail closed on first invalid arm."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -6854,6 +6874,88 @@
         "product_acceptance": false,
         "goal_pass": false,
         "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_OWNER_GUI_STATIONARY_RTF_EDU_KO.md"
+      },
+      "native_owner_route_release": {
+        "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+        "factor": "NATIVE_SENSOR_CONTACT",
+        "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+        "reviewer_source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+        "ci": {
+          "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+          "run_id": "47234231967",
+          "conclusion": "success",
+          "artifact_sha_crc": "PASS",
+          "artifacts": {
+            "qw-common-contract-47234231967": {
+              "id": 15788615425,
+              "sha256": "a2900de592364ef6edb46cc3f3bffbef23ad860313060e6caa4ad99327e3130e",
+              "files": [
+                "result.json",
+                "test_smartdish_e_arch_safety_executor.py.log",
+                "test_smartdish_e_product_owner_off.py.log",
+                "test_smartdish_e_qw02_ui_event_bridge.py.log",
+                "test_smartdish_e_qw02_ui_journal.py.log",
+                "test_smartdish_e_rtf80_gate.py.log",
+                "test_smartdish_qw02_camera_policy.py.log",
+                "test_smartdish_qw02_event_ui_rtf_join.py.log",
+                "test_smartdish_qw02_table_camera_contract.py.log",
+                "test_smartdish_qw06_profile_candidate.py.log",
+                "test_smartdish_qw08_archive_review.py.log",
+                "test_smartdish_qw08_runtime.py.log",
+                "test_smartdish_qw_p3_observer_contract.py.log",
+                "test_smartdish_qw_p4_mppi.py.log",
+                "test_smartdish_qw_p4_native_route.py.log",
+                "test_smartdish_qw_to_return_p1.py.log",
+                "test_smartdish_qw_to_return_p1_review.py.log",
+                "test_smartdish_qw_to_return_p2_schedstat.py.log",
+                "test_smartdish_qw_to_return_p3_admission.py.log",
+                "test_smartdish_qw_to_return_p2.py.log",
+                "test_smartdish_qw_to_return_p3_driver.py.log",
+                "test_smartdish_qw_to_return_p3_review.py.log",
+                "test_smartdish_qw_to_return_p3_gate.py.log",
+                "test_smartdish_qw_to_return_p3_localization_start.py.log",
+                "test_smartdish_qw_to_return_p3_runtime.py.log"
+              ]
+            },
+            "qw-common-dds-tk-47234231967": {
+              "id": 15788146259,
+              "sha256": "3ce18bdc88f27b3b2c172983efaed96c9b5b1a36f13f8788ba3b8606d9f49c1c",
+              "files": [
+                "actual.log"
+              ]
+            },
+            "qw-common-terminal-47234231967": {
+              "id": 15787462220,
+              "sha256": "2b0bf6a4cad15883b0d885a82c799c82259e7b5b5be8f079f88dbdb003e2022c",
+              "files": [
+                "result.json"
+              ]
+            }
+          }
+        },
+        "local_component_pass": true,
+        "stationary_receipt_sha256": "93c3967d3fab61cc26ca4729b69ff0557a50b0e37d916c16f83f508d34277cd2",
+        "arms": {
+          "A_PYTHON": {
+            "id": "P4_NATIVE_ROUTE_A_PYTHON_20261204T001429Z",
+            "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+            "arm": "B1_LOADED",
+            "mode": "A_PYTHON",
+            "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+            "run_id": "20261204T001429Z-300017"
+          },
+          "B_NATIVE": {
+            "id": "P4_NATIVE_ROUTE_B_NATIVE_20261204T001429Z",
+            "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
+            "arm": "B1_LOADED",
+            "mode": "B_NATIVE",
+            "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+            "run_id": "20261204T001429Z-300018"
+          }
+        },
+        "product_acceptance": false,
+        "baseline_policy": "CURRENT_SAME_PIN_PAIR",
+        "historical_b1": "REFERENCE_ONLY_PACKAGE_DRIFT"
       }
     }
   }
