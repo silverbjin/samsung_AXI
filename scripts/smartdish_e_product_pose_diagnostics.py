@@ -21,12 +21,14 @@ def first_fault(out,reason,context):
     finally:tmp.unlink(missing_ok=True)
 
 class PoseDiagnostics:
-    def __init__(self,out,identity):
+    def __init__(self,out,identity,*,compact_waits=False):
         self.out=Path(out);self.identity=dict(identity);self.seq=0
         self.raw=(self.out/"pose_dds_received.jsonl").open("x",buffering=65536)
         self.samples=(self.out/"pose_sample_decisions.jsonl").open("x",buffering=65536)
         self.last={};self.counts={};self.closed=False
         self.wait_key=None;self.wait_at_ns=0;self.coalesced_waits=0
+        if type(compact_waits) is not bool:raise ValueError("MVP_POSE_COMPACT_TYPE")
+        self.compact_waits=compact_waits;self.compact_wait_counts={}
     def write(self,f,row):
         self.seq+=1
         f.write(json.dumps(dict(seq=self.seq,steady_ns=time.monotonic_ns(),**row),allow_nan=False,separators=(",",":"))+"\n")
@@ -39,6 +41,9 @@ class PoseDiagnostics:
     def decision(self,reason,context):
         # Preserve every raw callback, adopted sample and fault. Only repeated
         # polling of the same unresolved original is coalesced, never a new pose.
+        if self.compact_waits and reason in ("DISH_QUEUE_WAIT","DISH_SKEW_WAIT","DISH_WAIT","TF_WAIT"):
+            self.compact_wait_counts[reason]=self.compact_wait_counts.get(reason,0)+1
+            return
         if reason.endswith("_WAIT"):
             robot=context.get("robot") or {}
             latest=context.get("latest_raw") or {}
@@ -59,7 +64,9 @@ class PoseDiagnostics:
     def close(self):
         if self.closed:return
         self.raw.close();self.samples.close();self.closed=True
-        (self.out/"pose_diagnostics_summary.json").write_text(json.dumps(dict(identity=self.identity,receive_counts=self.counts,events=self.seq,coalesced_duplicate_wait_polls=self.coalesced_waits,scope="DDS_CALLBACK_NOT_GAZEBO_TRANSPORT"),indent=2)+"\n")
+        summary=dict(identity=self.identity,receive_counts=self.counts,events=self.seq,coalesced_duplicate_wait_polls=self.coalesced_waits,scope="DDS_CALLBACK_NOT_GAZEBO_TRANSPORT")
+        if self.compact_waits:summary.update(compact_wait_counts=self.compact_wait_counts,compact_scope="WAIT_DETAIL_OMITTED_ORIGINAL_ADOPTED_FAULT_RETAINED")
+        (self.out/"pose_diagnostics_summary.json").write_text(json.dumps(summary,indent=2)+"\n")
 
 def transport_summary(path):
     """Passive Gazebo transport subscriber, not publisher-send receipt."""

@@ -7,7 +7,7 @@
     "G00": "DESIGN_AUDIT_COMPLETE",
     "G01": "OFF_FULL_ROUTE_NATIVE_CI_CANDIDATE_PASS_AI_ON_HOLD",
     "G02": "LIVE_AUTHORITY_AUDIT_STARTED",
-    "G03": "CONTACT_NORMAL_DETAIL_PREP_COMPONENT_PASS_PARK",
+    "G03": "COMPACT_CONTACT_AND_WAIT_DETAIL_NATIVE_SCREEN_REQUESTED",
     "G04": "ECM_SCREEN_ACTUAL_ROUTE_PASS_POSITIVE_DIAGNOSTIC_NOT_ACCEPTANCE",
     "G05": "NOT_RUN",
     "G06": "NOT_RUN",
@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_G03_G04_COMPACT_QA_DIAGNOSTIC",
+    "status": "WAIT_MVP_G03_G04_COMPACT_QA_NATIVE_TERMINAL_JOIN",
     "claim": null,
     "job": null
   },
@@ -520,6 +520,15 @@
         },
         "route_comparison": "TO_HOME_LENGTH_MISMATCH",
         "receiver_run": 47264864388
+      },
+      "compact_qa": {
+        "status": "REQUESTED",
+        "parent": "dc64f4fb2f1f42e6528b6c092c189805701886c6",
+        "source_ecm_screen": "863892095413f517ef2786708d69fbe2fe6ea7a1",
+        "scope": "ECM_OFF_CONTACT_NORMAL_AGGREGATE_AND_WAIT_DIAGNOSTIC_AGGREGATE_NOT_ACCEPTANCE",
+        "live_guards": "UNCHANGED",
+        "owner_acceptance": "HOLD",
+        "strict_b": "NOT_RUN"
       }
     }
   },
@@ -539,7 +548,7 @@
   "parallel_development": {
     "status": "ACTIVE",
     "branch": "feat/smartdish-mvp-ecm-screen-prep",
-    "head": "b78eaa3acf2d6690b44625107603d5fa4fc7470d",
+    "head": "78dc3115ffeb2704fe266dc598707893df11cb84",
     "ecm_candidate": "0a442db29a13cf3494ab1fe9bcf61c1d24806454",
     "contact_candidate": "c9b5964f15426af18a94c9bedcc1908c7ffbbc3d",
     "component_tests": 9,

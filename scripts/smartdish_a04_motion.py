@@ -186,7 +186,7 @@ def gate_paths(e):
             any(p["name"]=="ros_gz_bridge" for p in e["subscribers"]["/cmd_vel"]),"CHAIN_SUBSCRIBERS")
 
 class Witness:
-    def __init__(self,node,out,phys,geom,sources,buffer,state,clock,*,diagnostics=None,owner=None):
+    def __init__(self,node,out,phys,geom,sources,buffer,state,clock,*,diagnostics=None,owner=None,compact_contact=False):
         from rclpy.qos import qos_profile_sensor_data
         from ros_gz_interfaces.msg import Contacts
         from tf2_msgs.msg import TFMessage
@@ -195,6 +195,11 @@ class Witness:
         self.counts=dict.fromkeys(sources,0);self.categories={};self.last=None;self.last_dishes=None
         self.trace=(out/"motion_pose.jsonl").open("w");self.contacts=(out/"contacts.jsonl").open("w")
         self.contact_health={};self.subs=[];self.active=False
+        if type(compact_contact) is not bool:raise ValueError("MVP_CONTACT_COMPACT_TYPE")
+        self.contact_detail=None
+        if compact_contact:
+            from smartdish_mvp_contact_detail import ContactDetail
+            self.contact_detail=ContactDetail(full=False)
         self.summary={};self.diagnostics=diagnostics;self.pending_poses=None;self.pose_windows={}
         # Exact admitted nominal CI or explicit WSL2 candidate only.
         # Legacy paths retain their original behavior.
@@ -232,7 +237,8 @@ class Witness:
                 self.categories[cat]=self.categories.get(cat,0)+1
                 row={"phase":self.phase,"topic":topic,"sim_ns":stamp,"category":cat,"collision1":a,"collision2":b,
                      "collision1_id":int(hit.collision1.id),"collision2_id":int(hit.collision2.id)}
-                self.contacts.write(json.dumps(row)+"\n")
+                if self.contact_detail is None or self.contact_detail.retain(self.phase,topic,cat,stamp):
+                    self.contacts.write(json.dumps(row)+"\n")
                 if self.active and (stamp<=0 or cat in ("UNEXPECTED","UNIDENTIFIED")):self.bad="CONTACT_"+cat
         for n in (ROBOT,*DISH_NAMES):
             self.subs.append(node.create_subscription(TFMessage,POSE_PREFIX+n,lambda m,n=n:pose(m,n),qos_profile_sensor_data))
@@ -377,9 +383,13 @@ class Witness:
         if getattr(self,"diagnostics",None):
             if self.pending_poses is not None:self.pose_windows[self.phase]=self.pending_poses.receipt()
             self.diagnostics.close()
-        return {"pose_windows":getattr(self,"pose_windows",{}),"phase_summary":self.summary,"contact_callback_counts":self.counts,"contact_categories":self.categories,
+        result={"pose_windows":getattr(self,"pose_windows",{}),"phase_summary":self.summary,"contact_callback_counts":self.counts,"contact_categories":self.categories,
                 "contact_last_header_ns":self.contact_health,
                 "contact_absence_proven":False,"contact_silence_policy":"EVENT_ONLY_NOT_NEGATIVE_EVIDENCE"}
+        if getattr(self,"contact_detail",None) is not None:
+            result["contact_detail"]=self.contact_detail.summary()
+            save(self.out/"mvp_contact_detail_summary.json",result["contact_detail"])
+        return result
 
 def run_missions(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spin,wait,mission_mode="both"):
     """First empty then actual load/unload. Both use actual accepted Nav2 UUID."""

@@ -190,6 +190,8 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
     if mvp_light:product_verdict=MVP_VERDICT
     from smartdish_mvp_ecm_screen import requested as ecm_screen_requested, SCREEN_VERDICT
     ecm_screen=ecm_screen_requested(os.environ,mvp_light=mvp_light,ai_off=ai_off,product=product_session is not None,owner=owner,p3=p3_no_goal or p3_route,fixture=ci_fixture,container=Path("/.dockerenv").is_file())
+    from smartdish_mvp_ecm_screen import compact_requested
+    compact_qa=compact_requested(os.environ,ecm_screen=ecm_screen)
     if ecm_screen:product_verdict=SCREEN_VERDICT
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     evidence={"scope":"ACTUAL_NAV2_COMPUTE_PATH_ONLY_NO_MOTION","mode":a.mode,
@@ -242,7 +244,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             from smartdish_a04_motion import instrument,moving_params,localization_map
             require(a.mode=="candidate","MOTION_REQUIRES_CANDIDATE")
             sources=instrument(static/"world.sdf",robot,bridge,scene,a.observer_plugin,pose_transport_diagnostics=product_session is not None,detailed_ecm=not ecm_screen)
-            if ecm_screen:evidence["mvp_ecm_screen"]=dict(scope="ISOLATED_OFF_HEADLESS_DIAGNOSTIC_NOT_ACCEPTANCE",detailed_ecm=False,pose_transport=True,live_guards_unchanged=True,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD")
+            if ecm_screen:evidence["mvp_ecm_screen"]=dict(scope="ISOLATED_OFF_HEADLESS_DIAGNOSTIC_NOT_ACCEPTANCE",detailed_ecm=False,pose_transport=True,live_guards_unchanged=True,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD",compact_qa=compact_qa)
             evidence["observer_plugin_sha256"]=sha(a.observer_plugin)
         bridgefile=static/"live_bridge.yaml";bridgefile.write_text(yaml.safe_dump(bridge,sort_keys=False))
         params=static/"live_nav2.yaml";config=overlay(a.params,params)

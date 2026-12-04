@@ -32,3 +32,11 @@ def requested(env, *, mvp_light, ai_off, product, owner, p3, fixture, container)
                 "SMARTDISH_E_COLD_SLOT","SMARTDISH_E_PERF_PROFILE"))):
         raise ValueError("MVP_ECM_SCREEN_SCOPE")
     return True
+
+COMPACT_FLAG="SMARTDISH_E_MVP_QA_COMPACT"
+
+def compact_requested(env, *, ecm_screen):
+    value=env.get(COMPACT_FLAG)
+    if value is None:return False
+    if value!="1" or ecm_screen is not True:raise ValueError("MVP_QA_COMPACT_SCOPE")
+    return True

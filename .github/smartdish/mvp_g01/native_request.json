@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "scope": "ONE_CI_DOUBLE_ACTUAL_GAZEBO_CANDIDATE_NOT_ACCEPTANCE",
-  "source_parent": "8095502a60ba481e272c320bf0f12175b7e91016",
+  "source_parent": "dc64f4fb2f1f42e6528b6c092c189805701886c6",
   "receipt_path": "docs/reports/smartdish/e/performance/evidence/mvp_g01_wiring_ci_47249978112/join.json",
   "terminal_receipt_sha256": "acf2015496dd30a91dd3b5d18a44b01e3f527be857ad71f4842978b89299874c",
   "product_acceptance": false,
@@ -11,5 +11,10 @@
     "kind": "ECM_DETAIL_OFF_SINGLE_FACTOR_NOT_ACCEPTANCE",
     "receipt_path": "docs/reports/smartdish/e/performance/evidence/mvp_off_baseline_47261093066/join.json",
     "terminal_receipt_sha256": "ff085729548abc0fbf21bd6015487822d1ad3cba87b272af387361bbba468108"
+  },
+  "compact_qa": {
+    "kind": "ECM_OFF_CONTACT_AND_WAIT_DETAIL_COMPACT_NOT_ACCEPTANCE",
+    "receipt_path": "docs/reports/smartdish/e/performance/evidence/mvp_ecm_screen_47263276014/join.json",
+    "terminal_receipt_sha256": "b51053410d68729b66109c600652712281a9a4f829928080f85428cacc661977"
   }
 }
