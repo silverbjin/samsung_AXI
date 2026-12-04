@@ -15,12 +15,13 @@ else:
     from socket_pump import SocketPump
 
 class ContinuousIngress:
-    def __init__(self, binary, topics, session, out, accept, fault):
+    def __init__(self, binary, topics, session, out, accept, fault, *, use_pump=None):
         self.out = pathlib.Path(out)
         self.reader = Reader(session, topics, accept, fault)
         self.sock, peer = socket.socketpair()
         self.pump = None
-        self.use_pump = os.environ.get('SMARTDISH_P4_NATIVE_MODE')=='B_NATIVE'
+        self.use_pump = (os.environ.get('SMARTDISH_P4_NATIVE_MODE')=='B_NATIVE') if use_pump is None else use_pump
+        if type(self.use_pump) is not bool:raise ValueError('NATIVE_PUMP_MODE')
         if self.use_pump:peer.setsockopt(socket.SOL_SOCKET,socket.SO_SNDBUF,2*1024*1024)
         self.child = None
         self.log = None
