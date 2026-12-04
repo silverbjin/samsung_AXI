@@ -10,7 +10,7 @@
     "G03": "COMPACT_QA_ROUTE_PASS_RTF_NO_GAIN_PARK",
     "G04": "ECM_SCREEN_ACTUAL_ROUTE_PASS_POSITIVE_DIAGNOSTIC_NOT_ACCEPTANCE",
     "G05": "NOT_RUN",
-    "G06": "I1_PRODUCT_COMPONENT_PASS_EXACT_RUN_RELEASED",
+    "G06": "I1_ACTUAL_PARTIAL_ROUTE_RED_JOINED",
     "G07": "NOT_RUN"
   },
   "policy": {
@@ -33,14 +33,8 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I1_ONE_RUN_DISPATCH",
-    "claim": {
-      "run_id": "20261204T055037Z-306003",
-      "tested_source_sha": "b025330e6895a69b99697363141d5662b4e9ba3e",
-      "scope": "OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY",
-      "host": "DESKTOP-EDHHFAG",
-      "wall_limit_s": 1200
-    },
+    "status": "READY_MVP_I1_POSE_FRESH_ORIGINAL_REPAIR_PREP",
+    "claim": null,
     "job": null
   },
   "goal_pass": false,
@@ -657,7 +651,7 @@
       "mppi_batch": 2000
     },
     "mppi1500": "EXACT_ACTUAL_CONFIG_OFFLINE_PASS_PENDING_PHYSICAL",
-    "odom_boundary": "I1_PRODUCT_COMPONENT_PASS_EXACT_RUN_RELEASED",
+    "odom_boundary": "I1_ACTUAL_PARTIAL_GUARD_FRESH_NEW_POSE_RED",
     "native_ingress": "EXISTING_FULL_ROUTE_HOLD_PENDING_I3",
     "strict_b": "NOT_RUN",
     "product_acceptance": false,
@@ -665,7 +659,7 @@
     "run_id": "20261204T053234Z-306002",
     "component_run": 47274439549,
     "tested_source_sha": "86a4eef9c5bb9f00cadcbc5d1d65324cb73b0a32",
-    "local_dispatch_authorized": true,
+    "local_dispatch_authorized": false,
     "rtf_native": {
       "TO_TABLE": {
         "native_rtf": 0.4837158004133722,
@@ -703,6 +697,114 @@
     "i1_prep_ci": 47275928371,
     "i1_run_id": "20261204T055037Z-306003",
     "i1_component_run": 47276636858,
-    "i1_tested_source_sha": "b025330e6895a69b99697363141d5662b4e9ba3e"
+    "i1_tested_source_sha": "b025330e6895a69b99697363141d5662b4e9ba3e",
+    "i1_actual": {
+      "source_sha": "67655aeebfef3541fef0e5b64601de0b81b21f23",
+      "run_id": "20261204T055037Z-306003",
+      "job_id": "job_164231f34e1e",
+      "exit_code": 1,
+      "wall_s": 411.42,
+      "archive_sha256": "854f198a4d4e8eb26e6d1e0c0974ea14741855ae03f683493bf2c75ecfb415f3",
+      "archive_bytes": 82207443,
+      "internal_files": 148,
+      "index_verified": true,
+      "sidecar_match": true,
+      "scope": "ACTUAL_WSL2_GUI_DIAGNOSTIC_PARTIAL_RED_NOT_ACCEPTANCE",
+      "first_error": "RAW_DISH_POSE_STALE",
+      "shutdown_fault": "Gazebo server Segmentation fault",
+      "route": [
+        "SUCCEEDED",
+        "CANCELED",
+        "NOT_RUN"
+      ],
+      "rtf_native": {
+        "TO_TABLE": {
+          "native_rtf": 0.4581208924749058,
+          "steady_rtf": 0.4581209362621178,
+          "samples": 921,
+          "sim_ns": 42687000000,
+          "real_ns": 93178461627
+        },
+        "TO_RETURN_PARTIAL": {
+          "native_rtf": 0.2751319838395782,
+          "steady_rtf": 0.27513237265049667,
+          "samples": 1640,
+          "sim_ns": 45995000000,
+          "real_ns": 167174311609
+        },
+        "TO_HOME": "NOT_RUN",
+        "ALL_ACTIVE": "NOT_MEASURED"
+      },
+      "odom": {
+        "count": 6063,
+        "guard_checks": 53605,
+        "runtime_count": 5180,
+        "max_guard_age_s": 0.17541755900003864,
+        "max_consume_delay_s": 1.8097078150000243,
+        "received": 6128,
+        "drained": 6063,
+        "pending": 65,
+        "reported_lost": 0,
+        "thread_joined": true,
+        "scope": "PARTIAL_NOT_FULL_ROUTE"
+      },
+      "fault": {
+        "steady_ns": 452652899839,
+        "robot_stamp_ns": 119950000000,
+        "dish": "smartdish_product_dish_02",
+        "selected_stamp_ns": 119931000000,
+        "selected_age_ms": 569.133,
+        "available_successor_stamp_ns": 119981000000,
+        "successor_age_ms": 163.859,
+        "selected_skew_ms": 19,
+        "successor_skew_ms": 31,
+        "queue_capacity": 32,
+        "queue_max_depth_at_fault": 2,
+        "classification": "STALE_NEAREST_PREDECESSOR_FRESH_ORIGINAL_SUCCESSOR_AVAILABLE",
+        "root_cause": "SELECTION_BOUNDARY_CONFIRMED_AT_FAULT; SHARED_SCHEDULING_AND_FULL_ROUTE_UNRESOLVED"
+      },
+      "raw_sha256": {
+        "evidence": "baa246187e4cf4d4f006a0d7a45f35086226a6bb75d717c7df5290738c156f41",
+        "first_fault": "67a4940b11de7cb3245600a060b31106701b3066c6fa22c0932b5d3daf0742f6",
+        "pose_dds": "97a9ee2eaef8f02fe5b1a40b4ec74c9877cb2fc7bd429db008325150af7f3900",
+        "pose_decisions": "7e206bea03379c08577ff50794407723bb36b202dbb004d5e32c2f57a1b5d435",
+        "pose_transport": "c4522fa3c8e49b416aa89f04cc0651bb508a6e6572d734bf8ff3998cc402cdb1",
+        "native_stats": "4c526e1a4ecdd582322c13e61d5a2c057e76f0bae54af23592548aec2afa39b6",
+        "odom_full": "1b41148597884cec0abc3ef5553166bc6ad5af323515a22ef97c1c395d245e0c"
+      },
+      "ecm_detail": false,
+      "ecm_detail_files_absent": true,
+      "pose_transport": true,
+      "ui": {
+        "posted": 1428,
+        "delivered": 1428,
+        "pending": 0
+      },
+      "recorder": {
+        "received": 274813,
+        "written": 274813,
+        "dropped": 0,
+        "spool_sha256": "db86739026bddb9f50cb55716c68165cfabb5294acabe48183725f34a4fbcca8"
+      },
+      "contact": {
+        "attempted": 145073,
+        "decoded": 145073,
+        "failed": 0
+      },
+      "goal_count": 2,
+      "zero_direct_velocity_commands": true,
+      "stop_event_receipts": 2,
+      "independent_stop_replay": "NOT_RUN",
+      "lifecycle_ack": 3,
+      "strict_b": "NOT_RUN",
+      "product_acceptance": false,
+      "owner_acceptance": "HOLD",
+      "goal_pass": false,
+      "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_owner_20261204T055037Z-306003/join.json"
+    },
+    "i1_e": {
+      "status": "PREP_ONLY_PENDING_I1_QUALIFICATION",
+      "policy": "docs/plans/SMARTDISH_MVP_LIGHT_INTEGRATED_PROFILE_KO.md"
+    }
   }
 }

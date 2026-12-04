@@ -17,7 +17,7 @@
   "scope": "OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY",
   "strict_b": "NOT_RUN",
   "product_acceptance": false,
-  "local_dispatch_authorized": true,
+  "local_dispatch_authorized": false,
   "sentinelx_profile": "MVP_LIGHT_INTEGRATED",
   "optimization_flags": {
     "SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER": "1",
@@ -33,5 +33,6 @@
   "host": "DESKTOP-EDHHFAG",
   "wall_limit_s": 1200,
   "owner_acceptance": "HOLD",
-  "local_runtime": "ONE_FIXED_RUN_REQUESTED"
+  "local_runtime": "TERMINAL_RED_JOINED_NO_REDISPATCH",
+  "terminal_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_owner_20261204T055037Z-306003/join.json"
 }
