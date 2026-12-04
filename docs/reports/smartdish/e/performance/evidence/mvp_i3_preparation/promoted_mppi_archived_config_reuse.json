@@ -1,0 +1,15 @@
+{
+  "scope": "ARCHIVED_CONFIG_REUSE_ONLY",
+  "baseline": "846eb0055fb16d8eaebd6cbc913592fc24774e1e",
+  "baseline_archive_sha256": "5abc7cde0e0c634e89afe5740375e0e322e70379578e68a6f4bf2ff0913a2c20",
+  "candidate_source": "34a27362e104d8c4b358b11e023f23012c19010d",
+  "candidate_archive_sha256": "c2918715b0baf5c2bcb8010353a6c0f5de369c355f8c3d7fd35cdce8891c7b11",
+  "candidate_original_run": "20261204T100315Z-306023",
+  "prepared_source": "84bb5f6694f4e83453d5b9753f4b6d953db1669e",
+  "normalized_params": "2d09be1e912f2b07862a27caa68ae6d28f380f8d3fdfe9c781a77e6102987ca5",
+  "archived_batch": 1500,
+  "exact_config_normalized": true,
+  "live_activation": false,
+  "product_acceptance": false,
+  "motion_authorization": "NONE"
+}
