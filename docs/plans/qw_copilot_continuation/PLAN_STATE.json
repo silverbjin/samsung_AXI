@@ -1421,11 +1421,16 @@
       "ack": false
     },
     "active_product_ci": {
-      "source_sha": "b0871cb5d0ddc4f8e02ea9153fb45b86c0b51daa",
-      "run_id": 47257037752,
-      "job_id": 144786817102,
-      "status": "PRE_MISSION_RED_JOINED",
-      "receiver_run": 47257147283
+      "source_sha": "5d0490ca8db91e5889e12ef73f2fdaabf1a27609",
+      "run_id": 47257370965,
+      "job_id": 144787959129,
+      "status": "ACTUAL_NATIVE_IN_PROGRESS_AT_LAST_OBSERVATION",
+      "preflight": "PASS",
+      "pose_tests": 3,
+      "stop_odom_tests": 6,
+      "static_regression": "PASS",
+      "scope": "MVP_STOP_ODOM_FIFO_HISTORY_FIRST_CI_ONLY",
+      "local_claim": null
     },
     "watchdog_report": "docs/reports/smartdish/e/automation/MVP_U04_WATCHDOG_AND_CI_TERMINAL_CYCLE2_EDU_KO.md",
     "prior_native_ci": {
@@ -1569,14 +1574,16 @@
         "decision": "REUSE_DEDICATED_INGRESS_PATTERN_KEEP_STOP_MONITOR_OWNER_AND_EXACT_RECEIPTS",
         "model_calls": 0
       },
-      "latest_terminal": "docs/reports/smartdish/e/automation/evidence/mvp_live_terminal_47255709847/join.json"
+      "latest_terminal": "docs/reports/smartdish/e/automation/evidence/mvp_live_terminal_47255709847/join.json",
+      "watchdog_policy_updated": true
     },
     "actual_live_terminal_transports": 2,
     "stop_odom_repair": {
-      "status": "PRE_MISSION_FIXTURE_RED_JOINED_RETRY_REQUESTED",
+      "status": "NATIVE_PRECHECK_GREEN_ACTUAL_RETRY_RUNNING",
       "receipt": "docs/reports/smartdish/e/automation/evidence/mvp_stop_preflight_47257147283/join.json",
       "model_calls": 0,
-      "original_safety_contract_unchanged": true
+      "original_safety_contract_unchanged": true,
+      "product_pin": "5d0490ca8db91e5889e12ef73f2fdaabf1a27609"
     }
   }
 }
