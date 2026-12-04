@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "WAIT_MVP_G04_ECM_SCREEN_NATIVE_TERMINAL_JOIN",
+    "next": "READY_MVP_NATIVE_RAW_QA",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -1424,11 +1424,13 @@
       "source_sha": "863892095413f517ef2786708d69fbe2fe6ea7a1",
       "run_id": 47263276014,
       "job_id": 144807723607,
-      "status": "ACTUAL_NATIVE_IN_PROGRESS_AT_LAST_OBSERVATION",
+      "status": "TERMINAL_SUCCESS_JOINED",
       "preflight": "PASS",
       "static_regression": "PASS",
       "scope": "MVP_AI_OFF_ECM_DETAIL_OFF_HEADLESS_DIAGNOSTIC_NOT_ACCEPTANCE",
-      "local_claim": null
+      "local_claim": null,
+      "first_fault": null,
+      "receiver_run": 47264864388
     },
     "watchdog_report": "docs/reports/smartdish/e/automation/MVP_U04_WATCHDOG_AND_CI_TERMINAL_CYCLE2_EDU_KO.md",
     "prior_native_ci": {
@@ -1659,6 +1661,33 @@
         "receiver_artifact_id": 15806752995,
         "receiver_zip_sha256": "7f7ac5ab1af378029ea8760e4b4af1fa706c773e97337e50e5f2ba5cc6da9a4c",
         "receiver_receipt_sha256": "0bbc5e0ab57e86ac6b64df4c52b5b2e2c128c7386bb9c6a48bf37d5b7126b909",
+        "product_acceptance": false,
+        "route": "NATIVE_RAW_QA"
+      },
+      "47263276014": {
+        "proof": {
+          "source_sha": "863892095413f517ef2786708d69fbe2fe6ea7a1",
+          "run_id": 47263276014,
+          "attempt": 1,
+          "job_id": 144807723607,
+          "terminal_job_id": 144812663810,
+          "artifact_id": 15807613803,
+          "terminal_artifact_id": 15806879992,
+          "artifact_sha256": "a92f9ce8a269f3d3a4fbc156ba335478616d8a1bf1dfe5afaff0ec2611a4a690",
+          "terminal_artifact_sha256": "920b6a2b8b9901eb2a69dd3ac4e474abcc5df3470756f591fc33e8caf8d8e2af",
+          "archive_sha256": "df9cbf683796e2ddaeddbe6d05e3594c35c9cfd9fd6f65deb18d64ad68e07d28",
+          "terminal_receipt_sha256": "b51053410d68729b66109c600652712281a9a4f829928080f85428cacc661977",
+          "raw_files": 116,
+          "crc_verified": true,
+          "result": "success",
+          "first_fault": null,
+          "next_work": "READY_MVP_G01_NATIVE_RAW_QA",
+          "product_acceptance": false
+        },
+        "receiver_run": 47264864388,
+        "receiver_artifact_id": 15806964901,
+        "receiver_zip_sha256": "915c83c56e87762886b52b456e28ac657474543fd21eb7430e8952df9a529b71",
+        "receiver_receipt_sha256": "5e7510e65f1dd51f69afb7dc3a267194456381c82a0b9fedcd0395ecb3e51930",
         "product_acceptance": false,
         "route": "NATIVE_RAW_QA"
       }
