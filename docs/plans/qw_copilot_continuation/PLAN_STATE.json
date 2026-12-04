@@ -2067,7 +2067,27 @@
       "i1_component_run": 47276636858,
       "i1_status": "ACTUAL_SENTINELX_REQUEST_ACCEPTED",
       "i2_offline_actual_config": "PASS_ONLY_BATCH_1500",
-      "i3_status": "EXISTING_FULL_ROUTE_HOLD"
+      "i3_status": "EXISTING_FULL_ROUTE_HOLD",
+      "i2_preparation": {
+        "source_sha": "8aa5fcbf3d70e17e7d7e40fd4ff4d75e24ec8be7",
+        "branch": "feat/smartdish-mvp-i2-mppi-prep",
+        "run_id": 47277367611,
+        "job_id": 144854282995,
+        "artifact_id": 15813811910,
+        "zip_sha256": "4df687d07931b7c39e130c49f242e051aa97f3751b92bf46c0f54994f219c457",
+        "crc_verified": true,
+        "tests": 10,
+        "status": "COMPONENT_PASS_CONFIGURATION_ONLY",
+        "physical_qa": "NOT_RUN",
+        "motion_authorized": false
+      },
+      "i3_preparation": {
+        "status": "SOURCE_BOUNDARY_AUDITED",
+        "existing_scope": "SAFETY_INPUTS_CLOCK_ODOM_SCAN_CONTACT",
+        "plan": "docs/reports/smartdish/e/performance/MVP_I2_I3_PARALLEL_PREPARATION_EDU_KO.md",
+        "source_sha": "8aa5fcbf3d70e17e7d7e40fd4ff4d75e24ec8be7",
+        "full_route": "HOLD"
+      }
     },
     "i0_actual": {
       "source_sha": "43fe9986af2cea300a068d9c242478b5895a1e30",
