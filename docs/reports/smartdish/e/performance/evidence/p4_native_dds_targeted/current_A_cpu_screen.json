@@ -1,0 +1,631 @@
+{
+  "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
+  "run_id": "20261204T001429Z-300017",
+  "raw_resource_sha256": "eb400a9c42b3726346dd50f4af7b023db756c23ea980e92ea04f7456fc5eba28",
+  "observer_children": {
+    "recorder": {
+      "pid": 2303,
+      "early_exit": null,
+      "forced": false,
+      "exit": 0
+    },
+    "tf": {
+      "pid": 2321,
+      "early_exit": null,
+      "forced": false,
+      "exit": 0
+    }
+  },
+  "metrics": {
+    "TO_TABLE": {
+      "samples": 71,
+      "coverage": 0.9801825572234781,
+      "wall_s": 78.649009125,
+      "processes": [
+        {
+          "pid": 1772,
+          "comm": "ruby",
+          "cpu_s": 111.04
+        },
+        {
+          "pid": 1707,
+          "comm": "python3",
+          "cpu_s": 94.05
+        },
+        {
+          "pid": 2321,
+          "comm": "python3",
+          "cpu_s": 84.63
+        },
+        {
+          "pid": 1773,
+          "comm": "ruby",
+          "cpu_s": 67.2
+        },
+        {
+          "pid": 1775,
+          "comm": "parameter_bridg",
+          "cpu_s": 44.72
+        },
+        {
+          "pid": 2022,
+          "comm": "controller_serv",
+          "cpu_s": 40.91
+        },
+        {
+          "pid": 2027,
+          "comm": "bt_navigator",
+          "cpu_s": 33.45
+        },
+        {
+          "pid": 2303,
+          "comm": "rtf04_native_pr",
+          "cpu_s": 33.24
+        },
+        {
+          "pid": 1785,
+          "comm": "rviz2",
+          "cpu_s": 26.27
+        },
+        {
+          "pid": 2032,
+          "comm": "lifecycle_manag",
+          "cpu_s": 24.76
+        },
+        {
+          "pid": 2024,
+          "comm": "planner_server",
+          "cpu_s": 24.53
+        },
+        {
+          "pid": 2026,
+          "comm": "behavior_server",
+          "cpu_s": 21.66
+        },
+        {
+          "pid": 2031,
+          "comm": "opennav_docking",
+          "cpu_s": 19.86
+        },
+        {
+          "pid": 2025,
+          "comm": "route_server",
+          "cpu_s": 18.91
+        },
+        {
+          "pid": 2023,
+          "comm": "smoother_server",
+          "cpu_s": 16.31
+        },
+        {
+          "pid": 2020,
+          "comm": "amcl",
+          "cpu_s": 15.75
+        },
+        {
+          "pid": 1771,
+          "comm": "robot_state_pub",
+          "cpu_s": 15.74
+        },
+        {
+          "pid": 2028,
+          "comm": "waypoint_follow",
+          "cpu_s": 14.43
+        },
+        {
+          "pid": 2021,
+          "comm": "lifecycle_manag",
+          "cpu_s": 14.43
+        },
+        {
+          "pid": 2030,
+          "comm": "collision_monit",
+          "cpu_s": 14.4
+        },
+        {
+          "pid": 2029,
+          "comm": "velocity_smooth",
+          "cpu_s": 13.79
+        },
+        {
+          "pid": 1767,
+          "comm": "map_server",
+          "cpu_s": 13.54
+        },
+        {
+          "pid": 2019,
+          "comm": "map_server",
+          "cpu_s": 13.23
+        },
+        {
+          "pid": 1768,
+          "comm": "lifecycle_manag",
+          "cpu_s": 6.61
+        },
+        {
+          "pid": 2324,
+          "comm": "python3",
+          "cpu_s": 3.62
+        },
+        {
+          "pid": 1776,
+          "comm": "static_transfor",
+          "cpu_s": 0.14
+        },
+        {
+          "pid": 1739,
+          "comm": "ros2",
+          "cpu_s": 0.1
+        },
+        {
+          "pid": 1769,
+          "comm": "sh",
+          "cpu_s": 0.0
+        },
+        {
+          "pid": 1770,
+          "comm": "sh",
+          "cpu_s": 0.0
+        }
+      ]
+    },
+    "TO_RETURN": {
+      "samples": 183,
+      "coverage": 0.9927254388200737,
+      "wall_s": 209.674060847,
+      "processes": [
+        {
+          "pid": 1772,
+          "comm": "ruby",
+          "cpu_s": 300.6
+        },
+        {
+          "pid": 1707,
+          "comm": "python3",
+          "cpu_s": 246.88
+        },
+        {
+          "pid": 2321,
+          "comm": "python3",
+          "cpu_s": 220.72
+        },
+        {
+          "pid": 1773,
+          "comm": "ruby",
+          "cpu_s": 182.74
+        },
+        {
+          "pid": 2022,
+          "comm": "controller_serv",
+          "cpu_s": 99.13
+        },
+        {
+          "pid": 1775,
+          "comm": "parameter_bridg",
+          "cpu_s": 90.1
+        },
+        {
+          "pid": 2303,
+          "comm": "rtf04_native_pr",
+          "cpu_s": 76.08
+        },
+        {
+          "pid": 2027,
+          "comm": "bt_navigator",
+          "cpu_s": 76.06
+        },
+        {
+          "pid": 1785,
+          "comm": "rviz2",
+          "cpu_s": 65.2
+        },
+        {
+          "pid": 2032,
+          "comm": "lifecycle_manag",
+          "cpu_s": 59.25
+        },
+        {
+          "pid": 2024,
+          "comm": "planner_server",
+          "cpu_s": 51.02
+        },
+        {
+          "pid": 2026,
+          "comm": "behavior_server",
+          "cpu_s": 46.81
+        },
+        {
+          "pid": 2031,
+          "comm": "opennav_docking",
+          "cpu_s": 42.58
+        },
+        {
+          "pid": 2025,
+          "comm": "route_server",
+          "cpu_s": 40.2
+        },
+        {
+          "pid": 2023,
+          "comm": "smoother_server",
+          "cpu_s": 35.45
+        },
+        {
+          "pid": 2020,
+          "comm": "amcl",
+          "cpu_s": 34.68
+        },
+        {
+          "pid": 2028,
+          "comm": "waypoint_follow",
+          "cpu_s": 32.82
+        },
+        {
+          "pid": 2021,
+          "comm": "lifecycle_manag",
+          "cpu_s": 32.74
+        },
+        {
+          "pid": 2029,
+          "comm": "velocity_smooth",
+          "cpu_s": 31.87
+        },
+        {
+          "pid": 1767,
+          "comm": "map_server",
+          "cpu_s": 30.16
+        },
+        {
+          "pid": 1771,
+          "comm": "robot_state_pub",
+          "cpu_s": 29.93
+        },
+        {
+          "pid": 2019,
+          "comm": "map_server",
+          "cpu_s": 29.73
+        },
+        {
+          "pid": 2030,
+          "comm": "collision_monit",
+          "cpu_s": 27.99
+        },
+        {
+          "pid": 1768,
+          "comm": "lifecycle_manag",
+          "cpu_s": 17.54
+        },
+        {
+          "pid": 2324,
+          "comm": "python3",
+          "cpu_s": 9.16
+        },
+        {
+          "pid": 1776,
+          "comm": "static_transfor",
+          "cpu_s": 0.34
+        },
+        {
+          "pid": 1739,
+          "comm": "ros2",
+          "cpu_s": 0.28
+        },
+        {
+          "pid": 1769,
+          "comm": "sh",
+          "cpu_s": 0.0
+        },
+        {
+          "pid": 1770,
+          "comm": "sh",
+          "cpu_s": 0.0
+        }
+      ]
+    },
+    "TO_HOME": {
+      "samples": 112,
+      "coverage": 0.9917712859302831,
+      "wall_s": 124.418985266,
+      "processes": [
+        {
+          "pid": 1772,
+          "comm": "ruby",
+          "cpu_s": 175.75
+        },
+        {
+          "pid": 1707,
+          "comm": "python3",
+          "cpu_s": 148.95
+        },
+        {
+          "pid": 2321,
+          "comm": "python3",
+          "cpu_s": 133.71
+        },
+        {
+          "pid": 1773,
+          "comm": "ruby",
+          "cpu_s": 106.56
+        },
+        {
+          "pid": 1775,
+          "comm": "parameter_bridg",
+          "cpu_s": 69.66
+        },
+        {
+          "pid": 2022,
+          "comm": "controller_serv",
+          "cpu_s": 63.73
+        },
+        {
+          "pid": 2027,
+          "comm": "bt_navigator",
+          "cpu_s": 52.71
+        },
+        {
+          "pid": 2303,
+          "comm": "rtf04_native_pr",
+          "cpu_s": 52.17
+        },
+        {
+          "pid": 1785,
+          "comm": "rviz2",
+          "cpu_s": 45.0
+        },
+        {
+          "pid": 2032,
+          "comm": "lifecycle_manag",
+          "cpu_s": 39.52
+        },
+        {
+          "pid": 2024,
+          "comm": "planner_server",
+          "cpu_s": 38.93
+        },
+        {
+          "pid": 2026,
+          "comm": "behavior_server",
+          "cpu_s": 34.11
+        },
+        {
+          "pid": 2031,
+          "comm": "opennav_docking",
+          "cpu_s": 31.11
+        },
+        {
+          "pid": 2025,
+          "comm": "route_server",
+          "cpu_s": 29.89
+        },
+        {
+          "pid": 2023,
+          "comm": "smoother_server",
+          "cpu_s": 25.89
+        },
+        {
+          "pid": 2020,
+          "comm": "amcl",
+          "cpu_s": 25.18
+        },
+        {
+          "pid": 1771,
+          "comm": "robot_state_pub",
+          "cpu_s": 24.74
+        },
+        {
+          "pid": 2021,
+          "comm": "lifecycle_manag",
+          "cpu_s": 22.99
+        },
+        {
+          "pid": 2028,
+          "comm": "waypoint_follow",
+          "cpu_s": 22.83
+        },
+        {
+          "pid": 2030,
+          "comm": "collision_monit",
+          "cpu_s": 22.64
+        },
+        {
+          "pid": 2029,
+          "comm": "velocity_smooth",
+          "cpu_s": 22.0
+        },
+        {
+          "pid": 1767,
+          "comm": "map_server",
+          "cpu_s": 21.59
+        },
+        {
+          "pid": 2019,
+          "comm": "map_server",
+          "cpu_s": 21.04
+        },
+        {
+          "pid": 1768,
+          "comm": "lifecycle_manag",
+          "cpu_s": 10.68
+        },
+        {
+          "pid": 2324,
+          "comm": "python3",
+          "cpu_s": 5.67
+        },
+        {
+          "pid": 1776,
+          "comm": "static_transfor",
+          "cpu_s": 0.21
+        },
+        {
+          "pid": 1739,
+          "comm": "ros2",
+          "cpu_s": 0.18
+        },
+        {
+          "pid": 1769,
+          "comm": "sh",
+          "cpu_s": 0.0
+        },
+        {
+          "pid": 1770,
+          "comm": "sh",
+          "cpu_s": 0.0
+        }
+      ]
+    },
+    "ALL_ACTIVE": {
+      "samples": 403,
+      "coverage": 0.9978050813289606,
+      "wall_s": 458.256495872,
+      "processes": [
+        {
+          "pid": 1772,
+          "comm": "ruby",
+          "cpu_s": 650.29
+        },
+        {
+          "pid": 1707,
+          "comm": "python3",
+          "cpu_s": 536.01
+        },
+        {
+          "pid": 2321,
+          "comm": "python3",
+          "cpu_s": 485.69
+        },
+        {
+          "pid": 1773,
+          "comm": "ruby",
+          "cpu_s": 394.94
+        },
+        {
+          "pid": 1775,
+          "comm": "parameter_bridg",
+          "cpu_s": 227.84
+        },
+        {
+          "pid": 2022,
+          "comm": "controller_serv",
+          "cpu_s": 216.61
+        },
+        {
+          "pid": 2303,
+          "comm": "rtf04_native_pr",
+          "cpu_s": 179.58
+        },
+        {
+          "pid": 2027,
+          "comm": "bt_navigator",
+          "cpu_s": 176.03
+        },
+        {
+          "pid": 1785,
+          "comm": "rviz2",
+          "cpu_s": 148.42
+        },
+        {
+          "pid": 2032,
+          "comm": "lifecycle_manag",
+          "cpu_s": 136.75
+        },
+        {
+          "pid": 2024,
+          "comm": "planner_server",
+          "cpu_s": 127.35
+        },
+        {
+          "pid": 2026,
+          "comm": "behavior_server",
+          "cpu_s": 113.86
+        },
+        {
+          "pid": 2031,
+          "comm": "opennav_docking",
+          "cpu_s": 103.7
+        },
+        {
+          "pid": 2025,
+          "comm": "route_server",
+          "cpu_s": 98.87
+        },
+        {
+          "pid": 2023,
+          "comm": "smoother_server",
+          "cpu_s": 86.16
+        },
+        {
+          "pid": 2020,
+          "comm": "amcl",
+          "cpu_s": 83.7
+        },
+        {
+          "pid": 1771,
+          "comm": "robot_state_pub",
+          "cpu_s": 78.32
+        },
+        {
+          "pid": 2021,
+          "comm": "lifecycle_manag",
+          "cpu_s": 77.76
+        },
+        {
+          "pid": 2028,
+          "comm": "waypoint_follow",
+          "cpu_s": 77.47
+        },
+        {
+          "pid": 2029,
+          "comm": "velocity_smooth",
+          "cpu_s": 74.59
+        },
+        {
+          "pid": 2030,
+          "comm": "collision_monit",
+          "cpu_s": 72.5
+        },
+        {
+          "pid": 1767,
+          "comm": "map_server",
+          "cpu_s": 72.41
+        },
+        {
+          "pid": 2019,
+          "comm": "map_server",
+          "cpu_s": 70.94
+        },
+        {
+          "pid": 1768,
+          "comm": "lifecycle_manag",
+          "cpu_s": 38.46
+        },
+        {
+          "pid": 2324,
+          "comm": "python3",
+          "cpu_s": 20.37
+        },
+        {
+          "pid": 1776,
+          "comm": "static_transfor",
+          "cpu_s": 0.76
+        },
+        {
+          "pid": 1739,
+          "comm": "ros2",
+          "cpu_s": 0.59
+        },
+        {
+          "pid": 1769,
+          "comm": "sh",
+          "cpu_s": 0.0
+        },
+        {
+          "pid": 1770,
+          "comm": "sh",
+          "cpu_s": 0.0
+        }
+      ]
+    }
+  },
+  "scope": "ARCHIVED_PROCFS_SCREEN_NOT_CAUSAL",
+  "product_acceptance": false
+}
