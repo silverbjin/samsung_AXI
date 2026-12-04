@@ -1,0 +1,3 @@
+# MVP RTF80 parallel operation
+- Actual fresh OFF producer 47261093066, live receiver/reconciler 47262596485 SUCCESS, successor/seal 47262705240 SUCCESS, auto head bc5b89d; generic raw QA route HOLD_UNREGISTERED_RAW_REVIEW, direct product raw JOIN 8095502. Product OFF full route CI pass, passive DDS clock 61.1506% ALL_ACTIVE / 52.3388% TO_RETURN, Owner HOLD.
+- Parallel staging branch b78eaa3acf2d6690b44625107603d5fa4fc7470d while OFF CI active, 9 exact source unit tests. Contact standalone PARK. ECM single-factor actual diagnostic PIN 863892095413f517ef2786708d69fbe2fe6ea7a1 Native CI 47263276014 job144807723607 admission and static regressions PASS; running. Existing relay only, no source changes to orchestrator. No duplicate motion, new AI or Local claim.
