@@ -1,0 +1,31 @@
+{
+  "scope": "MVP_I3_LIVE_PREPARATION_COMPONENT_ONLY",
+  "source_sha": "1eac9b61c0a5c7fb62b7cb5840c143b717d81e70",
+  "run_id": 47360917723,
+  "attempt": 1,
+  "jobs": [
+    145137865966,
+    145138212446
+  ],
+  "artifact_ids": [
+    15855286994,
+    15855275739
+  ],
+  "zip_sha256": [
+    "f0e9ade331708607e9a76a9fc50a98d55e0c8b76b65d07e94145c53e53ff5f51",
+    "74e496ce3be107b1629e1c5167f133e4139f810e8785268d33c5e88230011d16"
+  ],
+  "crc_verified": true,
+  "component_receipt_sha256": "c69fe6160a1050a1c38252b6446090e39832ee4d6d223c3229d4b20bb8b7f0e7",
+  "terminal_receipt_sha256": "cc4e5afe6c0e815cd96edc342e186a16555de442d79b3fd38ad758d9f501841c",
+  "tests": {
+    "live_admission": 6,
+    "promoted_mppi": 5,
+    "depth16_eligibility": 5,
+    "depth_review": 6,
+    "settle_review": 5
+  },
+  "conclusion": "success",
+  "product_acceptance": false,
+  "motion_authorization": "NONE"
+}
