@@ -1,0 +1,25 @@
+{
+  "scope": "MVP_I3_STATIONARY_WIRING_COMPONENT_ONLY",
+  "source_sha": "4e0b2ec30dc5f7243b1b114789e375abeea7693e",
+  "run_id": 47362165256,
+  "attempt": 1,
+  "jobs": [
+    145142315633,
+    145142501306
+  ],
+  "artifact_ids": [
+    15855366825,
+    15855573234
+  ],
+  "zip_sha256": [
+    "7ed6369bf07acb538166114100746092c710317597022aff3c9fe6213d1fd56d",
+    "64d6d8638d7de668a6aea24c00575422a78a9f8801f941ba6a917d2d89c9b5bb"
+  ],
+  "crc_verified": true,
+  "component_receipt_sha256": "bcec5b48b0d8b9f6c34d2c671c0d4079d5cf3a8d3088fbbb07468ad28d420082",
+  "terminal_receipt_sha256": "f2ae14a0cb5476cac04571e4b64edc1b79abeca57177046eeea076a8ab00a423",
+  "tests": 10,
+  "conclusion": "success",
+  "product_acceptance": false,
+  "motion_authorization": "NONE"
+}

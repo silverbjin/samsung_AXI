@@ -9,7 +9,16 @@ def main():
     root=Path(__file__).resolve().parents[1]
     if subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()!=pin:raise SystemExit("pin drift")
     if os.geteuid()==0 or os.uname().nodename.lower()!="desktop-edhhfag" or not os.environ.get("DISPLAY") or not os.environ.get("WSL_DISTRO_NAME") or "microsoft" not in Path("/proc/sys/kernel/osrelease").read_text().lower():raise SystemExit("host scope")
-    state=Path.home()/".local/state/smartdish-rtf-stage-evidence"/("qw07-native-"+run)
+    from smartdish_mvp_i3_live_no_goal import requested,check_release,RELEASE,LEDGER
+    from smartdish_mvp_i3_live_admission import prepare
+    i3=requested(os.environ)
+    if i3:
+        if subprocess.check_output(["git","-C",str(root),"status","--porcelain","--untracked-files=no"],text=True).strip():raise RuntimeError("MVP_I3_DIRTY_PIN")
+        parent=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD^"],text=True).strip()
+        diff=set(subprocess.check_output(["git","-C",str(root),"diff","--name-only","HEAD^","HEAD"],text=True).splitlines())
+        if not diff<={RELEASE,LEDGER}:raise RuntimeError("MVP_I3_RELEASE_DIFF")
+        check_release(json.loads((root/RELEASE).read_bytes()),json.loads((root/LEDGER).read_bytes()),prepare(root),pin,run,parent)
+    state=Path.home()/".local/state/smartdish-rtf-stage-evidence"/(("mvp-i3-stationary-" if i3 else "qw07-native-")+run)
     state.mkdir(parents=True,exist_ok=False)
     env=os.environ.copy()
     for k in ("LIBGL_ALWAYS_SOFTWARE","LIBGL_ALWAYS_INDIRECT","MESA_LOADER_DRIVER_OVERRIDE","SMARTDISH_E_ARCH_CONTACT_NATIVE","SMARTDISH_E_RTF04_CI_NATIVE_RECORDER","SMARTDISH_E_OWNER_CONSENT"):env.pop(k,None)
@@ -18,7 +27,7 @@ def main():
     if pid==0:os.execve("/bin/bash",["bash",str(root/"scripts/smartdish_e_product_owner_once.sh"),"--off-test"],env)
     prompt="실행 승인 대기: YES-E-OFF-TEST-GO 를 입력하고 Enter를 누르십시오.".encode()
     delegated=b"E_SENTINELX_DEV_OFF_DELEGATED_TTY"
-    buf=b"";sent=False;mark=False;deadline=time.monotonic()+3000;rc=125
+    buf=b"";sent=False;mark=False;deadline=time.monotonic()+(1080 if i3 else 3000);rc=125
     print("QW07_STARTED",pin,run,str(state),flush=True)
     with (state/"terminal.log").open("wb") as log:
         try:
