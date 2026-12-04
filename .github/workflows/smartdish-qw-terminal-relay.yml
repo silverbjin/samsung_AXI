@@ -1,5 +1,5 @@
 name: SmartDish QW inert terminal relay probe
-run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_native' && format('MVP native terminal {0}', inputs.producer_run) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'local_ack' && format('QW local ACK {0}', inputs.receipt_event_id) || 'SmartDish QW inert terminal relay probe' }}
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_next' && format('MVP next {0}', inputs.producer_run) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_native' && format('MVP native terminal {0}', inputs.producer_run) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'local_ack' && format('QW local ACK {0}', inputs.receipt_event_id) || 'SmartDish QW inert terminal relay probe' }}
 on:
   push:
     branches: [feat/smartdish-qw-copilot-continuation]
@@ -14,7 +14,7 @@ on:
         type: string
       producer_kind:
         type: choice
-        options: [inert, qualification, local_ack, contract_check, candidate_check, product_admission_check, repair_adapter_check, repair_run, mvp_native]
+        options: [inert, qualification, local_ack, contract_check, candidate_check, product_admission_check, repair_adapter_check, repair_run, mvp_native, mvp_next]
         default: inert
       receipt_event_id:
         type: string
@@ -199,4 +199,59 @@ jobs:
         with:
           name: mvp-native-receiver-${{ github.run_id }}
           path: mvp-relay-result.json
+          if-no-files-found: error
+  mvp-reconcile:
+    needs: mvp-native-receiver
+    if: inputs.producer_kind == 'mvp_native' && needs.mvp-native-receiver.result == 'success' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency:
+      group: smartdish-mvp-level5-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_level5.py -v
+      - run: python3 scripts/smartdish_mvp_level5.py reconcile --receiver "$RECEIVER" --origin "$ORIGIN" --source "$SOURCE"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECEIVER: ${{ github.run_id }}
+          ORIGIN: ${{ inputs.producer_run }}
+          SOURCE: ${{ inputs.producer_sha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-reconcile-${{ github.run_id }}
+          path: mvp-reconcile.json
+          if-no-files-found: error
+      - run: python3 scripts/smartdish_mvp_level5.py dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-next-dispatch-${{ github.run_id }}
+          path: mvp-next-dispatch.json
+          if-no-files-found: error
+  mvp-next:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'mvp_next'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_mvp_level5.py next --origin "$ORIGIN" --source "$SOURCE" --parent-run "$PARENT" --receiver "$RECEIVER"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ORIGIN: ${{ inputs.producer_run }}
+          SOURCE: ${{ inputs.producer_sha }}
+          PARENT: ${{ inputs.receipt_event_id }}
+          RECEIVER: ${{ inputs.repair_event_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-next-result-${{ github.run_id }}
+          path: mvp-next-result.json
           if-no-files-found: error

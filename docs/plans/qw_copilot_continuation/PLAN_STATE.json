@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "WAIT_MVP_G01_STOP_ODOM_NATIVE_RETRY_TERMINAL_JOIN",
+    "next": "WAIT_MVP_LEVEL5_RECONCILE_BOOTSTRAP",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -1584,6 +1584,15 @@
       "model_calls": 0,
       "original_safety_contract_unchanged": true,
       "product_pin": "5d0490ca8db91e5889e12ef73f2fdaabf1a27609"
+    },
+    "level5_continuation": {
+      "status": "IMPLEMENTED_BOOTSTRAP_PENDING",
+      "scope": "RECONCILE_CONTROLLER_LEDGER_AND_READ_ONLY_NEXT_WORK",
+      "origin_run": 47257370965,
+      "receiver_run": 47258203732,
+      "automatic_next_execution_verified": false,
+      "automatic_ledger_write_verified": false,
+      "full_repair_cycles": 0
     }
   }
 }

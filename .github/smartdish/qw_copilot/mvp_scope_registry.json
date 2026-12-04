@@ -39,5 +39,16 @@
   "dispatch_authorized": false,
   "repair_authorized": false,
   "local_timeout_s": 1200,
-  "product_acceptance": false
+  "product_acceptance": false,
+  "continuation": {
+    "active": true,
+    "allowed": [
+      "HISTORY_FIRST_RAW_REVIEW",
+      "NATIVE_RAW_QA"
+    ],
+    "controller_ledger_write": true,
+    "product_write": false,
+    "ai": false,
+    "local": false
+  }
 }
