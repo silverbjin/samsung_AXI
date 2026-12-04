@@ -13,14 +13,25 @@ jobs:
   mvp-relay:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
+    concurrency:
+      group: smartdish-mvp-terminal-dispatch
+      cancel-in-progress: false
     permissions:
-      contents: write
+      contents: read
       actions: write
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_ci_relay.py -v
+      - run: python3 scripts/smartdish_mvp_ci_relay.py prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-relay-intent-${{ github.run_id }}
+          path: mvp-relay-intent.json
+          if-no-files-found: error
       - run: python3 scripts/smartdish_mvp_ci_relay.py dispatch
         env:
           GH_TOKEN: ${{ github.token }}

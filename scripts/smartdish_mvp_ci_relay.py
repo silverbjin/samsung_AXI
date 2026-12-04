@@ -1,4 +1,4 @@
-"""MVP native terminal bridge, based on AUTO08 explicit dispatch/U02 create-only claim.
+"""MVP native terminal bridge, based on AUTO08 explicit dispatch with durable read-only intent.
 Transport and evidence routing only; no product acceptance, motion or AI authority.
 """
 import argparse, hashlib, io, json, os, re, subprocess, tarfile, time, zipfile
@@ -40,7 +40,6 @@ def identity(m,run,pin,branch,workflow,event):
          m["head_branch"]==branch and m["repository"]["full_name"]==REPO and
          m["head_repository"]["full_name"]==REPO and m["path"].split("@")[0]==workflow and
          m["event"]==event,"RUN_IDENTITY")
-def marker(run): return "refs/heads/ci/mvp-native-terminal-"+str(run)+"-1"
 def jobs(run):
     j=read(f"actions/runs/{run}/attempts/1/jobs?per_page=100")
     need(j["total_count"]==len(j["jobs"]),"JOB_PAGE")
@@ -119,26 +118,33 @@ def request(pin):
     d=decode(base64.b64decode(o["content"]))
     need(set(d)=={"producer_run","producer_sha","scope"} and d["scope"]=="MVP_NATIVE_TERMINAL_REPLAY_ONLY","REPLAY_REQUEST")
     return number(str(d["producer_run"])),d["producer_sha"]
-def dispatch(origin,pin,relay,relay_pin):
+def prepare(origin,pin,relay,relay_pin):
     path=relay_context(relay,relay_pin)
     need(head(PRODUCT)==relay_pin,"PRODUCT_HEAD")
     if path==REPLAY: need(request(relay_pin)==(origin,pin),"REPLAY_BINDING")
     else: need((origin,pin)==(relay,relay_pin),"LIVE_BINDING")
     proof=collect(origin,pin,completed=path==REPLAY)
-    target=head(CONTROLLER)
-    # Create-only claim is transport dedup, not a preissued product/motion claim.
-    try: c=decode(api("git/refs",{"ref":marker(origin),"sha":pin}))
-    except subprocess.CalledProcessError:
-        old=read("git/ref/"+marker(origin).removeprefix("refs/"))
-        need(old["object"]["sha"]==pin,"CLAIM_CONFLICT")
-        return dict(status="DUPLICATE_OR_UNCERTAIN_HOLD",proof=proof)
-    need(c["ref"]==marker(origin) and c["object"]["sha"]==pin,"CLAIM")
-    need(head(CONTROLLER)==target and head(PRODUCT)==relay_pin,"STALE_AFTER_CLAIM")
+    return dict(status="MVP_RELAY_INTENT",proof=proof,controller_pin=head(CONTROLLER),
+        relay_run=relay,relay_pin=relay_pin,replay=path==REPLAY,product_acceptance=False)
+def dispatch(origin,pin,relay,relay_pin):
+    # AUTO08 transport only: no git ref creation or product-write authority.
+    # A serialized producer and attempt=1 prevent simultaneous sends; prior receiver
+    # discovery fails closed. An ambiguous POST is never retried by this job.
+    intent=decode(Path("mvp-relay-intent.json").read_bytes())
+    need(intent==prepare(origin,pin,relay,relay_pin),"INTENT_DRIFT")
+    target=intent["controller_pin"]
+    aid,ah,raw=artifact(relay,f"mvp-relay-intent-{relay}")
+    need(set(raw)=={"mvp-relay-intent.json"} and decode(raw["mvp-relay-intent.json"])==intent,"DURABLE_INTENT")
+    page=read("actions/workflows/smartdish-qw-terminal-relay.yml/runs?branch=feat%2Fsmartdish-qw-copilot-continuation&event=workflow_dispatch&per_page=100")
+    need(page["total_count"]==len(page["workflow_runs"]),"RECEIVER_PAGE_HOLD")
+    if any(x.get("display_title")=="MVP native terminal "+str(origin) for x in page["workflow_runs"]):
+        return dict(status="DUPLICATE_OR_UNCERTAIN_HOLD",proof=intent["proof"],product_acceptance=False)
+    need(head(CONTROLLER)==target and head(PRODUCT)==relay_pin,"STALE_BEFORE_DISPATCH")
     api("actions/workflows/smartdish-qw-terminal-relay.yml/dispatches",
         dict(ref=CONTROLLER,inputs=dict(producer_kind="mvp_native",producer_run=str(origin),
           producer_sha=pin,receipt_event_id=str(relay),receipt_commit=target)))
-    return dict(status="EXPLICIT_MVP_DISPATCH_ACCEPTED",proof=proof,controller_pin=target,
-        relay_run=relay,replay=path==REPLAY,product_acceptance=False)
+    return dict(status="EXPLICIT_MVP_DISPATCH_ACCEPTED",proof=intent["proof"],controller_pin=target,
+        relay_run=relay,replay=intent["replay"],intent_artifact_id=aid,intent_sha256=ah,product_acceptance=False)
 def receive(origin,pin,relay,target,current):
     need(head(CONTROLLER)==target and os.environ["GITHUB_SHA"]==target,"CONTROLLER_PIN")
     identity(read(f"actions/runs/{current}"),current,target,CONTROLLER,RECEIVER,"workflow_dispatch")
@@ -146,28 +152,32 @@ def receive(origin,pin,relay,target,current):
     need(head(PRODUCT)==relay_pin,"PRODUCT_DRIFT")
     if path==REPLAY: need(request(relay_pin)==(origin,pin),"REPLAY_BINDING")
     else: need((origin,pin)==(relay,relay_pin),"LIVE_BINDING")
-    need(read("git/ref/"+marker(origin).removeprefix("refs/"))["object"]["sha"]==pin,"TRANSPORT_CLAIM")
+    aid,ah,raw=artifact(relay,f"mvp-relay-intent-{relay}")
+    need(set(raw)=={"mvp-relay-intent.json"},"INTENT_MEMBER")
+    intent=decode(raw["mvp-relay-intent.json"])
+    need(intent["controller_pin"]==target and intent["relay_run"]==relay and intent["relay_pin"]==relay_pin and intent["status"]=="MVP_RELAY_INTENT" and intent["product_acceptance"] is False,"INTENT_IDENTITY")
     for _ in range(24):
         if read(f"actions/runs/{relay}")["status"]=="completed":break
         time.sleep(5)
     need(read(f"actions/runs/{relay}")["status"]=="completed","RELAY_NOT_TERMINAL")
     need(jobs(relay)["mvp-relay"]["conclusion"]=="success","RELAY_JOB")
     proof=collect(origin,pin)
+    need(intent["proof"]==proof,"INDEPENDENT_PROOF_DRIFT")
     return dict(status="MVP_INDEPENDENT_TERMINAL_JOIN",proof=proof,receiver_run=current,relay_run=relay,
         controller_pin=target,product_head=relay_pin,replay=path==REPLAY,ai_calls=0,
         repair_authorized=False,motion_authorized=False,product_acceptance=False,
         next_work="READY_MVP_G01_NATIVE_RAW_QA" if proof["result"]=="success" else "READY_MVP_G01_FIRST_FAULT_REPAIR_ADMISSION")
 def main():
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=("dispatch","receive"));p.add_argument("--producer-run");p.add_argument("--producer-sha");p.add_argument("--relay-run");p.add_argument("--controller-pin")
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=("prepare","dispatch","receive"));p.add_argument("--producer-run");p.add_argument("--producer-sha");p.add_argument("--relay-run");p.add_argument("--controller-pin")
     args=p.parse_args();current=number(os.environ["GITHUB_RUN_ID"]);pin=os.environ["GITHUB_SHA"]
     need(os.environ["GITHUB_REPOSITORY"]==REPO and os.environ["GITHUB_RUN_ATTEMPT"]=="1","CONTEXT")
-    if args.mode=="dispatch":
+    if args.mode in ("prepare","dispatch"):
         need(os.environ["GITHUB_REF_NAME"]==PRODUCT,"PRODUCT")
         origin,source=request(pin) if relay_context(current,pin)==REPLAY else (current,pin)
-        result=dispatch(origin,source,current,pin)
+        result=(prepare if args.mode=="prepare" else dispatch)(origin,source,current,pin)
     else:
         need(os.environ["GITHUB_REF_NAME"]==CONTROLLER,"CONTROLLER")
         result=receive(number(args.producer_run),args.producer_sha,number(args.relay_run),args.controller_pin,current)
-    Path("mvp-relay-result.json").write_text(json.dumps(result,indent=2)+"\n")
+    Path("mvp-relay-intent.json" if args.mode=="prepare" else "mvp-relay-result.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result,sort_keys=True))
 if __name__=="__main__":main()

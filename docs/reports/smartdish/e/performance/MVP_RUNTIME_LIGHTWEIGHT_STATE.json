@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_NATIVE_TERMINAL_REPLAY_RECEIVER",
+    "status": "WAIT_MVP_READONLY_INTENT_REPLAY_RECEIVER",
     "claim": null,
     "job": null
   },
@@ -185,7 +185,14 @@
         "product_acceptance": false,
         "scope": "DIRECT_JOIN_NO_PREISSUED_PRODUCT_CLAIM"
       },
-      "retry_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_g01_native_ci_47250693994/join.json"
+      "retry_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_g01_native_ci_47250693994/join.json",
+      "relay_replay": {
+        "first_run": 47252305039,
+        "first_job": 144770853641,
+        "first_fault": "GITHUB_REF_CREATE_403",
+        "dispatch_attempted": false,
+        "retry": "AUTO08_READONLY_INTENT"
+      }
     }
   }
 }
