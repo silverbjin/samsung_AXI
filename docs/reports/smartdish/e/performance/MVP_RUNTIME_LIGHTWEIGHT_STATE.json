@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_G01_STOP_ODOM_NATIVE_TERMINAL_JOIN",
+    "status": "WAIT_MVP_G01_STOP_ODOM_NATIVE_RETRY_TERMINAL_JOIN",
     "claim": null,
     "job": null
   },
@@ -130,7 +130,7 @@
       "join_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_g01_wiring_ci_47249978112/join.json"
     },
     "native_ci": {
-      "status": "STOP_ODOM_CANDIDATE_NATIVE_REQUALIFICATION_REQUESTED",
+      "status": "STOP_ODOM_NATIVE_RETRY_REQUESTED",
       "scope": "ONE_CI_DOUBLE_ACTUAL_GAZEBO_CANDIDATE_NOT_ACCEPTANCE",
       "workflow": ".github/workflows/smartdish-mvp-g01-native.yml",
       "claim_id": null,
@@ -349,14 +349,15 @@
         "status": "REQUIRED_AND_CURRENT_FAULT_AUDITED"
       },
       "stop_odom_repair": {
-        "status": "CI_ONLY_HISTORY_FIRST_CANDIDATE_NATIVE_QUALIFICATION_REQUESTED",
+        "status": "PRE_MISSION_FIXTURE_RED_JOINED_TEST_ONLY_RETRY",
         "scope": "MVP_STOP_ODOM_FIFO",
         "additional_ai_calls": 0,
         "product_acceptance": false,
         "local_dispatch_authorized": false,
-        "original_monitor_unchanged": true
+        "original_monitor_unchanged": true,
+        "preflight_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_stop_preflight_47257147283/join.json"
       },
-      "actual_live_terminal_transports": 1
+      "actual_live_terminal_transports": 2
     }
   }
 }

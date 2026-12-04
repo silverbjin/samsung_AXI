@@ -46,7 +46,7 @@ class TestStopOdomIngress(unittest.TestCase):
     def test_real_gap_and_motion_reset(self):
         m=StopMonitor(dwell_s=1.3)
         for i in range(15):m.observe(i+1,1.+i*.1,0.,0.)
-        self.assertTrue(m.verified(2.4))
+        self.assertTrue(m.verified(m.last_at))
         m.observe(16,2.71,0.,0.);self.assertFalse(m.verified(2.71))
         m.observe(17,2.72,.03,0.);self.assertFalse(m.verified(2.72))
     def test_no_restamp_on_late_drain(self):
