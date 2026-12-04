@@ -83,15 +83,16 @@ def model(ctx,root):
     except Exception as e:
         return result|dict(status="HOLD_MODEL_FORMAT",response_sha256=sha(p.stdout),error=str(e))
     return result|dict(status="MODEL_RESPONSE_RECEIVED",response=m,response_sha256=sha(p.stdout))
-def validate(ctx,m,root):
-    q=ctx["request"];root=Path(root);need(head(PRODUCT)==q["product_head"] and head(CONTROLLER)==ctx["controller_sha"],"STALE_VALIDATE")
+def validate(ctx,m,root,*,replay=False):
+    q=ctx["request"];root=Path(root);need(head(PRODUCT)==q["product_head"] and (replay or head(CONTROLLER)==ctx["controller_sha"]),"STALE_VALIDATE")
     need(m["run_id"]==ctx["run_id"] and m["actual_model_call"] is True,"MODEL_ID")
     if m["status"]!="MODEL_RESPONSE_RECEIVED" or m["response"]["status"]!="PATCH":
         return dict(status="HOLD_MODEL_OR_HYPOTHESIS",model_status=m["status"],product_acceptance=False)
     need(subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()==q["product_head"],"SOURCE")
     base=(root/TARGET).read_text();new=candidate(base,q)
     need(sha(base.encode())==ctx["base_sha256"] and sha(new.encode())==ctx["candidate_sha256"],"BASE_CANDIDATE")
-    patch=m["response"]["patch"].encode();need(0<len(patch)<=10000,"PATCH_SIZE")
+    raw_patch=m["response"]["patch"].encode();need(0<len(raw_patch)<=10000,"PATCH_SIZE")
+    patch=raw_patch if raw_patch.endswith(b"\n") else raw_patch+b"\n"
     # Validate in isolation; never execute the model's arbitrary code. Compare exact
     # independently approved bytes BEFORE writing the candidate or running tests.
     import difflib
@@ -108,7 +109,7 @@ def validate(ctx,m,root):
     # Existing exact-stamp guard and original receiver modules remain byte identical.
     for path in ("scripts/smartdish_e_product_pose_window.py","scripts/smartdish_a04_motion.py","scripts/smartdish_e_rtf80_tf_ingress.py","scripts/smartdish_e_rtf06_product_ingress.py"):
         need((root/path).read_bytes()==remote(path,q["product_head"]),"SAFETY_BYTES")
-    return dict(status="MVP_EXACT_CANDIDATE_STATIC_PASS",source_sha=q["product_head"],target=TARGET,candidate_sha256=sha(new.encode()),patch_sha256=sha(patch),candidate=new,product_acceptance=False,motion_authorized=False)
+    return dict(status="MVP_EXACT_CANDIDATE_STATIC_PASS",source_sha=q["product_head"],target=TARGET,candidate_sha256=sha(new.encode()),patch_sha256=sha(patch),raw_patch_sha256=sha(raw_patch),final_newline_added=patch!=raw_patch,candidate=new,product_acceptance=False,motion_authorized=False)
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("gate","model","validate"));p.add_argument("--source",default="candidate-source");a=p.parse_args()
     if a.mode=="gate":

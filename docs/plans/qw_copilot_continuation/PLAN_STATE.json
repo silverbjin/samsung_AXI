@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "EXPLICIT_MVP_TERMINAL_REPLAY_PASS_LIVE_REPAIR_HOLD",
-    "next": "WAIT_MVP_POSE_COPILOT_CANDIDATE_REVIEW",
+    "next": "WAIT_MVP_POSE_INDEPENDENT_VALIDATION_REPLAY",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -1493,7 +1493,7 @@
       "join_receipt": "docs/reports/smartdish/e/automation/evidence/mvp_native_relay_47252659902/join.json"
     },
     "pose_repair": {
-      "status": "RETRY_DIRECT_READONLY_WORKER_JOBS",
+      "status": "MODEL_RESPONSE_RECEIVED_PATCH_FORMAT_RED_REPLAY",
       "request": ".github/smartdish/mvp_g01/pose_repair_request.json",
       "source": "b92f86e9708cca3c5a6d16f7701ab7805fa77dad",
       "failed_run": 47250693994,
@@ -1501,13 +1501,29 @@
       "scope": "MVP_CI_ONLY_TF_INGRESS_SINGLE_FACTOR",
       "paid_fallback": false,
       "product_acceptance": false,
-      "ai_calls": 0,
+      "ai_calls": 1,
       "publication_authorized": false,
       "startup_failure": {
         "run_id": 47254093166,
         "job_count": 0,
         "actual_model_call": false,
         "cause": "REUSABLE_PERMISSION_CONFLICT_SUSPECTED_NOT_ANNOTATION_VERIFIED"
+      },
+      "model": {
+        "run_id": 47254189996,
+        "gate_job": 144777211970,
+        "model_job": 144777322160,
+        "validate_job": 144777744307,
+        "gate_artifact": 15803192916,
+        "gate_zip_sha256": "5afe3b4dfa9b9b62e204511cd04bed41e63fc7828a6f9ee734b0c9b3150e0a23",
+        "model_artifact": 15803492714,
+        "model_zip_sha256": "f2d63f58fce1f20282b28b875b2b3491f91141af168dcaf9764d6708900393db",
+        "model_receipt_sha256": "d46ed9ced574e4220ed3d793a616600ebc1f309ffc1b95ba08fe00d8863915a1",
+        "response_sha256": "95f99ed3c47384f124a7ad7476db2572abccd652944aa1ad9ee332437a8a8767",
+        "model_status": "PATCH",
+        "actual_model_calls": 1,
+        "validate_fault": "CORRUPT_PATCH_MISSING_FINAL_NEWLINE",
+        "paid_fallback": false
       }
     }
   }
