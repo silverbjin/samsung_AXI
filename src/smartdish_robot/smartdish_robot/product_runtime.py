@@ -18,7 +18,7 @@ from .product_goal_gate import DeferredGoal
 class ProductRuntime:
     def __init__(self,node,poses,scene,world_dir,evidence_dir,source_sha,
                  *,accepted_hook,cm_active,transfer_timeout=20.,physical=None,shared_clock=None,
-                 goal_ready_wait_s=0.,goal_gate=lambda:True,goal_authorize=lambda _:True,scan_input=None,camera_phase=None,camera_readiness=None):
+                 goal_ready_wait_s=0.,goal_gate=lambda:True,goal_authorize=lambda _:True,scan_input=None,camera_phase=None,camera_readiness=None,shared_odom=False):
         from rclpy.qos import QoSProfile,ReliabilityPolicy,DurabilityPolicy,qos_profile_sensor_data
         from rosgraph_msgs.msg import Clock
         from nav_msgs.msg import Odometry
@@ -32,6 +32,8 @@ class ProductRuntime:
         self.clock=shared_clock if shared_clock is not None else deque(maxlen=4096)
         self.odom_xy=None;self.odom_n=0;self.odom_at=None;self.scan_n=0;self.scan_at=None
         require(camera_phase is None or camera_readiness is None,"CAMERA_AUTHORITY_CONFLICT")
+        require(type(shared_odom) is bool and (not shared_odom or (physical is not None and physical.odom_ingress is not None and physical.odom_consumer is not None)),"SHARED_ODOM_OWNER")
+        self.shared_odom=shared_odom
         self.scan_input=scan_input;self.camera_phase=camera_phase;self.camera_readiness=camera_readiness
         self.amcl=None;self.amcl_at=None;self.motion=None;self.pending=None;self.armed=False
         self.clock_fault=False;self.current_request_id=None;self.nav_fault_logged=False
@@ -46,9 +48,9 @@ class ProductRuntime:
                    for key in ("nav_result","nav_cancel_result","dish_transfer_result")}
         self.subs=[
 
-            node.create_subscription(Odometry,"/odom",self.on_odom,qos_profile_sensor_data),
             node.create_subscription(PoseWithCovarianceStamped,"/amcl_pose",self.on_amcl,qos_profile_sensor_data),
         ]
+        if not self.shared_odom:self.subs.append(node.create_subscription(Odometry,"/odom",self.on_odom,qos_profile_sensor_data))
         if self.scan_input is None:self.subs.append(node.create_subscription(LaserScan,"/scan",self.on_scan,qos_profile_sensor_data))
         if shared_clock is None:self.subs.append(node.create_subscription(Clock,"/clock",self.on_clock,qos))
         self.nav=make_nav_client(node,poses,self.physics.stop,accepted_hook,
@@ -74,10 +76,10 @@ class ProductRuntime:
         if self.clock and stamp<self.clock[-1]:self.clock_fault=True
         if not self.clock or stamp>self.clock[-1]:self.clock.append(stamp)
 
-    def on_odom(self,m):
+    def on_odom(self,m,received=None):
         xy=(m.pose.pose.position.x,m.pose.pose.position.y)
         if not all(math.isfinite(v) for v in xy):return
-        self.odom_xy=xy;self.odom_n+=1;self.odom_at=time.monotonic()
+        self.odom_xy=xy;self.odom_n+=1;self.odom_at=time.monotonic() if received is None else received
         if self.motion:self.motion["max_m"]=max(self.motion["max_m"],math.dist(xy,self.motion["start"]))
 
     def on_scan(self,m):
@@ -95,6 +97,7 @@ class ProductRuntime:
                 self.scan_n=receipt.seq;self.scan_at=receipt.receive_s
 
     def preflight(self):
+        if self.shared_odom:self.physics.sync_odom()
         self.sync_scan()
         now=time.monotonic()
         publishers=self.node.get_publishers_info_by_topic("/cmd_vel")

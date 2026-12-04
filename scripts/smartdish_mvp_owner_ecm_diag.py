@@ -44,7 +44,7 @@ def release(root,pin):
     if delegated(os.environ):
         need(row.get("local_dispatch_authorized") is True and row.get("sentinelx_profile")==os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE") and row.get("run_id")==os.environ.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID"),"MVP_OWNER_DIAG_DELEGATED_RELEASE")
     if os.environ.get("SMARTDISH_E_SENTINELX_OFF_PROFILE")==INTEGRATED:
-        need(row.get("optimization_flags")==OPT_FLAGS and row.get("mppi_batch")==2000 and row.get("native_ingress")=="HOLD_FULL_ROUTE" and row.get("odom_boundary")=="EXISTING_GUARD_UNCHANGED","MVP_OWNER_DIAG_INTEGRATED_RELEASE")
+        need(row.get("optimization_flags")==OPT_FLAGS and row.get("mppi_batch")==2000 and row.get("native_ingress")=="HOLD_FULL_ROUTE" and row.get("odom_boundary")=="I1_SHARED_ORIGINAL_ODOM","MVP_OWNER_DIAG_INTEGRATED_RELEASE")
     return row
 def requested(env,*,owner,product,ai_off,p3,fixture,container):
     if not selected(env):return False

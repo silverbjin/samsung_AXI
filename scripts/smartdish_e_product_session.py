@@ -222,6 +222,10 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     def graph():
         return graph_ok(graph_snapshot())
     def motion_gate(reason):
+        if "_odom_consumer" in state:
+            phys.sync_odom()
+            require(not phys.callback_error,"E_SHARED_ODOM_FAULT:"+str(phys.callback_error))
+            state["_odom_consumer"].check_runtime(runtime,phys.stop)
         g=graph_snapshot()
         if runtime is not None:runtime.sync_scan()
         now=time.monotonic()
@@ -308,6 +312,10 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         tf_check=state.get("_tf_check",lambda:None)
         def goal_gate():
             tf_check()
+            if "_odom_consumer" in state:
+                phys.sync_odom()
+                if phys.callback_error:return False
+                state["_odom_consumer"].check_runtime(runtime,phys.stop)
             if runtime is not None:runtime.sync_scan()
             old=(graph() and cm_lease.send_ready() and time.monotonic()-state["times"].get("odom",0)<=.3 and
                     time.monotonic()-state["times"].get("scan",0)<=.8)
@@ -331,7 +339,8 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         runtime=ProductRuntime(node,target,scene,static,out/"product_receipts",e["source_sha"],
             accepted_hook=lambda rid,leg,uid:accepted_hook(mailbox,d,rid,leg,uid),
             cm_active=cm_active,physical=phys,shared_clock=clock,
-            goal_ready_wait_s=GOAL_READY_WAIT_S,goal_gate=goal_gate,goal_authorize=authorize,scan_input=state.get("_scan_sync"),camera_phase=state.get("_qw08_phase"),camera_readiness=mvp.ready if mvp is not None else None)
+            goal_ready_wait_s=GOAL_READY_WAIT_S,goal_gate=goal_gate,goal_authorize=authorize,scan_input=state.get("_scan_sync"),camera_phase=state.get("_qw08_phase"),camera_readiness=mvp.ready if mvp is not None else None,shared_odom="_odom_consumer" in state)
+        if "_odom_consumer" in state:state["_odom_consumer"].bind(runtime.on_odom)
         e["goal_ready_wait_s"]=GOAL_READY_WAIT_S
         if preaccept:runtime.nav.before_send=lambda req:arch_shadow.preaccept.dispatch(req,list(runtime.transfer.loaded_ids) if req["leg"]=="TO_RETURN" else [])
         runtime.nav.timeout=float(timing.nav_wall_s)

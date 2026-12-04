@@ -10,7 +10,7 @@
     "G03": "COMPACT_QA_ROUTE_PASS_RTF_NO_GAIN_PARK",
     "G04": "ECM_SCREEN_ACTUAL_ROUTE_PASS_POSITIVE_DIAGNOSTIC_NOT_ACCEPTANCE",
     "G05": "NOT_RUN",
-    "G06": "I0_FULL_ROUTE_DIAGNOSTIC_RTF38_SHUTDOWN_RED_JOINED",
+    "G06": "I1_SHARED_ODOM_PRODUCT_COMPONENT_REQUESTED",
     "G07": "NOT_RUN"
   },
   "policy": {
@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I1_QUALIFIED_PREP_PORT",
+    "status": "WAIT_MVP_I1_SHARED_ODOM_PRODUCT_COMPONENT_JOIN",
     "claim": null,
     "job": null
   },
@@ -651,7 +651,7 @@
       "mppi_batch": 2000
     },
     "mppi1500": "EXACT_ACTUAL_CONFIG_OFFLINE_PASS_PENDING_PHYSICAL",
-    "odom_boundary": "I1_PREP_COMPONENT_PASS",
+    "odom_boundary": "I1_PRODUCT_CANDIDATE_COMPONENT_PENDING",
     "native_ingress": "EXISTING_FULL_ROUTE_HOLD_PENDING_I3",
     "strict_b": "NOT_RUN",
     "product_acceptance": false,
@@ -692,6 +692,8 @@
     },
     "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i0_owner_20261204T053234Z-306002/join.json",
     "job_id": "job_ee1f106327b5",
-    "first_error": "E_LAUNCH_CHILD_EXIT_UNPROVEN"
+    "first_error": "E_LAUNCH_CHILD_EXIT_UNPROVEN",
+    "i1_prep_pin": "6433570dfdd247f5d30c6c09ece9d139b30ec32d",
+    "i1_prep_ci": 47275928371
   }
 }
