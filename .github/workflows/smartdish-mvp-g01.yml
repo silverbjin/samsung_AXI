@@ -58,6 +58,11 @@ jobs:
         run: |
           set -eo pipefail
           mkdir -p proof
+          python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_live_admission.py' -v 2>&1 | tee proof/i3_live_admission.log
+          python3 -m unittest discover -s tests -p 'test_smartdish_mvp_promoted_mppi.py' -v 2>&1 | tee proof/promoted_mppi.log
+          python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_depth16_eligibility.py' -v 2>&1 | tee proof/i3_depth16_eligibility.log
+          python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_depth_review.py' -v 2>&1 | tee proof/i3_depth_review.log
+          python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_settle_review.py' -v 2>&1 | tee proof/i3_settle_review.log
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_diagnostic_qos.py' -v 2>&1 | tee proof/i3_diagnostic_qos.log
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_trace.py' -v 2>&1 | tee proof/i3_trace.log
           python3 -m unittest discover -s tests -p 'test_smartdish_mvp_i3_trace_attribution.py' -v 2>&1 | tee proof/i3_trace_attribution.log

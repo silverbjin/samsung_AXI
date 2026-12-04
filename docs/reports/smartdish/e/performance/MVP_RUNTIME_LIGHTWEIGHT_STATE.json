@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I3_EXACT_LIVE_ADMISSION_IMPLEMENTATION",
+    "status": "WAIT_MVP_I3_LIVE_ADMISSION_PREP_COMPONENT_CI",
     "claim": null,
     "job": null
   },
@@ -2065,6 +2065,13 @@
         },
         "all_legs_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/depth16_all_legs_join.json",
         "all_legs_report": "docs/reports/smartdish/e/performance/MVP_I3_DEPTH16_ALL_LEGS_PASS_EDU_KO.md"
+      },
+      "live_admission_prep": {
+        "status": "PRIOR_EVIDENCE_INTAKE_AND_MPPI_CONFIGURATION_PREP_LOCAL_PASS",
+        "tests": 27,
+        "scope": "PREPARATION_ONLY",
+        "live_activation": false,
+        "product_acceptance": false
       }
     }
   },
