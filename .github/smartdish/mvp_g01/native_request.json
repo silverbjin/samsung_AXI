@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "scope": "ONE_CI_DOUBLE_ACTUAL_GAZEBO_CANDIDATE_NOT_ACCEPTANCE",
+  "source_parent": "714d2a984fbacf4a8836dd92e9fca2a92abea500",
+  "receipt_path": "docs/reports/smartdish/e/performance/evidence/mvp_g01_wiring_ci_47249978112/join.json",
+  "terminal_receipt_sha256": "acf2015496dd30a91dd3b5d18a44b01e3f527be857ad71f4842978b89299874c",
+  "product_acceptance": false,
+  "local_dispatch_authorized": false
+}

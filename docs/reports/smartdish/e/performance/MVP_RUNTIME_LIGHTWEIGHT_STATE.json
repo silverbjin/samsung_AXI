@@ -5,7 +5,7 @@
   "scope": "MVP_ARCHITECTURE_DESIGN_AUDIT_NOT_PRODUCT_ACCEPTANCE",
   "gates": {
     "G00": "DESIGN_AUDIT_COMPLETE",
-    "G01": "RUNTIME_WIRING_CANDIDATE_CI_PENDING",
+    "G01": "RUNTIME_WIRING_COMPONENT_PASS_NATIVE_CI_PENDING",
     "G02": "NOT_RUN",
     "G03": "NOT_RUN",
     "G04": "NOT_RUN",
@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_G01_WIRING_CI_TERMINAL_JOIN",
+    "status": "READY_MVP_G01_NATIVE_RUNTIME_CI_TERMINAL_JOIN",
     "claim": null,
     "job": null
   },
@@ -95,11 +95,50 @@
       "status": "CI_ONLY_CANDIDATE",
       "profile": "MVP_LIGHT",
       "owner_runtime_admission": false,
-      "component_ci": "PENDING",
+      "component_ci": {
+        "source_sha": "714d2a984fbacf4a8836dd92e9fca2a92abea500",
+        "run_id": 47249978112,
+        "attempt": 1,
+        "component_job_id": 144762922320,
+        "terminal_job_id": 144763004035,
+        "component_artifact_id": 15799060777,
+        "terminal_artifact_id": 15797331571,
+        "component_zip_sha256": "d77839ac23880be7a6950fbe9d9d98fbe2939a82216f1957fd9753d43ce50781",
+        "terminal_zip_sha256": "171a8a7543d3ad932d8c49511b934cec6cf9f13c01cfb5a60a326695130262e2",
+        "component_receipt_sha256": "1f366ca08b2f7fb996d88859da00ab0b9c77f82679314c073da41ddc11a517ee",
+        "terminal_receipt_sha256": "acf2015496dd30a91dd3b5d18a44b01e3f527be857ad71f4842978b89299874c",
+        "crc_verified": true,
+        "tests": {
+          "qw02": 5,
+          "qw08": 6,
+          "mvp": 5,
+          "runtime": 4,
+          "total": 20
+        },
+        "jobs": "2/2",
+        "route": "READY_MVP_G01_NATIVE_RUNTIME_CI",
+        "scope": "SAME_WORKFLOW_COMPONENT_TERMINAL_NOT_EXTERNAL_RESTART",
+        "claim_id": null,
+        "dispatch_authorized": false,
+        "product_acceptance": false
+      },
       "native_runtime": "NOT_RUN",
       "event_route": "SAME_WORKFLOW_TERMINAL",
       "actual_event_driven_cycles": 0,
-      "report": "docs/reports/smartdish/e/performance/MVP_G01_RUNTIME_WIRING_CYCLE2_EDU_KO.md"
+      "report": "docs/reports/smartdish/e/performance/MVP_G01_RUNTIME_WIRING_CYCLE2_EDU_KO.md",
+      "ci_report": "docs/reports/smartdish/e/performance/MVP_G01_RUNTIME_WIRING_CI_JOIN_EDU_KO.md",
+      "join_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_g01_wiring_ci_47249978112/join.json"
+    },
+    "native_ci": {
+      "status": "REQUESTED_ON_BRANCH_PUSH",
+      "scope": "ONE_CI_DOUBLE_ACTUAL_GAZEBO_CANDIDATE_NOT_ACCEPTANCE",
+      "workflow": ".github/workflows/smartdish-mvp-g01-native.yml",
+      "claim_id": null,
+      "job_id": null,
+      "run_id": null,
+      "source_sha": null,
+      "owner_admission": false,
+      "actual_event_driven_cycles": 0
     }
   }
 }
