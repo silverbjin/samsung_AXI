@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I2_CANDIDATE_ADMISSION_IMPLEMENTATION",
+    "status": "ECM_R00_SOURCE_AND_ARCHIVE_AUDIT_ACTIVE",
     "claim": null,
     "job": null
   },
@@ -569,14 +569,20 @@
     }
   },
   "product_first": {
-    "status": "RTF80_PRIMARY_AUTOMATION_DEVELOPMENT_PARKED",
+    "status": "ECM_PERFORMANCE_RECOVERY_ACTIVE_AUTOMATION_DEVELOPMENT_PARKED",
     "policy": "docs/plans/SMARTDISH_MVP_RTF80_PRODUCT_FIRST_KO.md",
     "goal_rtf": 0.8,
     "full_mvp_rtf": null,
     "automation_new_development": "PARK",
     "existing_orchestrator": "USE_AVAILABLE_ONLY",
     "g01_ai_on": "HOLD_CAPTURE_STOP_COMMON_STALL",
-    "priority": "AI_OFF_ADMISSION_AND_G02_G04_QA_RUNTIME_BOUNDARY_THEN_EARLY_G06",
+    "priority": "ECM_CI_WSL2_PERFORMANCE_RECOVERY",
+    "ecm_recovery": {
+      "plan": "docs/plans/SMARTDISH_MVP_ECM_PERFORMANCE_RECOVERY_KO.md",
+      "i2_resume_status": "READY_MVP_I2_CANDIDATE_ADMISSION_IMPLEMENTATION",
+      "i2_i3_new_actual_qualification": "PARKED_DURING_ECM_RECOVERY",
+      "local_dispatch_authorized": false
+    },
     "prior_native_run": 47257370965,
     "controller_reference": "8d299cabe78b04becd0cef662c6479cebebbdf0b",
     "no_new_runtime_changes": true
