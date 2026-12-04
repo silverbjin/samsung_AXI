@@ -10,7 +10,7 @@
     "G03": "COMPACT_QA_ROUTE_PASS_RTF_NO_GAIN_PARK",
     "G04": "ECM_SCREEN_ACTUAL_ROUTE_PASS_POSITIVE_DIAGNOSTIC_NOT_ACCEPTANCE",
     "G05": "NOT_RUN",
-    "G06": "OWNER_ECM_DIAGNOSTIC_COMPONENT_PASS_LOCAL_AUTHORITY_HOLD",
+    "G06": "SENTINELX_DELEGATED_ECM_COMPONENT_PASS_EXACT_RUN_RELEASED",
     "G07": "NOT_RUN"
   },
   "policy": {
@@ -33,8 +33,14 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_G06_SENTINELX_DELEGATED_COMPONENT_JOIN",
-    "claim": null,
+    "status": "READY_MVP_G06_SENTINELX_ECM_ONE_RUN_DISPATCH",
+    "claim": {
+      "run_id": "20261204T050610Z-306001",
+      "tested_source_sha": "7e0482295ea6cd93b1f61f820f401e50176e5498",
+      "scope": "OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY",
+      "host": "DESKTOP-EDHHFAG",
+      "wall_limit_s": 1200
+    },
     "job": null
   },
   "goal_pass": false,
@@ -592,18 +598,18 @@
     "full_automation_development": "PARK"
   },
   "owner_diagnostic": {
-    "status": "SENTINELX_NAMED_PROFILE_COMPONENT_PENDING",
+    "status": "DELEGATED_COMPONENT_PASS_EXACT_RUN_RELEASED",
     "ecm_reference_run": 47263276014,
     "compact": "PARK",
     "scope": "OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY",
     "strict_b": "NOT_RUN",
     "existing_shadow_and_startup_gate": "RETAINED",
-    "local_dispatch_authorized": false,
+    "local_dispatch_authorized": true,
     "owner_acceptance": "HOLD",
     "release_path": "docs/reports/smartdish/e/performance/MVP_G06_OWNER_DIAGNOSTIC_RELEASE.json",
-    "tested_source_sha": "bc65e048a38828616e01f63728738cdd068d01d8",
-    "component_run": 47270052903,
-    "local_blocker": "COMPONENT_AND_EXACT_RUN_RELEASE",
+    "tested_source_sha": "7e0482295ea6cd93b1f61f820f401e50176e5498",
+    "component_run": 47271189701,
+    "local_blocker": null,
     "rtf_native": "NOT_MEASURED",
     "sentinelx_preflight": {
       "host": "DESKTOP-EDHHFAG",
@@ -614,6 +620,7 @@
       "sim_process_count": 0,
       "script_run": "APPROVED_POWERSHELL_WSL_PATH",
       "policy_changed": false
-    }
+    },
+    "run_id": "20261204T050610Z-306001"
   }
 }
