@@ -33,8 +33,23 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I3_ISOLATED_DEPTH16_COMPONENT_CI",
-    "claim": null,
+    "status": "READY_MVP_I3_DEPTH16_TABLE_DISPATCH",
+    "claim": {
+      "id": "MVP_I3_DEPTH16_TABLE_3883423_306023",
+      "source_sha": "3883423cf6061407a39b79aab525b16a0e1c1cf5",
+      "source_run": "20261204T100315Z-306023",
+      "scope": "ISOLATED_DDS_DEPTH16_TABLE_ONLY",
+      "leg": "TO_TABLE",
+      "host": "DESKTOP-EDHHFAG",
+      "domain": 231,
+      "wall_limit_s": 1200,
+      "output": "~/.local/state/smartdish-rtf-stage-evidence/mvp-i3-depth16-table-3883423-306023",
+      "binary_sha256": "f9d81fae1570bae2bad61784aa020a9e934df2a71eebc5e1592b55eeda8dfe25",
+      "diagnostic_depth": 16,
+      "startup_settle_s": 0.25,
+      "product_acceptance": false,
+      "motion_authorization": "NONE"
+    },
     "job": null
   },
   "goal_pass": false,
@@ -1916,14 +1931,60 @@
       "table_red_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/startup_settle_table_red_join.json",
       "table_red_report": "docs/reports/smartdish/e/performance/MVP_I3_TABLE_INTERIOR_BURST_LOSS_EDU_KO.md",
       "diagnostic_depth16": {
-        "status": "SOURCE_IMPLEMENTED_WSL2_BUILD_PASS_PENDING_CI",
+        "status": "COMPONENT_JOIN_PASS_EXACT_BUILD_READY",
         "prepared_sha": "3bd319b0661c2734030cd8d45e743a0a7964a1db",
         "scope": "ISOLATED_ONLY",
         "depth": 16,
         "default_depth": 5,
         "product_qos_unchanged": true,
         "local_fixture_pass": true,
-        "causality": "NOT_PROVEN"
+        "causality": "NOT_PROVEN",
+        "component_ci": {
+          "scope": "MVP_I3_DEPTH16_COMPONENT_NOT_RUNTIME",
+          "source_sha": "3883423cf6061407a39b79aab525b16a0e1c1cf5",
+          "run_id": 47345824503,
+          "attempt": 1,
+          "jobs": [
+            145085124862,
+            145085266407
+          ],
+          "artifact_ids": [
+            15845299196,
+            15847302486
+          ],
+          "zip_sha256": [
+            "da4bf5dc23962effb763b9b3684b2ed43f3244d9be1daf11567dfa465a66a305",
+            "fc3b76090bd799d2a9ba1b945a79cefac1b7883545f2e0df562c2fe203178a35"
+          ],
+          "crc_verified": true,
+          "component_receipt_sha256": "abfa09e1c57e830196a7349dc3468160034f3d6c13e0f603d9a32048c5c13634",
+          "terminal_receipt_sha256": "099947cf4019af2c43494f60a5771b5eff69e922e16c8a363a501ef064b0fe4e",
+          "test_scope_and_depth": "PASS",
+          "build_receipt_sha256": "823401ba9320fd8a3263bff525cb66a91046f86f13858a5368159be9ca5c3db8",
+          "cpp_blob": "d1a7476eff444dc437b2aec6daf4d6305843a698",
+          "binary_sha256": "f9d81fae1570bae2bad61784aa020a9e934df2a71eebc5e1592b55eeda8dfe25",
+          "reviewer_pin": "97b2e37bd6320a7cf1ab0046132c3503151797df",
+          "reviewer_depth_specific_tests": 6,
+          "product_acceptance": false,
+          "motion_authorization": "NONE"
+        },
+        "component_join": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/depth16_component_join.json",
+        "local_claim_candidate": {
+          "id": "MVP_I3_DEPTH16_TABLE_3883423_306023",
+          "source_sha": "3883423cf6061407a39b79aab525b16a0e1c1cf5",
+          "source_run": "20261204T100315Z-306023",
+          "scope": "ISOLATED_DDS_DEPTH16_TABLE_ONLY",
+          "leg": "TO_TABLE",
+          "host": "DESKTOP-EDHHFAG",
+          "domain": 231,
+          "wall_limit_s": 1200,
+          "output": "~/.local/state/smartdish-rtf-stage-evidence/mvp-i3-depth16-table-3883423-306023",
+          "binary_sha256": "f9d81fae1570bae2bad61784aa020a9e934df2a71eebc5e1592b55eeda8dfe25",
+          "diagnostic_depth": 16,
+          "startup_settle_s": 0.25,
+          "product_acceptance": false,
+          "motion_authorization": "NONE"
+        }
       }
     }
   },
