@@ -35,7 +35,16 @@ def select(rows,w):
     need(all(v["exact"] for v in check.result().values()),"REPLAY_SOURCE_COUNTS_DIGEST")
     return out
 
-def run_window(rows,w,out,binary,session,trace_enabled=False):
+def startup_settle(drain,now=time.monotonic,sleep=time.sleep):
+    # HISTORY_FIRST: P4 targeted runner's 250 ms startup barrier.
+    # No input is published or discarded during this interval.
+    started=now();deadline=started+0.25
+    while now()<deadline:
+        drain();sleep(min(0.005,max(0,deadline-now())))
+    drain()
+    return now()-started
+
+def run_window(rows,w,out,binary,session,trace_enabled=False,settle_enabled=False):
     import rclpy
     from rclpy.qos import qos_profile_sensor_data
     from rosidl_runtime_py.utilities import get_message
@@ -46,6 +55,7 @@ def run_window(rows,w,out,binary,session,trace_enabled=False):
     topics=w["topics"];ledger=Ledger(topics);sent=collections.Counter();errors=[];faults=[];stop=threading.Event()
     out.mkdir(parents=True,exist_ok=False);ing=None;node=None;thread=None;native=None
     trace=Trace(rows) if trace_enabled else None
+    settle_elapsed_s=None
     def accept(t,b,at):
         t=t[len(PREFIX):];ledger.accept(t,b,at)
         if trace:trace.receive(t,hashlib.sha256(b).digest(),at)
@@ -61,6 +71,7 @@ def run_window(rows,w,out,binary,session,trace_enabled=False):
             need(ing.child.poll() is None and time.monotonic()<deadline,"REPLAY_DISCOVERY")
             time.sleep(.02)
         ing.start()
+        if settle_enabled:settle_elapsed_s=startup_settle(ing.drain)
         def publish():
             try:
                 origin=rows[0][2];start=time.monotonic_ns()
@@ -96,7 +107,7 @@ def run_window(rows,w,out,binary,session,trace_enabled=False):
             received=ledger.result(),native=native,errors=errors,faults=faults,
             pump_high_water=ing.pump.high_water if ing and ing.pump else None,
             transport_pass=not errors and not faults and all(v["exact"] for v in ledger.result().values()),
-            safety_state_parity="NOT_RUN",product_acceptance=False,motion_authorization="NONE")
+            safety_state_parity="NOT_RUN",product_acceptance=False,motion_authorization="NONE",startup_settle_enabled=settle_enabled,startup_settle_elapsed_s=settle_elapsed_s)
         if trace:
             path=out/"trace.tsv";trace.export(path)
             result["trace_sha256"]=sha(path);result["trace_summary"]=trace.summarize()
@@ -106,13 +117,13 @@ def run_window(rows,w,out,binary,session,trace_enabled=False):
 def main():
     p=argparse.ArgumentParser();p.add_argument("--run-dir",type=Path,required=True);p.add_argument("--manifest",type=Path,required=True)
     p.add_argument("--binary",type=Path,required=True);p.add_argument("--binary-sha",required=True)
-    p.add_argument("--out",type=Path,required=True);p.add_argument("--leg",choices=LEGS,required=True);p.add_argument("--trace",action="store_true");a=p.parse_args()
+    p.add_argument("--out",type=Path,required=True);p.add_argument("--leg",choices=LEGS,required=True);p.add_argument("--trace",action="store_true");p.add_argument("--startup-settle",action="store_true");a=p.parse_args()
     need(a.binary.is_file() and sha(a.binary)==a.binary_sha,"REPLAY_BINARY_SHA")
     m=build(a.run_dir);need(json.loads(a.manifest.read_bytes())==m,"REPLAY_MANIFEST")
     w=m["windows"][a.leg];sp=a.run_dir/"a04_live/session/architecture_shadow/raw/raw.spool"
     with sp.open("rb") as f:rows=select(records(f,m["spool_records"]),w)
     need(sha(sp)==SPOOL,"REPLAY_SOURCE_DRIFT")
-    result=run_window(rows,w,a.out,a.binary,30602300+LEGS.index(a.leg)+1,a.trace)
+    result=run_window(rows,w,a.out,a.binary,30602300+LEGS.index(a.leg)+1,a.trace,a.startup_settle)
     print(json.dumps(result,allow_nan=False))
     return 0 if result["transport_pass"] else 2
 if __name__=="__main__":sys.exit(main())

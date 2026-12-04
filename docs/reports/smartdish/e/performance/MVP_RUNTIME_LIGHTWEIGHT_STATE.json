@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I3_ISOLATED_STARTUP_SETTLE_COMPONENT_IMPLEMENTATION",
+    "status": "WAIT_MVP_I3_STARTUP_SETTLE_COMPONENT_CI",
     "claim": null,
     "job": null
   },
@@ -1772,7 +1772,16 @@
         "motion_authorization": "NONE"
       },
       "trace_actual_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/trace_actual_join.json",
-      "trace_actual_report": "docs/reports/smartdish/e/performance/MVP_I3_DDS_STARTUP_PREFIX_LOSS_EDU_KO.md"
+      "trace_actual_report": "docs/reports/smartdish/e/performance/MVP_I3_DDS_STARTUP_PREFIX_LOSS_EDU_KO.md",
+      "startup_settle": {
+        "status": "SOURCE_PREPARED_PENDING_COMPONENT_CI",
+        "scope": "ISOLATED_REPLAY_ONLY",
+        "duration_s": 0.25,
+        "original_workload_unchanged": true,
+        "product_qos_unchanged": true,
+        "causality": "NOT_PROVEN",
+        "product_acceptance": false
+      }
     }
   },
   "ecm_route_reversal": {
