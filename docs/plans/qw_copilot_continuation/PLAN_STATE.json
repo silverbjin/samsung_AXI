@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "READY_MVP_I3_ISOLATED_STARTUP_SETTLE_COMPONENT_IMPLEMENTATION",
+    "next": "WAIT_MVP_I3_STARTUP_SETTLE_TERMINAL_JOIN",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -2063,7 +2063,26 @@
       "strict_b": "NOT_RUN",
       "owner_acceptance": "HOLD"
     },
-    "active_local_diagnostic": null,
+    "active_local_diagnostic": {
+      "job_id": "job_b442dcd90fb4",
+      "claim_id": "MVP_I3_SETTLE_33ef191_306023",
+      "source_sha": "33ef19193dac0543bd9e43da4f3b10eea8759a1d",
+      "product_claim_head": "e877d4fbbd660d1cde761d1169d6a00a05f9483d",
+      "source_run": "20261204T100315Z-306023",
+      "scope": "ISOLATED_DDS_STARTUP_SETTLE_ONLY",
+      "leg": "TO_RETURN",
+      "host": "DESKTOP-EDHHFAG",
+      "domain": 231,
+      "wall_limit_s": 1200,
+      "output": "~/.local/state/smartdish-rtf-stage-evidence/mvp-i3-settle-33ef191-306023",
+      "status": "SENTINELX_BACKGROUND_REQUEST_ACCEPTED",
+      "component_run": 47338411267,
+      "binary_sha256": "8e95f276e2a6d9339556f9eb2603f0c4212f1c5254860182e9f1b5ebc5652189",
+      "startup_settle_s": 0.25,
+      "motion_authorization": "NONE",
+      "product_acceptance": false,
+      "dispatch_route": "DIRECT_EXISTING_SENTINELX_OPERATOR_NOT_EVENT_DRIVEN_REPAIR"
+    },
     "integration_plan": {
       "path": "docs/plans/SMARTDISH_MVP_LIGHT_INTEGRATED_PROFILE_KO.md",
       "required": [
