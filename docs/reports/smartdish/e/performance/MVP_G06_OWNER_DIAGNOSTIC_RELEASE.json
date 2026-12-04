@@ -1,23 +1,23 @@
 {
   "status": "COMPONENT_QUALIFIED_EXPLICIT_DIAGNOSTIC_ONLY",
-  "tested_source_sha": "4370ab5f279d1beffa252f836eb0fe62c31341a9",
-  "component_run": 47280384843,
-  "component_job": 144864274105,
-  "terminal_job": 144864416110,
+  "tested_source_sha": "e8f92c5e14090e6c33c564a9ff406e89a8d8fbe8",
+  "component_run": 47283176405,
+  "component_job": 144873447478,
+  "terminal_job": 144873610216,
   "component_conclusion": "success",
   "component_artifact_verified": true,
-  "component_artifact_id": 15815790264,
-  "terminal_artifact_id": 15815396161,
-  "component_zip_sha256": "dc5cdae0f963b0d6f0f459ff0fec510bafff80502aaff707b1191bc8280c01dc",
-  "terminal_zip_sha256": "a2185ee28148a83dbf787a02758b665bccbadd542259971f8f04478586b5756b",
-  "component_receipt_sha256": "46cf66d4d0398720eb4fe0f8abfa9f6ce76ac5ac8bd2f3b8dac1607f9ff49912",
-  "terminal_receipt_sha256": "9f48439eb4c1ba342a6067a94d9cb59068f6627ffad7ece9a5ef74a10c5edac5",
-  "unique_tests": 91,
+  "component_artifact_id": 15816905419,
+  "terminal_artifact_id": 15815978502,
+  "component_zip_sha256": "8bee07d72c07190a9243632202e9359e9e020e5b525b2f29f2cee9b9cbb4ebc1",
+  "terminal_zip_sha256": "895fc07c401585ba5a20e59725d750464d5904575920fa21cbacc7824fbfbeb5",
+  "component_receipt_sha256": "bf8f5bac55ea18dd3388708ca6555929e26239a5a176de20308a59d5eb66f2b6",
+  "terminal_receipt_sha256": "68093082dfa51e12a1173673442b2c9464c6663f30aea1aaca8a85e34473fff1",
+  "unique_tests": 109,
   "ecm_reference_run": 47263276014,
-  "scope": "OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY",
+  "scope": "OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY",
   "strict_b": "NOT_RUN",
   "product_acceptance": false,
-  "local_dispatch_authorized": false,
+  "local_dispatch_authorized": true,
   "sentinelx_profile": "MVP_LIGHT_INTEGRATED",
   "optimization_flags": {
     "SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER": "1",
@@ -29,10 +29,16 @@
   "mppi_batch": 2000,
   "native_ingress": "HOLD_FULL_ROUTE",
   "odom_boundary": "I1_SHARED_ORIGINAL_ODOM",
-  "run_id": "20261204T062500Z-306004",
+  "run_id": null,
   "host": "DESKTOP-EDHHFAG",
   "wall_limit_s": 1200,
   "owner_acceptance": "HOLD",
-  "local_runtime": "TERMINAL_JOINED_FULL_ROUTE_PASS_SHUTDOWN_RED",
-  "terminal_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i1_owner_20261204T062500Z-306004/join.json"
+  "local_runtime": "EXACT_PAIR_A_THEN_B_ONLY",
+  "ecm_comparison": {
+    "scope": "OWNER_WSL2_GUI_ECM_AB_DIAGNOSTIC_ONLY",
+    "arms": {
+      "A_ON": "20261204T064200Z-306005",
+      "B_OFF": "20261204T064200Z-306006"
+    }
+  }
 }

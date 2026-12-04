@@ -2,3 +2,7 @@
 - Tested source 4370ab5f279d1beffa252f836eb0fe62c31341a9; CI 47280384843 component + terminal success; 91 tests including 9 exact-fault/negative fixtures, 14 prior pose/STOP pytest. ZIP SHA256 matches artifact metadata, CRC verified, exact terminal receipt binds component receipt. No CI promotion.
 - Original stale predecessor 569.133ms, already received fresh original successor 163.859ms within original 50ms bracket. Candidate changes selection only when closest original stale and fresh successor within unchanged skew/gap/age; live latest guard and _sample remain. Owner integrated diagnostic only; default QA_FULL untouched.
 - Host DESKTOP-EDHHFAG uid1000 WSL2 Ubuntu-24.04 display true; existing lock free then released, simulator processes absent. Exact fixed run 20261204T062500Z-306004, 1200s, existing GUI/OFF scope and profile, ECM OFF, MPPI2000, strict B NOT_RUN; not acceptance. Prior I1 RED and shutdown RED retained. No duplicate old job; final launcher must reacquire existing lock.
+
+## I1-E exact same-PIN A/B component JOIN
+
+CI 47283176405: component + terminal success, 109 tests, ZIP CRC and SHA256 and exact receipt linkage verified. Actual legacy I1 archive 149/149, fingerprint and STOP prefix adapter verified without fabricating A/B identity. A_ON 20261204T064200Z-306005, B_OFF 20261204T064200Z-306006. B requires A terminal and archive; existing host lock and 1200s bound retained. No change to safety or QA_FULL. DDS clock and GPU/Disk attribution remain measurement limitations until raw evidence supports them. No product or owner acceptance.
