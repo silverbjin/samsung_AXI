@@ -10,7 +10,7 @@
     "G03": "COMPACT_QA_ROUTE_PASS_RTF_NO_GAIN_PARK",
     "G04": "ECM_SCREEN_ACTUAL_ROUTE_PASS_POSITIVE_DIAGNOSTIC_NOT_ACCEPTANCE",
     "G05": "NOT_RUN",
-    "G06": "I1_FIRST_FAULT_REPAIR_COMPONENT_REQUESTED",
+    "G06": "I1_FRESH_ORIGINAL_POSE_COMPONENT_PASS_EXACT_RUN_RELEASED",
     "G07": "NOT_RUN"
   },
   "policy": {
@@ -33,8 +33,14 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I1_FRESH_ORIGINAL_POSE_COMPONENT_JOIN",
-    "claim": null,
+    "status": "READY_MVP_I1_FRESH_ORIGINAL_POSE_ONE_RUN_DISPATCH",
+    "claim": {
+      "run_id": "20261204T062500Z-306004",
+      "tested_source_sha": "4370ab5f279d1beffa252f836eb0fe62c31341a9",
+      "scope": "OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY",
+      "host": "DESKTOP-EDHHFAG",
+      "wall_limit_s": 1200
+    },
     "job": null
   },
   "goal_pass": false,
@@ -807,13 +813,29 @@
       "policy": "docs/plans/SMARTDISH_MVP_LIGHT_INTEGRATED_PROFILE_KO.md"
     },
     "i1_pose_repair": {
-      "status": "COMPONENT_REQUESTED_NO_LOCAL_ADMISSION",
+      "status": "COMPONENT_PASS_EXACT_LOCAL_RUN_RELEASED",
       "source_parent": "31aceaa7072fa2fe411fa1a579780f88eccb5366",
       "first_fault": "RAW_DISH_POSE_STALE",
       "scope": "MVP_INTEGRATED_OWNER_ONLY",
       "threshold_change": false,
       "product_acceptance": false,
-      "strict_b": "NOT_RUN"
+      "strict_b": "NOT_RUN",
+      "tested_source_sha": "4370ab5f279d1beffa252f836eb0fe62c31341a9",
+      "component_run": 47280384843,
+      "component_job": 144864274105,
+      "terminal_job": 144864416110,
+      "component_conclusion": "success",
+      "component_artifact_verified": true,
+      "component_artifact_id": 15815790264,
+      "terminal_artifact_id": 15815396161,
+      "component_zip_sha256": "dc5cdae0f963b0d6f0f459ff0fec510bafff80502aaff707b1191bc8280c01dc",
+      "terminal_zip_sha256": "a2185ee28148a83dbf787a02758b665bccbadd542259971f8f04478586b5756b",
+      "component_receipt_sha256": "46cf66d4d0398720eb4fe0f8abfa9f6ce76ac5ac8bd2f3b8dac1607f9ff49912",
+      "terminal_receipt_sha256": "9f48439eb4c1ba342a6067a94d9cb59068f6627ffad7ece9a5ef74a10c5edac5",
+      "unique_tests": 91,
+      "run_id": "20261204T062500Z-306004",
+      "crc_verified": true,
+      "local_dispatch_authorized": true
     }
   }
 }
