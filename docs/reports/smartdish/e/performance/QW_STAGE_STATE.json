@@ -97,31 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "P4_NATIVE_ROUTE_PAIR_CLAIMED",
-    "claim": {
-      "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
-      "arms": {
-        "A_PYTHON": {
-          "id": "P4_NATIVE_ROUTE_A_PYTHON_20261204T001429Z",
-          "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
-          "arm": "B1_LOADED",
-          "mode": "A_PYTHON",
-          "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
-          "run_id": "20261204T001429Z-300017"
-        },
-        "B_NATIVE": {
-          "id": "P4_NATIVE_ROUTE_B_RETRY_20261204T002554Z",
-          "scope": "P4_GUI_AI_OFF_LOADED_ROUTE_PAIR",
-          "arm": "B1_LOADED",
-          "mode": "B_NATIVE",
-          "source_sha": "87c349722c14d34f19e00dbd483e4feae5152074",
-          "run_id": "20261204T002554Z-300019"
-        }
-      }
-    },
-    "job": "job_5e94cac6f95c",
+    "status": "READY_P4_NATIVE_DDS_EVENT_TARGETED_REPRODUCTION",
+    "claim": null,
+    "job": null,
     "product_acceptance": false,
-    "next_action": "Collect B-only terminal, independent raw QA and pair comparison; publish actual result or failure. No additional retry without terminal analysis."
+    "next_action": "Use actual DDS source/receipt evidence to attribute loss and isolate Native ingress cost. No blind route replay or weakening safety."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -7087,6 +7067,55 @@
         },
         "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_ROUTE_TIMEOUT_RECOVERY_EDU_KO.md",
         "product_acceptance": false
+      },
+      "native_owner_route_terminal": {
+        "job": "job_5e94cac6f95c",
+        "status": "CLOSED_NATIVE_DDS_LOSS_BEFORE_FULL_MISSION",
+        "archive_sha256": "c32642f9c924a7a2dab8e29595dbb079409c9c0ed77096fa64b2df5666eeea03",
+        "fault_review_sha256": "530bee050aa51b0cfe3df92ad0914862bb38e73bfcd5af3847e97fc3cd3da70d",
+        "fault_review_path": "docs/reports/smartdish/e/performance/evidence/p4_native_route/B_300019_fault_review.json",
+        "native": {
+          "status": "FAULT",
+          "fault": "DDS_MESSAGE_LOST",
+          "received": 16240,
+          "committed": 16240,
+          "qos_events": 1
+        },
+        "goal_count": 1,
+        "cancel": [
+          {
+            "goal_uuid": "1e363dea58af4822aef6948300f1cd47",
+            "leg": "TO_TABLE",
+            "profile": "OWNER_PRODUCT_RECOVERY",
+            "reason": "",
+            "request_id": "p3-20261204T002554Z-300019",
+            "schema_version": 2,
+            "status": "ACK",
+            "stop_verified": true,
+            "terminal_status": "CANCELED"
+          }
+        ],
+        "cleanup": {
+          "before": [],
+          "forced_pids": [],
+          "remaining": [],
+          "clean": true
+        },
+        "full_mission_rtf": "NOT_MEASURED",
+        "product_acceptance": false
+      },
+      "native_dds_attribution": {
+        "source_sha": "c8a832352e9ad405acd65993fd82663f59eee399",
+        "binary_sha256": "f25068ea9788aadd0026946ea3b1e5f19fe60c17a325936b8d7102fac1b47165",
+        "local_build": "PASS",
+        "ipc_tests_pass": 7,
+        "fault": "DDS_MESSAGE_LOST",
+        "topic": "UNKNOWN",
+        "event_count": 1,
+        "actual_lost_count": "UNKNOWN",
+        "scope": "EVENT_TELEMETRY_ONLY",
+        "product_acceptance": false,
+        "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_DDS_EVENT_ATTRIBUTION_EDU_KO.md"
       }
     }
   }

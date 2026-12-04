@@ -10,7 +10,7 @@
   "activation": false,
   "next": {
     "unit": "U04",
-    "status": "WAIT_P4_NATIVE_B_RETRY_TERMINAL_DIRECT_JOIN"
+    "status": "READY_P4_NATIVE_DDS_TARGETED_REPRODUCTION_DIRECT_JOIN"
   },
   "units": [
     {
@@ -1317,6 +1317,11 @@
     "actual_ai_repair_count": 0,
     "dispatch_authorized": false,
     "product_acceptance": false,
-    "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_ROUTE_TIMEOUT_RECOVERY_EDU_KO.md"
+    "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_ROUTE_TIMEOUT_RECOVERY_EDU_KO.md",
+    "terminal_product_pin": "e572c51efb3289bcc960fdde772f376996adcc3c",
+    "B_retry_terminal": "DDS_MESSAGE_LOST_RAW_QA_HOLD",
+    "fault_review_sha256": "530bee050aa51b0cfe3df92ad0914862bb38e73bfcd5af3847e97fc3cd3da70d",
+    "next_product": "READY_P4_NATIVE_DDS_EVENT_TARGETED_REPRODUCTION",
+    "actual_product_local_qa_direct": 1
   }
 }
