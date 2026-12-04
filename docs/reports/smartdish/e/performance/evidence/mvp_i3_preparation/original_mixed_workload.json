@@ -1,0 +1,178 @@
+{
+  "scope": "MVP_I3_ORIGINAL_MIXED_WORKLOAD_OFFLINE_ONLY",
+  "source_sha": "34a27362e104d8c4b358b11e023f23012c19010d",
+  "run_id": "20261204T100315Z-306023",
+  "archive_sha256": "c2918715b0baf5c2bcb8010353a6c0f5de369c355f8c3d7fd35cdce8891c7b11",
+  "spool_sha256": "399e94b47ecdc63e84f942c87589ce36ce981441804bb42aa83a614fefd4d5e7",
+  "spool_records": 497246,
+  "source_mppi": 1500,
+  "windows": {
+    "TO_TABLE": {
+      "start_ns": 282370386030,
+      "end_ns": 354455975445,
+      "topics": {
+        "/clock": {
+          "type": "rosgraph_msgs/msg/Clock",
+          "count": 43563,
+          "ordered_payload_digest": "8a95385a0befcf95a813ef66e21c8aca8448cec13738bbdf4e47035962af9063",
+          "max_original_gap_ns": 18122342,
+          "source_sequence_bounds": [
+            9370,
+            103936
+          ]
+        },
+        "/odom": {
+          "type": "nav_msgs/msg/Odometry",
+          "count": 2178,
+          "ordered_payload_digest": "d6dec3e4000871e60dd0a4bc0707269ec101f426c11f3cabf02a2e806ddff091",
+          "max_original_gap_ns": 110758011,
+          "source_sequence_bounds": [
+            9395,
+            103911
+          ]
+        },
+        "/scan": {
+          "type": "sensor_msgs/msg/LaserScan",
+          "count": 436,
+          "ordered_payload_digest": "ed6b24b5e6ed007d0e9fe41ce1c5dc16c147c07b4ad3f81d437d57f59cdeb6a8",
+          "max_original_gap_ns": 325225524,
+          "source_sequence_bounds": [
+            9486,
+            103923
+          ]
+        },
+        "/smartdish/a04/contact/c000": {
+          "type": "ros_gz_interfaces/msg/Contacts",
+          "count": 43563,
+          "ordered_payload_digest": "3f3b7c7e1a2153954eec3b6a9e57e5c268c33e6a4132fbd7821297c41cfe3f03",
+          "max_original_gap_ns": 15097410,
+          "source_sequence_bounds": [
+            9369,
+            103935
+          ]
+        }
+      }
+    },
+    "TO_RETURN": {
+      "start_ns": 373897072430,
+      "end_ns": 566682870409,
+      "topics": {
+        "/clock": {
+          "type": "rosgraph_msgs/msg/Clock",
+          "count": 67573,
+          "ordered_payload_digest": "41d984b5e9fa0ff2b1f5624efc916912ac129f692399bfc72fcad5bf0aba466b",
+          "max_original_gap_ns": 14622338,
+          "source_sequence_bounds": [
+            130459,
+            349157
+          ]
+        },
+        "/odom": {
+          "type": "nav_msgs/msg/Odometry",
+          "count": 3378,
+          "ordered_payload_digest": "e48209f4a5d1bdeec8a7088292e17fedb5f36aae0bed67c772602109d8f6b762",
+          "max_original_gap_ns": 116646471,
+          "source_sequence_bounds": [
+            130518,
+            349114
+          ]
+        },
+        "/scan": {
+          "type": "sensor_msgs/msg/LaserScan",
+          "count": 676,
+          "ordered_payload_digest": "710e8c3d7c4a1d269646487b6c07bca3da16e0e92bee78c2f5d6ee2b229cb0b1",
+          "max_original_gap_ns": 412706726,
+          "source_sequence_bounds": [
+            130591,
+            349054
+          ]
+        },
+        "/smartdish/a04/contact/c000": {
+          "type": "ros_gz_interfaces/msg/Contacts",
+          "count": 67573,
+          "ordered_payload_digest": "25565b6c2a295bff9a6fa4176ee880d28ab09702f2f7078e2e591fee86dd98cc",
+          "max_original_gap_ns": 16710924,
+          "source_sequence_bounds": [
+            130457,
+            349155
+          ]
+        },
+        "/smartdish/a04/contact/c025": {
+          "type": "ros_gz_interfaces/msg/Contacts",
+          "count": 67571,
+          "ordered_payload_digest": "17bb48632f24a2123fd96ad91ce1e11ac5dd57d4df415f46c1af996f094a30eb",
+          "max_original_gap_ns": 15630642,
+          "source_sequence_bounds": [
+            130458,
+            349156
+          ]
+        }
+      }
+    },
+    "TO_HOME": {
+      "start_ns": 578448140348,
+      "end_ns": 675523461202,
+      "topics": {
+        "/clock": {
+          "type": "rosgraph_msgs/msg/Clock",
+          "count": 59511,
+          "ordered_payload_digest": "126a0c148df81368f14b227c4be7794a249f8186bfdc19de622014e4383a23b1",
+          "max_original_gap_ns": 12003415,
+          "source_sequence_bounds": [
+            363425,
+            492562
+          ]
+        },
+        "/odom": {
+          "type": "nav_msgs/msg/Odometry",
+          "count": 2976,
+          "ordered_payload_digest": "f3a99c1c505b1411e5b8063f58d8c465bd7b05f7de9f93096e3174fb88d9cc1e",
+          "max_original_gap_ns": 58972220,
+          "source_sequence_bounds": [
+            363426,
+            492541
+          ]
+        },
+        "/scan": {
+          "type": "sensor_msgs/msg/LaserScan",
+          "count": 595,
+          "ordered_payload_digest": "953507e9d322c84ad5f6dae4f954b55366157f6792fa903650baf2da5cdb2320",
+          "max_original_gap_ns": 228890605,
+          "source_sequence_bounds": [
+            363629,
+            492506
+          ]
+        },
+        "/smartdish/a04/contact/c000": {
+          "type": "ros_gz_interfaces/msg/Contacts",
+          "count": 59512,
+          "ordered_payload_digest": "cd8676d0b59a567678693fbaccab036d528da923631fcd4349f069eaa598ceac",
+          "max_original_gap_ns": 10748862,
+          "source_sequence_bounds": [
+            363424,
+            492563
+          ]
+        }
+      }
+    }
+  },
+  "excluded_topics": {
+    "/tf": 15465,
+    "/tf_static": 2,
+    "/smartdish/product/gz_pose/waffle_pi": 3866,
+    "/amcl_pose": 408,
+    "/collection/status": 2002,
+    "/collection/request": 1,
+    "/collection/nav_goal": 3,
+    "/collection/nav_result": 3,
+    "/collection/dish_transfer_request": 2,
+    "/smartdish/product/gz_pose/smartdish_product_dish_00": 1453,
+    "/smartdish/product/gz_pose/smartdish_product_dish_01": 1456,
+    "/smartdish/product/gz_pose/smartdish_product_dish_02": 1461,
+    "/collection/dish_transfer_result": 2
+  },
+  "qualification": "NOT_RUN",
+  "dds_zero_loss": "NOT_VERIFIED",
+  "product_acceptance": false,
+  "motion_authorization": "NONE"
+}

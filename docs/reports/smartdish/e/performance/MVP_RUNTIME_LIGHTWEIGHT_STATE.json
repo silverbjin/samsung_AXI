@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I3_NATIVE_INGRESS_ISOLATED_QUALIFICATION_PREPARATION",
+    "status": "READY_MVP_I3_ISOLATED_DDS_REPLAY_IMPLEMENTATION",
     "claim": null,
     "job": null
   },
@@ -687,7 +687,7 @@
       "rviz_fps": 10,
       "mppi_batch": 2000
     },
-    "mppi1500": "EXACT_ACTUAL_CONFIG_OFFLINE_PASS_PENDING_PHYSICAL",
+    "mppi1500": "OWNER_MANUAL_PROMOTION_APPROVED_DEVELOPMENT_PROFILE_ONLY",
     "odom_boundary": "I1_FULL_ROUTE_AND_RAW_STOP_PASS_SHUTDOWN_RED",
     "native_ingress": "EXISTING_FULL_ROUTE_HOLD_PENDING_I3",
     "strict_b": "NOT_RUN",
@@ -1447,7 +1447,28 @@
         "automatic_repair_cycles_added": 0
       },
       "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i2_20261204T100315Z-306023/join.json",
-      "report": "docs/reports/smartdish/e/performance/MVP_I2_MPPI1500_ACTUAL_PHYSICAL_HOLD_EDU_KO.md"
+      "report": "docs/reports/smartdish/e/performance/MVP_I2_MPPI1500_ACTUAL_PHYSICAL_HOLD_EDU_KO.md",
+      "manual_promotion": {
+        "decision": "OWNER_APPROVED_MPPI1500",
+        "historical_physical": "FAIL_TRAY_SUPPORT_STEP_UNPROVEN",
+        "waived_gate": "I2_PROMOTION_ONLY_EVERY_1MS_POSITIVE_TRAY_SUPPORT",
+        "runtime_safety_unchanged": true,
+        "full_product_qa_unchanged": true,
+        "owner_acceptance": "HOLD",
+        "new_motion_authorized": false,
+        "source_sha": "34a27362e104d8c4b358b11e023f23012c19010d",
+        "archive_sha256": "c2918715b0baf5c2bcb8010353a6c0f5de369c355f8c3d7fd35cdce8891c7b11",
+        "report": "docs/reports/smartdish/e/performance/MVP_I2_MANUAL_PROMOTION_20261204_KO.md"
+      }
+    },
+    "i3_preparation": {
+      "status": "OFFLINE_ORIGINAL_WORKLOAD_MANIFEST_VERIFIED",
+      "manifest": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/original_mixed_workload.json",
+      "manifest_sha256": "16037debf5b8057f0890f784965a71c9c28f93d6403542e8f4711c1801063315",
+      "tests": 4,
+      "scope": "MVP_I3_ORIGINAL_MIXED_WORKLOAD_OFFLINE_ONLY",
+      "dds_zero_loss": "NOT_VERIFIED",
+      "motion_authorized": false
     }
   },
   "ecm_route_reversal": {
