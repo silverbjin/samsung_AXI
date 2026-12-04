@@ -21,3 +21,6 @@ Use existing terminal relay/orchestrator and SentinelX; no new framework, paid f
 
 ## Owner 추가 지침 — 중복 검수 최소화 (2026-12-04)
 기존 검수의 source/runtime/환경/안전 계약과 증거 identity가 동일하거나 변경 영향 범위 밖임을 확인하면 해당 결과를 재사용하고 반복 실행을 생략한다. A/B는 기존 원본 비교군이 동일 PIN 및 fingerprint/route/STOP/계측 조건을 만족할 때만 정식 재사용한다. 다르면 기존 결과는 참고 자료로 보존하고 부족한 arm만 1회 수행한다. 이전 PASS 컴포넌트·QA는 변경 영향 범위에 필요한 회귀만 추가하며, 독립적인 live safety/STOP, 실제 activation, 신규 기능 적격성 및 최종 제품 QA는 생략하지 않는다. 전체 BAAB 반복은 효과 불명확 또는 필수 반복성 확인 시에만 수행한다. 종료 RED는 별도 보존하고 유효한 active-window 증거를 폐기하지 않는다. 재사용 근거 및 생략 이유를 원장/보고서에 기록한다.
+
+## Owner 추가 지침 — Gazebo 종료 오류 판정 제외 (2026-12-05)
+MVP 제품의 정상 동작/주행 종료 이후 발생하는 Gazebo 자체 종료 오류는 진단 정보로만 보존하고 성공 gate에서 제외한다. 기존 RED 원본/exit code는 수정하지 않는다. 초기화·동작 중 장애, 안전/STOP/CM/UUID, 센서/원본 무결성, pause/clock quiescence, lifecycle ACK, writer 종료·잔류 및 강제 정리, 비-Gazebo 오류, 독립 물리 QA, 최종 인수 절차는 유지한다. 기존 QA_FULL 원본 및 타 개발 경로 변경 금지. 이 추가 지침은 위 문서 내 Gazebo 자체 clean-exit 필수 gate에 우선한다. I3-C와 I4를 단일 통합 실행 개발 단위로 연결한다. 기존 stationary PASS 재검수 금지.

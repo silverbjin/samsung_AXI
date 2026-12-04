@@ -22,7 +22,8 @@
     "gui": true,
     "safety": "EXISTING_UNTIL_QUALIFIED_REPLACEMENT",
     "sentinelx_job_timeout_s": 1200,
-    "paid_fallback": false
+    "paid_fallback": false,
+    "gazebo_teardown": "OWNER_20261205_DIAGNOSTIC_ONLY_KEEP_OTHER_GATES"
   },
   "camera_history": {
     "front_removed": "3ab41464e3cedad6a123deeb3add4b3376a9435f",
@@ -33,21 +34,8 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I3_LIVE_NO_GOAL_CLAIMED",
-    "claim": {
-      "id": "MVP_I3_STATIONARY_231b53c_306025",
-      "run_id": "20261204T153204Z-306025",
-      "tested_source_sha": "231b53c4d8c8677b1b302f5cb917a4e5d86540e4",
-      "scope": "MVP_I3_OWNER_GUI_OFF_NATIVE_STATIONARY_ONLY",
-      "host": "DESKTOP-EDHHFAG",
-      "wall_limit_s": 1200,
-      "operator_wall_s": 1080,
-      "motion_authorized": false,
-      "product_acceptance": false,
-      "output": "~/.local/state/smartdish-rtf-stage-evidence/mvp-i3-stationary-20261204T153204Z-306025",
-      "retry_of": "80b0661f8893071a523fdec28c80d3867d254869",
-      "retry_index": 1
-    },
+    "status": "WAIT_MVP_I3_TEARDOWN_POLICY_COMPONENT_CI",
+    "claim": null,
     "job": null
   },
   "goal_pass": false,
@@ -702,7 +690,7 @@
     },
     "mppi1500": "OWNER_MANUAL_PROMOTION_APPROVED_DEVELOPMENT_PROFILE_ONLY",
     "odom_boundary": "I1_FULL_ROUTE_AND_RAW_STOP_PASS_SHUTDOWN_RED",
-    "native_ingress": "EXISTING_FULL_ROUTE_HOLD_PENDING_I3",
+    "native_ingress": "STATIONARY_LIVE_PASS_FULL_ROUTE_PENDING",
     "strict_b": "NOT_RUN",
     "product_acceptance": false,
     "owner_acceptance": "HOLD",
@@ -2141,18 +2129,18 @@
         "component_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/live_evidence_component_join.json"
       },
       "stationary_wiring": {
-        "status": "FIRST_GUI_RED_JOINED_SAME_RUNTIME_RETRY_CLAIMED",
+        "status": "STATIONARY_LIVE_PASS_OWNER_TEARDOWN_POLICY",
         "scope": "MVP_I3_OWNER_GUI_OFF_NATIVE_STATIONARY_ONLY",
         "tests": 10,
         "cpp_release_build": "PASS",
-        "actual_live": "NOT_RUN",
+        "actual_live": "PASS",
         "motion_authorized": false,
         "product_acceptance": false,
         "prepared_sha": "109ab17260848583b83b5b2b8f16a599784d9054",
         "report": "docs/reports/smartdish/e/performance/MVP_I3_STATIONARY_WIRING_EDU_KO.md",
         "prior_ci_join": "PASS",
         "scope_limit": "LEGACY_P3_NO_GOAL_HARNESS_ONLY_NEW_MVP_ADMISSION_NO_P4_AUTHORITY",
-        "live_dispatch_authorized": true,
+        "live_dispatch_authorized": false,
         "shared_odom_actual": "NOT_RUN",
         "product_full_route": "NOT_RUN",
         "actual_rtf": "NOT_RUN",
@@ -2265,8 +2253,85 @@
           "product_acceptance": false,
           "motion_authorization": "NONE"
         },
-        "retry_policy": "ONE_RETRY_AFTER_GLX_QT_CONTEXT_RECOVERY_NO_RUNTIME_CHANGES"
+        "retry_policy": "ONE_RETRY_AFTER_GLX_QT_CONTEXT_RECOVERY_NO_RUNTIME_CHANGES",
+        "actual": {
+          "scope": "MVP_I3_STATIONARY_INDEPENDENT_REVIEW_ONLY",
+          "source_sha": "696198a0ae9a6ab5ce0b195ca0665322162f8159",
+          "tested_source_sha": "231b53c4d8c8677b1b302f5cb917a4e5d86540e4",
+          "run_id": "20261204T153204Z-306025",
+          "claim_id": "MVP_I3_STATIONARY_231b53c_306025",
+          "job_id": "job_31a7fb6d7cef",
+          "original_exit_code": 1,
+          "duration_s": 146.79,
+          "terminal_sha256": "a6b406f593649ff51d13340cf73cb38b03895765f922c579316bbdbb9096458d",
+          "archive_sha256": "43c6d28e0fbe816d860268eb0a6e9806752e919585ea5a6e7ad07d6c29140ff2",
+          "index_sha256": "bf37d1bd24470943d60571e3ee8489142d4cc16ffe3eba7df9b8927cb35ab241",
+          "internal_files": 135,
+          "evidence_sha256": "a71f937056f1dadeb498be2dec635ec295c66850e17f0b19626bd038c3521fc6",
+          "native_terminal_sha256": "e4b1f723ace15e365b7f58405d8f5a544ebe68fc1f835420c199772c3d967424",
+          "native_receipt_sha256": "4ca1d2fe92bb0b61193a5128b993161c407cbc2e53addecf920f3e84287fe225",
+          "measure_window_sha256": "62ea39c425e363dc53cf192a7a6fedf99d866c25b9c3cc1c74b63147567ed27b",
+          "independent_review_sha256": "c1c2a01e0b7cfe83cb8686aed8d87824ff7e29bf94cc38b99be9cd375e9737e5",
+          "reviewer_source": "ba852643033eb2e9dec88615eefd8b5cd33eee6e",
+          "activation": {
+            "received": 45934,
+            "committed": 45934,
+            "accepted": 45934,
+            "qos_events": 0,
+            "depth": 16,
+            "mppi_batch": 1500,
+            "pump_high_water": 14,
+            "settle_s": 0.25014406799999733
+          },
+          "health_samples": 581,
+          "stationary_rtf": {
+            "native_rtf": 0.6880258390757307,
+            "steady_rtf": 0.6880227244158608,
+            "native_real_to_steady": 0.9999954730481139,
+            "samples": 298
+          },
+          "ecm_audit": {
+            "rows": 50300,
+            "bad": 0,
+            "gaps": 0,
+            "sha256": "37e6461d9aea2a2a696ff459a0c3854574614248654c936901ef733054370b9f"
+          },
+          "original_first_error": "RuntimeError('P3_SHUTDOWN_RED')",
+          "teardown": {
+            "policy": "OWNER_20261205_GAZEBO_TEARDOWN_DIAGNOSTIC_ONLY",
+            "pass_gate": true,
+            "raw_launch_pass": false,
+            "waived": [
+              "CRASH_OR_KILL:[gazebo-3] Segmentation fault (core dumped)"
+            ],
+            "blocking": [],
+            "cleanup_proven": true
+          },
+          "lifecycle_ack": 3,
+          "residual": 0,
+          "nav_goals": 0,
+          "direct_velocity": 0,
+          "decision": "STATIONARY_LIVE_PASS",
+          "live_dds_source_denominator": "NOT_MEASURED",
+          "mission_rtf": "NOT_MEASURED",
+          "product_acceptance": false,
+          "goal_pass": false,
+          "motion_authorization": "NONE"
+        },
+        "actual_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/stationary_live_owner_teardown_join.json",
+        "actual_report": "docs/reports/smartdish/e/performance/MVP_I3_STATIONARY_LIVE_PASS_OWNER_TEARDOWN_POLICY_EDU_KO.md"
       }
+    },
+    "gazebo_teardown_policy": {
+      "id": "OWNER_20261205_GAZEBO_TEARDOWN_DIAGNOSTIC_ONLY",
+      "scope": "MVP_ONLY",
+      "startup_active_faults_unchanged": true,
+      "cleanup_evidence_required": true,
+      "raw_red_preserved": true,
+      "source": "ba852643033eb2e9dec88615eefd8b5cd33eee6e",
+      "component_tests": 8,
+      "component_ci": "PENDING",
+      "next_after_ci": "READY_MVP_I3_C_I4_INTEGRATED_ROUTE_IMPLEMENTATION"
     }
   },
   "ecm_route_reversal": {
