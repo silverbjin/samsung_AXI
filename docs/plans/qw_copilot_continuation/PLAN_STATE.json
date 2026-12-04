@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "READY_MVP_NATIVE_RAW_QA",
+    "next": "HOLD_UNREGISTERED_RAW_REVIEW",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -1607,7 +1607,7 @@
         "recovery": "SEPARATE_CONTINUATION_REGISTRY"
       },
       "history_result_sealed": true,
-      "latest_next_run": 47262705240
+      "latest_next_run": 47264961410
     },
     "live_reconcile_journal": {
       "47257370965": {
@@ -1883,6 +1883,55 @@
         "artifact_zip_sha256": "89b34cec56acb781ec4a58575eb1b37c4bffb3f2f02042221ade285b7bcbb45d",
         "additional_source_review": {},
         "seal_run": 47262705240,
+        "product_acceptance": false,
+        "ai_calls": 0
+      },
+      "47263276014": {
+        "result": {
+          "classification": "UNREGISTERED_BOUNDARY_REQUIRES_REVIEW",
+          "next": "HOLD_UNREGISTERED_RAW_REVIEW",
+          "ai_calls": 0,
+          "product_acceptance": false,
+          "status": "MVP_LEVEL5_NEXT_EXECUTED",
+          "route": "NATIVE_RAW_QA",
+          "event": {
+            "proof": {
+              "source_sha": "863892095413f517ef2786708d69fbe2fe6ea7a1",
+              "run_id": 47263276014,
+              "attempt": 1,
+              "job_id": 144807723607,
+              "terminal_job_id": 144812663810,
+              "artifact_id": 15807613803,
+              "terminal_artifact_id": 15806879992,
+              "artifact_sha256": "a92f9ce8a269f3d3a4fbc156ba335478616d8a1bf1dfe5afaff0ec2611a4a690",
+              "terminal_artifact_sha256": "920b6a2b8b9901eb2a69dd3ac4e474abcc5df3470756f591fc33e8caf8d8e2af",
+              "archive_sha256": "df9cbf683796e2ddaeddbe6d05e3594c35c9cfd9fd6f65deb18d64ad68e07d28",
+              "terminal_receipt_sha256": "b51053410d68729b66109c600652712281a9a4f829928080f85428cacc661977",
+              "raw_files": 116,
+              "crc_verified": true,
+              "result": "success",
+              "first_fault": null,
+              "next_work": "READY_MVP_G01_NATIVE_RAW_QA",
+              "product_acceptance": false
+            },
+            "receiver_run": 47264864388,
+            "receiver_artifact_id": 15806964901,
+            "receiver_zip_sha256": "915c83c56e87762886b52b456e28ac657474543fd21eb7430e8952df9a529b71",
+            "receiver_receipt_sha256": "5e7510e65f1dd51f69afb7dc3a267194456381c82a0b9fedcd0395ecb3e51930",
+            "product_acceptance": false
+          },
+          "history": [],
+          "reconcile_run": 47264864388,
+          "reconcile_artifact_id": 15808680704,
+          "reconcile_zip_sha256": "407b91071240941287ef03201a54b07b3913249962b1a4687e921325ab393f34",
+          "ledger_write": "ATOMIC_REPORT_COMMIT_VERIFIED",
+          "next_run": 47264961410
+        },
+        "receipt_sha256": "8e5f398de5bd614f7a77bc4c032c788516fb40f2ca58bd7f71f4ac3efc20bc8b",
+        "artifact_id": 15808585967,
+        "artifact_zip_sha256": "57c0b246ab1c0b7b5c694cec164cece14b30d512fdedf070e758003e2bf47837",
+        "additional_source_review": {},
+        "seal_run": 47264961410,
         "product_acceptance": false,
         "ai_calls": 0
       }
