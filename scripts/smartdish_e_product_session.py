@@ -131,6 +131,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     from rclpy.qos import QoSProfile,ReliabilityPolicy
     require(not product_ai_on_authorized(True),"GENERAL_PRODUCT_DENY_DRIFT")
     trace=RawOdomTrace(out/"raw_stop",e["source_sha"],e["run_id"])
+    if getattr(phys,"odom_ingress",None) is not None:phys.sync_odom()
     phys.odom_witness=trace.odom
     # Conservative +0.3s margin so independent first postterminal sample spans >=1s.
     phys.stop.dwell=1.3
@@ -521,6 +522,8 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             c_receipt=json.loads((out/"c_predictor_receipt.json").read_text())
             meta=c_receipt["raw_metadata"]
             require(canonical_rgb(meta["width"],meta["height"],meta["encoding"],meta["step"],(out/"c_input_ros_bytes.bin").read_bytes())==(out/"c_input.rgb").read_bytes(),"E_C_RAW_STRIDE")
+        if getattr(phys,"odom_ingress",None) is not None:phys.sync_odom()
+        require(not phys.callback_error,"E_STOP_ODOM_CALLBACK:"+str(phys.callback_error))
         phys.odom_witness=None;trace.close();trace=None
         m["raw_stop_review"]=audit(out/"raw_stop",e["source_sha"],e["run_id"])
         m["wait_review"]=review_waits(out/"raw_stop",d_events,load["request_id"])
@@ -611,6 +614,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         for worker in reversed(workers):worker.close()
         mailbox.close()
         if witness:m["witness"]=witness.close()
+        if getattr(phys,"odom_ingress",None) is not None:phys.sync_odom()
         phys.odom_witness=None
         if trace:trace.close()
         node.destroy_timer(refresh_timer)

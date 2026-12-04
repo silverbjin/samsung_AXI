@@ -1,0 +1,86 @@
+{
+  "status": "ACTUAL_NATIVE_TERMINAL_JOIN_PASS_PRODUCT_RED",
+  "source_sha": "d92c74f11a01850396176eab25fe0bc6090df2aa",
+  "run_id": 47254853807,
+  "attempt": 1,
+  "job_id": 144779430840,
+  "terminal_job_id": 144782094389,
+  "relay_job_id": 144782210955,
+  "receiver_run": 47255709847,
+  "receiver_job_id": 144782362634,
+  "controller_pin": "d84629f7489b0f2d8d86be585a5391ad3576e298",
+  "artifact_id": 15801529682,
+  "artifact_sha256": "5cb7a56a90c67bef9d77c2defd6eb666bf5412944b3f5192e978a807c97a082c",
+  "terminal_artifact_id": 15803927924,
+  "terminal_artifact_sha256": "316c628339cb9db0c3988724f920f2ff126f324bd7ba5b4b0b5b74d2ce738044",
+  "archive_sha256": "70e29cafe2f91ba422859a71e65477f4c196214449d6c5e19db64c382e216354",
+  "terminal_receipt_sha256": "bafc1224f898d6eb82114be330c283ef0d24a522a4a253a408fec160e06580fd",
+  "receiver_artifact_id": 15802274633,
+  "receiver_zip_sha256": "e8ebb036967df557af6d1b3b3f36d9dedbb77d844f83fb98f699a963a40eb58f",
+  "receiver_receipt_sha256": "8b678b379fc39ec2be8c89d4451b0f637c60d4a7bba8b95c097f1a90ed252d64",
+  "intent_artifact_id": 15802799462,
+  "intent_zip_sha256": "da7a95ae2aae33951ac4cf861383b042c7082e7726e2bab6dc1e752898746c63",
+  "relay_artifact_id": 15802494665,
+  "relay_zip_sha256": "b27dbd47adef72aa36a4ebda1de0b481edd6076465c964ab540d4c0045a287f1",
+  "raw_files": 118,
+  "crc_verified": true,
+  "proof_match": true,
+  "replay": false,
+  "result": "failure",
+  "first_fault": "RuntimeError('QW08_STOP_OR_AUTHORITY')",
+  "fault_steady_ns": 475980937810,
+  "product_acceptance": false,
+  "live_transport_pass": true,
+  "actual_autonomous_repair_cycles": 0,
+  "pose_to_table": {
+    "status": "PASS_THIS_LEG",
+    "samples": 916,
+    "max_gap_ns": 50000000,
+    "unresolved_gap_ns": 0,
+    "max_queue_depth": 1,
+    "tf_thread_joined": true
+  },
+  "load_entity_ids": [
+    "158",
+    "163",
+    "168"
+  ],
+  "camera": {
+    "trigger_count": 1,
+    "frames": 1,
+    "bytes": 921600,
+    "stamp_ns": 90708000000,
+    "ack": false
+  },
+  "odom": {
+    "last_a_receive_ns": 475680354646,
+    "next_a_receive_ns": 475998919371,
+    "age_at_fault_ns": 300583164,
+    "actual_gap_ns": 318564725,
+    "independent_latest_at_before_fault_ns": 475793948937,
+    "independent_latest_stamp_ns": 90800000000,
+    "independent_latest_age_ns": 186988873,
+    "independent_matching_post_previous_header_count": 6,
+    "independent_next_receive_ns": 476091316653,
+    "independent_gap_ns": 297367716,
+    "linear_zero": true,
+    "angular_zero": true
+  },
+  "history": {
+    "classification": "PRESENT_DIFFERENT_BOUNDARY_AND_PRESENT_INACTIVE",
+    "ancestor_pins": [
+      "5cf34da80bb5e18850acfd4ed76f998698715cb1",
+      "17dab54e486d760d8db6faedc7cc6e1951825f65",
+      "f20172ee8f37de987e27db4f579f1cc46edbce53",
+      "7ad6a887ebcc5717909bbda1ab20af732fc7d6c6"
+    ],
+    "behind_by": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "decision": "REUSE_DEDICATED_INGRESS_PATTERN_KEEP_STOP_MONITOR_OWNER_AND_EXACT_RECEIPTS",
+    "model_calls": 0
+  }
+}

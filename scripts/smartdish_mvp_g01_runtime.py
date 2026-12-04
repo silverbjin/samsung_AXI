@@ -79,26 +79,33 @@ class MVPPhase(Phase):
         need(len(self.observer.frames) <= self.trigger_count and
              len(self.runtime.physics.cache.frames) <= self.trigger_count,"UNSOLICITED_OR_EXTRA_FRAME")
 
+    @staticmethod
+    def _guard(runtime,rid):
+        if getattr(runtime.physics,"odom_ingress",None) is not None:runtime.physics.sync_odom()
+        guard(runtime,rid)
+
     def tick(self):
         self.monitor()
         if self.pending is None:
             return
         runtime, req = self.runtime, self.pending
         need(runtime.armed and runtime.current_request_id == req["request_id"],"RUNTIME_REQUEST")
-        guard(runtime,req["request_id"])
+        self._guard(runtime,req["request_id"])
         if self.permit.identity is None:
             remaining = self.authorize(req)
             need(type(remaining) in (int,float) and 0 < remaining <= 5.,"D_CAPTURE_AUTHORITY")
             need(self.ready(runtime.physics),"TRIGGER_NOT_READY")
             ack,_ = runtime.transfer.journal.load_receipt(req["request_id"],req["stack_id"],req["transfer_id"])
+            self._guard(runtime,req["request_id"])
             now=time.monotonic()
             ident=self.permit.reserve(runtime,ack,req,phase="CAPTURING",sim_ns=runtime.clock[-1],
                                        now=now,deadline=now+remaining)
             need(ident is not None and self.store.reserve(req) is None,"CAPTURE_RESERVATION")
             with (self.out/"mvp_trigger.json").open("x") as f:
                 json.dump(dict(ident,source_sha=self.source,run_id=self.run),f,indent=2)
-            guard(runtime,req["request_id"])
+            self._guard(runtime,req["request_id"])
             need(self.authorize(req)>0 and time.monotonic()<self.permit.deadline,"TRIGGER_DEADLINE")
+            self._guard(runtime,req["request_id"])
             self.trigger_count=1
             self.pub.publish(self.Bool(data=True))
             return
@@ -108,10 +115,13 @@ class MVPPhase(Phase):
         frame=runtime.physics.cache.select(self.permit.trigger_sim_ns,now)
         if frame is None or frame.stamp_ns not in self.observer.frames:
             return
+        self._guard(runtime,req["request_id"])
         self.permit.verify_frame(runtime,frame,independent_sha256=self.observer.frames[frame.stamp_ns],now=now)
         result=self.store.complete(req,frame,now)
-        guard(runtime,req["request_id"])
+        self._guard(runtime,req["request_id"])
         need(self.authorize(req)>0 and time.monotonic()<self.permit.deadline,"CAPTURE_ACK_DEADLINE")
+        self._guard(runtime,req["request_id"])
+        need(time.monotonic()<self.permit.deadline,"CAPTURE_ACK_DEADLINE")
         m=self.String();m.data=json.dumps(result,sort_keys=True,allow_nan=False)
         runtime.event("capture_result",result)
         self.result_pub.publish(m)

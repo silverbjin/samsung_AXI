@@ -219,7 +219,9 @@ class ProductRuntime:
 
     def step(self):
         import rclpy
+        if getattr(self.physics,"odom_ingress",None) is not None:self.physics.sync_odom()
         rclpy.spin_once(self.node,timeout_sec=.05)
+        if getattr(self.physics,"odom_ingress",None) is not None:self.physics.sync_odom()
         self.sync_scan()
         if self.clock_fault or self.physics.callback_error:
             self.transfer.locked=True

@@ -1,18 +1,15 @@
 {
   "schema": 1,
   "scope": "ONE_CI_DOUBLE_ACTUAL_GAZEBO_CANDIDATE_NOT_ACCEPTANCE",
-  "source_parent": "b92f86e9708cca3c5a6d16f7701ab7805fa77dad",
+  "source_parent": "d92c74f11a01850396176eab25fe0bc6090df2aa",
   "receipt_path": "docs/reports/smartdish/e/performance/evidence/mvp_g01_wiring_ci_47249978112/join.json",
   "terminal_receipt_sha256": "acf2015496dd30a91dd3b5d18a44b01e3f527be857ad71f4842978b89299874c",
   "product_acceptance": false,
   "local_dispatch_authorized": false,
   "component_source": "714d2a984fbacf4a8836dd92e9fca2a92abea500",
-  "pose_repair": {
-    "kind": "MVP_LIGHT_ISOLATED_TF_SINGLE_FACTOR",
-    "receipt_path": "docs/reports/smartdish/e/performance/evidence/mvp_pose_candidate_47254569788/join.json",
-    "candidate_sha256": "96333a03cc72b3639b9f3db07f43e8ed9b18dd3e824ca84ad82122b623589b8b",
-    "validate_receipt_sha256": "0a6149098fd775157bd0c741b0d81d20e640d0bc1e5d902815d46ef824f19c6a",
-    "failure_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_g01_native_ci_47250693994/join.json",
-    "failure_terminal_sha256": "5da9d44806d0cae35c4fa4fba0cf456c13b58a6eac20920e6619a357a70042f7"
+  "stop_odom_repair": {
+    "kind": "MVP_STOP_ODOM_FIFO_HISTORY_FIRST",
+    "receipt_path": "docs/reports/smartdish/e/performance/evidence/mvp_live_terminal_47255709847/join.json",
+    "terminal_receipt_sha256": "bafc1224f898d6eb82114be330c283ef0d24a522a4a253a408fec160e06580fd"
   }
 }

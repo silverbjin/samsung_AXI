@@ -196,7 +196,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
     if product_session is not None:
         evidence["scope"]=product_scope
         evidence["private_model_loaded"]=False;evidence["synthetic_model_loaded"]=False
-    proc=node=None;log=None;qw08=None;mvp=None;initialized=False;clock=deque(maxlen=4096);manager_clients={};scan_receiver=None;tf_ingress=None
+    proc=node=None;log=None;qw08=None;mvp=None;initialized=False;clock=deque(maxlen=4096);manager_clients={};scan_receiver=None;tf_ingress=None;stop_odom_ingress=None
     import rclpy
     from rclpy.qos import QoSProfile,ReliabilityPolicy,DurabilityPolicy,qos_profile_sensor_data
     from rclpy.parameter import Parameter
@@ -296,7 +296,11 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         proc=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
         rclpy.init(domain_id=int(os.environ["ROS_DOMAIN_ID"]));initialized=True
         node=rclpy.create_node("smartdish_navigation_adapter" if product_session is not None else "smartdish_a04_no_goal",parameter_overrides=[Parameter("use_sim_time",value=True)])
-        phys.attach(node,clock)
+        if mvp_light:
+            phys.attach(node,clock,isolated_odom=True)
+            stop_odom_ingress=phys.odom_ingress
+            evidence["mvp_stop_odom_ingress_requested"]=True
+        else:phys.attach(node,clock)
         if camera_mode is not None:
             from smartdish_qw08_runtime import Phase
             qw08=Phase(camera_mode,out,evidence["source_sha"],evidence["run_id"],node)
@@ -357,7 +361,9 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         action=ActionClient(node,ComputePathToPose,"/compute_path_to_pose")
         def spin():
             require(proc.poll() is None,"LAUNCH_EARLY_EXIT")
+            if stop_odom_ingress is not None:phys.sync_odom()
             rclpy.spin_once(node,timeout_sec=.10)
+            if stop_odom_ingress is not None:phys.sync_odom()
             if scan_receiver is not None:scan_receiver.sync(state)
             if tf_ingress is not None:check(tf_ingress)
             require(not phys.callback_error,"PHYS_CALLBACK:"+str(phys.callback_error))
@@ -767,6 +773,13 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                 evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
         if mvp is not None:
             try:evidence["mvp_camera_observer"]=mvp.close()
+            except Exception as exc:
+                evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
+        if stop_odom_ingress is not None:
+            try:
+                sr=stop_odom_ingress.close();evidence["mvp_stop_odom_ingress"]=sr
+                save(out/"mvp_stop_odom_ingress_receipt.json",sr)
+                require(sr["thread_joined"] and sr["error"] is None and sr["reported_lost"]==0,"MVP_STOP_ODOM_SHUTDOWN")
             except Exception as exc:
                 evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
         if node:node.destroy_node()

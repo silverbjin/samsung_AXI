@@ -52,6 +52,17 @@ jobs:
               assert f["run_id"]==47250693994 and f["first_fault"]=="RuntimeError('E_POSE_PENDING_GAP')" and f["crc_verified"] is True and f["result"]=="failure"
               assert f["terminal_receipt_sha256"]==c["failure_terminal_sha256"]
               assert r["product_acceptance"] is False and r["local_dispatch_authorized"] is False
+          if r.get("stop_odom_repair") is not None:
+              c=r["stop_odom_repair"];f=json.loads(Path(c["receipt_path"]).read_text())
+              assert c["kind"]=="MVP_STOP_ODOM_FIFO_HISTORY_FIRST"
+              assert f["source_sha"]==r["source_parent"] and f["run_id"]==47254853807
+              assert f["first_fault"]=="RuntimeError('QW08_STOP_OR_AUTHORITY')" and f["result"]=="failure"
+              assert f["receiver_run"]==47255709847 and f["live_transport_pass"] is True and f["crc_verified"] is True
+              assert f["terminal_receipt_sha256"]==c["terminal_receipt_sha256"]
+              assert f["history"]["classification"]=="PRESENT_DIFFERENT_BOUNDARY_AND_PRESENT_INACTIVE"
+              assert f["history"]["behind_by"]==[0,0,0,0]
+              assert f["product_acceptance"] is False and r["local_dispatch_authorized"] is False
+              assert subprocess.check_output(["git","diff","HEAD^","HEAD","--","src/smartdish_robot/smartdish_robot/product_contract.py","scripts/smartdish_e_product_pose_window.py","scripts/smartdish_a04_motion.py","src/smartdish_robot/smartdish_robot/product_navigation.py"]).strip()==b""
           assert j["crc_verified"] is True and j["product_acceptance"] is False
           assert j["terminal_receipt_sha256"]==r["terminal_receipt_sha256"]
           assert subprocess.check_output(["git","rev-parse","HEAD^"],text=True).strip()==r["source_parent"]
@@ -60,7 +71,8 @@ jobs:
       - name: Exact candidate static and unchanged safety regression
         run: |
           python3 -m unittest discover -s tests -p test_smartdish_mvp_pose_candidate.py -v
-          python3 -m py_compile scripts/smartdish_a04_no_goal.py
+          python3 -m unittest discover -s tests -p test_smartdish_mvp_stop_odom_ingress.py -v
+          python3 -m py_compile scripts/smartdish_a04_no_goal.py scripts/smartdish_e_product_session.py scripts/smartdish_mvp_g01_runtime.py src/smartdish_robot/smartdish_robot/product_stop_odom_ingress.py src/smartdish_robot/smartdish_robot/product_runtime.py src/smartdish_robot/smartdish_robot/product_physics.py
       - name: Prepare and run one actual native ROS Jazzy/Gazebo mission (CI predictor double)
         shell: bash
         run: |

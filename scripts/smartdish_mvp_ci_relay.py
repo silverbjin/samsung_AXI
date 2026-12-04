@@ -166,6 +166,7 @@ def receive(origin,pin,relay,target,current):
     return dict(status="MVP_INDEPENDENT_TERMINAL_JOIN",proof=proof,receiver_run=current,relay_run=relay,
         controller_pin=target,product_head=relay_pin,replay=path==REPLAY,ai_calls=0,
         repair_authorized=False,motion_authorized=False,product_acceptance=False,
+        repair_prerequisite="HISTORY_FIRST_REQUIRED" if proof["result"]!="success" else None,
         next_work="READY_MVP_G01_NATIVE_RAW_QA" if proof["result"]=="success" else "READY_MVP_G01_FIRST_FAULT_REPAIR_ADMISSION")
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("prepare","dispatch","receive"));p.add_argument("--producer-run");p.add_argument("--producer-sha");p.add_argument("--relay-run");p.add_argument("--controller-pin")

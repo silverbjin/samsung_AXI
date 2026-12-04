@@ -24,6 +24,8 @@ class PhysicalOperations:
         self.guard=lambda:None
         # E opt-in witness only: observe original message at the same clock used by StopMonitor.
         self.odom_witness=None
+        self.odom_ingress=None
+        self._odom_apply=None
 
     def prepare(self,out,robot_path,bridge):
         root=ET.parse(robot_path).getroot()
@@ -39,7 +41,7 @@ class PhysicalOperations:
                                gz_type_name="gz.msgs.Pose_V",direction="GZ_TO_ROS"))
         return target,bridge
 
-    def attach(self,node,clock):
+    def attach(self,node,clock,*,isolated_odom=False):
         from rclpy.qos import QoSProfile,ReliabilityPolicy,qos_profile_sensor_data
         from tf2_msgs.msg import TFMessage
         from sensor_msgs.msg import Image
@@ -47,10 +49,10 @@ class PhysicalOperations:
         self.clock=clock
         self.node=node
         self.subs=[]
-        def odom(m):
+        def odom(m,received=None):
             try:
                 stamp=m.header.stamp.sec*10**9+m.header.stamp.nanosec
-                received=time.monotonic()
+                if received is None:received=time.monotonic()
                 if self.odom_witness is not None:
                     self.odom_witness(m,received)
                 if stamp==self.last_odom_stamp:return
@@ -83,15 +85,32 @@ class PhysicalOperations:
                 if last and stamp==last["sim_ns"]:continue
                 self.poses[name]={"xyz":xyz,"q":quat,"sim_ns":stamp,"at":time.monotonic(),
                                   "frame_id":t.child_frame_id}
-        self.subs.append(node.create_subscription(Odometry,"/odom",odom,qos_profile_sensor_data))
+        if isolated_odom:
+            from .product_stop_odom_ingress import StopOdomIngress
+            self._odom_apply=odom
+            self.odom_ingress=StopOdomIngress()
+        else:self.subs.append(node.create_subscription(Odometry,"/odom",odom,qos_profile_sensor_data))
         self.subs.append(node.create_subscription(Image,TRAY_TOPIC,image,QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)))
         for name in (ROBOT,*DISH_NAMES):
             self.subs.append(node.create_subscription(TFMessage,POSE_PREFIX+name,lambda m,n=name:pose(m,n),qos_profile_sensor_data))
 
+    def sync_odom(self):
+        # Only the original A owner calls this, never the receiver thread.
+        if self.odom_ingress is None:return
+        try:
+            for msg,at in self.odom_ingress.take():
+                self._odom_apply(msg,at)
+                if self.callback_error:raise RuntimeError(self.callback_error)
+        except Exception as exc:
+            self.callback_error=self.callback_error or str(exc)
+            self.stop.invalid=True
+
     def spin(self):
+        self.sync_odom()
         self.guard()
         import rclpy
         rclpy.spin_once(self.node,timeout_sec=.1)
+        self.sync_odom()
         if self.callback_error:raise RuntimeError(self.callback_error)
 
     def until(self,check,seconds,reason):
