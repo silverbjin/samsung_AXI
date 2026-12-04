@@ -128,4 +128,28 @@ ON_BASE job_f81579822e7f, Source ff63e495fea583c8211f3a2e46b08cebf1066225, 실�
 
 ## ECM-R05 환경 분리
 
-FIFO 수신량 증가와 시계 차이 가설을 기존 제품 원본에서 기각했습니다. 다수 프로세스가 함께 실행되는 최초 주행의 스케줄러 압력과 Gazebo GUI 경쟁을 분리할 필요가 있습니다. R04의 헤드리스 정지 후보를 재사용하고 같은 SDF·측정 범위에 별도 Gazebo GUI만 추가하는 두 검수를 선택했습니다. Nav2나 제품 안전을 끈 상태에서 주행시키는 구조는 사용하지 않으며, 정지 진단 결과를 제품 성능 합격으로 해석하지 않습니다.
+DDS 수신량 증가와 시계 차이 가설을 기존 제품 원본에서 기각했습니다. R04의 헤드리스 정지 후보를 재사용하고 같은 SDF·측정 범위에 별도 Gazebo GUI만 추가해 검수했습니다. 각 검수의 8초 시뮬레이션 창 전부터 QSGRenderThread가 실행되었습니다. GUI 설정 SHA256을 같게 유지했고 원본 설정 해시를 다시 확인했습니다.
+
+| 실제 WSL2 범위 | ECM ON | ECM OFF | OFF−ON |
+|---|---:|---:|---:|
+| 정지 헤드리스 · 같은 계측 바이너리 | 90.7623% | 91.5483% | +0.7861%p |
+| 정지 Gazebo GUI · 같은 계측 바이너리 | 85.6725% | 87.7308% | +2.0583%p |
+| 기존 통합 주행 TO_TABLE | 50.5462% | 47.5162% | −3.0300%p |
+| 기존 통합 주행 TO_RETURN | 30.7054% | 28.0140% | −2.6914%p |
+
+GUI를 추가한 정지 조건에서 RTF는 ON 5.09%p, OFF 3.82%p 낮아졌습니다. 이 조건에서 OFF 개선 방향은 유지되었으므로 GUI 추가만으로 기존 제품의 역전이 재현된다는 가설은 지지되지 않았습니다. GUI 조건의 ON 상세 PostUpdate는 57.59µs/표본, OFF는 0회였습니다. 단일 순차 비교이며 실행 순서와 배경 변동이 남아 있습니다. 제품 TO_RETURN의 Native time 차분을 iteration으로 나누면 3.257→3.570 ms/step입니다. 정지 Observer 비용 절감과 주행 Critical Path 차이를 직접 등치할 수 없습니다.
+
+GUI 검수 job_cf86b64cd0af, Source ec4d965929e09fc392e7008458305ca696bbc37d, Receipt SHA256 380b918149f8279704c4181c13eeab668c7407d3a25de3aa680449a0d0f455ec입니다. GUI 두 arm exit 0, Server 두 arm exit −11 RED였습니다. 정지 ON은 8,103/8,103 step 적재 지지를 확인했습니다. Native/Steady 시간 비율은 정지 비교 전체에서 0.999994~1.000050입니다. 실제 계측 원본과 파일별 SHA는 Receipt에 보존했습니다. [정지 GUI 실측 Receipt](evidence/mvp_ecm_recovery/r05_gui_stationary_receipt.json)
+
+## ECM-R06~R08 적용 판정 및 I2 재개
+
+| 개선 자산 | 소스·브랜치 | 실행 프로파일 | 실제 검증 |
+|---|---|---|---|
+| 기존 ECM 상세 OFF | 기존 구현 계승 | 기존 명시 진단 프로파일에서 활성 | 실제 WSL2 정지 비용 제거 확인. 기존 통합 주행 RTF 개선 미재현 |
+| 함수별 타이머 | 진단 코드 커밋·실제 WSL2 빌드 | 별도 정지 Fixture에서만 CMake/SDF opt-in | 헤드리스·GUI 두 쌍 실측. 기존 종료 RED 유지 |
+| 추가 제품 최적화 | R06 보류 | R08 배포 승격 보류 | R07 신규 제품 주행 NOT_RUN |
+| I2 MPPI 1500 | 기존 구현 계승, A_ON 원본으로 오프라인 설정 사전검증 | Candidate Admission 재개 | 라이브 파라미터, 실제 주행 RTF 및 후보 안전·물리 검수 대기 |
+
+ECM 상세 Observer CPU 절감은 입증되었습니다. 관측된 CI +11.28%p를 WSL2 통합 주행에서 ECM 단독 변경으로 재현할 근거는 확보되지 않았습니다. 시계 차이, OFF에 따른 DDS 수신률 증가, 정지에서 GUI만 추가하는 세 원인 가설을 대조했습니다. 통합 주행의 역전 원인은 여전히 OPEN입니다. 실제 WSL2 정지 GUI에서 +2.06%p를 관측했으나 +3%p 선별 기준에 못 미쳤고 반복 분산도 확인되지 않아 제품 최적화 후보 승격을 보류합니다. 동일 CI 및 전체 주행 A/B를 반복하지 않았습니다.
+
+QA_FULL의 독립 물리 증거와 MVP_LIGHT_INTEGRATED의 기존 운영 계약을 보존합니다. 다음 활성 단위는 I2 Candidate Admission입니다. 기존 A_ON Archive의 YAML과 생성 BT 해시를 확인한 뒤 기존 어댑터로 MPPI 2000→1500 한 항목만 달라짐을 검증했습니다. 기준군의 실제 ROS 파라미터 readback과 후보 Admission은 대기 상태입니다. I2 실제 검수 후 I3→I4→I5→I6→G07 순서를 유지합니다. SentinelX job·원본·Receipt를 연결했으며 Level 5의 종료 이벤트 자동 재개는 이 사이클에서 별도 검증되지 않았습니다. [I2 오프라인 설정 증거](evidence/mvp_ecm_recovery/i2_original_config_preflight.json)

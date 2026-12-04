@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "ECM_R05_GUI_FACTOR_ISOLATION_READY",
+    "status": "READY_MVP_I2_CANDIDATE_ADMISSION_IMPLEMENTATION",
     "claim": null,
     "job": null
   },
@@ -569,18 +569,18 @@
     }
   },
   "product_first": {
-    "status": "ECM_PERFORMANCE_RECOVERY_ACTIVE_AUTOMATION_DEVELOPMENT_PARKED",
+    "status": "RTF80_I2_RESUMED_AUTOMATION_DEVELOPMENT_PARKED",
     "policy": "docs/plans/SMARTDISH_MVP_RTF80_PRODUCT_FIRST_KO.md",
     "goal_rtf": 0.8,
     "full_mvp_rtf": null,
     "automation_new_development": "PARK",
     "existing_orchestrator": "USE_AVAILABLE_ONLY",
     "g01_ai_on": "HOLD_CAPTURE_STOP_COMMON_STALL",
-    "priority": "ECM_CI_WSL2_PERFORMANCE_RECOVERY",
+    "priority": "I2_MPPI_1500_CANDIDATE_ADMISSION",
     "ecm_recovery": {
       "plan": "docs/plans/SMARTDISH_MVP_ECM_PERFORMANCE_RECOVERY_KO.md",
       "i2_resume_status": "READY_MVP_I2_CANDIDATE_ADMISSION_IMPLEMENTATION",
-      "i2_i3_new_actual_qualification": "PARKED_DURING_ECM_RECOVERY",
+      "i2_i3_new_actual_qualification": "I2_ADMISSION_RESUMED_I3_AFTER_I2",
       "r00": "PASS_FOUR_VERIFIED_ORIGINAL_ARCHIVES",
       "r01": "ACTUAL_EXECUTION_PROFILE_DIFFERENCES_VERIFIED",
       "r02": "ORIGINAL_PROCESS_AND_THREAD_COST_REPLAYED_CAUSAL_ATTRIBUTION_OPEN",
@@ -588,7 +588,14 @@
       "r04": "WSL2_STATIONARY_OBSERVER_CPU_MEASURED_OFF_ZERO_SHUTDOWN_RED",
       "r04_job": "job_52773b2a7e10",
       "r04_receipt_sha256": "b9e432ca71d9816e77c0142dc24b861dec0d134abccacb44adcb830d8c9aa923",
-      "r05": "EXACT_STATIONARY_GUI_FACTOR_REUSES_HEADLESS_PAIR",
+      "r05": "GUI_STATIONARY_ECM_OFF_POSITIVE_SUBTHRESHOLD_NO_REVERSAL",
+      "r05_job": "job_cf86b64cd0af",
+      "r05_receipt_sha256": "380b918149f8279704c4181c13eeab668c7407d3a25de3aa680449a0d0f455ec",
+      "r06": "PARK_NO_PRODUCT_BOTTLENECK_CHANGE_JUSTIFIED",
+      "r07": "NOT_RUN_NO_NEW_PRODUCT_CANDIDATE",
+      "r08": "CLOSED_DIAGNOSTIC_ONLY_I2_RESUMED_NO_PRODUCT_PROMOTION",
+      "full_runtime_cause": "OPEN",
+      "i2_original_config_preflight": "docs/reports/smartdish/e/performance/evidence/mvp_ecm_recovery/i2_original_config_preflight.json",
       "report": "docs/reports/smartdish/e/performance/MVP_ECM_CI_WSL2_PERFORMANCE_RECOVERY_EDU_KO.md",
       "local_dispatch_authorized": false
     },
