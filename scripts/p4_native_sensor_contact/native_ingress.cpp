@@ -37,7 +37,8 @@ subs.push_back(node->create_generic_subscription(t,typ,rclcpp::SensorDataQoS(),[
 },opt));}
 std::ofstream(argv[3]).put('1');char start;need(recv(fd,&start,1,MSG_WAITALL)==1&&start=='S',"START");ex.spin_once(std::chrono::milliseconds(0));bounded(fd,"R",1);
 U c=ns(CLOCK_PROCESS_CPUTIME_ID),w=ns(CLOCK_MONOTONIC);
-bool quit=false;while(rclcpp::ok()&&(expected==0||committed<expected)){if(expected!=0)need(ns(CLOCK_MONOTONIC)-w<30000000000ULL,"RECEIVE_TIMEOUT");ex.spin_once(std::chrono::milliseconds(20));if(expected==0){char q;auto k=recv(fd,&q,1,MSG_DONTWAIT);if(k==1){need(q=='Q',"CONTROL");quit=true;break;}need(k<0&&(errno==EAGAIN||errno==EWOULDBLOCK||errno==EINTR),"CONTROL_EOF");}}
+const bool diagnostic_batch=domain=="231"&&expected==0&&std::string(std::getenv("SMARTDISH_P4_DIAGNOSTIC_BATCH")?:"")=="1";
+bool quit=false;while(rclcpp::ok()&&(expected==0||committed<expected)){if(expected!=0)need(ns(CLOCK_MONOTONIC)-w<30000000000ULL,"RECEIVE_TIMEOUT");ex.spin_once(std::chrono::milliseconds(20));if(diagnostic_batch)ex.spin_some(std::chrono::milliseconds(1));if(expected==0){char q;auto k=recv(fd,&q,1,MSG_DONTWAIT);if(k==1){need(q=='Q',"CONTROL");quit=true;break;}need(k<0&&(errno==EAGAIN||errno==EWOULDBLOCK||errno==EINTR),"CONTROL_EOF");}}
 need(expected==0?quit:committed==expected,"INCOMPLETE");U cpu=ns(CLOCK_PROCESS_CPUTIME_ID)-c;
 ex.remove_node(node);subs.clear();node.reset();rclcpp::shutdown();close(fd);fd=-1;
 std::ofstream o(receipt);o<<"{\"status\":\"COMPLETE\",\"received\":"<<n<<",\"committed\":"<<committed<<",\"qos_events\":"<<events<<",\"process_cpu_ns\":"<<cpu<<"}\n";return 0;

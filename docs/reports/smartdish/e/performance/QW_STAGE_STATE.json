@@ -97,11 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "READY_P4_NATIVE_DDS_EVENT_TARGETED_REPRODUCTION",
+    "status": "READY_P4_NATIVE_BOUNDED_EXECUTOR_BATCH_DIAGNOSTIC",
     "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "Use actual DDS source/receipt evidence to attribute loss and isolate Native ingress cost. No blind route replay or weakening safety."
+    "next_action": "One bounded isolated replay with native executor spin_some candidate; no product scope or safety changes. Preserve raw mismatch and no causal claim."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -7116,6 +7116,19 @@
         "scope": "EVENT_TELEMETRY_ONLY",
         "product_acceptance": false,
         "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_DDS_EVENT_ATTRIBUTION_EDU_KO.md"
+      },
+      "sentinelx_job_timeout_s": 1200,
+      "native_dds_targeted_initial": {
+        "job": "job_b1c356cbc1b5",
+        "scope": "ISOLATED_ORIGINAL_FAILED_ROUTE_WINDOW_NOT_PRODUCT",
+        "source_records": 14823,
+        "accepted": 14822,
+        "missing_topic": "/clock",
+        "dds_event_observed": false,
+        "original_fault_attributed": false,
+        "receipt_sha256": "ad1a89155b12c26fa7b2e4baa5e2f7c4a387dd557e83b1d9dc6e91fc8699e073",
+        "decision": "BOUNDED_DIAGNOSTIC_EXECUTOR_BATCH_CANDIDATE",
+        "product_acceptance": false
       }
     }
   }
