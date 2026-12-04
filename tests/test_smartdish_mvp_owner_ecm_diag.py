@@ -23,7 +23,7 @@ class OwnerDiagTest(unittest.TestCase):
         self.assertTrue(selected(env));self.assertEqual(profile(env),"MVP_ECM_DIAG")
         for k in ("SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER","SMARTDISH_E_MVP_QA_COMPACT","SMARTDISH_QW_P3_PHASE"):
             with self.assertRaises(ValueError):profile(env|{k:"1"})
-        with self.assertRaises(ValueError):profile({"SMARTDISH_E_SENTINELX_OFF_PROFILE":"MVP_ECM_DIAG"})
+        with self.assertRaises(RuntimeError):profile({"SMARTDISH_E_SENTINELX_OFF_PROFILE":"MVP_ECM_DIAG"})
     def test_release_fail_closed(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/RELEASE;p.parent.mkdir(parents=True);p.write_text(json.dumps({"status":"HOLD"}))

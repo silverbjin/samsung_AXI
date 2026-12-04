@@ -16,6 +16,7 @@ on:
       - 'scripts/smartdish_mvp_sentinelx_ecm.py'
       - 'scripts/smartdish_e_product_owner_off_ui.py'
       - 'scripts/smartdish_e_sentinelx_off_profile.py'
+      - 'tests/test_smartdish_mvp_owner_ecm_diag.py'
 permissions:
   contents: read
 jobs:

@@ -1,0 +1,2 @@
+# G06 SentinelX component RED→retry
+Run47271053563 failed only expected exception class in new negative test: missing named profile admission raises RuntimeError (legacy profile API) rather than ValueError. Fail-closed behavior correct; test expectation only corrected, component trigger added. Existing safety and production runtime unchanged. Local preflight GPU actual D3D12 NVIDIA RTX3060 accelerated=yes, ROS Jazzy and git/glxinfo/cmake/g++/colcon/flock present. No local motion yet.
