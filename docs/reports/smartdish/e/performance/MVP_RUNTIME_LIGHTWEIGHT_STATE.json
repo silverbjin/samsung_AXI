@@ -10,7 +10,7 @@
     "G03": "COMPACT_QA_ROUTE_PASS_RTF_NO_GAIN_PARK",
     "G04": "ECM_SCREEN_ACTUAL_ROUTE_PASS_POSITIVE_DIAGNOSTIC_NOT_ACCEPTANCE",
     "G05": "NOT_RUN",
-    "G06": "OWNER_ECM_DIAGNOSTIC_ADMISSION_PREPARATION",
+    "G06": "OWNER_ECM_DIAGNOSTIC_COMPONENT_QUALIFICATION_REQUESTED",
     "G07": "NOT_RUN"
   },
   "policy": {
@@ -33,7 +33,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_G06_OWNER_ECM_NATIVE_RTF_DIAGNOSTIC_PREPARATION",
+    "status": "WAIT_MVP_G06_OWNER_ECM_DIAGNOSTIC_COMPONENT_JOIN",
     "claim": null,
     "job": null
   },
@@ -590,5 +590,15 @@
     "component_tests": 9,
     "policy": "docs/plans/SMARTDISH_MVP_PARALLEL_DEVELOPMENT_KO.md",
     "full_automation_development": "PARK"
+  },
+  "owner_diagnostic": {
+    "status": "HOLD_COMPONENT_AND_EXPLICIT_RELEASE",
+    "ecm_reference_run": 47263276014,
+    "compact": "PARK",
+    "scope": "OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY",
+    "strict_b": "NOT_RUN",
+    "existing_shadow_and_startup_gate": "RETAINED",
+    "local_dispatch_authorized": false,
+    "owner_acceptance": "HOLD"
   }
 }

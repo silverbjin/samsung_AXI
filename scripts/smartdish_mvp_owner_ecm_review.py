@@ -1,0 +1,44 @@
+"""Read-only native RTF review of the separately scoped Owner ECM diagnostic."""
+import argparse,hashlib,json,tempfile
+from pathlib import Path
+from smartdish_mvp_owner_ecm_diag import SCOPE,VERDICT,need
+from smartdish_e_rtf80_gate import measure,LEGS
+def js(p):return json.loads(p.read_text())
+def review(root,repo,source,run):
+    from smartdish_e_arch_owner_manifest import verify
+    from smartdish_e_perf06_startup_review import verify as startup
+    from smartdish_e_product_odom import audit
+    from smartdish_e_perf_runtime_binding import verify as runtime_manifest
+    p=root/"session";e=js(p/"evidence.json");m=e["moving"]
+    need(e["source_sha"]==source and str(e["run_id"])==run and e["scope"]==SCOPE and e["verdict"]==VERDICT and e["first_error"] is None and e["ai_enabled"] is False and e["product_acceptance"] is False and e["owner_acceptance"]=="HOLD","MVP_OWNER_RTF_SCOPE")
+    d=e["mvp_ecm_screen"];need(d["scope"]==SCOPE and d["strict_b"]=="NOT_RUN" and d["detailed_ecm"] is False and d["compact_qa"] is False and m["ecm_review"]["pass"] is False,"MVP_OWNER_RTF_ECM")
+    need(not (p/"ecm_ticks.tsv").exists() and not (p/"ecm_pairs.tsv").exists(),"MVP_OWNER_RTF_ECM_PRESENT")
+    manifest=verify(root,repo,source,run,"off")
+    need(runtime_manifest(e,source,run,True,acceptance=False)["profile_contract"]["profile"]=="DEV","MVP_OWNER_RTF_PROFILE")
+    start=startup(root,source,run,owner=True);stop=audit(p/"raw_stop",source,run)
+    need(e["navigate_to_pose_goals_sent"]==3 and e["velocity_commands_published"]==0 and m["nav_quiescent"] is True and len(m["legs"])==3 and all(v["status"]=="SUCCEEDED" for v in m["legs"]),"MVP_OWNER_RTF_ROUTE")
+    transfers=m["transfers"];need(len(transfers)==2 and [v["operation"] for v in transfers]==["LOAD","UNLOAD"] and all(v["status"]=="ACK" for v in transfers) and len(set(transfers[0]["entity_ids"]))==3 and transfers[0]["entity_ids"]==transfers[1]["entity_ids"] and transfers[1]["tray_count"]==0,"MVP_OWNER_RTF_TRANSFER")
+    need(e["mvp_camera_observer"]["frames"]==e["mvp_camera_observer"]["trigger_count"]==0 and m["mode_review"]["ai_dds_events"]==m["mode_review"]["ai_artifacts"]==0,"MVP_OWNER_RTF_OFF")
+    need(len(e["lifecycle_shutdown"])==3 and all(x=="ACK" for x in e["lifecycle_shutdown"].values()) and e["launch_child_review"]["pass"] and e["quiescence"]["paused"] and e["quiescence"]["clock_quiescent"],"MVP_OWNER_RTF_CLEAN")
+    a=p/"architecture_shadow";b=(a/"perf_native.json").read_bytes();r=js(a/"perf_native_receipt.json")
+    need(r["source_sha"]==source and r["run_id"]==run and r["measurement_sha256"]==hashlib.sha256(b).hexdigest() and r["child_exit"]==0 and r["forced"] is False and r["error"] is None and r["status"]=="MEASURED_REVIEW_REQUIRED","MVP_OWNER_RTF_RECEIPT")
+    events=[json.loads(x) for x in (p/"raw_stop/nav_events.jsonl").read_text().splitlines()]
+    spans={leg:(events[3*i]["steady_ns"],events[3*i+1]["steady_ns"]) for i,leg in enumerate(LEGS)}
+    metric=measure(json.loads(b),spans,source,run)
+    return dict(scope=SCOPE,metric=metric,stop=stop,startup=start,renderer=(root/"renderer.log").read_text(),manifest=manifest,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD",goal_pass=False,motion_authorization="NONE")
+def main():
+    p=argparse.ArgumentParser()
+    for k in ("tar","sidecar","repo","out"):p.add_argument("--"+k,type=Path,required=True)
+    for k in ("source-sha","run-id"):p.add_argument("--"+k,required=True)
+    a=p.parse_args()
+    try:
+        from smartdish_e_product_qa_adapter import intake
+        with tempfile.TemporaryDirectory() as d:
+            root,ident=intake(a.tar,a.sidecar,d)
+            result=review(root,a.repo,a.source_sha,a.run_id)|{"archive":ident}
+        rc=0
+    except Exception as exc:
+        result=dict(scope=SCOPE,result="HOLD",error=repr(exc),product_acceptance=False,owner_acceptance="HOLD",goal_pass=False);rc=3
+    with a.out.open("x") as f:json.dump(result,f,indent=2,allow_nan=False);f.write("\n")
+    print(json.dumps(result,allow_nan=False));return rc
+if __name__=="__main__":raise SystemExit(main())

@@ -4,6 +4,14 @@ set -Eeuo pipefail
 MODE="${1:---run}"
 [[ $# -le 1 && "$MODE" =~ ^--(preflight|run|integration-test|off-test)$ ]] || { echo E_OWNER_BAD_MODE; exit 2; }
 P3="${SMARTDISH_QW_P3_PHASE:-}"
+MVP_DIAG="${SMARTDISH_E_MVP_OWNER_ECM_DIAG:-}"
+if [[ -n "$MVP_DIAG" ]]; then
+  [[ "$MVP_DIAG" == 1 && "$MODE" == --off-test && -z "$P3" ]] || { echo MVP_OWNER_DIAG_SCOPE;exit 2; }
+  LOCK="$HOME/.local/state/smartdish-rtf-stage-evidence/delegated-d.lock"
+  [[ -f "$LOCK" && ! -L "$LOCK" ]] || { echo MVP_OWNER_LOCK_MISSING;exit 2; }
+  exec 7<"$LOCK"
+  flock -n -x 7 || { echo MVP_OWNER_LOCK_BUSY;exit 2; }
+fi
 if [[ -n "$P3" ]]; then
   [[ "$MODE" == --off-test ]] || { echo P3_RUNTIME_SCOPE_DENIED;exit 2; }
   if [[ "$P3" == NO_GOAL ]]; then
@@ -62,6 +70,9 @@ if [[ -n "${SMARTDISH_P4_NATIVE_MODE:-}" ]]; then
   git fetch -q --no-tags origin "$SMARTDISH_P4_NATIVE_RELEASE"
 fi
 cmp -s "$RUNNER" scripts/smartdish_e_product_owner_once.sh || { echo E_OWNER_RUNNER_BYTES_MISMATCH;exit 2; }
+if [[ -n "$MVP_DIAG" ]]; then
+  PYTHONPATH="$WORK/scripts" /usr/bin/python3 -c 'import os;from pathlib import Path;from smartdish_mvp_owner_ecm_diag import selected,release;assert selected(os.environ);release(Path.cwd(),os.environ["SMARTDISH_E_SOURCE_SHA"])' || exit 2
+fi
 source scripts/smartdish_e_owner_pin_history.sh
 smartdish_owner_history "$WORK" "$PIN" "$L2_PIN"
 echo "E_OWNER_SOURCE_SHA=$PIN"
@@ -96,7 +107,11 @@ finish() {
   fi
   echo "E_OWNER_EVIDENCE=$EVD/a04-live.tar.gz"
   cat "$EVD/a04-live.tar.gz.sha256"
-  if [[ "$MODE" != --preflight && "$rc" == 0 && -z "$P3" ]]; then
+  if [[ -n "$MVP_DIAG" && "$rc" == 0 ]]; then
+    /usr/bin/python3 scripts/smartdish_mvp_owner_ecm_review.py --tar "$EVD/a04-live.tar.gz" --sidecar "$EVD/a04-live.tar.gz.sha256" --repo "$WORK" --source-sha "$PIN" --run-id "$RUN" --out "$EVD/mvp_native_rtf.json"
+    rc=$?
+    echo MVP_OWNER_NATIVE_RTF_REVIEW="$EVD/mvp_native_rtf.json";echo MVP_OWNER_ACCEPTANCE=HOLD
+  elif [[ "$MODE" != --preflight && "$rc" == 0 && -z "$P3" ]]; then
     /usr/bin/python3 scripts/smartdish_e_arch_owner_review.py --mode "$SMARTDISH_E_MODEL_MODE" --tar "$EVD/a04-live.tar.gz" \
       --sidecar "$EVD/a04-live.tar.gz.sha256" --repo "$WORK" --out "$EVD/qa" --source-sha "$PIN" --run-id "$RUN" 2>&1 | tee "$EVD/qa_console.log"
     qrc=${PIPESTATUS[0]}
@@ -240,7 +255,7 @@ if [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" == 1 ]]; then
 elif [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" != 0 ]]; then
   echo RTF04_NATIVE_FLAG_INVALID;exit 2
 fi
-if [[ -n "$P3" ]]; then
+if [[ -n "$P3" || -n "$MVP_DIAG" ]]; then
   /usr/bin/python3 -c 'import sys;sys.path.insert(0,"scripts");from smartdish_qw02_auto_sensor_route import idle;sys.exit(0 if idle() else 2)' || { echo P3_OTHER_SIM_PRESENT;exit 2; }
 fi
 if [[ -n "${SMARTDISH_P4_NATIVE_MODE:-}" ]]; then

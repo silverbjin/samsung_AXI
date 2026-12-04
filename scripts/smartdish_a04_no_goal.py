@@ -187,12 +187,16 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
     if product_session is not None:require(a.motion and a.mode=="candidate" and a.mission=="product","E_PRODUCT_SCOPE")
     from smartdish_mvp_g01_runtime import requested as mvp_requested,VERDICT as MVP_VERDICT
     mvp_light=mvp_requested(os.environ,product=product_session is not None,owner=owner,p3=p3_no_goal or p3_route,ci_fixture=ci_fixture,container=Path("/.dockerenv").is_file())
+    from smartdish_mvp_owner_ecm_diag import requested as owner_diag_requested, SCOPE as OWNER_DIAG_SCOPE, VERDICT as OWNER_DIAG_VERDICT
+    owner_diag=owner_diag_requested(os.environ,owner=owner,product=product_session is not None,ai_off=ai_off,p3=p3_no_goal or p3_route,fixture=ci_fixture,container=Path("/.dockerenv").is_file())
     if mvp_light:product_verdict=MVP_VERDICT
     from smartdish_mvp_ecm_screen import requested as ecm_screen_requested, SCREEN_VERDICT
     ecm_screen=ecm_screen_requested(os.environ,mvp_light=mvp_light,ai_off=ai_off,product=product_session is not None,owner=owner,p3=p3_no_goal or p3_route,fixture=ci_fixture,container=Path("/.dockerenv").is_file())
     from smartdish_mvp_ecm_screen import compact_requested
     compact_qa=compact_requested(os.environ,ecm_screen=ecm_screen)
     if ecm_screen:product_verdict=SCREEN_VERDICT
+    if owner_diag:
+        mvp_light=True;ecm_screen=True;product_scope=OWNER_DIAG_SCOPE;product_verdict=OWNER_DIAG_VERDICT
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     evidence={"scope":"ACTUAL_NAV2_COMPUTE_PATH_ONLY_NO_MOTION","mode":a.mode,
               "source_sha":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
@@ -244,7 +248,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             from smartdish_a04_motion import instrument,moving_params,localization_map
             require(a.mode=="candidate","MOTION_REQUIRES_CANDIDATE")
             sources=instrument(static/"world.sdf",robot,bridge,scene,a.observer_plugin,pose_transport_diagnostics=product_session is not None,detailed_ecm=not ecm_screen)
-            if ecm_screen:evidence["mvp_ecm_screen"]=dict(scope="ISOLATED_OFF_HEADLESS_DIAGNOSTIC_NOT_ACCEPTANCE",detailed_ecm=False,pose_transport=True,live_guards_unchanged=True,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD",compact_qa=compact_qa)
+            if ecm_screen:evidence["mvp_ecm_screen"]=dict(scope=OWNER_DIAG_SCOPE if owner_diag else "ISOLATED_OFF_HEADLESS_DIAGNOSTIC_NOT_ACCEPTANCE",detailed_ecm=False,pose_transport=True,live_guards_unchanged=True,strict_b="NOT_RUN",product_acceptance=False,owner_acceptance="HOLD",compact_qa=compact_qa)
             evidence["observer_plugin_sha256"]=sha(a.observer_plugin)
         bridgefile=static/"live_bridge.yaml";bridgefile.write_text(yaml.safe_dump(bridge,sort_keys=False))
         params=static/"live_nav2.yaml";config=overlay(a.params,params)
@@ -766,7 +770,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                 from smartdish_e_rtf06_product_ingress import seal
                 tr=seal(tf_ingress,evidence["source_sha"],evidence["run_id"],owner=owner is not None)
                 if evidence.get("mvp_tf_ingress_requested"):
-                    tr["scope"]="CI_MVP_LIGHT_TF_INGRESS_NOT_ACCEPTANCE"
+                    tr["scope"]="OWNER_MVP_LIGHT_TF_INGRESS_NOT_ACCEPTANCE" if owner_diag else "CI_MVP_LIGHT_TF_INGRESS_NOT_ACCEPTANCE"
                 evidence["tf_ingress"]=tr;save(out/"tf_ingress_receipt.json",tr)
                 require(tr["thread_joined"] and tr["error"] is None and tr["health_fault"] is None,"RTF06_INGRESS_SHUTDOWN")
             except Exception as exc:
@@ -829,7 +833,8 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                     evidence["pose_transport_review"]=transport_summary(out/"ecm_pose_transport.tsv")
                     require(evidence["pose_transport_review"]["robot_rows"]>0 and not evidence["pose_transport_review"]["errors"],"E_TRANSPORT_DIAGNOSTICS_INCOMPLETE")
                     save(out/"motion_dynamics.json",dynamics(out/"motion_pose.jsonl"))
-                    evidence["verdict"]=SCREEN_VERDICT;evidence["moving"]["verdict"]=SCREEN_VERDICT
+                    evidence["verdict"]=product_verdict;evidence["moving"]["verdict"]=product_verdict
+                    if owner_diag:evidence["owner_acceptance"]="HOLD";evidence["goal_pass"]=False
                     evidence["clearance_gate"]="HOLD_REDUCED_ECM_NOT_STRICT_PHYSICAL_QA"
                 except Exception as exc:
                     evidence["first_error"]=evidence["first_error"] or repr(exc);evidence["verdict"]="FAIL"
