@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independent stationary RTF review. Not mission RTF or owner acceptance."""
-import argparse,gzip,json,math,tempfile
+import argparse,gzip,json,math,tempfile,hashlib,subprocess
+from xml.etree import ElementTree as ET
 from pathlib import Path
 from smartdish_qw08_archive_review import intake_qw08,normalized_params,sha,js
 from smartdish_e_rtf80_gate import window
@@ -32,19 +33,38 @@ def review(root,claim,mode):
     else:
         need(not (a/"safety/native_terminal.json").exists(),"BASELINE_NATIVE")
         n=None
-    fp={k:e[k] for k in ("world_sha256","robot_sha256","bridge_sha256","map_sha256","localization_map_sha256","observer_plugin_sha256","qw02_rviz_fps","front_camera_policy")}
-    fp["params"]=normalized_params(p/"static",e,pin,run)
+    static=p/"static"
+    for name,key in (("world.sdf","world_sha256"),("transfer_robot.sdf","robot_sha256"),("live_bridge.yaml","bridge_sha256")):
+        need(sha(static/name)==e[key],"STATIC_HASH")
+    world=ET.parse(static/"world.sdf").getroot();pl=[v for v in world.iter("plugin") if v.get("name")=="smartdish::A04Observer"]
+    need(len(pl)==1 and pl[0].findtext("pose_transport_diagnostics")=="true","WORLD_OBSERVER")
+    pl[0].find("output").text="SESSION_OUTPUT";pl[0].set("filename","PINNED_OBSERVER_BINARY")
+    renderer=[x.strip() for x in (root/"renderer.log").read_text().splitlines() if "OpenGL renderer string:" in x]
+    need(len(renderer)==1 and "D3D12" in renderer[0] and "NVIDIA" in renderer[0],"RENDERER")
+    fp={k:e[k] for k in ("robot_sha256","bridge_sha256","map_sha256","localization_map_sha256","observer_plugin_sha256","qw02_rviz_fps","front_camera_policy")}
+    fp["world_normalized"]=hashlib.sha256(ET.tostring(world)).hexdigest()
+    fp["params"]=normalized_params(static,e,pin,run)
     fp["packages"]=sha(root/"owner_packages.tsv")
+    fp["renderer"]=renderer[0];fp["host"]=(root/"host.txt").read_text().strip()
+    fp["profile"]=e["perf_runtime_manifest"]["profile_contract"]["profile"]
+    if mode=="B_NATIVE" and (a/"safety/native_ingress/pump_receipt.json").exists():
+        pump=js(a/"safety/native_ingress/pump_receipt.json")
+        need(pump["error"] is None and 0<pump["high_water_chunks"]<=pump["capacity_chunks"]==128,"PUMP")
+        n["pump"]=pump
     return dict(mode=mode,run_id=run,source_sha=pin,metrics=m,fingerprint=fp,health_samples=len(rows),native=n,shutdown=e["first_error"],product_acceptance=False)
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("claim",type=Path);ap.add_argument("--out",type=Path,required=True);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("claim",type=Path);ap.add_argument("--baseline-claim",type=Path);ap.add_argument("--out",type=Path,required=True);a=ap.parse_args()
     c=js(a.claim);arms=[]
-    for mode in ("A_PYTHON","B_NATIVE"):
-        r=Path.home()/".local/state/smartdish-e-product"/c["source"]/"runs"/c["arms"][mode]["run_id"]
+    base=js(a.baseline_claim) if a.baseline_claim else c
+    for mode,claim in (("A_PYTHON",base),("B_NATIVE",c)):
+        r=Path.home()/".local/state/smartdish-e-product"/claim["source"]/"runs"/claim["arms"][mode]["run_id"]
         with tempfile.TemporaryDirectory(prefix="p4-native-qa-") as d:
             root,i=intake_qw08(r/"a04-live.tar.gz",r/"a04-live.tar.gz.sha256",d)
-            v=review(root,c,mode)|i;arms.append(v);print(json.dumps(v),flush=True)
+            v=review(root,claim,mode)|i;arms.append(v);print(json.dumps(v),flush=True)
     need(arms[0]["fingerprint"]==arms[1]["fingerprint"],"FINGERPRINT")
-    result=dict(scope="MATCHED_OWNER_GUI_STATIONARY_ONLY",arms=arms,delta_pp=100*(arms[1]["metrics"]["native_rtf"]-arms[0]["metrics"]["native_rtf"]),full_mission_rtf="NOT_MEASURED",product_acceptance=False,goal_pass=False)
+    diff=subprocess.check_output(["git","diff","--name-only",base["source"],c["source"]],text=True).splitlines()
+    allowed={"scripts/p4_native_sensor_contact/continuous_ingress.py","scripts/p4_native_sensor_contact/socket_pump.py","scripts/p4_native_sensor_contact/test_socket_pump.py","scripts/smartdish_qw_p4_native_owner.py","scripts/smartdish_qw_p4_native_owner_review.py"}
+    need(all(p in allowed or p.startswith("docs/") for p in diff),"RUNTIME_DIFF")
+    result=dict(runtime_diff=diff,scope="MATCHED_OWNER_GUI_STATIONARY_ONLY",arms=arms,delta_pp=100*(arms[1]["metrics"]["native_rtf"]-arms[0]["metrics"]["native_rtf"]),full_mission_rtf="NOT_MEASURED",product_acceptance=False,goal_pass=False)
     a.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
 if __name__=="__main__":main()

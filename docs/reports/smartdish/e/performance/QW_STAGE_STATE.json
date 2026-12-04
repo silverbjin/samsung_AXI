@@ -97,22 +97,11 @@
   ],
   "next": {
     "task": "P4_SINGLE_FACTOR_OPTIMIZATION",
-    "status": "P4_NATIVE_OWNER_NO_GOAL_B_RETRY_CLAIMED",
-    "claim": {
-      "id": "P4_NATIVE_B_RETRY_15a53374_300016",
-      "source_sha": "15a533742cbd727013dbf08478d9a0b4a23a3af1",
-      "scope": "P4_GUI_AI_OFF_STATIONARY_PAIR",
-      "arms": {
-        "B_NATIVE": {
-          "id": "P4_NATIVE_B_RETRY_15a53374_300016",
-          "mode": "B_NATIVE",
-          "run_id": "20261204T000224Z-300016"
-        }
-      }
-    },
+    "status": "READY_P4_NATIVE_FULL_ROUTE_COMPONENT_QUALIFICATION",
+    "claim": null,
     "job": null,
     "product_acceptance": false,
-    "next_action": "One B-only repair run; compare to retained A with identical static fingerprint and audited native-only runtime diff. No motion."
+    "next_action": "Qualify one P4 Native-only loaded route with frozen B1 baseline, exact CI and existing guarded motion admission. No P3 reopen or MPPI changes."
   },
   "orchestrator": {
     "existing_main": "649178a6580b9fefbffb856eb38acd6cb6d72cd6",
@@ -6846,6 +6835,25 @@
         },
         "job": "job_e27bbc1d8eef",
         "decision": "REPAIR_NATIVE_ONLY_RETAIN_BASELINE"
+      },
+      "native_owner_no_goal_review": {
+        "scope": "MATCHED_OWNER_GUI_STATIONARY_ONLY",
+        "receipt_sha256": "93c3967d3fab61cc26ca4729b69ff0557a50b0e37d916c16f83f508d34277cd2",
+        "receipt_path": "docs/reports/smartdish/e/performance/evidence/p4_native_owner_pair/retry_pair_review.json",
+        "baseline_source": "6f5dabb6ce36f76d571670fc324db3e5c4b04b89",
+        "baseline_run": "20261203T235627Z-300014",
+        "candidate_source": "15a533742cbd727013dbf08478d9a0b4a23a3af1",
+        "candidate_run": "20261204T000224Z-300016",
+        "baseline_rtf": 0.55455440436061,
+        "candidate_rtf": 0.5928697613487945,
+        "delta_pp": 3.8315356988184557,
+        "native_received": 39252,
+        "decision": "READY_NATIVE_ROUTE_COMPONENT_QUALIFICATION",
+        "full_mission_rtf": "NOT_MEASURED",
+        "job": "job_b0ea2fa0173a",
+        "product_acceptance": false,
+        "goal_pass": false,
+        "report": "docs/reports/smartdish/e/performance/QW_P4_NATIVE_OWNER_GUI_STATIONARY_RTF_EDU_KO.md"
       }
     }
   }
