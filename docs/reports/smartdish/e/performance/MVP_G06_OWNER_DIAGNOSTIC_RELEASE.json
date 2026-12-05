@@ -1,13 +1,13 @@
 {
   "status": "COMPONENT_QUALIFIED_EXPLICIT_DIAGNOSTIC_ONLY",
-  "tested_source_sha": "3ce9602a0c7d56fa8bb23bce1ef5c04cf9e2ef42",
-  "component_source_sha": "3ce9602a0c7d56fa8bb23bce1ef5c04cf9e2ef42",
-  "component_run": 47496437670,
+  "tested_source_sha": "a75acf295c21eb5179f91cec4d16a313203a5f8b",
+  "component_source_sha": "a75acf295c21eb5179f91cec4d16a313203a5f8b",
+  "component_run": 47497537622,
   "component_conclusion": "success",
   "component_artifact_verified": true,
-  "component_artifact_id": 15922952586,
-  "component_zip_sha256": "48c497380433c0adab144dc28c914cc027c8e993302dbabf3df7ecc7b268c0c6",
-  "component_receipt_sha256": "23a28687d3f9a726b0e112600d5aab1cfccd6eeb217e884525f7ca7636d44081",
+  "component_artifact_id": 15923114195,
+  "component_zip_sha256": "cd6ce46cf813ccac0986492a29f46ccce5157b554fd9400df8b47fa4bb28a27a",
+  "component_receipt_sha256": "c2e42f569f862cf0e449a3f2453544a086d5048113afbb8e494ee96383237171",
   "ecm_reference_run": 47263276014,
   "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
   "strict_b": "NOT_RUN",
@@ -24,14 +24,14 @@
   "mppi_batch": 1500,
   "native_ingress": "B_NATIVE_DEPTH16",
   "odom_boundary": "I1_SHARED_ORIGINAL_ODOM",
-  "run_id": "20261205T075719Z-306027",
+  "run_id": "20261205T080848Z-306028",
   "host": "DESKTOP-EDHHFAG",
   "wall_limit_s": 1200,
   "owner_acceptance": "HOLD",
   "local_runtime": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
   "crc_verified": true,
   "i3_route": {
-    "claim_id": "MVP_I5_FULL_OWNER_20261205T075719Z-306027",
+    "claim_id": "MVP_I5_FULL_OWNER_20261205T080848Z-306028",
     "stationary_review_sha256": "c1c2a01e0b7cfe83cb8686aed8d87824ff7e29bf94cc38b99be9cd375e9737e5",
     "isolated_review_sha256": "a9447f2796cf59bad8f721b2b02b43afdaff304cf03d1e5320eca5a4a729d22a",
     "offline_parity_sha256": "9dfe8114db3b60266c107c1862d6492d98f93d8f89781f3b6415fa83b5087cb2",
@@ -48,13 +48,15 @@
     "gui_review_sha256": "5c3d413bf4eac88b1b815d0b1fa602807124f3c68884f946cff5fc86965f1ecf",
     "sched_stride": 100,
     "server_only": true,
-    "physical_hold_preserved": true
+    "physical_hold_preserved": true,
+    "localization_startup": "EXPLICIT_MANAGER_ONCE",
+    "startup_red_review_sha256": "2271e67ed1376f08d1a1404f9a2a45ea04a71e623893aac42e9cf5d15ac3ea5c"
   },
   "i5_component_ci": {
-    "run_id": 47496437670,
-    "artifact_id": 15922952586,
-    "zip_sha256": "48c497380433c0adab144dc28c914cc027c8e993302dbabf3df7ecc7b268c0c6",
-    "receipt_sha256": "23a28687d3f9a726b0e112600d5aab1cfccd6eeb217e884525f7ca7636d44081",
+    "run_id": 47497537622,
+    "artifact_id": 15923114195,
+    "zip_sha256": "cd6ce46cf813ccac0986492a29f46ccce5157b554fd9400df8b47fa4bb28a27a",
+    "receipt_sha256": "c2e42f569f862cf0e449a3f2453544a086d5048113afbb8e494ee96383237171",
     "conclusion": "success"
   },
   "i5_local_component": {
@@ -68,7 +70,11 @@
     "sibling_env": "PASS",
     "sched_read_cpu_mean_us": 11.77495,
     "sched_read_raw_mean_us": 12.0367,
-    "product_acceptance": false
+    "product_acceptance": false,
+    "reused_from_source": "3ce9602a0c7d56fa8bb23bce1ef5c04cf9e2ef42",
+    "reuse_reason": "PROBE_CPP_GENERATOR_UNCHANGED_STARTUP_ORDER_ONLY",
+    "new_local_tests_job": "script_job_dad625070e0048bca6a34007d1caf021",
+    "new_local_tests": 21
   },
   "i5_prior_component": {
     "component_run": 47446884176,
