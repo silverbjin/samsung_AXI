@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I5_COLLISION_SCREEN_CLAIMED",
+    "status": "WAIT_MVP_I5_COLLISION_SCREEN_TERMINAL_JOIN",
     "claim": {
       "id": "I5_COLLISION_SCREEN_122e5d9",
       "scope": "I5_ISOLATED_COLLISION_DETECTOR_SCREEN_NO_PRODUCT_PROMOTION",
@@ -56,7 +56,12 @@
       },
       "physical": "HOLD"
     },
-    "job": null
+    "job": {
+      "id": "job_accebebb84db",
+      "release_sha": "164e2e7aaabdc29479cf635dd098b2a4d0662012",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "status": "RUNNING"
+    }
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
