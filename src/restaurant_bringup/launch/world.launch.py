@@ -38,7 +38,7 @@ def generate_launch_description():
         partition=os.environ.get("SMARTDISH_I5_P04_LAUNCH_PARTITION")
         if partition is not None:
             if partition!="1":raise RuntimeError("P04_LAUNCH_PARTITION_SCOPE")
-            server_actions.append(SetLaunchConfiguration("launch-prefix",""))
+            server_actions.append(SetLaunchConfiguration("launch-prefix","/usr/bin/taskset -c 0-15"))
         server=GroupAction(scoped=True,actions=server_actions+[server])
     elif os.environ.get("SMARTDISH_I5_P04_LAUNCH_PARTITION") is not None:
         raise RuntimeError("P04_SERVER_PROBE_REQUIRED")

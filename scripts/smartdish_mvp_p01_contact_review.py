@@ -114,7 +114,7 @@ def main():
     if release.get("p04_launch_partition") is True:
         import re
         config=manifest["p04_launch_partition"];expected=[x for x in range(16) if x not in (12,13)]
-        need(config==dict(scope="LAUNCH_CHILD_LEADERS_EXCLUDE_SOLVER_PAIR",prefix="/usr/bin/taskset -c 0-11,14-15",server_prefix="",excluded=[12,13],host_wide_reservation=False,owner_process_mask="UNCHANGED") and e["launch_argv"].count("launch-prefix:="+config["prefix"])==1 and "nav_composition" not in e["launch_overlay"],"P04 launch configuration")
+        need(config==dict(scope="LAUNCH_CHILD_LEADERS_EXCLUDE_SOLVER_PAIR",prefix="/usr/bin/taskset -c 0-11,14-15",server_prefix="/usr/bin/taskset -c 0-15",excluded=[12,13],host_wide_reservation=False,owner_process_mask="UNCHANGED") and e["launch_argv"][:4]==["/usr/bin/taskset","-c","0-11,14-15","ros2"] and "nav_composition" not in e["launch_overlay"],"P04 launch configuration")
         starts=re.findall(r"\[INFO\] \[([^\]]+)\]: process started with pid \[(\d+)\]",(s/"launch.log").read_text(errors="replace"))
         labels=("parameter_bridge","rviz2","controller_server","planner_server","collision_monitor")
         ids={k:[int(v) for n,v in starts if n.startswith(k+"-")] for k in labels}

@@ -253,6 +253,6 @@ def prepare_launch(out,route,env):
     if route.get("p04_launch_partition") is True:
         need(topology is not None and not route.get("p03_nav_composition") and pathlib.Path("/usr/bin/taskset").is_file(),"P04_LAUNCH_SCOPE")
         e["SMARTDISH_I5_P04_LAUNCH_PARTITION"]="1"
-        receipt["p04_launch_partition"]=dict(scope="LAUNCH_CHILD_LEADERS_EXCLUDE_SOLVER_PAIR",prefix="/usr/bin/taskset -c 0-11,14-15",server_prefix="",excluded=P02_PAIR,host_wide_reservation=False,owner_process_mask="UNCHANGED")
+        receipt["p04_launch_partition"]=dict(scope="LAUNCH_CHILD_LEADERS_EXCLUDE_SOLVER_PAIR",prefix="/usr/bin/taskset -c 0-11,14-15",server_prefix="/usr/bin/taskset -c 0-15",excluded=P02_PAIR,host_wide_reservation=False,owner_process_mask="UNCHANGED")
     (path/"probe_manifest.json").write_text(json.dumps(receipt,indent=2)+"\n")
     return e,receipt
