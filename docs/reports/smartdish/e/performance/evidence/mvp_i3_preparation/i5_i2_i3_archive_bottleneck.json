@@ -1,0 +1,729 @@
+{
+  "reference": {
+    "source_sha": "34a27362e104d8c4b358b11e023f23012c19010d",
+    "run_id": "20261204T100315Z-306023",
+    "archive": {
+      "tar_sha256": "c2918715b0baf5c2bcb8010353a6c0f5de369c355f8c3d7fd35cdce8891c7b11",
+      "internal_files": 151,
+      "selected_file_count": 11,
+      "largest_member_bytes": 532248530
+    },
+    "legs": {
+      "TO_TABLE": {
+        "rtf": 0.6042837446900386,
+        "sim_s": 43.517,
+        "real_s": 72.014182712,
+        "steps": 43517,
+        "wall_ms_per_step": 1.654851729485029,
+        "server_main_cpu_ms_per_step": 1.0228186685663074,
+        "cpu_sample_wall_s": 70.089962834,
+        "path_m": 5.40952057985503,
+        "path_edge_ns": [
+          0,
+          0
+        ]
+      },
+      "TO_RETURN": {
+        "rtf": 0.35050872160952484,
+        "sim_s": 67.51,
+        "real_s": 192.605763674,
+        "steps": 67510,
+        "wall_ms_per_step": 2.852996055014072,
+        "server_main_cpu_ms_per_step": 2.1867871426455334,
+        "cpu_sample_wall_s": 190.266436122,
+        "path_m": 7.031168110815552,
+        "path_edge_ns": [
+          0,
+          0
+        ],
+        "spatial_decile_rtf": [
+          0.35265837057514077,
+          0.3513150977725759,
+          0.35360255173807154,
+          0.3538043501630972,
+          0.35088864581557977,
+          0.35293008193436737,
+          0.3485856874770748,
+          0.3295398562481932,
+          0.3523836513380682,
+          0.351382985707041
+        ],
+        "motion_states": {
+          "mixed": {
+            "sim_s": 4.26,
+            "real_s": 12.10160818477417,
+            "wall_us_per_step": 2840.7530950174105,
+            "native_rtf": 0.35201932957636045
+          },
+          "rotate": {
+            "sim_s": 2.944,
+            "real_s": 8.382708288865388,
+            "wall_us_per_step": 2847.387326380906,
+            "native_rtf": 0.3511991469285012
+          },
+          "stopped": {
+            "sim_s": 2.726,
+            "real_s": 7.638748145312775,
+            "wall_us_per_step": 2802.18200488363,
+            "native_rtf": 0.35686475691343555
+          },
+          "translate": {
+            "sim_s": 57.58,
+            "real_s": 164.48269905504768,
+            "wall_us_per_step": 2856.5942871665106,
+            "native_rtf": 0.3500672127269119
+          }
+        }
+      },
+      "TO_HOME": {
+        "rtf": 0.6129899858159773,
+        "sim_s": 59.409,
+        "real_s": 96.916754555,
+        "steps": 59409,
+        "wall_ms_per_step": 1.6313480205861064,
+        "server_main_cpu_ms_per_step": 0.9973236378326515,
+        "cpu_sample_wall_s": 94.122854413,
+        "path_m": 3.4663377030701485,
+        "path_edge_ns": [
+          0,
+          0
+        ]
+      }
+    },
+    "sensors": {
+      "transfer_robot.sdf": [
+        {
+          "id": "a04_c023",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "tb3_imu",
+          "type": "imu",
+          "rate": "200",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "hls_lfcd_lds",
+          "type": "gpu_lidar",
+          "rate": "10",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c024",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "smartdish_tray_rgb",
+          "type": "camera",
+          "rate": "5",
+          "on": "true",
+          "triggered": "true"
+        },
+        {
+          "id": "a04_c025",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c026",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c027",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        }
+      ],
+      "world.sdf": [
+        {
+          "id": "a04_c000",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c001",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c002",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c003",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c004",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c005",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c006",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c007",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c008",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c009",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c010",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c011",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c012",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c013",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c014",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c015",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c016",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c017",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c018",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c019",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c020",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c021",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c022",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        }
+      ]
+    },
+    "transfer": [
+      {
+        "operation": "LOAD",
+        "status": "ACK",
+        "entity_ids": [
+          "158",
+          "163",
+          "168"
+        ],
+        "event_sim_ns": 78700000000,
+        "tray_count": 3
+      },
+      {
+        "operation": "UNLOAD",
+        "status": "ACK",
+        "entity_ids": [
+          "158",
+          "163",
+          "168"
+        ],
+        "event_sim_ns": 150906000000,
+        "tray_count": 0
+      }
+    ],
+    "normalized_nav2_sha256": "2d09be1e912f2b07862a27caa68ae6d28f380f8d3fdfe9c781a77e6102987ca5",
+    "ecm_detail": true,
+    "camera": {
+      "error": null,
+      "frames": 0,
+      "joined": true,
+      "profile": "MVP_LIGHT",
+      "reported_lost": 0,
+      "rows": 437,
+      "scope": "INDEPENDENT_DDS_RECEIVE_ONLY",
+      "trace_sha256": "5568cacf777bcbb37300aa00e430e7125a3f40aceba208826632926b7933040a",
+      "trigger_count": 0
+    },
+    "all_active": 0.4745452967454994
+  },
+  "candidate": {
+    "source_sha": "5bdaa70b2b133dc02ea644912f817b33e6c02169",
+    "run_id": "20261205T004811Z-306026",
+    "archive": {
+      "tar_sha256": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+      "internal_files": 171,
+      "selected_file_count": 11,
+      "largest_member_bytes": 146943454
+    },
+    "legs": {
+      "TO_TABLE": {
+        "rtf": 0.6042113774009727,
+        "sim_s": 43.382,
+        "real_s": 71.799376216,
+        "steps": 43382,
+        "wall_ms_per_step": 1.655049933520815,
+        "server_main_cpu_ms_per_step": 1.000645428979761,
+        "cpu_sample_wall_s": 68.087705947,
+        "path_m": 5.38584097945397,
+        "path_edge_ns": [
+          0,
+          0
+        ],
+        "reference_route_match": {
+          "max_gap_m": 0.024631052841532157,
+          "start_gap_m": 0.00007637900167228703,
+          "end_gap_m": 0.017388321249466716,
+          "relative_length_difference": 0.004377393532662108
+        }
+      },
+      "TO_RETURN": {
+        "rtf": 0.35277327289336075,
+        "sim_s": 64.47,
+        "real_s": 182.751939996,
+        "steps": 64470,
+        "wall_ms_per_step": 2.8346818674732432,
+        "server_main_cpu_ms_per_step": 2.1682953311617803,
+        "cpu_sample_wall_s": 180.230789408,
+        "path_m": 6.961081047184795,
+        "path_edge_ns": [
+          0,
+          0
+        ],
+        "spatial_decile_rtf": [
+          0.35300304973292695,
+          0.35965461733968596,
+          0.35512318769529566,
+          0.3378311499652536,
+          0.35544764098193155,
+          0.35804567877394244,
+          0.361015590676016,
+          0.3501696503242533,
+          0.3394593815439606,
+          0.35640734784697015
+        ],
+        "motion_states": {
+          "mixed": {
+            "sim_s": 4.3,
+            "real_s": 12.148093136861633,
+            "wall_us_per_step": 2825.137938805031,
+            "native_rtf": 0.3539650175180392
+          },
+          "rotate": {
+            "sim_s": 3.549,
+            "real_s": 9.988753774977479,
+            "wall_us_per_step": 2814.526282044936,
+            "native_rtf": 0.35529957790034744
+          },
+          "stopped": {
+            "sim_s": 1.981,
+            "real_s": 5.463357099411667,
+            "wall_us_per_step": 2757.8783944531383,
+            "native_rtf": 0.3625975684828158
+          },
+          "translate": {
+            "sim_s": 54.64,
+            "real_s": 155.15173598474922,
+            "wall_us_per_step": 2839.526646865835,
+            "native_rtf": 0.3521713737406772
+          }
+        },
+        "reference_route_match": {
+          "max_gap_m": 0.09006737334135692,
+          "start_gap_m": 0.01737665009691303,
+          "end_gap_m": 0.007789773971349839,
+          "relative_length_difference": 0.009968054031157006
+        }
+      },
+      "TO_HOME": {
+        "rtf": 0.5849757287076657,
+        "sim_s": 62.619,
+        "real_s": 107.045466892,
+        "steps": 62619,
+        "wall_ms_per_step": 1.7094726343761477,
+        "server_main_cpu_ms_per_step": 1.0675673517622444,
+        "cpu_sample_wall_s": 106.142873691,
+        "path_m": 3.5627266721540063,
+        "path_edge_ns": [
+          0,
+          0
+        ],
+        "reference_route_match": {
+          "max_gap_m": 0.12288207078727849,
+          "start_gap_m": 0.007785800872015583,
+          "end_gap_m": 0.0359432865415591,
+          "relative_length_difference": 0.027807149026041422
+        }
+      }
+    },
+    "sensors": {
+      "transfer_robot.sdf": [
+        {
+          "id": "a04_c023",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "tb3_imu",
+          "type": "imu",
+          "rate": "200",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "hls_lfcd_lds",
+          "type": "gpu_lidar",
+          "rate": "10",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c024",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "smartdish_tray_rgb",
+          "type": "camera",
+          "rate": "5",
+          "on": "true",
+          "triggered": "true"
+        },
+        {
+          "id": "a04_c025",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c026",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c027",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        }
+      ],
+      "world.sdf": [
+        {
+          "id": "a04_c000",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c001",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c002",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c003",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c004",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c005",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c006",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c007",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c008",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c009",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c010",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c011",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c012",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c013",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c014",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c015",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c016",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c017",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c018",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c019",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c020",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c021",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        },
+        {
+          "id": "a04_c022",
+          "type": "contact",
+          "rate": "50",
+          "on": "true",
+          "triggered": null
+        }
+      ]
+    },
+    "transfer": [
+      {
+        "operation": "LOAD",
+        "status": "ACK",
+        "entity_ids": [
+          "158",
+          "163",
+          "168"
+        ],
+        "event_sim_ns": 78775000000,
+        "tray_count": 3
+      },
+      {
+        "operation": "UNLOAD",
+        "status": "ACK",
+        "entity_ids": [
+          "158",
+          "163",
+          "168"
+        ],
+        "event_sim_ns": 148105000000,
+        "tray_count": 0
+      }
+    ],
+    "normalized_nav2_sha256": "2d09be1e912f2b07862a27caa68ae6d28f380f8d3fdfe9c781a77e6102987ca5",
+    "ecm_detail": true,
+    "camera": {
+      "error": null,
+      "frames": 0,
+      "joined": true,
+      "profile": "MVP_LIGHT",
+      "reported_lost": 0,
+      "rows": 438,
+      "scope": "INDEPENDENT_DDS_RECEIVE_ONLY",
+      "trace_sha256": "3a61b1bd806b9f91a270e740791a97c7c808c21e0099e3a7263b3be15f614c21",
+      "trigger_count": 0
+    },
+    "all_active": 0.47527250063813165
+  },
+  "scope": "ARCHIVE_BOTTLENECK_ASSOCIATION_ONLY",
+  "job_id": "job_84820ea28db1",
+  "product_acceptance": false
+}

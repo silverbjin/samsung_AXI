@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_INTEGRATED_RTF_BOTTLENECK_REVIEW",
+    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
     "claim": null,
     "job": null
   },
@@ -2448,6 +2448,15 @@
         "product_acceptance": false,
         "dispatch_authorized": false
       }
+    },
+    "i5": {
+      "status": "ARCHIVE_BOTTLENECK_REVIEW_PASS",
+      "scope": "I2_I3_ARCHIVE_ASSOCIATION_ONLY",
+      "job_id": "job_84820ea28db1",
+      "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_i2_i3_archive_bottleneck.json",
+      "report": "docs/reports/tasks/2026-12-05_MVP_I5_ARCHIVE_BOTTLENECK_KO.md",
+      "product_acceptance": false,
+      "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION"
     }
   },
   "ecm_route_reversal": {

@@ -160,3 +160,5 @@
 - 2026-12-04 · MVP ECM 통합 주행 · [역전 원본 재분석](reports/tasks/2026-12-04_MVP_ECM_INTEGRATED_ROUTE_REVERSAL_REVIEW.md) · TO_RETURN 전 진행률 스텝 증가, 실행 원인 OPEN
 
 - 2026-12-05 · MVP I3-C/I4 · [실제 WSL2 전체 경로와 Level 5 종료](reports/tasks/2026-12-05_MVP_I3_C_I4_ACTUAL_ROUTE_KO.md) · 3구간 STOP PASS, 전체 RTF 47.53%, 인수 HOLD
+
+- 2026-12-05 · MVP I5 · [I2/I3 동일 경로 기존 원본 병목 검수](reports/tasks/2026-12-05_MVP_I5_ARCHIVE_BOTTLENECK_KO.md) · PASS
