@@ -1,0 +1,330 @@
+{
+  "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
+  "source_sha": "5bdaa70b2b133dc02ea644912f817b33e6c02169",
+  "run_id": "20261205T004811Z-306026",
+  "job_id": "job_4ea230b23e61",
+  "claim_id": "MVP_I3_C_I4_ROUTE_20261205T004811Z-306026",
+  "result": "PASS",
+  "exit_code": 0,
+  "first_fault": null,
+  "owner_acceptance": "HOLD",
+  "product_acceptance": false,
+  "strict_b": "NOT_RUN",
+  "cleanup_verified": true,
+  "archive_index_verified": true,
+  "archive_sha256": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+  "archive_files": 171,
+  "terminal_sha256": "f4730ac2139d611f758285a3f3ae019e3a2dc93c48e745beb1b0f795aa2a744f",
+  "independent_review_sha256": "f78816af7891f7864cf993fac935a363dfec3f180a2348238bbcddd9d6ddf2ee",
+  "native_rtf": {
+    "TO_TABLE": 0.6042113774009727,
+    "TO_RETURN": 0.35277327289336075,
+    "TO_HOME": 0.5849757287076657,
+    "ALL_ACTIVE": 0.47527250063813165
+  },
+  "nav_and_stop": {
+    "legs": [
+      {
+        "leg": "TO_TABLE",
+        "status": "SUCCEEDED",
+        "terminal_status": "SUCCEEDED",
+        "post_terminal_stop_dwell_s": 1.3013770999999679,
+        "stop_verified": true,
+        "loaded_entity_ids": null,
+        "start_sim_ns": 24218000000,
+        "end_sim_ns": 68808000000
+      },
+      {
+        "leg": "TO_RETURN",
+        "status": "SUCCEEDED",
+        "terminal_status": "SUCCEEDED",
+        "post_terminal_stop_dwell_s": 1.5646785989999898,
+        "stop_verified": true,
+        "loaded_entity_ids": [
+          158,
+          163,
+          168
+        ],
+        "start_sim_ns": 78901000000,
+        "end_sim_ns": 144217000000
+      },
+      {
+        "leg": "TO_HOME",
+        "status": "SUCCEEDED",
+        "terminal_status": "SUCCEEDED",
+        "post_terminal_stop_dwell_s": 1.3038253790000454,
+        "stop_verified": true,
+        "loaded_entity_ids": null,
+        "start_sim_ns": 148227000000,
+        "end_sim_ns": 211943000000
+      }
+    ],
+    "transfers": [
+      {
+        "operation": "LOAD",
+        "status": "ACK",
+        "entity_ids": [
+          "158",
+          "163",
+          "168"
+        ],
+        "tray_count": 3
+      },
+      {
+        "operation": "UNLOAD",
+        "status": "ACK",
+        "entity_ids": [
+          "158",
+          "163",
+          "168"
+        ],
+        "tray_count": 0
+      }
+    ],
+    "nav_quiescent": true
+  },
+  "physics_original": {
+    "result": "HOLD",
+    "error": "ECM_TICK_TRUNCATED_OR_OVERFLOW"
+  },
+  "teardown": {
+    "policy": "OWNER_20261205_GAZEBO_TEARDOWN_DIAGNOSTIC_ONLY",
+    "pass_gate": true,
+    "raw_launch_pass": false,
+    "waived": [
+      "CRASH_OR_KILL:[gazebo-3] Segmentation fault (core dumped)"
+    ],
+    "blocking": [],
+    "cleanup_proven": true,
+    "scope": "MVP_ONLY_NOT_PRODUCT_ACCEPTANCE"
+  },
+  "native_ingress": {
+    "received": 464413,
+    "committed": 464413,
+    "accepted": 464413,
+    "depth": 16,
+    "qos_events": 0,
+    "pump": {
+      "high_water_chunks": 13,
+      "capacity_chunks": 128,
+      "error": null
+    },
+    "live_dds_source_denominator": "NOT_MEASURED"
+  },
+  "phase_cost": {
+    "TO_TABLE": {
+      "covered_wall_s": 71.611092874,
+      "top": [
+        {
+          "pid": 1823,
+          "comm": "ruby",
+          "cpu_s": 100.04
+        },
+        {
+          "pid": 1740,
+          "comm": "python3",
+          "cpu_s": 86.62
+        },
+        {
+          "pid": 1825,
+          "comm": "ruby",
+          "cpu_s": 60.49
+        },
+        {
+          "pid": 2381,
+          "comm": "python3",
+          "cpu_s": 44.09
+        },
+        {
+          "pid": 1827,
+          "comm": "parameter_bridg",
+          "cpu_s": 40.72
+        },
+        {
+          "pid": 2081,
+          "comm": "controller_serv",
+          "cpu_s": 32.37
+        }
+      ],
+      "native_sim_s": 43.382,
+      "native_wall_s": 71.799376216,
+      "server_main_thread": {
+        "samples": 35,
+        "covered_steady_s": 68.087705947,
+        "pid": 1823,
+        "start_ticks": 17089,
+        "cpu_s": 43.41,
+        "cpu_s_per_observed_wall_s": 0.6375600322588438,
+        "cpu_s_per_native_sim_s": 1.000645428979761,
+        "cpu_us_per_native_step": 1000.645428979761
+      }
+    },
+    "TO_RETURN": {
+      "covered_wall_s": 181.676847894,
+      "top": [
+        {
+          "pid": 1823,
+          "comm": "ruby",
+          "cpu_s": 263.56
+        },
+        {
+          "pid": 1740,
+          "comm": "python3",
+          "cpu_s": 219.14
+        },
+        {
+          "pid": 1825,
+          "comm": "ruby",
+          "cpu_s": 158.03
+        },
+        {
+          "pid": 2381,
+          "comm": "python3",
+          "cpu_s": 105.66
+        },
+        {
+          "pid": 1827,
+          "comm": "parameter_bridg",
+          "cpu_s": 78.75
+        },
+        {
+          "pid": 2081,
+          "comm": "controller_serv",
+          "cpu_s": 73.58
+        }
+      ],
+      "native_sim_s": 64.47,
+      "native_wall_s": 182.751939996,
+      "server_main_thread": {
+        "samples": 91,
+        "covered_steady_s": 180.230789408,
+        "pid": 1823,
+        "start_ticks": 17089,
+        "cpu_s": 139.79,
+        "cpu_s_per_observed_wall_s": 0.775616643855165,
+        "cpu_s_per_native_sim_s": 2.1682953311617807,
+        "cpu_us_per_native_step": 2168.2953311617803
+      }
+    },
+    "TO_HOME": {
+      "covered_wall_s": 105.990739854,
+      "top": [
+        {
+          "pid": 1823,
+          "comm": "ruby",
+          "cpu_s": 149.61
+        },
+        {
+          "pid": 1740,
+          "comm": "python3",
+          "cpu_s": 128.56
+        },
+        {
+          "pid": 1825,
+          "comm": "ruby",
+          "cpu_s": 90.2
+        },
+        {
+          "pid": 2381,
+          "comm": "python3",
+          "cpu_s": 66.29
+        },
+        {
+          "pid": 1827,
+          "comm": "parameter_bridg",
+          "cpu_s": 60.38
+        },
+        {
+          "pid": 2081,
+          "comm": "controller_serv",
+          "cpu_s": 48.98
+        }
+      ],
+      "native_sim_s": 62.619,
+      "native_wall_s": 107.045466892,
+      "server_main_thread": {
+        "samples": 54,
+        "covered_steady_s": 106.142873691,
+        "pid": 1823,
+        "start_ticks": 17089,
+        "cpu_s": 66.85,
+        "cpu_s_per_observed_wall_s": 0.629811476506767,
+        "cpu_s_per_native_sim_s": 1.0675673517622446,
+        "cpu_us_per_native_step": 1067.5673517622445
+      }
+    },
+    "ALL_ACTIVE": {
+      "covered_wall_s": 392.139697315,
+      "top": [
+        {
+          "pid": 1823,
+          "comm": "ruby",
+          "cpu_s": 557.17
+        },
+        {
+          "pid": 1740,
+          "comm": "python3",
+          "cpu_s": 469.41
+        },
+        {
+          "pid": 1825,
+          "comm": "ruby",
+          "cpu_s": 336.2
+        },
+        {
+          "pid": 2381,
+          "comm": "python3",
+          "cpu_s": 234.87
+        },
+        {
+          "pid": 1827,
+          "comm": "parameter_bridg",
+          "cpu_s": 196.26
+        },
+        {
+          "pid": 2081,
+          "comm": "controller_serv",
+          "cpu_s": 163.89
+        }
+      ],
+      "native_sim_s": 186.649,
+      "native_wall_s": 392.719965387,
+      "server_main_thread": {
+        "samples": 196,
+        "covered_steady_s": 390.505228888,
+        "pid": 1823,
+        "start_ticks": 17089,
+        "cpu_s": 273.24,
+        "cpu_s_per_observed_wall_s": 0.6997089405898005,
+        "cpu_s_per_native_sim_s": 1.4639242642607246,
+        "cpu_us_per_native_step": 1463.9242642607248
+      }
+    }
+  },
+  "independent_stop": {
+    "verdict": "RAW_STOP_DWELL_REPLAY_PASS",
+    "legs": [
+      {
+        "leg": "TO_TABLE",
+        "goal_uuid": "fcfd5e1946c94bacb6d016f239cba57c",
+        "postterminal_samples": 55,
+        "continuous_stop_s": 1.3013771,
+        "last_sample_age_s": 0.003997804
+      },
+      {
+        "leg": "TO_RETURN",
+        "goal_uuid": "b11b309b5e014e989385c728f57c82d7",
+        "postterminal_samples": 39,
+        "continuous_stop_s": 1.564678599,
+        "last_sample_age_s": 0.014518168
+      },
+      {
+        "leg": "TO_HOME",
+        "goal_uuid": "a5a1a942f0d44201bbeb8dc2db734738",
+        "postterminal_samples": 48,
+        "continuous_stop_s": 1.303825379,
+        "last_sample_age_s": 0.003834941
+      }
+    ]
+  }
+}
