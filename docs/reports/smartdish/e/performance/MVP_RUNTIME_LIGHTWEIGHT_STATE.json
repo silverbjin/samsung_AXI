@@ -2473,6 +2473,26 @@
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_payload_transition.json",
         "report": "docs/reports/tasks/2026-12-05_MVP_I5_PAYLOAD_TRANSITION_KO.md",
         "motion": "NOT_RUN"
+      },
+      "dart_phase_attribution": {
+        "status": "DIRECT_FUNCTION_SCREEN_PASS_ABI_GEOMETRY_SUPPORT_HOLD",
+        "scope": "ARCHIVE_GEOMETRY_SCREEN_ONLY_PHYSICAL_HOLD",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_dart_phase_attribution.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_DART_PHASE_ATTRIBUTION_KO.md",
+        "raw_review_sha256": "fcb4d1ccbce864d2e402a8bcbbc33b21a4ce0cd3784647434cad5f6b28a3836a",
+        "source_pins": [
+          "8a48822b1e09bae1e6b8504949fd33d072287356",
+          "2de2b20a666d4194287a3a675cc42f82c806d5de",
+          "700194b7f53783ef9d0b44c8d05b8f77b3b9b0a5"
+        ],
+        "world_cpu_delta_us": 457.690262,
+        "solver_cpu_delta_us": 445.162906,
+        "solver_share_of_world_delta": 0.9726291838824396,
+        "formal_baab": "HOLD_INCOMPLETE",
+        "child_probe": "ELF_JUMP_SLOT_VERIFIED_NOT_MEASURED",
+        "next_detail": "SOLVER_CHILD_PHASE_ATTRIBUTION_WITH_SUPPORT_AND_OVERHEAD_REVIEW",
+        "automatic_terminal_join": false,
+        "product_acceptance": false
       }
     }
   },

@@ -1,0 +1,116 @@
+{
+  "scope": "ARCHIVE_GEOMETRY_SCREEN_ONLY_PHYSICAL_HOLD",
+  "original": {
+    "source_sha": "5bdaa70b2b133dc02ea644912f817b33e6c02169",
+    "run": "20261205T004811Z-306026",
+    "archive_sha256": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+    "indexed_inputs": 6
+  },
+  "abi": {
+    "source_sha": "8a48822b1e09bae1e6b8504949fd33d072287356",
+    "job": "script_job_03f39ddce67c4785821a486c65941295",
+    "review_job": "script_job_19c3ee1a6be74b58aade31d88cd9caa2",
+    "receipt_sha256": "8f578c9e1eb233e039abc96f02f514e41fc28f89bd83dac3e960b2706f3dc5a3",
+    "status": "PASS_FIXTURE_HASH_COUNT_NESTING",
+    "rows_each": 2000,
+    "settled_each": 1000,
+    "empty_world_cpu_us": 0.985156,
+    "loaded_world_cpu_us": 45.99103,
+    "empty_solver_cpu_us": 0.577907,
+    "loaded_solver_cpu_us": 38.947003,
+    "solver_share_of_world_delta": 0.852535293504132,
+    "raw_path": "i5-dart-abi-ISDiqv/result"
+  },
+  "geometry": {
+    "first_startup_fault": {
+      "source": "2de2b20a666d4194287a3a675cc42f82c806d5de",
+      "job": "script_job_41688fdc31ac45eca265c3bf2e0ac966",
+      "raw_path": "i5-dart-geometry-YjckiY/result/B1_loaded",
+      "gazebo_exit": 0,
+      "trace_rows": 0,
+      "first_fault": "MODEL_URI_UNRESOLVED_FAILED_TO_LOAD_WORLD",
+      "launch_sha256": "5ceed736589ac180665a553529ec5ef1de4bcbf9ae5c3a98f1fe8f269ffbe814"
+    },
+    "B1_loaded": {
+      "source_sha": "2de2b20a666d4194287a3a675cc42f82c806d5de",
+      "job": "script_job_a7a1a08f806c4794877361283fb2a4e7",
+      "raw_path": "i5-dart-geometry-BpbaVH/result/B1_loaded",
+      "trace_sha256": "f0dea9eb3d92c2a7b07cf51d524417f3f04b20c4d391d8f0ea81d83e09a87986",
+      "ecm_ticks_sha256": "7fdb8d1d9065b6a6e93cdbff906faa9cda9a02bdce9324023dcffe86eb98fafe",
+      "ecm_pairs_sha256": "b43e3cc86d5765c68a9dc9ebd1a52f3eb79eef50bd0809c438cbe677d4b0b836",
+      "terminal_sha256": "ae8b961c3d0d860c55b652d1272523d6965ce364576746a581bfd4186c965574",
+      "scene_sha256": "7b51fe7795131027151e73510b410bf0731433eb32cdf813f9fd0db92553d668",
+      "launch_sha256": "ad7050b9722478c698d627506b3ac575e2cd3e25f6082a07d817911bbf441584",
+      "world_cpu_us": 566.809564,
+      "solver_cpu_us": 533.47494,
+      "world_wall_us": 563.690521,
+      "solver_wall_us": 530.312875,
+      "rows": 2000,
+      "settled": 1000,
+      "support_counts": [
+        1000,
+        0,
+        0
+      ],
+      "gate": "HOLD",
+      "robot_xy_drift_m": 0
+    },
+    "A1_empty": {
+      "source_sha": "700194b7f53783ef9d0b44c8d05b8f77b3b9b0a5",
+      "job": "script_job_692ffab53aa44c1cbc565cafcf8594e3",
+      "raw_path": "i5-dart-geometry-z5ymNh/result/A1_empty",
+      "trace_sha256": "8cdd71aae256b430a2dd57487e2bf82e55189da3a76b47700e10042cd99eed66",
+      "ecm_ticks_sha256": "a1d32ce6dacb05612e7f8dcd5b23caad63c9953b4cdd762cf98454c6360357c3",
+      "ecm_pairs_sha256": "5a5cfba6c08d352fef086674654bfa242cd7cba78a4327524a6e3153a8058b96",
+      "terminal_sha256": "341e4ad891fda5550e331e0609d382e2af695f7e6960f86da230ddb2a9c13f66",
+      "scene_sha256": "01a93f0835e65e159f8d074eadcaf4883df968f799ad0673e40a6b31bc9df101",
+      "launch_sha256": "d81957e48227a234a81d0b39730e89275cc037b32243feaedfba7cd3db56aaac",
+      "world_cpu_us": 109.119302,
+      "solver_cpu_us": 88.312034,
+      "world_wall_us": 105.116886,
+      "solver_wall_us": 84.891646,
+      "rows": 2000,
+      "settled": 1000,
+      "support_counts": [
+        0,
+        0,
+        0
+      ],
+      "gate": "PASS_DIAGNOSTIC_ONLY",
+      "robot_xy_drift_m": 0
+    },
+    "independent_review_job": "script_job_a38205b29040431d994d34371058a4e7",
+    "independent_review_sha256": "fcb4d1ccbce864d2e402a8bcbbc33b21a4ce0cd3784647434cad5f6b28a3836a",
+    "independent_review_raw": "i5-dart-geometry-independent-review.json",
+    "normalized_scene_sha256": "46586f97a53639d159efb2962caf8c314ab455ec5a77c0e04aee4b50d2e0f5f3",
+    "same_scene_except_payload_and_output": true,
+    "world_delta_us": 457.690262,
+    "solver_delta_us": 445.162906,
+    "solver_share_of_world_delta": 0.9726291838824396,
+    "formal_baab": "HOLD_INCOMPLETE",
+    "new_gui_motion": false,
+    "render_system": "DISABLED_ONLY_IN_ISOLATED_COPY",
+    "clock_caution": "WSL2 measured mean CPU slightly exceeds wall; CPU comparison only, no RTF inference"
+  },
+  "binary": {
+    "probe_sha256": "95966cdb9e750523feb8d6441cbe7ef6c3f18ee3903a2d274e6f8d7be764fd39",
+    "dart_sha256": "cb4f008188d1ea13cba9b43470c9d46cf819e8df0e4fdc818fa1e4f81b396426",
+    "physics_plugin_sha256": "8bf62dfcfd3c5c2f8d62229a530f6b51bd52776dd5ef06f53b135ab22bc2950d",
+    "observer_sha256": "de796421570dda5870531bad8c0fd61caca8129630c8c732bf91849e4265bc4f"
+  },
+  "child_probe_preflight": {
+    "job": "script_job_54b281c20b7643bb9b64dcf988f3634c",
+    "relocations": [
+      "ConstraintSolver::updateConstraints()",
+      "ConstraintSolver::buildConstrainedGroups()",
+      "ConstraintSolver::solveConstrainedGroups()"
+    ],
+    "measurement": "NOT_RUN"
+  },
+  "execution_origin": "CHAT_TOOL_SENTINELX_ISOLATED_DIAGNOSTIC_DIRECT_JOIN",
+  "automatic_terminal_join": false,
+  "cleanup_observed_no_sim_process": true,
+  "product_acceptance": false,
+  "goal_pass": false,
+  "owner_acceptance": "HOLD"
+}
