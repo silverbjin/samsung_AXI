@@ -34,54 +34,9 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
-    "claim": {
-      "id": "MVP_I5_BULLET_OWNER_20261205T083337Z-306029",
-      "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
-      "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-      "run_id": "20261205T083337Z-306029",
-      "tested_source_sha": "00b5be162548950661e20eaefb3beeef0e6807bf",
-      "probe_scope": {
-        "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-        "prior_archive_sha256": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
-        "prior_review_sha256": "f78816af7891f7864cf993fac935a363dfec3f180a2348238bbcddd9d6ddf2ee",
-        "gui_review_sha256": "5c3d413bf4eac88b1b815d0b1fa602807124f3c68884f946cff5fc86965f1ecf",
-        "sched_stride": 100,
-        "server_only": true,
-        "physical_hold_preserved": true,
-        "localization_startup": "EXPLICIT_MANAGER_ONCE",
-        "startup_red_review_sha256": "2271e67ed1376f08d1a1404f9a2a45ea04a71e623893aac42e9cf5d15ac3ea5c",
-        "collision_detector": "bullet",
-        "collision_screen_sha256": "29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c",
-        "ode_full_owner_review_sha256": "35bd7cf06171bdd1dd2067e95ec2a0543c4c3b753fa118866240e0522ee521b5",
-        "contact_stride": 100
-      },
-      "component_run": 47499650367,
-      "component_receipt_sha256": "a395d9bd187bef273ca63e141534d20b764741c9602ed697d04256c35f77518c",
-      "product_acceptance": false,
-      "owner_acceptance": "HOLD",
-      "motion_authorization": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY",
-      "local_component": {
-        "job": "script_job_785be4baf0534fd7be1130c5651fdffa",
-        "receipt_sha256": "b07823dd5f277e8351186a9e33ab0da4742eec036eeafb7b3c62726f5d299b61",
-        "probe_sha256": "7247dc60bae94c62e8d64bf34ffdf9a1afeeec46e3f4caf0c86ae92066c338c0",
-        "scope": "BULLET_COMBINED_PROBE_COMPONENT_ONLY",
-        "physics_rows": 2000,
-        "world_rows": 2000,
-        "sched_rows": 20,
-        "contact_samples": 20,
-        "detector": "bullet",
-        "max_contacts": 10000,
-        "product_acceptance": false,
-        "unit_tests": 20
-      }
-    },
-    "job": {
-      "id": "job_a8c19caf5417",
-      "release_sha": "6f0c48000dbe98daeccbdac7828d3b16bdf9562d",
-      "kind": "SENTINELX_SCRIPT_RUN",
-      "status": "RUNNING"
-    }
+    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "claim": null,
+    "job": null
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2643,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION",
+      "next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -2850,19 +2805,19 @@
         "physical": "HOLD"
       },
       "full_owner_terminal": {
-        "status": "PASS_DIAGNOSTIC_PHASE_JOIN",
+        "status": "HOLD_INCOMPLETE_PHASE_JOIN",
         "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T080848Z-306028.json",
-        "report": "docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_20261205T080848Z-306028_KO.md",
-        "source_sha": "6fe90fd17a1fb3fa4293bfeefcc0d3294554cae3",
-        "run_id": "20261205T080848Z-306028",
-        "job_id": "job_32361785b65c",
-        "review_sha256": "35bd7cf06171bdd1dd2067e95ec2a0543c4c3b753fa118866240e0522ee521b5",
-        "archive_sha256": "67324ee0c9532c3ed8dbf1b5192044587a0beaf72aeb084588df530bf4b37a6a",
-        "terminal_event_mode": "INOTIFY_TERMINAL_CLOSE",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T083337Z-306029.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_20261205T083337Z-306029_KO.md",
+        "source_sha": "6f0c48000dbe98daeccbdac7828d3b16bdf9562d",
+        "run_id": "20261205T083337Z-306029",
+        "job_id": "job_a8c19caf5417",
+        "review_sha256": "35193d743dfe0beb423249686bc7c14d8fb75c70b4cde1248c8f552879656981",
+        "archive_sha256": "a729ddb3c314c4789dccdd8058938faa1c34f02826e495953c77c182d89c0952",
+        "terminal_event_mode": "ALREADY_TERMINAL_RECOVERY",
         "physical": "HOLD",
         "product_acceptance": false,
-        "next_detail": "I5_FULL_OWNER_PHASE_COST_OPTIMIZATION_SELECTION"
+        "next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"
       },
       "optimization_selection": {
         "status": "ISOLATED_COLLISION_DETECTOR_SCREEN_ADMITTED",
@@ -2943,6 +2898,22 @@
         "ode_reference_sha256": "35bd7cf06171bdd1dd2067e95ec2a0543c4c3b753fa118866240e0522ee521b5",
         "product_acceptance": false,
         "physical": "HOLD"
+      },
+      "bullet_owner_terminal": {
+        "status": "HOLD_INCOMPLETE_PHASE_JOIN",
+        "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T083337Z-306029.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_20261205T083337Z-306029_KO.md",
+        "source_sha": "6f0c48000dbe98daeccbdac7828d3b16bdf9562d",
+        "run_id": "20261205T083337Z-306029",
+        "job_id": "job_a8c19caf5417",
+        "review_sha256": "35193d743dfe0beb423249686bc7c14d8fb75c70b4cde1248c8f552879656981",
+        "archive_sha256": "a729ddb3c314c4789dccdd8058938faa1c34f02826e495953c77c182d89c0952",
+        "terminal_event_mode": "ALREADY_TERMINAL_RECOVERY",
+        "physical": "HOLD",
+        "product_acceptance": false,
+        "next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
+        "comparison": {}
       }
     }
   },
