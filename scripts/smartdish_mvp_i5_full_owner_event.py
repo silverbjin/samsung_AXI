@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""One-shot local terminal event producer; independent review and exact-head CAS.
+No motion, no retry dispatch, no paid AI. The existing controller handles JOIN.
+"""
+import argparse,ctypes,hashlib,json,os,pathlib,re,select,struct,subprocess,sys,time
+from smartdish_mvp_i5_full_owner_review import verify_archive,sha,need
+REPO="silverbjin/samsung_AXI"
+PRODUCT="feat/smartdish-mvp-runtime-lightweight"
+CONTROLLER="feat/smartdish-qw-copilot-continuation"
+LEDGER="docs/reports/smartdish/e/performance/MVP_RUNTIME_LIGHTWEIGHT_STATE.json"
+PLAN="docs/plans/qw_copilot_continuation/PLAN_STATE.json"
+WAIT="WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN"
+READY="READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION"
+SCOPE="I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION"
+def gh(*args,payload=None):
+    return subprocess.check_output(["gh","api","repos/"+REPO+"/"+args[0],*args[1:]],input=json.dumps(payload).encode() if payload is not None else None,timeout=45)
+def head(branch):
+    return json.loads(gh("git/ref/heads/"+branch))["object"]["sha"]
+def remote(path,ref):
+    return json.loads(gh("contents/"+path+"?ref="+ref,"-H","Accept: application/vnd.github.raw+json"))
+def put_commit(parent,files,message):
+    need(head(PRODUCT)==parent,"product head drift")
+    tree=json.loads(gh("git/commits/"+parent))["tree"]["sha"]
+    payload=dict(base_tree=tree,tree=[dict(path=k,mode="100644",type="blob",content=v) for k,v in files.items()])
+    t=json.loads(gh("git/trees","-X","POST","--input","-",payload=payload))["sha"]
+    c=json.loads(gh("git/commits","-X","POST","--input","-",payload=dict(message=message,tree=t,parents=[parent])))["sha"]
+    need(head(PRODUCT)==parent,"product head drift before CAS")
+    obj=json.loads(gh("git/refs/heads/"+PRODUCT,"-X","PATCH","--input","-",payload=dict(sha=c,force=False)))
+    need(obj["object"]["sha"]==c and head(PRODUCT)==c,"product ref receipt")
+    return c
+def event_wait(path,timeout):
+    """Linux inotify close-write/move event, existing-file recovery; bounded."""
+    path=pathlib.Path(path);lib=ctypes.CDLL(None,use_errno=True)
+    fd=lib.inotify_init1(os.O_NONBLOCK|os.O_CLOEXEC)
+    need(fd>=0,"inotify init")
+    try:
+        wd=lib.inotify_add_watch(fd,os.fsencode(path.parent),0x8|0x80)
+        need(wd>=0,"inotify watch")
+        def read():
+            try:return json.loads(path.read_text())
+            except (FileNotFoundError,json.JSONDecodeError):return None
+        v=read()
+        if v is not None:return v,"ALREADY_TERMINAL_RECOVERY"
+        until=time.monotonic()+timeout
+        while time.monotonic()<until:
+            ready,_,_=select.select([fd],[],[],max(0,until-time.monotonic()))
+            if not ready:break
+            data=os.read(fd,65536);i=0
+            while i<len(data):
+                _,mask,_,n=struct.unpack_from("iIII",data,i);i+=16
+                name=data[i:i+n].split(b"\0",1)[0];i+=n
+                if name==os.fsencode(path.name) and mask&(0x8|0x80):
+                    v=read()
+                    if v is not None:return v,"INOTIFY_TERMINAL_CLOSE"
+        raise TimeoutError("terminal event timeout")
+    finally:os.close(fd)
+def check_active(ledger,plan,source,run,job):
+    n=ledger["next"];c=n["claim"];j=n["job"];m=plan["mvp_runtime_lightweight"];active=m["i5_full_owner_direct_job"]
+    need(n["status"]==m["next"]==WAIT and j["id"]==active["job_id"]==job and c["id"]==active["claim_id"] and c["run_id"]==active["run_id"]==run and j["release_sha"]==active["source_sha"]==source and c["purpose"]==SCOPE,"active identity")
+    need(ledger["goal_pass"] is False and ledger["product_acceptance"] is False and ledger["owner_acceptance"]=="HOLD" and m["activation"] is False and m["dispatch_authorized"] is False and m["active_local_diagnostic"] is None,"authority")
+    return c,j
+def fallback(root,archive,sidecar,term,source,run,error):
+    p=root/"session/evidence.json";e=json.loads(p.read_text())
+    need(e["source_sha"]==source and e["run_id"]==run,"fallback identity")
+    selected=[p,root/"runner_receipt.txt",root/"supervisor.json"]
+    for f in (root/"session/first-fault.json",root/"session/launch.log",root/"session/i5_server_probe/probe_manifest.json"):
+        if f.is_file():selected.append(f)
+    h,hashes=verify_archive(root,archive,sidecar,selected)
+    return dict(scope=SCOPE,source_sha=source,run_id=run,archive_sha256=h,terminal_sha256=sha(term),terminal=json.loads(term.read_text()),raw_hashes=hashes,review="HOLD_TERMINAL_REVIEW_INCOMPLETE",review_error=error,first_error=e.get("first_error"),goals=e.get("navigate_to_pose_goals_sent"),direct_velocity_commands=e.get("velocity_commands_published"),localization_startup=e.get("localization_startup_control"),navigation_startup=e.get("navigation_startup_control"),physical="HOLD",formal_baab="HOLD_INCOMPLETE",goal_pass=False,owner_acceptance="HOLD",product_acceptance=False,phases={})
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--source",required=True);p.add_argument("--run",required=True);p.add_argument("--job",required=True);p.add_argument("--product-head",required=True);p.add_argument("--controller-head",required=True);p.add_argument("--out",type=pathlib.Path,required=True);p.add_argument("--timeout",type=int,default=1400);a=p.parse_args()
+    need(re.fullmatch("[0-9a-f]{40}",a.source) and re.fullmatch("[0-9]{8}T[0-9]{6}Z-[0-9]+",a.run) and re.fullmatch("job_[0-9a-f]{12}",a.job),"arguments")
+    need(1<=a.timeout<=1800 and head(PRODUCT)==a.product_head and head(CONTROLLER)==a.controller_head,"heads")
+    ledger=remote(LEDGER,a.product_head);plan=remote(PLAN,a.controller_head);claim,job=check_active(ledger,plan,a.source,a.run,a.job)
+    out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
+    term=pathlib.Path.home()/".local/state/smartdish-rtf-stage-evidence"/("mvp-ecm-"+a.run)/"terminal_receipt.json"
+    root=pathlib.Path.home()/".local/state/smartdish-e-product"/a.source/"runs"/a.run
+    receipt,mode=event_wait(term,a.timeout)
+    need(receipt["source_sha"]==a.source and receipt["run_id"]==a.run and type(receipt["exit_code"]) is int,"terminal identity")
+    review_path=out/"review.json";archive=root/"a04-live.tar.gz";sidecar=root/"a04-live.tar.gz.sha256"
+    cmd=[sys.executable,str(pathlib.Path(__file__).with_name("smartdish_mvp_i5_full_owner_review.py")),"--root",str(root/"a04_live"),"--archive",str(archive),"--sidecar",str(sidecar),"--terminal",str(term),"--source",a.source,"--run",a.run,"--out",str(review_path)]
+    res=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=180)
+    (out/"review.log").write_text(res.stdout)
+    if res.returncode:
+        r=fallback(root/"a04_live",archive,sidecar,term,a.source,a.run,res.stdout[-4000:])
+        need(not review_path.exists(),"unexpected partial review")
+        review_path.write_text(json.dumps(r,indent=2)+"\n")
+    r=json.loads(review_path.read_text())
+    need(r["physical"]=="HOLD" and r["product_acceptance"] is False and r["source_sha"]==a.source and r["run_id"]==a.run,"review identity")
+    complete=r["review"]=="PASS_DIAGNOSTIC_PHASE_JOIN"
+    detail="I5_FULL_OWNER_PHASE_COST_OPTIMIZATION_SELECTION" if complete else "I5_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"
+    ep="docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_"+a.run+".json"
+    rp="docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_"+a.run+"_KO.md"
+    event=dict(scope=SCOPE,source_sha=a.source,run_id=a.run,job_id=a.job,closed_claim=claim,closed_job=job,review=r,review_sha256=sha(review_path),terminal_event_mode=mode,worker_source_sha=a.product_head,physical="HOLD",owner_acceptance="HOLD",goal_pass=False,product_acceptance=False,next_detail=detail)
+    i=ledger["integrated_profile"]["i5"];i["full_owner_terminal"]=dict(status=r["review"],scope=SCOPE,evidence=ep,report=rp,source_sha=a.source,run_id=a.run,job_id=a.job,review_sha256=event["review_sha256"],archive_sha256=r["archive_sha256"],terminal_event_mode=mode,physical="HOLD",product_acceptance=False,next_detail=detail)
+    i["next_detail"]=detail;ledger["next"]=dict(status=READY,claim=None,job=None)
+    report="# I5 full Owner actual terminal review\n\n"+f"- Run {a.run}, job {a.job}, terminal exit {receipt['exit_code']}, event {mode}.\n- Review {r['review']}, original first error {r.get('first_error')}.\n- Product/physical/Owner acceptance HOLD; no performance promotion or automatic motion.\n- Next: {detail}.\n\n"
+    if complete:
+        report+="| Phase | Main CPU μs | Physics μs | Outside μs | RAW μs | Scheduler wait μs | RAW RTF |\n|---|---:|---:|---:|---:|---:|---:|\n"
+        for k,x in r["phases"].items():
+            report+=f"| {k} | {x['main_cpu_us']:.3f} | {x['physics_cpu_us']:.3f} | {x['main_outside_physics_cpu_us']:.3f} | {x['raw_wall_us']:.3f} | {x['scheduler']['wait_ns']:.3f} | {100*x['raw_rtf']:.2f}% |\n"
+        report+="\nScheduler runtime/wait and RAW clocks are separate observations; residual is not a specific cause. Compare same phase with original archived route before selecting a safe optimization.\n"
+    report+="\n[Evidence]("+ep+")\n"
+    need(head(CONTROLLER)==a.controller_head,"controller drift before commit")
+    proof=put_commit(a.product_head,{LEDGER:json.dumps(ledger,indent=2)+"\n",ep:json.dumps(event,indent=2)+"\n",rp:report},"I5: terminal event independently reviewed and claim closed")
+    (out/"product_commit.json").write_text(json.dumps(dict(proof=proof,job=a.job,review_sha256=event["review_sha256"],terminal_event_mode=mode))+"\n")
+    subprocess.run(["gh","workflow","run","smartdish-qw-terminal-relay.yml","--repo",REPO,"--ref",CONTROLLER,"-f","producer_kind=mvp_i5_full_owner","-f","receipt_commit="+proof,"-f","receipt_event_id="+a.job],check=True,timeout=45)
+    (out/"dispatch_receipt.json").write_text(json.dumps(dict(proof=proof,job=a.job,kind="mvp_i5_full_owner",dispatch="ACCEPTED_BY_GH_CLI_NOT_CI_SUCCESS"))+"\n")
+    print(json.dumps(dict(proof=proof,job=a.job,review=r["review"],event=mode,next_detail=detail,controller_workflow_dispatched=True)))
+if __name__=="__main__":main()
