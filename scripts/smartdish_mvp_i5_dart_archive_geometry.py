@@ -93,15 +93,20 @@ def review_ecm(out,loaded,steps):
   require(all(v==len(settled) for v in counts.values()),("tray support",counts,len(settled)))
  return {"rows":len(rows),"support_counts":counts,"robot_xy_drift_m":drift,"relative_xy_max_m":{d:max(v) if v else None for d,v in relative.items()},"ticks_sha256":digest(ticks),"pairs_sha256":digest(pairs)}
 def main():
- ap=argparse.ArgumentParser();ap.add_argument("output",type=pathlib.Path);ap.add_argument("--steps",type=int,default=2000);a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument("output",type=pathlib.Path);ap.add_argument("--steps",type=int,default=2000);ap.add_argument("--arms",nargs="+",choices=["B1_loaded","A1_empty","A2_empty","B2_loaded"],default=["B1_loaded","A1_empty","A2_empty","B2_loaded"]);a=ap.parse_args()
  require(1000<=a.steps<=10000,"steps");out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
  values,index=inputs()
  src=out/"probe.cpp";src.write_text(CPP);lib=out/"probe.so"
  subprocess.run(["g++","-std=c++17","-O2","-fPIC","-shared",str(src),"-ldl","-o",str(lib)],check=True)
  result={"scope":"ARCHIVE_GEOMETRY_STATIONARY_HEADLESS_NO_ROS_NOT_PRODUCT","original_pin":PIN,"original_run":RUN,"original_archive":ARCHIVE,"indexed_inputs":index,"script_sha256":digest(pathlib.Path(__file__)),"probe_sha256":digest(lib),"dart_sha256":digest(pathlib.Path(DART)),"plugin_sha256":digest(pathlib.Path(PLUGIN)),"steps":a.steps,"arms":[]}
- for name,loaded in [("B1_loaded",True),("A1_empty",False),("A2_empty",False),("B2_loaded",True)]:
+ models=BASE/"install/turtlebot3_gazebo/share/turtlebot3_gazebo/models"
+ meshes=["meshes/bases/waffle_pi_base.stl","meshes/sensors/lds.stl","meshes/wheels/left_tire.stl","meshes/wheels/right_tire.stl"]
+ result["resource_hashes"]={m:digest(models/"turtlebot3_common"/m) for m in meshes}
+ require(len(set(a.arms))==len(a.arms),"duplicate arm")
+ for name in a.arms:
+  loaded=name.endswith("_loaded")
   arm=out/name;arm.mkdir();data,pose=scene(values,loaded,arm);sdf=arm/"scene.sdf";sdf.write_bytes(data)
-  env=os.environ.copy();env.update(GZ_PARTITION="i5_geometry_"+str(os.getpid())+"_"+name,LD_PRELOAD=str(lib),I5_DART=DART,I5_TRACE=str(arm/"trace"))
+  env=os.environ.copy();env["GZ_SIM_RESOURCE_PATH"]=str(models)+":"+env.get("GZ_SIM_RESOURCE_PATH","");env.update(GZ_PARTITION="i5_geometry_"+str(os.getpid())+"_"+name,LD_PRELOAD=str(lib),I5_DART=DART,I5_TRACE=str(arm/"trace"))
   t=time.monotonic()
   with (arm/"launch.log").open("w") as log:
    p=subprocess.run(["gz","sim","-s","-r","--iterations",str(a.steps),"--physics-engine","gz-physics-dartsim-plugin",str(sdf)],env=env,stdout=log,stderr=subprocess.STDOUT,timeout=65)
@@ -109,7 +114,12 @@ def main():
   (arm/"terminal.json").write_text(json.dumps(r,indent=2))
   require(p.returncode==0,("gazebo exit",r))
   r.update(summarize(sorted(arm.glob("trace.*.csv")),a.steps))
-  r["ecm"]=review_ecm(arm,loaded,a.steps)
+  try:r["ecm"]=review_ecm(arm,loaded,a.steps)
+  except Exception as exc:
+   r["ecm_gate"]="HOLD";r["first_fault"]=str(exc)
+   r["ecm_raw_sha256"]={p.name:digest(p) for p in arm.glob("ecm_*.tsv")}
+   result["arms"].append(r);(out/"receipt.json").write_text(json.dumps(result,indent=2));raise
+  r["ecm_gate"]="PASS_DIAGNOSTIC_ONLY"
   result["arms"].append(r);(out/"receipt.json").write_text(json.dumps(result,indent=2))
  print(json.dumps(result))
 if __name__=="__main__":main()
