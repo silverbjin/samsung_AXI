@@ -2598,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_P02_SOLVER_AFFINITY_COMPARISON_REVIEW",
+      "next_detail": "I5_P03_NAV_COMPOSITION_PREPARATION",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -4026,7 +4026,8 @@
           0.5455279645539318
         ],
         "decision": "KEEP_DIAGNOSTIC_BASELINE_NO_DEFAULT_PROMOTION",
-        "product_acceptance": false
+        "product_acceptance": false,
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/p01_cpu_comparison_20261206.json"
       },
       "p02_solver_affinity": {
         "status": "PASS_P01_CONTACT_NATIVE_DIAGNOSTIC_JOIN",
@@ -4174,6 +4175,50 @@
           "scope": "ACTUAL_SOLVER_THREAD_MASK_NOT_CPU_EXCLUSIVITY"
         },
         "dds_scope_pass": true
+      },
+      "p02_affinity_comparison": {
+        "status": "P02_SCOPE_LIMITED_OBSERVED_GAIN_ROUTE_OR_CONFIG_MISMATCH",
+        "scope": "SINGLE_PAIR_ACTUAL_DIAGNOSTIC_NOT_FORMAL_BAAB",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/p02_affinity_comparison_20261206.json",
+        "receipt_sha256": "b5adc2374467e9210c5ce6d14543d77144712aee52bc0d5ebe7a55bfc273b309",
+        "prior_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
+        "candidate_review_sha256": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41",
+        "delta_pp": {
+          "TO_TABLE": 8.449611269971369,
+          "TO_RETURN": 5.476210180776525,
+          "TO_HOME": 10.18152009042861,
+          "ALL_ACTIVE": 7.826037794346363
+        },
+        "route_match": {
+          "TO_TABLE": {
+            "start_m": 0.0003026766314909556,
+            "end_m": 0.032754391962572425,
+            "max_resampled_m": 0.0337643618075115,
+            "length_relative": 0.005894364031508187,
+            "matched": true
+          },
+          "TO_RETURN": {
+            "start_m": 0.032710822703271365,
+            "end_m": 0.018649326392288147,
+            "max_resampled_m": 0.04778996883371636,
+            "length_relative": 8.971669004827365e-05,
+            "matched": true
+          },
+          "TO_HOME": {
+            "start_m": 0.018574528641025725,
+            "end_m": 0.07292085849181545,
+            "max_resampled_m": 0.14099851633000826,
+            "length_relative": 0.05617651937859301,
+            "matched": false
+          }
+        },
+        "normalized_static_equal": true,
+        "dds_zero_loss": true,
+        "physical_derivative_pass": true,
+        "affinity_inherited_threads": 8,
+        "decision": "RETAIN_P02_DIAGNOSTIC_FOR_P03_NOT_DEFAULT_PROMOTION",
+        "product_acceptance": false,
+        "owner_acceptance": "HOLD"
       }
     }
   },
