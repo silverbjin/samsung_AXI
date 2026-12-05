@@ -1,4 +1,4 @@
-import pathlib,sys,unittest,tempfile
+import pathlib,sys,unittest,tempfile,json,hashlib
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/"scripts"));sys.path.insert(0,str(ROOT/"tests"))
 from smartdish_mvp_i5_full_owner_probe import SPEC,BULLET_SPEC,PURPOSE,source,apply_collision_candidate
 from test_smartdish_mvp_i3_live_route import Tests as Legacy,P,H,R
@@ -39,13 +39,33 @@ class ProbeTests(unittest.TestCase):
         import xml.etree.ElementTree as E
         with tempfile.TemporaryDirectory() as d:
             p=pathlib.Path(d)/"world.sdf";original=b'<sdf version="1.9"><world name="restaurant"><model name="x"/></world></sdf>';p.write_bytes(original)
+            scene=dict(world_sha256=hashlib.sha256(original).hexdigest(),observer_only_overlay=True,stack_id="fixture")
+            m=p.with_suffix(".manifest.json");m.write_text(json.dumps(scene))
             route=dict(i5_server_probe=SPEC,product_acceptance=False,motion_authorization="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY")
-            self.assertIsNone(apply_collision_candidate(p,route));self.assertEqual(p.read_bytes(),original)
+            self.assertIsNone(apply_collision_candidate(p,route,scene));self.assertEqual(p.read_bytes(),original)
             route["i5_server_probe"]=BULLET_SPEC
-            r=apply_collision_candidate(p,route);self.assertTrue(r["geometry_unchanged"])
+            r=apply_collision_candidate(p,route,scene);self.assertTrue(r["geometry_unchanged"])
+            self.assertEqual(scene["world_sha256"],hashlib.sha256(p.read_bytes()).hexdigest());self.assertEqual(json.loads(m.read_text()),scene)
+            self.assertEqual(r["manifest_world_sha256"],r["after_sha256"]);self.assertEqual(scene["stack_id"],"fixture")
             root=E.parse(p).getroot();w=root.find("world");self.assertEqual(w.findtext("physics/dart/collision_detector"),"bullet");w.remove(w.find("physics"))
             self.assertEqual(E.tostring(root),E.tostring(E.fromstring(original)))
-            with self.assertRaisesRegex(ValueError,"COLLISION_ORIGINAL_PHYSICS"):apply_collision_candidate(p,route)
+            with self.assertRaisesRegex(ValueError,"COLLISION_ORIGINAL_PHYSICS"):apply_collision_candidate(p,route,scene)
+    def test_world_preimage_drift_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"world.sdf";p.write_text('<sdf><world name="restaurant"/></sdf>')
+            scene=dict(world_sha256="wrong",observer_only_overlay=True)
+            p.with_suffix(".manifest.json").write_text(json.dumps(scene))
+            before=p.read_bytes()
+            with self.assertRaisesRegex(ValueError,"MANIFEST_PREIMAGE"):
+                apply_collision_candidate(p,dict(i5_server_probe=BULLET_SPEC,product_acceptance=False,motion_authorization="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY"),scene)
+            self.assertEqual(p.read_bytes(),before)
+    def test_bullet_hash_repair_admission(self):
+        row,l,prior=self.bullet_rows()
+        i=l["integrated_profile"]["i5"];i["next_detail"]="I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION"
+        l["next"]["claim"].update(repair_of="job_4f3c344ae8d0",repair_scope="WORLD_MANIFEST_HASH_ONLY")
+        self.assertEqual(check_release(row,l,prior,P,R,H)["i5_server_probe"],BULLET_SPEC)
+        i["bullet_load_hash_red"]["fixture_mutation_calls"]=1
+        with self.assertRaisesRegex(ValueError,"BULLET_HASH_REPAIR"):check_release(row,l,prior,P,R,H)
     def test_bullet_probe_contact_scope(self):
         s=source(True);self.assertEqual(s.count("contacts(self)"),1);self.assertIn("%100!=0",s)
     def test_scope_source(self):

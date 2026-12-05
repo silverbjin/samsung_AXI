@@ -20,12 +20,15 @@ def check_probe_release(spec,ledger,row,parent,run):
     need(spec in (SPEC,BULLET_SPEC),"SPEC")
     p=ledger["integrated_profile"];i=p["i5"];prior=p["i3_preparation"]["integrated_route_wiring"]["terminal_join"]
     need(p["native_ingress"]=="LIVE_ROUTE_DIAGNOSTIC_PASS" and prior["source_sha"]==PRIOR_SOURCE and prior["proof"]["archive_sha256"]==PRIOR_ARCHIVE and prior["proof"]["independent_review_sha256"]==PRIOR_REVIEW and prior["proof"]["result"]=="PASS","PRIOR_ROUTE")
-    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"] in (("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION","I5_BULLET_FULL_OWNER_RETRY_ADMISSION") if spec==BULLET_SPEC else ("FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION",)),"GUI_REVIEW")
+    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"] in (("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION","I5_BULLET_FULL_OWNER_RETRY_ADMISSION","I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION") if spec==BULLET_SPEC else ("FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION",)),"GUI_REVIEW")
     if spec==BULLET_SPEC:
         s=i["collision_screen"];o=i.get("ode_full_owner_reference",i["full_owner_terminal"])
         if i["next_detail"]=="I5_BULLET_FULL_OWNER_RETRY_ADMISSION":
             z=i["bullet_startup_red"];c=ledger["next"]["claim"]
             need(z["review_sha256"]=="2f73ae27e6c6638e4aa4b66eced8c0f99d129970b24c4391c22e475290105be3" and z["status"]=="CLOSED_DDS_CLOCK_LOSS_NO_GOAL" and z["goals"]==0 and z["dds_fault"]=="DDS_MESSAGE_LOST" and z["retry_limit"]==z["retries_started"]==1 and c["retry_index"]==1 and c["retry_of"]=="job_a8c19caf5417","BULLET_RETRY")
+        if i["next_detail"]=="I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION":
+            z=i["bullet_load_hash_red"];c=ledger["next"]["claim"]
+            need(z["status"]=="CLOSED_LOAD_HASH_MISMATCH_BEFORE_MUTATION" and z["review_sha256"]=="be54edc05356f99d00ef583f143ef180590300b867f618fca3df564b7780762e" and z["fixture_mutation_calls"]==0 and z["stop_verified"] is True and z["native_qos_events"]==0 and c["repair_of"]=="job_4f3c344ae8d0" and c["repair_scope"]=="WORLD_MANIFEST_HASH_ONLY","BULLET_HASH_REPAIR")
         need(s["review_sha256"]==BULLET_SPEC["collision_screen_sha256"] and s["status"]=="BULLET_ISOLATED_SCREEN_PASS_DIAGNOSTIC_FULL_ROUTE_ONLY" and s["product_acceptance"] is False and s["formal_physical"]=="HOLD" and o["review_sha256"]==BULLET_SPEC["ode_full_owner_review_sha256"] and o["status"]=="PASS_DIAGNOSTIC_PHASE_JOIN" and o["product_acceptance"] is False,"BULLET_PRIOR")
     red=i["full_owner_startup_red"]
     need(red["review_sha256"]==SPEC["startup_red_review_sha256"] and red["status"]=="CLOSED_STARTUP_RED_NO_GOAL_ARCHIVE_VERIFIED" and red["goals"]==0 and red["missing"]==["amcl","map","tf"] and red["product_acceptance"] is False,"STARTUP_RED")
@@ -77,13 +80,15 @@ static void sched_sample(const Info& info){
         s=s.replace(marker,snippet+marker).replace("++s.n;}else f(self);--s.solver;","++s.n;contacts(self);}else f(self);--s.solver;")
         need(s.count("contacts(self)")==1,"CONTACT_INSERT")
     return s
-def apply_collision_candidate(world,route):
+def apply_collision_candidate(world,route,scene):
     # World override is a per-run derivative only. Default product SDF untouched.
     import xml.etree.ElementTree as E
     spec=route.get("i5_server_probe")
     if spec==SPEC:return None
     need(spec==BULLET_SPEC and route["product_acceptance"] is False and route["motion_authorization"]=="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY","COLLISION_SCOPE")
     world=pathlib.Path(world);before=sha(world);root=E.parse(world).getroot();w=root.find("world")
+    manifest=world.with_suffix(".manifest.json")
+    need(scene.get("world_sha256")==before and scene.get("observer_only_overlay") is True and json.loads(manifest.read_text())==scene,"COLLISION_WORLD_MANIFEST_PREIMAGE")
     need(w is not None and w.find("physics") is None,"COLLISION_ORIGINAL_PHYSICS")
     original=E.tostring(root)
     p=E.Element("physics",name="i5_candidate",type="dart")
@@ -92,8 +97,17 @@ def apply_collision_candidate(world,route):
     E.SubElement(E.SubElement(p,"dart"),"collision_detector").text="bullet"
     w.insert(0,p);data=E.tostring(root,encoding="utf-8")
     w.remove(p);need(E.tostring(root)==original,"COLLISION_WORLD_DRIFT")
+    after=hashlib.sha256(data).hexdigest()
+    # Both writes occur before launch; failure aborts the run, never changes the existing LOAD guard.
     world.write_bytes(data)
-    return dict(scope="I5_BULLET_DIAGNOSTIC_ONLY",before_sha256=before,after_sha256=sha(world),normalized_xml_sha256=hashlib.sha256(original).hexdigest(),detector="bullet",engine="dart",step_ns=1000000,real_time_factor=1,geometry_unchanged=True,product_acceptance=False)
+    need(sha(world)==after,"COLLISION_WORLD_WRITE")
+    updated=dict(scene,world_sha256=after)
+    tmp=manifest.with_suffix(".json.i5.tmp")
+    with tmp.open("x") as f:json.dump(updated,f,sort_keys=True,indent=2);f.write("\n")
+    os.replace(tmp,manifest)
+    scene.update(updated)
+    need(json.loads(manifest.read_text())==scene and scene["world_sha256"]==sha(world),"COLLISION_WORLD_MANIFEST_JOIN")
+    return dict(scope="I5_BULLET_DIAGNOSTIC_ONLY",before_sha256=before,after_sha256=sha(world),normalized_xml_sha256=hashlib.sha256(original).hexdigest(),detector="bullet",engine="dart",step_ns=1000000,real_time_factor=1,geometry_unchanged=True,manifest_world_sha256=scene["world_sha256"],manifest_sha256=sha(manifest),product_acceptance=False)
 def compile_probe(out,candidate=False):
     out=pathlib.Path(out);out.mkdir(parents=True,exist_ok=False)
     cpp=out/"probe.cpp";cpp.write_text(source(candidate));lib=out/"probe.so"
