@@ -1,6 +1,6 @@
 import pathlib,sys,unittest
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/"scripts"));sys.path.insert(0,str(ROOT/"tests"))
-from smartdish_mvp_i5_full_owner_probe import *
+from smartdish_mvp_i5_full_owner_probe import SPEC,PURPOSE,source
 from test_smartdish_mvp_i3_live_route import Tests as Legacy,P,H,R
 from smartdish_mvp_i3_live_route import check_release
 class ProbeTests(unittest.TestCase):
