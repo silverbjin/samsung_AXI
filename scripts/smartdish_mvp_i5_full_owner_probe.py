@@ -20,9 +20,12 @@ def check_probe_release(spec,ledger,row,parent,run):
     need(spec in (SPEC,BULLET_SPEC),"SPEC")
     p=ledger["integrated_profile"];i=p["i5"];prior=p["i3_preparation"]["integrated_route_wiring"]["terminal_join"]
     need(p["native_ingress"]=="LIVE_ROUTE_DIAGNOSTIC_PASS" and prior["source_sha"]==PRIOR_SOURCE and prior["proof"]["archive_sha256"]==PRIOR_ARCHIVE and prior["proof"]["independent_review_sha256"]==PRIOR_REVIEW and prior["proof"]["result"]=="PASS","PRIOR_ROUTE")
-    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"]==("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION" if spec==BULLET_SPEC else "FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION"),"GUI_REVIEW")
+    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"] in (("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION","I5_BULLET_FULL_OWNER_RETRY_ADMISSION") if spec==BULLET_SPEC else ("FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION",)),"GUI_REVIEW")
     if spec==BULLET_SPEC:
-        s=i["collision_screen"];o=i["full_owner_terminal"]
+        s=i["collision_screen"];o=i.get("ode_full_owner_reference",i["full_owner_terminal"])
+        if i["next_detail"]=="I5_BULLET_FULL_OWNER_RETRY_ADMISSION":
+            z=i["bullet_startup_red"];c=ledger["next"]["claim"]
+            need(z["review_sha256"]=="2f73ae27e6c6638e4aa4b66eced8c0f99d129970b24c4391c22e475290105be3" and z["status"]=="CLOSED_DDS_CLOCK_LOSS_NO_GOAL" and z["goals"]==0 and z["dds_fault"]=="DDS_MESSAGE_LOST" and z["retry_limit"]==z["retries_started"]==1 and c["retry_index"]==1 and c["retry_of"]=="job_a8c19caf5417","BULLET_RETRY")
         need(s["review_sha256"]==BULLET_SPEC["collision_screen_sha256"] and s["status"]=="BULLET_ISOLATED_SCREEN_PASS_DIAGNOSTIC_FULL_ROUTE_ONLY" and s["product_acceptance"] is False and s["formal_physical"]=="HOLD" and o["review_sha256"]==BULLET_SPEC["ode_full_owner_review_sha256"] and o["status"]=="PASS_DIAGNOSTIC_PHASE_JOIN" and o["product_acceptance"] is False,"BULLET_PRIOR")
     red=i["full_owner_startup_red"]
     need(red["review_sha256"]==SPEC["startup_red_review_sha256"] and red["status"]=="CLOSED_STARTUP_RED_NO_GOAL_ARCHIVE_VERIFIED" and red["goals"]==0 and red["missing"]==["amcl","map","tf"] and red["product_acceptance"] is False,"STARTUP_RED")
