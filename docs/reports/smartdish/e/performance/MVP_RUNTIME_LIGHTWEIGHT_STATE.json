@@ -34,8 +34,34 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
-    "claim": null,
+    "status": "MVP_I5_GUI_RX_DIAGNOSTIC_CLAIMED",
+    "claim": {
+      "id": "I5_GUI_RX_84b09a0_20261205",
+      "scope": "I5_GUI_RENDER_RX_BRIDGE_STATIONARY_NOT_FULL_OWNER",
+      "source_sha": "84b09a05803db0ab6475e373cf06d754d0e56e06",
+      "steps": 10000,
+      "arms": [
+        "A_empty",
+        "B_loaded"
+      ],
+      "motion_authorized": false,
+      "product_acceptance": false,
+      "owner_acceptance": "HOLD",
+      "component_ci": {
+        "run_id": 47490347686,
+        "artifact_id": 15920565977,
+        "zip_sha256": "87623b52e13e2ac8721fb3670ccdeba3f5f6d3d0839f9443674da476068d5c0c",
+        "receipt_sha256": "90484f024a0b43c5771bf68a5d1d5bacaac95f6fd96c210a6750742ef4b6a5bb",
+        "conclusion": "success"
+      },
+      "wsl_component": {
+        "job": "script_job_8109bd6c91514cde86adab1fc620ffa1",
+        "probe_sha256": "a65ffa99059dc186e61ba086c44d42499666e70e10290d7e12fdcedadb1dd65e"
+      },
+      "owner_runtime": false,
+      "cmd_bridge": false,
+      "trigger_bridge": false
+    },
     "job": null
   },
   "goal_pass": false,
