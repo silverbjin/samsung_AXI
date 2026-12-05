@@ -6,6 +6,7 @@ StopMonitor and raw witness. No latest-only overwrite, restamp or motion output.
 from collections import deque
 import threading
 import time
+from pathlib import Path
 
 class OdomInbox:
     def __init__(self,capacity=256):
@@ -76,8 +77,61 @@ class OdomInbox:
                         first_loss_event=None if self.first_loss_event is None else dict(self.first_loss_event),
                         callback_accounting_exact=self.received==self.drained+len(self.rows)+self.discarded_after_fault+self.overflow_rejected)
 
+class OdomBoundaryTrace:
+    """Opt-in bounded evidence; no new subscriber or authority."""
+    def __init__(self,stride=32,limit=128):
+        self.stride=stride;self.samples=deque(maxlen=limit)
+        self.pending_take=None;self.last=None;self.first_loss=None
+        self.takes=0;self.callbacks=0;self.unmatched=0;self.sample_overwritten=0
+        self.max_take_wall_ns=0;self.max_take_to_callback_ns=0;self.trace_cpu_ns=0
+
+    def taken(self,begin,end):
+        self.takes+=1
+        if self.pending_take is not None:self.unmatched+=1
+        self.pending_take=(begin,end)
+        self.max_take_wall_ns=max(self.max_take_wall_ns,end-begin)
+
+    def callback(self,info,at):
+        cpu=time.thread_time_ns()
+        self.callbacks+=1
+        pending=self.pending_take;self.pending_take=None
+        if pending is None:self.unmatched+=1
+        else:self.max_take_to_callback_ns=max(self.max_take_to_callback_ns,at-pending[1])
+        def raw(key):
+            v=info.get(key) if isinstance(info,dict) else None
+            return v if type(v) is int and 0<=v<2**64-1 else None
+        row=dict(callback_index=self.callbacks,callback_steady_ns=at,
+            take_begin_steady_ns=pending[0] if pending else None,
+            take_end_steady_ns=pending[1] if pending else None,
+            rmw_source_timestamp=raw("source_timestamp"),rmw_received_timestamp=raw("received_timestamp"),
+            publication_sequence_number=raw("publication_sequence_number"),
+            reception_sequence_number=raw("reception_sequence_number"))
+        self.last=row
+        if self.callbacks==1 or self.callbacks%self.stride==0:
+            try:
+                v=Path("/proc/thread-self/schedstat").read_text().split()
+                row=dict(row,thread_schedstat=[int(x) for x in v] if len(v)==3 else None)
+            except (OSError,ValueError):row=dict(row,thread_schedstat=None)
+            if len(self.samples)==self.samples.maxlen:self.sample_overwritten+=1
+            self.samples.append(row)
+        self.trace_cpu_ns+=time.thread_time_ns()-cpu
+
+    def lost(self):
+        if self.first_loss is None:self.first_loss=dict(last_callback=self.last)
+
+    def summary(self):
+        return dict(scope="JAZZY_DEDICATED_STOP_EXECUTOR_TAKE_AND_CALLBACK",
+            publisher_gid="NOT_EXPOSED_BY_INSTALLED_RCLPY_MESSAGE_INFO",
+            rmw_timestamp_clock="RAW_RMW_FIELD_NOT_MONOTONIC_CONVERTED",
+            sequence_scope="NOT_RTPS_JOIN_WITHOUT_PUBLISHER_ID",
+            takes=self.takes,callbacks=self.callbacks,unmatched=self.unmatched,
+            pending_take=self.pending_take,max_take_wall_ns=self.max_take_wall_ns,
+            max_take_to_callback_ns=self.max_take_to_callback_ns,first_loss=self.first_loss,
+            last=self.last,samples=list(self.samples),sample_overwritten=self.sample_overwritten,
+            trace_cpu_ns=self.trace_cpu_ns)
+
 class StopOdomIngress:
-    def __init__(self):
+    def __init__(self,diagnostics=False):
         from rclpy import create_node
         from rclpy.executors import SingleThreadedExecutor
         from rclpy.qos import qos_profile_sensor_data
@@ -85,11 +139,23 @@ class StopOdomIngress:
         from nav_msgs.msg import Odometry
         self.inbox=OdomInbox()
         self.node=create_node("smartdish_mvp_stop_odom_ingress")
-        self.executor=SingleThreadedExecutor()
+        self.boundary=OdomBoundaryTrace() if diagnostics else None
+        if diagnostics:
+            boundary=self.boundary
+            # Jazzy private take hook: diagnostic executor only, delegates unchanged.
+            class DiagnosticExecutor(SingleThreadedExecutor):
+                def _take_subscription(self,sub):
+                    begin=time.monotonic_ns()
+                    result=super()._take_subscription(sub)
+                    end=time.monotonic_ns()
+                    if result is not None:boundary.taken(begin,end)
+                    return result
+            self.executor=DiagnosticExecutor()
+        else:self.executor=SingleThreadedExecutor()
         self.stop=threading.Event()
         self.thread=None
         try:
-            self.sub=self.node.create_subscription(Odometry,"/odom",self.callback,
+            self.sub=self.node.create_subscription(Odometry,"/odom",self.diagnostic_callback if diagnostics else self.callback,
                 qos_profile_sensor_data,event_callbacks=SubscriptionEventCallbacks(
                     message_lost=self.on_message_lost))
             if not self.executor.add_node(self.node):
@@ -104,9 +170,15 @@ class StopOdomIngress:
     def on_message_lost(self,event):
         at=time.monotonic_ns()
         self.inbox.report_loss(event.total_count_change,event.total_count,at)
+        if self.boundary is not None and event.total_count_change:self.boundary.lost()
 
     def callback(self,msg):
         self.inbox.observe(msg,time.monotonic())
+
+    def diagnostic_callback(self,msg,info):
+        at=time.monotonic_ns()
+        self.inbox.observe(msg,at/1e9)
+        self.boundary.callback(info,at)
 
     def work(self):
         try:
@@ -128,6 +200,8 @@ class StopOdomIngress:
             self.executor.remove_node(self.node)
             joined=bool(self.executor.shutdown(timeout_sec=2.))
             if joined:self.node.destroy_node()
-        return self.inbox.summary()|dict(thread_joined=joined,
+        receipt=self.inbox.summary()|dict(thread_joined=joined,
             scope="MVP_CI_STOP_ODOM_INPUT_NOT_NEW_MOTION_AUTHORITY",
             receive_clock="ORIGINAL_CALLBACK_MONOTONIC",motion_authorization="NONE")
+        if self.boundary is not None:receipt["dds_boundary"]=self.boundary.summary() if joined else {"error":"THREAD_NOT_JOINED"}
+        return receipt

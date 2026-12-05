@@ -3,10 +3,20 @@ import sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src/smartdish_robot"))
-from smartdish_robot.product_stop_odom_ingress import OdomInbox
+from smartdish_robot.product_stop_odom_ingress import OdomInbox,OdomBoundaryTrace
 from smartdish_robot.product_contract import StopMonitor,ContractError
 
 class TestStopOdomIngress(unittest.TestCase):
+    def test_boundary_preserves_take_and_unsupported_sequence(self):
+        q=OdomBoundaryTrace(stride=2,limit=1)
+        q.taken(100,110);q.callback({"publication_sequence_number":7,"reception_sequence_number":None},120)
+        q.taken(130,140);q.callback({"publication_sequence_number":8,"reception_sequence_number":2**64-1},155)
+        q.lost();s=q.summary()
+        self.assertEqual(s["takes"],2);self.assertEqual(s["callbacks"],2)
+        self.assertEqual(s["max_take_to_callback_ns"],15);self.assertEqual(s["unmatched"],0)
+        self.assertEqual(s["sample_overwritten"],1);self.assertIsNone(s["last"]["reception_sequence_number"])
+        self.assertEqual(s["first_loss"]["last_callback"]["publication_sequence_number"],8)
+
     def test_original_receipt_fifo(self):
         q=OdomInbox(4)
         for i in range(4):q.observe(i,10.+i*.02)

@@ -359,7 +359,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         rclpy.init(domain_id=int(os.environ["ROS_DOMAIN_ID"]));initialized=True
         node=rclpy.create_node("smartdish_navigation_adapter" if product_session is not None else "smartdish_a04_no_goal",parameter_overrides=[Parameter("use_sim_time",value=True)])
         if mvp_light:
-            phys.attach(node,clock,isolated_odom=True)
+            phys.attach(node,clock,isolated_odom=True,odom_diagnostics=bool(i3_route and i3_route.get("i5_server_probe",{}).get("collision_detector")=="bullet"))
             stop_odom_ingress=phys.odom_ingress
             evidence["mvp_stop_odom_ingress_requested"]=True
         else:phys.attach(node,clock)

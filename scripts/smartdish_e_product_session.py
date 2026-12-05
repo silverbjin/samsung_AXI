@@ -144,6 +144,10 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     e["private_model_loaded"]=False;e["synthetic_model_loaded"]=False;e["model_performance_pass"]=False
     if fixture:e["owner_acceptance"]="NOT_APPLICABLE_CI_SYNTHETIC" if ci_fixture is not None else "NOT_APPLICABLE_SYNTHETIC";e["test4_opened"]=False
     mvp=state.get("_mvp_phase")
+    dds_boundary=None
+    if owner is not None and ai_off and e.get("mvp_i3_route_admission",{}).get("i5_server_probe",{}).get("collision_detector")=="bullet":
+        from smartdish_mvp_i5_dds_boundary import ProductDDSBoundary
+        dds_boundary=ProductDDSBoundary(node,phys.odom_ingress,out,e["source_sha"],e["run_id"])
     d_events=[];dds=[];workers=[];mailbox=OwnerMailbox();runtime=None;witness=None;ui=None;ui_log=None;c_proc=None;c_log=None;c=None;cap=None
     def phase(name,initializing=True):
         row=dict(stage=name,initializing=initializing,steady_s=time.monotonic())
@@ -404,6 +408,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         phase("EXECUTOR_START_BEGIN")
         for worker in workers:worker.start()
         phase("INIT_COMPLETE",False)
+        if dds_boundary is not None:dds_boundary.capture("INIT_COMPLETE")
         faulthandler.cancel_dump_traceback_later();stacks.close()
         wait(lambda:runtime.preflight() and runtime.nav.client.server_is_ready() and graph() and witness.raw.get("waffle_pi") is not None,30,"E_RUNTIME_READY")
         from smartdish_e_arch_startup_data import enabled
@@ -419,6 +424,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             # Additional bounded evidence prerequisite; A guard and stop remain independent.
             wait(lambda:runtime.preflight() and graph() and phys.stop.verified(time.monotonic()) and arch_shadow.startup_ready(),
                  15,"ARCH_OBSERVER_ACTUAL_DATA")
+        if dds_boundary is not None:dds_boundary.capture("PRE_ARM_AFTER_STARTUP_READY")
         ready=runtime.arm_verified()
         stack=verify_ready(ready,runtime.root/"startup/ready.json",scene,e["source_sha"])
         wait(lambda:runtime.preflight() and graph(),10,"E_AFTER_READY_FRESH")
@@ -601,6 +607,12 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
                 except Exception as err:m["d_failure_observation_error"]=repr(err);break
         raise
     finally:
+        # Never postpone active-goal cancellation for a diagnostic snapshot.
+        if dds_boundary is not None and (runtime is None or runtime.nav.active is None):
+            dds_boundary.capture("SESSION_TERMINAL_NO_ACTIVE_GOAL")
+        if dds_boundary is not None:
+            try:dds_boundary.close()
+            except Exception as err:m["i5_dds_boundary_write_error"]=repr(err)
         # Negative fixture cleanup never replaces original safety failure.
         if dish_probe is not None:
             try:dish_probe.close()
