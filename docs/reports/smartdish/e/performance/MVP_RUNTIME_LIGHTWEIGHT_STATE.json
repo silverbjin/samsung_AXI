@@ -34,9 +34,19 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I3_C_I4_INTEGRATED_ROUTE_ADMISSION",
-    "claim": null,
-    "job": null
+    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "job": null,
+    "claim": {
+      "id": "MVP_I3_C_I4_ROUTE_20261205T004811Z-306026",
+      "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
+      "run_id": "20261205T004811Z-306026",
+      "tested_source_sha": "45dc9b2b7666575e1cf7b689d812145e63ac4a6b",
+      "host": "DESKTOP-EDHHFAG",
+      "wall_limit_s": 1200,
+      "operator_wall_s": 1080,
+      "owner_acceptance": "HOLD",
+      "product_acceptance": false
+    }
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
