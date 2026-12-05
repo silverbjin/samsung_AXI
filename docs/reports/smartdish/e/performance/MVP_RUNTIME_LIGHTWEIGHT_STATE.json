@@ -34,19 +34,9 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
-    "job": null,
-    "claim": {
-      "id": "MVP_I3_C_I4_ROUTE_20261205T004811Z-306026",
-      "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
-      "run_id": "20261205T004811Z-306026",
-      "tested_source_sha": "45dc9b2b7666575e1cf7b689d812145e63ac4a6b",
-      "host": "DESKTOP-EDHHFAG",
-      "wall_limit_s": 1200,
-      "operator_wall_s": 1080,
-      "owner_acceptance": "HOLD",
-      "product_acceptance": false
-    }
+    "status": "READY_MVP_I5_INTEGRATED_RTF_BOTTLENECK_REVIEW",
+    "claim": null,
+    "job": null
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -700,7 +690,7 @@
     },
     "mppi1500": "OWNER_MANUAL_PROMOTION_APPROVED_DEVELOPMENT_PROFILE_ONLY",
     "odom_boundary": "I1_FULL_ROUTE_AND_RAW_STOP_PASS_SHUTDOWN_RED",
-    "native_ingress": "STATIONARY_LIVE_PASS_FULL_ROUTE_PENDING",
+    "native_ingress": "LIVE_ROUTE_DIAGNOSTIC_PASS",
     "strict_b": "NOT_RUN",
     "product_acceptance": false,
     "owner_acceptance": "HOLD",
@@ -2337,7 +2327,7 @@
         "admission_tests": 10,
         "stationary_pass_reused": true,
         "first_route_detailed_ecm": true,
-        "actual_live": "NOT_RUN",
+        "actual_live": "PASS",
         "product_acceptance": false,
         "prepared_source_sha": "2eb2fbca180c9ae508ab69695d22f6d98e26277f",
         "local_component": {
@@ -2377,6 +2367,30 @@
           "dispatch_authorized": false,
           "product_acceptance": false,
           "component_artifact_verified": true
+        },
+        "terminal_join": {
+          "event_id": "1372eab46d96d6aa524360a155e7d92ecca7cc3933b183927949fd882fb2141a",
+          "kind": "route",
+          "source_sha": "5bdaa70b2b133dc02ea644912f817b33e6c02169",
+          "run_id": "20261205T004811Z-306026",
+          "claim_id": "MVP_I3_C_I4_ROUTE_20261205T004811Z-306026",
+          "job_id": "job_4ea230b23e61",
+          "proof": {
+            "review_commit": "22caf90f3ca20443382148e4cf1830548c17fe66",
+            "receipt_sha256": "380eac0ebe89d0ac507aa7853779e8c89814536cc40c2a40920ce36a10beadf3",
+            "archive_sha256": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+            "terminal_sha256": "f4730ac2139d611f758285a3f3ae019e3a2dc93c48e745beb1b0f795aa2a744f",
+            "independent_review_sha256": "f78816af7891f7864cf993fac935a363dfec3f180a2348238bbcddd9d6ddf2ee",
+            "result": "PASS",
+            "first_fault": null,
+            "native_rtf": {
+              "TO_TABLE": 0.6042113774009727,
+              "TO_RETURN": 0.35277327289336075,
+              "TO_HOME": 0.5849757287076657,
+              "ALL_ACTIVE": 0.47527250063813165
+            }
+          },
+          "next": "READY_MVP_I5_INTEGRATED_RTF_BOTTLENECK_REVIEW"
         }
       }
     },
@@ -2513,6 +2527,30 @@
         "product_acceptance": false
       },
       "next": "READY_MVP_I3_C_I4_INTEGRATED_ROUTE_ADMISSION"
+    },
+    "1372eab46d96d6aa524360a155e7d92ecca7cc3933b183927949fd882fb2141a": {
+      "event_id": "1372eab46d96d6aa524360a155e7d92ecca7cc3933b183927949fd882fb2141a",
+      "kind": "route",
+      "source_sha": "5bdaa70b2b133dc02ea644912f817b33e6c02169",
+      "run_id": "20261205T004811Z-306026",
+      "claim_id": "MVP_I3_C_I4_ROUTE_20261205T004811Z-306026",
+      "job_id": "job_4ea230b23e61",
+      "proof": {
+        "review_commit": "22caf90f3ca20443382148e4cf1830548c17fe66",
+        "receipt_sha256": "380eac0ebe89d0ac507aa7853779e8c89814536cc40c2a40920ce36a10beadf3",
+        "archive_sha256": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+        "terminal_sha256": "f4730ac2139d611f758285a3f3ae019e3a2dc93c48e745beb1b0f795aa2a744f",
+        "independent_review_sha256": "f78816af7891f7864cf993fac935a363dfec3f180a2348238bbcddd9d6ddf2ee",
+        "result": "PASS",
+        "first_fault": null,
+        "native_rtf": {
+          "TO_TABLE": 0.6042113774009727,
+          "TO_RETURN": 0.35277327289336075,
+          "TO_HOME": 0.5849757287076657,
+          "ALL_ACTIVE": 0.47527250063813165
+        }
+      },
+      "next": "READY_MVP_I5_INTEGRATED_RTF_BOTTLENECK_REVIEW"
     }
   }
 }
