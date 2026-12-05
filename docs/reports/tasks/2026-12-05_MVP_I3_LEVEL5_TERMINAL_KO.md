@@ -14,3 +14,6 @@
 운영 호출은 기존 Relay에서 `producer_kind=mvp_i3_terminal`과 `producer_run=<component run>`을 사용합니다. 정지 receipt는 `receipt_event_id=<SentinelX Job>`와 `receipt_commit=<제품 브랜치의 독립 검수 커밋>`을 사용합니다. 같은 이벤트 ID를 다시 전달해 복구하며 새 주행의 동시 실행을 허용하지 않습니다. [문제 해결 보고서](../issues/2026-12-05_MVP_I3_TERMINAL_JOIN_KO.md)
 
 [기존 Relay 실증 47455971184](https://github.com/silverbjin/samsung_AXI/actions/runs/47455971184)에서 정지 검수의 이미 닫힌 결과를 제품·자동화 양쪽 종료 저널에 반영했습니다. 이전 종료 기록만 제품 원장에 추가된 경우에는 전체 소스가 동일하고 나머지 제품 상태가 정확히 일치하는지 검증해 기존 컴포넌트 CI를 재사용합니다.
+
+- [정지 receipt 중복 재수신 47456212963](https://github.com/silverbjin/samsung_AXI/actions/runs/47456212963) 성공. 실행 전후 제품과 자동화 브랜치 HEAD가 일치해 추가 원장 쓰기 0회를 확인했습니다.
+- [I3-C/I4 CI 재사용 47456266447](https://github.com/silverbjin/samsung_AXI/actions/runs/47456266447) 성공. [제품 JOIN 커밋](https://github.com/silverbjin/samsung_AXI/commit/45dc9b2b7666575e1cf7b689d812145e63ac4a6b)과 [자동화 JOIN 커밋](https://github.com/silverbjin/samsung_AXI/commit/2e18af531e42f521b8efdaf8be1967262eaf461a)에 승인 준비 상태를 기록했습니다. 기존 Local·QW 전송과 정합성 회귀 40개 PASS. 신규 주행과 원본 독립 검수의 자동 기동은 NOT_RUN입니다.
