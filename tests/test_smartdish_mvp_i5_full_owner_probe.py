@@ -78,6 +78,19 @@ class ProbeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"DDS_D01_ADMISSION"):check_release(row,l,prior,P,R,H)
         c["transport"]="LOCALHOST_DEFAULT";i["dds_d01"]["admission_ci"]["conclusion"]="failure"
         with self.assertRaisesRegex(ValueError,"DDS_D01_ADMISSION"):check_release(row,l,prior,P,R,H)
+    def test_d02_reliable_only_exact_admission(self):
+        row,l,prior=self.bullet_rows();i=l["integrated_profile"]["i5"];c=l["next"]["claim"]
+        h="21b7b8b90f4f7361ada4f5023fc13fae88879fc736c9e1ef7f2170cf2c03168d"
+        i["next_detail"]="I5_DDS_D02_RELIABLE_STOP_ADMISSION"
+        i["dds_d01"]=dict(status="D01_BOUNDARY_JOINED_OBSERVATION_ONLY",terminal_review_sha256=h)
+        i["dds_d02"]=dict(status="ADMISSION_CI_VERIFIED",product_acceptance=False,root_cause="UNPROVEN",admission_ci=dict(conclusion="success",source_sha=H,run_id=row["component_run"],receipt_sha256=row["component_receipt_sha256"]))
+        c.update(diagnostic_scope="D02_STOP_ODOM_RELIABLE_ONLY",transport="LOCALHOST_DEFAULT",stop_odom_reliability="RELIABLE",prior_d01_review_sha256=h)
+        self.assertTrue(check_release(row,l,prior,P,R,H)["dds_stop_reliable"])
+        c["stop_odom_reliability"]="BEST_EFFORT"
+        with self.assertRaisesRegex(ValueError,"DDS_D02_ADMISSION"):check_release(row,l,prior,P,R,H)
+        c["stop_odom_reliability"]="RELIABLE";i["next_detail"]="I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION"
+        with self.assertRaisesRegex(ValueError,"DDS_D02_SCOPE"):check_release(row,l,prior,P,R,H)
+
     def test_bullet_probe_contact_scope(self):
         s=source(True);self.assertEqual(s.count("contacts(self)"),1);self.assertIn("%100!=0",s)
     def test_scope_source(self):

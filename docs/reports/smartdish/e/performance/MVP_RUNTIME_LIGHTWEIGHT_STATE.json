@@ -34,9 +34,10 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "status": "READY_MVP_I5_DDS_D02_COMPONENT_CI_JOIN",
     "claim": null,
-    "job": null
+    "job": null,
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2598,7 +2599,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
+      "next_detail": "I5_DDS_D02_RELIABLE_STOP_COMPONENT",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -3168,6 +3169,16 @@
         "terminal_job": "job_787173bdb016",
         "terminal_review_sha256": "21b7b8b90f4f7361ada4f5023fc13fae88879fc736c9e1ef7f2170cf2c03168d",
         "terminal_evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T102558Z-421.json"
+      },
+      "dds_d02": {
+        "status": "IMPLEMENTED_PENDING_CI",
+        "prior_d01_review_sha256": "21b7b8b90f4f7361ada4f5023fc13fae88879fc736c9e1ef7f2170cf2c03168d",
+        "root_cause": "UNPROVEN",
+        "scope": "D02_STOP_ODOM_RELIABLE_ONLY",
+        "transport": "LOCALHOST_DEFAULT",
+        "stop_odom_reliability": "RELIABLE",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_DDS_D02_RELIABLE_STOP_KO.md",
+        "product_acceptance": false
       }
     }
   },

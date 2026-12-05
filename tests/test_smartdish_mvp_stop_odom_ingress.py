@@ -3,7 +3,7 @@ import sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src/smartdish_robot"))
-from smartdish_robot.product_stop_odom_ingress import OdomInbox,OdomBoundaryTrace
+from smartdish_robot.product_stop_odom_ingress import OdomInbox,OdomBoundaryTrace,check_stop_ingress_fault
 from smartdish_robot.product_contract import StopMonitor,ContractError
 
 class TestStopOdomIngress(unittest.TestCase):
@@ -16,6 +16,13 @@ class TestStopOdomIngress(unittest.TestCase):
         self.assertEqual(s["max_take_to_callback_ns"],15);self.assertEqual(s["unmatched"],0)
         self.assertEqual(s["sample_overwritten"],1);self.assertIsNone(s["last"]["reception_sequence_number"])
         self.assertEqual(s["first_loss"]["last_callback"]["publication_sequence_number"],8)
+
+    def test_fault_propagates_to_existing_session_exception(self):
+        from types import SimpleNamespace
+        check_stop_ingress_fault(SimpleNamespace(odom_ingress=None,callback_error="unrelated"))
+        check_stop_ingress_fault(SimpleNamespace(odom_ingress=object(),callback_error=None))
+        with self.assertRaisesRegex(RuntimeError,"E_STOP_INGRESS_LATCHED:MVP_STOP_ODOM_DDS_LOSS"):
+            check_stop_ingress_fault(SimpleNamespace(odom_ingress=object(),callback_error="MVP_STOP_ODOM_DDS_LOSS"))
 
     def test_original_receipt_fifo(self):
         q=OdomInbox(4)

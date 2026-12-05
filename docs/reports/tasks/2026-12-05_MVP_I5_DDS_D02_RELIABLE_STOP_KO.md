@@ -1,0 +1,12 @@
+# D02 — STOP Odom Reliable 단일 수신기 후보 및 최초 장애 즉시 종료
+
+## D01 실제 증거
+- archive 6df477e51bfc39afecffaf4afff230d7c61f3adf3ea5aa86eb04abff25c8f85c, independent review 21b7b8b90f4f7361ada4f5023fc13fae88879fc736c9e1ef7f2170cf2c03168d, product terminal e20f2584179857befd8344e9631c9366d9563502.
+- Native ingress 696368/696368, loss 0. STOP Odom callbacks 18312, DDS loss 4, overflow 0, drained 1277, discarded after fault 17035, max depth 47/256. First loss 210534890290 ns, prior callback 210180478569 ns, queue pending 0, total change 2. Take/callback 18312/18312. Maximum take wall 81.112ms, take-to-callback 1.408ms. First fault UI exit 692289166951ns: over 481s after actual loss. Actual goal dispatch unproven (legs=[], accepted=[]); TO_TABLE mission state is not proof of Navigation Goal.
+- /odom graph snapshots each one RELIABLE publisher same GID; STOP Odom existing sensor data BEST_EFFORT depth 5. Graph does not establish all message-level GIDs; received sequence tail vs callbacks cannot by itself prove DDS count. Publisher graph history/depth unknown. FastDDS 2.14.7 SampleLostStatus: best effort detects sequence gaps; reliable detects unavailable samples via heartbeat. https://fast-rtps.docs.eprosima.com/en/2.14.x/fastdds/dds_layer/core/status/status.html . Does not prove a wire/SHM failure.
+
+## 최소 변경
+Explicit diagnostic-only release: only STOP reader reliability RELIABLE, same depth/history/durability/deadline/lifespan, FIFO 256, original freshness and STOP contract. All other DDS, Native binary, MPPI1500, Bullet, LOCALHOST unchanged. No change to default other profile. Session surfaces already latched STOP fault immediately after runtime.step through existing exception/cancel/lock route; not an additional motion authority. Fault drain remains unchanged. D02 existing terminal worker independently joins actual graph and STOP trace; no root cause or mitigation promotion. Reliable retransmission/blocking, freshness, queue, RTF, other critical topics remain actual verification targets.
+
+## 판정
+No new isolated replay of identical conditions. Component verifies actual QoS API, then full product on Owner. D03 independent repeat after success; D04 MITIGATION_VALIDATED only with actual zero-loss, STOP and full physical/route evidence. Prior clock fault not proven resolved. If clock or Odom fails, select next minimal candidate from actual evidence; loopback UDP only after isolation contract. Existing failure evidence retained.

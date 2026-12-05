@@ -125,7 +125,7 @@ def main():
         except Exception as exc:
             r["bullet_comparison"]=dict(scope="BULLET_ROUTE_REVIEW",decision="HOLD_COMPARISON_INCOMPLETE",reason=repr(exc),physical="HOLD",product_acceptance=False)
         review_path.write_text(json.dumps(r,indent=2)+"\n")
-    if claim.get("diagnostic_scope")=="D01_EXISTING_LOCALHOST_OBSERVATION_ONLY":
+    if claim.get("diagnostic_scope") in ("D01_EXISTING_LOCALHOST_OBSERVATION_ONLY","D02_STOP_ODOM_RELIABLE_ONLY"):
         try:r["dds_d01"]=dds_d01_review(root/"a04_live",archive,sidecar,a.source,a.run)
         except Exception as exc:r["dds_d01"]=dict(status="HOLD_D01_INDEPENDENT_JOIN_ERROR",reason=repr(exc),root_cause="UNPROVEN",product_acceptance=False)
         if r["dds_d01"]["status"]!="D01_BOUNDARY_JOINED_OBSERVATION_ONLY":
@@ -137,8 +137,14 @@ def main():
     rp="docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_"+a.run+"_KO.md"
     event=dict(scope=SCOPE,source_sha=a.source,run_id=a.run,job_id=a.job,closed_claim=claim,closed_job=job,review=r,review_sha256=sha(review_path),terminal_event_mode=mode,worker_source_sha=a.product_head,physical="HOLD",owner_acceptance="HOLD",goal_pass=False,product_acceptance=False,next_detail=detail)
     i=ledger["integrated_profile"]["i5"];i["full_owner_terminal"]=dict(status=r["review"],scope=SCOPE,evidence=ep,report=rp,source_sha=a.source,run_id=a.run,job_id=a.job,review_sha256=event["review_sha256"],archive_sha256=r["archive_sha256"],terminal_event_mode=mode,physical="HOLD",product_acceptance=False,next_detail=detail)
-    if claim.get("diagnostic_scope")=="D01_EXISTING_LOCALHOST_OBSERVATION_ONLY":
-        i["dds_d01"].update(status=r["dds_d01"]["status"],terminal_job=a.job,terminal_review_sha256=event["review_sha256"],terminal_evidence=ep,root_cause="UNPROVEN",product_acceptance=False)
+    if claim.get("diagnostic_scope") in ("D01_EXISTING_LOCALHOST_OBSERVATION_ONLY","D02_STOP_ODOM_RELIABLE_ONLY"):
+        key="dds_d02" if claim.get("diagnostic_scope")=="D02_STOP_ODOM_RELIABLE_ONLY" else "dds_d01"
+        i[key].update(status=r["dds_d01"]["status"],terminal_job=a.job,terminal_review_sha256=event["review_sha256"],terminal_evidence=ep,root_cause="UNPROVEN",product_acceptance=False)
+        if key=="dds_d02":
+            o=r["dds_d01"].get("stop_odom",{})
+            i[key]["stop_reliable_verified"]=o.get("requested_reliability")=="RELIABLE"
+            i[key]["reported_lost"]=o.get("reported_lost")
+            i[key]["candidate_verdict"]="HOLD_PENDING_INDEPENDENT_D03_SCOPE"
     if bullet:i["bullet_owner_terminal"]=dict(i["full_owner_terminal"],comparison=r.get("bullet_comparison",{}))
     i["next_detail"]=detail;ledger["next"]=dict(status=READY,claim=None,job=None)
     report="# I5 full Owner actual terminal review\n\n"+f"- Run {a.run}, job {a.job}, terminal exit {receipt['exit_code']}, event {mode}.\n- Review {r['review']}, original first error {r.get('first_error')}.\n- Product/physical/Owner acceptance HOLD; no performance promotion or automatic motion.\n- Next: {detail}.\n\n"
@@ -148,7 +154,7 @@ def main():
             report+=f"| {k} | {x['main_cpu_us']:.3f} | {x['physics_cpu_us']:.3f} | {x['main_outside_physics_cpu_us']:.3f} | {x['raw_wall_us']:.3f} | {x['scheduler']['wait_ns']:.3f} | {100*x['raw_rtf']:.2f}% |\n"
         report+="\nScheduler runtime/wait and RAW clocks are separate observations; residual is not a specific cause. Compare same phase with original archived route before selecting a safe optimization.\n"
     if bullet:report+="\n## Bullet vs ODE comparison\n\n"+"```json\n"+json.dumps(r.get("bullet_comparison",{}),ensure_ascii=False,indent=2)+"\n```\n"
-    if claim.get("diagnostic_scope")=="D01_EXISTING_LOCALHOST_OBSERVATION_ONLY":
+    if claim.get("diagnostic_scope") in ("D01_EXISTING_LOCALHOST_OBSERVATION_ONLY","D02_STOP_ODOM_RELIABLE_ONLY"):
         report+="\\n## D01 DDS 수신 경계 독립 검수\\n\\n"+f"- 상태: {r['dds_d01']['status']}. 원본 아카이브 및 개별 파일 SHA256 대조. 근본 원인 미확정, mitigation 미판정.\\n- 기존 LOCALHOST, QoS, STOP 계약 유지. 새 계측 파일이 없거나 정합성이 부족하면 HOLD.\\n".replace("\\n","\n")
     report+="\n[Evidence]("+ep+")\n"
     need(head(CONTROLLER)==a.controller_head,"controller drift before commit")

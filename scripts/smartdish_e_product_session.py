@@ -482,6 +482,8 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             # Fault handling below uses the original step for exact UUID drain.
             tf_check()
             timed("runtime_step",runtime.step)
+            from smartdish_robot.product_stop_odom_ingress import check_stop_ingress_fault
+            check_stop_ingress_fault(phys)
             tf_check()
             if mvp is not None:timed("mvp_capture_tick",mvp.tick)
             if witness.active:

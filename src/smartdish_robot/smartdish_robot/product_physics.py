@@ -42,7 +42,7 @@ class PhysicalOperations:
                                gz_type_name="gz.msgs.Pose_V",direction="GZ_TO_ROS"))
         return target,bridge
 
-    def attach(self,node,clock,*,isolated_odom=False,odom_diagnostics=False):
+    def attach(self,node,clock,*,isolated_odom=False,odom_diagnostics=False,odom_reliable=False):
         from rclpy.qos import QoSProfile,ReliabilityPolicy,qos_profile_sensor_data
         from tf2_msgs.msg import TFMessage
         from sensor_msgs.msg import Image
@@ -90,7 +90,7 @@ class PhysicalOperations:
         if isolated_odom:
             from .product_stop_odom_ingress import StopOdomIngress
             self._odom_apply=odom
-            self.odom_ingress=StopOdomIngress(diagnostics=odom_diagnostics)
+            self.odom_ingress=StopOdomIngress(diagnostics=odom_diagnostics,reliable=odom_reliable)
         else:self.subs.append(node.create_subscription(Odometry,"/odom",odom,qos_profile_sensor_data))
         self.subs.append(node.create_subscription(Image,TRAY_TOPIC,image,QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)))
         for name in (ROBOT,*DISH_NAMES):
