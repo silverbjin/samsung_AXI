@@ -1,0 +1,10 @@
+{
+  "events": [
+    "i5_contact_assembly_screen"
+  ],
+  "controller_write": true,
+  "product_write": false,
+  "local_dispatch": false,
+  "ai": false,
+  "recovery_test": "POST_COMMIT_PRE_ACK_EXIT_75"
+}
