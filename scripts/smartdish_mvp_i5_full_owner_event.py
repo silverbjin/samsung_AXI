@@ -65,8 +65,15 @@ def fallback(root,archive,sidecar,term,source,run,error):
     selected=[p,root/"runner_receipt.txt",root/"supervisor.json"]
     for f in (root/"session/first-fault.json",root/"session/launch.log",root/"session/i5_server_probe/probe_manifest.json"):
         if f.is_file():selected.append(f)
+    extra={}
+    for name in ("architecture_shadow/processes.json","architecture_shadow/tf.log","architecture_shadow/safety/native_ingress/native.json","architecture_shadow/safety/native_ingress/native.log","architecture_shadow/safety/native_ingress/startup_settle.json","architecture_shadow/safety/native_terminal.json","i5_server_probe/trace.contacts.tsv","static/world.sdf"):
+        f=root/"session"/name
+        if f.is_file():
+            selected.append(f)
+            if name.endswith(".json"):extra[name]=json.loads(f.read_text())
+            elif name.endswith(".log"):extra[name]=f.read_text(errors="replace")[-4000:]
     h,hashes=verify_archive(root,archive,sidecar,selected)
-    return dict(scope=SCOPE,source_sha=source,run_id=run,archive_sha256=h,terminal_sha256=sha(term),terminal=json.loads(term.read_text()),raw_hashes=hashes,review="HOLD_TERMINAL_REVIEW_INCOMPLETE",review_error=error,first_error=e.get("first_error"),goals=e.get("navigate_to_pose_goals_sent"),direct_velocity_commands=e.get("velocity_commands_published"),localization_startup=e.get("localization_startup_control"),navigation_startup=e.get("navigation_startup_control"),physical="HOLD",formal_baab="HOLD_INCOMPLETE",goal_pass=False,owner_acceptance="HOLD",product_acceptance=False,phases={})
+    return dict(scope=SCOPE,startup_evidence=extra,collision_candidate=e.get("i5_collision_candidate"),source_sha=source,run_id=run,archive_sha256=h,terminal_sha256=sha(term),terminal=json.loads(term.read_text()),raw_hashes=hashes,review="HOLD_TERMINAL_REVIEW_INCOMPLETE",review_error=error,first_error=e.get("first_error"),goals=e.get("navigate_to_pose_goals_sent"),direct_velocity_commands=e.get("velocity_commands_published"),localization_startup=e.get("localization_startup_control"),navigation_startup=e.get("navigation_startup_control"),physical="HOLD",formal_baab="HOLD_INCOMPLETE",goal_pass=False,owner_acceptance="HOLD",product_acceptance=False,phases={})
 def main():
     p=argparse.ArgumentParser();p.add_argument("--source",required=True);p.add_argument("--run",required=True);p.add_argument("--job",required=True);p.add_argument("--product-head",required=True);p.add_argument("--controller-head",required=True);p.add_argument("--out",type=pathlib.Path,required=True);p.add_argument("--timeout",type=int,default=1400);a=p.parse_args()
     need(re.fullmatch("[0-9a-f]{40}",a.source) and re.fullmatch("[0-9]{8}T[0-9]{6}Z-[0-9]+",a.run) and re.fullmatch("job_[0-9a-f]{12}",a.job),"arguments")
