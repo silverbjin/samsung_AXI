@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "claim": {
       "id": "MVP_I5_P04_20261205T234553Z-431",
       "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
@@ -83,8 +83,15 @@
       "p04_p03_red_sha256": "c54f1421a6ba3d30512fe596d73164918c265f2203e70719d0a1a8f684dda26e",
       "p04_p02_review_sha256": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41"
     },
-    "job": null,
-    "dispatch_authorized": true
+    "job": {
+      "id": "job_0b8e963c2130",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "release_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893",
+      "source_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893",
+      "status": "RUNNING",
+      "run_id": "20261205T234553Z-431"
+    },
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -4342,7 +4349,7 @@
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/p03_red_observation_20261206.json"
       },
       "p04_launch_partition": {
-        "status": "ADMISSION_CI_VERIFIED",
+        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
         "component_screen_sha256": "04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb",
         "prior_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
         "comparison_sha256": "3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1",
@@ -4409,7 +4416,9 @@
           "tests": 28,
           "result": "PASS"
         },
-        "run_id": "20261205T234553Z-431"
+        "run_id": "20261205T234553Z-431",
+        "job_id": "job_0b8e963c2130",
+        "release_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893"
       }
     }
   },
