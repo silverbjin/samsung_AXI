@@ -82,6 +82,17 @@ class TerminalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "STALE_I3_CI"):
             terminal.product_transition(product(terminal.CI_WAIT), PROOF, component())
 
+    def test_prior_journal_append_keeps_exact_ci_qualification(self):
+        old = product(terminal.CI_WAIT)
+        current = copy.deepcopy(old)
+        current["i3_terminal_journal"] = {"stationary": "verified"}
+        advanced, _ = terminal.product_transition(current, PROOF, component(),
+                                                 component_source=old)
+        self.assertEqual(advanced["next"]["status"], terminal.CI_READY)
+        current["policy"]["gazebo_teardown"] = "changed"
+        with self.assertRaisesRegex(ValueError, "STALE_I3_CI"):
+            terminal.product_transition(current, PROOF, component(), component_source=old)
+
     def test_failed_component_has_no_claim_and_holds(self):
         state, _ = terminal.product_transition(product(terminal.CI_WAIT), SOURCE,
                                                component(result="failure"))

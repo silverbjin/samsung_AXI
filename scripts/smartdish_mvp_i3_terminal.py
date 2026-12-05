@@ -147,7 +147,7 @@ def add_event(ledger, item):
     return True
 
 
-def product_transition(ledger, product_head, item, review=None):
+def product_transition(ledger, product_head, item, review=None, *, component_source=None):
     updated = copy.deepcopy(ledger)
     need(updated["branch"] == PRODUCT and updated["owner_acceptance"] == "HOLD"
          and updated["product_acceptance"] is False, "PRODUCT_SCOPE")
@@ -156,7 +156,11 @@ def product_transition(ledger, product_head, item, review=None):
     current = updated["next"]
     prep = stage(updated)
     if item["kind"] == "component":
-        need(product_head == item["source_sha"] and
+        # A prior stationary reconciliation can append only its journal record.
+        same_state = component_source is not None and (
+            {k: v for k, v in ledger.items() if k != "i3_terminal_journal"} ==
+            {k: v for k, v in component_source.items() if k != "i3_terminal_journal"})
+        need((product_head == item["source_sha"] or same_state) and
              current == dict(status=CI_WAIT, claim=None, job=None), "STALE_I3_CI")
         route = prep["integrated_route_wiring"]
         route["status"] = ("COMPONENT_CI_JOINED_ROUTE_ADMISSION_READY"
@@ -237,10 +241,12 @@ def commit_product(parent, updated, item):
     return commit
 
 
-def recover(controller, product, item, review=None, *, publish_product, publish_controller):
+def recover(controller, product, item, review=None, *, publish_product, publish_controller,
+            component_source=None):
     controller_head, plan = controller
     product_head, ledger = product
-    updated, decision = product_transition(ledger, product_head, item, review)
+    updated, decision = product_transition(ledger, product_head, item, review,
+                                           component_source=component_source)
     # Validate the mirror before writing product and reapply with its durable commit.
     controller_transition(plan, item, product_head)
     if updated != ledger:
@@ -285,6 +291,16 @@ def main():
              and claim["tested_source_sha"] == review["tested_source_sha"],
              "STATIONARY_ORIGINAL_CLAIM")
     old = remote_bytes(PLAN, pin)
+    ledger = read_json(PRODUCT_LEDGER, product_head)
+    component_source = None
+    if (item["kind"] == "component" and product_head != item["source_sha"]
+            and item["event_id"] not in ledger.get("i3_terminal_journal", {})):
+        source = item["source_sha"]
+        history = read("compare/" + source + "..." + product_head)
+        need(history["merge_base_commit"]["sha"] == source and history["behind_by"] == 0
+             and {f["filename"] for f in history["files"]} == {PRODUCT_LEDGER},
+             "I3_COMPONENT_CODE_DRIFT")
+        component_source = read_json(PRODUCT_LEDGER, source)
 
     def publish_controller(parent, updated, entry):
         name = BASE + "MVP_LEVEL5_I3_" + str(entry["run_id"]) + "_EDU_KO.md"
@@ -293,9 +309,9 @@ def main():
                 + "\x60\x60\x60json\n" + canonical(entry).decode() + "\n\x60\x60\x60\n")
         return atomic_report(parent, old, updated, name, body)
 
-    result = recover((pin, decode(old)), (product_head, read_json(PRODUCT_LEDGER, product_head)),
+    result = recover((pin, decode(old)), (product_head, ledger),
                      item, review, publish_product=commit_product,
-                     publish_controller=publish_controller)
+                     publish_controller=publish_controller, component_source=component_source)
     save("mvp-i3-terminal.json", result)
 
 

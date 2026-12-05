@@ -6,9 +6,11 @@
 
 | 검증 | 결과 |
 |---|---|
-| `python3 -m unittest discover -s tests -p 'test_smartdish_mvp*.py' -v` | 21개 PASS |
+| `python3 -m unittest discover -s tests -p 'test_smartdish_mvp*.py' -v` | 22개 PASS |
 | SentinelX `job_31a7fb6d7cef`의 기존 terminal·독립 reviewer 파일 | 기존 제품 JOIN과 SHA256 일치. 제품 기록 뒤 프로세스 종료, 별도 프로세스에서 Claim 종료 복구, 동일 receipt의 추가 기록 0회 |
 | [기존 CI 47446884176](https://github.com/silverbjin/samsung_AXI/actions/runs/47446884176) | ZIP 두 개의 SHA256·CRC와 두 Job을 확인. `READY_MVP_I3_C_I4_INTEGRATED_ROUTE_ADMISSION` 전이 PASS |
 | 새 Gazebo·ROS·WSL2 정지 또는 전체 경로 실행 | NOT_RUN |
 
 운영 호출은 기존 Relay에서 `producer_kind=mvp_i3_terminal`과 `producer_run=<component run>`을 사용합니다. 정지 receipt는 `receipt_event_id=<SentinelX Job>`와 `receipt_commit=<제품 브랜치의 독립 검수 커밋>`을 사용합니다. 같은 이벤트 ID를 다시 전달해 복구하며 새 주행의 동시 실행을 허용하지 않습니다. [문제 해결 보고서](../issues/2026-12-05_MVP_I3_TERMINAL_JOIN_KO.md)
+
+[기존 Relay 실증 47455971184](https://github.com/silverbjin/samsung_AXI/actions/runs/47455971184)에서 정지 검수의 이미 닫힌 결과를 제품·자동화 양쪽 종료 저널에 반영했습니다. 이전 종료 기록만 제품 원장에 추가된 경우에는 전체 소스가 동일하고 나머지 제품 상태가 정확히 일치하는지 검증해 기존 컴포넌트 CI를 재사용합니다.
