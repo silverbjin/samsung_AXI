@@ -59,6 +59,12 @@ class ProbeTests(unittest.TestCase):
         i["p01_contact_native"]=dict(i["p00_product_qa"],component_screen_sha256="04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb")
         c.update(p01_screen_sha256=i["p01_contact_native"]["component_screen_sha256"],prior_p00_archive_review_sha256=i["p00_archive_recovery"]["review_sha256"])
         self.assertTrue(check_release(row,l,prior,P,R,H)["p01_contact_native"])
+        c.update(p01_odom_writer_depth=64,prior_p01_red_review_sha256="a9e029252eb24ecada112a1e72f7c883f36dd39865a1234bbb16dfc54c79a560");i["next_detail"]="I5_P01_D06_WRITER_ADMISSION"
+        i["p01_d06_writer"]=dict(prior_review_sha256=c["prior_p01_red_review_sha256"],prior_run_id="p01-old",prior_goals=0,prior_reported_lost=2,component_actual_depths=[10,64,32],root_cause="UNPROVEN",product_acceptance=False)
+        self.assertEqual(check_release(row,l,prior,P,R,H)["p01_odom_writer_depth"],64)
+        c["prior_p01_red_review_sha256"]="bad"
+        with self.assertRaisesRegex(ValueError,"D06_WRITER_ADMISSION"):check_release(row,l,prior,P,R,H)
+        c.pop("p01_odom_writer_depth");c.pop("prior_p01_red_review_sha256");i["next_detail"]="I5_P01_CONTACT_NATIVE_ADMISSION"
         c["p01_screen_sha256"]="bad"
         with self.assertRaisesRegex(ValueError,"P01_CONTACT_ADMISSION"):check_release(row,l,prior,P,R,H)
         c.pop("p01_contact_native");i["next_detail"]="I5_P00_NATIVE_PRODUCT_QA_ADMISSION"
@@ -68,6 +74,17 @@ class ProbeTests(unittest.TestCase):
         c["matched_collision_receipt_sha256"]="bad"
         with self.assertRaisesRegex(ValueError,"P00_ADMISSION"):check_release(row,l,prior,P,R,H)
         s=detector_source();self.assertIn("count%1000",s);self.assertNotIn("World4step",s);self.assertNotIn("CLOCK_THREAD_CPUTIME_ID",s)
+    def test_d06_writer_overlay_only(self):
+        from smartdish_mvp_i3_live_route import apply_p01_odom_writer
+        import copy
+        b=[dict(ros_topic_name="/odom",ros_type_name="nav_msgs/msg/Odometry",direction="GZ_TO_ROS"),dict(ros_topic_name="/scan")]
+        original=copy.deepcopy(b)
+        self.assertIsNone(apply_p01_odom_writer(b,None));self.assertEqual(b,original)
+        route=dict(p01_contact_native=True,dds_stop_reliable=True,stop_odom_history_depth=32,p01_odom_writer_depth=64)
+        self.assertEqual(apply_p01_odom_writer(b,route)["requested_depth"],64)
+        self.assertEqual(b[1],original[1]);b[0].pop("publisher_queue");self.assertEqual(b,original)
+        with self.assertRaisesRegex(ValueError,"D06_SCOPE"):apply_p01_odom_writer(b,dict(route,p01_odom_writer_depth=128))
+        with self.assertRaisesRegex(ValueError,"D06_ODOM_TOPIC"):apply_p01_odom_writer(b+b,route)
     def test_bullet_exact(self):
         self.assertEqual(check_release(*self.bullet_rows(),P,R,H)["i5_server_probe"],BULLET_SPEC)
     def test_bullet_wrong_review(self):

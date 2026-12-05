@@ -1,0 +1,5 @@
+# P01 D06 /odom writer history
+
+P01 run 427 aborted before goals with STOP DDS loss 2, FIFO pending 0 and overflow 0. Independent native recorder received 15 Odom rows during the 402.323 ms gap (22.66–22.94 s simulation), so publisher interruption is excluded for this interval, not DDS root cause. Archive 8b124aaa9e8f9ef5677b6aa50fab368e47e2841aefb4e773d47623d03127cfe9, terminal review a9e029252eb24ecada112a1e72f7c883f36dd39865a1234bbb16dfc54c79a560. Native witness 711/711 decoded, 2844 hit rows, no decode errors; no route RTF.
+
+Owner isolated actual ros_gz_bridge 1.0.25 BridgeConfig parser and PublisherQoS, rclcpp get_actual_qos on installed RMW Fast DDS 2.14.7: default writer KEEP_LAST 10 RELIABLE, explicit publisher_queue 64 -> KEEP_LAST 64 RELIABLE, reader KEEP_LAST 32 RELIABLE (job script_job_d5a82510cb0b45cf8fa7b24b75a165cb). This is isolated endpoint proof, not product endpoint proof or causal proof. D06 changes only /odom publisher_queue 64 under exact P01 admission; no global transport or reader change; fail-closed, freshness, STOP and physical gates unchanged. One bounded route candidate, no blind same-config retry. Product acceptance HOLD.

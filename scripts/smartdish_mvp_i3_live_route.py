@@ -49,6 +49,7 @@ def check_release(row,ledger,prior,pin,run,parent):
         result["dds_stop_reliable"]=True
         if c.get("stop_odom_history_depth") is not None:result["stop_odom_history_depth"]=c["stop_odom_history_depth"]
         if c.get("p01_contact_native") is True:result["p01_contact_native"]=True
+        if "p01_odom_writer_depth" in c:result["p01_odom_writer_depth"]=c["p01_odom_writer_depth"]
     return result
 def admit(env,pin,run,root=None):
     if not requested(env):return None
@@ -67,3 +68,15 @@ def admit_native(env,pin,run,root=None):
     if FLAG in env:return admit(env,pin,run,root)
     from smartdish_mvp_i3_live_no_goal import admit as stationary
     return stationary(env,pin,run,root)
+
+
+def apply_p01_odom_writer(bridge,route):
+    """Single-topic diagnostic overlay; never changes reader or safety limits."""
+    if not route or "p01_odom_writer_depth" not in route:return None
+    need(route.get("p01_contact_native") is True and route.get("stop_odom_history_depth")==32 and route.get("dds_stop_reliable") is True and type(route["p01_odom_writer_depth"]) is int and route["p01_odom_writer_depth"]==64,"D06_SCOPE")
+    rows=[x for x in bridge if x.get("ros_topic_name")=="/odom"]
+    need(len(rows)==1,"D06_ODOM_TOPIC")
+    row=rows[0]
+    need(row.get("ros_type_name")=="nav_msgs/msg/Odometry" and row.get("direction")=="GZ_TO_ROS" and "publisher_queue" not in row and "qos_profile" not in row,"D06_ORIGINAL")
+    row["publisher_queue"]=64
+    return dict(scope="P01_D06_ODOM_WRITER_HISTORY_ONLY",requested_depth=64,prior_default_depth=10,reader_depth=32,root_cause="UNPROVEN",product_acceptance=False)

@@ -63,6 +63,11 @@ def main():
     from collections import Counter
     from smartdish_a04_motion import contact_category
     need(release.get("p01_contact_native") is True and depth==32,"P01 claim")
+    if release.get("p01_odom_writer_depth") is not None:
+        import yaml
+        rows=[x for x in yaml.safe_load((s/"static/live_bridge.yaml").read_text()) if x.get("ros_topic_name")=="/odom"]
+        need(len(rows)==1 and rows[0].get("publisher_queue")==64 and release["p01_odom_writer_depth"]==64 and e["p01_d06_writer"]["requested_depth"]==64,"D06 writer configuration")
+        dds["writer_depth"]={"configured":64,"actual_product_endpoint":"UNVERIFIED_RMW_GRAPH_UNAVAILABLE"}
     witness=e["moving"]["witness"];q=witness["contact_projection"]
     cfg=js(s/"architecture_shadow/safety_config.json")
     need(q["scope"]=="P01_WITNESS_NATIVE_CONTACT_V1" and q["projection_kind"]==2 and q["source_sha"]==a.source and q["run_id"]==a.run and q["library_sha256"]==cfg["contact_projection"]["library_sha256"] and q["library_sha256"]==sha(root/"contact_projection/libsmartdish_perf_projection.so") and q["complete"] is True and q["failed"]==0 and q["contact_counts"]==witness["contact_callback_counts"] and q["attempted"]==q["decoded"]==sum(q["contact_counts"].values())>0,"P01 projection receipt")

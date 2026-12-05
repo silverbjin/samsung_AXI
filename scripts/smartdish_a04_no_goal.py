@@ -285,6 +285,9 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             if i3_candidate is not None:evidence["mvp_i3_stationary_admission"]=i3_candidate
             if i3_route is not None:evidence["mvp_i3_route_admission"]=i3_route
             evidence["observer_plugin_sha256"]=sha(a.observer_plugin)
+        from smartdish_mvp_i3_live_route import apply_p01_odom_writer
+        writer=apply_p01_odom_writer(bridge,i3_route)
+        if writer is not None:evidence["p01_d06_writer"]=writer
         bridgefile=static/"live_bridge.yaml";bridgefile.write_text(yaml.safe_dump(bridge,sort_keys=False))
         params=static/"live_nav2.yaml";config=overlay(a.params,params)
         if a.motion:
