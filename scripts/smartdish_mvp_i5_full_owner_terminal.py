@@ -57,7 +57,12 @@ def transition(plan,event):
     if key in journal:
         need(journal[key]==event,"I5_FULL_CONFLICT");return plan,"DUPLICATE_NOOP"
     active=m["i5_full_owner_direct_job"]
-    need(m["next"]==WAIT and m["active_local_diagnostic"] is None and m["activation"] is False and m["dispatch_authorized"] is False and m["repair_authorized"] is False and active["status"]=="WAIT_TERMINAL_JOIN" and active["job_id"]==event["job"] and active["claim_id"]==event["claim_id"] and active["run_id"]==event["run_id"] and active["source_sha"]==event["source_sha"],"I5_FULL_ACTIVE")
+    # Older dispatchers recorded RUNNING rather than WAIT_TERMINAL_JOIN.
+    # Recover only a sealed, exact terminal event; never grant dispatch authority.
+    legacy=active.get("status")=="RUNNING"
+    if legacy:
+        need(active.get("closed") is False and active.get("dispatch_authorized") is False and active.get("product_acceptance") is False and event.get("kind")=="i5_full_owner_terminal" and event.get("dispatch_authorized") is False and event.get("product_acceptance") is False and all(isinstance(event.get(k),str) and HASH.fullmatch(event[k]) for k in ("review_sha256","evidence_sha256")) and HEX.fullmatch(event.get("product_commit","")),"I5_FULL_LEGACY_RECEIPT")
+    need(m["next"]==WAIT and m["active_local_diagnostic"] is None and m["activation"] is False and m["dispatch_authorized"] is False and m["repair_authorized"] is False and (active["status"]=="WAIT_TERMINAL_JOIN" or legacy) and active["job_id"]==event["job"] and active["claim_id"]==event["claim_id"] and active["run_id"]==event["run_id"] and active["source_sha"]==event["source_sha"],"I5_FULL_ACTIVE")
     journal[key]=event;m["i5_full_owner_direct_job"]=dict(active,status="CLOSED_DIAGNOSTIC_TERMINAL",closed=True,review_sha256=event["review_sha256"],product_commit=event["product_commit"]);m["next"]=NEXT;m["i5_next_detail"]=event["next_preparation"]["next_detail"];m["i5_full_owner_phase_preparation"]=event["next_preparation"]
     return p,"I5_FULL_OWNER_TERMINAL_CLOSED_NEXT_PREPARED"
 def main():
