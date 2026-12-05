@@ -50,6 +50,7 @@ def check_release(row,ledger,prior,pin,run,parent):
         if c.get("stop_odom_history_depth") is not None:result["stop_odom_history_depth"]=c["stop_odom_history_depth"]
         if c.get("p01_contact_native") is True:result["p01_contact_native"]=True
         if "p01_odom_writer_depth" in c:result["p01_odom_writer_depth"]=c["p01_odom_writer_depth"]
+        if "p02_solver_affinity" in c:result["p02_solver_affinity"]=c["p02_solver_affinity"]
     return result
 def admit(env,pin,run,root=None):
     if not requested(env):return None

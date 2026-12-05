@@ -79,8 +79,18 @@ def main():
             cats[x["category"]]+=1
     need(rows>0 and dict(cats)==witness["contact_categories"],"P01 full hit count")
     contact=dict(receipt=q,rows=rows,categories=dict(cats),log_sha256=sha(s/"contacts.jsonl"),scope="ORIGINAL_WITNESS_FIELDS_AND_FULL_HIT_ROWS")
+    affinity=None
+    if "p02_solver_affinity" in release:
+        topo=manifest["p02_solver_affinity"]
+        need(release["p02_solver_affinity"]==topo["pair"]==[12,13] and topo["scope"]=="SOLVER_THREAD_ONLY_NO_CPU_RESERVATION","P02 topology")
+        rr=[]
+        for path in p.glob("trace.detector.*.tsv"):
+            with path.open() as f:rr.extend(csv.DictReader(f,delimiter="\t"))
+        need(len(rr)==detector["rows"] and all(x["affinity"]=="12,13" and int(x["cpu"]) in (12,13) for x in rr),"P02 affinity witness")
+        affinity=dict(topology=topo,rows=len(rr),observed_cpus=sorted({int(x["cpu"]) for x in rr}),active_window_samples=detector["active_window_samples"],scope="ACTUAL_SOLVER_THREAD_MASK_NOT_CPU_EXCLUSIVITY")
     n=sum(x["hi"]-x["lo"] for x in phases.values());d=sum(x["native_real_ns"] for x in phases.values())
     result=dict(scope="P01_BULLET_CONTACT_NATIVE_DIAGNOSTIC",review="PASS_P01_CONTACT_NATIVE_DIAGNOSTIC_JOIN",contact_projection=contact,effective_qos_verified=known,source_sha=a.source,run_id=a.run,archive_sha256=h,terminal_sha256=sha(a.terminal),terminal=term,first_error=None,raw_hashes=hashes,phases=phases,native_active_aggregate=n/d,metric=full["metric"],existing_review=full,detector=detector,dds_cross=dds,strict_physics=physical,raw_stop_review=full["stop"],physical="HOLD",owner_acceptance="HOLD",goal_pass=False,product_acceptance=False)
+    if affinity is not None:result.update(scope="P02_SOLVER_AFFINITY_DIAGNOSTIC",solver_affinity=affinity)
     need(not a.out.exists(),"P00 review exists");a.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     print(json.dumps(dict(review=result["review"],native_active_aggregate=result["native_active_aggregate"],metric=result["metric"],detector=detector,review_sha256=sha(a.out))))
 if __name__=="__main__":main()

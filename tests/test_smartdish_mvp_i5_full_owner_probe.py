@@ -62,6 +62,17 @@ class ProbeTests(unittest.TestCase):
         c.update(p01_odom_writer_depth=64,prior_p01_red_review_sha256="a9e029252eb24ecada112a1e72f7c883f36dd39865a1234bbb16dfc54c79a560");i["next_detail"]="I5_P01_D06_WRITER_ADMISSION"
         i["p01_d06_writer"]=dict(prior_review_sha256=c["prior_p01_red_review_sha256"],prior_run_id="p01-old",prior_goals=0,prior_reported_lost=2,component_actual_depths=[10,64,32],root_cause="UNPROVEN",product_acceptance=False)
         self.assertEqual(check_release(row,l,prior,P,R,H)["p01_odom_writer_depth"],64)
+        c.update(p02_solver_affinity=[12,13],p02_prior_review_sha256="667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",p02_comparison_sha256="3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1")
+        i["p01_contact_native"].update(review_sha256=c["p02_prior_review_sha256"],run_id="old")
+        i["p02_solver_affinity"]=dict(i["p01_contact_native"],prior_review_sha256=c["p02_prior_review_sha256"],comparison_sha256=c["p02_comparison_sha256"],component_topology="OWNER_16CPU_8_SMT_PAIRS")
+        i["next_detail"]="I5_P02_SOLVER_AFFINITY_ADMISSION"
+        self.assertEqual(check_release(row,l,prior,P,R,H)["p02_solver_affinity"],[12,13])
+        c["p02_solver_affinity"]=[0,1]
+        with self.assertRaisesRegex(ValueError,"P02_AFFINITY_ADMISSION"):check_release(row,l,prior,P,R,H)
+        for k in ("p02_solver_affinity","p02_prior_review_sha256","p02_comparison_sha256"):c.pop(k)
+        i["next_detail"]="I5_P01_D06_WRITER_ADMISSION"
+        self.assertNotIn("sched_setaffinity",detector_source())
+        self.assertIn("sched_setaffinity",detector_source(True))
         c["prior_p01_red_review_sha256"]="bad"
         with self.assertRaisesRegex(ValueError,"D06_WRITER_ADMISSION"):check_release(row,l,prior,P,R,H)
         c.pop("p01_odom_writer_depth");c.pop("prior_p01_red_review_sha256");i["next_detail"]="I5_P01_CONTACT_NATIVE_ADMISSION"

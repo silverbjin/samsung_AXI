@@ -34,9 +34,10 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "status": "READY_MVP_I5_P02_SOLVER_AFFINITY_COMPONENT_CI_JOIN",
     "claim": null,
-    "job": null
+    "job": null,
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2598,7 +2599,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_P01_CONTACT_NATIVE_COMPARISON_REVIEW",
+      "next_detail": "I5_P02_SOLVER_AFFINITY_COMPONENT_CI_JOIN",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -2984,21 +2985,21 @@
               "samples": 431,
               "contact_count_mean": 9.730858468677495,
               "support_connected_samples": 0,
-              "max_penetration_m": 3.24957036355e-05,
+              "max_penetration_m": 0.0000324957036355,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             },
             "TO_RETURN": {
               "samples": 626,
               "contact_count_mean": 18.597444089456868,
               "support_connected_samples": 626,
-              "max_penetration_m": 4.47034835815e-05,
+              "max_penetration_m": 0.0000447034835815,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             },
             "TO_HOME": {
               "samples": 596,
               "contact_count_mean": 8.916107382550335,
               "support_connected_samples": 0,
-              "max_penetration_m": 5.96902100369e-05,
+              "max_penetration_m": 0.0000596902100369,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             }
           },
@@ -3064,7 +3065,7 @@
                   "max_gap_ns": 1000000,
                   "minimum_clearance_m": 0.3970985267292593,
                   "max_center_m": 0.0029514512280893407,
-                  "max_z_error_m": 1.703465087266043e-05,
+                  "max_z_error_m": 0.00001703465087266043,
                   "max_tilt_rad": 0.00019488767896043644,
                   "minimum_mast_clearance_m": 0.010034706358968665,
                   "positive_support_steps": 63435,
@@ -3918,7 +3919,7 @@
         "physical_review": true
       },
       "p01_d06_writer": {
-        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
+        "status": "CLOSED_ONE_RUN_DIAGNOSTIC_DDS_PASS",
         "prior_review_sha256": "a9e029252eb24ecada112a1e72f7c883f36dd39865a1234bbb16dfc54c79a560",
         "prior_run_id": "20261205T144737Z-427",
         "prior_goals": 0,
@@ -3954,7 +3955,8 @@
         },
         "run_id": "20261205T150100Z-428",
         "job_id": "job_ebce03101ce8",
-        "release_sha": "3e9379fb2a7c33bfe33fdca31629cecf90e9b6cc"
+        "release_sha": "3e9379fb2a7c33bfe33fdca31629cecf90e9b6cc",
+        "terminal_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0"
       },
       "p01_first_terminal": {
         "status": "HOLD_TERMINAL_REVIEW_INCOMPLETE",
@@ -4010,6 +4012,36 @@
         "effective_qos_verified": false,
         "dds_scope_pass": false,
         "physical_review": false
+      },
+      "p01_contact_comparison": {
+        "status": "END_TO_END_GAIN_NOT_DEMONSTRATED",
+        "prior_p00_review_sha256": "38714b3af080b86805783138a02acfd2ee198194ae7615ec2af2ef3f370448b3",
+        "prior_p01_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
+        "comparison_sha256": "3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1",
+        "owner_core_loaded": [
+          1.26263,
+          1.25697
+        ],
+        "rtf_all_active": [
+          0.559979806974028,
+          0.5455279645539318
+        ],
+        "decision": "KEEP_DIAGNOSTIC_BASELINE_NO_DEFAULT_PROMOTION",
+        "product_acceptance": false
+      },
+      "p02_solver_affinity": {
+        "status": "IMPLEMENTED_PENDING_CI",
+        "prior_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
+        "comparison_sha256": "3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1",
+        "component_screen_sha256": "04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb",
+        "component_topology": "OWNER_16CPU_8_SMT_PAIRS",
+        "pair": [
+          12,
+          13
+        ],
+        "scope": "SOLVER_THREAD_ONLY_NO_CPU_RESERVATION",
+        "product_acceptance": false,
+        "report": "docs/reports/tasks/2026-12-06_MVP_P01_CLOSE_P02_SOLVER_AFFINITY_KO.md"
       }
     }
   },

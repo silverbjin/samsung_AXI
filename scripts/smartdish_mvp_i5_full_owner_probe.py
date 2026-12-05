@@ -13,6 +13,9 @@ SPEC=dict(purpose=PURPOSE,prior_archive_sha256=PRIOR_ARCHIVE,prior_review_sha256
 BULLET_SPEC=dict(SPEC,collision_detector="bullet",collision_screen_sha256="29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c",ode_full_owner_review_sha256="35bd7cf06171bdd1dd2067e95ec2a0543c4c3b753fa118866240e0522ee521b5",contact_stride=100)
 ODE_MATCHED_SPEC=dict(BULLET_SPEC,collision_detector="ode")
 P00_SPEC=dict(BULLET_SPEC,attribution_enabled=False,detector_witness_stride=1000)
+P02_PAIR=[12,13]
+P02_PRIOR="667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0"
+P02_COMPARISON="3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1"
 ENV=("SMARTDISH_I5_SERVER_PROBE_SO","SMARTDISH_I5_SERVER_PROBE_TRACE","SMARTDISH_I5_SERVER_PROBE_DART")
 def need(ok,code):
     if not ok:raise ValueError("I5_FULL_OWNER_"+code)
@@ -22,7 +25,7 @@ def check_probe_release(spec,ledger,row,parent,run):
     need(spec in (SPEC,BULLET_SPEC,ODE_MATCHED_SPEC,P00_SPEC),"SPEC")
     p=ledger["integrated_profile"];i=p["i5"];prior=p["i3_preparation"]["integrated_route_wiring"]["terminal_join"]
     need(p["native_ingress"]=="LIVE_ROUTE_DIAGNOSTIC_PASS" and prior["source_sha"]==PRIOR_SOURCE and prior["proof"]["archive_sha256"]==PRIOR_ARCHIVE and prior["proof"]["independent_review_sha256"]==PRIOR_REVIEW and prior["proof"]["result"]=="PASS","PRIOR_ROUTE")
-    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"] in (("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION","I5_BULLET_FULL_OWNER_RETRY_ADMISSION","I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION","I5_DDS_D01_ACTUAL_PRODUCT_ADMISSION","I5_DDS_D02_RELIABLE_STOP_ADMISSION","I5_DDS_D03_RELIABLE_STOP_REPEAT_ADMISSION") if spec==BULLET_SPEC else (("I5_ODE_RELIABLE_MATCHED_ADMISSION",) if spec==ODE_MATCHED_SPEC else (("I5_P00_NATIVE_PRODUCT_QA_ADMISSION","I5_P01_CONTACT_NATIVE_ADMISSION","I5_P01_D06_WRITER_ADMISSION") if spec==P00_SPEC else ("FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION",)))),"GUI_REVIEW")
+    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"] in (("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION","I5_BULLET_FULL_OWNER_RETRY_ADMISSION","I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION","I5_DDS_D01_ACTUAL_PRODUCT_ADMISSION","I5_DDS_D02_RELIABLE_STOP_ADMISSION","I5_DDS_D03_RELIABLE_STOP_REPEAT_ADMISSION") if spec==BULLET_SPEC else (("I5_ODE_RELIABLE_MATCHED_ADMISSION",) if spec==ODE_MATCHED_SPEC else (("I5_P00_NATIVE_PRODUCT_QA_ADMISSION","I5_P01_CONTACT_NATIVE_ADMISSION","I5_P01_D06_WRITER_ADMISSION","I5_P02_SOLVER_AFFINITY_ADMISSION") if spec==P00_SPEC else ("FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION",)))),"GUI_REVIEW")
     if spec==BULLET_SPEC:
         s=i["collision_screen"];o=i.get("ode_full_owner_reference",i["full_owner_terminal"])
         if i["next_detail"]=="I5_BULLET_FULL_OWNER_RETRY_ADMISSION":
@@ -48,8 +51,9 @@ def check_probe_release(spec,ledger,row,parent,run):
         need(z["status"]=="MITIGATION_VALIDATED_ACTIVE_ROUTE_ONLY" and z["receipt_sha256"]=="9919969e86c943225d30d51c00b29b1273270c5905ddf65187b0710b35ae08fd" and d["status"]=="ADMISSION_CI_VERIFIED" and d["product_acceptance"] is False and q["conclusion"]=="success" and q["source_sha"]==parent and q["run_id"]==row["component_run"] and q["receipt_sha256"]==row["component_receipt_sha256"] and c["diagnostic_scope"]=="I5_ODE_MATCHED_RELIABLE_STOP" and c["transport"]=="LOCALHOST_DEFAULT" and c["stop_odom_reliability"]=="RELIABLE" and c["dds_scope_receipt_sha256"]==z["receipt_sha256"],"ODE_MATCHED_ADMISSION")
     if spec==P00_SPEC:
         c=ledger["next"]["claim"];p01=c.get("p01_contact_native") is True
-        d=i["p01_contact_native"] if p01 else i["p00_product_qa"];q=d["admission_ci"];m=i["matched_collision_result"];z=i["dds_active_route_closure"]
-        need(i["next_detail"]==("I5_P01_D06_WRITER_ADMISSION" if p01 and c.get("p01_odom_writer_depth")==64 else ("I5_P01_CONTACT_NATIVE_ADMISSION" if p01 else "I5_P00_NATIVE_PRODUCT_QA_ADMISSION")) and ("p01_contact_native" not in c or p01),"P01_FLAG_SCOPE")
+        p02="p02_solver_affinity" in c
+        d=i["p02_solver_affinity"] if p02 else (i["p01_contact_native"] if p01 else i["p00_product_qa"]);q=d["admission_ci"];m=i["matched_collision_result"];z=i["dds_active_route_closure"]
+        need(i["next_detail"]==("I5_P02_SOLVER_AFFINITY_ADMISSION" if p02 else ("I5_P01_D06_WRITER_ADMISSION" if p01 and c.get("p01_odom_writer_depth")==64 else ("I5_P01_CONTACT_NATIVE_ADMISSION" if p01 else "I5_P00_NATIVE_PRODUCT_QA_ADMISSION"))) and ("p01_contact_native" not in c or p01),"P01_FLAG_SCOPE")
         need(m["status"]=="BULLET_MATCHED_EFFECT_OBSERVED" and m["receipt_sha256"]=="e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536" and z["status"]=="MITIGATION_VALIDATED_ACTIVE_ROUTE_ONLY" and d["status"]=="ADMISSION_CI_VERIFIED" and d["product_acceptance"] is False and q["conclusion"]=="success" and q["source_sha"]==parent and q["run_id"]==row["component_run"] and q["receipt_sha256"]==row["component_receipt_sha256"] and c["diagnostic_scope"]=="P00_BULLET_NATIVE_PRODUCT_QA" and c["transport"]=="LOCALHOST_DEFAULT" and c["stop_odom_reliability"]=="RELIABLE" and c["matched_collision_receipt_sha256"]==m["receipt_sha256"],"P00_ADMISSION")
         depth=c.get("stop_odom_history_depth",5)
         need(type(depth) is int and depth in (5,32),"P00_HISTORY")
@@ -59,6 +63,8 @@ def check_probe_release(spec,ledger,row,parent,run):
         if "p01_odom_writer_depth" in c:
             z=i["p01_d06_writer"]
             need(p01 and type(c["p01_odom_writer_depth"]) is int and c["p01_odom_writer_depth"]==64 and depth==32 and z["prior_review_sha256"]=="a9e029252eb24ecada112a1e72f7c883f36dd39865a1234bbb16dfc54c79a560" and c.get("prior_p01_red_review_sha256")==z["prior_review_sha256"] and z["prior_run_id"]!=run and z["prior_goals"]==0 and z["prior_reported_lost"]==2 and z["component_actual_depths"]==[10,64,32] and z["root_cause"]=="UNPROVEN" and z["product_acceptance"] is False,"D06_WRITER_ADMISSION")
+        if p02:
+            need(p01 and c.get("p01_odom_writer_depth")==64 and depth==32 and type(c["p02_solver_affinity"]) is list and c["p02_solver_affinity"]==P02_PAIR and all(type(x) is int for x in c["p02_solver_affinity"]) and d["prior_review_sha256"]==P02_PRIOR and c["p02_prior_review_sha256"]==P02_PRIOR and d["comparison_sha256"]==P02_COMPARISON and c["p02_comparison_sha256"]==P02_COMPARISON and i["p01_contact_native"]["review_sha256"]==P02_PRIOR and i["p01_contact_native"]["run_id"]!=run and d["component_topology"]=="OWNER_16CPU_8_SMT_PAIRS" and d["product_acceptance"] is False,"P02_AFFINITY_ADMISSION")
         elif not p01 and depth==32:
             z=i["p00_dds_recurrence"]
             need(z["status"]=="CLOSED_PRE_GOAL_RELIABLE_DEPTH5_LOSS_ARCHIVE_VERIFIED" and z["review_sha256"]=="3065773c481da0ddc55a2f3289258043c55d2f3c81a5d817bee4a8663f673527" and z["archive_sha256"]=="8f6c50fd69e1d5c64319119b84ab783d83a2bd8ca15babac49f3535d0bbb5c4f" and z["reported_lost"]==2 and z["goals"]==0 and z["root_cause"]=="UNPROVEN" and c["prior_p00_red_review_sha256"]==z["review_sha256"] and c["run_id"]!=z["run_id"] and c["retry_index"]==1,"P00_D05_ADMISSION")
@@ -141,9 +147,9 @@ def apply_collision_candidate(world,route,scene):
     need(json.loads(manifest.read_text())==scene and scene["world_sha256"]==sha(world),"COLLISION_WORLD_MANIFEST_JOIN")
     return dict(scope="P00_BULLET_PRODUCT_QA_DIAGNOSTIC_ONLY" if spec==P00_SPEC else ("I5_BULLET_DIAGNOSTIC_ONLY" if spec==BULLET_SPEC else "I5_ODE_MATCHED_DIAGNOSTIC_ONLY"),before_sha256=before,after_sha256=sha(world),normalized_xml_sha256=hashlib.sha256(original).hexdigest(),detector=spec["collision_detector"],engine="dart",step_ns=1000000,real_time_factor=1,geometry_unchanged=True,manifest_world_sha256=scene["world_sha256"],manifest_sha256=sha(manifest),product_acceptance=False)
 
-def detector_source():
+def detector_source(affinity=False):
     # Only sparse detector identity; no World/Physics/scheduler/contact trace.
-    return r'''
+    s=r'''
 #include <cstdio>
 #include <cstdlib>
 #include <cstdint>
@@ -178,10 +184,44 @@ extern "C" void _ZN4dart10constraint16ConstraintSolver5solveEv(void* self){
  if(fprintf(q,"%llu\t%llu\t%s\t%zu\n",static_cast<unsigned long long>(count),ns,detector.c_str(),v->getCollisionOption().maxNumContacts)<0||fflush(q)!=0)abort();
 }
 '''
+    if not affinity:return s
+    s=s.replace("#include <ctime>","#include <ctime>\n#include <sched.h>")
+    s=s.replace('extern "C" void _ZN4dart10constraint16ConstraintSolver5solveEv(void* self){',r'''
+static void pin_solver_thread(){
+ static thread_local bool done=false;
+ if(done)return;
+ cpu_set_t old,mask,actual;CPU_ZERO(&old);CPU_ZERO(&mask);CPU_ZERO(&actual);
+ if(sched_getaffinity(0,sizeof(old),&old)||CPU_COUNT(&old)!=16)abort();
+ for(int i=0;i<16;++i)if(!CPU_ISSET(i,&old))abort();
+ CPU_SET(12,&mask);CPU_SET(13,&mask);
+ if(sched_setaffinity(0,sizeof(mask),&mask)||sched_getaffinity(0,sizeof(actual),&actual)||!CPU_EQUAL(&actual,&mask))abort();
+ done=true;
+}
+static int sample_solver_cpu(){
+ cpu_set_t actual,mask;CPU_ZERO(&actual);CPU_ZERO(&mask);CPU_SET(12,&mask);CPU_SET(13,&mask);
+ if(sched_getaffinity(0,sizeof(actual),&actual)||!CPU_EQUAL(&actual,&mask))abort();
+ int cpu=sched_getcpu();if(cpu!=12&&cpu!=13)abort();return cpu;
+}
+extern "C" void _ZN4dart10constraint16ConstraintSolver5solveEv(void* self){
+ pin_solver_thread();
+''')
+    s=s.replace(r"detector\tmax_contacts\n",r"detector\tmax_contacts\tcpu\taffinity\n")
+    s=s.replace(r"%llu\t%llu\t%s\t%zu\n",r"%llu\t%llu\t%s\t%zu\t%d\t12,13\n")
+    s=s.replace("v->getCollisionOption().maxNumContacts)<0","v->getCollisionOption().maxNumContacts,sample_solver_cpu())<0")
+    need("pin_solver_thread();" in s and "sample_solver_cpu())" in s,"P02_SOURCE")
+    return s
 
-def compile_probe(out,candidate=False,identity_only=False):
+def affinity_topology():
+    need(sorted(os.sched_getaffinity(0))==list(range(16)),"P02_HOST_CPUS")
+    pairs={pathlib.Path("/sys/devices/system/cpu/cpu"+str(i)+"/topology/thread_siblings_list").read_text().strip() for i in range(16)}
+    expected={str(i)+"-"+str(i+1) for i in range(0,16,2)}
+    need(pairs==expected,"P02_HOST_TOPOLOGY")
+    return dict(scope="SOLVER_THREAD_ONLY_NO_CPU_RESERVATION",pair=P02_PAIR,host_pairs=sorted(pairs),policy="SCHED_OTHER_UNCHANGED",other_processes="UNCHANGED")
+
+def compile_probe(out,candidate=False,identity_only=False,affinity=False):
     out=pathlib.Path(out);out.mkdir(parents=True,exist_ok=False)
-    cpp=out/"probe.cpp";cpp.write_text(detector_source() if identity_only else source(candidate));lib=out/"probe.so"
+    cpp=out/"probe.cpp";need(not affinity or identity_only,"P02_IDENTITY_ONLY")
+    cpp.write_text(detector_source(affinity) if identity_only else source(candidate));lib=out/"probe.so"
     args=["g++","-std=c++17","-O2","-fPIC","-shared","-Wformat=2","-Werror=format","-I"+ROOT+"/include/gz/sim8"]
     if candidate or identity_only:
         from smartdish_mvp_i5_collision_candidate import DROOT
@@ -195,8 +235,14 @@ def prepare_launch(out,route,env):
     need(env.get("SMARTDISH_E_MODEL_MODE")=="off" and env.get("SMARTDISH_MVP_I3_LIVE_ROUTE")=="1" and env.get("SMARTDISH_E_SOURCE_SHA")==route["source_sha"] and env.get("SMARTDISH_E_OWNER_PRODUCT_RUN")==route["run_id"],"ENV")
     need(not env.get("LD_PRELOAD") and not any(k in env for k in ENV),"ENV_CONFLICT")
     path=pathlib.Path(out).resolve()/"i5_server_probe"
-    lib=compile_probe(path,spec in (BULLET_SPEC,ODE_MATCHED_SPEC),identity_only=spec==P00_SPEC)
+    affinity=route.get("p02_solver_affinity")
+    topology=None
+    if affinity is not None:
+        need(affinity==P02_PAIR and spec==P00_SPEC and route.get("p01_contact_native") is True and route.get("p01_odom_writer_depth")==64,"P02_SCOPE")
+        topology=affinity_topology()
+    lib=compile_probe(path,spec in (BULLET_SPEC,ODE_MATCHED_SPEC),identity_only=spec==P00_SPEC,affinity=topology is not None)
     e=dict(env);e.update(zip(ENV,(str(lib),str(path/"trace"),DART)))
     receipt=dict(scope=PURPOSE,source_sha=route["source_sha"],run_id=route["run_id"],claim_id=route["claim_id"],spec=spec,probe_sha256=sha(lib),cpp_sha256=sha(path/"probe.cpp"),dart_sha256=sha(DART),physics_plugin_sha256=sha(PLUGIN),motion_authorization="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY",product_acceptance=False)
+    if topology is not None:receipt["p02_solver_affinity"]=topology
     (path/"probe_manifest.json").write_text(json.dumps(receipt,indent=2)+"\n")
     return e,receipt
