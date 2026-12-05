@@ -1,0 +1,39 @@
+{
+  "scope": "ELF_RELOCATION_READ_ONLY_NOT_CPU_MEASUREMENT",
+  "tools": {
+    "perf": false,
+    "gdb": true,
+    "nm": true,
+    "objdump": true,
+    "bpftrace": false,
+    "ltrace": false,
+    "strace": false
+  },
+  "reloc": {
+    "libdart.so.6.13.2": [
+      {
+        "path": "/opt/ros/jazzy/opt/gz_dartsim_vendor/lib/libdart.so.6.13.2",
+        "sha256": "cb4f008188d1ea13cba9b43470c9d46cf819e8df0e4fdc818fa1e4f81b396426",
+        "relocations": [
+          "00000000004a4418 R_X86_64_JUMP_SLOT  dart::constraint::ConstraintSolver::solve()@@Base"
+        ]
+      }
+    ],
+    "libgz-physics7-dartsim-plugin.so.7.9.0": [
+      {
+        "path": "/opt/ros/jazzy/opt/gz_physics_vendor/lib/gz-physics-7/engine-plugins/libgz-physics7-dartsim-plugin.so.7.9.0",
+        "sha256": "8bf62dfcfd3c5c2f8d62229a530f6b51bd52776dd5ef06f53b135ab22bc2950d",
+        "relocations": [
+          "000000000028c3f8 R_X86_64_JUMP_SLOT  dart::simulation::World::step(bool)@Base"
+        ]
+      },
+      {
+        "path": "/opt/ros/jazzy/opt/gz_physics_vendor/lib/libgz-physics7-dartsim-plugin.so.7.9.0",
+        "sha256": "8bf62dfcfd3c5c2f8d62229a530f6b51bd52776dd5ef06f53b135ab22bc2950d",
+        "relocations": [
+          "000000000028c3f8 R_X86_64_JUMP_SLOT  dart::simulation::World::step(bool)@Base"
+        ]
+      }
+    ]
+  }
+}

@@ -15,3 +15,5 @@
 I3 적재 구간은 스텝당 실제 2.835ms, Gazebo Server 주 스레드 CPU 관측량 2.168ms였습니다. 비적재 구간의 서버 주 스레드 CPU 관측량은 1.001·1.068ms/step입니다. 1ms sim step을 80% RTF로 유지할 실제 시간 예산은 1.250ms/step입니다. 이 수치는 Main Thread에서 줄여야 할 실행 비용 규모를 보여주지만 Solver·Contact·센서·Observer의 독립 비용을 직접 측정한 값은 아닙니다. 양쪽 실제 원본에서 이미 동일 경로의 적재 저속이 확인됐으므로 같은 통합 주행을 반복하거나 MPPI 배치를 다시 바꾸는 대신 서버 내부의 비용을 구분합니다.
 
 다음은 `READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION`입니다. 이전 정지 적재 실험의 편차 HOLD 및 상세 Observer 계측을 재사용하고, Gazebo 물리/접촉과 센서/Observer의 비용을 분리할 계측을 우선 만듭니다. WSL2에 `perf` 실행 파일은 없었습니다. 제품 센서·물리 정밀도·STOP·충돌 감시와 공식 인수 HOLD를 유지합니다. [아카이브 판독 조치](../issues/2026-12-05_MVP_I5_ARCHIVE_MEMBER_LIMIT_KO.md)
+
+후속 계측 사전검사에서 WSL2 DART 6.13.2의 `ConstraintSolver::solve()` 및 Gazebo DART 플러그인 7.9.0의 `World::step(bool)` 호출 재배치(`R_X86_64_JUMP_SLOT`)를 확인했습니다. 플러그인 설치 경로 두 곳의 바이너리 SHA256이 동일합니다. 이 결과는 직접 CPU 계측 위치 선정을 지지합니다. 실제 계측기 적용과 함수별 비용 측정은 NOT_RUN입니다. [사전검사 증거](../smartdish/e/performance/evidence/mvp_i3_preparation/i5_wsl2_dart_probe_preflight.json)
