@@ -21,6 +21,7 @@ def verify(raw,ledger,pin,job):
     p01=p00 and c.get("p01_contact_native") is True
     p02=p01 and "p02_solver_affinity" in c
     p03=p02 and c.get("p03_nav_composition") is True
+    p04=p02 and c.get("p04_launch_partition") is True
     if p01 and r["review"]=="PASS_P01_CONTACT_NATIVE_DIAGNOSTIC_JOIN":
         need(set(r["phases"])=={"TO_TABLE","TO_RETURN","TO_HOME"} and r["detector"]["detector"]=="bullet" and r["terminal"]["exit_code"]==0 and r["first_error"] is None,"P01_PHASE")
         need(r["metric"]["result"] in ("RTF80_METRIC_PASS","RTF80_TARGET_NOT_MET") and all(v is True for v in r["dds_cross"]["checks"].values()) and r["strict_physics"]["strict_result"]["pass"] is True,"P01_QA")
@@ -33,10 +34,14 @@ def verify(raw,ledger,pin,job):
         if p03:
             n=r["nav_composition"];need(n["config"]["use_composition"] is True and n["config"]["intra_process_override"] is False and n["container_pid"]>0 and all(x>0 for x in n["active_window_samples"].values()),"P03_CONTAINER")
             expected="I5_P03_RTF80_OFF_REVIEW" if r["metric"]["result"]=="RTF80_METRIC_PASS" else "I5_P03_NAV_COMPOSITION_COMPARISON_REVIEW"
+        if p04:
+            z=r["launch_partition"];need(not p03 and z["config"]["excluded"]==[12,13] and z["config"]["host_wide_reservation"] is False and z["expected_child_mask"]==[x for x in range(16) if x not in (12,13)] and all(all(v>0 for v in w.values()) for w in z["active_window_samples"].values()),"P04_PARTITION")
+            expected="I5_P04_RTF80_OFF_REVIEW" if r["metric"]["result"]=="RTF80_METRIC_PASS" else "I5_P04_LAUNCH_PARTITION_COMPARISON_REVIEW"
         need(e["next_detail"]==expected,"P01_NEXT")
         nxt=dict(classification="P01_CONTACT_NATIVE_DIAGNOSTIC_REVIEW",native_active_aggregate=r["native_active_aggregate"],metric=r["metric"],effective_qos_verified=r["effective_qos_verified"],contact_projection=r["contact_projection"])
         if p02:nxt.update(classification="P02_SOLVER_AFFINITY_DIAGNOSTIC_REVIEW",solver_affinity=r["solver_affinity"])
         if p03:nxt.update(classification="P03_NAV_COMPOSITION_DIAGNOSTIC_REVIEW",nav_composition=r["nav_composition"])
+        if p04:nxt.update(classification="P04_LAUNCH_PARTITION_DIAGNOSTIC_REVIEW",launch_partition=r["launch_partition"])
     elif p00 and not p01 and r["review"]=="PASS_P00_NATIVE_PRODUCT_QA_JOIN":
         need(set(r["phases"])=={"TO_TABLE","TO_RETURN","TO_HOME"} and r["detector"]["detector"]=="bullet" and r["terminal"]["exit_code"]==0 and r["first_error"] is None,"P00_PHASE")
         need(r["metric"]["result"] in ("RTF80_METRIC_PASS","RTF80_TARGET_NOT_MET") and all(v is True for v in r["dds_cross"]["checks"].values()) and r["strict_physics"]["strict_result"]["pass"] is True,"P00_QA")
@@ -51,7 +56,7 @@ def verify(raw,ledger,pin,job):
         need(r["review"].startswith("HOLD"),"I5_FULL_RESULT")
         nxt=dict(classification="REVIEW_ACTUAL_TERMINAL_RED_WITHOUT_REPEATING_SUCCESSFUL_PHASES",first_error=r.get("first_error"),review_error=r.get("review_error"))
     if p00 and r["review"].startswith("HOLD"):
-        need(e["next_detail"]==("I5_P03_TERMINAL_RED_REVIEW" if p03 else ("I5_P02_TERMINAL_RED_REVIEW" if p02 else ("I5_P01_TERMINAL_RED_REVIEW" if p01 else "I5_P00_TERMINAL_RED_REVIEW"))),"P00_RED_NEXT")
+        need(e["next_detail"]==("I5_P04_TERMINAL_RED_REVIEW" if p04 else "I5_P03_TERMINAL_RED_REVIEW" if p03 else ("I5_P02_TERMINAL_RED_REVIEW" if p02 else ("I5_P01_TERMINAL_RED_REVIEW" if p01 else "I5_P00_TERMINAL_RED_REVIEW"))),"P00_RED_NEXT")
     if not p00 and c["probe_scope"].get("collision_detector")=="bullet":
         comp=r.get("bullet_comparison",{})
         need(e["next_detail"] in ("I5_BULLET_FULL_OWNER_COMPARISON_REVIEW","I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"),"BULLET_NEXT")
