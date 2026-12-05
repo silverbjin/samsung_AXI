@@ -2906,7 +2906,7 @@
       "automatic_terminal_join": false,
       "product_acceptance": false
     },
-    "i5_next_detail": "I5_P04_LAUNCH_PARTITION_COMPARISON_REVIEW",
+    "i5_next_detail": "I5_P05_SOLVER_MASK_COMPONENT_CI_PENDING",
     "i5_gui_rx_direct_job": {
       "job_id": "job_4c1d4a3e6e17",
       "claim_id": "I5_GUI_RX_B_52f3a6c_20261205",
@@ -4658,7 +4658,7 @@
           "start_m": 0.032710822703271365,
           "end_m": 0.018649326392288147,
           "max_resampled_m": 0.04778996883371636,
-          "length_relative": 8.971669004827365e-05,
+          "length_relative": 0.00008971669004827365,
           "matched": true
         },
         "TO_HOME": {
@@ -4703,6 +4703,33 @@
       "run_id": "20261205T234553Z-431",
       "component_run": 47584041336,
       "job_id": "job_0b8e963c2130"
+    },
+    "i5_p04_partition_comparison": {
+      "status": "CLOSED_MATCHED_NO_GAIN",
+      "receipt_sha256": "92fc147d4998a3c09e2110ceca0cfeb1fb45074e5005c770d2938609dadb7ff2",
+      "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/p04_launch_partition_comparison_20261206.json",
+      "decision": "P04_NOT_PROMOTED_NO_OBSERVED_GAIN_KEEP_P02_DIAGNOSTIC",
+      "matched_static": true,
+      "all_routes_matched": true,
+      "delta_pp": {
+        "TO_TABLE": -0.7902152630187342,
+        "TO_RETURN": -0.0910038771535504,
+        "TO_HOME": -1.0900755257448047,
+        "ALL_ACTIVE": -0.24498055736936752
+      },
+      "product_acceptance": false,
+      "product_commit": "9655d72ac15ad9f78dbb4182fe4c0409477eb855"
+    },
+    "i5_p05_solver_mask": {
+      "status": "COMPONENT_PREPARATION",
+      "product_commit": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
+      "mask": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "product_acceptance": false
     }
   }
 }
