@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_DDS_D01_ACTUAL_PRODUCT_INSTRUMENTATION",
+    "status": "READY_MVP_I5_DDS_D01_ADMISSION_CI_JOIN",
     "claim": null,
     "job": null,
     "dispatch_authorized": false
@@ -2599,7 +2599,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "D01_ACTUAL_PRODUCT_STARTUP_DDS_MINIMAL_INSTRUMENTATION",
+      "next_detail": "I5_DDS_D01_ACTUAL_PRODUCT_ADMISSION_CI",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -3117,6 +3117,32 @@
         ],
         "next": "READY_MVP_I5_DDS_D01_ACTUAL_PRODUCT_INSTRUMENTATION",
         "dispatch_authorized": false,
+        "product_acceptance": false
+      },
+      "dds_d01": {
+        "status": "COMPONENT_CI_VERIFIED_ADMISSION_CODE_PENDING_CI",
+        "source_sha": "d370666991c59b7455d261ee7085a1289a628b8f",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_dds_d01_component.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_DDS_D01_COMPONENT_KO.md",
+        "component_ci": {
+          "run_id": 47508862511,
+          "job_id": 145639269512,
+          "artifact_id": 15928265301,
+          "zip_sha256": "25194b8eebe25799337d2a2b6acc83e319a9b2c899bbf4c49c194d750ce4ca0e",
+          "receipt_sha256": "12ffdb8f1b6e86f7054f6dbbb472b9f9ce53727a5595b79749ad3db2daa0ec68",
+          "conclusion": "success"
+        },
+        "g01_ci": {
+          "run_id": 47508862482,
+          "artifact_id": 15927793324,
+          "zip_sha256": "71a97c1a2e8566c62093ab5ad6699b913eafc37394e897f68b315c8a1738d4c2",
+          "receipt_sha256": "62b5248da50840368a960ecd7f82ee586475df859e116ffaffb5483265c119ff",
+          "terminal_artifact_id": 15927453410,
+          "terminal_zip_sha256": "fe79b2d5b79d798a6b98bdd71c33272e8729d656106b11e939d4e52f6f1f6026",
+          "terminal_receipt_sha256": "614f045f738717814156f7d1f54d27c1c4399cefcfea33d8a2c8d7b304c0c445",
+          "conclusion": "success"
+        },
+        "root_cause": "UNPROVEN",
         "product_acceptance": false
       }
     }

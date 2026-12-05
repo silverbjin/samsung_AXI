@@ -20,7 +20,7 @@ def check_probe_release(spec,ledger,row,parent,run):
     need(spec in (SPEC,BULLET_SPEC),"SPEC")
     p=ledger["integrated_profile"];i=p["i5"];prior=p["i3_preparation"]["integrated_route_wiring"]["terminal_join"]
     need(p["native_ingress"]=="LIVE_ROUTE_DIAGNOSTIC_PASS" and prior["source_sha"]==PRIOR_SOURCE and prior["proof"]["archive_sha256"]==PRIOR_ARCHIVE and prior["proof"]["independent_review_sha256"]==PRIOR_REVIEW and prior["proof"]["result"]=="PASS","PRIOR_ROUTE")
-    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"] in (("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION","I5_BULLET_FULL_OWNER_RETRY_ADMISSION","I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION") if spec==BULLET_SPEC else ("FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION",)),"GUI_REVIEW")
+    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"] in (("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION","I5_BULLET_FULL_OWNER_RETRY_ADMISSION","I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION","I5_DDS_D01_ACTUAL_PRODUCT_ADMISSION") if spec==BULLET_SPEC else ("FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION",)),"GUI_REVIEW")
     if spec==BULLET_SPEC:
         s=i["collision_screen"];o=i.get("ode_full_owner_reference",i["full_owner_terminal"])
         if i["next_detail"]=="I5_BULLET_FULL_OWNER_RETRY_ADMISSION":
@@ -29,6 +29,9 @@ def check_probe_release(spec,ledger,row,parent,run):
         if i["next_detail"]=="I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION":
             z=i["bullet_load_hash_red"];c=ledger["next"]["claim"]
             need(z["status"]=="CLOSED_LOAD_HASH_MISMATCH_BEFORE_MUTATION" and z["review_sha256"]=="be54edc05356f99d00ef583f143ef180590300b867f618fca3df564b7780762e" and z["fixture_mutation_calls"]==0 and z["stop_verified"] is True and z["native_qos_events"]==0 and c["repair_of"]=="job_4f3c344ae8d0" and c["repair_scope"]=="WORLD_MANIFEST_HASH_ONLY","BULLET_HASH_REPAIR")
+        if i["next_detail"]=="I5_DDS_D01_ACTUAL_PRODUCT_ADMISSION":
+            z=i["dds_actual_load"];d=i["dds_d01"];c=ledger["next"]["claim"];q=d["admission_ci"]
+            need(z["status"]=="CLOSED_BOTH_ARMS_EXACT_NO_MOTION_ROOT_CAUSE_UNPROVEN" and z["claim_closed"] is True and z["receipt_sha256"]=="44732cdcba1f87ec147e41cd8a664a61701d51a6ef01e7e59f385c824f8faf92" and z["raw_hashes_verified"]==128 and d["status"]=="ADMISSION_CI_VERIFIED" and d["root_cause"]=="UNPROVEN" and d["product_acceptance"] is False and q["conclusion"]=="success" and q["source_sha"]==parent and q["run_id"]==row["component_run"] and q["receipt_sha256"]==row["component_receipt_sha256"] and c["diagnostic_scope"]=="D01_EXISTING_LOCALHOST_OBSERVATION_ONLY" and c["transport"]=="LOCALHOST_DEFAULT" and c["prior_dds_receipt_sha256"]==z["receipt_sha256"],"DDS_D01_ADMISSION")
         need(s["review_sha256"]==BULLET_SPEC["collision_screen_sha256"] and s["status"]=="BULLET_ISOLATED_SCREEN_PASS_DIAGNOSTIC_FULL_ROUTE_ONLY" and s["product_acceptance"] is False and s["formal_physical"]=="HOLD" and o["review_sha256"]==BULLET_SPEC["ode_full_owner_review_sha256"] and o["status"]=="PASS_DIAGNOSTIC_PHASE_JOIN" and o["product_acceptance"] is False,"BULLET_PRIOR")
     red=i["full_owner_startup_red"]
     need(red["review_sha256"]==SPEC["startup_red_review_sha256"] and red["status"]=="CLOSED_STARTUP_RED_NO_GOAL_ARCHIVE_VERIFIED" and red["goals"]==0 and red["missing"]==["amcl","map","tf"] and red["product_acceptance"] is False,"STARTUP_RED")

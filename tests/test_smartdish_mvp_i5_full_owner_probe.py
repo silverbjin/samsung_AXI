@@ -66,6 +66,18 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(check_release(row,l,prior,P,R,H)["i5_server_probe"],BULLET_SPEC)
         i["bullet_load_hash_red"]["fixture_mutation_calls"]=1
         with self.assertRaisesRegex(ValueError,"BULLET_HASH_REPAIR"):check_release(row,l,prior,P,R,H)
+    def test_d01_explicit_admission_and_reject_unverified(self):
+        row,l,prior=self.bullet_rows();i=l["integrated_profile"]["i5"];c=l["next"]["claim"]
+        i["next_detail"]="I5_DDS_D01_ACTUAL_PRODUCT_ADMISSION"
+        h="44732cdcba1f87ec147e41cd8a664a61701d51a6ef01e7e59f385c824f8faf92"
+        i["dds_actual_load"]=dict(status="CLOSED_BOTH_ARMS_EXACT_NO_MOTION_ROOT_CAUSE_UNPROVEN",claim_closed=True,receipt_sha256=h,raw_hashes_verified=128)
+        i["dds_d01"]=dict(status="ADMISSION_CI_VERIFIED",root_cause="UNPROVEN",product_acceptance=False,admission_ci=dict(conclusion="success",source_sha=H,run_id=row["component_run"],receipt_sha256=row["component_receipt_sha256"]))
+        c.update(diagnostic_scope="D01_EXISTING_LOCALHOST_OBSERVATION_ONLY",transport="LOCALHOST_DEFAULT",prior_dds_receipt_sha256=h)
+        self.assertEqual(check_release(row,l,prior,P,R,H)["i5_server_probe"],BULLET_SPEC)
+        c["transport"]="SYSTEM_DEFAULT"
+        with self.assertRaisesRegex(ValueError,"DDS_D01_ADMISSION"):check_release(row,l,prior,P,R,H)
+        c["transport"]="LOCALHOST_DEFAULT";i["dds_d01"]["admission_ci"]["conclusion"]="failure"
+        with self.assertRaisesRegex(ValueError,"DDS_D01_ADMISSION"):check_release(row,l,prior,P,R,H)
     def test_bullet_probe_contact_scope(self):
         s=source(True);self.assertEqual(s.count("contacts(self)"),1);self.assertIn("%100!=0",s)
     def test_scope_source(self):
