@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
+    "status": "MVP_I5_DDS_D01_PREEXEC_RETRY_ADMITTED",
     "claim": {
       "id": "MVP_I5_DDS_D01_20261205T102558Z-421",
       "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
@@ -65,15 +65,8 @@
       "owner_acceptance": "HOLD",
       "motion_authorization": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY"
     },
-    "job": {
-      "id": "job_3526c9291942",
-      "kind": "SENTINELX_SCRIPT_RUN",
-      "release_sha": "a6563ab66fc811eaada554914c2d59e16356810b",
-      "source_sha": "a6563ab66fc811eaada554914c2d59e16356810b",
-      "status": "RUNNING",
-      "run_id": "20261205T102558Z-421"
-    },
-    "dispatch_authorized": false
+    "job": null,
+    "dispatch_authorized": true
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -3156,7 +3149,7 @@
         "product_acceptance": false
       },
       "dds_d01": {
-        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
+        "status": "PREEXEC_RETRY_ADMITTED",
         "source_sha": "d370666991c59b7455d261ee7085a1289a628b8f",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_dds_d01_component.json",
         "report": "docs/reports/tasks/2026-12-05_MVP_I5_DDS_D01_COMPONENT_KO.md",
@@ -3190,7 +3183,18 @@
         },
         "job_id": "job_3526c9291942",
         "release_sha": "a6563ab66fc811eaada554914c2d59e16356810b",
-        "run_id": "20261205T102558Z-421"
+        "run_id": "20261205T102558Z-421",
+        "dispatch_attempts": [
+          {
+            "job_id": "job_3526c9291942",
+            "status": "CLOSED_PREEXEC_SHELL_FAILURE",
+            "exit_code": 2,
+            "reason": "BASH_CRLF_PIPEFAIL",
+            "actual_product_started": false,
+            "run_directory_exists": false,
+            "archive_exists": false
+          }
+        ]
       }
     }
   },
