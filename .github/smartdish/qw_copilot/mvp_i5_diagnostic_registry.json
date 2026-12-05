@@ -1,0 +1,11 @@
+{
+  "scope": "ARCHIVE_GEOMETRY_SCREEN_ONLY_PHYSICAL_HOLD",
+  "product_branch": "feat/smartdish-mvp-runtime-lightweight",
+  "product_ledger": "docs/reports/smartdish/e/performance/MVP_RUNTIME_LIGHTWEIGHT_STATE.json",
+  "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_dart_phase_attribution.json",
+  "controller_ledger_write": true,
+  "product_write": false,
+  "local_dispatch": false,
+  "ai": false,
+  "product_acceptance": false
+}
