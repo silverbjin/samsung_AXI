@@ -2528,6 +2528,26 @@
         "group_other_delta_us": 253.92866,
         "formal_baab": "HOLD_INCOMPLETE",
         "next_detail": "LCP_ASSEMBLY_IMPULSE_ATTRIBUTION_AND_FULL_SERVER_BUDGET",
+        "automatic_terminal_join": "CONTROLLER_MIRROR_AND_READ_ONLY_SUCCESSOR_PASS",
+        "product_acceptance": false,
+        "automatic_run": 47482693191,
+        "automatic_duplicate_run": 47482819592
+      },
+      "gz_system_boundary": {
+        "status": "SYSTEM_CALLBACK_TRACE_PASS_CLOCK_AND_PHYSICAL_HOLD",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_gz_system_boundary.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_GZ_SYSTEM_BOUNDARY_KO.md",
+        "source_sha": "91011940d744b7aa567bc2f954668e8b7e3af5fa",
+        "review_sha256": "495f89baecfd7bf506f1a6c17b89571057db663d845b172965bf7fbcce856622",
+        "empty_physics_cpu_us": 176.825856,
+        "loaded_physics_cpu_us": 657.33545,
+        "empty_physics_minus_world_us": 58.065962,
+        "loaded_physics_minus_world_us": 100.688402,
+        "empty_contact_post_us": 15.123616,
+        "loaded_contact_post_us": 18.667098,
+        "clock_caution": true,
+        "formal_baab": "HOLD_INCOMPLETE",
+        "next_detail": "MATCHED_SUBSCRIBER_CONTACT_SERIALIZATION_AND_LCP_ASSEMBLY_CPU_RAW_CLOCK",
         "automatic_terminal_join": false,
         "product_acceptance": false
       }
