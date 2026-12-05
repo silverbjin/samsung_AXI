@@ -1,5 +1,5 @@
 name: SmartDish QW inert terminal relay probe
-run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_i5_diagnostic' && format('MVP I5 diagnostic {0}', inputs.receipt_event_id) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_i3_terminal' && format('MVP I3 terminal {0}', inputs.producer_run || inputs.receipt_event_id) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_next' && format('MVP next {0}', inputs.producer_run) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_native' && format('MVP native terminal {0}', inputs.producer_run) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'local_ack' && format('QW local ACK {0}', inputs.receipt_event_id) || 'SmartDish QW inert terminal relay probe' }}
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_i5_lcp' && format('MVP I5 LCP {0}', inputs.receipt_event_id) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_i5_diagnostic' && format('MVP I5 diagnostic {0}', inputs.receipt_event_id) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_i3_terminal' && format('MVP I3 terminal {0}', inputs.producer_run || inputs.receipt_event_id) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_next' && format('MVP next {0}', inputs.producer_run) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_native' && format('MVP native terminal {0}', inputs.producer_run) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'local_ack' && format('QW local ACK {0}', inputs.receipt_event_id) || 'SmartDish QW inert terminal relay probe' }}
 on:
   push:
     branches: [feat/smartdish-qw-copilot-continuation]
@@ -14,7 +14,7 @@ on:
         type: string
       producer_kind:
         type: choice
-        options: [inert, qualification, local_ack, contract_check, candidate_check, product_admission_check, repair_adapter_check, repair_run, mvp_native, mvp_next, mvp_i3_terminal, mvp_i5_diagnostic]
+        options: [inert, qualification, local_ack, contract_check, candidate_check, product_admission_check, repair_adapter_check, repair_run, mvp_native, mvp_next, mvp_i3_terminal, mvp_i5_diagnostic, mvp_i5_lcp]
         default: inert
       receipt_event_id:
         type: string
@@ -239,6 +239,38 @@ jobs:
         with:
           name: mvp-i5-diagnostic-${{ github.run_id }}
           path: mvp-i5-diagnostic.json
+          if-no-files-found: error
+  mvp-i5-lcp:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'mvp_i5_lcp'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    concurrency:
+      group: smartdish-mvp-level5-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_i5_lcp_continuation.py -v
+      - name: Receive independently reviewed LCP terminal
+        run: python3 scripts/smartdish_mvp_i5_lcp_continuation.py receive --proof "$PROOF" --review-job "$REVIEW_JOB"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROOF: ${{ inputs.receipt_commit }}
+          REVIEW_JOB: ${{ inputs.receipt_event_id }}
+      - name: Automatically execute bounded server cost budget from sealed evidence
+        run: python3 scripts/smartdish_mvp_i5_lcp_continuation.py next
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-i5-lcp-${{ github.run_id }}
+          path: |
+            mvp-i5-lcp-ack.json
+            mvp-i5-lcp-next.json
           if-no-files-found: error
   mvp-native-receiver:
     if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'mvp_native'

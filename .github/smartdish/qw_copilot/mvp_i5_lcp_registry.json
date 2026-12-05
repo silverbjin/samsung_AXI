@@ -1,0 +1,9 @@
+{
+  "events": [
+    "i5_lcp_group_screen"
+  ],
+  "controller_write": true,
+  "product_write": false,
+  "local_dispatch": false,
+  "ai": false
+}
