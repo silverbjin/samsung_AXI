@@ -34,10 +34,42 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_P00_COMPONENT_CI_JOIN",
-    "claim": null,
+    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "claim": {
+      "id": "MVP_I5_P00_20261205T140200Z-425",
+      "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
+      "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+      "run_id": "20261205T140200Z-425",
+      "tested_source_sha": "ca6d666743f9982027399959d682069683e4f91a",
+      "probe_scope": {
+        "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+        "prior_archive_sha256": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+        "prior_review_sha256": "f78816af7891f7864cf993fac935a363dfec3f180a2348238bbcddd9d6ddf2ee",
+        "gui_review_sha256": "5c3d413bf4eac88b1b815d0b1fa602807124f3c68884f946cff5fc86965f1ecf",
+        "sched_stride": 100,
+        "server_only": true,
+        "physical_hold_preserved": true,
+        "localization_startup": "EXPLICIT_MANAGER_ONCE",
+        "startup_red_review_sha256": "2271e67ed1376f08d1a1404f9a2a45ea04a71e623893aac42e9cf5d15ac3ea5c",
+        "collision_detector": "bullet",
+        "collision_screen_sha256": "29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c",
+        "ode_full_owner_review_sha256": "35bd7cf06171bdd1dd2067e95ec2a0543c4c3b753fa118866240e0522ee521b5",
+        "contact_stride": 100,
+        "attribution_enabled": false,
+        "detector_witness_stride": 1000
+      },
+      "component_run": 47527721470,
+      "component_receipt_sha256": "1a7382d2f03f7df087b6da5871f2f11112e8ba1b74c7f41b79e7f71d8ab1023c",
+      "diagnostic_scope": "P00_BULLET_NATIVE_PRODUCT_QA",
+      "transport": "LOCALHOST_DEFAULT",
+      "stop_odom_reliability": "RELIABLE",
+      "matched_collision_receipt_sha256": "e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536",
+      "product_acceptance": false,
+      "owner_acceptance": "HOLD",
+      "motion_authorization": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY"
+    },
     "job": null,
-    "dispatch_authorized": false
+    "dispatch_authorized": true
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2599,7 +2631,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_P00_NATIVE_PRODUCT_QA_COMPONENT",
+      "next_detail": "I5_P00_NATIVE_PRODUCT_QA_ADMISSION",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -3614,14 +3646,38 @@
         "next_detail": "I5_P00_NATIVE_RTF_PRODUCT_QA_BASELINE_IMPLEMENTATION"
       },
       "p00_product_qa": {
-        "status": "IMPLEMENTED_PENDING_CI",
+        "status": "ADMISSION_CI_VERIFIED",
         "scope": "P00_BULLET_NATIVE_PRODUCT_QA",
         "attribution_enabled": false,
         "detector_witness_stride": 1000,
         "passive_pose_writer": "COMPLETE_ROW_UNBUFFERED",
         "matched_collision_receipt_sha256": "e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536",
         "report": "docs/reports/tasks/2026-12-05_MVP_P00_NATIVE_PRODUCT_QA_KO.md",
-        "product_acceptance": false
+        "product_acceptance": false,
+        "admission_ci": {
+          "source_sha": "ca6d666743f9982027399959d682069683e4f91a",
+          "run_id": 47527721470,
+          "artifact_id": 15935907703,
+          "zip_sha256": "dec2c921959206e4a6ac00e2062001165ce021c68284eaa8c4beb66eeb98428c",
+          "receipt_sha256": "1a7382d2f03f7df087b6da5871f2f11112e8ba1b74c7f41b79e7f71d8ab1023c",
+          "conclusion": "success"
+        },
+        "local_component": {
+          "job": "script_job_329f73cd3eaf4ec282768eb23a77dea7",
+          "scope": "P00_LOCAL_BUILD_AND_WRITER_TEST",
+          "probe_sha256": "d7ecc80da7a648b04a12d06a6e53677b378210b0d91246ea277701a38f992ce9",
+          "observer_build": "PASS",
+          "writer_test": "PASS",
+          "product_acceptance": false
+        },
+        "g01_ci": {
+          "run_id": 47527721384,
+          "artifact_id": 15936285602,
+          "receipt_sha256": "6b0ce59a598042a68ce068db66372474043a71be747c872296cca18003834b47",
+          "terminal_artifact_id": 15935448926,
+          "terminal_receipt_sha256": "e4630f7fa78c64f907dabe5c49c1211182f1b520166e82dfac2f407d0d4b4eb4",
+          "conclusion": "success"
+        }
       }
     }
   },
