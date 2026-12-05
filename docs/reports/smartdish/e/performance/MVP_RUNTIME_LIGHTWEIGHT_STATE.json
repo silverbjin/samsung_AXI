@@ -34,9 +34,29 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
-    "claim": null,
-    "job": null
+    "status": "WAIT_MVP_I5_DDS_ACTUAL_LOAD_TERMINAL_JOIN",
+    "claim": {
+      "id": "I5_DDS_ACTUAL_LOAD_f791178",
+      "scope": "I5_ARCHIVED_LOADED_DDS_TRANSPORT_NO_MOTION",
+      "source_sha": "f79117807f8bc27dd4de783d5060fcb312a84cbc",
+      "participants": 32,
+      "archive_source": "34a27362e104d8c4b358b11e023f23012c19010d",
+      "archive_run": "20261204T100315Z-306023",
+      "duration_s": 12,
+      "arms": [
+        "LOCALHOST_DEFAULT",
+        "SYSTEM_DEFAULT_LOOPBACK_UDP"
+      ],
+      "component_review_sha256": "e1b9dd697f777063b8a90e8aeb23607e39462749c91a878e7e1cae28f84d2ac7",
+      "motion_authorized": false,
+      "product_acceptance": false
+    },
+    "job": {
+      "id": "job_ee176b93766a",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "source_sha": "f79117807f8bc27dd4de783d5060fcb312a84cbc",
+      "status": "RUNNING"
+    }
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
