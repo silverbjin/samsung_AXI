@@ -21,6 +21,34 @@ class TestStopOdomIngress(unittest.TestCase):
         q=OdomInbox();q.report_loss(1);q.fault("SECOND")
         with self.assertRaisesRegex(RuntimeError,"DDS_LOSS"):q.take()
         self.assertEqual(q.summary()["reported_lost"],1)
+    def test_loss_timestamp_and_post_fault_rejection_are_distinct(self):
+        q=OdomInbox(4)
+        q.observe(1,1.0)
+        self.assertEqual(q.take(),((1,1.0),))
+        q.observe(2,1.25)
+        q.report_loss(4,total_count=4,steady_ns=1500000000)
+        q.observe(3,1.75);q.observe(4,2.0)
+        q.report_loss(2,total_count=6,steady_ns=2100000000)
+        with self.assertRaisesRegex(RuntimeError,"DDS_LOSS"):q.take()
+        s=q.summary()
+        self.assertEqual(s["reported_lost"],6)
+        self.assertEqual(s["discarded_after_fault"],2)
+        self.assertEqual(s["loss_event_count"],2)
+        self.assertEqual(s["overflow_rejected"],0)
+        self.assertTrue(s["callback_accounting_exact"])
+        self.assertEqual(s["first_loss_event"],dict(steady_ns=1500000000,total_count=4,
+            total_count_change=4,received=2,drained=1,pending=1,previous_error=None,
+            last_receive_steady_ns=1250000000))
+
+    def test_overflow_and_later_rejection_are_distinct(self):
+        q=OdomInbox(1);q.observe(1,1.0);q.observe(2,1.25);q.observe(3,1.5)
+        s=q.summary()
+        self.assertEqual(s["reported_lost"],0)
+        self.assertEqual(s["overflow_rejected"],1)
+        self.assertEqual(s["discarded_after_fault"],1)
+        self.assertTrue(s["callback_accounting_exact"])
+        with self.assertRaisesRegex(RuntimeError,"OVERFLOW"):q.take()
+
     def test_original_stop_replay_boundary(self):
         # Synthetic zero-velocity fixture using the observed callback times,
         # NOT a claim that independent metadata includes actual velocities.

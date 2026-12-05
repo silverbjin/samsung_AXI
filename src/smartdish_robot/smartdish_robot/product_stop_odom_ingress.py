@@ -19,22 +19,40 @@ class OdomInbox:
         self.drained=0
         self.max_depth=0
         self.lost=0
+        # Distinct callback accounting; never treat post-fault rejection as DDS loss.
+        self.discarded_after_fault=0
+        self.overflow_rejected=0
+        self.last_receive_steady_ns=None
+        self.first_loss_event=None
+        self.loss_event_count=0
 
     def fault(self,reason):
         with self.lock:
             self.error=self.error or str(reason)
 
-    def report_loss(self,count):
+    def report_loss(self,count,total_count=None,steady_ns=None):
+        # Timestamp the original RMW event callback, not the later owner fault.
+        at=time.monotonic_ns() if steady_ns is None else steady_ns
         with self.lock:
             self.lost+=int(count)
             if count:
+                self.loss_event_count+=1
+                if self.first_loss_event is None:
+                    self.first_loss_event=dict(
+                        steady_ns=at,total_count=total_count,total_count_change=int(count),
+                        received=self.received,drained=self.drained,pending=len(self.rows),
+                        previous_error=self.error,last_receive_steady_ns=self.last_receive_steady_ns)
                 self.error=self.error or "MVP_STOP_ODOM_DDS_LOSS"
 
     def observe(self,msg,at):
         with self.lock:
             self.received+=1
-            if self.error:return
+            self.last_receive_steady_ns=int(at*1e9)
+            if self.error:
+                self.discarded_after_fault+=1
+                return
             if len(self.rows)>=self.capacity:
+                self.overflow_rejected+=1
                 self.error="MVP_STOP_ODOM_OVERFLOW"
                 return
             # Message owned by this subscription; no other writer.
@@ -52,7 +70,11 @@ class OdomInbox:
     def summary(self):
         with self.lock:
             return dict(capacity=self.capacity,received=self.received,drained=self.drained,
-                        pending=len(self.rows),max_depth=self.max_depth,reported_lost=self.lost,error=self.error)
+                        pending=len(self.rows),max_depth=self.max_depth,reported_lost=self.lost,error=self.error,
+                        discarded_after_fault=self.discarded_after_fault,overflow_rejected=self.overflow_rejected,
+                        loss_event_count=self.loss_event_count,
+                        first_loss_event=None if self.first_loss_event is None else dict(self.first_loss_event),
+                        callback_accounting_exact=self.received==self.drained+len(self.rows)+self.discarded_after_fault+self.overflow_rejected)
 
 class StopOdomIngress:
     def __init__(self):
@@ -69,7 +91,7 @@ class StopOdomIngress:
         try:
             self.sub=self.node.create_subscription(Odometry,"/odom",self.callback,
                 qos_profile_sensor_data,event_callbacks=SubscriptionEventCallbacks(
-                    message_lost=lambda e:self.inbox.report_loss(e.total_count_change)))
+                    message_lost=self.on_message_lost))
             if not self.executor.add_node(self.node):
                 raise RuntimeError("MVP_STOP_ODOM_EXECUTOR_ADD")
             self.thread=threading.Thread(target=self.work,name="mvp-stop-odom",daemon=True)
@@ -78,6 +100,10 @@ class StopOdomIngress:
             self.executor.shutdown(timeout_sec=2.)
             self.node.destroy_node()
             raise
+
+    def on_message_lost(self,event):
+        at=time.monotonic_ns()
+        self.inbox.report_loss(event.total_count_change,event.total_count,at)
 
     def callback(self,msg):
         self.inbox.observe(msg,time.monotonic())
