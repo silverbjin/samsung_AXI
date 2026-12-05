@@ -34,26 +34,9 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I5_DDS_TRANSPORT_COMPONENT_TERMINAL_JOIN",
-    "claim": {
-      "id": "I5_DDS_TRANSPORT_COMPONENT_f7209c0",
-      "scope": "I5_DDS_LOOPBACK_COMPONENT_NO_PRODUCT_MOTION",
-      "source_sha": "f7209c0b4bdd81dc25fb42aae011e61e19b24c91",
-      "participants": 16,
-      "arms": [
-        "LOCALHOST_DEFAULT",
-        "SYSTEM_DEFAULT_LOOPBACK_UDP"
-      ],
-      "motion_authorized": false,
-      "product_acceptance": false,
-      "prior_red_review_sha256": "1d09998eafb979fbde65df46719da334b5d28b00bdb570bd3c27c3e1ae241b9b"
-    },
-    "job": {
-      "id": "job_18fee8fae17b",
-      "kind": "SENTINELX_SCRIPT_RUN",
-      "source_sha": "f7209c0b4bdd81dc25fb42aae011e61e19b24c91",
-      "status": "RUNNING"
-    }
+    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "claim": null,
+    "job": null
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2615,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_DDS_TRANSPORT_COMPONENT_TERMINAL_JOIN",
+      "next_detail": "I5_DDS_ACTUAL_LOAD_TRANSPORT_QUALIFICATION",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -3070,6 +3053,18 @@
         "goals": 0,
         "product_acceptance": false,
         "physical": "HOLD"
+      },
+      "dds_transport_component": {
+        "status": "LOOPBACK_UDP_COMPONENT_FEASIBLE_BASELINE_ALSO_PASS_ROOT_CAUSE_UNPROVEN",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_dds_transport_component.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_DDS_TRANSPORT_COMPONENT_KO.md",
+        "review_sha256": "e1b9dd697f777063b8a90e8aeb23607e39462749c91a878e7e1cae28f84d2ac7",
+        "review_job": "script_job_9d0aec0c4ee94c21865f6a35ca0bb27a",
+        "job_id": "job_18fee8fae17b",
+        "xml_sha256": "b79a5748aad6e86876ca6a601bcfdbafbbb5e5bd7c9a7d61179b0f4305014379",
+        "product_acceptance": false,
+        "motion_authorized": false,
+        "next_detail": "I5_DDS_ACTUAL_LOAD_TRANSPORT_QUALIFICATION"
       }
     }
   },
