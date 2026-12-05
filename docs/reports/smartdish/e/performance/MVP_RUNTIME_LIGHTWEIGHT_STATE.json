@@ -2449,5 +2449,22 @@
       "report": "docs/reports/smartdish/e/performance/MVP_ECM_REVERSE_SCHEDSTAT_WATCHDOG_JOIN_EDU_KO.md"
     },
     "claim_closed": true
+  },
+  "i3_terminal_journal": {
+    "344796c0ceec0041c93209a21f4d765cb427135dcb50e425b0847ef3e71f5195": {
+      "event_id": "344796c0ceec0041c93209a21f4d765cb427135dcb50e425b0847ef3e71f5195",
+      "kind": "stationary",
+      "source_sha": "696198a0ae9a6ab5ce0b195ca0665322162f8159",
+      "run_id": "20261204T153204Z-306025",
+      "claim_id": "MVP_I3_STATIONARY_231b53c_306025",
+      "job_id": "job_31a7fb6d7cef",
+      "proof": {
+        "review_commit": "e7091ebef512375d658bec920b1e7c0fcb020704",
+        "receipt_sha256": "7fd2a81cd28c7e1f7a209eb35855f68b7f7bff1d58bc0317365b186df317e77c",
+        "review_sha256": "c1c2a01e0b7cfe83cb8686aed8d87824ff7e29bf94cc38b99be9cd375e9737e5",
+        "terminal_sha256": "a6b406f593649ff51d13340cf73cb38b03895765f922c579316bbdbb9096458d"
+      },
+      "next": "WAIT_MVP_I3_TEARDOWN_POLICY_COMPONENT_CI"
+    }
   }
 }
