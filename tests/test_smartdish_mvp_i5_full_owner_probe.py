@@ -91,6 +91,19 @@ class ProbeTests(unittest.TestCase):
         c["stop_odom_reliability"]="RELIABLE";i["next_detail"]="I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION"
         with self.assertRaisesRegex(ValueError,"DDS_D02_SCOPE"):check_release(row,l,prior,P,R,H)
 
+    def test_d03_repeat_requires_sealed_first_run_and_distinct_run(self):
+        row,l,prior=self.bullet_rows();i=l["integrated_profile"]["i5"];c=l["next"]["claim"]
+        h="f6655ff8b18dd25fd94bb2a65964bc0c5e08d643e225acf7e9649c779606c7b1"
+        i["next_detail"]="I5_DDS_D03_RELIABLE_STOP_REPEAT_ADMISSION"
+        i["dds_d02"]=dict(candidate_verdict="ONE_RUN_DDS_SCOPE_PASS_PENDING_REPEAT",terminal_review_sha256="1aa79a4fc079a157910554ce97e805a77b09dbcda0df43fc24fec82e1f0ccabd",cross_review_sha256=h,reported_lost=0,stop_reliable_verified=True,run_id="prior-run")
+        i["dds_d03"]=dict(status="ADMISSION_CI_VERIFIED",product_acceptance=False,root_cause="UNPROVEN",admission_ci=dict(conclusion="success",source_sha=H,run_id=row["component_run"],receipt_sha256=row["component_receipt_sha256"]))
+        c.update(diagnostic_scope="D03_STOP_ODOM_RELIABLE_REPEAT",transport="LOCALHOST_DEFAULT",stop_odom_reliability="RELIABLE",prior_cross_review_sha256=h,repeat_index=1)
+        self.assertTrue(check_release(row,l,prior,P,R,H)["dds_stop_reliable"])
+        i["dds_d02"]["run_id"]=c["run_id"]
+        with self.assertRaisesRegex(ValueError,"DDS_D03_ADMISSION"):check_release(row,l,prior,P,R,H)
+        i["dds_d02"]["run_id"]="prior-run";c["repeat_index"]=2
+        with self.assertRaisesRegex(ValueError,"DDS_D03_ADMISSION"):check_release(row,l,prior,P,R,H)
+
     def test_bullet_probe_contact_scope(self):
         s=source(True);self.assertEqual(s.count("contacts(self)"),1);self.assertIn("%100!=0",s)
     def test_scope_source(self):

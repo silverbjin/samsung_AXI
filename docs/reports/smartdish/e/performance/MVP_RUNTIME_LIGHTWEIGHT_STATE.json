@@ -34,9 +34,10 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "status": "READY_MVP_I5_DDS_D03_REPEAT_CI_JOIN",
     "claim": null,
-    "job": null
+    "job": null,
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2598,7 +2599,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_BULLET_FULL_OWNER_COMPARISON_REVIEW",
+      "next_detail": "I5_DDS_D03_RELIABLE_STOP_REPEAT_COMPONENT",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -2984,7 +2985,7 @@
               "samples": 429,
               "contact_count_mean": 9.771561771561771,
               "support_connected_samples": 0,
-              "max_penetration_m": 3.17730009556e-05,
+              "max_penetration_m": 0.0000317730009556,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             },
             "TO_RETURN": {
@@ -2998,7 +2999,7 @@
               "samples": 621,
               "contact_count_mean": 8.822866344605474,
               "support_connected_samples": 0,
-              "max_penetration_m": 5.10327554366e-05,
+              "max_penetration_m": 0.0000510327554366,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             }
           },
@@ -3022,9 +3023,9 @@
                   "previous_iteration": 69761,
                   "max_gap_ns": 1000000,
                   "minimum_clearance_m": 0.29728269273901453,
-                  "max_center_m": 0.0,
-                  "max_z_error_m": 0.0,
-                  "max_tilt_rad": 0.0,
+                  "max_center_m": 0,
+                  "max_z_error_m": 0,
+                  "max_tilt_rad": 0,
                   "minimum_mast_clearance_m": null,
                   "positive_support_steps": 44100,
                   "positive_tray_steps": 0,
@@ -3064,7 +3065,7 @@
                   "max_gap_ns": 1000000,
                   "minimum_clearance_m": 0.39724546970322167,
                   "max_center_m": 0.0030016617948048214,
-                  "max_z_error_m": 3.880006330814201e-05,
+                  "max_z_error_m": 0.00003880006330814201,
                   "max_tilt_rad": 0.0008946057770412103,
                   "minimum_mast_clearance_m": 0.010022786224361008,
                   "positive_support_steps": 64322,
@@ -3100,9 +3101,9 @@
                   "previous_iteration": 212116,
                   "max_gap_ns": 1000000,
                   "minimum_clearance_m": 0.3663695547776973,
-                  "max_center_m": 0.0,
-                  "max_z_error_m": 0.0,
-                  "max_tilt_rad": 0.0,
+                  "max_center_m": 0,
+                  "max_z_error_m": 0,
+                  "max_tilt_rad": 0,
                   "minimum_mast_clearance_m": null,
                   "positive_support_steps": 63345,
                   "positive_tray_steps": 0,
@@ -3465,7 +3466,19 @@
         "terminal_evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T104208Z-422.json",
         "stop_reliable_verified": true,
         "reported_lost": 0,
-        "candidate_verdict": "HOLD_PENDING_INDEPENDENT_D03_SCOPE"
+        "candidate_verdict": "ONE_RUN_DDS_SCOPE_PASS_PENDING_REPEAT",
+        "cross_review_evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_dds_d03_first_cross_review.json",
+        "cross_review_sha256": "f6655ff8b18dd25fd94bb2a65964bc0c5e08d643e225acf7e9649c779606c7b1",
+        "cross_review_job": "script_job_a6ecf4e78f394d65910033d32416e505",
+        "cross_matched": 8428
+      },
+      "dds_d03": {
+        "status": "IMPLEMENTED_PENDING_CI",
+        "scope": "D03_STOP_ODOM_RELIABLE_REPEAT",
+        "transport": "LOCALHOST_DEFAULT",
+        "root_cause": "UNPROVEN",
+        "prior_cross_review_sha256": "f6655ff8b18dd25fd94bb2a65964bc0c5e08d643e225acf7e9649c779606c7b1",
+        "product_acceptance": false
       }
     }
   },

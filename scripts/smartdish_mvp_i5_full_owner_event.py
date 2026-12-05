@@ -125,11 +125,30 @@ def main():
         except Exception as exc:
             r["bullet_comparison"]=dict(scope="BULLET_ROUTE_REVIEW",decision="HOLD_COMPARISON_INCOMPLETE",reason=repr(exc),physical="HOLD",product_acceptance=False)
         review_path.write_text(json.dumps(r,indent=2)+"\n")
-    if claim.get("diagnostic_scope") in ("D01_EXISTING_LOCALHOST_OBSERVATION_ONLY","D02_STOP_ODOM_RELIABLE_ONLY"):
+    if claim.get("diagnostic_scope") in ("D01_EXISTING_LOCALHOST_OBSERVATION_ONLY","D02_STOP_ODOM_RELIABLE_ONLY","D03_STOP_ODOM_RELIABLE_REPEAT"):
         try:r["dds_d01"]=dds_d01_review(root/"a04_live",archive,sidecar,a.source,a.run)
         except Exception as exc:r["dds_d01"]=dict(status="HOLD_D01_INDEPENDENT_JOIN_ERROR",reason=repr(exc),root_cause="UNPROVEN",product_acceptance=False)
         if r["dds_d01"]["status"]!="D01_BOUNDARY_JOINED_OBSERVATION_ONLY":
             r["phase_review_before_dds_join"]=r["review"];r["review"]="HOLD_DDS_D01_RAW_JOIN";complete=False
+        review_path.write_text(json.dumps(r,indent=2)+"\n")
+    if claim.get("diagnostic_scope")=="D03_STOP_ODOM_RELIABLE_REPEAT":
+        try:
+            from smartdish_mvp_i5_dds_cross_review import repeat_decision
+            first=ledger["integrated_profile"]["i5"]["dds_d02"]
+            raw=gh("contents/"+first["cross_review_evidence"]+"?ref="+a.product_head,"-H","Accept: application/vnd.github.raw+json")
+            need(hashlib.sha256(raw).hexdigest()==first["cross_review_sha256"],"D03_FIRST_CROSS_HASH")
+            first_review=remote(first["terminal_evidence"],a.product_head)
+            need(first_review["review_sha256"]==first["terminal_review_sha256"],"D03_FIRST_TERMINAL_HASH")
+            cross_path=out/"cross_review.json"
+            cmd=["bash","-c",'source /opt/ros/jazzy/setup.bash; exec "$@"',"dds-cross-review",sys.executable,str(pathlib.Path(__file__).with_name("smartdish_mvp_i5_dds_cross_review.py")),"--root",str(root/"a04_live"),"--archive",str(archive),"--sidecar",str(sidecar),"--review",str(review_path),"--source",a.source,"--run",a.run,"--out",str(cross_path)]
+            res=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=180)
+            (out/"cross_review.log").write_text(res.stdout)
+            need(res.returncode==0,"D03_CROSS_REVIEW_ERROR")
+            r["dds_d03_cross"]=json.loads(cross_path.read_text())
+            r["dds_d04"]=repeat_decision(json.loads(raw),first_review["review"],r["dds_d03_cross"],r)
+            r["dds_d04"]["cross_review_sha256"]=sha(cross_path)
+        except Exception as exc:
+            r["dds_d04"]=dict(decision="HOLD",root_cause="UNPROVEN",reason=repr(exc),product_acceptance=False)
         review_path.write_text(json.dumps(r,indent=2)+"\n")
     detail="I5_FULL_OWNER_PHASE_COST_OPTIMIZATION_SELECTION" if complete else "I5_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"
     if bullet:detail="I5_BULLET_FULL_OWNER_COMPARISON_REVIEW" if complete else "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"
@@ -137,14 +156,17 @@ def main():
     rp="docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_"+a.run+"_KO.md"
     event=dict(scope=SCOPE,source_sha=a.source,run_id=a.run,job_id=a.job,closed_claim=claim,closed_job=job,review=r,review_sha256=sha(review_path),terminal_event_mode=mode,worker_source_sha=a.product_head,physical="HOLD",owner_acceptance="HOLD",goal_pass=False,product_acceptance=False,next_detail=detail)
     i=ledger["integrated_profile"]["i5"];i["full_owner_terminal"]=dict(status=r["review"],scope=SCOPE,evidence=ep,report=rp,source_sha=a.source,run_id=a.run,job_id=a.job,review_sha256=event["review_sha256"],archive_sha256=r["archive_sha256"],terminal_event_mode=mode,physical="HOLD",product_acceptance=False,next_detail=detail)
-    if claim.get("diagnostic_scope") in ("D01_EXISTING_LOCALHOST_OBSERVATION_ONLY","D02_STOP_ODOM_RELIABLE_ONLY"):
-        key="dds_d02" if claim.get("diagnostic_scope")=="D02_STOP_ODOM_RELIABLE_ONLY" else "dds_d01"
+    if claim.get("diagnostic_scope") in ("D01_EXISTING_LOCALHOST_OBSERVATION_ONLY","D02_STOP_ODOM_RELIABLE_ONLY","D03_STOP_ODOM_RELIABLE_REPEAT"):
+        key={"D02_STOP_ODOM_RELIABLE_ONLY":"dds_d02","D03_STOP_ODOM_RELIABLE_REPEAT":"dds_d03"}.get(claim.get("diagnostic_scope"),"dds_d01")
         i[key].update(status=r["dds_d01"]["status"],terminal_job=a.job,terminal_review_sha256=event["review_sha256"],terminal_evidence=ep,root_cause="UNPROVEN",product_acceptance=False)
         if key=="dds_d02":
             o=r["dds_d01"].get("stop_odom",{})
             i[key]["stop_reliable_verified"]=o.get("requested_reliability")=="RELIABLE"
             i[key]["reported_lost"]=o.get("reported_lost")
             i[key]["candidate_verdict"]="HOLD_PENDING_INDEPENDENT_D03_SCOPE"
+        if key=="dds_d03":
+            i[key]["candidate_verdict"]=r["dds_d04"]["decision"]
+            i["dds_d04"]=dict(r["dds_d04"],terminal_evidence=ep,terminal_review_sha256=event["review_sha256"])
     if bullet:i["bullet_owner_terminal"]=dict(i["full_owner_terminal"],comparison=r.get("bullet_comparison",{}))
     i["next_detail"]=detail;ledger["next"]=dict(status=READY,claim=None,job=None)
     report="# I5 full Owner actual terminal review\n\n"+f"- Run {a.run}, job {a.job}, terminal exit {receipt['exit_code']}, event {mode}.\n- Review {r['review']}, original first error {r.get('first_error')}.\n- Product/physical/Owner acceptance HOLD; no performance promotion or automatic motion.\n- Next: {detail}.\n\n"
@@ -154,8 +176,10 @@ def main():
             report+=f"| {k} | {x['main_cpu_us']:.3f} | {x['physics_cpu_us']:.3f} | {x['main_outside_physics_cpu_us']:.3f} | {x['raw_wall_us']:.3f} | {x['scheduler']['wait_ns']:.3f} | {100*x['raw_rtf']:.2f}% |\n"
         report+="\nScheduler runtime/wait and RAW clocks are separate observations; residual is not a specific cause. Compare same phase with original archived route before selecting a safe optimization.\n"
     if bullet:report+="\n## Bullet vs ODE comparison\n\n"+"```json\n"+json.dumps(r.get("bullet_comparison",{}),ensure_ascii=False,indent=2)+"\n```\n"
-    if claim.get("diagnostic_scope") in ("D01_EXISTING_LOCALHOST_OBSERVATION_ONLY","D02_STOP_ODOM_RELIABLE_ONLY"):
+    if claim.get("diagnostic_scope") in ("D01_EXISTING_LOCALHOST_OBSERVATION_ONLY","D02_STOP_ODOM_RELIABLE_ONLY","D03_STOP_ODOM_RELIABLE_REPEAT"):
         report+="\\n## D01 DDS 수신 경계 독립 검수\\n\\n"+f"- 상태: {r['dds_d01']['status']}. 원본 아카이브 및 개별 파일 SHA256 대조. 근본 원인 미확정, mitigation 미판정.\\n- 기존 LOCALHOST, QoS, STOP 계약 유지. 새 계측 파일이 없거나 정합성이 부족하면 HOLD.\\n".replace("\\n","\n")
+    if claim.get("diagnostic_scope")=="D03_STOP_ODOM_RELIABLE_REPEAT":
+        report+="\n## D04 DDS 범위 한정 판정\n\n"+json.dumps(r["dds_d04"],ensure_ascii=False,indent=2)+"\n"
     report+="\n[Evidence]("+ep+")\n"
     need(head(CONTROLLER)==a.controller_head,"controller drift before commit")
     proof=put_commit(a.product_head,{LEDGER:json.dumps(ledger,indent=2)+"\n",ep:json.dumps(event,indent=2)+"\n",rp:report},"I5: terminal event independently reviewed and claim closed")
