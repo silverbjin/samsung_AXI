@@ -24,6 +24,13 @@ def verify(raw,ledger,pin,job):
     else:
         need(r["review"].startswith("HOLD"),"I5_FULL_RESULT")
         nxt=dict(classification="REVIEW_ACTUAL_TERMINAL_RED_WITHOUT_REPEATING_SUCCESSFUL_PHASES",first_error=r.get("first_error"),review_error=r.get("review_error"))
+    if c["probe_scope"].get("collision_detector")=="bullet":
+        comp=r.get("bullet_comparison",{})
+        need(e["next_detail"] in ("I5_BULLET_FULL_OWNER_COMPARISON_REVIEW","I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"),"BULLET_NEXT")
+        nxt["classification"]="REVIEW_BULLET_COMPARISON_WITH_EXISTING_ODE_REFERENCE" if r["review"]=="PASS_DIAGNOSTIC_PHASE_JOIN" else "REVIEW_BULLET_ACTUAL_RED"
+        nxt["bullet_decision"]=comp.get("decision","HOLD_TERMINAL")
+        if "delta_all_active_pp" in comp:
+            nxt.update(ode_all_active_native_rtf=comp["ode_all_active_native_rtf"],bullet_all_active_native_rtf=comp["bullet_all_active_native_rtf"],delta_all_active_pp=comp["delta_all_active_pp"],all_routes_matched=comp["all_routes_matched"])
     nxt.update(next_detail=e["next_detail"],local_dispatch=False,product_acceptance=False,physical="HOLD",ai_calls=0)
     return dict(event_id=sha(canonical(ident)),**ident,product_commit=pin,source_sha=e["source_sha"],review_sha256=e["review_sha256"],evidence_sha256=sha(raw),review=r["review"],next=NEXT,next_preparation=nxt,dispatch_authorized=False,product_acceptance=False)
 def transition(plan,event):
