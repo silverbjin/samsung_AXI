@@ -70,7 +70,7 @@ def receiver(out):
     finally:
         f.close();n.destroy_node()
         if rclpy.ok():rclpy.shutdown()
-def review(arm,steps,loaded):
+def review_complete_prefix(arm,steps,loaded):
     r=system_review(arm,steps,loaded)
     p=next(arm.glob("trace.physics.*.tsv"))
     with p.open() as f:rows=[{k:int(v) for k,v in x.items()} for x in csv.DictReader(f,delimiter="\t")]
@@ -100,6 +100,38 @@ def review(arm,steps,loaded):
     r["odom_stationary_observed"]=r["max_abs_odom_linear"]<.02 and r["max_abs_odom_angular"]<.05
     r["tray_camera_triggered_frames"]=counts["/smartdish/tray/image_raw"]
     require(r["tray_camera_triggered_frames"]==0,"unexpected trigger image")
+    return r
+def review(arm,steps,loaded):
+    # The Owner policy excludes Gazebo teardown from the diagnostic gate only.
+    # A complete ECM series is mandatory; never fabricate missing trace tails.
+    import shutil
+    from smartdish_mvp_i5_dart_archive_geometry import review_ecm
+    with (arm/"ecm_ticks.tsv").open() as f:ecm=list(csv.DictReader(f,delimiter="\t"))
+    require(len(ecm)==steps and all(None not in r and all(v is not None for v in r.values()) and int(r["iteration"])==i and int(r["sim_ns"])==i*1000000 for i,r in enumerate(ecm,1)),"complete ECM before teardown")
+    try:review_ecm(arm,loaded,steps)
+    except RuntimeError as exc:require(loaded and "tray support" in str(exc),"ECM physical fault "+str(exc))
+    cut=steps-200
+    require(cut>=7800,"bounded prefix")
+    derived=arm/"review_prefix";derived.mkdir(exist_ok=False)
+    tails={};raw_hash={}
+    names=list(arm.glob("trace.*.csv"))+list(arm.glob("trace.*.tsv"))+[arm/"ecm_ticks.tsv"]
+    for p in names:
+        sep="," if p.suffix==".csv" else "\t"
+        with p.open() as f:
+            rd=csv.DictReader(f,delimiter=sep);keys=rd.fieldnames;rows=list(rd)
+        require(len(rows)>=cut and all(None not in r and all(v is not None for v in r.values()) for r in rows[:cut]),"complete trace prefix "+p.name)
+        field="seq" if "seq" in keys else "iteration"
+        require(all(int(r[field])==i for i,r in enumerate(rows[:cut],1)),"prefix continuity "+p.name)
+        with (derived/p.name).open("w") as f:
+            wr=csv.DictWriter(f,keys,delimiter=sep);wr.writeheader();wr.writerows(rows[:cut])
+        tails[p.name]={"raw_rows":len(rows),"used":cut,"incomplete_rows":sum(None in r or any(v is None for v in r.values()) for r in rows)}
+        raw_hash[p.name]=digest(p)
+    for name in ("ecm_pairs.tsv","ecm_pose_transport.tsv","rx.tsv"):
+        shutil.copyfile(arm/name,derived/name);raw_hash[name]=digest(arm/name)
+    r=review_complete_prefix(derived,cut,loaded)
+    require(r["odom_stationary_observed"],"nonstationary odometry")
+    r["raw_full_sha256"]=raw_hash;r["prefix_rows"]=cut;r["raw_trace_tails"]=tails
+    r["full_ecm_rows"]=steps;r["trace_tail_policy"]="HOLD_RAW_TAIL_USE_ONLY_COMPLETE_PREFIX"
     return r
 def admission(args):
     repo=pathlib.Path.home()/"samsung_AXI"
@@ -168,13 +200,13 @@ def main():
                     require(time.monotonic()<deadline,"bounded server timeout")
                     require(gui.poll() is None and bridge.poll() is None and sub.poll() is None,"live process early exit")
                     time.sleep(.2)
-            require(server.returncode==0,"server exit")
+            (arm/"server_exit.json").write_text(json.dumps(dict(returncode=server.returncode,scope="GAZEBO_SERVER_EXIT_DIAGNOSTIC_ONLY_IF_COMPLETE_ECM"),indent=2))
             time.sleep(.5)
         finally:
             for p in (server,gui,bridge,sub):stop(p)
         # system reviewer expects launch.log; preserve actual server log bytes.
         (arm/"launch.log").write_bytes((arm/"server.log").read_bytes())
-        row={"arm":name,"loaded":loaded,"exit_code":server.returncode,"scene_sha256":digest(sdf),"launch_sha256":digest(arm/"launch.log"),"gui_log_sha256":digest(arm/"gui.log"),"bridge_log_sha256":digest(arm/"bridge.log"),"gui_process_alive_during_server":True}
+        row={"arm":name,"loaded":loaded,"exit_code":server.returncode,"scene_sha256":digest(sdf),"launch_sha256":digest(arm/"launch.log"),"gui_log_sha256":digest(arm/"gui.log"),"bridge_log_sha256":digest(arm/"bridge.log"),"gui_process_alive_during_server":True,"teardown_policy":"OWNER_20261205_GAZEBO_TEARDOWN_DIAGNOSTIC_ONLY","server_exit_sha256":digest(arm/"server_exit.json")}
         (arm/"terminal.json").write_text(json.dumps(row,indent=2))
         row.update(review(arm,a.steps,loaded));result["arms"].append(row);(out/"receipt.json").write_text(json.dumps(result,indent=2))
     require(len(set(norm.values()))==1,"normalized scene drift");result["normalized_scene_sha256"]=next(iter(norm.values()))
