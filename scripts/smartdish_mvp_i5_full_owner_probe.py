@@ -10,22 +10,26 @@ PRIOR_ARCHIVE="aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746"
 PRIOR_REVIEW="f78816af7891f7864cf993fac935a363dfec3f180a2348238bbcddd9d6ddf2ee"
 GUI_REVIEW="5c3d413bf4eac88b1b815d0b1fa602807124f3c68884f946cff5fc86965f1ecf"
 SPEC=dict(purpose=PURPOSE,prior_archive_sha256=PRIOR_ARCHIVE,prior_review_sha256=PRIOR_REVIEW,gui_review_sha256=GUI_REVIEW,sched_stride=100,server_only=True,physical_hold_preserved=True,localization_startup="EXPLICIT_MANAGER_ONCE",startup_red_review_sha256="2271e67ed1376f08d1a1404f9a2a45ea04a71e623893aac42e9cf5d15ac3ea5c")
+BULLET_SPEC=dict(SPEC,collision_detector="bullet",collision_screen_sha256="29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c",ode_full_owner_review_sha256="35bd7cf06171bdd1dd2067e95ec2a0543c4c3b753fa118866240e0522ee521b5",contact_stride=100)
 ENV=("SMARTDISH_I5_SERVER_PROBE_SO","SMARTDISH_I5_SERVER_PROBE_TRACE","SMARTDISH_I5_SERVER_PROBE_DART")
 def need(ok,code):
     if not ok:raise ValueError("I5_FULL_OWNER_"+code)
 def sha(p):
     with pathlib.Path(p).open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def check_probe_release(spec,ledger,row,parent,run):
-    need(spec==SPEC,"SPEC")
+    need(spec in (SPEC,BULLET_SPEC),"SPEC")
     p=ledger["integrated_profile"];i=p["i5"];prior=p["i3_preparation"]["integrated_route_wiring"]["terminal_join"]
     need(p["native_ingress"]=="LIVE_ROUTE_DIAGNOSTIC_PASS" and prior["source_sha"]==PRIOR_SOURCE and prior["proof"]["archive_sha256"]==PRIOR_ARCHIVE and prior["proof"]["independent_review_sha256"]==PRIOR_REVIEW and prior["proof"]["result"]=="PASS","PRIOR_ROUTE")
-    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"]=="FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION","GUI_REVIEW")
+    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"]==("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION" if spec==BULLET_SPEC else "FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION"),"GUI_REVIEW")
+    if spec==BULLET_SPEC:
+        s=i["collision_screen"];o=i["full_owner_terminal"]
+        need(s["review_sha256"]==BULLET_SPEC["collision_screen_sha256"] and s["status"]=="BULLET_ISOLATED_SCREEN_PASS_DIAGNOSTIC_FULL_ROUTE_ONLY" and s["product_acceptance"] is False and s["formal_physical"]=="HOLD" and o["review_sha256"]==BULLET_SPEC["ode_full_owner_review_sha256"] and o["status"]=="PASS_DIAGNOSTIC_PHASE_JOIN" and o["product_acceptance"] is False,"BULLET_PRIOR")
     red=i["full_owner_startup_red"]
     need(red["review_sha256"]==SPEC["startup_red_review_sha256"] and red["status"]=="CLOSED_STARTUP_RED_NO_GOAL_ARCHIVE_VERIFIED" and red["goals"]==0 and red["missing"]==["amcl","map","tf"] and red["product_acceptance"] is False,"STARTUP_RED")
     c=ledger["next"]["claim"]
     need(c["purpose"]==PURPOSE and c["tested_source_sha"]==parent and c["run_id"]==run and c["probe_scope"]==spec and c["product_acceptance"] is False and c["component_run"]==row["component_run"] and c["component_receipt_sha256"]==row["component_receipt_sha256"],"CLAIM")
     need(ledger["goal_pass"] is False and ledger["owner_acceptance"]=="HOLD" and ledger["product_acceptance"] is False,"HOLD")
-def source():
+def source(candidate=False):
     s=probe()
     snippet=r'''
 static void sched_sample(const Info& info){
@@ -59,19 +63,52 @@ static void sched_sample(const Info& info){
     s=s.replace("(unsigned long long)s.seq)<0)abort();","(unsigned long long)s.seq)<0)abort();\n if(info.iterations%1000==0)fflush(q);")
     s=s.replace("if(fprintf(output(),","FILE* q=output();\n if(fprintf(q,")
     s=s.replace("(unsigned long long)s.w)<0)abort();","(unsigned long long)s.w)<0)abort();\n if(s.seq%1000==0)fflush(q);")
+    if candidate:
+        from smartdish_mvp_i5_collision_candidate import source as contact_source
+        other=contact_source()
+        start=other.index("#include <dart/constraint/ConstraintSolver.hpp>")
+        end=other.index('extern "C" void _ZN4dart10constraint16ConstraintSolver5solveEv',start)
+        snippet=other[start:end].replace("%10!=0","%100!=0")
+        marker='extern "C" void _ZN4dart10constraint16ConstraintSolver5solveEv'
+        need(s.count(marker)==1,"CONTACT_PROBE")
+        s=s.replace(marker,snippet+marker).replace("++s.n;}else f(self);--s.solver;","++s.n;contacts(self);}else f(self);--s.solver;")
+        need(s.count("contacts(self)")==1,"CONTACT_INSERT")
     return s
-def compile_probe(out):
+def apply_collision_candidate(world,route):
+    # World override is a per-run derivative only. Default product SDF untouched.
+    import xml.etree.ElementTree as E
+    spec=route.get("i5_server_probe")
+    if spec==SPEC:return None
+    need(spec==BULLET_SPEC and route["product_acceptance"] is False and route["motion_authorization"]=="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY","COLLISION_SCOPE")
+    world=pathlib.Path(world);before=sha(world);root=E.parse(world).getroot();w=root.find("world")
+    need(w is not None and w.find("physics") is None,"COLLISION_ORIGINAL_PHYSICS")
+    original=E.tostring(root)
+    p=E.Element("physics",name="i5_candidate",type="dart")
+    E.SubElement(p,"max_step_size").text="0.001"
+    E.SubElement(p,"real_time_factor").text="1"
+    E.SubElement(E.SubElement(p,"dart"),"collision_detector").text="bullet"
+    w.insert(0,p);data=E.tostring(root,encoding="utf-8")
+    w.remove(p);need(E.tostring(root)==original,"COLLISION_WORLD_DRIFT")
+    world.write_bytes(data)
+    return dict(scope="I5_BULLET_DIAGNOSTIC_ONLY",before_sha256=before,after_sha256=sha(world),normalized_xml_sha256=hashlib.sha256(original).hexdigest(),detector="bullet",engine="dart",step_ns=1000000,real_time_factor=1,geometry_unchanged=True,product_acceptance=False)
+def compile_probe(out,candidate=False):
     out=pathlib.Path(out);out.mkdir(parents=True,exist_ok=False)
-    cpp=out/"probe.cpp";cpp.write_text(source());lib=out/"probe.so"
-    subprocess.run(["g++","-std=c++17","-O2","-fPIC","-shared","-Wformat=2","-Werror=format","-I"+ROOT+"/include/gz/sim8",str(cpp),"-ldl","-o",str(lib)],check=True,timeout=60)
+    cpp=out/"probe.cpp";cpp.write_text(source(candidate));lib=out/"probe.so"
+    args=["g++","-std=c++17","-O2","-fPIC","-shared","-Wformat=2","-Werror=format","-I"+ROOT+"/include/gz/sim8"]
+    if candidate:
+        from smartdish_mvp_i5_collision_candidate import DROOT
+        args+=["-I"+DROOT+"/include","-I/usr/include/eigen3",str(cpp),"-L"+DROOT+"/lib","-Wl,-rpath,"+DROOT+"/lib","-ldart"]
+    else:args+=[str(cpp)]
+    subprocess.run(args+["-ldl","-o",str(lib)],check=True,timeout=90)
     return lib
 def prepare_launch(out,route,env):
-    need(route.get("i5_server_probe")==SPEC and route["motion_authorization"]=="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY" and route["product_acceptance"] is False,"ROUTE")
+    spec=route.get("i5_server_probe")
+    need(spec in (SPEC,BULLET_SPEC) and route["motion_authorization"]=="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY" and route["product_acceptance"] is False,"ROUTE")
     need(env.get("SMARTDISH_E_MODEL_MODE")=="off" and env.get("SMARTDISH_MVP_I3_LIVE_ROUTE")=="1" and env.get("SMARTDISH_E_SOURCE_SHA")==route["source_sha"] and env.get("SMARTDISH_E_OWNER_PRODUCT_RUN")==route["run_id"],"ENV")
     need(not env.get("LD_PRELOAD") and not any(k in env for k in ENV),"ENV_CONFLICT")
     path=pathlib.Path(out).resolve()/"i5_server_probe"
-    lib=compile_probe(path)
+    lib=compile_probe(path,spec==BULLET_SPEC)
     e=dict(env);e.update(zip(ENV,(str(lib),str(path/"trace"),DART)))
-    receipt=dict(scope=PURPOSE,source_sha=route["source_sha"],run_id=route["run_id"],claim_id=route["claim_id"],spec=SPEC,probe_sha256=sha(lib),cpp_sha256=sha(path/"probe.cpp"),dart_sha256=sha(DART),physics_plugin_sha256=sha(PLUGIN),motion_authorization="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY",product_acceptance=False)
+    receipt=dict(scope=PURPOSE,source_sha=route["source_sha"],run_id=route["run_id"],claim_id=route["claim_id"],spec=spec,probe_sha256=sha(lib),cpp_sha256=sha(path/"probe.cpp"),dart_sha256=sha(DART),physics_plugin_sha256=sha(PLUGIN),motion_authorization="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY",product_acceptance=False)
     (path/"probe_manifest.json").write_text(json.dumps(receipt,indent=2)+"\n")
     return e,receipt

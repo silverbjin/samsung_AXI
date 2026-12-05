@@ -322,6 +322,10 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         loc_cfg,loc_grid=read_map(amcl_map)
         evidence["localization_map_sha256"]=sha(amcl_map.parent/loc_cfg["image"])
         evidence["separate_localization_map"]=bool(a.motion)
+        if i3_route is not None and i3_route.get("i5_server_probe") is not None:
+            from smartdish_mvp_i5_full_owner_probe import apply_collision_candidate
+            collision=apply_collision_candidate(static/"world.sdf",i3_route)
+            if collision is not None:evidence["i5_collision_candidate"]=collision
         evidence.update(world_sha256=sha(static/"world.sdf"),robot_sha256=sha(robot),bridge_sha256=sha(bridgefile),
                         map_sha256=sha(map_path.parent/cfg["image"]),params_sha256=sha(params),
                         map_static_screen=audit["original" if a.mode=="original" else "candidate"])
