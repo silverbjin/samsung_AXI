@@ -13,7 +13,7 @@ def probe():
     src=src.replace("static thread_local unsigned nesting[3]{};", "static thread_local unsigned nesting[3]{},publishing=0,sensor=0,serializing=0; static thread_local U cc[11]{};")
     src=src.replace("if(info.paused||info.dt<=decltype(info.dt)::zero())","if(info.paused||info.dt<=decltype(info.dt)::zero())")
     src=src.replace("U before=s.seq,w=now(CLOCK_MONOTONIC),c=now(CLOCK_THREAD_CPUTIME_ID);","if(i==2)for(auto &v:cc)v=0; U raw=now(CLOCK_MONOTONIC_RAW),before=s.seq,w=now(CLOCK_MONOTONIC),c=now(CLOCK_THREAD_CPUTIME_ID);")
-    src=src.replace("U dc=now(CLOCK_THREAD_CPUTIME_ID)-c,dw=now(CLOCK_MONOTONIC)-w;","U dc=now(CLOCK_THREAD_CPUTIME_ID)-c,dw=now(CLOCK_MONOTONIC)-w; U dr=now(CLOCK_MONOTONIC_RAW)-raw;")
+    src=src.replace("U dc=now(CLOCK_THREAD_CPUTIME_ID)-c,dw=now(CLOCK_MONOTONIC)-w;\n --nesting[i];","U dc=now(CLOCK_THREAD_CPUTIME_ID)-c,dw=now(CLOCK_MONOTONIC)-w; U dr=now(CLOCK_MONOTONIC_RAW)-raw;\n --nesting[i];")
     src=src.replace(r"world_calls\n",r"world_calls,raw_ns,"+",".join(FIELDS)+r"\n")
     # system trace is TSV, not CSV
     src=src.replace(r"world_calls,raw_ns,"+",".join(FIELDS)+r"\n",r"world_calls\traw_ns\t"+r"\t".join(FIELDS)+r"\n")
