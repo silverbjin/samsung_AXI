@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "claim": {
       "id": "MVP_I5_BULLET_HASH_REPAIR_20261205T090524Z-306031",
       "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
@@ -83,7 +83,12 @@
       "repair_of": "job_4f3c344ae8d0",
       "repair_scope": "WORLD_MANIFEST_HASH_ONLY"
     },
-    "job": null
+    "job": {
+      "id": "job_c7f676b67875",
+      "release_sha": "628aac843432a39ece7f5be5c1398bbe2296b75f",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "status": "RUNNING"
+    }
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
