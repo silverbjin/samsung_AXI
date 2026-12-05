@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "claim": {
       "id": "MVP_I5_P01_CONTACT_20261205T144737Z-427",
       "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
@@ -72,8 +72,15 @@
       "owner_acceptance": "HOLD",
       "motion_authorization": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY"
     },
-    "job": null,
-    "dispatch_authorized": true
+    "job": {
+      "id": "job_88ebcde4a235",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "release_sha": "9badfef2c8743295f3a41515e47f1d5b272e970f",
+      "source_sha": "9badfef2c8743295f3a41515e47f1d5b272e970f",
+      "status": "RUNNING",
+      "run_id": "20261205T144737Z-427"
+    },
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -3787,7 +3794,7 @@
         "dispatch_authorized": false
       },
       "p01_contact_native": {
-        "status": "ADMISSION_CI_VERIFIED",
+        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
         "scope": "P01_WITNESS_NATIVE_CONTACT_V1",
         "component_screen_sha256": "04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb",
         "component_screen_job": "script_job_b30e77592c7e474f81a3de1bac7e9e59",
@@ -3823,7 +3830,10 @@
           "terminal_zip_sha256": "b0f7c9af838d1fbd4a8d3ab637f2d46f317ebf65bf463591b5b05231646a9d88",
           "terminal_receipt_sha256": "cecffa937122b27b6e23b3e6ca76de9b39bcf8b1782783e63a5ec02fdd6d5c4d",
           "conclusion": "success"
-        }
+        },
+        "job_id": "job_88ebcde4a235",
+        "release_sha": "9badfef2c8743295f3a41515e47f1d5b272e970f",
+        "run_id": "20261205T144737Z-427"
       }
     }
   },
