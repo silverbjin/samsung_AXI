@@ -34,8 +34,28 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
-    "claim": null,
+    "status": "MVP_I5_COLLISION_SCREEN_CLAIMED",
+    "claim": {
+      "id": "I5_COLLISION_SCREEN_122e5d9",
+      "scope": "I5_ISOLATED_COLLISION_DETECTOR_SCREEN_NO_PRODUCT_PROMOTION",
+      "source_sha": "122e5d93255192ab246a87c7cf75f1b90f1573ef",
+      "steps": 3000,
+      "arms": [
+        "implicit",
+        "bullet",
+        "fcl"
+      ],
+      "motion_authorized": false,
+      "product_acceptance": false,
+      "owner_acceptance": "HOLD",
+      "prior_full_owner_review_sha256": "35bd7cf06171bdd1dd2067e95ec2a0543c4c3b753fa118866240e0522ee521b5",
+      "component": {
+        "job": "script_job_4d82fa8d7df64feda3126e0fcb705ff6",
+        "probe_sha256": "84ae96fac5391fa0fc079c075c3fea928db4c555cec9e91cfe0f654ae1e62216",
+        "normalized_scene_equal": true
+      },
+      "physical": "HOLD"
+    },
     "job": null
   },
   "goal_pass": false,
@@ -2818,6 +2838,28 @@
         "physical": "HOLD",
         "product_acceptance": false,
         "next_detail": "I5_FULL_OWNER_PHASE_COST_OPTIMIZATION_SELECTION"
+      },
+      "optimization_selection": {
+        "status": "ISOLATED_COLLISION_DETECTOR_SCREEN_ADMITTED",
+        "priority": "DART_SOLVER_CONTACT_MANIFOLD",
+        "baseline_review_sha256": "35bd7cf06171bdd1dd2067e95ec2a0543c4c3b753fa118866240e0522ee521b5",
+        "original_transport": "HOLD_E_TRANSPORT_DIAGNOSTICS_INCOMPLETE",
+        "main_delta_us": 1163.4579526616028,
+        "physics_delta_us": 1067.1381179642772,
+        "solver_delta_us": 807.5148831471618,
+        "solver_share_of_main_delta": 0.694063,
+        "product_physics_unchanged": true,
+        "scope": "I5_ISOLATED_COLLISION_DETECTOR_SCREEN_NO_PRODUCT_PROMOTION",
+        "automation_terminal": {
+          "run_id": 47498424995,
+          "artifact_id": 15923338016,
+          "zip_sha256": "95a3ae200bc7a7130595736a7ab3bfd0940872e35a986bd9633499824b6a9b9d",
+          "ack_sha256": "01ff5b0085f5e97019944cfb413ac6a14266796d7ad32d07158a77bb9a312cde",
+          "producer_job": "job_462d5ff301e3",
+          "event": "INOTIFY_TERMINAL_CLOSE",
+          "controller_commit": "df30227054a87854f33129d4ab87237c433d7fd5",
+          "automatic_local_dispatch": false
+        }
       }
     }
   },
