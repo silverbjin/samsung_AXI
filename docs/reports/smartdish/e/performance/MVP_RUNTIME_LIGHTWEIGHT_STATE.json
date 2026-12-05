@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "claim": {
       "id": "MVP_I5_P01_D06_20261205T150100Z-428",
       "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
@@ -74,8 +74,15 @@
       "p01_odom_writer_depth": 64,
       "prior_p01_red_review_sha256": "a9e029252eb24ecada112a1e72f7c883f36dd39865a1234bbb16dfc54c79a560"
     },
-    "job": null,
-    "dispatch_authorized": true
+    "job": {
+      "id": "job_ebce03101ce8",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "release_sha": "3e9379fb2a7c33bfe33fdca31629cecf90e9b6cc",
+      "source_sha": "3e9379fb2a7c33bfe33fdca31629cecf90e9b6cc",
+      "status": "RUNNING",
+      "run_id": "20261205T150100Z-428"
+    },
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -3789,7 +3796,7 @@
         "dispatch_authorized": false
       },
       "p01_contact_native": {
-        "status": "ADMISSION_CI_VERIFIED",
+        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
         "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
         "component_screen_sha256": "04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb",
         "component_screen_job": "script_job_b30e77592c7e474f81a3de1bac7e9e59",
@@ -3826,8 +3833,8 @@
           "terminal_receipt_sha256": "2283e73e66da9c1392ecc71e382beeb8ac4ecb5af03f9645506c1356c1549755",
           "conclusion": "success"
         },
-        "job_id": "job_88ebcde4a235",
-        "release_sha": "9badfef2c8743295f3a41515e47f1d5b272e970f",
+        "job_id": "job_ebce03101ce8",
+        "release_sha": "3e9379fb2a7c33bfe33fdca31629cecf90e9b6cc",
         "run_id": "20261205T150100Z-428",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T144737Z-427.json",
         "source_sha": "9badfef2c8743295f3a41515e47f1d5b272e970f",
@@ -3844,7 +3851,7 @@
         "physical_review": false
       },
       "p01_d06_writer": {
-        "status": "ADMISSION_CI_VERIFIED",
+        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
         "prior_review_sha256": "a9e029252eb24ecada112a1e72f7c883f36dd39865a1234bbb16dfc54c79a560",
         "prior_run_id": "20261205T144737Z-427",
         "prior_goals": 0,
@@ -3878,7 +3885,9 @@
           "terminal_receipt_sha256": "2283e73e66da9c1392ecc71e382beeb8ac4ecb5af03f9645506c1356c1549755",
           "conclusion": "success"
         },
-        "run_id": "20261205T150100Z-428"
+        "run_id": "20261205T150100Z-428",
+        "job_id": "job_ebce03101ce8",
+        "release_sha": "3e9379fb2a7c33bfe33fdca31629cecf90e9b6cc"
       },
       "p01_first_terminal": {
         "status": "HOLD_TERMINAL_REVIEW_INCOMPLETE",
