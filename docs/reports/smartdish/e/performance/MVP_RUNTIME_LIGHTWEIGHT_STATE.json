@@ -34,8 +34,41 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
-    "claim": null,
+    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "claim": {
+      "id": "MVP_I5_FULL_OWNER_20261205T075719Z-306027",
+      "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
+      "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+      "run_id": "20261205T075719Z-306027",
+      "tested_source_sha": "3ce9602a0c7d56fa8bb23bce1ef5c04cf9e2ef42",
+      "probe_scope": {
+        "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+        "prior_archive_sha256": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+        "prior_review_sha256": "f78816af7891f7864cf993fac935a363dfec3f180a2348238bbcddd9d6ddf2ee",
+        "gui_review_sha256": "5c3d413bf4eac88b1b815d0b1fa602807124f3c68884f946cff5fc86965f1ecf",
+        "sched_stride": 100,
+        "server_only": true,
+        "physical_hold_preserved": true
+      },
+      "component_run": 47496437670,
+      "component_receipt_sha256": "23a28687d3f9a726b0e112600d5aab1cfccd6eeb217e884525f7ca7636d44081",
+      "product_acceptance": false,
+      "owner_acceptance": "HOLD",
+      "motion_authorization": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY",
+      "local_component": {
+        "job": "script_job_d96201bd19f44202bfb7e83520c61407",
+        "receipt_sha256": "e5543d99aabe4d0e42988a52478cfe34139a96050c1f6c7ef344852a2c07b0e5",
+        "probe_sha256": "1b60019c1ee010c79d541a72f21349f4287ffc60379b0006211166bc30e5a523",
+        "scope": "SERVER_ONLY_LAUNCH_ABI_COMPONENT",
+        "physics_rows": 2000,
+        "world_rows": 2000,
+        "sched_rows": 20,
+        "sibling_env": "PASS",
+        "sched_read_cpu_mean_us": 11.77495,
+        "sched_read_raw_mean_us": 12.0367,
+        "product_acceptance": false
+      }
+    },
     "job": null
   },
   "goal_pass": false,
@@ -2717,6 +2750,38 @@
           "review_job": "script_job_a506affd7f0e44c087d49549b86e955d"
         },
         "causal_attribution": false
+      },
+      "full_owner_probe_preparation": {
+        "status": "COMPONENT_CI_AND_ACTUAL_ABI_PASS",
+        "source_sha": "3ce9602a0c7d56fa8bb23bce1ef5c04cf9e2ef42",
+        "component_ci": {
+          "run_id": 47496437670,
+          "artifact_id": 15922952586,
+          "zip_sha256": "48c497380433c0adab144dc28c914cc027c8e993302dbabf3df7ecc7b268c0c6",
+          "receipt_sha256": "23a28687d3f9a726b0e112600d5aab1cfccd6eeb217e884525f7ca7636d44081",
+          "conclusion": "success"
+        },
+        "local_component": {
+          "job": "script_job_d96201bd19f44202bfb7e83520c61407",
+          "receipt_sha256": "e5543d99aabe4d0e42988a52478cfe34139a96050c1f6c7ef344852a2c07b0e5",
+          "probe_sha256": "1b60019c1ee010c79d541a72f21349f4287ffc60379b0006211166bc30e5a523",
+          "scope": "SERVER_ONLY_LAUNCH_ABI_COMPONENT",
+          "physics_rows": 2000,
+          "world_rows": 2000,
+          "sched_rows": 20,
+          "sibling_env": "PASS",
+          "sched_read_cpu_mean_us": 11.77495,
+          "sched_read_raw_mean_us": 12.0367,
+          "product_acceptance": false
+        },
+        "prior_route_release_sha": "5bdaa70b2b133dc02ea644912f817b33e6c02169",
+        "prior_route_reused": true,
+        "product_acceptance": false,
+        "physical": "HOLD",
+        "failed_ci": 47496392030,
+        "failed_ci_reason": "TEST_ROOT_NAME_SHADOW",
+        "failed_local_launch_job": "script_job_f8f92da9431749cda9c9d69d321a3935",
+        "failed_local_launch_reason": "TEST_HARNESS_PYTHONPATH_REPLACED_ROS_METADATA_PATH_NO_SIM"
       }
     }
   },
