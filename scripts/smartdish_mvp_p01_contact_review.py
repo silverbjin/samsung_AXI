@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""P00 native product-QA performance review; never product or motion authority."""
+import argparse,csv,json,pathlib,subprocess
+from smartdish_mvp_i5_full_owner_review import verify_archive,need,sha,phase_windows
+from smartdish_mvp_i5_bullet_owner_review import strict_physics
+from smartdish_mvp_i5_dds_cross_review import inspect
+from smartdish_mvp_owner_ecm_review import review as existing_review
+from smartdish_mvp_i5_full_owner_probe import P00_SPEC
+LEGS=("TO_TABLE","TO_RETURN","TO_HOME")
+def js(p):return json.loads(p.read_text())
+def detector_rows(paths,phases):
+    need(bool(paths),"P00 detector files")
+    rows=[]
+    for p in paths:
+        with p.open() as f:rr=list(csv.DictReader(f,delimiter="\t"))
+        need(rr and all(None not in x and all(v is not None for v in x.values()) and x["detector"]=="bullet" and int(x["max_contacts"])==10000 for x in rr),"P00 effective detector")
+        calls=[int(x["calls"]) for x in rr]
+        need(calls[0]==1 and all(x==i*1000 for i,x in enumerate(calls[1:],1)),"P00 sparse detector sequence")
+        ts=[int(x["steady_ns"]) for x in rr];need(all(b>a for a,b in zip(ts,ts[1:])),"P00 detector time")
+        rows.extend(rr)
+    coverage={k:sum(v["steady_lo"]<=int(x["steady_ns"])<=v["steady_hi"] for x in rows) for k,v in phases.items()}
+    need(set(coverage)==set(LEGS) and all(x>0 for x in coverage.values()),"P00 detector coverage")
+    return dict(detector="bullet",rows=len(rows),active_window_samples=coverage,scope="SPARSE_SOLVER_IDENTITY_NOT_CPU_ATTRIBUTION")
+def main():
+    ap=argparse.ArgumentParser()
+    for k in ("root","archive","sidecar","terminal","out"):ap.add_argument("--"+k,type=pathlib.Path,required=True)
+    ap.add_argument("--source",required=True);ap.add_argument("--run",required=True);a=ap.parse_args()
+    root=a.root;s=root/"session";p=s/"i5_server_probe";term=js(a.terminal);e=js(s/"evidence.json")
+    need(term["source_sha"]==a.source and term["run_id"]==a.run and term["exit_code"]==0 and e["first_error"] is None,"P00 exact successful terminal")
+    work=pathlib.Path.home()/"samsung_AXI_e_product_recovery"/a.source
+    need(subprocess.check_output(["git","-C",str(work),"rev-parse","HEAD"],text=True).strip()==a.source,"P00 reviewer pin")
+    index=[l.split(maxsplit=1)[1].removeprefix("./") for l in (root/"SHA256SUMS").read_text().splitlines()]
+    need(len(index)==len(set(index)) and set(index)=={v.relative_to(root).as_posix() for v in root.rglob("*") if v.is_file()}-{"SHA256SUMS"},"P00 index set")
+    h,hashes=verify_archive(root,a.archive,a.sidecar,[root/x for x in index])
+    manifest=js(p/"probe_manifest.json")
+    need(manifest==e["i5_server_probe"] and manifest["spec"]==P00_SPEC and manifest["probe_sha256"]==sha(p/"probe.so") and manifest["cpp_sha256"]==sha(p/"probe.cpp"),"P00 probe identity")
+    need(not list(p.glob("trace.physics.*")) and not list(p.glob("trace.*.csv")) and not list(p.glob("trace.sched.*")) and not (p/"trace.contacts.tsv").exists(),"P00 full attribution disabled")
+    full=existing_review(root,work,a.source,a.run)
+    nav=[json.loads(x) for x in (s/"raw_stop/nav_events.jsonl").read_text().splitlines()];perf=js(s/"architecture_shadow/perf_native.json")
+    phases=phase_windows(e,perf["native_stats"],nav)
+    need(set(phases)==set(LEGS),"P00 phases")
+    for k,x in phases.items():
+        y=full["metric"]["windows"][k]
+        need(x["hi"]-x["lo"]==y["sim_ns"] and x["native_real_ns"]==y["real_ns"],"P00 metric agreement")
+    detector=detector_rows(list(p.glob("trace.detector.*.tsv")),phases)
+    physical=strict_physics(root,e,work);need(physical["strict_result"]["pass"],"P00 physical")
+    cross_view=dict(source_sha=a.source,run_id=a.run,archive_sha256=h,phases=phases,review="PASS_DIAGNOSTIC_PHASE_JOIN",raw_stop_review=full["stop"])
+    dds=inspect(root,a.archive,a.sidecar,cross_view,a.source,a.run)
+    release=js(work/"docs/reports/smartdish/e/performance/MVP_RUNTIME_LIGHTWEIGHT_STATE.json")["next"]["claim"]
+    depth=release.get("stop_odom_history_depth",5)
+    q=js(s/"mvp_stop_odom_ingress_receipt.json");g=js(s/"i5_dds_boundary.json")
+    pre=[x for x in g["snapshots"] if x.get("stage")=="PRE_ARM_AFTER_STARTUP_READY"]
+    need(len(pre)==1,"P00 depth graph stage")
+    sub=[x for x in pre[0]["topics"]["/odom"]["subscribers"] if x["node"]=="smartdish_mvp_stop_odom_ingress"]
+    need(q["requested_history_depth"]==depth and len(sub)==1,"P00 configured reader depth")
+    gq=sub[0]["qos"]
+    known=gq["history"]=="KEEP_LAST" and gq["depth"]==depth
+    unknown=gq["history"]=="UNKNOWN" and gq["depth"]==0
+    need(known or unknown,"P00 conflicting reader depth evidence")
+    dds["stop_odom_history_depth"]={"configured":depth,"graph_history":gq["history"],"graph_depth":gq["depth"],"effective":"GRAPH_VERIFIED" if known else "UNVERIFIED_RMW_GRAPH_UNAVAILABLE"}
+    need(all(v is True for v in dds["checks"].values()) and dds["consumption"]["max_guard_age_s"]<=.3,"P00 DDS")
+    # Independent witness receipt, unchanged full per-hit log and classifier.
+    from collections import Counter
+    from smartdish_a04_motion import contact_category
+    need(release.get("p01_contact_native") is True and depth==32,"P01 claim")
+    witness=e["moving"]["witness"];q=witness["contact_projection"]
+    cfg=js(s/"architecture_shadow/safety_config.json")
+    need(q["scope"]=="P01_WITNESS_NATIVE_CONTACT_V1" and q["projection_kind"]==2 and q["source_sha"]==a.source and q["run_id"]==a.run and q["library_sha256"]==cfg["contact_projection"]["library_sha256"] and q["library_sha256"]==sha(root/"contact_projection/libsmartdish_perf_projection.so") and q["complete"] is True and q["failed"]==0 and q["contact_counts"]==witness["contact_callback_counts"] and q["attempted"]==q["decoded"]==sum(q["contact_counts"].values())>0,"P01 projection receipt")
+    cats=Counter();sources=js(s/"static/contact_sources.json");rows=0
+    with (s/"contacts.jsonl").open() as f:
+        for line in f:
+            x=json.loads(line);rows+=1
+            need(x["topic"] in sources and x["category"]==contact_category(sources[x["topic"]],x["collision1"],x["collision2"]) and all(type(x[k]) is int and 0<=x[k]<(1<<64) for k in ("collision1_id","collision2_id")),"P01 contact row")
+            cats[x["category"]]+=1
+    need(rows>0 and dict(cats)==witness["contact_categories"],"P01 full hit count")
+    contact=dict(receipt=q,rows=rows,categories=dict(cats),log_sha256=sha(s/"contacts.jsonl"),scope="ORIGINAL_WITNESS_FIELDS_AND_FULL_HIT_ROWS")
+    n=sum(x["hi"]-x["lo"] for x in phases.values());d=sum(x["native_real_ns"] for x in phases.values())
+    result=dict(scope="P01_BULLET_CONTACT_NATIVE_DIAGNOSTIC",review="PASS_P01_CONTACT_NATIVE_DIAGNOSTIC_JOIN",contact_projection=contact,effective_qos_verified=known,source_sha=a.source,run_id=a.run,archive_sha256=h,terminal_sha256=sha(a.terminal),terminal=term,first_error=None,raw_hashes=hashes,phases=phases,native_active_aggregate=n/d,metric=full["metric"],existing_review=full,detector=detector,dds_cross=dds,strict_physics=physical,raw_stop_review=full["stop"],physical="HOLD",owner_acceptance="HOLD",goal_pass=False,product_acceptance=False)
+    need(not a.out.exists(),"P00 review exists");a.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+    print(json.dumps(dict(review=result["review"],native_active_aggregate=result["native_active_aggregate"],metric=result["metric"],detector=detector,review_sha256=sha(a.out))))
+if __name__=="__main__":main()

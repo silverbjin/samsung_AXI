@@ -22,7 +22,7 @@ def check_probe_release(spec,ledger,row,parent,run):
     need(spec in (SPEC,BULLET_SPEC,ODE_MATCHED_SPEC,P00_SPEC),"SPEC")
     p=ledger["integrated_profile"];i=p["i5"];prior=p["i3_preparation"]["integrated_route_wiring"]["terminal_join"]
     need(p["native_ingress"]=="LIVE_ROUTE_DIAGNOSTIC_PASS" and prior["source_sha"]==PRIOR_SOURCE and prior["proof"]["archive_sha256"]==PRIOR_ARCHIVE and prior["proof"]["independent_review_sha256"]==PRIOR_REVIEW and prior["proof"]["result"]=="PASS","PRIOR_ROUTE")
-    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"] in (("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION","I5_BULLET_FULL_OWNER_RETRY_ADMISSION","I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION","I5_DDS_D01_ACTUAL_PRODUCT_ADMISSION","I5_DDS_D02_RELIABLE_STOP_ADMISSION","I5_DDS_D03_RELIABLE_STOP_REPEAT_ADMISSION") if spec==BULLET_SPEC else (("I5_ODE_RELIABLE_MATCHED_ADMISSION",) if spec==ODE_MATCHED_SPEC else (("I5_P00_NATIVE_PRODUCT_QA_ADMISSION",) if spec==P00_SPEC else ("FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION",)))),"GUI_REVIEW")
+    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"] in (("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION","I5_BULLET_FULL_OWNER_RETRY_ADMISSION","I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION","I5_DDS_D01_ACTUAL_PRODUCT_ADMISSION","I5_DDS_D02_RELIABLE_STOP_ADMISSION","I5_DDS_D03_RELIABLE_STOP_REPEAT_ADMISSION") if spec==BULLET_SPEC else (("I5_ODE_RELIABLE_MATCHED_ADMISSION",) if spec==ODE_MATCHED_SPEC else (("I5_P00_NATIVE_PRODUCT_QA_ADMISSION","I5_P01_CONTACT_NATIVE_ADMISSION") if spec==P00_SPEC else ("FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION",)))),"GUI_REVIEW")
     if spec==BULLET_SPEC:
         s=i["collision_screen"];o=i.get("ode_full_owner_reference",i["full_owner_terminal"])
         if i["next_detail"]=="I5_BULLET_FULL_OWNER_RETRY_ADMISSION":
@@ -47,11 +47,16 @@ def check_probe_release(spec,ledger,row,parent,run):
         c=ledger["next"]["claim"];d=i["matched_ode_comparison"];q=d["admission_ci"];z=i["dds_active_route_closure"]
         need(z["status"]=="MITIGATION_VALIDATED_ACTIVE_ROUTE_ONLY" and z["receipt_sha256"]=="9919969e86c943225d30d51c00b29b1273270c5905ddf65187b0710b35ae08fd" and d["status"]=="ADMISSION_CI_VERIFIED" and d["product_acceptance"] is False and q["conclusion"]=="success" and q["source_sha"]==parent and q["run_id"]==row["component_run"] and q["receipt_sha256"]==row["component_receipt_sha256"] and c["diagnostic_scope"]=="I5_ODE_MATCHED_RELIABLE_STOP" and c["transport"]=="LOCALHOST_DEFAULT" and c["stop_odom_reliability"]=="RELIABLE" and c["dds_scope_receipt_sha256"]==z["receipt_sha256"],"ODE_MATCHED_ADMISSION")
     if spec==P00_SPEC:
-        c=ledger["next"]["claim"];d=i["p00_product_qa"];q=d["admission_ci"];m=i["matched_collision_result"];z=i["dds_active_route_closure"]
+        c=ledger["next"]["claim"];p01=c.get("p01_contact_native") is True
+        d=i["p01_contact_native"] if p01 else i["p00_product_qa"];q=d["admission_ci"];m=i["matched_collision_result"];z=i["dds_active_route_closure"]
+        need(i["next_detail"]==("I5_P01_CONTACT_NATIVE_ADMISSION" if p01 else "I5_P00_NATIVE_PRODUCT_QA_ADMISSION") and ("p01_contact_native" not in c or p01),"P01_FLAG_SCOPE")
         need(m["status"]=="BULLET_MATCHED_EFFECT_OBSERVED" and m["receipt_sha256"]=="e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536" and z["status"]=="MITIGATION_VALIDATED_ACTIVE_ROUTE_ONLY" and d["status"]=="ADMISSION_CI_VERIFIED" and d["product_acceptance"] is False and q["conclusion"]=="success" and q["source_sha"]==parent and q["run_id"]==row["component_run"] and q["receipt_sha256"]==row["component_receipt_sha256"] and c["diagnostic_scope"]=="P00_BULLET_NATIVE_PRODUCT_QA" and c["transport"]=="LOCALHOST_DEFAULT" and c["stop_odom_reliability"]=="RELIABLE" and c["matched_collision_receipt_sha256"]==m["receipt_sha256"],"P00_ADMISSION")
         depth=c.get("stop_odom_history_depth",5)
         need(type(depth) is int and depth in (5,32),"P00_HISTORY")
-        if depth==32:
+        if p01:
+            v=i["p00_archive_recovery"]
+            need(depth==32 and v["review_sha256"]=="38714b3af080b86805783138a02acfd2ee198194ae7615ec2af2ef3f370448b3" and v["run_id"]!=run and v["product_acceptance"] is False and d["component_screen_sha256"]=="04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb" and c["p01_screen_sha256"]==d["component_screen_sha256"] and c["prior_p00_archive_review_sha256"]==v["review_sha256"],"P01_CONTACT_ADMISSION")
+        elif depth==32:
             z=i["p00_dds_recurrence"]
             need(z["status"]=="CLOSED_PRE_GOAL_RELIABLE_DEPTH5_LOSS_ARCHIVE_VERIFIED" and z["review_sha256"]=="3065773c481da0ddc55a2f3289258043c55d2f3c81a5d817bee4a8663f673527" and z["archive_sha256"]=="8f6c50fd69e1d5c64319119b84ab783d83a2bd8ca15babac49f3535d0bbb5c4f" and z["reported_lost"]==2 and z["goals"]==0 and z["root_cause"]=="UNPROVEN" and c["prior_p00_red_review_sha256"]==z["review_sha256"] and c["run_id"]!=z["run_id"] and c["retry_index"]==1,"P00_D05_ADMISSION")
     red=i["full_owner_startup_red"]

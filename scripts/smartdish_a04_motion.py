@@ -186,7 +186,7 @@ def gate_paths(e):
             any(p["name"]=="ros_gz_bridge" for p in e["subscribers"]["/cmd_vel"]),"CHAIN_SUBSCRIBERS")
 
 class Witness:
-    def __init__(self,node,out,phys,geom,sources,buffer,state,clock,*,diagnostics=None,owner=None,compact_contact=False,fresh_bracket=False):
+    def __init__(self,node,out,phys,geom,sources,buffer,state,clock,*,diagnostics=None,owner=None,compact_contact=False,fresh_bracket=False,contact_projection=None):
         from rclpy.qos import qos_profile_sensor_data
         from ros_gz_interfaces.msg import Contacts
         from tf2_msgs.msg import TFMessage
@@ -197,6 +197,7 @@ class Witness:
         self.contact_health={};self.subs=[];self.active=False
         if type(compact_contact) is not bool:raise ValueError("MVP_CONTACT_COMPACT_TYPE")
         self.contact_detail=None
+        self.contact_projection=contact_projection
         if compact_contact:
             from smartdish_mvp_contact_detail import ContactDetail
             self.contact_detail=ContactDetail(full=False)
@@ -232,22 +233,28 @@ class Witness:
                         try:self.pending_poses.push(v)
                         except RuntimeError as exc:self.bad=str(exc)
         def cb(m,topic):
-            stamp=m.header.stamp.sec*10**9+m.header.stamp.nanosec
+            if self.contact_projection is None:
+                stamp=m.header.stamp.sec*10**9+m.header.stamp.nanosec
+                hits=((str(hit.collision1.name),str(hit.collision2.name),int(hit.collision1.id),int(hit.collision2.id)) for hit in m.contacts)
+            else:
+                try:stamp,hits=self.contact_projection.decode(m)
+                except Exception:
+                    self.bad="P01_CONTACT_PROJECTION_DECODE"
+                    raise
             self.counts[topic]+=1
             self.contact_health[topic]=stamp
-            for hit in m.contacts:
-                a,b=str(hit.collision1.name),str(hit.collision2.name)
+            for a,b,aid,bid in hits:
                 cat=contact_category(sources[topic],a,b)
                 self.categories[cat]=self.categories.get(cat,0)+1
                 row={"phase":self.phase,"topic":topic,"sim_ns":stamp,"category":cat,"collision1":a,"collision2":b,
-                     "collision1_id":int(hit.collision1.id),"collision2_id":int(hit.collision2.id)}
+                     "collision1_id":aid,"collision2_id":bid}
                 if self.contact_detail is None or self.contact_detail.retain(self.phase,topic,cat,stamp):
                     self.contacts.write(json.dumps(row)+"\n")
                 if self.active and (stamp<=0 or cat in ("UNEXPECTED","UNIDENTIFIED")):self.bad="CONTACT_"+cat
         for n in (ROBOT,*DISH_NAMES):
             self.subs.append(node.create_subscription(TFMessage,POSE_PREFIX+n,lambda m,n=n:pose(m,n),qos_profile_sensor_data))
         for topic in sources:
-            self.subs.append(node.create_subscription(Contacts,topic,lambda m,t=topic:cb(m,t),qos_profile_sensor_data))
+            self.subs.append(node.create_subscription(Contacts,topic,lambda m,t=topic:cb(m,t),qos_profile_sensor_data,raw=self.contact_projection is not None))
     def begin(self,phase,loaded_ids):
         self.phase=phase;self.active=True;self.loaded_ids=loaded_ids;self.last=None;self.last_dishes=None
         if self.diagnostics is not None:
@@ -395,6 +402,9 @@ class Witness:
         result={"pose_windows":getattr(self,"pose_windows",{}),"phase_summary":self.summary,"contact_callback_counts":self.counts,"contact_categories":self.categories,
                 "contact_last_header_ns":self.contact_health,
                 "contact_absence_proven":False,"contact_silence_policy":"EVENT_ONLY_NOT_NEGATIVE_EVIDENCE"}
+        if getattr(self,"contact_projection",None) is not None:
+            identity=self.diagnostics.identity
+            result["contact_projection"]=self.contact_projection.receipt(identity["source_sha"],identity["run_id"],self.counts)
         if getattr(self,"contact_detail",None) is not None:
             result["contact_detail"]=self.contact_detail.summary()
             save(self.out/"mvp_contact_detail_summary.json",result["contact_detail"])

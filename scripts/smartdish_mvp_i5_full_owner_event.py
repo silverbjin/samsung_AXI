@@ -106,7 +106,8 @@ def main():
     need(receipt["source_sha"]==a.source and receipt["run_id"]==a.run and type(receipt["exit_code"]) is int,"terminal identity")
     review_path=out/"review.json";archive=root/"a04-live.tar.gz";sidecar=root/"a04-live.tar.gz.sha256"
     p00=claim.get("diagnostic_scope")=="P00_BULLET_NATIVE_PRODUCT_QA"
-    reviewer="smartdish_mvp_p00_native_product_review.py" if p00 else "smartdish_mvp_i5_full_owner_review.py"
+    p01=p00 and claim.get("p01_contact_native") is True
+    reviewer="smartdish_mvp_p01_contact_review.py" if p01 else ("smartdish_mvp_p00_native_product_review.py" if p00 else "smartdish_mvp_i5_full_owner_review.py")
     cmd=[sys.executable,str(pathlib.Path(__file__).with_name(reviewer)),"--root",str(root/"a04_live"),"--archive",str(archive),"--sidecar",str(sidecar),"--terminal",str(term),"--source",a.source,"--run",a.run,"--out",str(review_path)]
     if p00:cmd=["bash","-c",'source /opt/ros/jazzy/setup.bash; exec "$@"',"p00-review",*cmd]
     res=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=240 if p00 else 180)
@@ -117,7 +118,7 @@ def main():
         review_path.write_text(json.dumps(r,indent=2)+"\n")
     r=json.loads(review_path.read_text())
     need(r["physical"]=="HOLD" and r["product_acceptance"] is False and r["source_sha"]==a.source and r["run_id"]==a.run,"review identity")
-    complete=r["review"]==("PASS_P00_NATIVE_PRODUCT_QA_JOIN" if p00 else "PASS_DIAGNOSTIC_PHASE_JOIN")
+    complete=r["review"]==("PASS_P01_CONTACT_NATIVE_DIAGNOSTIC_JOIN" if p01 else ("PASS_P00_NATIVE_PRODUCT_QA_JOIN" if p00 else "PASS_DIAGNOSTIC_PHASE_JOIN"))
     bullet=claim["probe_scope"].get("collision_detector")=="bullet"
     if bullet and complete and not p00:
         try:
@@ -156,6 +157,7 @@ def main():
     detail="I5_FULL_OWNER_PHASE_COST_OPTIMIZATION_SELECTION" if complete else "I5_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"
     if bullet:detail="I5_BULLET_FULL_OWNER_COMPARISON_REVIEW" if complete else "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"
     if p00:detail=("I5_P00_RTF80_OFF_REVIEW" if r["metric"]["result"]=="RTF80_METRIC_PASS" else "I5_P00_NEXT_OPTIMIZATION_SELECTION") if complete else "I5_P00_TERMINAL_RED_REVIEW"
+    if p01:detail=("I5_P01_RTF80_OFF_REVIEW" if r["metric"]["result"]=="RTF80_METRIC_PASS" else "I5_P01_CONTACT_NATIVE_COMPARISON_REVIEW") if complete else "I5_P01_TERMINAL_RED_REVIEW"
     matched_ode=claim.get("diagnostic_scope")=="I5_ODE_MATCHED_RELIABLE_STOP"
     if matched_ode:
         try:
@@ -184,7 +186,8 @@ def main():
             i[key]["candidate_verdict"]=r["dds_d04"]["decision"]
             i["dds_d04"]=dict(r["dds_d04"],terminal_evidence=ep,terminal_review_sha256=event["review_sha256"])
     if matched_ode:i["matched_ode_comparison"].update(dict(i["full_owner_terminal"],dds_scope_pass=r["matched_ode_dds"]["scope_pass"]))
-    if p00:i["p00_product_qa"].update(dict(i["full_owner_terminal"],native_active_aggregate=r.get("native_active_aggregate"),metric=r.get("metric"),detector=r.get("detector"),dds_scope_pass=complete,physical_review=r.get("strict_physics",{}).get("strict_result",{}).get("pass",False)))
+    if p00 and not p01:i["p00_product_qa"].update(dict(i["full_owner_terminal"],native_active_aggregate=r.get("native_active_aggregate"),metric=r.get("metric"),detector=r.get("detector"),dds_scope_pass=complete,physical_review=r.get("strict_physics",{}).get("strict_result",{}).get("pass",False)))
+    if p01:i["p01_contact_native"].update(dict(i["full_owner_terminal"],native_active_aggregate=r.get("native_active_aggregate"),metric=r.get("metric"),contact_projection=r.get("contact_projection"),effective_qos_verified=r.get("effective_qos_verified",False),dds_scope_pass=complete,physical_review=r.get("strict_physics",{}).get("strict_result",{}).get("pass",False)))
     if bullet and not p00:i["bullet_owner_terminal"]=dict(i["full_owner_terminal"],comparison=r.get("bullet_comparison",{}))
     i["next_detail"]=detail;ledger["next"]=dict(status=READY,claim=None,job=None)
     report="# I5 full Owner actual terminal review\n\n"+f"- Run {a.run}, job {a.job}, terminal exit {receipt['exit_code']}, event {mode}.\n- Review {r['review']}, original first error {r.get('first_error')}.\n- Product/physical/Owner acceptance HOLD; no performance promotion or automatic motion.\n- Next: {detail}.\n\n"

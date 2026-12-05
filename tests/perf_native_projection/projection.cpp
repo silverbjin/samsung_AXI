@@ -16,6 +16,7 @@ struct Output {
     if (cap-used<4) throw std::length_error("OUTPUT_BOUND");
     for (unsigned i=0;i<4;++i) p[used++]=static_cast<uint8_t>(v>>(8*i));
   }
+  void u64(uint64_t v) {u32(static_cast<uint32_t>(v));u32(static_cast<uint32_t>(v>>32));}
   void str(const std::string &s) {
     if (s.size()>std::numeric_limits<uint32_t>::max()) throw std::length_error("STRING_BOUND");
     u32(static_cast<uint32_t>(s.size()));
@@ -40,12 +41,12 @@ extern "C" int smartdish_project(int kind,const uint8_t *data,size_t n,uint8_t *
     if (kind==0) {
       const auto m=decode<rosgraph_msgs::msg::Clock>(data,n);
       w.u32(static_cast<uint32_t>(m.clock.sec));w.u32(m.clock.nanosec);w.u32(0);
-    } else if (kind==1) {
+    } else if (kind==1 || kind==2) {
       const auto m=decode<ros_gz_interfaces::msg::Contacts>(data,n);
       w.u32(static_cast<uint32_t>(m.header.stamp.sec));w.u32(m.header.stamp.nanosec);
       if (m.contacts.size()>std::numeric_limits<uint32_t>::max()) return -2;
       w.u32(static_cast<uint32_t>(m.contacts.size()));
-      for (const auto &c:m.contacts) {w.str(c.collision1.name);w.str(c.collision2.name);}
+      for (const auto &c:m.contacts) {w.str(c.collision1.name);w.str(c.collision2.name);if(kind==2){w.u64(c.collision1.id);w.u64(c.collision2.id);}}
     } else return -1;
     return static_cast<int>(w.used);
   } catch(const std::length_error &) {return -2;}

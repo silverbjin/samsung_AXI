@@ -374,7 +374,15 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         fresh_bracket=(e.get("mvp_owner_execution_profile")=="MVP_LIGHT_INTEGRATED" and
                        e.get("mvp_ecm_screen",{}).get("scope")=="OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY")
         e["mvp_fresh_bracket_policy"]=bool(fresh_bracket)
-        witness=Witness(node,out,phys,g,sources,buffer,state,clock,diagnostics=pose_diag,owner=owner,compact_contact=compact_qa,fresh_bracket=fresh_bracket)
+        contact_projection=None
+        if e.get("mvp_i3_route_admission",{}).get("p01_contact_native") is True:
+            require(owner is not None and ai_off and arch_shadow is not None and not compact_qa,"P01_WITNESS_SCOPE")
+            from smartdish_e_arch_contact_projection import WitnessProjection
+            from smartdish_e_arch_contact_admission import verify,LIBRARY
+            repo=Path(__file__).resolve().parents[1]
+            pinned=verify(out.parent,e["source_sha"],e["run_id"],repo,owner=True)
+            contact_projection=WitnessProjection(out.parent/"contact_projection"/LIBRARY,pinned["library_sha256"])
+        witness=Witness(node,out,phys,g,sources,buffer,state,clock,diagnostics=pose_diag,owner=owner,compact_contact=compact_qa,fresh_bracket=fresh_bracket,contact_projection=contact_projection)
         phase("DDS_OBSERVER_BEGIN")
         qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)
         def recv(key,msg):

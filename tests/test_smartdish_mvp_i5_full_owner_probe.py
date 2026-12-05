@@ -54,6 +54,14 @@ class ProbeTests(unittest.TestCase):
         i["p00_dds_recurrence"]=dict(status="CLOSED_PRE_GOAL_RELIABLE_DEPTH5_LOSS_ARCHIVE_VERIFIED",review_sha256="3065773c481da0ddc55a2f3289258043c55d2f3c81a5d817bee4a8663f673527",archive_sha256="8f6c50fd69e1d5c64319119b84ab783d83a2bd8ca15babac49f3535d0bbb5c4f",reported_lost=2,goals=0,root_cause="UNPROVEN",run_id="old")
         c.update(prior_p00_red_review_sha256=i["p00_dds_recurrence"]["review_sha256"],retry_index=1)
         self.assertEqual(check_release(row,l,prior,P,R,H)["stop_odom_history_depth"],32)
+        c["p01_contact_native"]=True;i["next_detail"]="I5_P01_CONTACT_NATIVE_ADMISSION"
+        i["p00_archive_recovery"]=dict(review_sha256="38714b3af080b86805783138a02acfd2ee198194ae7615ec2af2ef3f370448b3",run_id="p00-old",product_acceptance=False)
+        i["p01_contact_native"]=dict(i["p00_product_qa"],component_screen_sha256="04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb")
+        c.update(p01_screen_sha256=i["p01_contact_native"]["component_screen_sha256"],prior_p00_archive_review_sha256=i["p00_archive_recovery"]["review_sha256"])
+        self.assertTrue(check_release(row,l,prior,P,R,H)["p01_contact_native"])
+        c["p01_screen_sha256"]="bad"
+        with self.assertRaisesRegex(ValueError,"P01_CONTACT_ADMISSION"):check_release(row,l,prior,P,R,H)
+        c.pop("p01_contact_native");i["next_detail"]="I5_P00_NATIVE_PRODUCT_QA_ADMISSION"
         c["stop_odom_history_depth"]=64
         with self.assertRaisesRegex(ValueError,"P00_HISTORY"):check_release(row,l,prior,P,R,H)
         c.pop("stop_odom_history_depth")
