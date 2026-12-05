@@ -34,9 +34,10 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "status": "READY_MVP_I5_ODE_MATCHED_COMPONENT_CI_JOIN",
     "claim": null,
-    "job": null
+    "job": null,
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2598,7 +2599,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_BULLET_FULL_OWNER_COMPARISON_REVIEW",
+      "next_detail": "I5_ODE_RELIABLE_MATCHED_COMPONENT",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -3548,6 +3549,16 @@
         "owner_acceptance": "HOLD",
         "physical_acceptance": "HOLD_FORMAL",
         "next_detail": "I5_BULLET_FULL_OWNER_COMPARISON_REVIEW"
+      },
+      "matched_ode_comparison": {
+        "status": "IMPLEMENTED_PENDING_CI",
+        "scope": "I5_ODE_MATCHED_RELIABLE_STOP",
+        "reference_bullet_runs": [
+          "20261205T104208Z-422",
+          "20261205T105924Z-423"
+        ],
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_BULLET_COMPARISON_PLAN_KO.md",
+        "product_acceptance": false
       }
     }
   },

@@ -1,6 +1,6 @@
 import pathlib,sys,unittest,tempfile,json,hashlib
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/"scripts"));sys.path.insert(0,str(ROOT/"tests"))
-from smartdish_mvp_i5_full_owner_probe import SPEC,BULLET_SPEC,PURPOSE,source,apply_collision_candidate
+from smartdish_mvp_i5_full_owner_probe import SPEC,BULLET_SPEC,ODE_MATCHED_SPEC,PURPOSE,source,apply_collision_candidate
 from test_smartdish_mvp_i3_live_route import Tests as Legacy,P,H,R
 from smartdish_mvp_i3_live_route import check_release
 class ProbeTests(unittest.TestCase):
@@ -30,6 +30,16 @@ class ProbeTests(unittest.TestCase):
         l["integrated_profile"]["i5"]["next_detail"]="I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION"
         row["i5_server_probe"]=BULLET_SPEC.copy();l["next"]["claim"]["probe_scope"]=BULLET_SPEC.copy()
         return row,l,prior
+    def test_matched_ode_requires_exact_reliable_scope(self):
+        row,l,prior=self.rows();i=l["integrated_profile"]["i5"];c=l["next"]["claim"]
+        h="9919969e86c943225d30d51c00b29b1273270c5905ddf65187b0710b35ae08fd"
+        i["next_detail"]="I5_ODE_RELIABLE_MATCHED_ADMISSION"
+        i["dds_active_route_closure"]=dict(status="MITIGATION_VALIDATED_ACTIVE_ROUTE_ONLY",receipt_sha256=h)
+        i["matched_ode_comparison"]=dict(status="ADMISSION_CI_VERIFIED",product_acceptance=False,admission_ci=dict(conclusion="success",source_sha=H,run_id=row["component_run"],receipt_sha256=row["component_receipt_sha256"]))
+        row["i5_server_probe"]=ODE_MATCHED_SPEC.copy();c.update(probe_scope=ODE_MATCHED_SPEC.copy(),diagnostic_scope="I5_ODE_MATCHED_RELIABLE_STOP",transport="LOCALHOST_DEFAULT",stop_odom_reliability="RELIABLE",dds_scope_receipt_sha256=h)
+        self.assertTrue(check_release(row,l,prior,P,R,H)["dds_stop_reliable"])
+        c["stop_odom_reliability"]="BEST_EFFORT"
+        with self.assertRaisesRegex(ValueError,"ODE_MATCHED_ADMISSION"):check_release(row,l,prior,P,R,H)
     def test_bullet_exact(self):
         self.assertEqual(check_release(*self.bullet_rows(),P,R,H)["i5_server_probe"],BULLET_SPEC)
     def test_bullet_wrong_review(self):

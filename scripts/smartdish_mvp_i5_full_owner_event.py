@@ -152,6 +152,18 @@ def main():
         review_path.write_text(json.dumps(r,indent=2)+"\n")
     detail="I5_FULL_OWNER_PHASE_COST_OPTIMIZATION_SELECTION" if complete else "I5_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"
     if bullet:detail="I5_BULLET_FULL_OWNER_COMPARISON_REVIEW" if complete else "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"
+    matched_ode=claim.get("diagnostic_scope")=="I5_ODE_MATCHED_RELIABLE_STOP"
+    if matched_ode:
+        try:
+            r["matched_ode_dds"]=dds_d01_review(root/"a04_live",archive,sidecar,a.source,a.run)
+            o=r["matched_ode_dds"]["stop_odom"];g=r["matched_ode_dds"]["graph"]
+            pre=[x for x in g["snapshots"] if x.get("stage")=="PRE_ARM_AFTER_STARTUP_READY"]
+            need(r["matched_ode_dds"]["status"]=="D01_BOUNDARY_JOINED_OBSERVATION_ONLY" and o["requested_reliability"]=="RELIABLE" and o["reported_lost"]==0 and o["overflow_rejected"]==0 and o["discarded_after_fault"]==0 and len(pre)==1 and pre[0]["stop_odom_matched_count"]==1,"ODE_MATCHED_DDS")
+            r["matched_ode_dds"]["scope_pass"]=True
+        except Exception as exc:
+            r["matched_ode_dds"]=dict(scope_pass=False,reason=repr(exc))
+        detail="I5_BULLET_MATCHED_COMPARISON_REVIEW" if complete and r["matched_ode_dds"]["scope_pass"] else "I5_ODE_MATCHED_TERMINAL_RED_REVIEW"
+        review_path.write_text(json.dumps(r,indent=2)+"\n")
     ep="docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_"+a.run+".json"
     rp="docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_"+a.run+"_KO.md"
     event=dict(scope=SCOPE,source_sha=a.source,run_id=a.run,job_id=a.job,closed_claim=claim,closed_job=job,review=r,review_sha256=sha(review_path),terminal_event_mode=mode,worker_source_sha=a.product_head,physical="HOLD",owner_acceptance="HOLD",goal_pass=False,product_acceptance=False,next_detail=detail)
@@ -167,6 +179,7 @@ def main():
         if key=="dds_d03":
             i[key]["candidate_verdict"]=r["dds_d04"]["decision"]
             i["dds_d04"]=dict(r["dds_d04"],terminal_evidence=ep,terminal_review_sha256=event["review_sha256"])
+    if matched_ode:i["matched_ode_comparison"].update(dict(i["full_owner_terminal"],dds_scope_pass=r["matched_ode_dds"]["scope_pass"]))
     if bullet:i["bullet_owner_terminal"]=dict(i["full_owner_terminal"],comparison=r.get("bullet_comparison",{}))
     i["next_detail"]=detail;ledger["next"]=dict(status=READY,claim=None,job=None)
     report="# I5 full Owner actual terminal review\n\n"+f"- Run {a.run}, job {a.job}, terminal exit {receipt['exit_code']}, event {mode}.\n- Review {r['review']}, original first error {r.get('first_error')}.\n- Product/physical/Owner acceptance HOLD; no performance promotion or automatic motion.\n- Next: {detail}.\n\n"

@@ -39,6 +39,10 @@ def check_release(row,ledger,prior,pin,run,parent):
     if c.get("diagnostic_scope") in ("D02_STOP_ODOM_RELIABLE_ONLY","D03_STOP_ODOM_RELIABLE_REPEAT"):
         need(i5 is not None and i5.get("collision_detector")=="bullet" and c.get("stop_odom_reliability")=="RELIABLE","D02_SCOPE")
         result["dds_stop_reliable"]=True
+    if c.get("diagnostic_scope")=="I5_ODE_MATCHED_RELIABLE_STOP":
+        from smartdish_mvp_i5_full_owner_probe import ODE_MATCHED_SPEC
+        need(i5==ODE_MATCHED_SPEC and c.get("stop_odom_reliability")=="RELIABLE","ODE_MATCHED_SCOPE")
+        result["dds_stop_reliable"]=True
     return result
 def admit(env,pin,run,root=None):
     if not requested(env):return None

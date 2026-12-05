@@ -145,7 +145,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
     if fixture:e["owner_acceptance"]="NOT_APPLICABLE_CI_SYNTHETIC" if ci_fixture is not None else "NOT_APPLICABLE_SYNTHETIC";e["test4_opened"]=False
     mvp=state.get("_mvp_phase")
     dds_boundary=None
-    if owner is not None and ai_off and e.get("mvp_i3_route_admission",{}).get("i5_server_probe",{}).get("collision_detector")=="bullet":
+    if owner is not None and ai_off and (e.get("mvp_i3_route_admission",{}).get("i5_server_probe",{}).get("collision_detector")=="bullet" or e.get("mvp_i3_route_admission",{}).get("dds_stop_reliable") is True):
         from smartdish_mvp_i5_dds_boundary import ProductDDSBoundary
         dds_boundary=ProductDDSBoundary(node,phys.odom_ingress,out,e["source_sha"],e["run_id"])
     d_events=[];dds=[];workers=[];mailbox=OwnerMailbox();runtime=None;witness=None;ui=None;ui_log=None;c_proc=None;c_log=None;c=None;cap=None
