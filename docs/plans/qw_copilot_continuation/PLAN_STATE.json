@@ -15,7 +15,7 @@
   "units": [
     {
       "id": "U00",
-      "title": "읽기 전용 감사",
+      "title": "\uc77d\uae30 \uc804\uc6a9 \uac10\uc0ac",
       "depends_on": [],
       "status": "PRODUCT_BATCH_HANDOFF_HASH_AUDIT_PASS_FORMAL_HOLD",
       "evidence": [
@@ -235,7 +235,7 @@
     },
     {
       "id": "U04",
-      "title": "Local↔GitHub Relay",
+      "title": "Local\u2194GitHub Relay",
       "depends_on": [
         "U02",
         "U03"
@@ -510,7 +510,7 @@
     },
     {
       "id": "U05",
-      "title": "Copilot Worker·출고",
+      "title": "Copilot Worker\u00b7\ucd9c\uace0",
       "depends_on": [
         "U04"
       ],
@@ -683,7 +683,7 @@
     },
     {
       "id": "U06",
-      "title": "Reconciler·보고서",
+      "title": "Reconciler\u00b7\ubcf4\uace0\uc11c",
       "depends_on": [
         "U05"
       ],
@@ -918,7 +918,7 @@
     },
     {
       "id": "U07",
-      "title": "실제 장애 복구",
+      "title": "\uc2e4\uc81c \uc7a5\uc560 \ubcf5\uad6c",
       "depends_on": [
         "U06"
       ],
@@ -932,7 +932,7 @@
     },
     {
       "id": "U08",
-      "title": "연속 3사이클·동결",
+      "title": "\uc5f0\uc18d 3\uc0ac\uc774\ud074\u00b7\ub3d9\uacb0",
       "depends_on": [
         "U07"
       ],
@@ -945,7 +945,7 @@
     },
     {
       "id": "U09",
-      "title": "통합 후보 및 승인",
+      "title": "\ud1b5\ud569 \ud6c4\ubcf4 \ubc0f \uc2b9\uc778",
       "depends_on": [
         "U08"
       ],
@@ -2906,7 +2906,7 @@
       "automatic_terminal_join": false,
       "product_acceptance": false
     },
-    "i5_next_detail": "I5_BULLET_MATCHED_COMPARISON_REVIEW",
+    "i5_next_detail": "I5_P00_NATIVE_RTF_PRODUCT_QA_BASELINE_IMPLEMENTATION",
     "i5_gui_rx_direct_job": {
       "job_id": "job_4c1d4a3e6e17",
       "claim_id": "I5_GUI_RX_B_52f3a6c_20261205",
@@ -3529,7 +3529,7 @@
       "product_commit": "dc98f3792c33166fc82067e4baf7fe715e3b8a3b"
     },
     "i5_matched_ode_comparison": {
-      "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
+      "status": "CLOSED_MATCHED_COMPARISON",
       "source_sha": "0966379b334ebf49497af0bdad3d7617a7f8d4bc",
       "tested_source_sha": "6359fb402b7b5ed3050defb02a507f98d7ed8b07",
       "claim_id": "MVP_I5_ODE_MATCHED_20261205T133630Z-424",
@@ -3538,7 +3538,33 @@
       "component_receipt_sha256": "42f9b099703d8b280b37871b53a99ba4adad9639af35c3e1899a20addf5ad263",
       "scope": "I5_ODE_MATCHED_RELIABLE_STOP",
       "product_acceptance": false,
-      "job_id": "job_9bc06b15a461"
+      "job_id": "job_9bc06b15a461",
+      "terminal_commit": "c6f22c308f5fd079374b0978e517bdb8ae0badf6"
+    },
+    "i5_matched_collision_result": {
+      "status": "BULLET_MATCHED_EFFECT_OBSERVED",
+      "scope": "MATCHED_ODE_ONE_BULLET_TWO_ACTUAL_DIAGNOSTIC_NOT_FORMAL_BAAB",
+      "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_matched_collision_review_20261205.json",
+      "report": "docs/reports/tasks/2026-12-05_MVP_I5_BULLET_MATCHED_COMPARISON_KO.md",
+      "receipt_sha256": "e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536",
+      "reviewer_source": "5274a3ba9b16e3de943c259b3c8a34251fdb9a67",
+      "review_job": "script_job_1591904d419f46e681dbb981307e498c",
+      "matched_ode_run": "20261205T133630Z-424",
+      "bullet_runs": [
+        "20261205T104208Z-422",
+        "20261205T105924Z-423"
+      ],
+      "ode_rtf": 0.4753954830890231,
+      "bullet_mean_rtf": 0.5376521502301616,
+      "delta_pp": 6.2256667141138475,
+      "repeat_drift_pp": 0.11228477442641882,
+      "candidate": "BULLET_SELECTED_FOR_P00_DIAGNOSTIC_NOT_PRODUCT_PROMOTION",
+      "dds_frozen": true,
+      "formal_physical": "HOLD",
+      "owner_acceptance": "HOLD",
+      "product_acceptance": false,
+      "next_detail": "I5_P00_NATIVE_RTF_PRODUCT_QA_BASELINE_IMPLEMENTATION",
+      "product_commit": "31d740c5fbd77cd45d5da5ffb8034d80bfd0db93"
     }
   }
 }
