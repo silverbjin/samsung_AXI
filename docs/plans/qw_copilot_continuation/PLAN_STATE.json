@@ -2908,16 +2908,33 @@
     },
     "i5_next_detail": "GUI_STATIONARY_FULL_SERVER_RESIDUAL_AND_SAFE_OPTIMIZATION_ADMISSION",
     "i5_gui_rx_direct_job": {
+      "job_id": "job_4c1d4a3e6e17",
+      "claim_id": "I5_GUI_RX_B_52f3a6c_20261205",
+      "scope": "I5_GUI_RENDER_RX_BRIDGE_STATIONARY_NOT_FULL_OWNER",
+      "source_sha": "52f3a6ce34a061dca80ea63c14be4e8a83e974a6",
+      "release_sha": "f4e7ee0d25adfc6ec85595210a3e0dd196e6d184",
+      "product_wait_commit": "3aaa573c68755b2cc70a63205fcb7a7fb1e61bbd",
+      "status": "WAIT_TERMINAL_JOIN",
+      "motion_authorized": false,
+      "dispatch_authorized": false,
+      "product_acceptance": false
+    },
+    "i5_gui_rx_a_terminal": {
       "job_id": "job_acf021122cee",
       "claim_id": "I5_GUI_RX_84b09a0_20261205",
       "scope": "I5_GUI_RENDER_RX_BRIDGE_STATIONARY_NOT_FULL_OWNER",
       "source_sha": "84b09a05803db0ab6475e373cf06d754d0e56e06",
       "release_sha": "edfd7d892f41cb1bbfff9f77e09b07583287daef",
       "product_wait_commit": "27a9a9eca4ece98f52c29dc33a3ab45395ec9663",
-      "status": "WAIT_TERMINAL_JOIN",
+      "status": "FAILED_SERVER_EXIT_RAW_PREFIX_REVIEWED",
       "motion_authorized": false,
       "dispatch_authorized": false,
-      "product_acceptance": false
+      "product_acceptance": false,
+      "review_job": "script_job_43b273b152274d23be013c9bf91b1f6e",
+      "review_sha256": "84135874881940dcca6604c89bbdf56fdcfe247a57be262b3f8a3c5707fa0878",
+      "full_ecm_rows": 10000,
+      "complete_prefix": 9800,
+      "closed": true
     }
   }
 }
