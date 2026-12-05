@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "claim": {
       "id": "MVP_I5_P00_D05_20261205T140839Z-426",
       "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
@@ -71,8 +71,15 @@
       "owner_acceptance": "HOLD",
       "motion_authorization": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY"
     },
-    "job": null,
-    "dispatch_authorized": true
+    "job": {
+      "id": "job_6c598fd7bd9b",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "release_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+      "source_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+      "status": "RUNNING",
+      "run_id": "20261205T140839Z-426"
+    },
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -3649,7 +3656,7 @@
         "next_detail": "I5_P00_NATIVE_RTF_PRODUCT_QA_BASELINE_IMPLEMENTATION"
       },
       "p00_product_qa": {
-        "status": "ADMISSION_CI_VERIFIED",
+        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
         "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
         "attribution_enabled": false,
         "detector_witness_stride": 1000,
@@ -3681,9 +3688,9 @@
           "terminal_receipt_sha256": "e021c595a694da9c7cfae7d999b61180d08a520675bb9c985a05213335bdc256",
           "conclusion": "success"
         },
-        "job_id": "job_15eb43b53a24",
-        "release_sha": "5a77f4e121097db14944fa4bdc1b3ebafd9a5e20",
-        "run_id": "20261205T140200Z-425",
+        "job_id": "job_6c598fd7bd9b",
+        "release_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+        "run_id": "20261205T140839Z-426",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T140200Z-425.json",
         "source_sha": "5a77f4e121097db14944fa4bdc1b3ebafd9a5e20",
         "review_sha256": "3065773c481da0ddc55a2f3289258043c55d2f3c81a5d817bee4a8663f673527",
@@ -3701,7 +3708,8 @@
           "stop_tests": 10,
           "admission_tests": 27,
           "job": "script_job_24763d4374b34674a0b44030ba3fb537"
-        }
+        },
+        "stop_odom_history_depth": 32
       },
       "p00_dds_recurrence": {
         "status": "CLOSED_PRE_GOAL_RELIABLE_DEPTH5_LOSS_ARCHIVE_VERIFIED",
