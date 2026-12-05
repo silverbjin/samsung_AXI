@@ -2598,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_P00_TERMINAL_RED_REVIEW",
+      "next_detail": "I5_P01_SAFE_RUNTIME_COST_REDUCTION_PREPARATION",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -3692,6 +3692,62 @@
         "root_cause": "UNPROVEN",
         "candidate": "RELIABLE_READER_HISTORY_32_ONLY",
         "product_acceptance": false
+      },
+      "p00_archive_recovery": {
+        "status": "P00_ARCHIVE_QA_PASS_CONFIGURED_DEPTH_ONLY_EFFECTIVE_UNVERIFIED",
+        "run_id": "20261205T140839Z-426",
+        "source_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+        "job_id": "job_6c598fd7bd9b",
+        "original_terminal_review_sha256": "028e518ab981d58d7b37d217f0c6b217e3cc8b130f4de09abd5c3b71636d1a71",
+        "original_terminal_status": "HOLD_TERMINAL_REVIEW_INCOMPLETE",
+        "archive_sha256": "1c3d442de4b8d53ec02c5989001118304d3edd5f279866eaf1e7f847283075fb",
+        "review_job": "script_job_58b983f8155f44879bf95dbeb0b9c65e",
+        "review_sha256": "38714b3af080b86805783138a02acfd2ee198194ae7615ec2af2ef3f370448b3",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_p00_recovered_archive_20261205T140839Z-426.json",
+        "reviewer": "scripts/smartdish_mvp_p00_archive_recovery_review.py",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_P00_RECOVERED_ARCHIVE_P01_BUDGET_KO.md",
+        "native_rtf": {
+          "TO_TABLE": 0.6368769828925673,
+          "TO_RETURN": 0.46634303973709085,
+          "TO_HOME": 0.6307636634570063,
+          "ALL_ACTIVE": 0.559979806974028
+        },
+        "metric_result": "RTF80_TARGET_NOT_MET",
+        "stop_odom": {
+          "requested_reliability": "RELIABLE",
+          "received": 11077,
+          "drained": 10919,
+          "pending": 158,
+          "reported_lost": 0,
+          "max_depth": 158,
+          "overflow_rejected": 0,
+          "discarded_after_fault": 0,
+          "error": null
+        },
+        "dds_depth": {
+          "configured": 32,
+          "graph_history": "UNKNOWN",
+          "graph_depth": 0,
+          "effective": "UNVERIFIED_RMW_GRAPH_UNAVAILABLE"
+        },
+        "dds_cross_count": 8499,
+        "publisher_denominator": "NOT_MEASURED",
+        "root_cause": "UNPROVEN",
+        "physical": "HOLD_ORIGINAL_TAIL_DERIVATIVE_PASS",
+        "owner_acceptance": "HOLD",
+        "product_acceptance": false,
+        "dispatch_authorized": false,
+        "next_detail": "I5_P01_SAFE_RUNTIME_COST_REDUCTION_PREPARATION"
+      },
+      "p01_archive_budget": {
+        "status": "P01_ARCHIVE_BUDGET_READY",
+        "scope": "P01_READ_ONLY_P00_ARCHIVE_PROCESS_BUDGET_NOT_CAUSAL",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_p01_archive_budget_20261205T140839Z-426.json",
+        "receipt_sha256": "308e77a86422480930e9ec78e11b37024337a8606d859f7a3fb8c6d1c8950044",
+        "review_job": "script_job_2cadb80e60014dd784e731781d9a8308",
+        "next_detail": "I5_P01_SAFE_RUNTIME_COST_REDUCTION_PREPARATION",
+        "product_acceptance": false,
+        "dispatch_authorized": false
       }
     }
   },

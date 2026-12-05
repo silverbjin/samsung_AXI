@@ -1,0 +1,800 @@
+{
+  "scope": "P01_READ_ONLY_P00_ARCHIVE_PROCESS_BUDGET_NOT_CAUSAL",
+  "source_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+  "run_id": "20261205T140839Z-426",
+  "review_sha256": "38714b3af080b86805783138a02acfd2ee198194ae7615ec2af2ef3f370448b3",
+  "resource_sha256": "bbef6489606f6662614c884ac1ba027ebd65ac1c5276b6b7eb2fbe2743a6cd65",
+  "windows": {
+    "TO_TABLE": {
+      "native_rtf": 0.6368769828925673,
+      "sample_count": 33,
+      "coverage_wall_s": 65.721731742,
+      "observed_ms_per_1ms_sim": 1.5701619415702557,
+      "required_reduction_fraction": 0.20390377138429083,
+      "cpu_pressure_some_pct": 24.42059509783634,
+      "io_pressure_some_pct": 0.018120338104830335,
+      "processes": [
+        {
+          "pid": 1953,
+          "comm": "ruby",
+          "cpu_s": 96.94,
+          "mean_cores": 1.4750067813269399
+        },
+        {
+          "pid": 1846,
+          "comm": "python3",
+          "cpu_s": 84.03,
+          "mean_cores": 1.2785725173808826
+        },
+        {
+          "pid": 1944,
+          "comm": "ruby",
+          "cpu_s": 58.04,
+          "mean_cores": 0.883117326059579
+        },
+        {
+          "pid": 2518,
+          "comm": "python3",
+          "cpu_s": 41.77,
+          "mean_cores": 0.6355584202189631
+        },
+        {
+          "pid": 1946,
+          "comm": "parameter_bridg",
+          "cpu_s": 40.52,
+          "mean_cores": 0.6165388361808088
+        },
+        {
+          "pid": 2185,
+          "comm": "controller_serv",
+          "cpu_s": 30.55,
+          "mean_cores": 0.46483863389249036
+        },
+        {
+          "pid": 2495,
+          "comm": "rtf04_native_pr",
+          "cpu_s": 29.69,
+          "mean_cores": 0.4517531600742402
+        },
+        {
+          "pid": 2190,
+          "comm": "bt_navigator",
+          "cpu_s": 27.9,
+          "mean_cores": 0.4245171157316033
+        },
+        {
+          "pid": 2597,
+          "comm": "p4_native_ingre",
+          "cpu_s": 22.05,
+          "mean_cores": 0.3355054624330413
+        },
+        {
+          "pid": 1950,
+          "comm": "rviz2",
+          "cpu_s": 21.61,
+          "mean_cores": 0.328810568851611
+        },
+        {
+          "pid": 2187,
+          "comm": "planner_server",
+          "cpu_s": 21.58,
+          "mean_cores": 0.3283540988346953
+        },
+        {
+          "pid": 2195,
+          "comm": "lifecycle_manag",
+          "cpu_s": 20.05,
+          "mean_cores": 0.30507412797199446
+        },
+        {
+          "pid": 2189,
+          "comm": "behavior_server",
+          "cpu_s": 18.72,
+          "mean_cores": 0.2848372905553983
+        },
+        {
+          "pid": 2194,
+          "comm": "opennav_docking",
+          "cpu_s": 17.09,
+          "mean_cores": 0.26003575296964515
+        },
+        {
+          "pid": 2188,
+          "comm": "route_server",
+          "cpu_s": 16.82,
+          "mean_cores": 0.25592752281740383
+        },
+        {
+          "pid": 1943,
+          "comm": "robot_state_pub",
+          "cpu_s": 14.05,
+          "mean_cores": 0.21378012458885398
+        },
+        {
+          "pid": 2186,
+          "comm": "smoother_server",
+          "cpu_s": 13.98,
+          "mean_cores": 0.21271502788271734
+        },
+        {
+          "pid": 2183,
+          "comm": "amcl",
+          "cpu_s": 13.75,
+          "mean_cores": 0.20921542441969695
+        },
+        {
+          "pid": 2193,
+          "comm": "collision_monit",
+          "cpu_s": 12.11,
+          "mean_cores": 0.18426173016163855
+        },
+        {
+          "pid": 2184,
+          "comm": "lifecycle_manag",
+          "cpu_s": 12.02,
+          "mean_cores": 0.18289232011089143
+        },
+        {
+          "pid": 2191,
+          "comm": "waypoint_follow",
+          "cpu_s": 11.84,
+          "mean_cores": 0.18015350000939723
+        },
+        {
+          "pid": 1939,
+          "comm": "map_server",
+          "cpu_s": 11.62,
+          "mean_cores": 0.17680605321868206
+        },
+        {
+          "pid": 2192,
+          "comm": "velocity_smooth",
+          "cpu_s": 11.51,
+          "mean_cores": 0.1751323298233245
+        },
+        {
+          "pid": 2182,
+          "comm": "map_server",
+          "cpu_s": 11.07,
+          "mean_cores": 0.1684374362418942
+        },
+        {
+          "pid": 1940,
+          "comm": "lifecycle_manag",
+          "cpu_s": 5.27,
+          "mean_cores": 0.08018656630485839
+        },
+        {
+          "pid": 2521,
+          "comm": "python3",
+          "cpu_s": 2.95,
+          "mean_cores": 0.044886218330044074
+        },
+        {
+          "pid": 2622,
+          "comm": "python3",
+          "cpu_s": 0.71,
+          "mean_cores": 0.010803123733671625
+        },
+        {
+          "pid": 1947,
+          "comm": "static_transfor",
+          "cpu_s": 0.12,
+          "mean_cores": 0.0018258800676628098
+        },
+        {
+          "pid": 1914,
+          "comm": "ros2",
+          "cpu_s": 0.08,
+          "mean_cores": 0.0012172533784418733
+        },
+        {
+          "pid": 1941,
+          "comm": "sh",
+          "cpu_s": 0.0,
+          "mean_cores": 0.0
+        },
+        {
+          "pid": 1942,
+          "comm": "sh",
+          "cpu_s": 0.0,
+          "mean_cores": 0.0
+        }
+      ]
+    },
+    "TO_RETURN": {
+      "native_rtf": 0.46634303973709085,
+      "sample_count": 67,
+      "coverage_wall_s": 130.537053596,
+      "observed_ms_per_1ms_sim": 2.1443442161456248,
+      "required_reduction_fraction": 0.4170712003286364,
+      "cpu_pressure_some_pct": 21.1278661807065,
+      "io_pressure_some_pct": 0.027375368920610463,
+      "processes": [
+        {
+          "pid": 1953,
+          "comm": "ruby",
+          "cpu_s": 202.13,
+          "mean_cores": 1.548449229025603
+        },
+        {
+          "pid": 1846,
+          "comm": "python3",
+          "cpu_s": 164.82,
+          "mean_cores": 1.262630000138524
+        },
+        {
+          "pid": 1944,
+          "comm": "ruby",
+          "cpu_s": 114.93,
+          "mean_cores": 0.8804396670059494
+        },
+        {
+          "pid": 2518,
+          "comm": "python3",
+          "cpu_s": 83.12,
+          "mean_cores": 0.6367540687508442
+        },
+        {
+          "pid": 1946,
+          "comm": "parameter_bridg",
+          "cpu_s": 70.01,
+          "mean_cores": 0.536322814644449
+        },
+        {
+          "pid": 2185,
+          "comm": "controller_serv",
+          "cpu_s": 57.26,
+          "mean_cores": 0.4386493981794193
+        },
+        {
+          "pid": 2495,
+          "comm": "rtf04_native_pr",
+          "cpu_s": 57.25,
+          "mean_cores": 0.4385727915782703
+        },
+        {
+          "pid": 2190,
+          "comm": "bt_navigator",
+          "cpu_s": 50.93,
+          "mean_cores": 0.3901574196520752
+        },
+        {
+          "pid": 1950,
+          "comm": "rviz2",
+          "cpu_s": 43.0,
+          "mean_cores": 0.3294083849408842
+        },
+        {
+          "pid": 2597,
+          "comm": "p4_native_ingre",
+          "cpu_s": 41.84,
+          "mean_cores": 0.32052201920759527
+        },
+        {
+          "pid": 2195,
+          "comm": "lifecycle_manag",
+          "cpu_s": 38.15,
+          "mean_cores": 0.29225418338359843
+        },
+        {
+          "pid": 2187,
+          "comm": "planner_server",
+          "cpu_s": 37.42,
+          "mean_cores": 0.2866619014997183
+        },
+        {
+          "pid": 2189,
+          "comm": "behavior_server",
+          "cpu_s": 32.85,
+          "mean_cores": 0.25165268477460573
+        },
+        {
+          "pid": 2194,
+          "comm": "opennav_docking",
+          "cpu_s": 30.43,
+          "mean_cores": 0.23311388729653737
+        },
+        {
+          "pid": 2188,
+          "comm": "route_server",
+          "cpu_s": 29.46,
+          "mean_cores": 0.2256830469850802
+        },
+        {
+          "pid": 2186,
+          "comm": "smoother_server",
+          "cpu_s": 24.95,
+          "mean_cores": 0.1911334698668619
+        },
+        {
+          "pid": 2183,
+          "comm": "amcl",
+          "cpu_s": 24.76,
+          "mean_cores": 0.18967794444503008
+        },
+        {
+          "pid": 1943,
+          "comm": "robot_state_pub",
+          "cpu_s": 23.31,
+          "mean_cores": 0.17856998727841886
+        },
+        {
+          "pid": 2184,
+          "comm": "lifecycle_manag",
+          "cpu_s": 21.92,
+          "mean_cores": 0.16792166971870193
+        },
+        {
+          "pid": 2191,
+          "comm": "waypoint_follow",
+          "cpu_s": 21.9,
+          "mean_cores": 0.16776845651640382
+        },
+        {
+          "pid": 2193,
+          "comm": "collision_monit",
+          "cpu_s": 21.6,
+          "mean_cores": 0.16547025848193256
+        },
+        {
+          "pid": 2192,
+          "comm": "velocity_smooth",
+          "cpu_s": 21.32,
+          "mean_cores": 0.16332527364975935
+        },
+        {
+          "pid": 1939,
+          "comm": "map_server",
+          "cpu_s": 20.91,
+          "mean_cores": 0.16018440300264858
+        },
+        {
+          "pid": 2182,
+          "comm": "map_server",
+          "cpu_s": 20.06,
+          "mean_cores": 0.15367284190497993
+        },
+        {
+          "pid": 1940,
+          "comm": "lifecycle_manag",
+          "cpu_s": 10.74,
+          "mean_cores": 0.08227548963407201
+        },
+        {
+          "pid": 2521,
+          "comm": "python3",
+          "cpu_s": 5.95,
+          "mean_cores": 0.045580927683680494
+        },
+        {
+          "pid": 2622,
+          "comm": "python3",
+          "cpu_s": 1.43,
+          "mean_cores": 0.010954743964313125
+        },
+        {
+          "pid": 1947,
+          "comm": "static_transfor",
+          "cpu_s": 0.23,
+          "mean_cores": 0.0017619518264279854
+        },
+        {
+          "pid": 1914,
+          "comm": "ros2",
+          "cpu_s": 0.15,
+          "mean_cores": 0.0011490990172356426
+        },
+        {
+          "pid": 1941,
+          "comm": "sh",
+          "cpu_s": 0.0,
+          "mean_cores": 0.0
+        },
+        {
+          "pid": 1942,
+          "comm": "sh",
+          "cpu_s": 0.0,
+          "mean_cores": 0.0
+        }
+      ]
+    },
+    "TO_HOME": {
+      "native_rtf": 0.6307636634570063,
+      "sample_count": 55,
+      "coverage_wall_s": 101.668781576,
+      "observed_ms_per_1ms_sim": 1.5853798465804638,
+      "required_reduction_fraction": 0.21154542067874216,
+      "cpu_pressure_some_pct": 25.01579895593417,
+      "io_pressure_some_pct": 0.02832137806085121,
+      "processes": [
+        {
+          "pid": 1953,
+          "comm": "ruby",
+          "cpu_s": 149.33,
+          "mean_cores": 1.468789117811666
+        },
+        {
+          "pid": 1846,
+          "comm": "python3",
+          "cpu_s": 129.44,
+          "mean_cores": 1.273153843230041
+        },
+        {
+          "pid": 1944,
+          "comm": "ruby",
+          "cpu_s": 89.29,
+          "mean_cores": 0.8782440255099689
+        },
+        {
+          "pid": 2518,
+          "comm": "python3",
+          "cpu_s": 65.27,
+          "mean_cores": 0.6419866451454325
+        },
+        {
+          "pid": 1946,
+          "comm": "parameter_bridg",
+          "cpu_s": 62.3,
+          "mean_cores": 0.612774138081208
+        },
+        {
+          "pid": 2495,
+          "comm": "rtf04_native_pr",
+          "cpu_s": 46.03,
+          "mean_cores": 0.45274468019065817
+        },
+        {
+          "pid": 2185,
+          "comm": "controller_serv",
+          "cpu_s": 45.55,
+          "mean_cores": 0.4480234669277532
+        },
+        {
+          "pid": 2190,
+          "comm": "bt_navigator",
+          "cpu_s": 43.27,
+          "mean_cores": 0.42559770392895463
+        },
+        {
+          "pid": 1950,
+          "comm": "rviz2",
+          "cpu_s": 35.59,
+          "mean_cores": 0.35005829172247505
+        },
+        {
+          "pid": 2597,
+          "comm": "p4_native_ingre",
+          "cpu_s": 34.11,
+          "mean_cores": 0.3355012174951847
+        },
+        {
+          "pid": 2187,
+          "comm": "planner_server",
+          "cpu_s": 33.58,
+          "mean_cores": 0.33028821118406043
+        },
+        {
+          "pid": 2195,
+          "comm": "lifecycle_manag",
+          "cpu_s": 31.31,
+          "mean_cores": 0.3079608067949056
+        },
+        {
+          "pid": 2189,
+          "comm": "behavior_server",
+          "cpu_s": 28.82,
+          "mean_cores": 0.28346951299358614
+        },
+        {
+          "pid": 2194,
+          "comm": "opennav_docking",
+          "cpu_s": 26.64,
+          "mean_cores": 0.262027336091226
+        },
+        {
+          "pid": 2188,
+          "comm": "route_server",
+          "cpu_s": 25.94,
+          "mean_cores": 0.25514223341615627
+        },
+        {
+          "pid": 2186,
+          "comm": "smoother_server",
+          "cpu_s": 21.72,
+          "mean_cores": 0.21363490014645004
+        },
+        {
+          "pid": 1943,
+          "comm": "robot_state_pub",
+          "cpu_s": 21.69,
+          "mean_cores": 0.2133398243175185
+        },
+        {
+          "pid": 2183,
+          "comm": "amcl",
+          "cpu_s": 21.32,
+          "mean_cores": 0.2097005557606959
+        },
+        {
+          "pid": 2193,
+          "comm": "collision_monit",
+          "cpu_s": 18.89,
+          "mean_cores": 0.18579941361723948
+        },
+        {
+          "pid": 2184,
+          "comm": "lifecycle_manag",
+          "cpu_s": 18.61,
+          "mean_cores": 0.18304537254721157
+        },
+        {
+          "pid": 2191,
+          "comm": "waypoint_follow",
+          "cpu_s": 18.5,
+          "mean_cores": 0.18196342784112918
+        },
+        {
+          "pid": 2192,
+          "comm": "velocity_smooth",
+          "cpu_s": 18.11,
+          "mean_cores": 0.17812744206501888
+        },
+        {
+          "pid": 1939,
+          "comm": "map_server",
+          "cpu_s": 18.0,
+          "mean_cores": 0.1770454973589365
+        },
+        {
+          "pid": 2182,
+          "comm": "map_server",
+          "cpu_s": 17.14,
+          "mean_cores": 0.1685866569295651
+        },
+        {
+          "pid": 1940,
+          "comm": "lifecycle_manag",
+          "cpu_s": 8.18,
+          "mean_cores": 0.08045734268867225
+        },
+        {
+          "pid": 2521,
+          "comm": "python3",
+          "cpu_s": 4.61,
+          "mean_cores": 0.04534331904581652
+        },
+        {
+          "pid": 2622,
+          "comm": "python3",
+          "cpu_s": 1.17,
+          "mean_cores": 0.011507957328330872
+        },
+        {
+          "pid": 1947,
+          "comm": "static_transfor",
+          "cpu_s": 0.18,
+          "mean_cores": 0.001770454973589365
+        },
+        {
+          "pid": 1914,
+          "comm": "ros2",
+          "cpu_s": 0.12,
+          "mean_cores": 0.0011803033157262433
+        },
+        {
+          "pid": 1941,
+          "comm": "sh",
+          "cpu_s": 0.0,
+          "mean_cores": 0.0
+        },
+        {
+          "pid": 1942,
+          "comm": "sh",
+          "cpu_s": 0.0,
+          "mean_cores": 0.0
+        }
+      ]
+    },
+    "ALL_ACTIVE": {
+      "native_rtf": 0.559979806974028,
+      "sample_count": 174,
+      "coverage_wall_s": 332.102444174,
+      "observed_ms_per_1ms_sim": 1.7857786790629402,
+      "required_reduction_fraction": 0.300025241282465,
+      "cpu_pressure_some_pct": 22.903818184532042,
+      "io_pressure_some_pct": 0.025525557395652744,
+      "processes": [
+        {
+          "pid": 1953,
+          "comm": "ruby",
+          "cpu_s": 495.81,
+          "mean_cores": 1.4929429418478712
+        },
+        {
+          "pid": 1846,
+          "comm": "python3",
+          "cpu_s": 416.47,
+          "mean_cores": 1.254040755513973
+        },
+        {
+          "pid": 1944,
+          "comm": "ruby",
+          "cpu_s": 291.28,
+          "mean_cores": 0.8770787602134847
+        },
+        {
+          "pid": 2518,
+          "comm": "python3",
+          "cpu_s": 210.71,
+          "mean_cores": 0.634472897434027
+        },
+        {
+          "pid": 1946,
+          "comm": "parameter_bridg",
+          "cpu_s": 191.52,
+          "mean_cores": 0.5766895226451751
+        },
+        {
+          "pid": 2495,
+          "comm": "rtf04_native_pr",
+          "cpu_s": 147.39,
+          "mean_cores": 0.4438088384642458
+        },
+        {
+          "pid": 2185,
+          "comm": "controller_serv",
+          "cpu_s": 143.32,
+          "mean_cores": 0.43155358388422355
+        },
+        {
+          "pid": 2190,
+          "comm": "bt_navigator",
+          "cpu_s": 132.98,
+          "mean_cores": 0.40041861278903185
+        },
+        {
+          "pid": 1950,
+          "comm": "rviz2",
+          "cpu_s": 109.54,
+          "mean_cores": 0.3298379819891003
+        },
+        {
+          "pid": 2597,
+          "comm": "p4_native_ingre",
+          "cpu_s": 108.59,
+          "mean_cores": 0.3269774188807413
+        },
+        {
+          "pid": 2187,
+          "comm": "planner_server",
+          "cpu_s": 102.69,
+          "mean_cores": 0.30921181641830114
+        },
+        {
+          "pid": 2195,
+          "comm": "lifecycle_manag",
+          "cpu_s": 99.22,
+          "mean_cores": 0.2987632332751372
+        },
+        {
+          "pid": 2189,
+          "comm": "behavior_server",
+          "cpu_s": 89.19,
+          "mean_cores": 0.26856170908898896
+        },
+        {
+          "pid": 2194,
+          "comm": "opennav_docking",
+          "cpu_s": 82.03,
+          "mean_cores": 0.2470020966091464
+        },
+        {
+          "pid": 2188,
+          "comm": "route_server",
+          "cpu_s": 80.1,
+          "mean_cores": 0.24119063682058545
+        },
+        {
+          "pid": 2186,
+          "comm": "smoother_server",
+          "cpu_s": 67.28,
+          "mean_cores": 0.20258809045304607
+        },
+        {
+          "pid": 2183,
+          "comm": "amcl",
+          "cpu_s": 66.31,
+          "mean_cores": 0.19966730496345847
+        },
+        {
+          "pid": 1943,
+          "comm": "robot_state_pub",
+          "cpu_s": 65.39,
+          "mean_cores": 0.19689707542694238
+        },
+        {
+          "pid": 2184,
+          "comm": "lifecycle_manag",
+          "cpu_s": 58.3,
+          "mean_cores": 0.1755482412813999
+        },
+        {
+          "pid": 2193,
+          "comm": "collision_monit",
+          "cpu_s": 58.3,
+          "mean_cores": 0.1755482412813999
+        },
+        {
+          "pid": 2191,
+          "comm": "waypoint_follow",
+          "cpu_s": 57.78,
+          "mean_cores": 0.17398245936945603
+        },
+        {
+          "pid": 2192,
+          "comm": "velocity_smooth",
+          "cpu_s": 56.23,
+          "mean_cores": 0.1693152248242387
+        },
+        {
+          "pid": 1939,
+          "comm": "map_server",
+          "cpu_s": 56.06,
+          "mean_cores": 0.16880333458379554
+        },
+        {
+          "pid": 2182,
+          "comm": "map_server",
+          "cpu_s": 53.54,
+          "mean_cores": 0.16121531454899057
+        },
+        {
+          "pid": 1940,
+          "comm": "lifecycle_manag",
+          "cpu_s": 26.84,
+          "mean_cores": 0.08081843560879542
+        },
+        {
+          "pid": 2521,
+          "comm": "python3",
+          "cpu_s": 15.02,
+          "mean_cores": 0.04522700830268656
+        },
+        {
+          "pid": 2622,
+          "comm": "python3",
+          "cpu_s": 3.69,
+          "mean_cores": 0.011111029336678657
+        },
+        {
+          "pid": 1947,
+          "comm": "static_transfor",
+          "cpu_s": 0.59,
+          "mean_cores": 0.0017765602462440128
+        },
+        {
+          "pid": 1914,
+          "comm": "ros2",
+          "cpu_s": 0.38,
+          "mean_cores": 0.0011442252433436016
+        },
+        {
+          "pid": 1941,
+          "comm": "sh",
+          "cpu_s": 0.0,
+          "mean_cores": 0.0
+        },
+        {
+          "pid": 1942,
+          "comm": "sh",
+          "cpu_s": 0.0,
+          "mean_cores": 0.0
+        }
+      ]
+    }
+  },
+  "product_acceptance": false,
+  "physical": "HOLD",
+  "motion_authorization": "NONE"
+}
