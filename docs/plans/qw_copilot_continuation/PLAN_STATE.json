@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
+    "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -3039,9 +3039,49 @@
       "source_sha": "01bae9ae33489abc51423ca29200419470c8d0f2",
       "tested_source_sha": "3ce9602a0c7d56fa8bb23bce1ef5c04cf9e2ef42",
       "product_wait_commit": "707c5dc5d964d40cff8f6597f87397604c08a7e0",
-      "status": "WAIT_TERMINAL_JOIN",
+      "status": "CLOSED_STARTUP_RED_NO_GOAL_ARCHIVE_VERIFIED",
       "dispatch_authorized": false,
-      "product_acceptance": false
+      "product_acceptance": false,
+      "closed": true,
+      "product_commit": "3707b8d684e736b40a6d16efa4e84ce4c848f92b",
+      "archive_sha256": "26b7b324da6e07c8b72171c83b628124fc005989037bcac1530200d94d576345",
+      "review_sha256": "2271e67ed1376f08d1a1404f9a2a45ea04a71e623893aac42e9cf5d15ac3ea5c",
+      "review_job": "script_job_3fa8369610bd46079e3720eace43fe60",
+      "first_error": "E_NAV_STARTUP_DISCOVERY_TIMEOUT",
+      "missing": [
+        "amcl",
+        "map",
+        "tf"
+      ],
+      "goals": 0,
+      "physical": "HOLD",
+      "automatic_terminal_join": false
+    },
+    "i5_full_owner_startup_red": {
+      "job_id": "job_81571bf99f75",
+      "claim_id": "MVP_I5_FULL_OWNER_20261205T075719Z-306027",
+      "run_id": "20261205T075719Z-306027",
+      "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+      "source_sha": "01bae9ae33489abc51423ca29200419470c8d0f2",
+      "tested_source_sha": "3ce9602a0c7d56fa8bb23bce1ef5c04cf9e2ef42",
+      "product_wait_commit": "707c5dc5d964d40cff8f6597f87397604c08a7e0",
+      "status": "CLOSED_STARTUP_RED_NO_GOAL_ARCHIVE_VERIFIED",
+      "dispatch_authorized": false,
+      "product_acceptance": false,
+      "closed": true,
+      "product_commit": "3707b8d684e736b40a6d16efa4e84ce4c848f92b",
+      "archive_sha256": "26b7b324da6e07c8b72171c83b628124fc005989037bcac1530200d94d576345",
+      "review_sha256": "2271e67ed1376f08d1a1404f9a2a45ea04a71e623893aac42e9cf5d15ac3ea5c",
+      "review_job": "script_job_3fa8369610bd46079e3720eace43fe60",
+      "first_error": "E_NAV_STARTUP_DISCOVERY_TIMEOUT",
+      "missing": [
+        "amcl",
+        "map",
+        "tf"
+      ],
+      "goals": 0,
+      "physical": "HOLD",
+      "automatic_terminal_join": false
     }
   }
 }
