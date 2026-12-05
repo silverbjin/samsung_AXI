@@ -34,47 +34,9 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
-    "claim": {
-      "id": "MVP_I5_FULL_OWNER_20261205T075719Z-306027",
-      "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
-      "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-      "run_id": "20261205T075719Z-306027",
-      "tested_source_sha": "3ce9602a0c7d56fa8bb23bce1ef5c04cf9e2ef42",
-      "probe_scope": {
-        "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-        "prior_archive_sha256": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
-        "prior_review_sha256": "f78816af7891f7864cf993fac935a363dfec3f180a2348238bbcddd9d6ddf2ee",
-        "gui_review_sha256": "5c3d413bf4eac88b1b815d0b1fa602807124f3c68884f946cff5fc86965f1ecf",
-        "sched_stride": 100,
-        "server_only": true,
-        "physical_hold_preserved": true
-      },
-      "component_run": 47496437670,
-      "component_receipt_sha256": "23a28687d3f9a726b0e112600d5aab1cfccd6eeb217e884525f7ca7636d44081",
-      "product_acceptance": false,
-      "owner_acceptance": "HOLD",
-      "motion_authorization": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY",
-      "local_component": {
-        "job": "script_job_d96201bd19f44202bfb7e83520c61407",
-        "receipt_sha256": "e5543d99aabe4d0e42988a52478cfe34139a96050c1f6c7ef344852a2c07b0e5",
-        "probe_sha256": "1b60019c1ee010c79d541a72f21349f4287ffc60379b0006211166bc30e5a523",
-        "scope": "SERVER_ONLY_LAUNCH_ABI_COMPONENT",
-        "physics_rows": 2000,
-        "world_rows": 2000,
-        "sched_rows": 20,
-        "sibling_env": "PASS",
-        "sched_read_cpu_mean_us": 11.77495,
-        "sched_read_raw_mean_us": 12.0367,
-        "product_acceptance": false
-      }
-    },
-    "job": {
-      "id": "job_81571bf99f75",
-      "release_sha": "01bae9ae33489abc51423ca29200419470c8d0f2",
-      "kind": "SENTINELX_SCRIPT_RUN",
-      "status": "RUNNING"
-    }
+    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "claim": null,
+    "job": null
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2787,6 +2749,26 @@
         "failed_ci_reason": "TEST_ROOT_NAME_SHADOW",
         "failed_local_launch_job": "script_job_f8f92da9431749cda9c9d69d321a3935",
         "failed_local_launch_reason": "TEST_HARNESS_PYTHONPATH_REPLACED_ROS_METADATA_PATH_NO_SIM"
+      },
+      "full_owner_startup_red": {
+        "status": "CLOSED_STARTUP_RED_NO_GOAL_ARCHIVE_VERIFIED",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_startup_red.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_STARTUP_RED_KO.md",
+        "review_sha256": "2271e67ed1376f08d1a1404f9a2a45ea04a71e623893aac42e9cf5d15ac3ea5c",
+        "archive_sha256": "26b7b324da6e07c8b72171c83b628124fc005989037bcac1530200d94d576345",
+        "job_id": "job_81571bf99f75",
+        "source_sha": "01bae9ae33489abc51423ca29200419470c8d0f2",
+        "run_id": "20261205T075719Z-306027",
+        "first_error": "RuntimeError('E_NAV_STARTUP_DISCOVERY_TIMEOUT')",
+        "missing": [
+          "amcl",
+          "map",
+          "tf"
+        ],
+        "goals": 0,
+        "raw_rtf": 0.8739203743519978,
+        "physical": "HOLD",
+        "product_acceptance": false
       }
     }
   },

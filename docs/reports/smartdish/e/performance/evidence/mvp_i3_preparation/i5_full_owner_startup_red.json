@@ -1,0 +1,156 @@
+{
+  "review": {
+    "scope": "I5_FULL_OWNER_STARTUP_RED_PROBE_REVIEW_ONLY",
+    "source_sha": "01bae9ae33489abc51423ca29200419470c8d0f2",
+    "run_id": "20261205T075719Z-306027",
+    "archive_sha256": "26b7b324da6e07c8b72171c83b628124fc005989037bcac1530200d94d576345",
+    "terminal_sha256": "7555efd61d2eebf52f416f81cb9283e5f503ad04f7b24126e819ac7fde4c770c",
+    "terminal": {
+      "source_sha": "01bae9ae33489abc51423ca29200419470c8d0f2",
+      "run_id": "20261205T075719Z-306027",
+      "exit_code": 1,
+      "consent_entered": true,
+      "owner_acceptance": "HOLD"
+    },
+    "raw_hashes": {
+      "archive_cleanup.json": "34a32714d5d5ef2835cd35bfbdb59236c5d0268078dc789ea44283ccc66213ed",
+      "runner_receipt.txt": "02c383f253d3699afa741afe56358684cd9bc35f1a46867e9750ec996b975496",
+      "session/ecm_pairs.tsv": "a9535924df08e2ee5b8207a7015b8284253eadd2ec9f033a18b28a7a27d5ed14",
+      "session/ecm_ticks.tsv": "12284b6e19f148a9c2b074146a01a97cde965b6973e7cd172b7149f0ebfead57",
+      "session/evidence.json": "03dfeb731c626ab152e24b0075f002c4b7293b9016c8601c9d000f6dd4f2fd6a",
+      "session/first-fault.json": "3b87e1e587c16f8a4362438858d71fc10f9f00cd6c031c03ec106f8923f5b4be",
+      "session/i5_server_probe/probe.cpp": "d40b75f0eb51ea6c0ad449624ecdb30852e967e5057f0f6b2dbff94a8b93b018",
+      "session/i5_server_probe/probe.so": "1b60019c1ee010c79d541a72f21349f4287ffc60379b0006211166bc30e5a523",
+      "session/i5_server_probe/probe_manifest.json": "d868786d9e518e299d057d03e4dfc0216af94068ac4e0ae689fd2e11dfbc5d4c",
+      "session/i5_server_probe/trace.1869.csv": "d2ff90632ddd67da43cc3804cd1e78aaae293a7a3521c0421bf5978ae1d599a3",
+      "session/i5_server_probe/trace.contact_post.1869.2064.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "session/i5_server_probe/trace.contact_post.1869.2088.tsv": "cd28527e616db36bff99f9b6f4a9e151082f5959748ab063a602e3d94ebbcf5e",
+      "session/i5_server_probe/trace.contact_pre.1869.1869.tsv": "44b6a2c62c328e6d75f5843ac135a2fe9ab6ad547f6244388d4828f1f6f6cad1",
+      "session/i5_server_probe/trace.physics.1869.1869.tsv": "3398ef9bb8978895123da63a055b77c976776e07b86e835439ea26b3c4e10522",
+      "session/i5_server_probe/trace.sched.1869.1869.tsv": "40cd5ee768b5168aaef004c87ade8f8ac602455d20e5ba24e749c57872ed2a04",
+      "session/launch.log": "e89ad1eace3c8b4651bd7fcc4cf62d3d5df33b184a8ce62babb51e9eb986a5e3",
+      "supervisor.json": "e87ab872d2429b9d5ab7e9ea1ec31f07d243ac6fe48f75f29d698b1ebb38e2ef"
+    },
+    "first_error": "RuntimeError('E_NAV_STARTUP_DISCOVERY_TIMEOUT')",
+    "missing": [
+      "amcl",
+      "map",
+      "tf"
+    ],
+    "nav_startup_calls": 0,
+    "goals": 0,
+    "direct_velocity_commands": 0,
+    "localization_rpc_timeout_observed": true,
+    "quiescence": {
+      "attempts": [
+        {
+          "clock_quiescent": true,
+          "ended_s": 614.10328522,
+          "exit": 0,
+          "paused": true,
+          "started_s": 612.203413824,
+          "stderr": "",
+          "stdout": "data: true\n\n"
+        }
+      ],
+      "clock_quiescent": true,
+      "ended_s": 614.10328522,
+      "exit": 0,
+      "paused": true,
+      "started_s": 612.203413824,
+      "stderr": "",
+      "stdout": "data: true\n\n"
+    },
+    "phase": {
+      "sim_start_ns": 170589000000,
+      "sim_end_ns": 178644000000,
+      "intervals": 8055,
+      "main_cpu_us": 716.6576418373681,
+      "physics_cpu_us": 442.5321365611422,
+      "main_outside_physics_cpu_us": 274.12550527622597,
+      "world_cpu_us": 267.8060108007449,
+      "solver_cpu_us": 207.85376784605836,
+      "raw_wall_us": 1144.2690081936685,
+      "raw_rtf": 0.8739203743519978,
+      "raw_minus_thread_cpu_us": 427.6113663563003,
+      "cpu_gt_raw_intervals": 0,
+      "scheduler": {
+        "samples": 81,
+        "covered_steps": 8000,
+        "runtime_ns": 716.9883050000001,
+        "wait_ns": 9.228264124999999,
+        "cpu_ns": 716.9883050000001,
+        "raw_ns": 1144.967444,
+        "read_cpu_us": 55.09830864197531,
+        "read_raw_us": 55.53702469135803,
+        "clock_residual_us": 418.7508748749998,
+        "scope": "SCHEDSTAT_COUNTER_DELTAS_NOT_EXACT_WALL_PARTITION"
+      }
+    },
+    "trace_rows": {
+      "physics": 227404,
+      "world": 227372,
+      "sched": 2274,
+      "ecm": 227400
+    },
+    "raw_tail_counts": {
+      "physics": 1,
+      "world": 1,
+      "sched": 0,
+      "ecm": 0
+    },
+    "full_route": "NOT_RUN",
+    "physical": "HOLD",
+    "product_acceptance": false,
+    "owner_acceptance": "HOLD",
+    "goal_pass": false
+  },
+  "review_sha256": "2271e67ed1376f08d1a1404f9a2a45ea04a71e623893aac42e9cf5d15ac3ea5c",
+  "review_job": "script_job_3fa8369610bd46079e3720eace43fe60",
+  "job_id": "job_81571bf99f75",
+  "terminal_status": "FAILED",
+  "closed_claim": {
+    "id": "MVP_I5_FULL_OWNER_20261205T075719Z-306027",
+    "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
+    "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+    "run_id": "20261205T075719Z-306027",
+    "tested_source_sha": "3ce9602a0c7d56fa8bb23bce1ef5c04cf9e2ef42",
+    "probe_scope": {
+      "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+      "prior_archive_sha256": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+      "prior_review_sha256": "f78816af7891f7864cf993fac935a363dfec3f180a2348238bbcddd9d6ddf2ee",
+      "gui_review_sha256": "5c3d413bf4eac88b1b815d0b1fa602807124f3c68884f946cff5fc86965f1ecf",
+      "sched_stride": 100,
+      "server_only": true,
+      "physical_hold_preserved": true
+    },
+    "component_run": 47496437670,
+    "component_receipt_sha256": "23a28687d3f9a726b0e112600d5aab1cfccd6eeb217e884525f7ca7636d44081",
+    "product_acceptance": false,
+    "owner_acceptance": "HOLD",
+    "motion_authorization": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY",
+    "local_component": {
+      "job": "script_job_d96201bd19f44202bfb7e83520c61407",
+      "receipt_sha256": "e5543d99aabe4d0e42988a52478cfe34139a96050c1f6c7ef344852a2c07b0e5",
+      "probe_sha256": "1b60019c1ee010c79d541a72f21349f4287ffc60379b0006211166bc30e5a523",
+      "scope": "SERVER_ONLY_LAUNCH_ABI_COMPONENT",
+      "physics_rows": 2000,
+      "world_rows": 2000,
+      "sched_rows": 20,
+      "sibling_env": "PASS",
+      "sched_read_cpu_mean_us": 11.77495,
+      "sched_read_raw_mean_us": 12.0367,
+      "product_acceptance": false
+    }
+  },
+  "closed_job": {
+    "id": "job_81571bf99f75",
+    "release_sha": "01bae9ae33489abc51423ca29200419470c8d0f2",
+    "kind": "SENTINELX_SCRIPT_RUN",
+    "status": "RUNNING"
+  },
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "physical": "HOLD",
+  "goal_pass": false
+}
