@@ -155,6 +155,36 @@ class TerminalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "STATIONARY_FIRST_FAULT"):
             terminal.prove_stationary(PROOF, json.dumps(review).encode(), JOB)
 
+    def test_live_route_closes_exact_claim_to_diagnostic_next(self):
+        for result, expected in (("PASS", terminal.ROUTE_PASS_NEXT),
+                                 ("HOLD", terminal.ROUTE_RED_NEXT)):
+            with self.subTest(result=result):
+                release = dict(scope=terminal.ROUTE_SCOPE, run_id=RUN, i3_route={"claim_id": CLAIM})
+                receipt = dict(scope=terminal.ROUTE_SCOPE, run_id=RUN, claim_id=CLAIM,
+                               source_sha=SOURCE, job_id=JOB, owner_acceptance="HOLD",
+                               product_acceptance=False, strict_b="NOT_RUN", cleanup_verified=True,
+                               archive_index_verified=True, archive_sha256="a" * 64,
+                               terminal_sha256="b" * 64, independent_review_sha256="c" * 64,
+                               result=result, exit_code=0 if result == "PASS" else 1,
+                               first_fault=None if result == "PASS" else "RAW_STOP_HOLD",
+                               native_rtf=dict.fromkeys(("TO_TABLE", "TO_RETURN", "TO_HOME",
+                                                         "ALL_ACTIVE"), .44) if result == "PASS" else None)
+                data = json.dumps(receipt).encode()
+                item = terminal.prove_route(PROOF, data, JOB, SOURCE, release)
+                state = product(terminal.ROUTE_CLAIMED,
+                                dict(scope=terminal.ROUTE_SCOPE, id=CLAIM, run_id=RUN))
+                active = dict(scope=terminal.ROUTE_SCOPE, run_id=RUN, claim_id=CLAIM,
+                              source_sha=SOURCE, job_id=JOB)
+                updated, _ = terminal.product_transition(state, PROOF, item)
+                mirror = terminal.controller_transition(controller("WAIT_ROUTE", active), item, PROOF)
+                self.assertEqual(updated["next"], dict(status=expected, claim=None, job=None))
+                self.assertEqual(mirror["mvp_runtime_lightweight"]["next"], expected)
+                self.assertFalse(updated["product_acceptance"])
+                self.assertIsNone(mirror["mvp_runtime_lightweight"]["active_local_diagnostic"])
+                self.assertEqual(terminal.product_transition(updated, PROOF, item)[1], "DUPLICATE_NOOP")
+                with self.assertRaisesRegex(ValueError, "ROUTE_TERMINAL_IDENTITY"):
+                    terminal.prove_route(PROOF, data, "job_abcd", SOURCE, release)
+
 
 if __name__ == "__main__":
     unittest.main()

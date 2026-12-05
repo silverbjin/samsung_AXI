@@ -152,3 +152,5 @@
 - 2026-12-02 · QW P2 · [정지 GUI 분리 검수](reports/tasks/2026-12-02_QW_P2_ISOLATION_FIXTURE.md) · CI 및 실제 검수 대기
 
 - 2026-12-05 · MVP I3 Level 5 · [기존 SentinelX receipt 복구 및 I3-C/I4 CI 재사용](reports/tasks/2026-12-05_MVP_I3_LEVEL5_TERMINAL_KO.md) · 과거 종료 증거 재검수 PASS
+
+- 2026-12-05 · MVP I3-C/I4 · [실제 전체 경로 종료 Relay](reports/tasks/2026-12-05_MVP_I3_C_I4_ROUTE_RELAY_KO.md) · Level 5 단위·회귀 PASS

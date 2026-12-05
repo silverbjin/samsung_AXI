@@ -2,6 +2,7 @@
 import argparse
 import copy
 import json
+import math
 import re
 
 from smartdish_mvp_ci_relay import (
@@ -23,6 +24,10 @@ TEARDOWN_WAIT = "WAIT_MVP_I3_TEARDOWN_POLICY_COMPONENT_CI"
 CI_WAIT = "WAIT_MVP_I3_C_I4_INTEGRATED_ROUTE_COMPONENT_CI"
 CI_READY = "READY_MVP_I3_C_I4_INTEGRATED_ROUTE_ADMISSION"
 CI_HOLD = "HOLD_MVP_I3_C_I4_COMPONENT_CI_RED"
+ROUTE_CLAIMED = "MVP_I3_C_I4_ROUTE_CLAIMED"
+ROUTE_PASS_NEXT = "READY_MVP_I5_INTEGRATED_RTF_BOTTLENECK_REVIEW"
+ROUTE_RED_NEXT = "READY_MVP_I3_C_I4_FIRST_FAULT_DIAGNOSIS"
+ROUTE_RELEASE = "docs/reports/smartdish/e/performance/MVP_G06_OWNER_DIAGNOSTIC_RELEASE.json"
 COMPONENT_WORKFLOW = ".github/workflows/smartdish-mvp-g01.yml"
 STATIONARY_SCOPE = "MVP_I3_OWNER_GUI_OFF_NATIVE_STATIONARY_ONLY"
 ROUTE_SCOPE = "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY"
@@ -73,6 +78,42 @@ def prove_stationary(review_commit, raw, job_id):
                  review_sha256=review["independent_review_sha256"],
                  terminal_sha256=review["terminal_sha256"])
     return event("stationary", ids, proof, TEARDOWN_WAIT), review
+
+
+def route_receipt_path(run):
+    need(re.fullmatch(r"[0-9]{8}T[0-9]{6}Z-[0-9]+", run), "ROUTE_RUN_ID")
+    return EVIDENCE + "route_" + run + "_terminal.json"
+
+
+def prove_route(review_commit, raw, job_id, source, release):
+    receipt = decode(raw)
+    need(HEX.fullmatch(review_commit) and HEX.fullmatch(source)
+         and release["scope"] == receipt["scope"] == ROUTE_SCOPE
+         and release["run_id"] == receipt["run_id"]
+         and release["i3_route"]["claim_id"] == receipt["claim_id"]
+         and receipt["source_sha"] == source
+         and re.fullmatch(r"job_[a-f0-9]+", job_id) and receipt["job_id"] == job_id
+         and receipt["owner_acceptance"] == "HOLD" and receipt["product_acceptance"] is False
+         and receipt["strict_b"] == "NOT_RUN" and receipt["cleanup_verified"] is True
+         and receipt["archive_index_verified"] is True, "ROUTE_TERMINAL_IDENTITY")
+    for key in ("archive_sha256", "terminal_sha256", "independent_review_sha256"):
+        need(HASH.fullmatch(receipt[key]), "ROUTE_TERMINAL_DIGEST")
+    green = receipt["result"] == "PASS"
+    rtf = receipt["native_rtf"]
+    need(type(receipt["exit_code"]) is int and receipt["result"] in ("PASS", "HOLD"),
+         "ROUTE_RESULT")
+    need((green and receipt["exit_code"] == 0 and receipt["first_fault"] is None
+          and set(rtf) == {"TO_TABLE", "TO_RETURN", "TO_HOME", "ALL_ACTIVE"}
+          and all(type(v) in (int, float) and math.isfinite(v) and v > 0 for v in rtf.values()))
+         or (not green and rtf is None and isinstance(receipt["first_fault"], str)
+             and 0 < len(receipt["first_fault"]) <= 512), "ROUTE_TERMINAL_RESULT")
+    ids = {k: receipt[k] for k in ("source_sha", "run_id", "claim_id", "job_id")}
+    proof = dict(review_commit=review_commit, receipt_sha256=sha(raw),
+                 archive_sha256=receipt["archive_sha256"],
+                 terminal_sha256=receipt["terminal_sha256"],
+                 independent_review_sha256=receipt["independent_review_sha256"],
+                 result=receipt["result"], first_fault=receipt["first_fault"], native_rtf=rtf)
+    return event("route", ids, proof, ROUTE_PASS_NEXT if green else ROUTE_RED_NEXT)
 
 
 def prove_component(run, source, job_rows, component, terminal):
@@ -170,6 +211,18 @@ def product_transition(ledger, product_head, item, review=None, *, component_sou
         updated["next"] = dict(status=item["next"], claim=None, job=None)
         return updated, "COMPONENT_JOINED"
 
+    if item["kind"] == "route":
+        claim = current.get("claim") or {}
+        need(current["status"] == ROUTE_CLAIMED and claim.get("scope") == ROUTE_SCOPE
+             and claim["id"] == item["claim_id"] and claim["run_id"] == item["run_id"]
+             and current["job"] in (None, item["job_id"]), "STALE_ROUTE_CLAIM")
+        route = prep["integrated_route_wiring"]
+        route.update(actual_live=item["proof"]["result"], terminal_join=item)
+        if item["proof"]["result"] == "PASS":
+            updated["integrated_profile"]["native_ingress"] = "LIVE_ROUTE_DIAGNOSTIC_PASS"
+        updated["next"] = dict(status=item["next"], claim=None, job=None)
+        return updated, "ROUTE_TERMINAL_JOINED"
+
     need(item["kind"] == "stationary" and review is not None, "I3_TERMINAL_KIND")
     stationary = prep["stationary_wiring"]
     if stationary.get("actual") == review:
@@ -205,6 +258,13 @@ def controller_transition(plan, item, product_commit):
     if item["kind"] == "component":
         need(mvp["active_local_diagnostic"] is None
              and mvp["next"] in (TEARDOWN_WAIT, CI_WAIT), "STALE_CONTROLLER_CI")
+        mvp["next"] = item["next"]
+    elif item["kind"] == "route":
+        active = mvp["active_local_diagnostic"] or {}
+        need(active.get("scope") == ROUTE_SCOPE and all(
+            active[k] == item[k] for k in ("claim_id", "run_id", "job_id", "source_sha")),
+            "STALE_CONTROLLER_ROUTE")
+        mvp["active_local_diagnostic"] = None
         mvp["next"] = item["next"]
     else:
         active = mvp["active_local_diagnostic"]
@@ -264,18 +324,32 @@ def main():
     p.add_argument("--component-run")
     p.add_argument("--review-commit")
     p.add_argument("--job-id")
+    p.add_argument("--route-source")
     args = p.parse_args()
     pin, _, _ = context((RECEIVER,), ("workflow_dispatch",))
     need(read_json(I3_REGISTRY, pin) == dict(
         product_branch=PRODUCT, product_ledger=PRODUCT_LEDGER,
-        accepted_events=["stationary", "component"], controller_ledger_write=True,
+        accepted_events=["stationary", "component", "route"], controller_ledger_write=True,
         local_dispatch=False, ai=False, product_acceptance=False), "I3_REGISTRY_SCOPE")
     product_head = head(PRODUCT)
     review = None
     if args.component_run:
-        need(args.review_commit is None and args.job_id is None, "I3_INPUT")
+        need(args.review_commit is None and args.job_id is None and args.route_source is None,
+             "I3_INPUT")
         item = collect_component(number(args.component_run),
                                  lambda source: read_json(PRODUCT_LEDGER, source))
+    elif args.route_source:
+        source, proof = args.route_source, args.review_commit or ""
+        need(HEX.fullmatch(source) and HEX.fullmatch(proof) and args.job_id, "ROUTE_INPUT")
+        committed = read("compare/" + source + "..." + proof)
+        published = read("compare/" + proof + "..." + product_head)
+        release = read_json(ROUTE_RELEASE, source)
+        receipt_path = route_receipt_path(release["run_id"])
+        need(committed["merge_base_commit"]["sha"] == source and committed["behind_by"] == 0
+             and {f["filename"] for f in committed["files"]} == {receipt_path}
+             and published["merge_base_commit"]["sha"] == proof and published["behind_by"] == 0,
+             "ROUTE_REVIEW_ANCESTRY")
+        item = prove_route(proof, remote_bytes(receipt_path, proof), args.job_id, source, release)
     else:
         proof_pin = args.review_commit or ""
         need(HEX.fullmatch(proof_pin) and args.job_id, "I3_INPUT")

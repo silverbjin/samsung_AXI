@@ -200,12 +200,14 @@ jobs:
           COMPONENT_RUN: ${{ inputs.producer_run }}
           REVIEW_COMMIT: ${{ inputs.receipt_commit }}
           JOB_ID: ${{ inputs.receipt_event_id }}
+          ROUTE_SOURCE: ${{ inputs.producer_sha }}
         run: |
           set -euo pipefail
           args=()
           if [[ -n "$COMPONENT_RUN" ]]; then args+=(--component-run "$COMPONENT_RUN"); fi
           if [[ -n "$REVIEW_COMMIT" ]]; then args+=(--review-commit "$REVIEW_COMMIT"); fi
           if [[ -n "$JOB_ID" ]]; then args+=(--job-id "$JOB_ID"); fi
+          if [[ -n "$ROUTE_SOURCE" ]]; then args+=(--route-source "$ROUTE_SOURCE"); fi
           python3 scripts/smartdish_mvp_i3_terminal.py "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
