@@ -2653,6 +2653,53 @@
       "product_acceptance": false,
       "physical": "HOLD",
       "ai_calls": 0
+    },
+    "i5_lcp_continuation_verification": {
+      "event_id": "19b68374006c14afbaad37fe3f09b76683cc9072768d824303db93031d543d5e",
+      "product_proof": "dbd806c4036e9b1237c330ad8285254c7c1c0abd",
+      "initial_controller_pin": "23421d40ddb4f8746b22e69889ebf1e9d409eb06",
+      "first": {
+        "run_id": 47482693191,
+        "artifact_id": 15916388450,
+        "zip_sha256": "a52568f3444f89c702ae384c475163c1f3ca334493d209c406e1a375879f6c75",
+        "ack_sha256": "0dd22dfb6dade00723db3836e714c6a3e7b3f739a375bee5c141abf569005e51",
+        "next_sha256": "80cdf3f738ba9122b91768093feac61dddde3c490477c9d4adef9f368b83abc8",
+        "ack": "I5_LCP_MIRRORED",
+        "next": "I5_BUDGET_AUTO_EXECUTED",
+        "join_commit": "2fc2050eb8d661c55f33e3d0f114147e32a7c163",
+        "next_commit": "1ef0457e545c3cc7d11f970251556a2f53e7f2ca"
+      },
+      "duplicate": {
+        "run_id": 47482819592,
+        "artifact_id": 15915999003,
+        "zip_sha256": "3e8e070146e7caf2f871bf6e709942bde11f5d32f2418cd4a0abb39a242b9098",
+        "ack_sha256": "2e33e50cf542e54998bd2ed8ea77e1e3388798f39aa625e6673c3eaeb85f6707",
+        "next_sha256": "314ea669ccc4afd150ac71fecef0143c7f74b585826369cdf218ae6fe6bfebc5",
+        "ack": "DUPLICATE_NOOP",
+        "next": "DUPLICATE_NOOP",
+        "both_heads_unchanged": true
+      },
+      "restart_between_join_and_next_unit": "PASS",
+      "actual_crash_injection": "NOT_RUN",
+      "duplicate_after_product_advance": "NOT_QUALIFIED_EXACT_PRODUCT_HEAD_REQUIRED",
+      "automatic_producer_dispatch": "NOT_VERIFIED",
+      "automatic_read_only_successor": "ACTUAL_PASS",
+      "automatic_local_dispatch": "NOT_VERIFIED",
+      "physical": "HOLD",
+      "product_acceptance": false
+    },
+    "i5_gz_system_boundary": {
+      "scope": "I5_GZ_SYSTEM_BOUNDARY_HEADLESS_NO_BRIDGE_NOT_PRODUCT",
+      "status": "DIRECT_JOIN_SYSTEM_CALLBACK_TRACE_PASS_CLOCK_AND_PHYSICAL_HOLD",
+      "product_commit": "7b49c6ee1fa352d940c32f740317fe9d856edcb0",
+      "source_sha": "91011940d744b7aa567bc2f954668e8b7e3af5fa",
+      "job": "script_job_2abc7e76bd33445c9a6cfc650b6c5bee",
+      "review_job": "script_job_aaa305161f0f4c369eef367d14d4a8e1",
+      "review_sha256": "495f89baecfd7bf506f1a6c17b89571057db663d845b172965bf7fbcce856622",
+      "physical": "HOLD",
+      "automatic_terminal_join": false,
+      "next_detail": "MATCHED_SUBSCRIBER_CONTACT_SERIALIZATION_AND_LCP_ASSEMBLY_CPU_RAW_CLOCK",
+      "product_acceptance": false
     }
   }
 }
