@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "claim": {
       "id": "MVP_I5_P00_20261205T140200Z-425",
       "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
@@ -68,8 +68,15 @@
       "owner_acceptance": "HOLD",
       "motion_authorization": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY"
     },
-    "job": null,
-    "dispatch_authorized": true
+    "job": {
+      "id": "job_15eb43b53a24",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "release_sha": "5a77f4e121097db14944fa4bdc1b3ebafd9a5e20",
+      "source_sha": "5a77f4e121097db14944fa4bdc1b3ebafd9a5e20",
+      "status": "RUNNING",
+      "run_id": "20261205T140200Z-425"
+    },
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -3646,7 +3653,7 @@
         "next_detail": "I5_P00_NATIVE_RTF_PRODUCT_QA_BASELINE_IMPLEMENTATION"
       },
       "p00_product_qa": {
-        "status": "ADMISSION_CI_VERIFIED",
+        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
         "scope": "P00_BULLET_NATIVE_PRODUCT_QA",
         "attribution_enabled": false,
         "detector_witness_stride": 1000,
@@ -3677,7 +3684,10 @@
           "terminal_artifact_id": 15935448926,
           "terminal_receipt_sha256": "e4630f7fa78c64f907dabe5c49c1211182f1b520166e82dfac2f407d0d4b4eb4",
           "conclusion": "success"
-        }
+        },
+        "job_id": "job_15eb43b53a24",
+        "release_sha": "5a77f4e121097db14944fa4bdc1b3ebafd9a5e20",
+        "run_id": "20261205T140200Z-425"
       }
     }
   },
