@@ -88,11 +88,23 @@ def main():
     r=json.loads(review_path.read_text())
     need(r["physical"]=="HOLD" and r["product_acceptance"] is False and r["source_sha"]==a.source and r["run_id"]==a.run,"review identity")
     complete=r["review"]=="PASS_DIAGNOSTIC_PHASE_JOIN"
+    bullet=claim["probe_scope"].get("collision_detector")=="bullet"
+    if bullet and complete:
+        try:
+            from smartdish_mvp_i5_bullet_owner_review import compare
+            prior=ledger["integrated_profile"]["i5"]["ode_full_owner_reference"]
+            ref=remote(prior["evidence"],a.product_head)
+            r["bullet_comparison"]=compare(root/"a04_live",r,claim,ref)
+        except Exception as exc:
+            r["bullet_comparison"]=dict(scope="BULLET_ROUTE_REVIEW",decision="HOLD_COMPARISON_INCOMPLETE",reason=repr(exc),physical="HOLD",product_acceptance=False)
+        review_path.write_text(json.dumps(r,indent=2)+"\n")
     detail="I5_FULL_OWNER_PHASE_COST_OPTIMIZATION_SELECTION" if complete else "I5_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"
+    if bullet:detail="I5_BULLET_FULL_OWNER_COMPARISON_REVIEW" if complete else "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"
     ep="docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_"+a.run+".json"
     rp="docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_"+a.run+"_KO.md"
     event=dict(scope=SCOPE,source_sha=a.source,run_id=a.run,job_id=a.job,closed_claim=claim,closed_job=job,review=r,review_sha256=sha(review_path),terminal_event_mode=mode,worker_source_sha=a.product_head,physical="HOLD",owner_acceptance="HOLD",goal_pass=False,product_acceptance=False,next_detail=detail)
     i=ledger["integrated_profile"]["i5"];i["full_owner_terminal"]=dict(status=r["review"],scope=SCOPE,evidence=ep,report=rp,source_sha=a.source,run_id=a.run,job_id=a.job,review_sha256=event["review_sha256"],archive_sha256=r["archive_sha256"],terminal_event_mode=mode,physical="HOLD",product_acceptance=False,next_detail=detail)
+    if bullet:i["bullet_owner_terminal"]=dict(i["full_owner_terminal"],comparison=r.get("bullet_comparison",{}))
     i["next_detail"]=detail;ledger["next"]=dict(status=READY,claim=None,job=None)
     report="# I5 full Owner actual terminal review\n\n"+f"- Run {a.run}, job {a.job}, terminal exit {receipt['exit_code']}, event {mode}.\n- Review {r['review']}, original first error {r.get('first_error')}.\n- Product/physical/Owner acceptance HOLD; no performance promotion or automatic motion.\n- Next: {detail}.\n\n"
     if complete:
@@ -100,6 +112,7 @@ def main():
         for k,x in r["phases"].items():
             report+=f"| {k} | {x['main_cpu_us']:.3f} | {x['physics_cpu_us']:.3f} | {x['main_outside_physics_cpu_us']:.3f} | {x['raw_wall_us']:.3f} | {x['scheduler']['wait_ns']:.3f} | {100*x['raw_rtf']:.2f}% |\n"
         report+="\nScheduler runtime/wait and RAW clocks are separate observations; residual is not a specific cause. Compare same phase with original archived route before selecting a safe optimization.\n"
+    if bullet:report+="\n## Bullet vs ODE comparison\n\n"+"```json\n"+json.dumps(r.get("bullet_comparison",{}),ensure_ascii=False,indent=2)+"\n```\n"
     report+="\n[Evidence]("+ep+")\n"
     need(head(CONTROLLER)==a.controller_head,"controller drift before commit")
     proof=put_commit(a.product_head,{LEDGER:json.dumps(ledger,indent=2)+"\n",ep:json.dumps(event,indent=2)+"\n",rp:report},"I5: terminal event independently reviewed and claim closed")
