@@ -85,12 +85,24 @@ class ProbeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"P04_PARTITION_ADMISSION"):check_release(row,l,prior,P,R,H)
         for k in ("p04_launch_partition","p04_p03_red_sha256","p04_p02_review_sha256"):c.pop(k)
         i["next_detail"]="I5_P02_SOLVER_AFFINITY_ADMISSION"
+        c.update(p05_solver_mask=[12,13,14,15],p05_p04_comparison_sha256="92fc147d4998a3c09e2110ceca0cfeb1fb45074e5005c770d2938609dadb7ff2",p05_p02_review_sha256="4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41")
+        i["p04_partition_comparison"]=dict(receipt_sha256=c["p05_p04_comparison_sha256"],decision="P04_NOT_PROMOTED_NO_OBSERVED_GAIN_KEEP_P02_DIAGNOSTIC",matched_static=True,all_routes_matched=True)
+        i["p05_solver_mask"]=dict(i["p02_solver_affinity"],p05_p04_comparison_sha256=c["p05_p04_comparison_sha256"],component_scope="SOLVER_TWO_SMT_PAIRS_NO_CPU_RESERVATION")
+        i["next_detail"]="I5_P05_SOLVER_MASK_ADMISSION"
+        self.assertEqual(check_release(row,l,prior,P,R,H)["p05_solver_mask"],[12,13,14,15])
+        c["p05_solver_mask"]=[12,14]
+        with self.assertRaisesRegex(ValueError,"P05_MASK_ADMISSION"):check_release(row,l,prior,P,R,H)
+        for k in ("p05_solver_mask","p05_p04_comparison_sha256","p05_p02_review_sha256"):c.pop(k)
+        i["next_detail"]="I5_P02_SOLVER_AFFINITY_ADMISSION"
         c["p02_solver_affinity"]=[0,1]
         with self.assertRaisesRegex(ValueError,"P02_AFFINITY_ADMISSION"):check_release(row,l,prior,P,R,H)
         for k in ("p02_solver_affinity","p02_prior_review_sha256","p02_comparison_sha256"):c.pop(k)
         i["next_detail"]="I5_P01_D06_WRITER_ADMISSION"
         self.assertNotIn("sched_setaffinity",detector_source())
         self.assertIn("sched_setaffinity",detector_source(True))
+        self.assertIn("CPU_SET(15,&mask)",detector_source(True,[12,13,14,15]))
+        self.assertNotIn("CPU_SET(15,&mask)",detector_source(True))
+        with self.assertRaisesRegex(ValueError,"P05_MASK"):detector_source(True,[12,14])
         c["prior_p01_red_review_sha256"]="bad"
         with self.assertRaisesRegex(ValueError,"D06_WRITER_ADMISSION"):check_release(row,l,prior,P,R,H)
         c.pop("p01_odom_writer_depth");c.pop("prior_p01_red_review_sha256");i["next_detail"]="I5_P01_CONTACT_NATIVE_ADMISSION"

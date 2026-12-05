@@ -53,6 +53,7 @@ def check_release(row,ledger,prior,pin,run,parent):
         if "p02_solver_affinity" in c:result["p02_solver_affinity"]=c["p02_solver_affinity"]
         if c.get("p03_nav_composition") is True:result["p03_nav_composition"]=True
         if c.get("p04_launch_partition") is True:result["p04_launch_partition"]=True
+        if "p05_solver_mask" in c:result["p05_solver_mask"]=c["p05_solver_mask"]
     return result
 def admit(env,pin,run,root=None):
     if not requested(env):return None

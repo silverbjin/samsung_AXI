@@ -110,6 +110,7 @@ def main():
     p02=p01 and "p02_solver_affinity" in claim
     p03=p02 and claim.get("p03_nav_composition") is True
     p04=p02 and claim.get("p04_launch_partition") is True
+    p05=p02 and "p05_solver_mask" in claim
     reviewer="smartdish_mvp_p01_contact_review.py" if p01 else ("smartdish_mvp_p00_native_product_review.py" if p00 else "smartdish_mvp_i5_full_owner_review.py")
     cmd=[sys.executable,str(pathlib.Path(__file__).with_name(reviewer)),"--root",str(root/"a04_live"),"--archive",str(archive),"--sidecar",str(sidecar),"--terminal",str(term),"--source",a.source,"--run",a.run,"--out",str(review_path)]
     if p00:cmd=["bash","-c",'source /opt/ros/jazzy/setup.bash; exec "$@"',"p00-review",*cmd]
@@ -164,6 +165,7 @@ def main():
     if p02:detail=("I5_P02_RTF80_OFF_REVIEW" if r["metric"]["result"]=="RTF80_METRIC_PASS" else "I5_P02_SOLVER_AFFINITY_COMPARISON_REVIEW") if complete else "I5_P02_TERMINAL_RED_REVIEW"
     if p03:detail=("I5_P03_RTF80_OFF_REVIEW" if r["metric"]["result"]=="RTF80_METRIC_PASS" else "I5_P03_NAV_COMPOSITION_COMPARISON_REVIEW") if complete else "I5_P03_TERMINAL_RED_REVIEW"
     if p04:detail=("I5_P04_RTF80_OFF_REVIEW" if r["metric"]["result"]=="RTF80_METRIC_PASS" else "I5_P04_LAUNCH_PARTITION_COMPARISON_REVIEW") if complete else "I5_P04_TERMINAL_RED_REVIEW"
+    if p05:detail=("I5_P05_RTF80_OFF_REVIEW" if r["metric"]["result"]=="RTF80_METRIC_PASS" else "I5_P05_SOLVER_MASK_COMPARISON_REVIEW") if complete else "I5_P05_TERMINAL_RED_REVIEW"
     matched_ode=claim.get("diagnostic_scope")=="I5_ODE_MATCHED_RELIABLE_STOP"
     if matched_ode:
         try:
@@ -195,7 +197,8 @@ def main():
     if p00 and not p01:i["p00_product_qa"].update(dict(i["full_owner_terminal"],native_active_aggregate=r.get("native_active_aggregate"),metric=r.get("metric"),detector=r.get("detector"),dds_scope_pass=complete,physical_review=r.get("strict_physics",{}).get("strict_result",{}).get("pass",False)))
     if p03:i["p03_nav_composition"].update(dict(i["full_owner_terminal"],metric=r.get("metric"),native_active_aggregate=r.get("native_active_aggregate"),nav_composition=r.get("nav_composition"),dds_scope_pass=complete))
     if p04:i["p04_launch_partition"].update(dict(i["full_owner_terminal"],metric=r.get("metric"),native_active_aggregate=r.get("native_active_aggregate"),launch_partition=r.get("launch_partition"),dds_scope_pass=complete))
-    if p02 and not p03 and not p04:i["p02_solver_affinity"].update(dict(i["full_owner_terminal"],metric=r.get("metric"),native_active_aggregate=r.get("native_active_aggregate"),solver_affinity=r.get("solver_affinity"),dds_scope_pass=complete))
+    if p05:i["p05_solver_mask"].update(dict(i["full_owner_terminal"],metric=r.get("metric"),native_active_aggregate=r.get("native_active_aggregate"),solver_affinity=r.get("solver_affinity"),dds_scope_pass=complete))
+    if p02 and not p03 and not p04 and not p05:i["p02_solver_affinity"].update(dict(i["full_owner_terminal"],metric=r.get("metric"),native_active_aggregate=r.get("native_active_aggregate"),solver_affinity=r.get("solver_affinity"),dds_scope_pass=complete))
     if p01 and not p02:i["p01_contact_native"].update(dict(i["full_owner_terminal"],native_active_aggregate=r.get("native_active_aggregate"),metric=r.get("metric"),contact_projection=r.get("contact_projection"),effective_qos_verified=r.get("effective_qos_verified",False),dds_scope_pass=complete,physical_review=r.get("strict_physics",{}).get("strict_result",{}).get("pass",False)))
     if bullet and not p00:i["bullet_owner_terminal"]=dict(i["full_owner_terminal"],comparison=r.get("bullet_comparison",{}))
     i["next_detail"]=detail;ledger["next"]=dict(status=READY,claim=None,job=None)

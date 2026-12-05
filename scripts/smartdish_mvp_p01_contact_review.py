@@ -82,15 +82,16 @@ def main():
     affinity=None
     if "p02_solver_affinity" in release:
         topo=manifest["p02_solver_affinity"]
-        need(release["p02_solver_affinity"]==topo["pair"]==[12,13] and topo["scope"]=="SOLVER_THREAD_ONLY_NO_CPU_RESERVATION","P02 topology")
+        mask=release.get("p05_solver_mask",[12,13])
+        need(release["p02_solver_affinity"]==[12,13] and mask in ([12,13],[12,13,14,15]) and topo["pair"]==mask and topo["scope"]=="SOLVER_THREAD_ONLY_NO_CPU_RESERVATION","P02 topology")
         rr=[]
         for path in p.glob("trace.detector.*.tsv"):
             with path.open() as f:rr.extend(csv.DictReader(f,delimiter="\t"))
-        need(len(rr)==detector["rows"] and all(x["affinity"]=="12,13" and int(x["cpu"]) in (12,13) for x in rr),"P02 affinity witness")
+        need(len(rr)==detector["rows"] and all(x["affinity"]==",".join(map(str,mask)) and int(x["cpu"]) in mask for x in rr),"P02 affinity witness")
         affinity=dict(topology=topo,rows=len(rr),observed_cpus=sorted({int(x["cpu"]) for x in rr}),active_window_samples=detector["active_window_samples"],scope="ACTUAL_SOLVER_THREAD_MASK_NOT_CPU_EXCLUSIVITY")
     n=sum(x["hi"]-x["lo"] for x in phases.values());d=sum(x["native_real_ns"] for x in phases.values())
     result=dict(scope="P01_BULLET_CONTACT_NATIVE_DIAGNOSTIC",review="PASS_P01_CONTACT_NATIVE_DIAGNOSTIC_JOIN",contact_projection=contact,effective_qos_verified=known,source_sha=a.source,run_id=a.run,archive_sha256=h,terminal_sha256=sha(a.terminal),terminal=term,first_error=None,raw_hashes=hashes,phases=phases,native_active_aggregate=n/d,metric=full["metric"],existing_review=full,detector=detector,dds_cross=dds,strict_physics=physical,raw_stop_review=full["stop"],physical="HOLD",owner_acceptance="HOLD",goal_pass=False,product_acceptance=False)
-    if affinity is not None:result.update(scope="P02_SOLVER_AFFINITY_DIAGNOSTIC",solver_affinity=affinity)
+    if affinity is not None:result.update(scope="P05_SOLVER_MASK_DIAGNOSTIC" if "p05_solver_mask" in release else "P02_SOLVER_AFFINITY_DIAGNOSTIC",solver_affinity=affinity)
     if release.get("p03_nav_composition") is True:
         import ast,re
         o=s/"static/launch_overlay";lm=js(o/"launch_overlay_manifest.json")
