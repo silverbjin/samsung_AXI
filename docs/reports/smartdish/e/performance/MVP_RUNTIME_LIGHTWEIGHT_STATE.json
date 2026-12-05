@@ -34,34 +34,9 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I5_COLLISION_SCREEN_TERMINAL_JOIN",
-    "claim": {
-      "id": "I5_COLLISION_SCREEN_122e5d9",
-      "scope": "I5_ISOLATED_COLLISION_DETECTOR_SCREEN_NO_PRODUCT_PROMOTION",
-      "source_sha": "122e5d93255192ab246a87c7cf75f1b90f1573ef",
-      "steps": 3000,
-      "arms": [
-        "implicit",
-        "bullet",
-        "fcl"
-      ],
-      "motion_authorized": false,
-      "product_acceptance": false,
-      "owner_acceptance": "HOLD",
-      "prior_full_owner_review_sha256": "35bd7cf06171bdd1dd2067e95ec2a0543c4c3b753fa118866240e0522ee521b5",
-      "component": {
-        "job": "script_job_4d82fa8d7df64feda3126e0fcb705ff6",
-        "probe_sha256": "84ae96fac5391fa0fc079c075c3fea928db4c555cec9e91cfe0f654ae1e62216",
-        "normalized_scene_equal": true
-      },
-      "physical": "HOLD"
-    },
-    "job": {
-      "id": "job_accebebb84db",
-      "release_sha": "164e2e7aaabdc29479cf635dd098b2a4d0662012",
-      "kind": "SENTINELX_SCRIPT_RUN",
-      "status": "RUNNING"
-    }
+    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "claim": null,
+    "job": null
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2623,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_FULL_OWNER_PHASE_COST_OPTIMIZATION_SELECTION",
+      "next_detail": "I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -2865,6 +2840,19 @@
           "controller_commit": "df30227054a87854f33129d4ab87237c433d7fd5",
           "automatic_local_dispatch": false
         }
+      },
+      "collision_screen": {
+        "status": "BULLET_ISOLATED_SCREEN_PASS_DIAGNOSTIC_FULL_ROUTE_ONLY",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_collision_detector_screen.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_COLLISION_DETECTOR_SCREEN_KO.md",
+        "review_sha256": "29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c",
+        "job_id": "job_accebebb84db",
+        "review_job": "script_job_4b79876911704850953ce1f2585cd2fb",
+        "solver_reduction_pct": 66.69217471581678,
+        "contact_reduction_pct": 47.62112614578786,
+        "formal_physical": "HOLD",
+        "product_acceptance": false,
+        "next_detail": "I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION"
       }
     }
   },

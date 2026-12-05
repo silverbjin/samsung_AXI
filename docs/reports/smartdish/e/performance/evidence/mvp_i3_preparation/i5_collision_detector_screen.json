@@ -1,0 +1,149 @@
+{
+  "review": {
+    "scope": "I5_ISOLATED_COLLISION_DETECTOR_SCREEN_NO_PRODUCT_PROMOTION",
+    "receipt_sha256": "126fae249271f6cf08e484dad64eae1f436f15535eebd6b2afb087ae382fb51b",
+    "probe_sha256": "84ae96fac5391fa0fc079c075c3fea928db4c555cec9e91cfe0f654ae1e62216",
+    "original_archive": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+    "normalized_scene_sha256": "9d9c6413ea3353b01e4e680d6de63b00054aadbfdefd2113dfd7bbf590c7f307",
+    "arms": {
+      "implicit": {
+        "detector": "ode",
+        "solver_cpu_us": 532.6231613333333,
+        "world_cpu_us": 565.8321546666666,
+        "contact_count_mean": 30.546666666666667,
+        "support_connected_samples": 150,
+        "pose": {
+          "smartdish_product_dish_00": {
+            "xy_max_m": 0.00010190791511122304,
+            "height_error_max_m": 0.000007440583723095084,
+            "tilt_max_rad": 0.0056913762417777364
+          },
+          "smartdish_product_dish_01": {
+            "xy_max_m": 0.00022899863326169827,
+            "height_error_max_m": 0.000007007398053149316,
+            "tilt_max_rad": 0.00569049750714471
+          },
+          "smartdish_product_dish_02": {
+            "xy_max_m": 0.00026584916311013664,
+            "height_error_max_m": 0.000007542590471532051,
+            "tilt_max_rad": 0.005691688709587453
+          }
+        },
+        "max_penetration_m": 2.43642198153e-8,
+        "physical_screen_pass": true,
+        "raw_hashes": {
+          "trace.435.csv": "3e65612eff4424ce16ac024bbd06b56e4ad8a9a3b57b98f1530d729b31391bae",
+          "trace.contacts.tsv": "f2f46582c25b8d8ea28b39caacd06cdd2badd5da3103e28d10c27edd3a7915d7",
+          "ecm_ticks.tsv": "a7252b130444837fd8ea7935ce7d82b89b560e7e5de1c4ec85472428ea6021dc",
+          "ecm_pairs.tsv": "b43e3cc86d5765c68a9dc9ebd1a52f3eb79eef50bd0809c438cbe677d4b0b836"
+        }
+      },
+      "bullet": {
+        "detector": "bullet",
+        "solver_cpu_us": 177.405192,
+        "world_cpu_us": 208.2498906666667,
+        "contact_count_mean": 16,
+        "support_connected_samples": 150,
+        "pose": {
+          "smartdish_product_dish_00": {
+            "xy_max_m": 0.0001097351391021719,
+            "height_error_max_m": 0.0000069188171749057226,
+            "tilt_max_rad": 0.005700251760260445
+          },
+          "smartdish_product_dish_01": {
+            "xy_max_m": 0.0002937588574970039,
+            "height_error_max_m": 0.000006431917712657054,
+            "tilt_max_rad": 0.005708696638948257
+          },
+          "smartdish_product_dish_02": {
+            "xy_max_m": 0.0005452908766757394,
+            "height_error_max_m": 0.0000055945874553042785,
+            "tilt_max_rad": 0.005719661347564887
+          }
+        },
+        "max_penetration_m": 0.00000942910355661,
+        "physical_screen_pass": true,
+        "raw_hashes": {
+          "trace.455.csv": "fddd7fac31c64e843e4215a0f65724856ac7698c771104f08ddcb358c58141c5",
+          "trace.contacts.tsv": "7b60066dd7dcf7c0da2bf91302a0b21e833689ca9b3912baa77bdf01692a0a41",
+          "ecm_ticks.tsv": "e8d53e0af19d6b809edeb1d2c15a8295d4d9fac1702c9143fb4e64d3b41cc66c",
+          "ecm_pairs.tsv": "466de4e057027f4600fbe3118f64682f09711fee3952650fc5aa111a44f785d3"
+        }
+      },
+      "fcl": {
+        "detector": "fcl",
+        "solver_cpu_us": 3809.0537073333335,
+        "world_cpu_us": 3870.2430833333333,
+        "contact_count_mean": 57.71333333333333,
+        "support_connected_samples": 150,
+        "pose": {
+          "smartdish_product_dish_00": {
+            "xy_max_m": 0.0009500630144302222,
+            "height_error_max_m": 0.0007585838135096279,
+            "tilt_max_rad": 0.006088683661682688
+          },
+          "smartdish_product_dish_01": {
+            "xy_max_m": 0.0036046307227181936,
+            "height_error_max_m": 0.0005823437782984664,
+            "tilt_max_rad": 0.14445261410578808
+          },
+          "smartdish_product_dish_02": {
+            "xy_max_m": 0.008884625289074726,
+            "height_error_max_m": 0.0011668722174049684,
+            "tilt_max_rad": 0.14527610128093899
+          }
+        },
+        "max_penetration_m": 0.0365848562112,
+        "physical_screen_pass": false,
+        "raw_hashes": {
+          "trace.472.csv": "60e6d977e4a420f68f9e1e6fe24d254969b443494c76ccd433dc35e486433592",
+          "trace.contacts.tsv": "5987fada8567d81931aaf1ea1c744713fbd5e4d197d0bb9242771952da3cc0b5",
+          "ecm_ticks.tsv": "320bfba448d365dd1854b26b266bc6904ba411628e6bd4dab9eb10704c590d22",
+          "ecm_pairs.tsv": "da94b20a72899f71ee9966d3c2564ef03b3d8f6726468fb1b810168719da58e4"
+        }
+      }
+    },
+    "solver_delta_us": 355.2179693333333,
+    "solver_reduction_pct": 66.69217471581678,
+    "contact_reduction_pct": 47.62112614578786,
+    "selection": "BULLET_ISOLATED_SCREEN_PASS_DIAGNOSTIC_FULL_ROUTE_ONLY",
+    "formal_physical": "HOLD",
+    "product_acceptance": false,
+    "owner_acceptance": "HOLD",
+    "motion_authorized": false
+  },
+  "review_sha256": "29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c",
+  "review_job": "script_job_4b79876911704850953ce1f2585cd2fb",
+  "job_id": "job_accebebb84db",
+  "raw_dir": "i5-collision-screen-ZACLC5/result",
+  "closed_claim": {
+    "id": "I5_COLLISION_SCREEN_122e5d9",
+    "scope": "I5_ISOLATED_COLLISION_DETECTOR_SCREEN_NO_PRODUCT_PROMOTION",
+    "source_sha": "122e5d93255192ab246a87c7cf75f1b90f1573ef",
+    "steps": 3000,
+    "arms": [
+      "implicit",
+      "bullet",
+      "fcl"
+    ],
+    "motion_authorized": false,
+    "product_acceptance": false,
+    "owner_acceptance": "HOLD",
+    "prior_full_owner_review_sha256": "35bd7cf06171bdd1dd2067e95ec2a0543c4c3b753fa118866240e0522ee521b5",
+    "component": {
+      "job": "script_job_4d82fa8d7df64feda3126e0fcb705ff6",
+      "probe_sha256": "84ae96fac5391fa0fc079c075c3fea928db4c555cec9e91cfe0f654ae1e62216",
+      "normalized_scene_equal": true
+    },
+    "physical": "HOLD"
+  },
+  "closed_job": {
+    "id": "job_accebebb84db",
+    "release_sha": "164e2e7aaabdc29479cf635dd098b2a4d0662012",
+    "kind": "SENTINELX_SCRIPT_RUN",
+    "status": "RUNNING"
+  },
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "physical": "HOLD"
+}
