@@ -1,0 +1,2 @@
+# G06 actual Local terminal JOIN
+- job_6c83a494e491 terminal RED, original source 3366b6d386d5f3c2de2037a9cd68dac2674183df, receipt product fdfd1f16de5e256d064f22c205995e535002cfde, native table39.2244%, canceled return24.6823%, no full metric. No active Local job. Next READY_MVP_G06_EXISTING_OPTIMIZATION_PROFILE_CONSOLIDATION; exact prior implementation ancestry and activation audit committed in product. Existing operation only, no orchestration expansion or new dispatch.

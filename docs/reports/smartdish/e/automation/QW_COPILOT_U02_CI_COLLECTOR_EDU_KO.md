@@ -1,0 +1,7 @@
+# U02 — CI read-only collector / historical evidence
+- WHY: 독립 API 수집과 실제 ZIP hash/CRC 검증을 relay의 신뢰 경계로 만든다.
+- AS-IS: 전달 PASS/해시 문자열만으로는 provenance 불충분. TO-BE: exact run/attempt/head/workflow/repo/job, artifact unique/nonexpired/digest, ZIP 단일 result.json/CRC 및 terminal payload 대조. 실제 rerun artifact attempt 불명확하므로 attempt>1 HOLD. 별도 activation 및 claim 필요.
+- 변경: scripts/smartdish_qw_ci_collect.py, tests/test_smartdish_qw_ci_collect.py, parent 40badc7d475aa1daf4fef2d4b47420222d827b66; 기존 terminal envelope 유지.
+- WSL2 test: python -m unittest discover -s tests -p test_smartdish_qw_ci_collect.py -v, 12/12 PASS. gh API 기존 인증 GET만 사용. 실제 historical run 47011034000 읽기 전용 수집, 결과 {"artifact_id":15674757041,"artifact_sha256":"cfb97d624bb5c346ecb7629cd34468a0681411a63849e25a8756ab1638decdb6","component_pass":true,"dispatch_authorized":false,"job_id":143929086000,"product_acceptance":false,"receipt_sha256":"6273700bc7903b0e9a6f83667d60ba9f413320ea84e3de53ef27661621ba92a4","run_attempt":1,"run_id":47011034000,"source_sha":"0a0687e26811aac5f2ba9d8b8961776f66c14beb","status":"HISTORICAL_READ_ONLY","zip_crc_verified":true}. 2.93s. 기존 제품 CI 재실행 없음, Local simulation 0, AI 0. 제품 원장 수정 없음.
+- 판정: PARTIAL_COMPONENT_TEST_PASS_INACTIVE. 실제 artifact SHA/CRC 및 payload 검증은 성공했으나 controller claim/finalizer/explicit dispatch/Native CI 미완료. historical read는 live repair 및 제품 JOIN으로 집계하지 않음.
+- NEXT: opt-in finalizer/dispatch 및 durable claim; U03 launcher 연결; activation HOLD 유지.

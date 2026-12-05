@@ -1,0 +1,11 @@
+{
+  "active": true,
+  "allowed": [
+    "HISTORY_FIRST_RAW_REVIEW",
+    "NATIVE_RAW_QA"
+  ],
+  "controller_ledger_write": true,
+  "product_write": false,
+  "ai": false,
+  "local": false
+}

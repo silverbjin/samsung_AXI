@@ -1,0 +1,2 @@
+# G06 integrated profile actual SentinelX dispatch
+- Component47274439549 success 51 tests, ZIP SHA/CRC verified. Release 43fe9986af2cea300a068d9c242478b5895a1e30 run20261204T053234Z-306002 job_ee1f106327b5 accepted, cap1200s. No actual runtime result yet. Existing optimizations exact set, MPPI/Odom/Native Ingress mandatory planned integration, no new orchestration features. Active source immutable, no duplicate local dispatch. Next actual terminal/raw JOIN.

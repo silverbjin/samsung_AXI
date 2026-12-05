@@ -1,0 +1,2 @@
+# I1 actual terminal mirror
+SentinelX job_164231f34e1e terminal exit1, actual product evidence JOIN 31aceaa7072fa2fe411fa1a579780f88eccb5366. Archive sidecar/internal hashes verified by actual WSL2 review; 2 goals, TO_RETURN canceled after RAW_DISH_POSE_STALE; previous Odom guard first fault not reproduced, not full-route PASS. Clear active local request; do not dispatch duplicate. Product-first roadmap now I1 targeted fresh original pose candidate, I1-E A/B preparation, I2/I3. No automatic-repair claim, no new paid execution or controller framework.

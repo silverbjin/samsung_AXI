@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "activation": false,
+  "repo": "silverbjin/samsung_AXI",
+  "branch": "feat/smartdish-qw-copilot-continuation",
+  "product_branch": "feat/smartdish-rtf-qw-recovery",
+  "workflow_path": ".github/workflows/smartdish-qw-qualification.yml",
+  "scopes": {
+    "P3_REVIEWER_SCHEMA_ONLY": {
+      "stage": "QW_TO_RETURN_PAYLOAD_PHYSICS_BOTTLENECK",
+      "paths": [
+        "scripts/smartdish_qw_to_return_p3_review.py"
+      ],
+      "trusted_tests": [
+        "tests/test_smartdish_qw_to_return_p3_review.py"
+      ],
+      "publication": "HOLD_PENDING_INDEPENDENT_SEMANTIC_VALIDATION"
+    }
+  }
+}

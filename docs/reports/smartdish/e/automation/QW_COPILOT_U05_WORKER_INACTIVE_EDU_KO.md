@@ -1,0 +1,6 @@
+# U05 — 기존 Copilot CLI 계약의 비활성 Worker
+- WHY: 기존 CLI 1.0.117/240s/30 soft credits/read-only/최대 2회 정책을 계승하면서 잔여량 및 실제 승인 장애가 없는 현재 상태에서는 호출 금지.
+- 변경 scripts/smartdish_qw_copilot_worker.py, tests/test_smartdish_qw_copilot_worker.py, .github/workflows/smartdish-qw-copilot-worker.yml, registered relay contract_check route; parent db6a89a7cbb3602a83a3799b7cd865328242aea6. 신규 worker는 reusable admission only, no paid API/credential access/model invocation. Existing registered relay read-only native regression route, no product claim. WSL2 6/6 PASS 0.25s.
+- U06 실제 atomic report seal: [db6a89a7](https://github.com/silverbjin/samsung_AXI/commit/db6a89a7cbb3602a83a3799b7cd865328242aea6), exact parent ad1a6bb, only MD+PLAN, pinned blobs 9/9, repeat DUPLICATE_NOOP, combined 36s. Event fa88349a..., ACK evidence 47020195187; transport-only historical seal, not product cycle. 원장 journal processed one, pending null.
+- 판정: U05 admission component PASS/live HOLD; U06 atomic report inactive PASS. Native current-PIN regression pending. Actual AI=0, product simulation=0, no new auth/permission/merge.
+- NEXT: read-only native automation contracts + existing PERF validator regression. Actual U07/U08/U09 gated by genuine unresolved registered fault, billing/quota, B1 JOIN/product claim and live activation contract.

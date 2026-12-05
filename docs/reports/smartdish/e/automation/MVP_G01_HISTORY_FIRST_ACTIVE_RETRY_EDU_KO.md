@@ -1,0 +1,4 @@
+# HISTORY_FIRST 실제 재개 체크포인트
+- Existing watchdog 6b0fbcbc5e348191bc5cea56d63bace4 updated active: first-fault history/branch ancestry audit required, reuse before model call. Scope and cadence unchanged, no duplicate automation. Existing live event relay preserved.
+- Product PIN 5d0490ca8db91e5889e12ef73f2fdaabf1a27609, Native CI 47257370965 job144787959129 admission PASS, Pose3/3 + STOP Odom6/6 static regression PASS, actual prepare/mission step in progress at last observation. Only floating-point fixture clock corrected since candidate b0871cb; production unchanged. Existing 2 live terminal transport proofs, full autonomous product repair cycles0. No extra AI, Local, main merge, or threshold changes.
+- NEXT WAIT_MVP_G01_STOP_ODOM_NATIVE_RETRY_TERMINAL_JOIN. Preserve active product HEAD, do not launch duplicate; receiver actual independent JOIN and next first fault history audit, or G01 raw QA if green. Product acceptance false, Owner HOLD.

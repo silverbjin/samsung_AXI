@@ -1,0 +1,4 @@
+# U05 — approval relay workflow separation
+- Actual Native run 47035477152 at 799676097929929ab3f91ec4acb9fa2474d081d1: startup_failure, zero jobs. Check suite 127209043752 annotation endpoint unsupported by connector. Suspected permission ceiling of reusable worker after adding push dispatch job (actions:write requested from caller actions:read); not independently confirmed annotation.
+- Single change: move push approval-dispatch job to dedicated branch-only workflow .github/workflows/smartdish-qw-repair-approval-relay.yml; restore callable worker to workflow_call only and original caller permissions. Existing approved contents/actions write isolated in dispatcher; model job remains read-only content/actions and copilot-requests:write. Registry unchanged/inactive; no model/dispatch or product run.
+- NEXT: exact new PIN Native adapter + real inactive policy check; no rerun failed unchanged workflow. Positive approved-fault push remains pending actual fault.

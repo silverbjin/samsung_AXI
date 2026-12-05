@@ -1,0 +1,6 @@
+# U02 — Qualification opt-in finalizer adapter
+- WHY: 실제 Qualification terminal job 종료와 verified explicit dispatch를 연결. 전체 run 종료 전 finalizer가 dispatch하고 receiver는 completed를 기다리는 구조, 기존 3-job historical collector 호환 유지.
+- 변경: scripts/smartdish_qw_ci_collect.py, scripts/smartdish_qw_relay_probe.py, .github/workflows/smartdish-qw-terminal-relay.yml, .github/workflows/smartdish-qw-qualification.yml, scripts/smartdish_qw_qualification.py, tests/test_smartdish_qw_ci_collect.py, tests/test_smartdish_qw_relay_probe.py; parent 41899407fc657da62291dd18f67cfcb3a2453f44. 기존 product push branch 및 permission 유지, dev branch explicit boolean opt-in + attempt1 + exact repo/ref만 허용. finalizer 별도 write job, receiver read-only. 실제 제품 QW claim/AI/Local/인수 권한 없음. 기존 activation=false 상태에서만 probe. attempt>1 fail-closed. 기존 product finalizer skipped 호환.
+- 검수: 최초 작성 구문 오류로 미커밋, 수정 후 WSL2 isolated fixtures 6 suites 17+14+17+12+10+15=85 tests PASS, py_compile 3 files PASS, 0.83s. U02 기존 실제 probe 증거 재사용. 실제 Qualification native probe 미실행. AI/Local 0.
+- 판정: OPT_IN_QUALIFICATION_FINALIZER_COMPONENT_PASS_INACTIVE. 다음 exact PIN Native CI의 기존 QW regression + 새 automation suites 및 DDS/Tk를 함께 검수하여 변경된 qualification 계약을 확인한다. 기존 product run 재실행 아님. receiver 완료까지 HEAD 유지. 운영 원장 변경 없음.
+- NEXT: READY_EXACT_PIN_QUALIFICATION_FINALIZER_NATIVE_PROBE.

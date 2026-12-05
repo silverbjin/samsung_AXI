@@ -1,0 +1,56 @@
+"""Reconcile actual I5 terminal receipt, no motion, paid AI or product authority."""
+import argparse,copy,json,re
+from smartdish_mvp_ci_relay import CONTROLLER,PRODUCT,RECEIVER,PLAN,REPO,HEX,HASH,need,sha,head,decode
+from smartdish_mvp_level5 import BASE,atomic_report,context,save
+from smartdish_qw_copilot_reconcile import remote_bytes
+from smartdish_qw_terminal import canonical
+from smartdish_mvp_i5_terminal import LEDGER,NEXT
+WAIT="WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN"
+SCOPE="I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION"
+PREFIX="docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/"
+def verify(raw,ledger,pin,job):
+    e=decode(raw);c=e["closed_claim"];j=e["closed_job"];r=e["review"]
+    need(HEX.fullmatch(pin) and re.fullmatch(r"job_[0-9a-f]{12}",job) and j["id"]==job==e["job_id"],"I5_FULL_JOB")
+    need(c["purpose"]==SCOPE and e["scope"]==SCOPE and c["run_id"]==e["run_id"]==r["run_id"] and j["release_sha"]==e["source_sha"]==r["source_sha"],"I5_FULL_ID")
+    need(e["product_acceptance"] is False and e["physical"]=="HOLD" and e["goal_pass"] is False and e["owner_acceptance"]=="HOLD" and r["product_acceptance"] is False and r["physical"]=="HOLD","I5_FULL_SCOPE")
+    need(HASH.fullmatch(e["review_sha256"]) and HASH.fullmatch(r["terminal_sha256"]) and HASH.fullmatch(r["archive_sha256"]),"I5_FULL_HASH")
+    i=ledger["integrated_profile"]["i5"]["full_owner_terminal"]
+    need(ledger["next"]==dict(status=NEXT,claim=None,job=None) and ledger["owner_acceptance"]=="HOLD" and ledger["goal_pass"] is False and ledger["product_acceptance"] is False and i["review_sha256"]==e["review_sha256"] and i["job_id"]==job and i["next_detail"]==e["next_detail"],"I5_FULL_LEDGER")
+    ident=dict(kind="i5_full_owner_terminal",job=job,claim_id=c["id"],run_id=c["run_id"])
+    if r["review"]=="PASS_DIAGNOSTIC_PHASE_JOIN":
+        need(set(r["phases"])=={"TO_TABLE","TO_RETURN","TO_HOME"} and all("main_cpu_us" in x for x in r["phases"].values()),"I5_FULL_PHASE")
+        t=r["phases"]["TO_RETURN"]
+        nxt=dict(classification="SELECT_SAFE_OPTIMIZATION_FROM_FULL_OWNER_PHASE_COST",return_main_cpu_us=t["main_cpu_us"],return_physics_cpu_us=t["physics_cpu_us"],return_outside_physics_cpu_us=t["main_outside_physics_cpu_us"],return_scheduler_wait_us=t["scheduler"]["wait_ns"],return_raw_rtf=t["raw_rtf"])
+    else:
+        need(r["review"].startswith("HOLD"),"I5_FULL_RESULT")
+        nxt=dict(classification="REVIEW_ACTUAL_TERMINAL_RED_WITHOUT_REPEATING_SUCCESSFUL_PHASES",first_error=r.get("first_error"),review_error=r.get("review_error"))
+    if c["probe_scope"].get("collision_detector")=="bullet":
+        comp=r.get("bullet_comparison",{})
+        need(e["next_detail"] in ("I5_BULLET_FULL_OWNER_COMPARISON_REVIEW","I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"),"BULLET_NEXT")
+        nxt["classification"]="REVIEW_BULLET_COMPARISON_WITH_EXISTING_ODE_REFERENCE" if r["review"]=="PASS_DIAGNOSTIC_PHASE_JOIN" else "REVIEW_BULLET_ACTUAL_RED"
+        nxt["bullet_decision"]=comp.get("decision","HOLD_TERMINAL")
+        if "delta_all_active_pp" in comp:
+            nxt.update(ode_all_active_native_rtf=comp["ode_all_active_native_rtf"],bullet_all_active_native_rtf=comp["bullet_all_active_native_rtf"],delta_all_active_pp=comp["delta_all_active_pp"],all_routes_matched=comp["all_routes_matched"])
+    nxt.update(next_detail=e["next_detail"],local_dispatch=False,product_acceptance=False,physical="HOLD",ai_calls=0)
+    return dict(event_id=sha(canonical(ident)),**ident,product_commit=pin,source_sha=e["source_sha"],review_sha256=e["review_sha256"],evidence_sha256=sha(raw),review=r["review"],next=NEXT,next_preparation=nxt,dispatch_authorized=False,product_acceptance=False)
+def transition(plan,event):
+    need(plan["repository"]==REPO and plan["branch"]==CONTROLLER and plan["activation"] is False,"I5_FULL_CONTROLLER")
+    p=copy.deepcopy(plan);m=p["mvp_runtime_lightweight"];journal=m.setdefault("i5_full_owner_journal",{});key=event["event_id"]
+    if key in journal:
+        need(journal[key]==event,"I5_FULL_CONFLICT");return plan,"DUPLICATE_NOOP"
+    active=m["i5_full_owner_direct_job"]
+    need(m["next"]==WAIT and m["active_local_diagnostic"] is None and m["activation"] is False and m["dispatch_authorized"] is False and m["repair_authorized"] is False and active["status"]=="WAIT_TERMINAL_JOIN" and active["job_id"]==event["job"] and active["claim_id"]==event["claim_id"] and active["run_id"]==event["run_id"] and active["source_sha"]==event["source_sha"],"I5_FULL_ACTIVE")
+    journal[key]=event;m["i5_full_owner_direct_job"]=dict(active,status="CLOSED_DIAGNOSTIC_TERMINAL",closed=True,review_sha256=event["review_sha256"],product_commit=event["product_commit"]);m["next"]=NEXT;m["i5_next_detail"]=event["next_preparation"]["next_detail"];m["i5_full_owner_phase_preparation"]=event["next_preparation"]
+    return p,"I5_FULL_OWNER_TERMINAL_CLOSED_NEXT_PREPARED"
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument("--proof",required=True);ap.add_argument("--job",required=True);a=ap.parse_args()
+    pin,run,_=context((RECEIVER,),("workflow_dispatch",))
+    need(head(PRODUCT)==a.proof,"I5_FULL_PROOF_PIN")
+    ledger=decode(remote_bytes(LEDGER,a.proof));path=ledger["integrated_profile"]["i5"]["full_owner_terminal"]["evidence"]
+    need(re.fullmatch(re.escape(PREFIX)+r"i5_full_owner_[0-9]{8}T[0-9]{6}Z-[0-9]+\.json",path),"I5_FULL_PATH")
+    event=verify(remote_bytes(path,a.proof),ledger,a.proof,a.job)
+    old=remote_bytes(PLAN,pin);p,state=transition(decode(old),event);parent=pin
+    if state!="DUPLICATE_NOOP":
+        parent=atomic_report(pin,old,p,BASE+"MVP_LEVEL5_I5_FULL_OWNER_"+event["event_id"][:16]+"_EDU_KO.md","# I5 full Owner terminal\n\n"+json.dumps(event,ensure_ascii=False,indent=2)+"\n")
+    save("mvp-i5-full-owner-ack.json",dict(state=state,event=event,controller_commit=parent,run=run))
+if __name__=="__main__":main()

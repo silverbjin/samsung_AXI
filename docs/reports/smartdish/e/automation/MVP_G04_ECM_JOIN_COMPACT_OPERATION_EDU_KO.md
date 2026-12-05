@@ -1,0 +1,2 @@
+# MVP G04 ECM join and compact QA operation
+- Fresh actual live producer47263276014→receiver47264864388→reconcile62299ba→next47264961410→seal b113874; terminal automation PASS, generic raw review unregistered HOLD. Direct product raw review joined dc64f4f, 72.4328% DDS diagnostic RTF, no full acceptance. No orchestrator expansion. Register next product f89f2838ecd48a1fb6fce7fa1818719ef35e805c / Native47267615061 / component47267615075; existing relay only. No local motion or AI.

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "activation": false,
+  "repo": "silverbjin/samsung_AXI",
+  "controller_branch": "feat/smartdish-qw-copilot-continuation",
+  "product_branch": "feat/smartdish-mvp-runtime-lightweight",
+  "product_ledger": "docs/reports/smartdish/e/performance/MVP_RUNTIME_LIGHTWEIGHT_STATE.json",
+  "scope_id": "MVP_LIGHT_RUNTIME",
+  "stages": {
+    "G01": {
+      "status": "READ_ONLY_COMPONENT",
+      "workflow_path": ".github/workflows/smartdish-mvp-g01.yml"
+    },
+    "G02": {
+      "status": "PENDING_IMPLEMENTATION",
+      "workflow_path": null
+    },
+    "G03": {
+      "status": "PENDING_IMPLEMENTATION",
+      "workflow_path": null
+    },
+    "G04": {
+      "status": "PENDING_IMPLEMENTATION",
+      "workflow_path": null
+    },
+    "G05": {
+      "status": "PENDING_IMPLEMENTATION",
+      "workflow_path": null
+    },
+    "G06": {
+      "status": "PENDING_IMPLEMENTATION",
+      "workflow_path": null
+    },
+    "G07": {
+      "status": "PENDING_IMPLEMENTATION",
+      "workflow_path": null
+    }
+  },
+  "dispatch_authorized": false,
+  "repair_authorized": false,
+  "local_timeout_s": 1200,
+  "product_acceptance": false
+}

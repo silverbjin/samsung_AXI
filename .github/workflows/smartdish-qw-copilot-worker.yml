@@ -1,0 +1,195 @@
+name: SmartDish QW bounded Copilot worker
+on:
+  workflow_call:
+    inputs:
+      source_sha:
+        type: string
+        required: true
+      event_id:
+        type: string
+        required: false
+        default: ''
+permissions:
+  contents: read
+  actions: read
+jobs:
+  admission:
+    if: inputs.event_id == '' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_qw_copilot_worker.py --expected-pin "$SOURCE_SHA"
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-inactive-worker-admission-${{ github.run_id }}
+          path: worker-admission.json
+          if-no-files-found: error
+  repair-gate:
+    if: inputs.event_id != '' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      ready: ${{ steps.gate.outputs.ready }}
+      source_sha: ${{ steps.gate.outputs.source_sha }}
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: gate
+        run: |
+          test "$GITHUB_SHA" = "$CONTROLLER"
+          python3 scripts/smartdish_qw_repair_execute.py gate --event-id "$EVENT_ID"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONTROLLER: ${{ inputs.source_sha }}
+          EVENT_ID: ${{ inputs.event_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-repair-gate-${{ github.run_id }}
+          path: repair-gate.json
+          if-no-files-found: error
+  repair-reserve:
+    needs: repair-gate
+    if: needs.repair-gate.outputs.ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_qw_repair_execute.py reserve --event-id "$EVENT_ID"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_ID: ${{ inputs.event_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-repair-reservation-${{ github.run_id }}
+          path: reservation.json
+          if-no-files-found: error
+  repair-model:
+    needs: [repair-gate, repair-reserve]
+    if: needs.repair-reserve.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      ready: ${{ steps.model.outputs.ready }}
+    permissions:
+      contents: read
+      actions: read
+      copilot-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.repair-gate.outputs.source_sha }}
+          path: candidate-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          npm install -g @github/copilot@1.0.117
+          copilot --version
+          copilot --help > "$RUNNER_TEMP/copilot-help"
+          for f in --max-ai-credits --available-tools --allow-tool --no-ask-user --no-custom-instructions --disable-builtin-mcps; do
+            grep -Fq -- "$f" "$RUNNER_TEMP/copilot-help"
+          done
+      - id: model
+        run: python3 scripts/smartdish_qw_repair_execute.py model --event-id "$EVENT_ID"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          EVENT_ID: ${{ inputs.event_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-repair-model-${{ github.run_id }}
+          path: model-result.json
+          if-no-files-found: error
+  repair-validate:
+    needs: [repair-gate, repair-model]
+    if: needs.repair-model.outputs.ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      ready: ${{ steps.validate.outputs.ready }}
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.repair-gate.outputs.source_sha }}
+          path: candidate-source
+          persist-credentials: false
+      - run: python3 -m pip install PyYAML
+      - id: validate
+        run: python3 scripts/smartdish_qw_repair_execute.py validate --event-id "$EVENT_ID"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_ID: ${{ inputs.event_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-repair-independent-${{ github.run_id }}
+          path: candidate-bundle.json
+          if-no-files-found: error
+  repair-publish:
+    needs: repair-validate
+    if: needs.repair-validate.outputs.ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      candidate_commit: ${{ steps.publish.outputs.candidate_commit }}
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: publish
+        run: python3 scripts/smartdish_qw_repair_execute.py publish --event-id "$EVENT_ID"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_ID: ${{ inputs.event_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-repair-publication-${{ github.run_id }}
+          path: publication.json
+          if-no-files-found: error
+  repair-remote-test:
+    needs: repair-publish
+    if: needs.repair-publish.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.repair-publish.outputs.candidate_commit }}
+          persist-credentials: false
+      - run: python3 -m pip install PyYAML
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          PYTHONPATH=scripts python3 -m unittest discover -s tests -p test_smartdish_qw_to_return_p3_review.py -v
+        env:
+          CANDIDATE: ${{ needs.repair-publish.outputs.candidate_commit }}

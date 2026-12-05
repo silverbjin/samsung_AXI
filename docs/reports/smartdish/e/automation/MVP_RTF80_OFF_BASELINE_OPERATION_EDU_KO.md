@@ -1,0 +1,2 @@
+# MVP RTF80 product-first operation
+- No orchestration source/workflow changes. Existing live receiver/reconciler registration only. Active product PIN 5ce403f99daf6afc60e4ee18777ee064527b5a2b Native CI 47261093066 job144800425263; admission and static tests PASS; actual mission in progress at last observation. AI OFF full live guards/ECM baseline, headless CI not WSL2 RTF acceptance. No Local claim. AI ON capture HOLD. Existing automation may HOLD at unregistered fault/QA; direct product JOIN allowed, do not extend orchestrator. U04~U09 PARK until product complete.

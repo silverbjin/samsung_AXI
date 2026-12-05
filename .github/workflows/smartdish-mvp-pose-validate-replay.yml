@@ -1,0 +1,32 @@
+name: SmartDish MVP Pose candidate validation replay
+on:
+  push:
+    branches: [feat/smartdish-qw-copilot-continuation]
+    paths: ['.github/smartdish/mvp_g01/pose_validate_replay.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-mvp-pose-validate-replay
+  cancel-in-progress: false
+jobs:
+  independent-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: b92f86e9708cca3c5a6d16f7701ab7805fa77dad
+          path: candidate-source
+          persist-credentials: false
+      - run: python3 scripts/smartdish_mvp_pose_validate_replay.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-pose-candidate-replay-${{ github.run_id }}
+          path: mvp-pose-candidate.json
+          if-no-files-found: error

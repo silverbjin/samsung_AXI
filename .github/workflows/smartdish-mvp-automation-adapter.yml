@@ -1,0 +1,48 @@
+name: SmartDish MVP inactive automation adapter
+on:
+  push:
+    branches: [feat/smartdish-qw-copilot-continuation]
+    paths:
+      - 'scripts/smartdish_mvp_terminal.py'
+      - 'tests/test_smartdish_mvp_terminal.py'
+      - '.github/smartdish/qw_copilot/mvp_scope_registry.json'
+      - '.github/workflows/smartdish-mvp-automation-adapter.yml'
+permissions:
+  contents: read
+jobs:
+  adapter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inactive adapter and P3 scope regression
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p proof
+          python3 -m unittest discover -s tests -p 'test_smartdish_mvp_terminal.py' -v 2>&1 | tee proof/mvp.log
+          python3 -m unittest discover -s tests -p 'test_smartdish_qw_terminal.py' -v 2>&1 | tee proof/p3.log
+          python3 -m unittest discover -s tests -p 'test_smartdish_qw_copilot_scope.py' -v 2>&1 | tee proof/scope.log
+          PYTHONPATH=scripts python3 -c 'import json; from smartdish_mvp_terminal import expected_registry; assert json.load(open(".github/smartdish/qw_copilot/mvp_scope_registry.json"))==expected_registry()'
+      - name: Record inactive qualification
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+        run: |
+          mkdir -p proof
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          Path("proof/result.json").write_text(json.dumps(dict(scope="MVP_ADAPTER_COMPONENT_INACTIVE",
+              source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
+              run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],result=os.environ["RESULT"],
+              dispatch_authorized=False,product_acceptance=False),indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mvp-inactive-adapter-${{ github.run_id }}-${{ github.run_attempt }}
+          path: proof/
+          if-no-files-found: error
