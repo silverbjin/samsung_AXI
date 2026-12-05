@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "claim": {
       "id": "MVP_I5_FULL_OWNER_20261205T080848Z-306028",
       "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
@@ -75,7 +75,12 @@
         "new_local_tests": 21
       }
     },
-    "job": null
+    "job": {
+      "id": "job_32361785b65c",
+      "release_sha": "6fe90fd17a1fb3fa4293bfeefcc0d3294554cae3",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "status": "RUNNING"
+    }
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
