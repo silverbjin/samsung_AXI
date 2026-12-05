@@ -34,29 +34,10 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I5_DDS_ACTUAL_LOAD_TERMINAL_JOIN",
-    "claim": {
-      "id": "I5_DDS_ACTUAL_LOAD_f791178",
-      "scope": "I5_ARCHIVED_LOADED_DDS_TRANSPORT_NO_MOTION",
-      "source_sha": "f79117807f8bc27dd4de783d5060fcb312a84cbc",
-      "participants": 32,
-      "archive_source": "34a27362e104d8c4b358b11e023f23012c19010d",
-      "archive_run": "20261204T100315Z-306023",
-      "duration_s": 12,
-      "arms": [
-        "LOCALHOST_DEFAULT",
-        "SYSTEM_DEFAULT_LOOPBACK_UDP"
-      ],
-      "component_review_sha256": "e1b9dd697f777063b8a90e8aeb23607e39462749c91a878e7e1cae28f84d2ac7",
-      "motion_authorized": false,
-      "product_acceptance": false
-    },
-    "job": {
-      "id": "job_ee176b93766a",
-      "kind": "SENTINELX_SCRIPT_RUN",
-      "source_sha": "f79117807f8bc27dd4de783d5060fcb312a84cbc",
-      "status": "RUNNING"
-    }
+    "status": "READY_MVP_I5_DDS_D01_ACTUAL_PRODUCT_INSTRUMENTATION",
+    "claim": null,
+    "job": null,
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2476,7 +2457,7 @@
       "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_i2_i3_archive_bottleneck.json",
       "report": "docs/reports/tasks/2026-12-05_MVP_I5_ARCHIVE_BOTTLENECK_KO.md",
       "product_acceptance": false,
-      "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+      "next": "READY_MVP_I5_DDS_D01_ACTUAL_PRODUCT_INSTRUMENTATION",
       "payload_transition_review": {
         "scope": "EXISTING_I3_C_I4_RAW_OFFLINE_ONLY",
         "run_id": "20261205T004811Z-306026",
@@ -2618,7 +2599,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_DDS_ACTUAL_LOAD_TRANSPORT_QUALIFICATION",
+      "next_detail": "D01_ACTUAL_PRODUCT_STARTUP_DDS_MINIMAL_INSTRUMENTATION",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -3085,6 +3066,58 @@
         "product_acceptance": false,
         "motion_authorized": false,
         "next_detail": "I5_DDS_ACTUAL_LOAD_TRANSPORT_QUALIFICATION"
+      },
+      "dds_actual_load": {
+        "status": "CLOSED_BOTH_ARMS_EXACT_NO_MOTION_ROOT_CAUSE_UNPROVEN",
+        "claim": {
+          "id": "I5_DDS_ACTUAL_LOAD_f791178",
+          "scope": "I5_ARCHIVED_LOADED_DDS_TRANSPORT_NO_MOTION",
+          "source_sha": "f79117807f8bc27dd4de783d5060fcb312a84cbc",
+          "participants": 32,
+          "archive_source": "34a27362e104d8c4b358b11e023f23012c19010d",
+          "archive_run": "20261204T100315Z-306023",
+          "duration_s": 12,
+          "arms": [
+            "LOCALHOST_DEFAULT",
+            "SYSTEM_DEFAULT_LOOPBACK_UDP"
+          ],
+          "component_review_sha256": "e1b9dd697f777063b8a90e8aeb23607e39462749c91a878e7e1cae28f84d2ac7",
+          "motion_authorized": false,
+          "product_acceptance": false
+        },
+        "job": {
+          "id": "job_ee176b93766a",
+          "kind": "SENTINELX_SCRIPT_RUN",
+          "source_sha": "f79117807f8bc27dd4de783d5060fcb312a84cbc",
+          "status": "SUCCEEDED",
+          "exit_code": 0
+        },
+        "claim_closed": true,
+        "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_dds_actual_load_receipt.json",
+        "receipt_sha256": "44732cdcba1f87ec147e41cd8a664a61701d51a6ef01e7e59f385c824f8faf92",
+        "original_review_job": "script_job_1efe8dd856d74fb7b94322365b532fdc",
+        "raw_hashes_verified": 128,
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_DDS_D00_BOUNDARY_KO.md",
+        "root_cause": "UNPROVEN",
+        "product_acceptance": false,
+        "motion_authorized": false
+      },
+      "dds_d00": {
+        "status": "READ_ONLY_BOUNDARY_PARTIAL_CAUSALITY_UNPROVEN",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_DDS_D00_BOUNDARY_KO.md",
+        "priority": [
+          "H4",
+          "H6",
+          "H3",
+          "H2",
+          "H7",
+          "H1",
+          "H5",
+          "H8"
+        ],
+        "next": "READY_MVP_I5_DDS_D01_ACTUAL_PRODUCT_INSTRUMENTATION",
+        "dispatch_authorized": false,
+        "product_acceptance": false
       }
     }
   },
