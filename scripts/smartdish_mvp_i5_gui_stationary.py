@@ -3,7 +3,7 @@
 No Nav2, product runtime, transfer calls, motion authority or product acceptance.
 Measure per-step main thread budget with matched CPU/RAW entry deltas.
 """
-import argparse,csv,hashlib,json,os,pathlib,signal,statistics,subprocess,sys,time,xml.etree.ElementTree as E
+import argparse,csv,fcntl,hashlib,json,os,pathlib,re,signal,statistics,subprocess,sys,time,xml.etree.ElementTree as E
 import yaml
 from smartdish_mvp_i5_dart_archive_geometry import BASE,PIN,RUN,ARCHIVE,KEYS,inputs,scene,require,digest
 from smartdish_mvp_i5_gz_system_boundary import source as system_source,review as system_review,ROOT
@@ -101,12 +101,29 @@ def review(arm,steps,loaded):
     r["tray_camera_triggered_frames"]=counts["/smartdish/tray/image_raw"]
     require(r["tray_camera_triggered_frames"]==0,"unexpected trigger image")
     return r
+def admission(args):
+    repo=pathlib.Path.home()/"samsung_AXI"
+    pin=os.environ.get("I5_SOURCE_PIN","");release=os.environ.get("I5_GUI_RELEASE_PIN","")
+    require(bool(re.fullmatch("[0-9a-f]{40}",pin)) and bool(re.fullmatch("[0-9a-f]{40}",release)),"admission pins")
+    def git(*a):return subprocess.check_output(["git","-C",str(repo),*a],timeout=15)
+    require(git("rev-parse",release+"^").decode().strip()==pin,"release parent")
+    require(git("diff","--name-only",pin,release).decode().splitlines()==[LEDGER],"release diff")
+    require(git("show",pin+":scripts/"+pathlib.Path(__file__).name)==pathlib.Path(__file__).read_bytes(),"source bytes")
+    state=json.loads(git("show",release+":"+LEDGER))
+    c=state["next"]["claim"]
+    require(state["next"]["status"]=="MVP_I5_GUI_RX_DIAGNOSTIC_CLAIMED" and state["next"]["job"] is None and c["scope"]==SCOPE and c["source_sha"]==pin and c["steps"]==args.steps and c["arms"]==args.arms and c["motion_authorized"] is False and c["product_acceptance"] is False and c["owner_acceptance"]=="HOLD","ledger admission")
+    require(state["owner_acceptance"]=="HOLD" and state["goal_pass"] is False,"owner HOLD")
+    lock=pathlib.Path.home()/".local/state/smartdish-rtf-stage-evidence/delegated-d.lock"
+    a,b=lock.stat(),os.fstat(9)
+    require(lock.is_file() and not lock.is_symlink() and (a.st_dev,a.st_ino)==(b.st_dev,b.st_ino),"lock identity")
+    fcntl.flock(9,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    return c
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("output",type=pathlib.Path);ap.add_argument("--steps",type=int,default=10000);ap.add_argument("--receiver",action="store_true");ap.add_argument("--arms",nargs="+",choices=["A_empty","B_loaded"],default=["A_empty","B_loaded"]);a=ap.parse_args()
     if a.receiver:return receiver(a.output)
     require(8000<=a.steps<=30000 and len(set(a.arms))==len(a.arms),"bounded arms")
     require(os.geteuid()!=0 and os.uname().nodename.lower()=="desktop-edhhfag" and bool(os.environ.get("DISPLAY")) and bool(os.environ.get("WSL_DISTRO_NAME")),"owner host")
-    require(os.environ.get("I5_GUI_STATIONARY_ADMITTED")=="1","diagnostic admission")
+    claim=admission(a)
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
     env=os.environ.copy()
     for k in ("LIBGL_ALWAYS_SOFTWARE","LIBGL_ALWAYS_INDIRECT","MESA_LOADER_DRIVER_OVERRIDE","LD_PRELOAD"):env.pop(k,None)
@@ -120,7 +137,7 @@ def main():
     idx=dict((k.removeprefix("./"),h) for h,k in (x.split(maxsplit=1) for x in (original.parents[2]/"SHA256SUMS").read_text().splitlines()))
     require(digest(original)==idx["session/static/live_bridge.yaml"],"bridge archive index")
     rx,removed=bridge_config(original);cfg=out/"rx_bridge.yaml";cfg.write_text(yaml.safe_dump(rx))
-    result={"scope":SCOPE,"source_sha":os.environ["I5_SOURCE_PIN"],"original_pin":PIN,"original_run":RUN,"original_archive":ARCHIVE,"indexed_inputs":index,"bridge_sha256":digest(cfg),"original_bridge_sha256":digest(original),"excluded_command_topics":removed,"probe_sha256":digest(lib),"renderer_sha256":digest(out/"renderer.log"),"steps":a.steps,"arms":[],"motion_authorized":False,"full_owner_runtime":False,"formal_baab":"HOLD_INCOMPLETE","product_acceptance":False,"owner_acceptance":"HOLD"}
+    result={"scope":SCOPE,"claim":claim,"release_sha":os.environ["I5_GUI_RELEASE_PIN"],"source_sha":os.environ["I5_SOURCE_PIN"],"original_pin":PIN,"original_run":RUN,"original_archive":ARCHIVE,"indexed_inputs":index,"bridge_sha256":digest(cfg),"original_bridge_sha256":digest(original),"excluded_command_topics":removed,"probe_sha256":digest(lib),"renderer_sha256":digest(out/"renderer.log"),"steps":a.steps,"arms":[],"motion_authorized":False,"full_owner_runtime":False,"formal_baab":"HOLD_INCOMPLETE","product_acceptance":False,"owner_acceptance":"HOLD"}
     models=BASE/"install/turtlebot3_gazebo/share/turtlebot3_gazebo/models";norm={}
     for name in a.arms:
         loaded=name=="B_loaded";arm=out/name;arm.mkdir()
