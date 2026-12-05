@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "claim": {
       "id": "MVP_I5_P02_20261205T231351Z-429",
       "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
@@ -80,8 +80,15 @@
       "p02_prior_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
       "p02_comparison_sha256": "3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1"
     },
-    "job": null,
-    "dispatch_authorized": true
+    "job": {
+      "id": "job_6eef9073bea0",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "release_sha": "0e335e9fbf7b7ecb164ec4056cdcf6e567fdc783",
+      "source_sha": "0e335e9fbf7b7ecb164ec4056cdcf6e567fdc783",
+      "status": "RUNNING",
+      "run_id": "20261205T231351Z-429"
+    },
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -4074,7 +4081,7 @@
         "product_acceptance": false
       },
       "p02_solver_affinity": {
-        "status": "ADMISSION_CI_VERIFIED",
+        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
         "prior_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
         "comparison_sha256": "3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1",
         "component_screen_sha256": "04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb",
@@ -4112,7 +4119,9 @@
           "tests": 28,
           "result": "PASS"
         },
-        "run_id": "20261205T231351Z-429"
+        "run_id": "20261205T231351Z-429",
+        "job_id": "job_6eef9073bea0",
+        "release_sha": "0e335e9fbf7b7ecb164ec4056cdcf6e567fdc783"
       }
     }
   },
