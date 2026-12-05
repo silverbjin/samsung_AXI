@@ -34,46 +34,9 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
-    "claim": {
-      "id": "MVP_I5_DDS_D01_20261205T102558Z-421",
-      "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
-      "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-      "run_id": "20261205T102558Z-421",
-      "tested_source_sha": "4d594ca26a15c3474611610e6a11045e0fd943cb",
-      "probe_scope": {
-        "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-        "prior_archive_sha256": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
-        "prior_review_sha256": "f78816af7891f7864cf993fac935a363dfec3f180a2348238bbcddd9d6ddf2ee",
-        "gui_review_sha256": "5c3d413bf4eac88b1b815d0b1fa602807124f3c68884f946cff5fc86965f1ecf",
-        "sched_stride": 100,
-        "server_only": true,
-        "physical_hold_preserved": true,
-        "localization_startup": "EXPLICIT_MANAGER_ONCE",
-        "startup_red_review_sha256": "2271e67ed1376f08d1a1404f9a2a45ea04a71e623893aac42e9cf5d15ac3ea5c",
-        "collision_detector": "bullet",
-        "collision_screen_sha256": "29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c",
-        "ode_full_owner_review_sha256": "35bd7cf06171bdd1dd2067e95ec2a0543c4c3b753fa118866240e0522ee521b5",
-        "contact_stride": 100
-      },
-      "component_run": 47509297696,
-      "component_receipt_sha256": "4c0476a51be93c126f2cd472474a150ad389e009765d674c6661911d2a399f60",
-      "diagnostic_scope": "D01_EXISTING_LOCALHOST_OBSERVATION_ONLY",
-      "transport": "LOCALHOST_DEFAULT",
-      "prior_dds_receipt_sha256": "44732cdcba1f87ec147e41cd8a664a61701d51a6ef01e7e59f385c824f8faf92",
-      "product_acceptance": false,
-      "owner_acceptance": "HOLD",
-      "motion_authorization": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY"
-    },
-    "job": {
-      "id": "job_787173bdb016",
-      "kind": "SENTINELX_SCRIPT_RUN",
-      "release_sha": "a6563ab66fc811eaada554914c2d59e16356810b",
-      "source_sha": "a6563ab66fc811eaada554914c2d59e16356810b",
-      "status": "RUNNING",
-      "run_id": "20261205T102558Z-421"
-    },
-    "dispatch_authorized": false
+    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "claim": null,
+    "job": null
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2635,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_DDS_D01_ACTUAL_PRODUCT_ADMISSION",
+      "next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -2844,13 +2807,13 @@
       "full_owner_terminal": {
         "status": "HOLD_INCOMPLETE_PHASE_JOIN",
         "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T090524Z-306031.json",
-        "report": "docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_20261205T090524Z-306031_KO.md",
-        "source_sha": "628aac843432a39ece7f5be5c1398bbe2296b75f",
-        "run_id": "20261205T090524Z-306031",
-        "job_id": "job_c7f676b67875",
-        "review_sha256": "3790451099f8706fbd92560448c493bb2ec5e4f7595f8f61a1e0f46684bc5d61",
-        "archive_sha256": "99ce09276d338b6136e0f8cb6afa1495f426edc85c3467f82dabcaf37fe660d1",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T102558Z-421.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_20261205T102558Z-421_KO.md",
+        "source_sha": "a6563ab66fc811eaada554914c2d59e16356810b",
+        "run_id": "20261205T102558Z-421",
+        "job_id": "job_787173bdb016",
+        "review_sha256": "21b7b8b90f4f7361ada4f5023fc13fae88879fc736c9e1ef7f2170cf2c03168d",
+        "archive_sha256": "6df477e51bfc39afecffaf4afff230d7c61f3adf3ea5aa86eb04abff25c8f85c",
         "terminal_event_mode": "INOTIFY_TERMINAL_CLOSE",
         "physical": "HOLD",
         "product_acceptance": false,
@@ -2939,13 +2902,13 @@
       "bullet_owner_terminal": {
         "status": "HOLD_INCOMPLETE_PHASE_JOIN",
         "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T090524Z-306031.json",
-        "report": "docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_20261205T090524Z-306031_KO.md",
-        "source_sha": "628aac843432a39ece7f5be5c1398bbe2296b75f",
-        "run_id": "20261205T090524Z-306031",
-        "job_id": "job_c7f676b67875",
-        "review_sha256": "3790451099f8706fbd92560448c493bb2ec5e4f7595f8f61a1e0f46684bc5d61",
-        "archive_sha256": "99ce09276d338b6136e0f8cb6afa1495f426edc85c3467f82dabcaf37fe660d1",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T102558Z-421.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_20261205T102558Z-421_KO.md",
+        "source_sha": "a6563ab66fc811eaada554914c2d59e16356810b",
+        "run_id": "20261205T102558Z-421",
+        "job_id": "job_787173bdb016",
+        "review_sha256": "21b7b8b90f4f7361ada4f5023fc13fae88879fc736c9e1ef7f2170cf2c03168d",
+        "archive_sha256": "6df477e51bfc39afecffaf4afff230d7c61f3adf3ea5aa86eb04abff25c8f85c",
         "terminal_event_mode": "INOTIFY_TERMINAL_CLOSE",
         "physical": "HOLD",
         "product_acceptance": false,
@@ -3156,7 +3119,7 @@
         "product_acceptance": false
       },
       "dds_d01": {
-        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
+        "status": "D01_BOUNDARY_JOINED_OBSERVATION_ONLY",
         "source_sha": "d370666991c59b7455d261ee7085a1289a628b8f",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_dds_d01_component.json",
         "report": "docs/reports/tasks/2026-12-05_MVP_I5_DDS_D01_COMPONENT_KO.md",
@@ -3201,7 +3164,10 @@
             "run_directory_exists": false,
             "archive_exists": false
           }
-        ]
+        ],
+        "terminal_job": "job_787173bdb016",
+        "terminal_review_sha256": "21b7b8b90f4f7361ada4f5023fc13fae88879fc736c9e1ef7f2170cf2c03168d",
+        "terminal_evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T102558Z-421.json"
       }
     }
   },
