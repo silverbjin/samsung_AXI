@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "MVP_I5_P03_ADMITTED_NOT_DISPATCHED",
+    "next": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -3171,14 +3171,14 @@
       "product_acceptance": false
     },
     "i5_full_owner_direct_job": {
-      "job_id": "job_6eef9073bea0",
-      "claim_id": "MVP_I5_P02_20261205T231351Z-429",
-      "run_id": "20261205T231351Z-429",
+      "job_id": "job_ac0ed84206c9",
+      "claim_id": "MVP_I5_P03_20261205T232828Z-430",
+      "run_id": "20261205T232828Z-430",
       "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-      "source_sha": "0e335e9fbf7b7ecb164ec4056cdcf6e567fdc783",
-      "tested_source_sha": "a5397cffd735a7ffe720da7fbcfc37697646e22b",
-      "product_wait_commit": "ba91dd80b4112e6a2829cd989c7a144cedd31649",
-      "status": "CLOSED_DIAGNOSTIC_TERMINAL",
+      "source_sha": "c42f2a2d2ba0bb70bfe123b56bad491f876a1641",
+      "tested_source_sha": "18fd6efdd444ef67acce576da322d16019a33c09",
+      "product_wait_commit": "c77ffe43e8fe1742bca64049dfaac41aaec83f21",
+      "status": "WAIT_TERMINAL_JOIN",
       "collision_detector": "bullet",
       "diagnostic_scope": "P00_BULLET_NATIVE_PRODUCT_QA",
       "p01_contact_native": true,
@@ -3186,13 +3186,12 @@
         12,
         13
       ],
+      "p03_nav_composition": true,
       "stop_odom_history_depth": 32,
       "p01_odom_writer_depth": 64,
       "dispatch_authorized": false,
       "product_acceptance": false,
-      "closed": true,
-      "review_sha256": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41",
-      "product_commit": "6c7167d01d2790e58ccb11e91f36abbd0da5aedb"
+      "closed": false
     },
     "i5_full_owner_startup_red": {
       "job_id": "job_81571bf99f75",
@@ -4299,14 +4298,15 @@
       "product_commit": "b9149a72bc75a7643c6c38c56af0d582ba882779"
     },
     "i5_p03_nav_composition": {
-      "status": "ADMISSION_CI_VERIFIED",
+      "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
       "source_sha": "c42f2a2d2ba0bb70bfe123b56bad491f876a1641",
       "prior_review_sha256": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41",
       "comparison_sha256": "b5adc2374467e9210c5ce6d14543d77144712aee52bc0d5ebe7a55bfc273b309",
       "product_acceptance": false,
       "tested_source_sha": "18fd6efdd444ef67acce576da322d16019a33c09",
       "run_id": "20261205T232828Z-430",
-      "component_run": 47582514600
+      "component_run": 47582514600,
+      "job_id": "job_ac0ed84206c9"
     }
   }
 }
