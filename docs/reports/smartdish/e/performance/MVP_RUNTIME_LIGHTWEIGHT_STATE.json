@@ -2598,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
+      "next_detail": "I5_BULLET_FULL_OWNER_RETRY_ADMISSION",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -2914,6 +2914,26 @@
         "product_acceptance": false,
         "next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
         "comparison": {}
+      },
+      "bullet_startup_red": {
+        "status": "CLOSED_DDS_CLOCK_LOSS_NO_GOAL",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_bullet_startup_dds_red.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_BULLET_STARTUP_DDS_RED_KO.md",
+        "review_sha256": "2f73ae27e6c6638e4aa4b66eced8c0f99d129970b24c4391c22e475290105be3",
+        "job_id": "job_a8c19caf5417",
+        "archive_sha256": "a729ddb3c314c4789dccdd8058938faa1c34f02826e495953c77c182d89c0952",
+        "first_error": "RuntimeError('ARCH_STARTUP_DATA_CHILD')",
+        "dds_fault": "DDS_MESSAGE_LOST",
+        "goals": 0,
+        "received": 911,
+        "committed": 911,
+        "qos_events": 1,
+        "reported_lost": 31,
+        "shm_causal_link": "NOT_PROVEN",
+        "retry_limit": 1,
+        "retries_started": 0,
+        "product_acceptance": false,
+        "physical": "HOLD"
       }
     }
   },

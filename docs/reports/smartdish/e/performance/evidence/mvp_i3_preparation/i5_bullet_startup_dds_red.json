@@ -1,0 +1,95 @@
+{
+  "review": {
+    "scope": "BULLET_STARTUP_RED_NO_GOAL",
+    "source_sha": "6f0c48000dbe98daeccbdac7828d3b16bdf9562d",
+    "run_id": "20261205T083337Z-306029",
+    "archive_sha256": "a729ddb3c314c4789dccdd8058938faa1c34f02826e495953c77c182d89c0952",
+    "raw_hashes": {
+      "session/architecture_shadow/processes.json": "7ea997b7f223683f4720d0f58b0447c4c49f9941ce5c512a5495d48c30658b10",
+      "session/architecture_shadow/safety/native_ingress/native.json": "dc9c3fbd03d30525ced0bb53893eae956b1ace78b662fcb19f07e2e7d4e23f89",
+      "session/architecture_shadow/safety/native_ingress/native.log": "786a22986d3405532ded074b3fcbf933d4dde51c7e79960768485c6811edbb05",
+      "session/architecture_shadow/safety/native_ingress/startup_settle.json": "b7ba0185a96a45a850ae8835fe84e3b8d344201a04d2bb70fb6c56d893d664f3",
+      "session/architecture_shadow/tf.log": "0dfb376f8371d97948d0c0838b58eda36b4836b8b68cc296087f5ad5b63df59f",
+      "session/ecm_ticks.tsv": "8f66557bb55160b7325187b81ce7db095ee978aaa9fbd39f16f14bf890cd7184",
+      "session/evidence.json": "740305f937bdaab2434563587efbb48ffcbc937d4261f0f93f2d3cd876441c60",
+      "session/i5_server_probe/probe_manifest.json": "56ebc3aa6e679cce7962b77d23fd761fce36a935265ce2cd8f111ae3b21155a5",
+      "session/i5_server_probe/trace.1899.csv": "b915816bed8d0b24810ac914e2bbb42c059e1a7661115440d40e131374f6e560",
+      "session/i5_server_probe/trace.contacts.tsv": "70dde48277e7db5f61b964fafd1ac2d32af68875c6c6c9dd617c73cf7c37086b",
+      "session/i5_server_probe/trace.physics.1899.1899.tsv": "142f74a5dbf38ee71b8aee8caa95869f7397e6d237a8133b2a3398aaa3e83244",
+      "session/i5_server_probe/trace.sched.1899.1899.tsv": "9db1e9a30b2900e2124a954a93562a24f367fe7175c8d61f64c152f39746dc3c",
+      "session/static/world.sdf": "f7f7b7ff3c01d4ee07e2fb65277fdeb9e8019c6bca7537f4511fa15ce50b1082"
+    },
+    "first_error": "RuntimeError('ARCH_STARTUP_DATA_CHILD')",
+    "native": {
+      "status": "FAULT",
+      "fault": "DDS_MESSAGE_LOST",
+      "received": 911,
+      "committed": 911,
+      "qos_events": 1
+    },
+    "dds_log": "MVP_I3_LIVE_DEPTH=16\n\u001b[37;1m2026-12-05 17:36:09.185 \u001b[31;1m[\u001b[37;1mRTPS_TRANSPORT_SHM\u001b[31;1m Error] \u001b[37mFailed init_port fastrtps_port7003: open_and_lock_file failed\u001b[34;1m -> Function \u001b[36mopen_port_internal\u001b[m\nDDS_EVENT topic=/clock kind=message_lost total_count=31 total_count_change=31 callback_count=445 received=911 committed=911 steady_ns=539673469071\nDDS_MESSAGE_LOST\n",
+    "localization": "STARTUP_ACK",
+    "navigation": "STARTUP_ACK",
+    "goals": 0,
+    "direct_velocity": 0,
+    "quiescence": {
+      "attempts": [
+        {
+          "clock_quiescent": true,
+          "ended_s": 546.273901971,
+          "exit": 0,
+          "paused": true,
+          "started_s": 544.397806108,
+          "stderr": "",
+          "stdout": "data: true\n\n"
+        }
+      ],
+      "clock_quiescent": true,
+      "ended_s": 546.273901971,
+      "exit": 0,
+      "paused": true,
+      "started_s": 544.397806108,
+      "stderr": "",
+      "stdout": "data: true\n\n"
+    },
+    "effective_detector": "bullet",
+    "contact_samples": 299,
+    "phase": {
+      "sim_start_ns": 23012000000,
+      "sim_end_ns": 25129000000,
+      "intervals": 2117,
+      "main_cpu_us": 872.3273538025508,
+      "physics_cpu_us": 621.1842210675484,
+      "main_outside_physics_cpu_us": 251.14313273500238,
+      "world_cpu_us": 319.7156145488899,
+      "solver_cpu_us": 228.04655266887104,
+      "raw_wall_us": 1441.020610297591,
+      "raw_rtf": 0.6939526005762582,
+      "raw_minus_thread_cpu_us": 568.6932564950403,
+      "cpu_gt_raw_intervals": 0,
+      "scheduler": {
+        "samples": 21,
+        "covered_steps": 2000,
+        "runtime_ns": 871.744812,
+        "wait_ns": 92.012655,
+        "cpu_ns": 871.744812,
+        "raw_ns": 1434.552642,
+        "read_cpu_us": 52.73223809523809,
+        "read_raw_us": 53.76347619047619,
+        "clock_residual_us": 470.7951750000001,
+        "scope": "SCHEDSTAT_COUNTER_DELTAS_NOT_EXACT_WALL_PARTITION"
+      }
+    },
+    "causal_link_shm_loss": "NOT_PROVEN",
+    "physical": "HOLD",
+    "product_acceptance": false,
+    "owner_acceptance": "HOLD"
+  },
+  "review_sha256": "2f73ae27e6c6638e4aa4b66eced8c0f99d129970b24c4391c22e475290105be3",
+  "review_job": "script_job_263da5e03d074d2ea6b72dfc90b1662f",
+  "job_id": "job_a8c19caf5417",
+  "terminal_recovery_run": 47500323621,
+  "terminal_recovery_commit": "4c791d100d5c270cf43d218acd08bbed237fa2dd",
+  "product_acceptance": false,
+  "physical": "HOLD"
+}
