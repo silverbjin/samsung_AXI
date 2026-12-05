@@ -1,0 +1,347 @@
+{
+  "scope": "I5_CHILD_PHASE_ARCHIVE_GEOMETRY_HEADLESS_NO_MOTION_NOT_PRODUCT",
+  "source_sha": "4c2e626ecc28e209b82c17ff9605eb41a64c7004",
+  "job": "script_job_07efa1fe675d4e9899c89fd881438c8f",
+  "review_job": "script_job_3007403e9e8d408dbdca8ed2c4a5635a",
+  "review_sha256": "1d6422dab0df93e9172a8173bee7002d4b2b7d21a80b2005b51ac17e5b9b5d8d",
+  "raw_dir": "i5-dart-child-Iddfxs/result",
+  "receipt": {
+    "scope": "I5_CHILD_PHASE_ARCHIVE_GEOMETRY_HEADLESS_NO_MOTION_NOT_PRODUCT",
+    "source_sha": "4c2e626ecc28e209b82c17ff9605eb41a64c7004",
+    "original_pin": "5bdaa70b2b133dc02ea644912f817b33e6c02169",
+    "original_run": "20261205T004811Z-306026",
+    "original_archive": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+    "indexed_inputs": {
+      "session/static/world.sdf": "1c70ea4b4ee6214257857bd589f8e5a064058abd4a873e848e43fad529900cbc",
+      "session/static/transfer_robot.sdf": "7c0324c37070b3d31b511fd0c0d8822f03fac14c5d2cc9d4aa0747491dc29819",
+      "session/product_receipts/transfers/4cf3d336299e1b6d8a4854d1973556cd78af4be825b683d1d173c43eac6add53.json": "4cf3d336299e1b6d8a4854d1973556cd78af4be825b683d1d173c43eac6add53",
+      "session/product_receipts/physical/dc5f03b0f4e3fbd2b7216d3f2dc622dcb23edb0aeed69dc72dcc6719a48e48e4/smartdish_product_dish_00.sdf": "76f5333c5cd1c3d292a25818a3d0f6aef4e4bb2e6b5f4f6ca9cba2a16cd113a4",
+      "session/product_receipts/physical/dc5f03b0f4e3fbd2b7216d3f2dc622dcb23edb0aeed69dc72dcc6719a48e48e4/smartdish_product_dish_01.sdf": "b0c28739b817f72148e4c1ae4c994b10ea672cb9f8e50d6084ebd24e81eabb64",
+      "session/product_receipts/physical/dc5f03b0f4e3fbd2b7216d3f2dc622dcb23edb0aeed69dc72dcc6719a48e48e4/smartdish_product_dish_02.sdf": "2f3da2a6b32e2e24e301296c46b8e9c9e1b19b343bb3443f06e27e8878aaef2d"
+    },
+    "script_sha256": "cabdf110a812776f057cbda4987e725af2a08263a88f5307bad755e1e2bc4df5",
+    "dart_sha256": "cb4f008188d1ea13cba9b43470c9d46cf819e8df0e4fdc818fa1e4f81b396426",
+    "plugin_sha256": "8bf62dfcfd3c5c2f8d62229a530f6b51bd52776dd5ef06f53b135ab22bc2950d",
+    "steps": 2000,
+    "arms": [
+      {
+        "arm": "B_parent",
+        "loaded": true,
+        "mode": "parent",
+        "exit_code": 0,
+        "scene_sha256": "d5f569becc11b8a97d00a79f8d5737aadec45f572f23caabc9bb75630762ab8c",
+        "launch_sha256": "f7e4d91d3e15db3920ce8d2ed21b17e5f96e8165f8ca41624bfb743ae11f4b9e",
+        "rows": 2000,
+        "settled_rows": 1000,
+        "trace_sha256": {
+          "trace.458.csv": "c1adcc488a31f151f7411c04732d4bd4a3e46ab7a27d0fd7d6308e1cd53e23f1"
+        },
+        "mean_ms": {
+          "world_cpu_ns": 0.560903666,
+          "world_wall_ns": 0.561877247,
+          "solver_cpu_ns": 0.527340775,
+          "solver_wall_ns": 0.528015542
+        },
+        "world_minus_solver_cpu_ms": 0.033562891000000004,
+        "mean_us": {
+          "world_cpu_ns": 560.9036659999999,
+          "world_wall_ns": 561.877247,
+          "solver_cpu_ns": 527.340775,
+          "solver_wall_ns": 528.015542,
+          "update_cpu_ns": 0,
+          "update_wall_ns": 0,
+          "build_cpu_ns": 0,
+          "build_wall_ns": 0,
+          "solve_groups_cpu_ns": 0,
+          "solve_groups_wall_ns": 0,
+          "solver_residual_cpu_ns": 527.340775
+        },
+        "raw_step_interval_us": 1116.7777267267265,
+        "mono_step_interval_us": 1116.7777237237237,
+        "cpu_gt_wall_rows": 0,
+        "ecm_raw_sha256": {
+          "ecm_pose_transport.tsv": "eb93bb32765cd9c6c16a7c0a75eac95ef34954bebe12f024f51da4103d920702",
+          "ecm_pairs.tsv": "b43e3cc86d5765c68a9dc9ebd1a52f3eb79eef50bd0809c438cbe677d4b0b836",
+          "ecm_ticks.tsv": "7fdb8d1d9065b6a6e93cdbff906faa9cda9a02bdce9324023dcffe86eb98fafe"
+        },
+        "physical": "HOLD_DIRECT_SUPPORT",
+        "first_fault": "('tray support', {'smartdish_product_dish_00': 1000, 'smartdish_product_dish_01': 0, 'smartdish_product_dish_02': 0}, 1000)"
+      },
+      {
+        "arm": "A_child",
+        "loaded": false,
+        "mode": "child",
+        "exit_code": 0,
+        "scene_sha256": "e24ff1ec217145b1f73ced686bdcf0a500d645be1473a31bdb0e0abe5f5d7ba4",
+        "launch_sha256": "f69c5f304f3a7eb184bd1d9e8c08ffeceeed733aab4dbd80b10f769d7664218d",
+        "rows": 2000,
+        "settled_rows": 1000,
+        "trace_sha256": {
+          "trace.478.csv": "5439cb40bca4365cc53e9fbe3b0c412c6f7b9391694e4165a6ed35be387260c9"
+        },
+        "mean_ms": {
+          "world_cpu_ns": 0.116681252,
+          "world_wall_ns": 0.117486021,
+          "solver_cpu_ns": 0.09482075999999999,
+          "solver_wall_ns": 0.09506676300000001
+        },
+        "world_minus_solver_cpu_ms": 0.021860492,
+        "mean_us": {
+          "world_cpu_ns": 116.68125199999999,
+          "world_wall_ns": 117.486021,
+          "solver_cpu_ns": 94.82075999999999,
+          "solver_wall_ns": 95.06676300000001,
+          "update_cpu_ns": 40.474102,
+          "update_wall_ns": 40.805744,
+          "build_cpu_ns": 2.730989,
+          "build_wall_ns": 2.935392,
+          "solve_groups_cpu_ns": 48.577618,
+          "solve_groups_wall_ns": 48.799747,
+          "solver_residual_cpu_ns": 3.038051
+        },
+        "raw_step_interval_us": 1000.0429299299299,
+        "mono_step_interval_us": 1000.0429299299299,
+        "cpu_gt_wall_rows": 0,
+        "ecm_raw_sha256": {
+          "ecm_pose_transport.tsv": "0012ec57de74fd52699d6fc593dfee96d2523624912ca2dc9208ad8901e57fb2",
+          "ecm_pairs.tsv": "5a5cfba6c08d352fef086674654bfa242cd7cba78a4327524a6e3153a8058b96",
+          "ecm_ticks.tsv": "a1d32ce6dacb05612e7f8dcd5b23caad63c9953b4cdd762cf98454c6360357c3"
+        },
+        "ecm": {
+          "rows": 2000,
+          "support_counts": {
+            "smartdish_product_dish_00": 0,
+            "smartdish_product_dish_01": 0,
+            "smartdish_product_dish_02": 0
+          },
+          "robot_xy_drift_m": 0,
+          "relative_xy_max_m": {
+            "smartdish_product_dish_00": null,
+            "smartdish_product_dish_01": null,
+            "smartdish_product_dish_02": null
+          },
+          "ticks_sha256": "a1d32ce6dacb05612e7f8dcd5b23caad63c9953b4cdd762cf98454c6360357c3",
+          "pairs_sha256": "5a5cfba6c08d352fef086674654bfa242cd7cba78a4327524a6e3153a8058b96"
+        },
+        "physical": "PASS_DIAGNOSTIC_ONLY"
+      },
+      {
+        "arm": "A_parent",
+        "loaded": false,
+        "mode": "parent",
+        "exit_code": 0,
+        "scene_sha256": "17afa262a647a918d847c7f9bff002c078b96ef3c6099a0a2a11851826cedb92",
+        "launch_sha256": "1e9f536c64a5f1eb90a803bbaa52b33ba5680e997543b929972ccadd83fb79f1",
+        "rows": 2000,
+        "settled_rows": 1000,
+        "trace_sha256": {
+          "trace.492.csv": "603996824732622de5bf2b1eb626ed768fbec8afdd993a302678e1ab9c7f1934"
+        },
+        "mean_ms": {
+          "world_cpu_ns": 0.11547824400000001,
+          "world_wall_ns": 0.11625833599999999,
+          "solver_cpu_ns": 0.092779333,
+          "solver_wall_ns": 0.093198777
+        },
+        "world_minus_solver_cpu_ms": 0.022698911,
+        "mean_us": {
+          "world_cpu_ns": 115.478244,
+          "world_wall_ns": 116.258336,
+          "solver_cpu_ns": 92.779333,
+          "solver_wall_ns": 93.198777,
+          "update_cpu_ns": 0,
+          "update_wall_ns": 0,
+          "build_cpu_ns": 0,
+          "build_wall_ns": 0,
+          "solve_groups_cpu_ns": 0,
+          "solve_groups_wall_ns": 0,
+          "solver_residual_cpu_ns": 92.779333
+        },
+        "raw_step_interval_us": 1001.1795155155155,
+        "mono_step_interval_us": 1001.1794924924925,
+        "cpu_gt_wall_rows": 0,
+        "ecm_raw_sha256": {
+          "ecm_pose_transport.tsv": "9cb9ac8e4d726a428c21d5bb6ddb6c7227a7a5457b81607e98bf98d03a962593",
+          "ecm_pairs.tsv": "5a5cfba6c08d352fef086674654bfa242cd7cba78a4327524a6e3153a8058b96",
+          "ecm_ticks.tsv": "a1d32ce6dacb05612e7f8dcd5b23caad63c9953b4cdd762cf98454c6360357c3"
+        },
+        "ecm": {
+          "rows": 2000,
+          "support_counts": {
+            "smartdish_product_dish_00": 0,
+            "smartdish_product_dish_01": 0,
+            "smartdish_product_dish_02": 0
+          },
+          "robot_xy_drift_m": 0,
+          "relative_xy_max_m": {
+            "smartdish_product_dish_00": null,
+            "smartdish_product_dish_01": null,
+            "smartdish_product_dish_02": null
+          },
+          "ticks_sha256": "a1d32ce6dacb05612e7f8dcd5b23caad63c9953b4cdd762cf98454c6360357c3",
+          "pairs_sha256": "5a5cfba6c08d352fef086674654bfa242cd7cba78a4327524a6e3153a8058b96"
+        },
+        "physical": "PASS_DIAGNOSTIC_ONLY"
+      },
+      {
+        "arm": "B_child",
+        "loaded": true,
+        "mode": "child",
+        "exit_code": 0,
+        "scene_sha256": "bef165bf11757dbad832c7992f52102b13c396b066956ad017656bdadb4a511d",
+        "launch_sha256": "f014dbf09f2de922ad01d766c8f7076ba46459ad6e648c5c1b8efdb8f42e84d1",
+        "rows": 2000,
+        "settled_rows": 1000,
+        "trace_sha256": {
+          "trace.506.csv": "87c95e9ca604bcfbd7f03d9325e184838f17cddb7be88cc7584e76a84d4969ec"
+        },
+        "mean_ms": {
+          "world_cpu_ns": 0.554850742,
+          "world_wall_ns": 0.555854924,
+          "solver_cpu_ns": 0.520920204,
+          "solver_wall_ns": 0.521222322
+        },
+        "world_minus_solver_cpu_ms": 0.033930538,
+        "mean_us": {
+          "world_cpu_ns": 554.850742,
+          "world_wall_ns": 555.854924,
+          "solver_cpu_ns": 520.920204,
+          "solver_wall_ns": 521.222322,
+          "update_cpu_ns": 75.614402,
+          "update_wall_ns": 76.104174,
+          "build_cpu_ns": 16.86525,
+          "build_wall_ns": 17.096068,
+          "solve_groups_cpu_ns": 424.592349,
+          "solve_groups_wall_ns": 424.946481,
+          "solver_residual_cpu_ns": 3.848203
+        },
+        "raw_step_interval_us": 1099.9147247247247,
+        "mono_step_interval_us": 1099.9147237237237,
+        "cpu_gt_wall_rows": 0,
+        "ecm_raw_sha256": {
+          "ecm_pose_transport.tsv": "a1b7e2b751e744420523f07daed987bf970277ea7528712a8fd4abf5f072fb28",
+          "ecm_pairs.tsv": "b43e3cc86d5765c68a9dc9ebd1a52f3eb79eef50bd0809c438cbe677d4b0b836",
+          "ecm_ticks.tsv": "53cae1f133bd98605f4792e61f15c2e431f176b8399946ebcad588d4c82b19fb"
+        },
+        "physical": "HOLD_DIRECT_SUPPORT",
+        "first_fault": "('tray support', {'smartdish_product_dish_00': 1000, 'smartdish_product_dish_01': 0, 'smartdish_product_dish_02': 0}, 1000)"
+      }
+    ],
+    "product_acceptance": false,
+    "owner_acceptance": "HOLD",
+    "probe_sha256": {
+      "parent": "bf0f3a5129d2c577fc549ea444dcfaf1c63dcb7d1cd3a1bb0adcea61e7596772",
+      "child": "8278f65a2288a6f46ccbeeac4353b187c180135eea3dd39d9752f0fbfc50794e"
+    },
+    "resource_hashes": {
+      "turtlebot3_common/meshes/bases/burger_base.stl": "7d7f3329a437b43bbcbbec59f9a2d1df1d88b59c3882c543d979baf73670f025",
+      "turtlebot3_common/meshes/bases/waffle_base.stl": "fcc85458c31f6c4bf2afdc93469128c49723189c5a4c07b8c91baebc132e9a0d",
+      "turtlebot3_common/meshes/bases/waffle_pi_base.stl": "706230121a287ff953c4c84d344014a147fc27615b0e95221aaf04cb0dca7e42",
+      "turtlebot3_common/meshes/sensors/lds.stl": "98f0bd7046159f83caab9509293112ef13534368535669124b91b5114c3132f6",
+      "turtlebot3_common/meshes/wheels/left_tire.stl": "578c9452ee51c2f71e5e6723b503d784e58a6ac317fa53ee308e645f204c8d6a",
+      "turtlebot3_common/meshes/wheels/right_tire.stl": "407aaf271ba7051c6186b220e1dc36b2a6eca688fced66a3347f49747b684596"
+    },
+    "normalized_scene_sha256": "46586f97a53639d159efb2962caf8c314ab455ec5a77c0e04aee4b50d2e0f5f3",
+    "incremental_probe_interval_pct": {
+      "A": -0.11352465446722304,
+      "B": -1.5099694055886403
+    },
+    "child_delta_us": {
+      "world_cpu_ns": 438.16949,
+      "world_wall_ns": 438.368903,
+      "solver_cpu_ns": 426.099444,
+      "solver_wall_ns": 426.1555589999999,
+      "update_cpu_ns": 35.140299999999996,
+      "update_wall_ns": 35.29843,
+      "build_cpu_ns": 14.134260999999999,
+      "build_wall_ns": 14.160675999999999,
+      "solve_groups_cpu_ns": 376.014731,
+      "solve_groups_wall_ns": 376.146734,
+      "solver_residual_cpu_ns": 0.810152
+    },
+    "formal_baab": "HOLD_INCOMPLETE"
+  },
+  "review": {
+    "scope": "I5_CHILD_PHASE_ARCHIVE_GEOMETRY_HEADLESS_NO_MOTION_NOT_PRODUCT",
+    "receipt_sha256": "be6e983d1ac4f468ff433550a50b77cfe2a4a1430d0cc7aff1f3b3db754bb666",
+    "arms": {
+      "B_parent": {
+        "cpu_us": {
+          "world_cpu_ns": 560.9036659999999,
+          "solver_cpu_ns": 527.340775,
+          "update_cpu_ns": 0,
+          "build_cpu_ns": 0,
+          "solve_groups_cpu_ns": 0
+        },
+        "support": {
+          "smartdish_product_dish_00": 1000,
+          "smartdish_product_dish_01": 0,
+          "smartdish_product_dish_02": 0
+        },
+        "trace_sha256": "c1adcc488a31f151f7411c04732d4bd4a3e46ab7a27d0fd7d6308e1cd53e23f1",
+        "terminal_sha256": "f2bd8c5892fd49e87e43ee244be584a8f90762e2b2803f1c4d0178a6b9146652",
+        "cpu_gt_wall": 0
+      },
+      "A_child": {
+        "cpu_us": {
+          "world_cpu_ns": 116.68125199999999,
+          "solver_cpu_ns": 94.82075999999999,
+          "update_cpu_ns": 40.474102,
+          "build_cpu_ns": 2.730989,
+          "solve_groups_cpu_ns": 48.577618
+        },
+        "support": {
+          "smartdish_product_dish_00": 0,
+          "smartdish_product_dish_01": 0,
+          "smartdish_product_dish_02": 0
+        },
+        "trace_sha256": "5439cb40bca4365cc53e9fbe3b0c412c6f7b9391694e4165a6ed35be387260c9",
+        "terminal_sha256": "f9e9fa6b1ccfa2ab3ad794f46f3cd9d57ce9ddc033e4338edbe1927d7e5aa983",
+        "cpu_gt_wall": 0
+      },
+      "A_parent": {
+        "cpu_us": {
+          "world_cpu_ns": 115.478244,
+          "solver_cpu_ns": 92.779333,
+          "update_cpu_ns": 0,
+          "build_cpu_ns": 0,
+          "solve_groups_cpu_ns": 0
+        },
+        "support": {
+          "smartdish_product_dish_00": 0,
+          "smartdish_product_dish_01": 0,
+          "smartdish_product_dish_02": 0
+        },
+        "trace_sha256": "603996824732622de5bf2b1eb626ed768fbec8afdd993a302678e1ab9c7f1934",
+        "terminal_sha256": "340418aab037e6df61ece72db09a65e73572ba5a1e8934adb1afa3f94b9f955a",
+        "cpu_gt_wall": 0
+      },
+      "B_child": {
+        "cpu_us": {
+          "world_cpu_ns": 554.850742,
+          "solver_cpu_ns": 520.920204,
+          "update_cpu_ns": 75.614402,
+          "build_cpu_ns": 16.86525,
+          "solve_groups_cpu_ns": 424.592349
+        },
+        "support": {
+          "smartdish_product_dish_00": 1000,
+          "smartdish_product_dish_01": 0,
+          "smartdish_product_dish_02": 0
+        },
+        "trace_sha256": "87c95e9ca604bcfbd7f03d9325e184838f17cddb7be88cc7584e76a84d4969ec",
+        "terminal_sha256": "1ee45b6e72fb415973eefbf8acfa7a3f6ba3697125c26f4914e2bb28d2f2128b",
+        "cpu_gt_wall": 0
+      }
+    },
+    "formal_baab": "HOLD_INCOMPLETE",
+    "independent_review": "PASS_TRACE_AND_HOLD_REPRODUCED",
+    "product_acceptance": false
+  },
+  "physical": "HOLD",
+  "formal_baab": "HOLD_INCOMPLETE",
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "goal_pass": false,
+  "next_detail": "LCP_GROUP_DIMENSION_AND_PRIMARY_FALLBACK_ATTRIBUTION"
+}

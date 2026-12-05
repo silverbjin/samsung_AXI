@@ -2493,6 +2493,24 @@
         "next_detail": "SOLVER_CHILD_PHASE_ATTRIBUTION_WITH_SUPPORT_AND_OVERHEAD_REVIEW",
         "automatic_terminal_join": false,
         "product_acceptance": false
+      },
+      "child_phase_attribution": {
+        "status": "CHILD_PHASE_TRACE_PASS_PHYSICAL_HOLD",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_dart_child_phase.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_DART_CHILD_PHASE_KO.md",
+        "source_sha": "4c2e626ecc28e209b82c17ff9605eb41a64c7004",
+        "review_sha256": "1d6422dab0df93e9172a8173bee7002d4b2b7d21a80b2005b51ac17e5b9b5d8d",
+        "solver_delta_us": 426.099444,
+        "solve_groups_delta_us": 376.014731,
+        "solve_groups_share": 0.8824576898532634,
+        "incremental_probe_interval_pct": {
+          "A": -0.11352465446722304,
+          "B": -1.5099694055886403
+        },
+        "formal_baab": "HOLD_INCOMPLETE",
+        "next_detail": "LCP_GROUP_DIMENSION_AND_PRIMARY_FALLBACK_ATTRIBUTION",
+        "automatic_terminal_join": false,
+        "product_acceptance": false
       }
     }
   },
