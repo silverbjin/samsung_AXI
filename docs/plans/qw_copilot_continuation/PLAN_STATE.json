@@ -3479,6 +3479,31 @@
       "root_cause": "UNPROVEN",
       "product_acceptance": false,
       "job_id": "job_f11b5e941ac4"
+    },
+    "i5_dds_active_route_closure": {
+      "status": "MITIGATION_VALIDATED_ACTIVE_ROUTE_ONLY",
+      "strict_d04": "HOLD",
+      "root_cause": "UNPROVEN",
+      "publisher_denominator": "NOT_MEASURED",
+      "dds_development_frozen": true,
+      "scope": "DDS_ACTIVE_ROUTE_MITIGATION_ONLY_NOT_STRICT_D04_OR_PRODUCT_ACCEPTANCE",
+      "first_run": "20261205T104208Z-422",
+      "repeat_run": "20261205T105924Z-423",
+      "first_cross_count": 8428,
+      "repeat_cross_count": 8266,
+      "receipt_sha256": "9919969e86c943225d30d51c00b29b1273270c5905ddf65187b0710b35ae08fd",
+      "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_dds_d04_active_route_scope_20261205.json",
+      "report": "docs/reports/tasks/2026-12-05_MVP_I5_DDS_D04_ACTIVE_ROUTE_SCOPE_KO.md",
+      "review_job": "script_job_bc6217dd209941c69d9301104803302e",
+      "repeat_terminal_commit": "ff0f8dcc948597f30fd44ad2f2f8f66ef28add83",
+      "repeat_exit_code": 1,
+      "next_blocker": "PASSIVE_GAZEBO_POSE_TRANSPORT_FINAL_ROW_TRUNCATION",
+      "runtime_gate_changed": false,
+      "product_acceptance": false,
+      "owner_acceptance": "HOLD",
+      "physical_acceptance": "HOLD_FORMAL",
+      "next_detail": "I5_BULLET_FULL_OWNER_COMPARISON_REVIEW",
+      "product_commit": "dc98f3792c33166fc82067e4baf7fe715e3b8a3b"
     }
   }
 }
