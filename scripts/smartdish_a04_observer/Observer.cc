@@ -2,7 +2,11 @@
 #include <array>
 #include <chrono>
 #include <cstdint>
+#include <cstdlib>
 #include <fstream>
+#include <sstream>
+#include <locale>
+#include "TransportRowWriter.hh"
 #include <functional>
 #include <memory>
 #include <mutex>
@@ -45,7 +49,7 @@ class A04Observer final : public gz::sim::System,
 #ifdef SMARTDISH_A04_DETAIL_PROFILE
   DetailProfile detailProfile;
 #endif
-  std::ofstream transportRows;
+  TransportRowWriter transportRows;
   std::mutex transportMutex;
   uint64_t transportCount=0;
   bool transportInvalid=false;
@@ -54,16 +58,19 @@ class A04Observer final : public gz::sim::System,
   void ObserveTransport(const std::string &model,const gz::msgs::Pose_V &msg) {
     const auto at=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
     std::lock_guard<std::mutex> lock(transportMutex);
-    if(transportInvalid||!transportRows)return;
+    if(transportInvalid||!transportRows.good())return;
     const auto &vs=msg.header().stamp();
     const auto vectorStamp=vs.sec()*1000000000LL+vs.nsec();
     for(const auto &pose:msg.pose()){
-      if(++transportCount>200000){transportRows<<"OVERFLOW\n";transportRows.flush();transportInvalid=true;return;}
-      if(pose.name().find_first_of("\t\r\n")!=std::string::npos){transportRows<<"INVALID_NAME\n";transportRows.flush();transportInvalid=true;return;}
+      if(++transportCount>200000){if(!transportRows.line("OVERFLOW\n"))std::abort();transportInvalid=true;return;}
+      if(pose.name().find_first_of("\t\r\n")!=std::string::npos){if(!transportRows.line("INVALID_NAME\n"))std::abort();transportInvalid=true;return;}
       const auto &ps=pose.header().stamp();const auto poseStamp=ps.sec()*1000000000LL+ps.nsec();
       const auto &p=pose.position();const auto &q=pose.orientation();
-      transportRows<<model<<'\t'<<pose.name()<<'\t'<<poseStamp<<'\t'<<vectorStamp<<'\t'<<at<<'\t'<<p.x()<<'\t'<<p.y()<<'\t'<<p.z()<<'\t'<<q.x()<<'\t'<<q.y()<<'\t'<<q.z()<<'\t'<<q.w()<<'\n';
-      if(transportCount%100==0)transportRows.flush();
+      // Serialize complete rows before issuing a single unbuffered write.
+      // No stream flush/destructor is required to finish a partially formatted row.
+      std::ostringstream row;row.imbue(std::locale::classic());row<<std::setprecision(17);
+      row<<model<<'\t'<<pose.name()<<'\t'<<poseStamp<<'\t'<<vectorStamp<<'\t'<<at<<'\t'<<p.x()<<'\t'<<p.y()<<'\t'<<p.z()<<'\t'<<q.x()<<'\t'<<q.y()<<'\t'<<q.z()<<'\t'<<q.w()<<'\n';
+      if(!row||!transportRows.line(row.str())){transportInvalid=true;std::abort();}
     }
   }
  public:
@@ -85,14 +92,16 @@ class A04Observer final : public gz::sim::System,
     identities<<"id1\tid2\tname1\tname2\n";
     }
     if(s->HasElement("pose_transport_diagnostics")&&s->Get<bool>("pose_transport_diagnostics")){
-      transportRows.open(prefix+"_pose_transport.tsv",std::ios::out|std::ios::trunc);
-      transportRows<<"topic_model\tpose_name\tpose_stamp_ns\tvector_stamp_ns\treceive_steady_ns\tx\ty\tz\tqx\tqy\tqz\tqw\n"<<std::setprecision(17);
+      if(!transportRows.open(prefix+"_pose_transport.tsv")||
+         !transportRows.line("topic_model\tpose_name\tpose_stamp_ns\tvector_stamp_ns\treceive_steady_ns\tx\ty\tz\tqx\tqy\tqz\tqw\n")){
+        transportInvalid=true;std::abort();
+      }
       transportNode=std::make_unique<gz::transport::Node>();
       for(const auto &model:models){
         const auto topic="/smartdish/product/gz_pose/"+model;
         std::function<void(const gz::msgs::Pose_V&)> cb=[this,model](const gz::msgs::Pose_V&msg){ObserveTransport(model,msg);};
         if(!transportNode->Subscribe<gz::msgs::Pose_V>(topic,cb)){
-          std::lock_guard<std::mutex> lock(transportMutex);transportRows<<"SUBSCRIBE_FAIL\t"<<model<<'\n';transportRows.flush();transportInvalid=true;
+          std::lock_guard<std::mutex> lock(transportMutex);if(!transportRows.line("SUBSCRIBE_FAIL\t"+model+"\n"))std::abort();transportInvalid=true;
         }
       }
     }

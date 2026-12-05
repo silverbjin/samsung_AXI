@@ -1,6 +1,6 @@
 import pathlib,sys,unittest,tempfile,json,hashlib
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/"scripts"));sys.path.insert(0,str(ROOT/"tests"))
-from smartdish_mvp_i5_full_owner_probe import SPEC,BULLET_SPEC,ODE_MATCHED_SPEC,PURPOSE,source,apply_collision_candidate
+from smartdish_mvp_i5_full_owner_probe import SPEC,BULLET_SPEC,ODE_MATCHED_SPEC,P00_SPEC,PURPOSE,source,detector_source,apply_collision_candidate
 from test_smartdish_mvp_i3_live_route import Tests as Legacy,P,H,R
 from smartdish_mvp_i3_live_route import check_release
 class ProbeTests(unittest.TestCase):
@@ -40,6 +40,18 @@ class ProbeTests(unittest.TestCase):
         self.assertTrue(check_release(row,l,prior,P,R,H)["dds_stop_reliable"])
         c["stop_odom_reliability"]="BEST_EFFORT"
         with self.assertRaisesRegex(ValueError,"ODE_MATCHED_ADMISSION"):check_release(row,l,prior,P,R,H)
+    def test_p00_exact_matched_admission_and_sparse_source(self):
+        row,l,prior=self.rows();i=l["integrated_profile"]["i5"];c=l["next"]["claim"]
+        h="e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536"
+        i["next_detail"]="I5_P00_NATIVE_PRODUCT_QA_ADMISSION"
+        i["matched_collision_result"]=dict(status="BULLET_MATCHED_EFFECT_OBSERVED",receipt_sha256=h)
+        i["dds_active_route_closure"]=dict(status="MITIGATION_VALIDATED_ACTIVE_ROUTE_ONLY")
+        i["p00_product_qa"]=dict(status="ADMISSION_CI_VERIFIED",product_acceptance=False,admission_ci=dict(conclusion="success",source_sha=H,run_id=row["component_run"],receipt_sha256=row["component_receipt_sha256"]))
+        row["i5_server_probe"]=P00_SPEC.copy();c.update(probe_scope=P00_SPEC.copy(),diagnostic_scope="P00_BULLET_NATIVE_PRODUCT_QA",transport="LOCALHOST_DEFAULT",stop_odom_reliability="RELIABLE",matched_collision_receipt_sha256=h)
+        self.assertTrue(check_release(row,l,prior,P,R,H)["dds_stop_reliable"])
+        c["matched_collision_receipt_sha256"]="bad"
+        with self.assertRaisesRegex(ValueError,"P00_ADMISSION"):check_release(row,l,prior,P,R,H)
+        s=detector_source();self.assertIn("count%1000",s);self.assertNotIn("World4step",s);self.assertNotIn("CLOCK_THREAD_CPUTIME_ID",s)
     def test_bullet_exact(self):
         self.assertEqual(check_release(*self.bullet_rows(),P,R,H)["i5_server_probe"],BULLET_SPEC)
     def test_bullet_wrong_review(self):

@@ -34,9 +34,10 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "status": "READY_MVP_I5_P00_COMPONENT_CI_JOIN",
     "claim": null,
-    "job": null
+    "job": null,
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2598,7 +2599,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_P00_NATIVE_RTF_PRODUCT_QA_BASELINE_IMPLEMENTATION",
+      "next_detail": "I5_P00_NATIVE_PRODUCT_QA_COMPONENT",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -2984,21 +2985,21 @@
               "samples": 431,
               "contact_count_mean": 9.730858468677495,
               "support_connected_samples": 0,
-              "max_penetration_m": 3.24957036355e-05,
+              "max_penetration_m": 0.0000324957036355,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             },
             "TO_RETURN": {
               "samples": 626,
               "contact_count_mean": 18.597444089456868,
               "support_connected_samples": 626,
-              "max_penetration_m": 4.47034835815e-05,
+              "max_penetration_m": 0.0000447034835815,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             },
             "TO_HOME": {
               "samples": 596,
               "contact_count_mean": 8.916107382550335,
               "support_connected_samples": 0,
-              "max_penetration_m": 5.96902100369e-05,
+              "max_penetration_m": 0.0000596902100369,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             }
           },
@@ -3064,7 +3065,7 @@
                   "max_gap_ns": 1000000,
                   "minimum_clearance_m": 0.3970985267292593,
                   "max_center_m": 0.0029514512280893407,
-                  "max_z_error_m": 1.703465087266043e-05,
+                  "max_z_error_m": 0.00001703465087266043,
                   "max_tilt_rad": 0.00019488767896043644,
                   "minimum_mast_clearance_m": 0.010034706358968665,
                   "positive_support_steps": 63435,
@@ -3611,6 +3612,16 @@
         "owner_acceptance": "HOLD",
         "product_acceptance": false,
         "next_detail": "I5_P00_NATIVE_RTF_PRODUCT_QA_BASELINE_IMPLEMENTATION"
+      },
+      "p00_product_qa": {
+        "status": "IMPLEMENTED_PENDING_CI",
+        "scope": "P00_BULLET_NATIVE_PRODUCT_QA",
+        "attribution_enabled": false,
+        "detector_witness_stride": 1000,
+        "passive_pose_writer": "COMPLETE_ROW_UNBUFFERED",
+        "matched_collision_receipt_sha256": "e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536",
+        "report": "docs/reports/tasks/2026-12-05_MVP_P00_NATIVE_PRODUCT_QA_KO.md",
+        "product_acceptance": false
       }
     }
   },

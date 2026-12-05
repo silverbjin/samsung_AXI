@@ -1,0 +1,3 @@
+# I5 Passive Gazebo Pose 기록 종료 오류 최소 수정 후보
+
+D03 원본은 마지막 STOP 이후 6.415초에 12열 중 11열이 기록된 마지막 행으로 실패했다. 기존 std::ofstream은 한 행을 여러 operator<< 호출로 작성하고 100행마다 flush한다. 종료 중 잘린 행과 부합하지만, 정확한 OS 종료 경로는 미확정이다. 새 후보는 한 행을 메모리에서 완성한 뒤 unbuffered write 한 번으로 전달한다. 정상 종료 또는 _exit에서 사용자 공간 stream flush에 의존하지 않는다. EINTR은 반환 바이트가 없을 때만 재시도하며 short write 또는 파일 오류는 기존 launch crash/transport gate에서 fail closed하도록 abort한다. 원본 기록의 삭제/사후 수정, TSV schema 변경, 안전·물리 Gate 변경 없음. OS power-loss durability 및 모든 signal 상황에서 atomicity를 보장하는 방식은 아님. Test: 정상 complete line, malformed row 거부, destructor 없이 _exit, /dev/full error. 현재 실행 중인 matched ODE에는 적용하지 않는다. 실제 제품에서 성능과 기록 종료를 별도 검수해야 한다.

@@ -105,8 +105,11 @@ def main():
     receipt,mode=event_wait(term,a.timeout)
     need(receipt["source_sha"]==a.source and receipt["run_id"]==a.run and type(receipt["exit_code"]) is int,"terminal identity")
     review_path=out/"review.json";archive=root/"a04-live.tar.gz";sidecar=root/"a04-live.tar.gz.sha256"
-    cmd=[sys.executable,str(pathlib.Path(__file__).with_name("smartdish_mvp_i5_full_owner_review.py")),"--root",str(root/"a04_live"),"--archive",str(archive),"--sidecar",str(sidecar),"--terminal",str(term),"--source",a.source,"--run",a.run,"--out",str(review_path)]
-    res=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=180)
+    p00=claim.get("diagnostic_scope")=="P00_BULLET_NATIVE_PRODUCT_QA"
+    reviewer="smartdish_mvp_p00_native_product_review.py" if p00 else "smartdish_mvp_i5_full_owner_review.py"
+    cmd=[sys.executable,str(pathlib.Path(__file__).with_name(reviewer)),"--root",str(root/"a04_live"),"--archive",str(archive),"--sidecar",str(sidecar),"--terminal",str(term),"--source",a.source,"--run",a.run,"--out",str(review_path)]
+    if p00:cmd=["bash","-c",'source /opt/ros/jazzy/setup.bash; exec "$@"',"p00-review",*cmd]
+    res=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=240 if p00 else 180)
     (out/"review.log").write_text(res.stdout)
     if res.returncode:
         r=fallback(root/"a04_live",archive,sidecar,term,a.source,a.run,res.stdout[-4000:])
@@ -114,9 +117,9 @@ def main():
         review_path.write_text(json.dumps(r,indent=2)+"\n")
     r=json.loads(review_path.read_text())
     need(r["physical"]=="HOLD" and r["product_acceptance"] is False and r["source_sha"]==a.source and r["run_id"]==a.run,"review identity")
-    complete=r["review"]=="PASS_DIAGNOSTIC_PHASE_JOIN"
+    complete=r["review"]==("PASS_P00_NATIVE_PRODUCT_QA_JOIN" if p00 else "PASS_DIAGNOSTIC_PHASE_JOIN")
     bullet=claim["probe_scope"].get("collision_detector")=="bullet"
-    if bullet and complete:
+    if bullet and complete and not p00:
         try:
             from smartdish_mvp_i5_bullet_owner_review import compare
             prior=ledger["integrated_profile"]["i5"]["ode_full_owner_reference"]
@@ -152,6 +155,7 @@ def main():
         review_path.write_text(json.dumps(r,indent=2)+"\n")
     detail="I5_FULL_OWNER_PHASE_COST_OPTIMIZATION_SELECTION" if complete else "I5_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"
     if bullet:detail="I5_BULLET_FULL_OWNER_COMPARISON_REVIEW" if complete else "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"
+    if p00:detail=("I5_P00_RTF80_OFF_REVIEW" if r["metric"]["result"]=="RTF80_METRIC_PASS" else "I5_P00_NEXT_OPTIMIZATION_SELECTION") if complete else "I5_P00_TERMINAL_RED_REVIEW"
     matched_ode=claim.get("diagnostic_scope")=="I5_ODE_MATCHED_RELIABLE_STOP"
     if matched_ode:
         try:
@@ -180,15 +184,18 @@ def main():
             i[key]["candidate_verdict"]=r["dds_d04"]["decision"]
             i["dds_d04"]=dict(r["dds_d04"],terminal_evidence=ep,terminal_review_sha256=event["review_sha256"])
     if matched_ode:i["matched_ode_comparison"].update(dict(i["full_owner_terminal"],dds_scope_pass=r["matched_ode_dds"]["scope_pass"]))
-    if bullet:i["bullet_owner_terminal"]=dict(i["full_owner_terminal"],comparison=r.get("bullet_comparison",{}))
+    if p00:i["p00_product_qa"].update(dict(i["full_owner_terminal"],native_active_aggregate=r.get("native_active_aggregate"),metric=r.get("metric"),detector=r.get("detector"),dds_scope_pass=complete,physical_review=r.get("strict_physics",{}).get("strict_result",{}).get("pass",False)))
+    if bullet and not p00:i["bullet_owner_terminal"]=dict(i["full_owner_terminal"],comparison=r.get("bullet_comparison",{}))
     i["next_detail"]=detail;ledger["next"]=dict(status=READY,claim=None,job=None)
     report="# I5 full Owner actual terminal review\n\n"+f"- Run {a.run}, job {a.job}, terminal exit {receipt['exit_code']}, event {mode}.\n- Review {r['review']}, original first error {r.get('first_error')}.\n- Product/physical/Owner acceptance HOLD; no performance promotion or automatic motion.\n- Next: {detail}.\n\n"
-    if complete:
+    if p00 and complete:
+        report+="\n## Native RTF product-QA baseline\n\n"+json.dumps({"aggregate":r["native_active_aggregate"],"metric":r["metric"],"detector":r["detector"]},ensure_ascii=False,indent=2)+"\n"
+    if complete and not p00:
         report+="| Phase | Main CPU μs | Physics μs | Outside μs | RAW μs | Scheduler wait μs | RAW RTF |\n|---|---:|---:|---:|---:|---:|---:|\n"
         for k,x in r["phases"].items():
             report+=f"| {k} | {x['main_cpu_us']:.3f} | {x['physics_cpu_us']:.3f} | {x['main_outside_physics_cpu_us']:.3f} | {x['raw_wall_us']:.3f} | {x['scheduler']['wait_ns']:.3f} | {100*x['raw_rtf']:.2f}% |\n"
         report+="\nScheduler runtime/wait and RAW clocks are separate observations; residual is not a specific cause. Compare same phase with original archived route before selecting a safe optimization.\n"
-    if bullet:report+="\n## Bullet vs ODE comparison\n\n"+"```json\n"+json.dumps(r.get("bullet_comparison",{}),ensure_ascii=False,indent=2)+"\n```\n"
+    if bullet and not p00:report+="\n## Bullet vs ODE comparison\n\n"+"```json\n"+json.dumps(r.get("bullet_comparison",{}),ensure_ascii=False,indent=2)+"\n```\n"
     if claim.get("diagnostic_scope") in ("D01_EXISTING_LOCALHOST_OBSERVATION_ONLY","D02_STOP_ODOM_RELIABLE_ONLY","D03_STOP_ODOM_RELIABLE_REPEAT"):
         report+="\\n## D01 DDS 수신 경계 독립 검수\\n\\n"+f"- 상태: {r['dds_d01']['status']}. 원본 아카이브 및 개별 파일 SHA256 대조. 근본 원인 미확정, mitigation 미판정.\\n- 기존 LOCALHOST, QoS, STOP 계약 유지. 새 계측 파일이 없거나 정합성이 부족하면 HOLD.\\n".replace("\\n","\n")
     if claim.get("diagnostic_scope")=="D03_STOP_ODOM_RELIABLE_REPEAT":

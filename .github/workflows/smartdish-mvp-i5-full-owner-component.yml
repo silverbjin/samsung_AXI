@@ -16,6 +16,10 @@ on:
       - 'tests/test_smartdish_mvp_i5_dds_boundary.py'
       - 'scripts/smartdish_mvp_i5_dds_cross_review.py'
       - 'scripts/smartdish_mvp_i5_full_owner_event.py'
+      - 'scripts/smartdish_mvp_p00_native_product_review.py'
+      - 'scripts/smartdish_a04_observer/Observer.cc'
+      - 'scripts/smartdish_a04_observer/TransportRowWriter.hh'
+      - 'scripts/smartdish_a04_observer/TransportRowWriterTest.cc'
       - 'tests/test_smartdish_mvp_i5_dds_cross_review.py'
       - '.github/workflows/smartdish-mvp-i5-full-owner-component.yml'
   workflow_dispatch:
@@ -40,7 +44,9 @@ jobs:
           /tmp/i5/bin/python -m unittest discover -s tests -p test_smartdish_mvp_stop_odom_ingress.py -v 2>&1 | tee proof/dds-stop-tests.log
           /tmp/i5/bin/python -m unittest discover -s tests -p test_smartdish_mvp_i5_dds_boundary.py -v 2>&1 | tee proof/dds-graph-tests.log
           /tmp/i5/bin/python -m unittest discover -s tests -p test_smartdish_mvp_i5_dds_cross_review.py -v 2>&1 | tee proof/dds-cross-tests.log
-          /tmp/i5/bin/python -m py_compile scripts/smartdish_mvp_i5_dds_cross_review.py scripts/smartdish_mvp_i5_full_owner_event.py scripts/smartdish_mvp_i5_full_owner_probe.py scripts/smartdish_mvp_i3_live_route.py scripts/smartdish_a04_no_goal.py scripts/smartdish_mvp_i5_dds_boundary.py scripts/smartdish_e_product_session.py src/smartdish_robot/smartdish_robot/product_stop_odom_ingress.py src/smartdish_robot/smartdish_robot/product_physics.py src/restaurant_bringup/launch/world.launch.py
+          g++ -std=c++17 -Wall -Wextra -Werror scripts/smartdish_a04_observer/TransportRowWriterTest.cc -o /tmp/i5-transport-row-test
+          /tmp/i5-transport-row-test | tee proof/transport-row-test.log
+          /tmp/i5/bin/python -m py_compile scripts/smartdish_mvp_p00_native_product_review.py scripts/smartdish_mvp_i5_dds_cross_review.py scripts/smartdish_mvp_i5_full_owner_event.py scripts/smartdish_mvp_i5_full_owner_probe.py scripts/smartdish_mvp_i3_live_route.py scripts/smartdish_a04_no_goal.py scripts/smartdish_mvp_i5_dds_boundary.py scripts/smartdish_e_product_session.py src/smartdish_robot/smartdish_robot/product_stop_odom_ingress.py src/smartdish_robot/smartdish_robot/product_physics.py src/restaurant_bringup/launch/world.launch.py
       - name: Source receipt
         if: always()
         env:

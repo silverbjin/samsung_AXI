@@ -1,0 +1,5 @@
+# P00 — Bullet 제품 QA 중심 Native RTF 검수
+
+Matched collision evidence e379cc8c…: ODE 47.54%, Bullet 53.77%, loaded +10.01%p. 상세 I5 per-step Physics/World/Solver/Contact CPU trace 및 scheduler를 제거하고 1000 solver calls마다 actual detector/max contacts만 기록한다. 기존 Native RTF probe, MPPI1500, Native depth16, RELIABLE STOP Depth5, FIFO256, LOCALHOST, dynamic 3 dishes, 1ms step, event UI/camera/TF/contact/raw recorder, every-step ECM physical, STOP 계약 유지. Passive Pose complete-row unbuffered writer 수정 후보 함께 적용; integrated profile 검수이며 개별 효과 분리 아님. Linux standalone writer 시험 PASS; 실제 Gazebo build/terminal 검수 필요. Writer I/O failure는 fail-closed simulation abort, 기존 launch/STOP gate 완화 없음.
+
+기존 Owner ECM reviewer 재사용(새 ODE raw archive에서 재실행 성공). Native RTF per-leg + ALL_ACTIVE and aggregate, actual sparse detector samples 각 leg, raw archive all files hash, STOP/optimization receipt, independent raw Odom cross-review, existing every-step physical gate. Formal physical 및 Owner/product HOLD. RTF80 gate는 기존 모든 leg 및 ALL_ACTIVE 기준 유지. 결과에 따라 P00_NEXT_OPTIMIZATION_SELECTION 또는 RTF80_OFF_REVIEW. DDS 변경 없음.
