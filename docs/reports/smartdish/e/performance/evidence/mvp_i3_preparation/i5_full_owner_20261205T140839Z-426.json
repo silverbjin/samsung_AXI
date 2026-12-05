@@ -1,0 +1,563 @@
+{
+  "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+  "source_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+  "run_id": "20261205T140839Z-426",
+  "job_id": "job_6c598fd7bd9b",
+  "closed_claim": {
+    "id": "MVP_I5_P00_D05_20261205T140839Z-426",
+    "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
+    "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+    "run_id": "20261205T140839Z-426",
+    "tested_source_sha": "3a7ae33c92d0ae97b18d153b302cd2ea21a9202f",
+    "probe_scope": {
+      "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+      "prior_archive_sha256": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+      "prior_review_sha256": "f78816af7891f7864cf993fac935a363dfec3f180a2348238bbcddd9d6ddf2ee",
+      "gui_review_sha256": "5c3d413bf4eac88b1b815d0b1fa602807124f3c68884f946cff5fc86965f1ecf",
+      "sched_stride": 100,
+      "server_only": true,
+      "physical_hold_preserved": true,
+      "localization_startup": "EXPLICIT_MANAGER_ONCE",
+      "startup_red_review_sha256": "2271e67ed1376f08d1a1404f9a2a45ea04a71e623893aac42e9cf5d15ac3ea5c",
+      "collision_detector": "bullet",
+      "collision_screen_sha256": "29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c",
+      "ode_full_owner_review_sha256": "35bd7cf06171bdd1dd2067e95ec2a0543c4c3b753fa118866240e0522ee521b5",
+      "contact_stride": 100,
+      "attribution_enabled": false,
+      "detector_witness_stride": 1000
+    },
+    "component_run": 47528715688,
+    "component_receipt_sha256": "b6abb051bc10ada78f317c25d5512813be3980bb048662c90fcdb64bcd767533",
+    "diagnostic_scope": "P00_BULLET_NATIVE_PRODUCT_QA",
+    "transport": "LOCALHOST_DEFAULT",
+    "stop_odom_reliability": "RELIABLE",
+    "stop_odom_history_depth": 32,
+    "prior_p00_red_review_sha256": "3065773c481da0ddc55a2f3289258043c55d2f3c81a5d817bee4a8663f673527",
+    "retry_index": 1,
+    "matched_collision_receipt_sha256": "e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536",
+    "product_acceptance": false,
+    "owner_acceptance": "HOLD",
+    "motion_authorization": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY"
+  },
+  "closed_job": {
+    "id": "job_6c598fd7bd9b",
+    "kind": "SENTINELX_SCRIPT_RUN",
+    "release_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+    "source_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+    "status": "RUNNING",
+    "run_id": "20261205T140839Z-426"
+  },
+  "review": {
+    "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+    "startup_evidence": {
+      "architecture_shadow/processes.json": {
+        "scope": "REAL_PRODUCT_SHADOW_ONLY_EXISTING_GUARD_UNCHANGED",
+        "source_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+        "run_id": "20261205T140839Z-426",
+        "started_ns": 216758581794,
+        "closed_ns": 562092673372,
+        "children": {
+          "recorder": {
+            "pid": 2495,
+            "early_exit": null,
+            "forced": false,
+            "exit": 0
+          },
+          "tf": {
+            "pid": 2518,
+            "early_exit": null,
+            "forced": false,
+            "exit": 0
+          }
+        },
+        "errors": [],
+        "motion_authorization": "NONE",
+        "status": "REVIEW_REQUIRED"
+      },
+      "architecture_shadow/tf.log": "",
+      "architecture_shadow/safety/native_ingress/native.json": {
+        "status": "COMPLETE",
+        "received": 465256,
+        "committed": 465256,
+        "qos_events": 0,
+        "process_cpu_ns": 111674652147
+      },
+      "architecture_shadow/safety/native_ingress/native.log": "MVP_I3_LIVE_DEPTH=16\n",
+      "architecture_shadow/safety/native_ingress/startup_settle.json": {
+        "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
+        "source_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+        "run_id": "20261205T140839Z-426",
+        "elapsed_s": 0.25491062300000067,
+        "depth": 16
+      },
+      "architecture_shadow/safety/native_terminal.json": {
+        "error": null,
+        "accepted": 465256,
+        "fault": null,
+        "source_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+        "run_id": "20261205T140839Z-426"
+      }
+    },
+    "collision_candidate": {
+      "after_sha256": "141ce31bedf70c1a5dc698a9e2ddfc04ef4a2f8823f5ead7bff7bdcf8a7b7b62",
+      "before_sha256": "e8f8f537f7a8c226c5978d3e6c8bb40aa309de105f29542a91e1863057556fd2",
+      "detector": "bullet",
+      "engine": "dart",
+      "geometry_unchanged": true,
+      "manifest_sha256": "acb0497be4d2ef93dae7c5894081eb21192755648a617c9782c8da80c77ccece",
+      "manifest_world_sha256": "141ce31bedf70c1a5dc698a9e2ddfc04ef4a2f8823f5ead7bff7bdcf8a7b7b62",
+      "normalized_xml_sha256": "eec5984ba67e6a94f75841d7cc46bf4470ac106263496a26fc33b1ecd027d137",
+      "product_acceptance": false,
+      "real_time_factor": 1,
+      "scope": "P00_BULLET_PRODUCT_QA_DIAGNOSTIC_ONLY",
+      "step_ns": 1000000
+    },
+    "source_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+    "run_id": "20261205T140839Z-426",
+    "archive_sha256": "1c3d442de4b8d53ec02c5989001118304d3edd5f279866eaf1e7f847283075fb",
+    "terminal_sha256": "2549669a4267629b87547b4b36365db0d41a9b2f6c31597079d90a494759eeb0",
+    "terminal": {
+      "source_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+      "run_id": "20261205T140839Z-426",
+      "exit_code": 0,
+      "consent_entered": true,
+      "owner_acceptance": "HOLD"
+    },
+    "raw_hashes": {
+      "runner_receipt.txt": "2260e35e2cd386ba8ad3a9994ea3a6d07b6ef1816585fc4e21ce83cebb2089ea",
+      "session/architecture_shadow/processes.json": "d4ef917a4a1dcf30a83f757b0a16955bd537d3e1637f144a623001c31b56137c",
+      "session/architecture_shadow/safety/native_ingress/native.json": "163fdb3e0c7b9849263268f221614bd851732cd6bc971e3016d4895da2c7ee3b",
+      "session/architecture_shadow/safety/native_ingress/native.log": "4f21bc53dbe02d6ebbeb35441d643c8e590a8344fd67ca27db8e9791ad46912c",
+      "session/architecture_shadow/safety/native_ingress/startup_settle.json": "ff08a993f86b216a5e1d6774042a10d2c709a7ae1a05ae4fa2cde47eea36ff3c",
+      "session/architecture_shadow/safety/native_terminal.json": "7f91270ac141802a3692c7c26e88d965af4cf8f0e5fa71508e8af060eb814f1b",
+      "session/architecture_shadow/tf.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "session/evidence.json": "aed4e9f0df526eb89d6538e44b2e4cf6d006cf387402b860bf6e9bc9f50f41fe",
+      "session/i5_server_probe/probe_manifest.json": "f024e00b229e4e4ad54113dfb6e3a430ed607d064483dd00405c35db4287f6ae",
+      "session/launch.log": "c1e6a9ad1b90f46b84d7748d6fd2fd6569acc227b5e3a3e24f4434cc4cc0b0ce",
+      "session/static/world.sdf": "141ce31bedf70c1a5dc698a9e2ddfc04ef4a2f8823f5ead7bff7bdcf8a7b7b62",
+      "supervisor.json": "5af53f864feffb0b822b16861ac9bdf1bac51f21e27efc28961923864c127446"
+    },
+    "review": "HOLD_TERMINAL_REVIEW_INCOMPLETE",
+    "review_error": "Traceback (most recent call last):\n  File \"/tmp/smartdish-p00-event-lt1tmypc/scripts/smartdish_mvp_p00_native_product_review.py\", line 62, in <module>\n    if __name__==\"__main__\":main()\n                            ^^^^^^\n  File \"/tmp/smartdish-p00-event-lt1tmypc/scripts/smartdish_mvp_p00_native_product_review.py\", line 55, in main\n    need(q[\"requested_history_depth\"]==depth and len(sub)==1 and sub[0][\"qos\"][\"depth\"]==depth,\"P00 effective reader depth\")\n  File \"/tmp/smartdish-p00-event-lt1tmypc/scripts/smartdish_mvp_i5_full_owner_review.py\", line 9, in need\n    if not ok:raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: P00 effective reader depth\n",
+    "first_error": null,
+    "goals": 3,
+    "direct_velocity_commands": 0,
+    "localization_startup": {
+      "activation_scope": "I5_FULL_OWNER_PROBE",
+      "before_start": {
+        "elapsed_s": 0.0045571999999936,
+        "message": "",
+        "status": "RESPONSE",
+        "success": false
+      },
+      "budget_deadline_s": 387.040172251,
+      "discovery_changes": [
+        {
+          "flags": {
+            "/amcl/change_state": false,
+            "/amcl/get_state": false,
+            "/map_server/change_state": false,
+            "/map_server/get_state": false,
+            "clock": false,
+            "local_active": false,
+            "local_manage": false,
+            "odom": false,
+            "pose": false,
+            "scan": false,
+            "stop": false
+          },
+          "steady_s": 187.141026975
+        },
+        {
+          "flags": {
+            "/amcl/change_state": false,
+            "/amcl/get_state": false,
+            "/map_server/change_state": false,
+            "/map_server/get_state": false,
+            "clock": true,
+            "local_active": false,
+            "local_manage": false,
+            "odom": false,
+            "pose": false,
+            "scan": false,
+            "stop": false
+          },
+          "steady_s": 191.396663749
+        },
+        {
+          "flags": {
+            "/amcl/change_state": false,
+            "/amcl/get_state": false,
+            "/map_server/change_state": false,
+            "/map_server/get_state": false,
+            "clock": true,
+            "local_active": false,
+            "local_manage": false,
+            "odom": false,
+            "pose": true,
+            "scan": false,
+            "stop": false
+          },
+          "steady_s": 191.4423455
+        },
+        {
+          "flags": {
+            "/amcl/change_state": false,
+            "/amcl/get_state": false,
+            "/map_server/change_state": false,
+            "/map_server/get_state": false,
+            "clock": true,
+            "local_active": false,
+            "local_manage": false,
+            "odom": true,
+            "pose": true,
+            "scan": false,
+            "stop": false
+          },
+          "steady_s": 191.451101033
+        },
+        {
+          "flags": {
+            "/amcl/change_state": false,
+            "/amcl/get_state": false,
+            "/map_server/change_state": false,
+            "/map_server/get_state": false,
+            "clock": true,
+            "local_active": false,
+            "local_manage": false,
+            "odom": true,
+            "pose": true,
+            "scan": true,
+            "stop": false
+          },
+          "steady_s": 191.591286051
+        },
+        {
+          "flags": {
+            "/amcl/change_state": false,
+            "/amcl/get_state": false,
+            "/map_server/change_state": false,
+            "/map_server/get_state": false,
+            "clock": true,
+            "local_active": false,
+            "local_manage": false,
+            "odom": true,
+            "pose": true,
+            "scan": true,
+            "stop": true
+          },
+          "steady_s": 192.415110007
+        },
+        {
+          "flags": {
+            "/amcl/change_state": false,
+            "/amcl/get_state": false,
+            "/map_server/change_state": true,
+            "/map_server/get_state": true,
+            "clock": true,
+            "local_active": false,
+            "local_manage": false,
+            "odom": true,
+            "pose": true,
+            "scan": true,
+            "stop": true
+          },
+          "steady_s": 198.412366462
+        },
+        {
+          "flags": {
+            "/amcl/change_state": false,
+            "/amcl/get_state": false,
+            "/map_server/change_state": true,
+            "/map_server/get_state": true,
+            "clock": true,
+            "local_active": false,
+            "local_manage": false,
+            "odom": true,
+            "pose": true,
+            "scan": true,
+            "stop": false
+          },
+          "steady_s": 199.818507598
+        },
+        {
+          "flags": {
+            "/amcl/change_state": true,
+            "/amcl/get_state": true,
+            "/map_server/change_state": true,
+            "/map_server/get_state": true,
+            "clock": true,
+            "local_active": true,
+            "local_manage": true,
+            "odom": true,
+            "pose": true,
+            "scan": true,
+            "stop": false
+          },
+          "steady_s": 199.866797409
+        },
+        {
+          "flags": {
+            "/amcl/change_state": true,
+            "/amcl/get_state": true,
+            "/map_server/change_state": true,
+            "/map_server/get_state": true,
+            "clock": true,
+            "local_active": true,
+            "local_manage": true,
+            "odom": true,
+            "pose": true,
+            "scan": true,
+            "stop": true
+          },
+          "steady_s": 201.879626843
+        }
+      ],
+      "discovery_dwell_s": 1.0019663069999751,
+      "discovery_last": {
+        "flags": {
+          "/amcl/change_state": true,
+          "/amcl/get_state": true,
+          "/map_server/change_state": true,
+          "/map_server/get_state": true,
+          "clock": true,
+          "local_active": true,
+          "local_manage": true,
+          "odom": true,
+          "pose": true,
+          "scan": true,
+          "stop": true
+        },
+        "steady_s": 202.88159315
+      },
+      "outcome": "STARTUP_ACK",
+      "policy": "P3_EXPLICIT_LOCALIZATION_STARTUP_ONCE",
+      "run_id": "20261205T140839Z-426",
+      "source_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+      "startup_calls": 1,
+      "startup_response": {
+        "elapsed_s": 0.30641650000001164,
+        "status": "RESPONSE",
+        "success": true
+      }
+    },
+    "navigation_startup": {
+      "amcl_nomotion_update": {
+        "policy": "ONE_NOMOTION_UPDATE_IF_ONLY_AMCL_MISSING",
+        "state": "NOT_NEEDED",
+        "state_probes": 0,
+        "update_calls": 0
+      },
+      "before_start": {
+        "elapsed_s": 0.003620171999983768,
+        "message": "",
+        "status": "RESPONSE",
+        "success": false
+      },
+      "budget_deadline_s": 387.040172251,
+      "command": 0,
+      "discovery_changes": [
+        {
+          "flags": {
+            "/behavior_server/change_state": true,
+            "/behavior_server/get_state": true,
+            "/bt_navigator/change_state": true,
+            "/bt_navigator/get_state": true,
+            "/collision_monitor/change_state": true,
+            "/collision_monitor/get_state": true,
+            "/controller_server/change_state": true,
+            "/controller_server/get_state": true,
+            "/docking_server/change_state": true,
+            "/docking_server/get_state": true,
+            "/planner_server/change_state": true,
+            "/planner_server/get_state": true,
+            "/route_server/change_state": true,
+            "/route_server/get_state": true,
+            "/smoother_server/change_state": true,
+            "/smoother_server/get_state": true,
+            "/velocity_smoother/change_state": true,
+            "/velocity_smoother/get_state": true,
+            "/waypoint_follower/change_state": true,
+            "/waypoint_follower/get_state": true,
+            "amcl": true,
+            "clearance": true,
+            "clock": true,
+            "map": true,
+            "nav_active": true,
+            "nav_manage": true,
+            "odom": true,
+            "pose": true,
+            "scan": true,
+            "stop": true,
+            "tf": false,
+            "trigger_transport": false
+          },
+          "steady_s": 203.219541889
+        },
+        {
+          "flags": {
+            "/behavior_server/change_state": true,
+            "/behavior_server/get_state": true,
+            "/bt_navigator/change_state": true,
+            "/bt_navigator/get_state": true,
+            "/collision_monitor/change_state": true,
+            "/collision_monitor/get_state": true,
+            "/controller_server/change_state": true,
+            "/controller_server/get_state": true,
+            "/docking_server/change_state": true,
+            "/docking_server/get_state": true,
+            "/planner_server/change_state": true,
+            "/planner_server/get_state": true,
+            "/route_server/change_state": true,
+            "/route_server/get_state": true,
+            "/smoother_server/change_state": true,
+            "/smoother_server/get_state": true,
+            "/velocity_smoother/change_state": true,
+            "/velocity_smoother/get_state": true,
+            "/waypoint_follower/change_state": true,
+            "/waypoint_follower/get_state": true,
+            "amcl": true,
+            "clearance": true,
+            "clock": true,
+            "map": true,
+            "nav_active": true,
+            "nav_manage": true,
+            "odom": true,
+            "pose": true,
+            "scan": true,
+            "stop": true,
+            "tf": true,
+            "trigger_transport": false
+          },
+          "steady_s": 204.136713587
+        },
+        {
+          "flags": {
+            "/behavior_server/change_state": true,
+            "/behavior_server/get_state": true,
+            "/bt_navigator/change_state": true,
+            "/bt_navigator/get_state": true,
+            "/collision_monitor/change_state": true,
+            "/collision_monitor/get_state": true,
+            "/controller_server/change_state": true,
+            "/controller_server/get_state": true,
+            "/docking_server/change_state": true,
+            "/docking_server/get_state": true,
+            "/planner_server/change_state": true,
+            "/planner_server/get_state": true,
+            "/route_server/change_state": true,
+            "/route_server/get_state": true,
+            "/smoother_server/change_state": true,
+            "/smoother_server/get_state": true,
+            "/velocity_smoother/change_state": true,
+            "/velocity_smoother/get_state": true,
+            "/waypoint_follower/change_state": true,
+            "/waypoint_follower/get_state": true,
+            "amcl": true,
+            "clearance": true,
+            "clock": true,
+            "map": true,
+            "nav_active": true,
+            "nav_manage": true,
+            "odom": true,
+            "pose": true,
+            "scan": true,
+            "stop": true,
+            "tf": true,
+            "trigger_transport": true
+          },
+          "steady_s": 205.424792544
+        }
+      ],
+      "discovery_dwell_s": 1.0036594659999878,
+      "discovery_last": {
+        "flags": {
+          "/behavior_server/change_state": true,
+          "/behavior_server/get_state": true,
+          "/bt_navigator/change_state": true,
+          "/bt_navigator/get_state": true,
+          "/collision_monitor/change_state": true,
+          "/collision_monitor/get_state": true,
+          "/controller_server/change_state": true,
+          "/controller_server/get_state": true,
+          "/docking_server/change_state": true,
+          "/docking_server/get_state": true,
+          "/planner_server/change_state": true,
+          "/planner_server/get_state": true,
+          "/route_server/change_state": true,
+          "/route_server/get_state": true,
+          "/smoother_server/change_state": true,
+          "/smoother_server/get_state": true,
+          "/velocity_smoother/change_state": true,
+          "/velocity_smoother/get_state": true,
+          "/waypoint_follower/change_state": true,
+          "/waypoint_follower/get_state": true,
+          "amcl": true,
+          "clearance": true,
+          "clock": true,
+          "map": true,
+          "nav_active": true,
+          "nav_manage": true,
+          "odom": true,
+          "pose": true,
+          "scan": true,
+          "stop": true,
+          "tf": true,
+          "trigger_transport": true
+        },
+        "steady_s": 206.42845201
+      },
+      "managed_nodes": [
+        "controller_server",
+        "smoother_server",
+        "planner_server",
+        "route_server",
+        "behavior_server",
+        "velocity_smoother",
+        "collision_monitor",
+        "bt_navigator",
+        "waypoint_follower",
+        "docking_server"
+      ],
+      "outcome": "STARTUP_ACK",
+      "policy": "E_EXPLICIT_NAV_STARTUP_ONCE",
+      "post_start_ready": {
+        "amcl": true,
+        "clearance": true,
+        "clock": true,
+        "global_footprint": true,
+        "local_footprint": true,
+        "map": true,
+        "odom": true,
+        "planner": true,
+        "pose": true,
+        "scan": true,
+        "stop": true,
+        "tf": true,
+        "trigger_transport": true
+      },
+      "run_id": "20261205T140839Z-426",
+      "source_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+      "startup_calls": 1,
+      "startup_response": {
+        "elapsed_s": 3.8556117199999846,
+        "status": "RESPONSE",
+        "success": true
+      }
+    },
+    "physical": "HOLD",
+    "formal_baab": "HOLD_INCOMPLETE",
+    "goal_pass": false,
+    "owner_acceptance": "HOLD",
+    "product_acceptance": false,
+    "phases": {}
+  },
+  "review_sha256": "028e518ab981d58d7b37d217f0c6b217e3cc8b130f4de09abd5c3b71636d1a71",
+  "terminal_event_mode": "INOTIFY_TERMINAL_CLOSE",
+  "worker_source_sha": "e747838190e5dd3f30faaede3aeeb53ae4311684",
+  "physical": "HOLD",
+  "owner_acceptance": "HOLD",
+  "goal_pass": false,
+  "product_acceptance": false,
+  "next_detail": "I5_P00_TERMINAL_RED_REVIEW"
+}
