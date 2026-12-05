@@ -1,0 +1,104 @@
+{
+  "scope": "ORIGINAL_I3_COMPLETE_PHASE_DIRECT_TRAY_PAIR_PATTERN_READ_ONLY",
+  "original_run": "20261205T004811Z-306026",
+  "source_sha": "5bdaa70b2b133dc02ea644912f817b33e6c02169",
+  "indexed_files": {
+    "session/ecm_ticks.tsv": "86a4325ff34a0ce32f0ebf54df0c28f67cd86fff5fa9f1789c4dec842a02092d",
+    "session/ecm_pairs.tsv": "3d2de2a37216453142eae76992cb67957b1389d0ff3224a0c1eb7458ba9c71ab",
+    "session/product_receipts/transfers/4cf3d336299e1b6d8a4854d1973556cd78af4be825b683d1d173c43eac6add53.json": "4cf3d336299e1b6d8a4854d1973556cd78af4be825b683d1d173c43eac6add53"
+  },
+  "windows": {
+    "stationary_loaded": {
+      "rows": 1812,
+      "invalid": 0,
+      "counts": {
+        "smartdish_product_dish_00": 1811,
+        "smartdish_product_dish_01": 0,
+        "smartdish_product_dish_02": 0
+      },
+      "patterns": {
+        "100": 1811,
+        "000": 1
+      },
+      "first_ns": 77090000000,
+      "last_ns": 78901000000,
+      "gaps": 0
+    },
+    "return": {
+      "rows": 64471,
+      "invalid": 0,
+      "counts": {
+        "smartdish_product_dish_00": 64471,
+        "smartdish_product_dish_01": 0,
+        "smartdish_product_dish_02": 0
+      },
+      "patterns": {
+        "100": 64471
+      },
+      "first_ns": 78959000000,
+      "last_ns": 143429000000,
+      "gaps": 0
+    },
+    "postgoal_loaded": {
+      "rows": 3209,
+      "invalid": 0,
+      "counts": {
+        "smartdish_product_dish_00": 2295,
+        "smartdish_product_dish_01": 391,
+        "smartdish_product_dish_02": 349
+      },
+      "patterns": {
+        "100": 2295,
+        "000": 174,
+        "010": 391,
+        "001": 349
+      },
+      "first_ns": 144317000000,
+      "last_ns": 147525000000,
+      "gaps": 0
+    }
+  },
+  "pair_ids": {
+    "smartdish_product_dish_00": [
+      "141:162"
+    ],
+    "smartdish_product_dish_01": [
+      "141:167"
+    ],
+    "smartdish_product_dish_02": [
+      "141:172"
+    ]
+  },
+  "original_load_receipt": {
+    "tray_count": 3,
+    "entity_ids": [
+      158,
+      163,
+      168
+    ],
+    "relative_xyz_first_sample": [
+      [
+        0.002536202598209073,
+        -4.855424708127831e-10,
+        0.46349918945670776
+      ],
+      [
+        0.0027299172412080155,
+        -7.839342534496363e-10,
+        0.500499672004455
+      ],
+      [
+        0.0029191713521965366,
+        -6.632432793078624e-10,
+        0.5374740098050318
+      ]
+    ]
+  },
+  "physical_hold_preserved": true,
+  "original_raw_ecm_hold_preserved": true,
+  "product_acceptance": false,
+  "review_job": "script_job_779f7ba032a54497afa43ba0a44dc48f",
+  "physical": "HOLD",
+  "owner_acceptance": "HOLD",
+  "goal_pass": false
+}

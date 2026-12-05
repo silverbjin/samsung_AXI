@@ -2573,7 +2573,7 @@
         ],
         "formal_baab": "HOLD_INCOMPLETE",
         "next_detail": "GUI_STATIONARY_FULL_SERVER_RESIDUAL_AND_SAFE_OPTIMIZATION_ADMISSION",
-        "automatic_terminal_join": false,
+        "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
       "lcp_assembly_attribution": {
@@ -2595,10 +2595,23 @@
         "pre_share": 0.6374560409867723,
         "formal_baab": "HOLD_INCOMPLETE",
         "next_detail": "GUI_STATIONARY_FULL_SERVER_RESIDUAL_AND_SAFE_OPTIMIZATION_ADMISSION",
-        "automatic_terminal_join": false,
+        "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "GUI_STATIONARY_FULL_SERVER_RESIDUAL_AND_SAFE_OPTIMIZATION_ADMISSION"
+      "next_detail": "GUI_STATIONARY_FULL_SERVER_RESIDUAL_AND_SAFE_OPTIMIZATION_ADMISSION",
+      "original_support_pattern": {
+        "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_ORIGINAL_SUPPORT_PATTERN_KO.md",
+        "review_job": "script_job_779f7ba032a54497afa43ba0a44dc48f",
+        "return_pattern_counts": {
+          "100": 64471
+        },
+        "physical": "HOLD",
+        "next_detail": "GUI_STATIONARY_FULL_SERVER_RESIDUAL_AND_SAFE_OPTIMIZATION_ADMISSION",
+        "product_acceptance": false
+      },
+      "automatic_gui_preparation_run": 47486189238
     }
   },
   "ecm_route_reversal": {
