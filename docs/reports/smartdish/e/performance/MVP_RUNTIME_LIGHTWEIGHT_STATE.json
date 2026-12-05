@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I3_C_I4_INTEGRATED_ROUTE_COMPONENT_CI",
+    "status": "READY_MVP_I3_C_I4_INTEGRATED_ROUTE_ADMISSION",
     "claim": null,
     "job": null
   },
@@ -2322,7 +2322,7 @@
         "actual_report": "docs/reports/smartdish/e/performance/MVP_I3_STATIONARY_LIVE_PASS_OWNER_TEARDOWN_POLICY_EDU_KO.md"
       },
       "integrated_route_wiring": {
-        "status": "EXACT_SOURCE_COMPONENT_BUILD_AND_TEST_PASS_PENDING_CI",
+        "status": "COMPONENT_CI_JOINED_ROUTE_ADMISSION_READY",
         "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
         "admission_tests": 10,
         "stationary_pass_reused": true,
@@ -2350,7 +2350,24 @@
           "motion_authorization": "NONE"
         },
         "local_component_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/integrated_route_component_build.json",
-        "report": "docs/reports/smartdish/e/performance/MVP_I3_C_I4_INTEGRATED_ROUTE_WIRING_EDU_KO.md"
+        "report": "docs/reports/smartdish/e/performance/MVP_I3_C_I4_INTEGRATED_ROUTE_WIRING_EDU_KO.md",
+        "component_join": {
+          "source_sha": "4cf1619879905d2429a55c973390d52e28b5ebcd",
+          "run_id": 47446884176,
+          "attempt": 1,
+          "component_job": 145438494843,
+          "terminal_job": 145438679816,
+          "component_artifact_id": 15901261194,
+          "terminal_artifact_id": 15901460493,
+          "component_zip_sha256": "8175869d392ac401455845ee2c43654009128487f90957acfe8e7f6b7cf5c70b",
+          "terminal_zip_sha256": "9d927994123493d87a835588e82a582ae5a659b4b705cf2f869695d7e5755792",
+          "component_receipt_sha256": "e89db7757bf8a0ee4e30b8d39f21d8d5aa8f3b360f4727521591fc7e40187a10",
+          "terminal_receipt_sha256": "945d2c06932eacc7f6fdc3b9c6def760abc1c8a70dba99d6941c75f4cc6b207a",
+          "conclusion": "success",
+          "dispatch_authorized": false,
+          "product_acceptance": false,
+          "component_artifact_verified": true
+        }
       }
     },
     "gazebo_teardown_policy": {
@@ -2465,6 +2482,27 @@
         "terminal_sha256": "a6b406f593649ff51d13340cf73cb38b03895765f922c579316bbdbb9096458d"
       },
       "next": "WAIT_MVP_I3_TEARDOWN_POLICY_COMPONENT_CI"
+    },
+    "03ca7a5060fb37f077c56aedc3287a93c732f23b114752d73ea9d96b31946b27": {
+      "event_id": "03ca7a5060fb37f077c56aedc3287a93c732f23b114752d73ea9d96b31946b27",
+      "kind": "component",
+      "source_sha": "4cf1619879905d2429a55c973390d52e28b5ebcd",
+      "run_id": 47446884176,
+      "proof": {
+        "attempt": 1,
+        "component_job": 145438494843,
+        "terminal_job": 145438679816,
+        "component_artifact_id": 15901261194,
+        "terminal_artifact_id": 15901460493,
+        "component_zip_sha256": "8175869d392ac401455845ee2c43654009128487f90957acfe8e7f6b7cf5c70b",
+        "terminal_zip_sha256": "9d927994123493d87a835588e82a582ae5a659b4b705cf2f869695d7e5755792",
+        "component_receipt_sha256": "e89db7757bf8a0ee4e30b8d39f21d8d5aa8f3b360f4727521591fc7e40187a10",
+        "terminal_receipt_sha256": "945d2c06932eacc7f6fdc3b9c6def760abc1c8a70dba99d6941c75f4cc6b207a",
+        "conclusion": "success",
+        "dispatch_authorized": false,
+        "product_acceptance": false
+      },
+      "next": "READY_MVP_I3_C_I4_INTEGRATED_ROUTE_ADMISSION"
     }
   }
 }
