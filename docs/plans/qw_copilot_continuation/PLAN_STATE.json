@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "READY_MVP_I5_INTEGRATED_RTF_BOTTLENECK_REVIEW",
+    "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -2459,6 +2459,23 @@
         "next": "READY_MVP_I5_INTEGRATED_RTF_BOTTLENECK_REVIEW",
         "product_commit": "ab3e49e0449f08675319b9f99ee127a2993a080c"
       }
+    },
+    "i3_terminal_sender_verification": {
+      "scope": "WSL2_TERMINAL_AUTO_RELAY_EXISTING_PROOF",
+      "source_sha": "d3b3664c09978b5577cbbf29d5b73d1b62161bd6",
+      "sentinelx_job": "job_27ac30d77509",
+      "relay_run": 47459363966,
+      "ack_state": "ACK_STORED_THEN_ACK_ALREADY_STORED",
+      "ack_zip_sha256": "31474cd08fd2155d244bcf31152ff6dfa53aa1f2f222b42be99161cdc42e7b95",
+      "new_motion": false,
+      "hub_push_callback": "NOT_RUN"
+    },
+    "i5_bottleneck_review": {
+      "product_commit": "1743f89efcaec034f1f989dde3737f384bcd97bf",
+      "scope": "I2_I3_ARCHIVE_ASSOCIATION_ONLY",
+      "sentinelx_job": "job_84820ea28db1",
+      "status": "PASS",
+      "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION"
     }
   }
 }
