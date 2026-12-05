@@ -76,6 +76,14 @@ class ProbeTests(unittest.TestCase):
         c["p03_nav_composition"]=False
         with self.assertRaisesRegex(ValueError,"P03_COMPOSITION_ADMISSION"):check_release(row,l,prior,P,R,H)
         for k in ("p03_nav_composition","p03_prior_review_sha256","p03_comparison_sha256"):c.pop(k)
+        c.update(p04_launch_partition=True,p04_p03_red_sha256="c54f1421a6ba3d30512fe596d73164918c265f2203e70719d0a1a8f684dda26e",p04_p02_review_sha256="4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41")
+        i["p03_red_observation"]=dict(receipt_sha256=c["p04_p03_red_sha256"],decision="REJECT_COMPOSITION_RETAIN_P02_DIAGNOSTIC")
+        i["p04_launch_partition"]=dict(i["p02_solver_affinity"],p04_p03_red_sha256=c["p04_p03_red_sha256"],component_scope="LAUNCH_CHILD_LEADERS_EXCLUDE_SOLVER_PAIR")
+        i["next_detail"]="I5_P04_LAUNCH_PARTITION_ADMISSION"
+        self.assertTrue(check_release(row,l,prior,P,R,H)["p04_launch_partition"])
+        c["p04_launch_partition"]=False
+        with self.assertRaisesRegex(ValueError,"P04_PARTITION_ADMISSION"):check_release(row,l,prior,P,R,H)
+        for k in ("p04_launch_partition","p04_p03_red_sha256","p04_p02_review_sha256"):c.pop(k)
         i["next_detail"]="I5_P02_SOLVER_AFFINITY_ADMISSION"
         c["p02_solver_affinity"]=[0,1]
         with self.assertRaisesRegex(ValueError,"P02_AFFINITY_ADMISSION"):check_release(row,l,prior,P,R,H)

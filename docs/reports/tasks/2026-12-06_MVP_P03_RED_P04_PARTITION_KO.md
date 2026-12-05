@@ -1,0 +1,5 @@
+# P03 terminal RED / P04 launch partition
+
+P03 all 3 Goals and STOPs completed; exit 1 E_LAUNCH_WRITERS_NOT_QUIESCENT, Nav2 component_container_isolated exit -6 with SIGSEGV. Preserve existing gates, do not waive. Independently verified original archive observation, NOT accepted RTF: 73.79%, 52.40%, 72.86% per leg. P03 not retained. Terminal relay CI47583391879 PASS.
+
+P04 retains P02, excludes solver CPU pair 12-13 from normal launch child processes using scoped launch-prefix taskset 0-11,14-15; server explicitly clears prefix within scoped probe group. No host-wide reservation, no priority/WSL configuration changes, no Owner process pinning, no physics, sensor, DDS or safety relaxation. Read-only resource samples record process leader masks; actual GUI and five named children require mask evidence for all active windows. Not an all-thread isolation claim. Target each native leg and ALL_ACTIVE >=80%.

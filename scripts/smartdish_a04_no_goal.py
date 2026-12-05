@@ -349,6 +349,9 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             from smartdish_e_product_launch_shutdown import POLICY
             cmd.insert(2,"--noninteractive")
             evidence["launch_shutdown_policy"]=POLICY
+        if i3_route and i3_route.get("p04_launch_partition") is True:
+            require(not i3_route.get("p03_nav_composition") and i3_route.get("p02_solver_affinity")==[12,13],"P04_LAUNCH_SCOPE")
+            cmd.append("launch-prefix:=/usr/bin/taskset -c 0-11,14-15")
         evidence["launch_argv"]=cmd
         if product_session is not None:
             from smartdish_e_perf_runtime_binding import attach

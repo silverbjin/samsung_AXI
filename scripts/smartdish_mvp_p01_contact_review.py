@@ -111,6 +111,31 @@ def main():
         pid=int(containers[0][1]);counts={k:sum(v["steady_lo"]<=x["steady_ns"]<=v["steady_hi"] and any(y["pid"]==pid and y["comm"].startswith("component_conta") for y in x["processes"]) for x in samples) for k,v in phases.items()}
         need(all(x>0 for x in counts.values()),"P03 live container coverage")
         result.update(scope="P03_NAV_COMPOSITION_DIAGNOSTIC",nav_composition=dict(config=cfg,container_pid=pid,launch_name=containers[0][0],active_window_samples=counts,standalone_managed=separate,scope="ACTUAL_OFFICIAL_CONTAINER_NO_IPC_OVERRIDE"))
+    if release.get("p04_launch_partition") is True:
+        import re
+        config=manifest["p04_launch_partition"];expected=[x for x in range(16) if x not in (12,13)]
+        need(config==dict(scope="LAUNCH_CHILD_LEADERS_EXCLUDE_SOLVER_PAIR",prefix="/usr/bin/taskset -c 0-11,14-15",server_prefix="",excluded=[12,13],host_wide_reservation=False,owner_process_mask="UNCHANGED") and e["launch_argv"].count("launch-prefix:="+config["prefix"])==1 and "nav_composition" not in e["launch_overlay"],"P04 launch configuration")
+        starts=re.findall(r"\[INFO\] \[([^\]]+)\]: process started with pid \[(\d+)\]",(s/"launch.log").read_text(errors="replace"))
+        labels=("parameter_bridge","rviz2","controller_server","planner_server","collision_monitor")
+        ids={k:[int(v) for n,v in starts if n.startswith(k+"-")] for k in labels}
+        need(all(len(v)==1 for v in ids.values()),"P04 launch children")
+        server_pids={int(q.name.split(".")[2]) for q in p.glob("trace.detector.*.tsv")}
+        need(len(server_pids)==1,"P04 server PID")
+        gz_parents={int(v) for n,v in starts if n.startswith("gazebo-")}
+        need(len(gz_parents)==2,"P04 gazebo launch children")
+        samples=[json.loads(x) for x in (s/"architecture_shadow/resource_samples.jsonl").read_text().splitlines() if x]
+        counts={};observed={}
+        for leg,w in phases.items():
+            rr=[x for x in samples if w["steady_lo"]<=x["steady_ns"]<=w["steady_hi"]];cc={k:0 for k in (*labels,"gazebo_gui")}
+            for x in rr:
+                for k,values in ids.items():
+                    for y in x["processes"]:
+                        if y["pid"]==values[0]:need(y["allowed_cpus"]==expected,"P04 actual child mask "+k);cc[k]+=1
+                for y in x["processes"]:
+                    if y["comm"]=="ruby" and y["ppid"] in gz_parents and y["pid"] not in server_pids:
+                        need(y["allowed_cpus"]==expected,"P04 GUI mask");cc["gazebo_gui"]+=1;observed[str(y["pid"])]=y["allowed_cpus"]
+            need(all(v>0 for v in cc.values()),"P04 active phase mask coverage");counts[leg]=cc
+        result.update(scope="P04_LAUNCH_PARTITION_DIAGNOSTIC",launch_partition=dict(config=config,expected_child_mask=expected,child_pids=ids,gui_pids=observed,active_window_samples=counts,scope="ACTUAL_PROCESS_LEADER_MASK_NOT_HOST_RESERVATION"))
     need(not a.out.exists(),"P00 review exists");a.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     print(json.dumps(dict(review=result["review"],native_active_aggregate=result["native_active_aggregate"],metric=result["metric"],detector=detector,review_sha256=sha(a.out))))
 if __name__=="__main__":main()

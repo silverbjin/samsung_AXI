@@ -6,7 +6,7 @@ publishes geometry_msgs/Twist, while the original Waffle Pi YAML says TwistStamp
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import AppendEnvironmentVariable, DeclareLaunchArgument, IncludeLaunchDescription, GroupAction, SetEnvironmentVariable
+from launch.actions import AppendEnvironmentVariable, DeclareLaunchArgument, IncludeLaunchDescription, GroupAction, SetEnvironmentVariable, SetLaunchConfiguration
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
@@ -34,7 +34,14 @@ def generate_launch_description():
         dart=os.environ.get('SMARTDISH_I5_SERVER_PROBE_DART','')
         if os.environ.get('SMARTDISH_MVP_I3_LIVE_ROUTE')!='1' or os.environ.get('SMARTDISH_E_MODEL_MODE')!='off' or not os.path.isabs(trace) or not os.path.isfile(probe) or not os.path.isfile(dart) or os.environ.get('LD_PRELOAD'):
             raise RuntimeError('I5_SERVER_PROBE_SCOPE')
-        server=GroupAction(scoped=True,actions=[SetEnvironmentVariable('LD_PRELOAD',probe),SetEnvironmentVariable('I5_TRACE',trace),SetEnvironmentVariable('I5_DART',dart),server])
+        server_actions=[SetEnvironmentVariable('LD_PRELOAD',probe),SetEnvironmentVariable('I5_TRACE',trace),SetEnvironmentVariable('I5_DART',dart)]
+        partition=os.environ.get("SMARTDISH_I5_P04_LAUNCH_PARTITION")
+        if partition is not None:
+            if partition!="1":raise RuntimeError("P04_LAUNCH_PARTITION_SCOPE")
+            server_actions.append(SetLaunchConfiguration("launch-prefix",""))
+        server=GroupAction(scoped=True,actions=server_actions+[server])
+    elif os.environ.get("SMARTDISH_I5_P04_LAUNCH_PARTITION") is not None:
+        raise RuntimeError("P04_SERVER_PROBE_REQUIRED")
     return LaunchDescription([
         DeclareLaunchArgument('robot_sdf', default_value=robot_default),
         DeclareLaunchArgument('gui', default_value='true'),

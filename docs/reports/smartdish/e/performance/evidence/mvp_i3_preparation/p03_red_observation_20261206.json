@@ -1,0 +1,236 @@
+{
+  "scope": "P03_FAILED_TEARDOWN_ARCHIVE_OBSERVATION_NOT_ACCEPTANCE",
+  "archive_sha256": "c765db20374495dad60ebd0a030e5cb1758d4d0a12db9cb698ca71505fd9be1c",
+  "source_sha": "c42f2a2d2ba0bb70bfe123b56bad491f876a1641",
+  "run_id": "20261205T232828Z-430",
+  "terminal": {
+    "source_sha": "c42f2a2d2ba0bb70bfe123b56bad491f876a1641",
+    "run_id": "20261205T232828Z-430",
+    "exit_code": 1,
+    "consent_entered": true,
+    "owner_acceptance": "HOLD"
+  },
+  "first_error": "E_LAUNCH_WRITERS_NOT_QUIESCENT",
+  "launch_child_review": {
+    "children": {
+      "component_container_isolated-10": {
+        "exit": -6,
+        "pid": 2196,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "create-6": {
+        "exit": 0,
+        "pid": 1944,
+        "signals": []
+      },
+      "gazebo-3": {
+        "exit": -2,
+        "pid": 1940,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "gazebo-4": {
+        "exit": -2,
+        "pid": 1941,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "lifecycle_manager-2": {
+        "exit": 0,
+        "pid": 1939,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "map_server-1": {
+        "exit": 0,
+        "pid": 1938,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "parameter_bridge-7": {
+        "exit": 0,
+        "pid": 1945,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "robot_state_publisher-5": {
+        "exit": 0,
+        "pid": 1942,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "rviz2-9": {
+        "exit": 0,
+        "pid": 1956,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "static_transform_publisher-8": {
+        "exit": 0,
+        "pid": 1946,
+        "signals": [
+          "SIGINT"
+        ]
+      }
+    },
+    "faults": [
+      "CRASH_OR_KILL:[component_container_isolated-10] Magick: abort due to signal 11 (SIGSEGV) \"Segmentation Fault\"...",
+      "CRASH_OR_KILL:[gazebo-3] Segmentation fault (core dumped)",
+      "UNEXPECTED_EXIT:component_container_isolated-10:-6"
+    ],
+    "pass": false,
+    "policy": "E_NONINTERACTIVE_LAUNCH_OWNS_CHILD_SIGINT_V1",
+    "started_count": 10
+  },
+  "launch_writer_shutdown": {
+    "all_writers_exited": false,
+    "bridge_before_nested": {
+      "ended_s": 482.617211764,
+      "observed_exit": true,
+      "pid": 1945,
+      "start_ticks": 13817,
+      "started_s": 481.908582906
+    },
+    "deadline_s": 501.899828516,
+    "elapsed_s": 3.3885482879999813,
+    "initial_processes": [
+      {
+        "pid": 1913,
+        "ppid": 1845,
+        "start_ticks": 13707
+      },
+      {
+        "pid": 1938,
+        "ppid": 1913,
+        "start_ticks": 13816
+      },
+      {
+        "pid": 1939,
+        "ppid": 1913,
+        "start_ticks": 13816
+      },
+      {
+        "pid": 1940,
+        "ppid": 1913,
+        "start_ticks": 13817
+      },
+      {
+        "pid": 1941,
+        "ppid": 1913,
+        "start_ticks": 13817
+      },
+      {
+        "pid": 1942,
+        "ppid": 1913,
+        "start_ticks": 13817
+      },
+      {
+        "pid": 1943,
+        "ppid": 1941,
+        "start_ticks": 13817
+      },
+      {
+        "pid": 1945,
+        "ppid": 1913,
+        "start_ticks": 13817
+      },
+      {
+        "pid": 1946,
+        "ppid": 1913,
+        "start_ticks": 13817
+      },
+      {
+        "pid": 1955,
+        "ppid": 1940,
+        "start_ticks": 13820
+      },
+      {
+        "pid": 1956,
+        "ppid": 1913,
+        "start_ticks": 13820
+      },
+      {
+        "pid": 2196,
+        "ppid": 1913,
+        "start_ticks": 14908
+      }
+    ],
+    "nested_gazebo": [
+      {
+        "pid": 1943,
+        "ppid": 1941,
+        "start_ticks": 13817
+      },
+      {
+        "pid": 1955,
+        "ppid": 1940,
+        "start_ticks": 13820
+      }
+    ],
+    "nested_signals": [
+      {
+        "pid": 1943,
+        "signal": "SIGINT",
+        "start_ticks": 13817
+      },
+      {
+        "pid": 1955,
+        "signal": "SIGINT",
+        "start_ticks": 13820
+      }
+    ],
+    "policy": "E_NONINTERACTIVE_LAUNCH_OWNS_CHILD_SIGINT_V1",
+    "remaining": [],
+    "started_s": 481.899828516
+  },
+  "raw_hashes": {
+    "session/architecture_shadow/perf_native.json": "1ca415e96d3988b219741f8f59a5d6363be8428d37bf8a9e54711f089c4499ab",
+    "session/evidence.json": "7d68e684ea34185f9e1c2fc5564c7df00c6a7e8189abc458695654ede53817ac",
+    "session/launch.log": "02aca62efc6ce0abbd13c3f166d4fe77b098e2739ca2099d848ac4a4e5e4e721",
+    "session/mvp_stop_odom_ingress_receipt.json": "476e1c73a4151e3a8f15bdffb4b526f94cfffec4dcc1287dc96ced9d0f1a4f2a",
+    "session/raw_stop/nav_events.jsonl": "a893ca82470fdf6a5841c6cd0745c2aa19e839cd1ebf0d2e7ff81641c71e41fe"
+  },
+  "phases": {
+    "TO_TABLE": {
+      "lo": 27349000000,
+      "hi": 70651000000,
+      "goal_uuid": "62ee94b5d97349619ab8705c8ab11270",
+      "native_rtf": 0.7379290608190716,
+      "native_samples": 583,
+      "native_real_ns": 58680437320,
+      "steady_lo": 171012611903,
+      "steady_hi": 229693190978
+    },
+    "TO_RETURN": {
+      "lo": 83224000000,
+      "hi": 148375000000,
+      "goal_uuid": "3ed29a2eaf2c41c1af5f1d61d7bd0341",
+      "native_rtf": 0.5239744822023437,
+      "native_samples": 1231,
+      "native_real_ns": 124340024587,
+      "steady_lo": 247536335184,
+      "steady_hi": 371876044800
+    },
+    "TO_HOME": {
+      "lo": 154911000000,
+      "hi": 219604000000,
+      "goal_uuid": "2aab462b28054d629729535c2e37142a",
+      "native_rtf": 0.7286462825734189,
+      "native_samples": 882,
+      "native_real_ns": 88785191865,
+      "steady_lo": 383206992613,
+      "steady_hi": 471992280938
+    }
+  },
+  "decision": "REJECT_COMPOSITION_RETAIN_P02_DIAGNOSTIC",
+  "product_acceptance": false
+}

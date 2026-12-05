@@ -25,7 +25,7 @@ def check_probe_release(spec,ledger,row,parent,run):
     need(spec in (SPEC,BULLET_SPEC,ODE_MATCHED_SPEC,P00_SPEC),"SPEC")
     p=ledger["integrated_profile"];i=p["i5"];prior=p["i3_preparation"]["integrated_route_wiring"]["terminal_join"]
     need(p["native_ingress"]=="LIVE_ROUTE_DIAGNOSTIC_PASS" and prior["source_sha"]==PRIOR_SOURCE and prior["proof"]["archive_sha256"]==PRIOR_ARCHIVE and prior["proof"]["independent_review_sha256"]==PRIOR_REVIEW and prior["proof"]["result"]=="PASS","PRIOR_ROUTE")
-    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"] in (("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION","I5_BULLET_FULL_OWNER_RETRY_ADMISSION","I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION","I5_DDS_D01_ACTUAL_PRODUCT_ADMISSION","I5_DDS_D02_RELIABLE_STOP_ADMISSION","I5_DDS_D03_RELIABLE_STOP_REPEAT_ADMISSION") if spec==BULLET_SPEC else (("I5_ODE_RELIABLE_MATCHED_ADMISSION",) if spec==ODE_MATCHED_SPEC else (("I5_P00_NATIVE_PRODUCT_QA_ADMISSION","I5_P01_CONTACT_NATIVE_ADMISSION","I5_P01_D06_WRITER_ADMISSION","I5_P02_SOLVER_AFFINITY_ADMISSION","I5_P03_NAV_COMPOSITION_ADMISSION") if spec==P00_SPEC else ("FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION",)))),"GUI_REVIEW")
+    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"] in (("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION","I5_BULLET_FULL_OWNER_RETRY_ADMISSION","I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION","I5_DDS_D01_ACTUAL_PRODUCT_ADMISSION","I5_DDS_D02_RELIABLE_STOP_ADMISSION","I5_DDS_D03_RELIABLE_STOP_REPEAT_ADMISSION") if spec==BULLET_SPEC else (("I5_ODE_RELIABLE_MATCHED_ADMISSION",) if spec==ODE_MATCHED_SPEC else (("I5_P00_NATIVE_PRODUCT_QA_ADMISSION","I5_P01_CONTACT_NATIVE_ADMISSION","I5_P01_D06_WRITER_ADMISSION","I5_P02_SOLVER_AFFINITY_ADMISSION","I5_P03_NAV_COMPOSITION_ADMISSION","I5_P04_LAUNCH_PARTITION_ADMISSION") if spec==P00_SPEC else ("FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION",)))),"GUI_REVIEW")
     if spec==BULLET_SPEC:
         s=i["collision_screen"];o=i.get("ode_full_owner_reference",i["full_owner_terminal"])
         if i["next_detail"]=="I5_BULLET_FULL_OWNER_RETRY_ADMISSION":
@@ -51,9 +51,9 @@ def check_probe_release(spec,ledger,row,parent,run):
         need(z["status"]=="MITIGATION_VALIDATED_ACTIVE_ROUTE_ONLY" and z["receipt_sha256"]=="9919969e86c943225d30d51c00b29b1273270c5905ddf65187b0710b35ae08fd" and d["status"]=="ADMISSION_CI_VERIFIED" and d["product_acceptance"] is False and q["conclusion"]=="success" and q["source_sha"]==parent and q["run_id"]==row["component_run"] and q["receipt_sha256"]==row["component_receipt_sha256"] and c["diagnostic_scope"]=="I5_ODE_MATCHED_RELIABLE_STOP" and c["transport"]=="LOCALHOST_DEFAULT" and c["stop_odom_reliability"]=="RELIABLE" and c["dds_scope_receipt_sha256"]==z["receipt_sha256"],"ODE_MATCHED_ADMISSION")
     if spec==P00_SPEC:
         c=ledger["next"]["claim"];p01=c.get("p01_contact_native") is True
-        p02="p02_solver_affinity" in c;p03="p03_nav_composition" in c
-        d=i["p03_nav_composition"] if p03 else (i["p02_solver_affinity"] if p02 else (i["p01_contact_native"] if p01 else i["p00_product_qa"]));q=d["admission_ci"];m=i["matched_collision_result"];z=i["dds_active_route_closure"]
-        need(i["next_detail"]==("I5_P03_NAV_COMPOSITION_ADMISSION" if p03 else ("I5_P02_SOLVER_AFFINITY_ADMISSION" if p02 else ("I5_P01_D06_WRITER_ADMISSION" if p01 and c.get("p01_odom_writer_depth")==64 else ("I5_P01_CONTACT_NATIVE_ADMISSION" if p01 else "I5_P00_NATIVE_PRODUCT_QA_ADMISSION")))) and ("p01_contact_native" not in c or p01),"P01_FLAG_SCOPE")
+        p02="p02_solver_affinity" in c;p03="p03_nav_composition" in c;p04="p04_launch_partition" in c
+        d=i["p04_launch_partition"] if p04 else (i["p03_nav_composition"] if p03 else (i["p02_solver_affinity"] if p02 else (i["p01_contact_native"] if p01 else i["p00_product_qa"])));q=d["admission_ci"];m=i["matched_collision_result"];z=i["dds_active_route_closure"]
+        need(i["next_detail"]==("I5_P04_LAUNCH_PARTITION_ADMISSION" if p04 else "I5_P03_NAV_COMPOSITION_ADMISSION" if p03 else ("I5_P02_SOLVER_AFFINITY_ADMISSION" if p02 else ("I5_P01_D06_WRITER_ADMISSION" if p01 and c.get("p01_odom_writer_depth")==64 else ("I5_P01_CONTACT_NATIVE_ADMISSION" if p01 else "I5_P00_NATIVE_PRODUCT_QA_ADMISSION")))) and ("p01_contact_native" not in c or p01),"P01_FLAG_SCOPE")
         need(m["status"]=="BULLET_MATCHED_EFFECT_OBSERVED" and m["receipt_sha256"]=="e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536" and z["status"]=="MITIGATION_VALIDATED_ACTIVE_ROUTE_ONLY" and d["status"]=="ADMISSION_CI_VERIFIED" and d["product_acceptance"] is False and q["conclusion"]=="success" and q["source_sha"]==parent and q["run_id"]==row["component_run"] and q["receipt_sha256"]==row["component_receipt_sha256"] and c["diagnostic_scope"]=="P00_BULLET_NATIVE_PRODUCT_QA" and c["transport"]=="LOCALHOST_DEFAULT" and c["stop_odom_reliability"]=="RELIABLE" and c["matched_collision_receipt_sha256"]==m["receipt_sha256"],"P00_ADMISSION")
         depth=c.get("stop_odom_history_depth",5)
         need(type(depth) is int and depth in (5,32),"P00_HISTORY")
@@ -65,6 +65,9 @@ def check_probe_release(spec,ledger,row,parent,run):
             need(p01 and type(c["p01_odom_writer_depth"]) is int and c["p01_odom_writer_depth"]==64 and depth==32 and z["prior_review_sha256"]=="a9e029252eb24ecada112a1e72f7c883f36dd39865a1234bbb16dfc54c79a560" and c.get("prior_p01_red_review_sha256")==z["prior_review_sha256"] and z["prior_run_id"]!=run and z["prior_goals"]==0 and z["prior_reported_lost"]==2 and z["component_actual_depths"]==[10,64,32] and z["root_cause"]=="UNPROVEN" and z["product_acceptance"] is False,"D06_WRITER_ADMISSION")
         if p02:
             need(p01 and c.get("p01_odom_writer_depth")==64 and depth==32 and type(c["p02_solver_affinity"]) is list and c["p02_solver_affinity"]==P02_PAIR and all(type(x) is int for x in c["p02_solver_affinity"]) and d["prior_review_sha256"]==P02_PRIOR and c["p02_prior_review_sha256"]==P02_PRIOR and d["comparison_sha256"]==P02_COMPARISON and c["p02_comparison_sha256"]==P02_COMPARISON and i["p01_contact_native"]["review_sha256"]==P02_PRIOR and i["p01_contact_native"]["run_id"]!=run and d["component_topology"]=="OWNER_16CPU_8_SMT_PAIRS" and d["product_acceptance"] is False,"P02_AFFINITY_ADMISSION")
+        if p04:
+            red=i["p03_red_observation"];p2=i["p02_affinity_comparison"]
+            need(p02 and not p03 and c["p04_launch_partition"] is True and c["p04_p03_red_sha256"]==red["receipt_sha256"]==d["p04_p03_red_sha256"]=="c54f1421a6ba3d30512fe596d73164918c265f2203e70719d0a1a8f684dda26e" and red["decision"]=="REJECT_COMPOSITION_RETAIN_P02_DIAGNOSTIC" and c["p04_p02_review_sha256"]==i["p02_solver_affinity"]["review_sha256"]=="4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41" and p2["dds_zero_loss"] is True and p2["physical_derivative_pass"] is True and d["component_scope"]=="LAUNCH_CHILD_LEADERS_EXCLUDE_SOLVER_PAIR" and c["run_id"]!=i["p02_solver_affinity"]["run_id"],"P04_PARTITION_ADMISSION")
         if p03:
             p2=i["p02_affinity_comparison"]
             need(p02 and c["p03_nav_composition"] is True and c["p03_prior_review_sha256"]==d["p03_prior_review_sha256"]==i["p02_solver_affinity"]["review_sha256"]=="4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41" and c["p03_comparison_sha256"]==d["p03_comparison_sha256"]==p2["receipt_sha256"]=="b5adc2374467e9210c5ce6d14543d77144712aee52bc0d5ebe7a55bfc273b309" and p2["decision"]=="RETAIN_P02_DIAGNOSTIC_FOR_P03_NOT_DEFAULT_PROMOTION" and p2["dds_zero_loss"] is True and p2["physical_derivative_pass"] is True and d["component_overlay_scope"]=="OFFICIAL_NAV2_CONTAINER_ONLY" and i["p02_solver_affinity"]["run_id"]!=run,"P03_COMPOSITION_ADMISSION")
@@ -236,7 +239,7 @@ def prepare_launch(out,route,env):
     spec=route.get("i5_server_probe")
     need(spec in (SPEC,BULLET_SPEC,ODE_MATCHED_SPEC,P00_SPEC) and route["motion_authorization"]=="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY" and route["product_acceptance"] is False,"ROUTE")
     need(env.get("SMARTDISH_E_MODEL_MODE")=="off" and env.get("SMARTDISH_MVP_I3_LIVE_ROUTE")=="1" and env.get("SMARTDISH_E_SOURCE_SHA")==route["source_sha"] and env.get("SMARTDISH_E_OWNER_PRODUCT_RUN")==route["run_id"],"ENV")
-    need(not env.get("LD_PRELOAD") and not any(k in env for k in ENV),"ENV_CONFLICT")
+    need(not env.get("LD_PRELOAD") and not any(k in env for k in (*ENV,"SMARTDISH_I5_P04_LAUNCH_PARTITION")),"ENV_CONFLICT")
     path=pathlib.Path(out).resolve()/"i5_server_probe"
     affinity=route.get("p02_solver_affinity")
     topology=None
@@ -247,5 +250,9 @@ def prepare_launch(out,route,env):
     e=dict(env);e.update(zip(ENV,(str(lib),str(path/"trace"),DART)))
     receipt=dict(scope=PURPOSE,source_sha=route["source_sha"],run_id=route["run_id"],claim_id=route["claim_id"],spec=spec,probe_sha256=sha(lib),cpp_sha256=sha(path/"probe.cpp"),dart_sha256=sha(DART),physics_plugin_sha256=sha(PLUGIN),motion_authorization="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY",product_acceptance=False)
     if topology is not None:receipt["p02_solver_affinity"]=topology
+    if route.get("p04_launch_partition") is True:
+        need(topology is not None and not route.get("p03_nav_composition") and pathlib.Path("/usr/bin/taskset").is_file(),"P04_LAUNCH_SCOPE")
+        e["SMARTDISH_I5_P04_LAUNCH_PARTITION"]="1"
+        receipt["p04_launch_partition"]=dict(scope="LAUNCH_CHILD_LEADERS_EXCLUDE_SOLVER_PAIR",prefix="/usr/bin/taskset -c 0-11,14-15",server_prefix="",excluded=P02_PAIR,host_wide_reservation=False,owner_process_mask="UNCHANGED")
     (path/"probe_manifest.json").write_text(json.dumps(receipt,indent=2)+"\n")
     return e,receipt

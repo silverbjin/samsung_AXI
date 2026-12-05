@@ -34,6 +34,10 @@ def read_counter(path):
 def snapshot(root_pid):
     start=time.monotonic_ns()
     rows=subtree(root_pid)
+    # Read only. A disappearing process remains explicit rather than fabricated.
+    for r in rows:
+        try:r["allowed_cpus"]=sorted(os.sched_getaffinity(r["pid"]))
+        except (OSError,ProcessLookupError):r["allowed_cpus"]=None
     return dict(steady_ns=start,end_ns=time.monotonic_ns(),root_pid=root_pid,
         processes=rows,clock_ticks_per_s=os.sysconf("SC_CLK_TCK"),page_size=os.sysconf("SC_PAGE_SIZE"),
         cpu_stat=read_counter("/sys/fs/cgroup/cpu.stat"),cpu_max=read_counter("/sys/fs/cgroup/cpu.max"),
