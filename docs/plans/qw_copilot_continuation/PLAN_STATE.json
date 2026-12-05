@@ -2846,6 +2846,66 @@
       "product_acceptance": false,
       "physical": "HOLD",
       "ai_calls": 0
-    }
+    },
+    "i5_contact_assembly_continuation_verification": {
+      "event_id": "4575a6f8d45be8245066f639b9dc418a7e8bca05beedb2c0926ffbca75947ac0",
+      "proof_product_commit": "26900a531ee77e7e5f7b420162ef4b41e4bc6f50",
+      "receiver_source_sha": "adf2c0b6339a383da6eeb93f4a1599522a5253ad",
+      "controlled_exit": {
+        "run_id": 47486105600,
+        "conclusion": "failure",
+        "marker": "I5_INTENTIONAL_POST_COMMIT_PRE_ACK_EXIT_75",
+        "exit_code": 75,
+        "join_commit": "ca294775bf2b4c797e07e4bbfd0ae2f390ad9b42",
+        "ack": false,
+        "next": false
+      },
+      "recovery": {
+        "run_id": 47486189238,
+        "conclusion": "success",
+        "artifact_id": 15917838553,
+        "zip_sha256": "a6d12a67d323e5b0dc4dea5ff2bb2385604ec06a86c461f5aff9358db7ecc75f",
+        "ack_sha256": "b65b3d8a791ed42b69abee9ee0dd3a4fba3ce834ec1e1a009d7d1ab9bcf6df3e",
+        "next_sha256": "6f2f8cf9dabfc3136a2f3bfd055927c46fbc9f73a6921d97df225878f0c8d5e0",
+        "ack": "DUPLICATE_NOOP",
+        "next": "I5_GUI_ADMISSION_PREPARATION_AUTO_EXECUTED",
+        "controller_commit": "97c730a92db2177077452f37bc62e237e4a321ed",
+        "dispatch": "EXPLICIT_FRESH_RECEIVER"
+      },
+      "descendant_replay": {
+        "run_id": 47486443783,
+        "conclusion": "success",
+        "artifact_id": 15918612695,
+        "zip_sha256": "927dff45b7e9fd7d3dbccb71803b46ed2aa0034a58020c737c9b3683ecd1f563",
+        "ack_sha256": "275c60425e8a2fb1cd0936e30ef9b60916d8fc7fa3001bd536b5cc32a33f77c3",
+        "next_sha256": "e6deb4d96fe5370f3ededbf325f066223ec403734e8c9b08d8efe06cc644969d",
+        "ack": "DUPLICATE_NOOP",
+        "next": "DUPLICATE_NOOP",
+        "product_head": "8603486c2322be12c6d00f27b4cdd7a398c7cba9",
+        "controller_head": "97c730a92db2177077452f37bc62e237e4a321ed",
+        "both_heads_unchanged": true
+      },
+      "actual_recovery_from_controlled_exit": "PASS",
+      "autonomous_failure_detection_and_redispatch": "NOT_VERIFIED",
+      "automatic_producer_dispatch": "NOT_VERIFIED",
+      "automatic_read_only_successor": "PASS",
+      "automatic_local_dispatch": "NOT_VERIFIED",
+      "product_acceptance": false,
+      "physical": "HOLD"
+    },
+    "i5_original_support_pattern": {
+      "product_commit": "8603486c2322be12c6d00f27b4cdd7a398c7cba9",
+      "review_job": "script_job_779f7ba032a54497afa43ba0a44dc48f",
+      "scope": "ORIGINAL_I3_COMPLETE_PHASE_DIRECT_TRAY_PAIR_PATTERN_READ_ONLY",
+      "return_rows": 64471,
+      "return_pattern_counts": {
+        "100": 64471
+      },
+      "physical": "HOLD",
+      "owner_acceptance": "HOLD",
+      "automatic_terminal_join": false,
+      "product_acceptance": false
+    },
+    "i5_next_detail": "GUI_STATIONARY_FULL_SERVER_RESIDUAL_AND_SAFE_OPTIMIZATION_ADMISSION"
   }
 }
