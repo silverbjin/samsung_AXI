@@ -27,6 +27,7 @@ jobs:
           python3 -m venv /tmp/i5
           /tmp/i5/bin/python -m pip install PyYAML==6.0.2
           /tmp/i5/bin/python -m unittest discover -s tests -p test_smartdish_mvp_i5_full_owner_probe.py -v 2>&1 | tee proof/tests.log
+          /tmp/i5/bin/python -m unittest discover -s tests -p test_smartdish_mvp_i5_full_owner_review.py -v 2>&1 | tee proof/reviewer-tests.log
           /tmp/i5/bin/python -m py_compile scripts/smartdish_mvp_i5_full_owner_probe.py scripts/smartdish_mvp_i3_live_route.py scripts/smartdish_a04_no_goal.py src/restaurant_bringup/launch/world.launch.py
       - name: Source receipt
         if: always()

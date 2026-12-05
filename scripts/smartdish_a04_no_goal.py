@@ -332,7 +332,8 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         evidence["passive_rviz_requested"]=passive
         fps=frame_rate(os.environ)
         if fps==10:evidence["qw02_rviz_fps"]=fps
-        launch_file,launch_manifest=prepare_launch_overlay(static/"launch_overlay",map_path if a.motion else None,explicit_nav_start=product_session is not None,passive_rviz=passive,rviz_fps=fps,explicit_localization_start=p3_route)
+        i5_probe=i3_route is not None and i3_route.get("i5_server_probe") is not None
+        launch_file,launch_manifest=prepare_launch_overlay(static/"launch_overlay",map_path if a.motion else None,explicit_nav_start=product_session is not None,passive_rviz=passive,rviz_fps=fps,explicit_localization_start=p3_route or i5_probe)
         evidence["launch_overlay"]=launch_manifest
         cmd=["ros2","launch",str(launch_file),"gui:=false" if owner is None else "gui:=true",
              "robot_sdf:="+str(robot),"world_file:="+str(static/"world.sdf"),"bridge_config:="+str(bridgefile),
@@ -459,11 +460,11 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             from smartdish_e_product_manager_gate import explicit_navigation_start
             nav_manage,nav_active=manager_clients["lifecycle_manager_navigation"]
             deadline=time.monotonic()+200.
-            if p3_route:
+            if p3_route or i5_probe:
                 from smartdish_e_product_manager_gate import explicit_localization_start
                 lm,la=manager_clients["lifecycle_manager_localization"]
                 local_services={"/"+n+"/"+verb for n in ("map_server","amcl") for verb in ("change_state","get_state")}
-                loc_control=dict(source_sha=evidence["source_sha"],run_id=evidence["run_id"])
+                loc_control=dict(source_sha=evidence["source_sha"],run_id=evidence["run_id"],activation_scope="I5_FULL_OWNER_PROBE" if i5_probe else "P3")
                 evidence["localization_startup_control"]=loc_control
                 def local_discovery():
                     names={n for n,_ in node.get_service_names_and_types()}

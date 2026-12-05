@@ -9,7 +9,7 @@ PRIOR_SOURCE="5bdaa70b2b133dc02ea644912f817b33e6c02169"
 PRIOR_ARCHIVE="aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746"
 PRIOR_REVIEW="f78816af7891f7864cf993fac935a363dfec3f180a2348238bbcddd9d6ddf2ee"
 GUI_REVIEW="5c3d413bf4eac88b1b815d0b1fa602807124f3c68884f946cff5fc86965f1ecf"
-SPEC=dict(purpose=PURPOSE,prior_archive_sha256=PRIOR_ARCHIVE,prior_review_sha256=PRIOR_REVIEW,gui_review_sha256=GUI_REVIEW,sched_stride=100,server_only=True,physical_hold_preserved=True)
+SPEC=dict(purpose=PURPOSE,prior_archive_sha256=PRIOR_ARCHIVE,prior_review_sha256=PRIOR_REVIEW,gui_review_sha256=GUI_REVIEW,sched_stride=100,server_only=True,physical_hold_preserved=True,localization_startup="EXPLICIT_MANAGER_ONCE",startup_red_review_sha256="2271e67ed1376f08d1a1404f9a2a45ea04a71e623893aac42e9cf5d15ac3ea5c")
 ENV=("SMARTDISH_I5_SERVER_PROBE_SO","SMARTDISH_I5_SERVER_PROBE_TRACE","SMARTDISH_I5_SERVER_PROBE_DART")
 def need(ok,code):
     if not ok:raise ValueError("I5_FULL_OWNER_"+code)
@@ -20,6 +20,8 @@ def check_probe_release(spec,ledger,row,parent,run):
     p=ledger["integrated_profile"];i=p["i5"];prior=p["i3_preparation"]["integrated_route_wiring"]["terminal_join"]
     need(p["native_ingress"]=="LIVE_ROUTE_DIAGNOSTIC_PASS" and prior["source_sha"]==PRIOR_SOURCE and prior["proof"]["archive_sha256"]==PRIOR_ARCHIVE and prior["proof"]["independent_review_sha256"]==PRIOR_REVIEW and prior["proof"]["result"]=="PASS","PRIOR_ROUTE")
     need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"]=="FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION","GUI_REVIEW")
+    red=i["full_owner_startup_red"]
+    need(red["review_sha256"]==SPEC["startup_red_review_sha256"] and red["status"]=="CLOSED_STARTUP_RED_NO_GOAL_ARCHIVE_VERIFIED" and red["goals"]==0 and red["missing"]==["amcl","map","tf"] and red["product_acceptance"] is False,"STARTUP_RED")
     c=ledger["next"]["claim"]
     need(c["purpose"]==PURPOSE and c["tested_source_sha"]==parent and c["run_id"]==run and c["probe_scope"]==spec and c["product_acceptance"] is False and c["component_run"]==row["component_run"] and c["component_receipt_sha256"]==row["component_receipt_sha256"],"CLAIM")
     need(ledger["goal_pass"] is False and ledger["owner_acceptance"]=="HOLD" and ledger["product_acceptance"] is False,"HOLD")

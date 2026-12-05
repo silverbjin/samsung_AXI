@@ -21,8 +21,13 @@ class ProbeTests(unittest.TestCase):
     def test_prior_route_unverified(self):
         row,l,prior=self.rows();l["integrated_profile"]["i3_preparation"]["integrated_route_wiring"]["terminal_join"]["proof"]["result"]="HOLD"
         with self.assertRaisesRegex(ValueError,"PRIOR_ROUTE"):check_release(row,l,prior,P,R,H)
+    def test_missing_startup_red(self):
+        row,l,prior=self.rows();l["integrated_profile"]["i5"]["full_owner_startup_red"]["goals"]=1
+        with self.assertRaisesRegex(ValueError,"STARTUP_RED"):check_release(row,l,prior,P,R,H)
     def test_scope_source(self):
         s=source();self.assertEqual(s.count("if(i==0)sched_sample(info);"),1);self.assertIn("world_seq",s)
         w=(ROOT/"src/restaurant_bringup/launch/world.launch.py").read_text()
         self.assertIn("server=GroupAction(scoped=True",w);self.assertEqual(w.count("SetEnvironmentVariable('LD_PRELOAD',probe)"),1)
+        n=(ROOT/"scripts/smartdish_a04_no_goal.py").read_text()
+        self.assertIn("explicit_localization_start=p3_route or i5_probe",n);self.assertIn("if p3_route or i5_probe:",n)
 if __name__=="__main__":unittest.main()
