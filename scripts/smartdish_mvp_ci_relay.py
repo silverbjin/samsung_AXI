@@ -45,7 +45,7 @@ def jobs(run):
     need(j["total_count"]==len(j["jobs"]),"JOB_PAGE")
     by={x["name"]:x for x in j["jobs"]};need(len(by)==len(j["jobs"]),"JOB_DUPLICATE")
     return by
-def artifact(run,name):
+def artifact(run,name,*,max_members=3):
     all_a=read(f"actions/runs/{run}/artifacts?per_page=100")
     need(all_a["total_count"]==len(all_a["artifacts"]),"ARTIFACT_PAGE")
     a=[x for x in all_a["artifacts"] if x["name"]==name]
@@ -56,7 +56,7 @@ def artifact(run,name):
     need(len(raw)==a["size_in_bytes"] and sha(raw)==a["digest"][7:],"ZIP_DIGEST")
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         infos=z.infolist()
-        need(len(infos)<=3 and len({x.filename for x in infos})==len(infos) and
+        need(len(infos)<=max_members and len({x.filename for x in infos})==len(infos) and
              sum(x.file_size for x in infos)<=MAX and all(not x.is_dir() for x in infos),"ZIP_BOUND")
         need(z.testzip() is None,"ZIP_CRC")
         return a["id"],sha(raw),{i.filename:z.read(i) for i in infos}

@@ -1,0 +1,9 @@
+{
+  "product_branch": "feat/smartdish-mvp-runtime-lightweight",
+  "product_ledger": "docs/reports/smartdish/e/performance/MVP_RUNTIME_LIGHTWEIGHT_STATE.json",
+  "accepted_events": ["stationary", "component"],
+  "controller_ledger_write": true,
+  "local_dispatch": false,
+  "ai": false,
+  "product_acceptance": false
+}

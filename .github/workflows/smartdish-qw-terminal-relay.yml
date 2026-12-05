@@ -1,5 +1,5 @@
 name: SmartDish QW inert terminal relay probe
-run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_next' && format('MVP next {0}', inputs.producer_run) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_native' && format('MVP native terminal {0}', inputs.producer_run) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'local_ack' && format('QW local ACK {0}', inputs.receipt_event_id) || 'SmartDish QW inert terminal relay probe' }}
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_i3_terminal' && format('MVP I3 terminal {0}', inputs.producer_run || inputs.receipt_event_id) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_next' && format('MVP next {0}', inputs.producer_run) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_native' && format('MVP native terminal {0}', inputs.producer_run) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'local_ack' && format('QW local ACK {0}', inputs.receipt_event_id) || 'SmartDish QW inert terminal relay probe' }}
 on:
   push:
     branches: [feat/smartdish-qw-copilot-continuation]
@@ -14,7 +14,7 @@ on:
         type: string
       producer_kind:
         type: choice
-        options: [inert, qualification, local_ack, contract_check, candidate_check, product_admission_check, repair_adapter_check, repair_run, mvp_native, mvp_next]
+        options: [inert, qualification, local_ack, contract_check, candidate_check, product_admission_check, repair_adapter_check, repair_run, mvp_native, mvp_next, mvp_i3_terminal]
         default: inert
       receipt_event_id:
         type: string
@@ -179,6 +179,39 @@ jobs:
     with:
       source_sha: ${{ github.sha }}
       event_id: ${{ inputs.repair_event_id }}
+  mvp-i3-terminal:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'mvp_i3_terminal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency:
+      group: smartdish-mvp-level5-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_i3_terminal.py -v
+      - name: Reconcile the exact I3 terminal evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMPONENT_RUN: ${{ inputs.producer_run }}
+          REVIEW_COMMIT: ${{ inputs.receipt_commit }}
+          JOB_ID: ${{ inputs.receipt_event_id }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "$COMPONENT_RUN" ]]; then args+=(--component-run "$COMPONENT_RUN"); fi
+          if [[ -n "$REVIEW_COMMIT" ]]; then args+=(--review-commit "$REVIEW_COMMIT"); fi
+          if [[ -n "$JOB_ID" ]]; then args+=(--job-id "$JOB_ID"); fi
+          python3 scripts/smartdish_mvp_i3_terminal.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-i3-terminal-${{ github.run_id }}
+          path: mvp-i3-terminal.json
+          if-no-files-found: error
   mvp-native-receiver:
     if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'mvp_native'
     runs-on: ubuntu-24.04
