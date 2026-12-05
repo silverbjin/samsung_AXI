@@ -1,13 +1,13 @@
 {
   "status": "COMPONENT_QUALIFIED_EXPLICIT_DIAGNOSTIC_ONLY",
-  "tested_source_sha": "247fdc3cdb5ac74f973e8161d4336b2be44cf8ef",
-  "component_source_sha": "247fdc3cdb5ac74f973e8161d4336b2be44cf8ef",
-  "component_run": 47500517752,
+  "tested_source_sha": "1974ff0f21baa05a2876e3f0a61ff877b72d3db7",
+  "component_source_sha": "1974ff0f21baa05a2876e3f0a61ff877b72d3db7",
+  "component_run": 47502342589,
   "component_conclusion": "success",
   "component_artifact_verified": true,
-  "component_artifact_id": 15924029952,
-  "component_zip_sha256": "c8c52f296b641f9f1e4a5fa3037ed6ae1c0f3ebcdcf83af7b92181f5f52a4416",
-  "component_receipt_sha256": "b1ca731e98a46cf6ae49ee41fd2377397227da3d0529435e2b204fcb5f892015",
+  "component_artifact_id": 15924488825,
+  "component_zip_sha256": "b8c29d9a2b23801697c2b5b335f9aac0cfb91925a304bb7fcb5b524bd78b890c",
+  "component_receipt_sha256": "b6119b9549c0f4c112a171314234786f3ebfd76d045e8a52e9db2e2451d27753",
   "ecm_reference_run": 47263276014,
   "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
   "strict_b": "NOT_RUN",
@@ -24,14 +24,14 @@
   "mppi_batch": 1500,
   "native_ingress": "B_NATIVE_DEPTH16",
   "odom_boundary": "I1_SHARED_ORIGINAL_ODOM",
-  "run_id": "20261205T084343Z-306030",
+  "run_id": "20261205T090524Z-306031",
   "host": "DESKTOP-EDHHFAG",
   "wall_limit_s": 1200,
   "owner_acceptance": "HOLD",
-  "local_runtime": "I5_BULLET_FULL_OWNER_DIAGNOSTIC_RETRY_ONCE",
+  "local_runtime": "I5_BULLET_FULL_OWNER_DIAGNOSTIC_HASH_REPAIR",
   "crc_verified": true,
   "i3_route": {
-    "claim_id": "MVP_I5_BULLET_RETRY_20261205T084343Z-306030",
+    "claim_id": "MVP_I5_BULLET_HASH_REPAIR_20261205T090524Z-306031",
     "stationary_review_sha256": "c1c2a01e0b7cfe83cb8686aed8d87824ff7e29bf94cc38b99be9cd375e9737e5",
     "isolated_review_sha256": "a9447f2796cf59bad8f721b2b02b43afdaff304cf03d1e5320eca5a4a729d22a",
     "offline_parity_sha256": "9dfe8114db3b60266c107c1862d6492d98f93d8f89781f3b6415fa83b5087cb2",
@@ -57,10 +57,10 @@
     "contact_stride": 100
   },
   "i5_component_ci": {
-    "run_id": 47500517752,
-    "artifact_id": 15924029952,
-    "zip_sha256": "c8c52f296b641f9f1e4a5fa3037ed6ae1c0f3ebcdcf83af7b92181f5f52a4416",
-    "receipt_sha256": "b1ca731e98a46cf6ae49ee41fd2377397227da3d0529435e2b204fcb5f892015",
+    "run_id": 47502342589,
+    "artifact_id": 15924488825,
+    "zip_sha256": "b8c29d9a2b23801697c2b5b335f9aac0cfb91925a304bb7fcb5b524bd78b890c",
+    "receipt_sha256": "b6119b9549c0f4c112a171314234786f3ebfd76d045e8a52e9db2e2451d27753",
     "conclusion": "success"
   },
   "i5_local_component": {
@@ -75,10 +75,12 @@
     "detector": "bullet",
     "max_contacts": 10000,
     "product_acceptance": false,
-    "unit_tests": 20,
-    "reuse_reason": "SAME_PRODUCT_RUNTIME_CPP_AND_CONFIG_ONLY_NEW_ADMISSION",
+    "unit_tests": 22,
+    "reuse_reason": "SAME_COMPILED_PROBE_AND_PHYSICS_ONLY_WORLD_MANIFEST_REPAIR",
     "retry_gate_job": "script_job_deaa309925d2401fbb8ea0a6cd19b01b",
-    "retry_gate": "ONE_ACCEPT_SECOND_REJECT"
+    "retry_gate": "ONE_ACCEPT_SECOND_REJECT",
+    "hash_contract_replay_job": "script_job_71829d3448fc44cbb9cdaa3f7deffae5",
+    "hash_contract_receipt_sha256": "d157d8ff302351a8257a74acff74f067a75485cbfa3229b3398122ab2a3db957"
   },
   "i5_prior_component": {
     "component_run": 47446884176,
