@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I5_GUI_RX_DIAGNOSTIC_CLAIMED",
+    "status": "WAIT_MVP_I5_GUI_RX_DIAGNOSTIC_TERMINAL_JOIN",
     "claim": {
       "id": "I5_GUI_RX_B_52f3a6c_20261205",
       "scope": "I5_GUI_RENDER_RX_BRIDGE_STATIONARY_NOT_FULL_OWNER",
@@ -67,7 +67,12 @@
       "cmd_bridge": false,
       "trigger_bridge": false
     },
-    "job": null
+    "job": {
+      "id": "job_4c1d4a3e6e17",
+      "release_sha": "f4e7ee0d25adfc6ec85595210a3e0dd196e6d184",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "status": "RUNNING"
+    }
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
