@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "WAIT_MVP_I5_COLLISION_SCREEN_TERMINAL_JOIN",
+    "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -2906,7 +2906,7 @@
       "automatic_terminal_join": false,
       "product_acceptance": false
     },
-    "i5_next_detail": "I5_FULL_OWNER_PHASE_COST_OPTIMIZATION_SELECTION",
+    "i5_next_detail": "I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION",
     "i5_gui_rx_direct_job": {
       "job_id": "job_4c1d4a3e6e17",
       "claim_id": "I5_GUI_RX_B_52f3a6c_20261205",
@@ -3119,10 +3119,15 @@
       "release_sha": "164e2e7aaabdc29479cf635dd098b2a4d0662012",
       "product_wait_commit": "f8705e558aabb40bdc0d1a6178d02734b954ae59",
       "scope": "I5_ISOLATED_COLLISION_DETECTOR_SCREEN_NO_PRODUCT_PROMOTION",
-      "status": "WAIT_TERMINAL_JOIN",
+      "status": "CLOSED_DIAGNOSTIC_BULLET_SELECTED_FCL_REJECTED",
       "dispatch_authorized": false,
       "motion_authorized": false,
-      "product_acceptance": false
+      "product_acceptance": false,
+      "closed": true,
+      "product_commit": "ea50c875943334a017b940ff20b71ede078c4283",
+      "review_sha256": "29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c",
+      "review_job": "script_job_4b79876911704850953ce1f2585cd2fb",
+      "physical": "HOLD"
     }
   }
 }
