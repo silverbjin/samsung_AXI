@@ -2391,6 +2391,24 @@
             }
           },
           "next": "READY_MVP_I5_INTEGRATED_RTF_BOTTLENECK_REVIEW"
+        },
+        "offline_physics_review": {
+          "scope": "OFFLINE_POST_ROUTE_DERIVATIVE_ONLY",
+          "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/route_20261205T004811Z-306026_ecm_derivative_review.json",
+          "receipt_sha256": "7eca74cff0d366328b3b1f30f5d6d7f900b9a635b7ae4e5e0ea1ad72cd72ea16",
+          "original_ecm": "HOLD_ECM_TICK_TRUNCATED_OR_OVERFLOW",
+          "strict_phase_replay": "PASS",
+          "independent_b_replay_on_derivative": "PASS",
+          "formal_product_acceptance": "HOLD"
+        },
+        "first_rtf_bottleneck_review": {
+          "scope": "SINGLE_RUN_MEASURED_ASSOCIATION",
+          "priority_leg": "TO_RETURN",
+          "active_wall_share": 0.4653492465449518,
+          "active_sim_share": 0.3454076903706958,
+          "server_main_cpu_us_per_step": 2168.2953311617807,
+          "owner_rtf_target_met": false,
+          "source_report": "docs/reports/tasks/2026-12-05_MVP_I3_C_I4_ACTUAL_ROUTE_KO.md"
         }
       }
     },

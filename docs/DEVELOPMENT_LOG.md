@@ -158,3 +158,5 @@
 - 2026-12-04 · MVP GPU G0–G3 · [정지 렌더러 교차 검수](reports/tasks/2026-12-04_MVP_GPU_STATIONARY_RENDER_CONTRAST.md) · D3D12 비용 절감 실측, 통합 원인 OPEN, I2 재개 지점 유지
 
 - 2026-12-04 · MVP ECM 통합 주행 · [역전 원본 재분석](reports/tasks/2026-12-04_MVP_ECM_INTEGRATED_ROUTE_REVERSAL_REVIEW.md) · TO_RETURN 전 진행률 스텝 증가, 실행 원인 OPEN
+
+- 2026-12-05 · MVP I3-C/I4 · [실제 WSL2 전체 경로와 Level 5 종료](reports/tasks/2026-12-05_MVP_I3_C_I4_ACTUAL_ROUTE_KO.md) · 3구간 STOP PASS, 전체 RTF 47.53%, 인수 HOLD
