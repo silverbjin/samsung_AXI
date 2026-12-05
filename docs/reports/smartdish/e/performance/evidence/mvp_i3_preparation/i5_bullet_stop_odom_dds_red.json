@@ -1,0 +1,75 @@
+{
+  "review": {
+    "scope": "BULLET_HASH_REPAIRED_STOP_ODOM_DDS_RED",
+    "source_sha": "628aac843432a39ece7f5be5c1398bbe2296b75f",
+    "run_id": "20261205T090524Z-306031",
+    "archive_sha256": "99ce09276d338b6136e0f8cb6afa1495f426edc85c3467f82dabcaf37fe660d1",
+    "raw_hashes": {
+      "session/evidence.json": "da8a880c9bb211e782cef8d521947a94918e6f87593801a9162b25f0445ad9d9",
+      "session/first-fault.json": "9e55a9a1fa300ee1b75dabc3661421141f2340ad7df42aa213711222b2dddad8",
+      "session/mvp_odom_consumption_receipt.json": "e7ff561e8f2fa356a0b1c1dedf06ae6d6889ef09416319a299f48eb57b65a3c0",
+      "session/mvp_stop_odom_ingress_receipt.json": "773840821b12246d05c3193da1275aef1c239f67c8ea9ba4e3d7822d613b0f7a",
+      "session/raw_stop/nav_events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "session/raw_stop/odom_full.jsonl": "7650da299b361654f11132417e0bedb6fb821433ea1704459be6f70b8829cc75",
+      "session/static/world.manifest.json": "2475209bdea6d5a6c1e8b65b20eb1cb7d2900ff7104b3204f6510975c1baddc8",
+      "session/static/world.sdf": "608467ddf8c34d5762551ccb834a3aa6dc33059b3653dc561fdaf942efcc99ad"
+    },
+    "manifest_join": "PASS",
+    "odom_ingress": {
+      "capacity": 256,
+      "drained": 1397,
+      "error": "MVP_STOP_ODOM_DDS_LOSS",
+      "max_depth": 49,
+      "motion_authorization": "NONE",
+      "pending": 0,
+      "receive_clock": "ORIGINAL_CALLBACK_MONOTONIC",
+      "received": 1758,
+      "reported_lost": 4,
+      "scope": "MVP_CI_STOP_ODOM_INPUT_NOT_NEW_MOTION_AUTHORITY",
+      "thread_joined": true
+    },
+    "odom_consumption": {
+      "count": 1397,
+      "guard_checks": 0,
+      "last_consume_delay_s": 0.007942563999961294,
+      "last_receive_s": 370.759875484,
+      "last_stamp_ns": 28160000000,
+      "max_consume_delay_s": 1.4524856329999807,
+      "max_guard_age_s": 0,
+      "motion_authorization": "NONE",
+      "runtime_count": 239,
+      "scope": "OWNER_THREAD_SHARED_ORIGINAL_ODOM_NOT_NEW_MOTION_AUTHORITY"
+    },
+    "first_error": "RuntimeError('PHYS_CALLBACK:MVP_STOP_ODOM_DDS_LOSS')",
+    "goal_count": 0,
+    "velocity_commands": 0,
+    "quiescence": {
+      "attempts": [
+        {
+          "clock_quiescent": true,
+          "ended_s": 382.17130932,
+          "exit": 0,
+          "paused": true,
+          "started_s": 380.289392874,
+          "stderr": "",
+          "stdout": "data: true\n\n"
+        }
+      ],
+      "clock_quiescent": true,
+      "ended_s": 382.17130932,
+      "exit": 0,
+      "paused": true,
+      "started_s": 380.289392874,
+      "stderr": "",
+      "stdout": "data: true\n\n"
+    },
+    "physical": "HOLD",
+    "product_acceptance": false,
+    "owner_acceptance": "HOLD"
+  },
+  "review_sha256": "1d09998eafb979fbde65df46719da334b5d28b00bdb570bd3c27c3e1ae241b9b",
+  "review_job": "script_job_ece199b56c9b4731983be39b6c73acc5",
+  "job_id": "job_c7f676b67875",
+  "product_acceptance": false,
+  "physical": "HOLD"
+}

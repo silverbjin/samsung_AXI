@@ -34,9 +34,26 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
-    "claim": null,
-    "job": null
+    "status": "WAIT_MVP_I5_DDS_TRANSPORT_COMPONENT_TERMINAL_JOIN",
+    "claim": {
+      "id": "I5_DDS_TRANSPORT_COMPONENT_f7209c0",
+      "scope": "I5_DDS_LOOPBACK_COMPONENT_NO_PRODUCT_MOTION",
+      "source_sha": "f7209c0b4bdd81dc25fb42aae011e61e19b24c91",
+      "participants": 16,
+      "arms": [
+        "LOCALHOST_DEFAULT",
+        "SYSTEM_DEFAULT_LOOPBACK_UDP"
+      ],
+      "motion_authorized": false,
+      "product_acceptance": false,
+      "prior_red_review_sha256": "1d09998eafb979fbde65df46719da334b5d28b00bdb570bd3c27c3e1ae241b9b"
+    },
+    "job": {
+      "id": "job_18fee8fae17b",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "source_sha": "f7209c0b4bdd81dc25fb42aae011e61e19b24c91",
+      "status": "RUNNING"
+    }
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2598,7 +2615,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
+      "next_detail": "I5_DDS_TRANSPORT_COMPONENT_TERMINAL_JOIN",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -3037,6 +3054,20 @@
           "hash_contract_replay_job": "script_job_71829d3448fc44cbb9cdaa3f7deffae5",
           "hash_contract_receipt_sha256": "d157d8ff302351a8257a74acff74f067a75485cbfa3229b3398122ab2a3db957"
         },
+        "product_acceptance": false,
+        "physical": "HOLD"
+      },
+      "bullet_stop_odom_dds_red": {
+        "status": "CLOSED_DDS_ODOM_LOSS_NO_GOAL",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_bullet_stop_odom_dds_red.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_BULLET_STOP_ODOM_DDS_RED_KO.md",
+        "review_sha256": "1d09998eafb979fbde65df46719da334b5d28b00bdb570bd3c27c3e1ae241b9b",
+        "job_id": "job_c7f676b67875",
+        "manifest_join": "PASS",
+        "reported_lost": 4,
+        "capacity": 256,
+        "max_depth": 49,
+        "goals": 0,
         "product_acceptance": false,
         "physical": "HOLD"
       }
