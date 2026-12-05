@@ -34,64 +34,9 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
-    "claim": {
-      "id": "MVP_I5_P04_20261205T234553Z-431",
-      "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
-      "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-      "run_id": "20261205T234553Z-431",
-      "tested_source_sha": "2d760bd97994adbbe6579c5494ea7eb6d0a11474",
-      "probe_scope": {
-        "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-        "prior_archive_sha256": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
-        "prior_review_sha256": "f78816af7891f7864cf993fac935a363dfec3f180a2348238bbcddd9d6ddf2ee",
-        "gui_review_sha256": "5c3d413bf4eac88b1b815d0b1fa602807124f3c68884f946cff5fc86965f1ecf",
-        "sched_stride": 100,
-        "server_only": true,
-        "physical_hold_preserved": true,
-        "localization_startup": "EXPLICIT_MANAGER_ONCE",
-        "startup_red_review_sha256": "2271e67ed1376f08d1a1404f9a2a45ea04a71e623893aac42e9cf5d15ac3ea5c",
-        "collision_detector": "bullet",
-        "collision_screen_sha256": "29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c",
-        "ode_full_owner_review_sha256": "35bd7cf06171bdd1dd2067e95ec2a0543c4c3b753fa118866240e0522ee521b5",
-        "contact_stride": 100,
-        "attribution_enabled": false,
-        "detector_witness_stride": 1000
-      },
-      "component_run": 47584041336,
-      "component_receipt_sha256": "856ab8d05a4e3e6aa211e36dffe5c7e2c83dd6ae1baee485abb97c82d257c642",
-      "diagnostic_scope": "P00_BULLET_NATIVE_PRODUCT_QA",
-      "transport": "LOCALHOST_DEFAULT",
-      "stop_odom_reliability": "RELIABLE",
-      "stop_odom_history_depth": 32,
-      "p01_contact_native": true,
-      "p01_screen_sha256": "04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb",
-      "prior_p00_archive_review_sha256": "38714b3af080b86805783138a02acfd2ee198194ae7615ec2af2ef3f370448b3",
-      "matched_collision_receipt_sha256": "e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536",
-      "product_acceptance": false,
-      "owner_acceptance": "HOLD",
-      "motion_authorization": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY",
-      "p01_odom_writer_depth": 64,
-      "prior_p01_red_review_sha256": "a9e029252eb24ecada112a1e72f7c883f36dd39865a1234bbb16dfc54c79a560",
-      "p02_solver_affinity": [
-        12,
-        13
-      ],
-      "p02_prior_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
-      "p02_comparison_sha256": "3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1",
-      "p04_launch_partition": true,
-      "p04_p03_red_sha256": "c54f1421a6ba3d30512fe596d73164918c265f2203e70719d0a1a8f684dda26e",
-      "p04_p02_review_sha256": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41"
-    },
-    "job": {
-      "id": "job_0b8e963c2130",
-      "kind": "SENTINELX_SCRIPT_RUN",
-      "release_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893",
-      "source_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893",
-      "status": "RUNNING",
-      "run_id": "20261205T234553Z-431"
-    },
-    "dispatch_authorized": false
+    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "claim": null,
+    "job": null
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2653,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_P04_LAUNCH_PARTITION_ADMISSION",
+      "next_detail": "I5_P04_LAUNCH_PARTITION_COMPARISON_REVIEW",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -2860,19 +2805,19 @@
         "physical": "HOLD"
       },
       "full_owner_terminal": {
-        "status": "HOLD_TERMINAL_REVIEW_INCOMPLETE",
+        "status": "PASS_P01_CONTACT_NATIVE_DIAGNOSTIC_JOIN",
         "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T232828Z-430.json",
-        "report": "docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_20261205T232828Z-430_KO.md",
-        "source_sha": "c42f2a2d2ba0bb70bfe123b56bad491f876a1641",
-        "run_id": "20261205T232828Z-430",
-        "job_id": "job_ac0ed84206c9",
-        "review_sha256": "c284d2f6fd457ab77bd685c04f40ddc7c3bd81d9c36fd75feeae3cee82f894a4",
-        "archive_sha256": "c765db20374495dad60ebd0a030e5cb1758d4d0a12db9cb698ca71505fd9be1c",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T234553Z-431.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_20261205T234553Z-431_KO.md",
+        "source_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893",
+        "run_id": "20261205T234553Z-431",
+        "job_id": "job_0b8e963c2130",
+        "review_sha256": "dfc3a035fc01790f5fdda09beb6bc48410cdf004fdbbbbbacc3ac981d119a0a2",
+        "archive_sha256": "856a780c1d2cfff979cbfcbad02daf7dffd79b0b04205c93a3bb9f48e1a2e3c7",
         "terminal_event_mode": "INOTIFY_TERMINAL_CLOSE",
         "physical": "HOLD",
         "product_acceptance": false,
-        "next_detail": "I5_P03_TERMINAL_RED_REVIEW"
+        "next_detail": "I5_P04_LAUNCH_PARTITION_COMPARISON_REVIEW"
       },
       "optimization_selection": {
         "status": "ISOLATED_COLLISION_DETECTOR_SCREEN_ADMITTED",
@@ -3039,21 +2984,21 @@
               "samples": 431,
               "contact_count_mean": 9.730858468677495,
               "support_connected_samples": 0,
-              "max_penetration_m": 0.0000324957036355,
+              "max_penetration_m": 3.24957036355e-05,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             },
             "TO_RETURN": {
               "samples": 626,
               "contact_count_mean": 18.597444089456868,
               "support_connected_samples": 626,
-              "max_penetration_m": 0.0000447034835815,
+              "max_penetration_m": 4.47034835815e-05,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             },
             "TO_HOME": {
               "samples": 596,
               "contact_count_mean": 8.916107382550335,
               "support_connected_samples": 0,
-              "max_penetration_m": 0.0000596902100369,
+              "max_penetration_m": 5.96902100369e-05,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             }
           },
@@ -3119,7 +3064,7 @@
                   "max_gap_ns": 1000000,
                   "minimum_clearance_m": 0.3970985267292593,
                   "max_center_m": 0.0029514512280893407,
-                  "max_z_error_m": 0.00001703465087266043,
+                  "max_z_error_m": 1.703465087266043e-05,
                   "max_tilt_rad": 0.00019488767896043644,
                   "minimum_mast_clearance_m": 0.010034706358968665,
                   "positive_support_steps": 63435,
@@ -4256,7 +4201,7 @@
             "start_m": 0.032710822703271365,
             "end_m": 0.018649326392288147,
             "max_resampled_m": 0.04778996883371636,
-            "length_relative": 0.00008971669004827365,
+            "length_relative": 8.971669004827365e-05,
             "matched": true
           },
           "TO_HOME": {
@@ -4349,7 +4294,7 @@
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/p03_red_observation_20261206.json"
       },
       "p04_launch_partition": {
-        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
+        "status": "PASS_P01_CONTACT_NATIVE_DIAGNOSTIC_JOIN",
         "component_screen_sha256": "04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb",
         "prior_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
         "comparison_sha256": "3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1",
@@ -4357,7 +4302,7 @@
         "p04_p03_red_sha256": "c54f1421a6ba3d30512fe596d73164918c265f2203e70719d0a1a8f684dda26e",
         "component_scope": "LAUNCH_CHILD_LEADERS_EXCLUDE_SOLVER_PAIR",
         "product_acceptance": false,
-        "report": "docs/reports/tasks/2026-12-06_MVP_P03_RED_P04_PARTITION_KO.md",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_20261205T234553Z-431_KO.md",
         "admission_ci": {
           "source_sha": "2d760bd97994adbbe6579c5494ea7eb6d0a11474",
           "run_id": 47584041336,
@@ -4418,7 +4363,171 @@
         },
         "run_id": "20261205T234553Z-431",
         "job_id": "job_0b8e963c2130",
-        "release_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893"
+        "release_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893",
+        "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261205T234553Z-431.json",
+        "source_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893",
+        "review_sha256": "dfc3a035fc01790f5fdda09beb6bc48410cdf004fdbbbbbacc3ac981d119a0a2",
+        "archive_sha256": "856a780c1d2cfff979cbfcbad02daf7dffd79b0b04205c93a3bb9f48e1a2e3c7",
+        "terminal_event_mode": "INOTIFY_TERMINAL_CLOSE",
+        "physical": "HOLD",
+        "next_detail": "I5_P04_LAUNCH_PARTITION_COMPARISON_REVIEW",
+        "metric": {
+          "result": "RTF80_TARGET_NOT_MET",
+          "target": 0.8,
+          "source_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893",
+          "run_id": "20261205T234553Z-431",
+          "windows": {
+            "TO_TABLE": {
+              "native_rtf": 0.6935024401723364,
+              "steady_rtf": 0.6935025157634225,
+              "native_real_to_steady": 1.0000001089990196,
+              "sim_ns": 43971000000,
+              "real_ns": 63404246983,
+              "wall_ns": 63404240072,
+              "samples": 630,
+              "start_ns": 404878575106,
+              "end_ns": 468453292419,
+              "covered_start_ns": 404954689976,
+              "covered_end_ns": 468358930048
+            },
+            "TO_RETURN": {
+              "native_rtf": 0.5208817152714659,
+              "steady_rtf": 0.520874559125627,
+              "native_real_to_steady": 0.9999862614762063,
+              "sim_ns": 62789000000,
+              "real_ns": 120543682297,
+              "wall_ns": 120545338412,
+              "samples": 1194,
+              "start_ns": 486380726145,
+              "end_ns": 607062352373,
+              "covered_start_ns": 486461886568,
+              "covered_end_ns": 607007224980
+            },
+            "TO_HOME": {
+              "native_rtf": 0.7080780085830711,
+              "steady_rtf": 0.7080863298800883,
+              "native_real_to_steady": 1.0000117519495257,
+              "sim_ns": 57179000000,
+              "real_ns": 80752402005,
+              "wall_ns": 80751453018,
+              "samples": 802,
+              "start_ns": 618190894412,
+              "end_ns": 699046340526,
+              "covered_start_ns": 618245767632,
+              "covered_end_ns": 698997220650
+            },
+            "ALL_ACTIVE": {
+              "native_rtf": 0.6213385369237018,
+              "steady_rtf": 0.6213386872341825,
+              "native_real_to_steady": 1.0000002419139837,
+              "sim_ns": 182700000000,
+              "real_ns": 294042601807,
+              "wall_ns": 294042530674,
+              "samples": 2907,
+              "start_ns": 404878575106,
+              "end_ns": 699046340526,
+              "covered_start_ns": 404954689976,
+              "covered_end_ns": 698997220650
+            }
+          },
+          "scope": "OWNER_NATIVE_RTF_METRIC_ONLY",
+          "motion_authorization": "NONE",
+          "owner_acceptance": "REVIEW_REQUIRED"
+        },
+        "native_active_aggregate": 0.6193380990652734,
+        "launch_partition": {
+          "config": {
+            "scope": "LAUNCH_CHILD_LEADERS_EXCLUDE_SOLVER_PAIR",
+            "prefix": "/usr/bin/taskset -c 0-11,14-15",
+            "server_prefix": "/usr/bin/taskset -c 0-15",
+            "excluded": [
+              12,
+              13
+            ],
+            "host_wide_reservation": false,
+            "owner_process_mask": "UNCHANGED"
+          },
+          "expected_child_mask": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            14,
+            15
+          ],
+          "child_pids": {
+            "parameter_bridge": [
+              1981
+            ],
+            "rviz2": [
+              1987
+            ],
+            "controller_server": [
+              2219
+            ],
+            "planner_server": [
+              2221
+            ],
+            "collision_monitor": [
+              2227
+            ]
+          },
+          "gui_pids": {
+            "1979": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              14,
+              15
+            ]
+          },
+          "active_window_samples": {
+            "TO_TABLE": {
+              "parameter_bridge": 33,
+              "rviz2": 33,
+              "controller_server": 33,
+              "planner_server": 33,
+              "collision_monitor": 33,
+              "gazebo_gui": 33
+            },
+            "TO_RETURN": {
+              "parameter_bridge": 68,
+              "rviz2": 68,
+              "controller_server": 68,
+              "planner_server": 68,
+              "collision_monitor": 68,
+              "gazebo_gui": 68
+            },
+            "TO_HOME": {
+              "parameter_bridge": 43,
+              "rviz2": 43,
+              "controller_server": 43,
+              "planner_server": 43,
+              "collision_monitor": 43,
+              "gazebo_gui": 43
+            }
+          },
+          "scope": "ACTUAL_PROCESS_LEADER_MASK_NOT_HOST_RESERVATION"
+        },
+        "dds_scope_pass": true
       }
     }
   },
