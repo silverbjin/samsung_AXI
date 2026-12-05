@@ -25,6 +25,16 @@ def generate_launch_description():
         description = f.read()
     robot_sdf = LaunchConfiguration('robot_sdf')
     gui = LaunchConfiguration('gui')
+    server=IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(os.path.join(gz_sim, 'launch', 'gz_sim.launch.py')),
+        launch_arguments={'gz_args': ['-r -s -v2 ', LaunchConfiguration('world_file')], 'on_exit_shutdown': 'true'}.items())
+    probe=os.environ.get('SMARTDISH_I5_SERVER_PROBE_SO')
+    if probe is not None:
+        trace=os.environ.get('SMARTDISH_I5_SERVER_PROBE_TRACE','')
+        dart=os.environ.get('SMARTDISH_I5_SERVER_PROBE_DART','')
+        if os.environ.get('SMARTDISH_MVP_I3_LIVE_ROUTE')!='1' or os.environ.get('SMARTDISH_E_MODEL_MODE')!='off' or not os.path.isabs(trace) or not os.path.isfile(probe) or not os.path.isfile(dart) or os.environ.get('LD_PRELOAD'):
+            raise RuntimeError('I5_SERVER_PROBE_SCOPE')
+        server=GroupAction(scoped=True,actions=[SetEnvironmentVariable('LD_PRELOAD',probe),SetEnvironmentVariable('I5_TRACE',trace),SetEnvironmentVariable('I5_DART',dart),server])
     return LaunchDescription([
         DeclareLaunchArgument('robot_sdf', default_value=robot_default),
         DeclareLaunchArgument('gui', default_value='true'),
@@ -41,9 +51,7 @@ def generate_launch_description():
         DeclareLaunchArgument('s6_gui_xcb',default_value='false'),
         DeclareLaunchArgument('s6_gui_exit_shutdown',default_value='true'),
         AppendEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.join(robotis, 'models')),
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(os.path.join(gz_sim, 'launch', 'gz_sim.launch.py')),
-            launch_arguments={'gz_args': ['-r -s -v2 ', LaunchConfiguration('world_file')], 'on_exit_shutdown': 'true'}.items()),
+        server,
         GroupAction(
             scoped=True,
             condition=IfCondition(gui),

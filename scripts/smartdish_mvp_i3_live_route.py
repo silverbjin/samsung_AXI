@@ -25,11 +25,18 @@ def check_release(row,ledger,prior,pin,run,parent):
     s=row["i3_route"];need(set(s)=={"claim_id","stationary_review_sha256","isolated_review_sha256","offline_parity_sha256","native_binary_sha256","depth","settle_s","detailed_ecm","teardown_policy"},"SPEC")
     need(s["stationary_review_sha256"]==STATIONARY and s["isolated_review_sha256"]==prior["isolated_review_sha256"]==COMBINED and s["offline_parity_sha256"]==prior["offline_parity_sha256"]==PARITY_RESULT and HEX64.fullmatch(s["native_binary_sha256"]) and type(s["depth"]) is int and s["depth"]==16 and s["settle_s"]==.25 and s["detailed_ecm"] is True and s["teardown_policy"]=="OWNER_20261205_GAZEBO_TEARDOWN_DIAGNOSTIC_ONLY","PRIOR")
     p=ledger["integrated_profile"];a=p["i3_preparation"]["stationary_wiring"]["actual"]
-    need(p["native_ingress"]=="STATIONARY_LIVE_PASS_FULL_ROUTE_PENDING" and a["source_sha"]==STATIONARY_SOURCE and a["independent_review_sha256"]==STATIONARY and a["decision"]=="STATIONARY_LIVE_PASS" and a["teardown"]["pass_gate"] is True and a["product_acceptance"] is False and a["activation"]["received"]==a["activation"]["committed"]==a["activation"]["accepted"]==45934 and a["activation"]["depth"]==16 and a["activation"]["mppi_batch"]==1500,"STATIONARY")
+    i5=row.get("i5_server_probe")
+    if i5 is not None:
+        from smartdish_mvp_i5_full_owner_probe import check_probe_release
+        check_probe_release(i5,ledger,row,parent,run)
+    expected_native="LIVE_ROUTE_DIAGNOSTIC_PASS" if i5 is not None else "STATIONARY_LIVE_PASS_FULL_ROUTE_PENDING"
+    need(p["native_ingress"]==expected_native and a["source_sha"]==STATIONARY_SOURCE and a["independent_review_sha256"]==STATIONARY and a["decision"]=="STATIONARY_LIVE_PASS" and a["teardown"]["pass_gate"] is True and a["product_acceptance"] is False and a["activation"]["received"]==a["activation"]["committed"]==a["activation"]["accepted"]==45934 and a["activation"]["depth"]==16 and a["activation"]["mppi_batch"]==1500,"STATIONARY")
     need(ledger["policy"]["gazebo_teardown"]=="OWNER_20261205_DIAGNOSTIC_ONLY_KEEP_OTHER_GATES","POLICY")
     c=ledger["next"]["claim"]
     need(ledger["next"]["status"]=="MVP_I3_C_I4_ROUTE_CLAIMED" and ledger["next"]["job"] is None and c["id"]==s["claim_id"] and c["scope"]==SCOPE and c["run_id"]==run and c["tested_source_sha"]==parent and c["product_acceptance"] is False,"CLAIM")
-    return dict(scope=SCOPE,mode="B_NATIVE",source_sha=pin,run_id=run,tested_source_sha=parent,claim_id=s["claim_id"],depth=16,settle_s=.25,mppi_batch=1500,native_binary_sha256=s["native_binary_sha256"],detailed_ecm=True,product_acceptance=False,motion_authorization="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY")
+    result=dict(scope=SCOPE,mode="B_NATIVE",source_sha=pin,run_id=run,tested_source_sha=parent,claim_id=s["claim_id"],depth=16,settle_s=.25,mppi_batch=1500,native_binary_sha256=s["native_binary_sha256"],detailed_ecm=True,product_acceptance=False,motion_authorization="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY")
+    if i5 is not None:result["i5_server_probe"]=i5
+    return result
 def admit(env,pin,run,root=None):
     if not requested(env):return None
     need(os.geteuid()!=0 and env.get("SMARTDISH_E_SOURCE_SHA")==pin==env.get("SMARTDISH_E_OWNER_RELEASE_SHA") and env.get("SMARTDISH_E_OWNER_PRODUCT_RUN")==run==env.get("SMARTDISH_E_DIAGNOSTIC_RUN_ID") and env.get("GZ_PARTITION")=="smartdish_a04_owner_"+run,"ENV_ID")

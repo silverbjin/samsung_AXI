@@ -345,7 +345,12 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         if product_session is not None:
             from smartdish_e_perf_runtime_binding import attach
             attach(evidence,"DEV" if ecm_screen else os.environ.get("SMARTDISH_E_PERF_PROFILE"),ai_off)
-        proc=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+        launch_env=None
+        if i3_route is not None and i3_route.get("i5_server_probe") is not None:
+            from smartdish_mvp_i5_full_owner_probe import prepare_launch
+            launch_env,probe_receipt=prepare_launch(out,i3_route,os.environ)
+            evidence["i5_server_probe"]=probe_receipt
+        proc=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,start_new_session=True,env=launch_env)
         rclpy.init(domain_id=int(os.environ["ROS_DOMAIN_ID"]));initialized=True
         node=rclpy.create_node("smartdish_navigation_adapter" if product_session is not None else "smartdish_a04_no_goal",parameter_overrides=[Parameter("use_sim_time",value=True)])
         if mvp_light:

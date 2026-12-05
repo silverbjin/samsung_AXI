@@ -1,0 +1,48 @@
+name: SmartDish I5 full Owner probe component
+on:
+  push:
+    branches: [feat/smartdish-mvp-runtime-lightweight]
+    paths:
+      - 'scripts/smartdish_mvp_i5_full_owner_probe.py'
+      - 'scripts/smartdish_mvp_i3_live_route.py'
+      - 'scripts/smartdish_a04_no_goal.py'
+      - 'src/restaurant_bringup/launch/world.launch.py'
+      - 'tests/test_smartdish_mvp_i5_full_owner_probe.py'
+      - '.github/workflows/smartdish-mvp-i5-full-owner-component.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  component:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact admission and scope tests
+        run: |
+          set -eo pipefail
+          mkdir -p proof
+          python3 -m venv /tmp/i5
+          /tmp/i5/bin/python -m pip install PyYAML==6.0.2
+          /tmp/i5/bin/python -m unittest discover -s tests -p test_smartdish_mvp_i5_full_owner_probe.py -v 2>&1 | tee proof/tests.log
+          /tmp/i5/bin/python -m py_compile scripts/smartdish_mvp_i5_full_owner_probe.py scripts/smartdish_mvp_i3_live_route.py scripts/smartdish_a04_no_goal.py src/restaurant_bringup/launch/world.launch.py
+      - name: Source receipt
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+        run: |
+          mkdir -p proof
+          python3 - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          p=Path("scripts/smartdish_mvp_i5_full_owner_probe.py")
+          Path("proof/result.json").write_text(json.dumps(dict(scope="I5_FULL_OWNER_PROBE_COMPONENT_ONLY",source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],result=os.environ["RESULT"],script_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),motion_authorized=False,product_acceptance=False),indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mvp-i5-full-owner-component-${{ github.run_id }}-${{ github.run_attempt }}
+          path: proof/
+          if-no-files-found: error

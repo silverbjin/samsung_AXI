@@ -11,6 +11,7 @@ class Tests(unittest.TestCase):
         l=json.loads((ROOT/LEDGER).read_bytes());prior=prepare(ROOT)
         c=dict(id="route-fixture",scope=SCOPE,run_id=R,tested_source_sha=H,product_acceptance=False)
         l["next"]=dict(status="MVP_I3_C_I4_ROUTE_CLAIMED",claim=c,job=None)
+        l["integrated_profile"]["native_ingress"]="STATIONARY_LIVE_PASS_FULL_ROUTE_PENDING"
         s=dict(claim_id=c["id"],stationary_review_sha256=STATIONARY,isolated_review_sha256=COMBINED,offline_parity_sha256=PARITY_RESULT,native_binary_sha256="c"*64,depth=16,settle_s=.25,detailed_ecm=True,teardown_policy="OWNER_20261205_GAZEBO_TEARDOWN_DIAGNOSTIC_ONLY")
         row=dict(tested_source_sha=H,run_id=R,scope=SCOPE,status="COMPONENT_QUALIFIED_EXPLICIT_DIAGNOSTIC_ONLY",component_conclusion="success",component_artifact_verified=True,component_run=1,component_receipt_sha256="d"*64,local_dispatch_authorized=True,product_acceptance=False,owner_acceptance="HOLD",strict_b="NOT_RUN",sentinelx_profile="MVP_LIGHT_INTEGRATED",optimization_flags=OPT_FLAGS.copy(),mppi_batch=1500,native_ingress="B_NATIVE_DEPTH16",odom_boundary="I1_SHARED_ORIGINAL_ODOM",i3_route=s)
         return row,l,prior
