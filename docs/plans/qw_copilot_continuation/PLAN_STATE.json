@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
+    "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -2906,7 +2906,7 @@
       "automatic_terminal_join": false,
       "product_acceptance": false
     },
-    "i5_next_detail": "I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION",
+    "i5_next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
     "i5_gui_rx_direct_job": {
       "job_id": "job_4c1d4a3e6e17",
       "claim_id": "I5_GUI_RX_B_52f3a6c_20261205",
@@ -2976,13 +2976,11 @@
       }
     },
     "i5_full_owner_phase_preparation": {
-      "classification": "SELECT_SAFE_OPTIMIZATION_FROM_FULL_OWNER_PHASE_COST",
-      "return_main_cpu_us": 2233.5145483674464,
-      "return_physics_cpu_us": 1858.569399092349,
-      "return_outside_physics_cpu_us": 374.9451492750975,
-      "return_scheduler_wait_us": 53.25508789312977,
-      "return_raw_rtf": 0.3499216447647697,
-      "next_detail": "I5_FULL_OWNER_PHASE_COST_OPTIMIZATION_SELECTION",
+      "classification": "REVIEW_BULLET_ACTUAL_RED",
+      "first_error": "RuntimeError('ARCH_STARTUP_DATA_CHILD')",
+      "review_error": null,
+      "bullet_decision": "HOLD_TERMINAL",
+      "next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
       "local_dispatch": false,
       "product_acceptance": false,
       "physical": "HOLD",
@@ -3034,10 +3032,13 @@
       "source_sha": "6f0c48000dbe98daeccbdac7828d3b16bdf9562d",
       "tested_source_sha": "00b5be162548950661e20eaefb3beeef0e6807bf",
       "product_wait_commit": "ed61ba1f3aac9bb4155a879ab32bbe76e059d2ba",
-      "status": "WAIT_TERMINAL_JOIN",
+      "status": "CLOSED_DIAGNOSTIC_TERMINAL",
       "collision_detector": "bullet",
       "dispatch_authorized": false,
-      "product_acceptance": false
+      "product_acceptance": false,
+      "closed": true,
+      "review_sha256": "35193d743dfe0beb423249686bc7c14d8fb75c70b4cde1248c8f552879656981",
+      "product_commit": "4c791d100d5c270cf43d218acd08bbed237fa2dd"
     },
     "i5_full_owner_startup_red": {
       "job_id": "job_81571bf99f75",
@@ -3086,6 +3087,32 @@
           "return_scheduler_wait_us": 53.25508789312977,
           "return_raw_rtf": 0.3499216447647697,
           "next_detail": "I5_FULL_OWNER_PHASE_COST_OPTIMIZATION_SELECTION",
+          "local_dispatch": false,
+          "product_acceptance": false,
+          "physical": "HOLD",
+          "ai_calls": 0
+        },
+        "dispatch_authorized": false,
+        "product_acceptance": false
+      },
+      "c7bc8a323cce2a7a5e3195616057ef62a1fdbab784e82f500cd9d31b1927a969": {
+        "event_id": "c7bc8a323cce2a7a5e3195616057ef62a1fdbab784e82f500cd9d31b1927a969",
+        "kind": "i5_full_owner_terminal",
+        "job": "job_a8c19caf5417",
+        "claim_id": "MVP_I5_BULLET_OWNER_20261205T083337Z-306029",
+        "run_id": "20261205T083337Z-306029",
+        "product_commit": "4c791d100d5c270cf43d218acd08bbed237fa2dd",
+        "source_sha": "6f0c48000dbe98daeccbdac7828d3b16bdf9562d",
+        "review_sha256": "35193d743dfe0beb423249686bc7c14d8fb75c70b4cde1248c8f552879656981",
+        "evidence_sha256": "840d9bf1c7287de0088dc82708e56d140cf79c945223a59a237069b207dd7348",
+        "review": "HOLD_INCOMPLETE_PHASE_JOIN",
+        "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+        "next_preparation": {
+          "classification": "REVIEW_BULLET_ACTUAL_RED",
+          "first_error": "RuntimeError('ARCH_STARTUP_DATA_CHILD')",
+          "review_error": null,
+          "bullet_decision": "HOLD_TERMINAL",
+          "next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
           "local_dispatch": false,
           "product_acceptance": false,
           "physical": "HOLD",
