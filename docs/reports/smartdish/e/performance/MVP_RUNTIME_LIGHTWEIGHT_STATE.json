@@ -2598,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
+      "next_detail": "I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -2977,6 +2977,19 @@
           "retry_gate_job": "script_job_deaa309925d2401fbb8ea0a6cd19b01b",
           "retry_gate": "ONE_ACCEPT_SECOND_REJECT"
         },
+        "product_acceptance": false,
+        "physical": "HOLD"
+      },
+      "bullet_load_hash_red": {
+        "status": "CLOSED_LOAD_HASH_MISMATCH_BEFORE_MUTATION",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_bullet_load_hash_red.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_BULLET_LOAD_HASH_RED_KO.md",
+        "review_sha256": "be54edc05356f99d00ef583f143ef180590300b867f618fca3df564b7780762e",
+        "job_id": "job_4f3c344ae8d0",
+        "reason": "SOURCE_FIXTURE_HASH_MISMATCH",
+        "fixture_mutation_calls": 0,
+        "stop_verified": true,
+        "native_qos_events": 0,
         "product_acceptance": false,
         "physical": "HOLD"
       }

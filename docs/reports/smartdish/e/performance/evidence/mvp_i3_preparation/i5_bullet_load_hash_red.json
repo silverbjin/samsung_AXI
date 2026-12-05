@@ -1,0 +1,63 @@
+{
+  "review": {
+    "scope": "BULLET_LOAD_HASH_RED",
+    "archive_sha256": "6b0f3336e207e6d280d7f4fb67889cfc86bb9fc2868249ce7802a9e597397c29",
+    "source_sha": "d0853c7d0b42a55c2761fd13e40880d9d1c1e053",
+    "run_id": "20261205T084343Z-306030",
+    "raw_hashes": {
+      "session/architecture_shadow/safety/native_ingress/native.json": "dcdad7a77db7f14135978ebb73f04ae894eac42cc707e9c6a822f96dba5a7cf8",
+      "session/evidence.json": "361b82df64d8ae7265c1cb6ec11df7e3c355f6f2afedb5d6c92c4602db1003bc",
+      "session/product_receipts/physical/7631b023e4d3856237e94918ac93e77343dd05dc859a8b07ba5ff75573a79108/gazebo_service_calls.jsonl": "74f307fc0eb27af737602d88d46ee4c4e985983fe61e3ce2517c8369e817564b",
+      "session/product_receipts/transfers/81bc62f493d9c21c628de0d1f6b57a817a58e0afba4879fa5bf78b697f8e94b9.json": "81bc62f493d9c21c628de0d1f6b57a817a58e0afba4879fa5bf78b697f8e94b9",
+      "session/product_receipts/transfers/transfer_journal.json": "60d70668b32c67b2d97a50a12ef46080e6c726460067ed0f2313a3efa9bf9318",
+      "session/raw_stop/nav_events.jsonl": "2ef525faa156fc6b19a94a0baffdd15dec13e10aef4b801b5d0790b8c40b394e",
+      "session/static/world.manifest.json": "97830fe017f44a48c50e8f224040cb932723be22e4788a1865f8c751b39b6d93",
+      "session/static/world.sdf": "a5c1cba4ce685700f12512c706edfa740760e928aed9507a13a2b1a4b749b2f2",
+      "session/ui_events.jsonl": "a379fdb5d7dfc380a735fcea24216317374475ba4e32d0d444adcba0f67b6eeb",
+      "session/ui_result.json": "1ef9b44957509ea7cb08af0d976836d21b331e939f3674ccf88c3d70b985383f"
+    },
+    "reason": "SOURCE_FIXTURE_HASH_MISMATCH",
+    "manifest_world_sha256": "7a74fac759fa04b643baf8f61c1520ce7627ed01a1a7327ce27b10a13be84612",
+    "actual_world_sha256": "a5c1cba4ce685700f12512c706edfa740760e928aed9507a13a2b1a4b749b2f2",
+    "normalized_xml_sha256": "9bca342d1b9ffa19b31858662f58ac9eb88903345524e0de016a48b65e5d6959",
+    "fixture_mutation_calls": 0,
+    "service_calls": 1,
+    "goal_count": 1,
+    "stop_verified": true,
+    "quiescence": {
+      "attempts": [
+        {
+          "clock_quiescent": true,
+          "ended_s": 559.909917187,
+          "exit": 0,
+          "paused": true,
+          "started_s": 558.036952893,
+          "stderr": "",
+          "stdout": "data: true\n\n"
+        }
+      ],
+      "clock_quiescent": true,
+      "ended_s": 559.909917187,
+      "exit": 0,
+      "paused": true,
+      "started_s": 558.036952893,
+      "stderr": "",
+      "stdout": "data: true\n\n"
+    },
+    "native_ingress": {
+      "status": "COMPLETE",
+      "received": 114448,
+      "committed": 114448,
+      "qos_events": 0,
+      "process_cpu_ns": 29503648704
+    },
+    "physical": "HOLD",
+    "product_acceptance": false,
+    "owner_acceptance": "HOLD"
+  },
+  "review_sha256": "be54edc05356f99d00ef583f143ef180590300b867f618fca3df564b7780762e",
+  "review_job": "script_job_8f5fed5e64ba4bdd99a88106d6695795",
+  "job_id": "job_4f3c344ae8d0",
+  "product_acceptance": false,
+  "physical": "HOLD"
+}
