@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
+    "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -2906,7 +2906,7 @@
       "automatic_terminal_join": false,
       "product_acceptance": false
     },
-    "i5_next_detail": "I5_P00_NATIVE_PRODUCT_QA_ADMISSION",
+    "i5_next_detail": "I5_P00_TERMINAL_RED_REVIEW",
     "i5_gui_rx_direct_job": {
       "job_id": "job_4c1d4a3e6e17",
       "claim_id": "I5_GUI_RX_B_52f3a6c_20261205",
@@ -2977,8 +2977,8 @@
     },
     "i5_full_owner_phase_preparation": {
       "classification": "REVIEW_ACTUAL_TERMINAL_RED_WITHOUT_REPEATING_SUCCESSFUL_PHASES",
-      "first_error": "RuntimeError('PHYS_CALLBACK:MVP_STOP_ODOM_DDS_LOSS')",
-      "review_error": "Traceback (most recent call last):\n  File \"/tmp/smartdish-p00-event-k1gve24f/scripts/smartdish_mvp_p00_native_product_review.py\", line 54, in <module>\n    if __name__==\"__main__\":main()\n                            ^^^^^^\n  File \"/tmp/smartdish-p00-event-k1gve24f/scripts/smartdish_mvp_p00_native_product_review.py\", line 29, in main\n    need(term[\"source_sha\"]==a.source and term[\"run_id\"]==a.run and term[\"exit_code\"]==0 and e[\"first_error\"] is None,\"P00 exact successful terminal\")\n  File \"/tmp/smartdish-p00-event-k1gve24f/scripts/smartdish_mvp_i5_full_owner_review.py\", line 9, in need\n    if not ok:raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: P00 exact successful terminal\n",
+      "first_error": null,
+      "review_error": "Traceback (most recent call last):\n  File \"/tmp/smartdish-p00-event-lt1tmypc/scripts/smartdish_mvp_p00_native_product_review.py\", line 62, in <module>\n    if __name__==\"__main__\":main()\n                            ^^^^^^\n  File \"/tmp/smartdish-p00-event-lt1tmypc/scripts/smartdish_mvp_p00_native_product_review.py\", line 55, in main\n    need(q[\"requested_history_depth\"]==depth and len(sub)==1 and sub[0][\"qos\"][\"depth\"]==depth,\"P00 effective reader depth\")\n  File \"/tmp/smartdish-p00-event-lt1tmypc/scripts/smartdish_mvp_i5_full_owner_review.py\", line 9, in need\n    if not ok:raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: P00 effective reader depth\n",
       "next_detail": "I5_P00_TERMINAL_RED_REVIEW",
       "local_dispatch": false,
       "product_acceptance": false,
@@ -3031,13 +3031,15 @@
       "source_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
       "tested_source_sha": "3a7ae33c92d0ae97b18d153b302cd2ea21a9202f",
       "product_wait_commit": "e747838190e5dd3f30faaede3aeeb53ae4311684",
-      "status": "WAIT_TERMINAL_JOIN",
+      "status": "CLOSED_DIAGNOSTIC_TERMINAL",
       "collision_detector": "bullet",
       "diagnostic_scope": "P00_BULLET_NATIVE_PRODUCT_QA",
       "stop_odom_history_depth": 32,
       "dispatch_authorized": false,
       "product_acceptance": false,
-      "closed": false
+      "closed": true,
+      "review_sha256": "028e518ab981d58d7b37d217f0c6b217e3cc8b130f4de09abd5c3b71636d1a71",
+      "product_commit": "4b4a8c1265a783af6088e3ddacf76927785081b3"
     },
     "i5_full_owner_startup_red": {
       "job_id": "job_81571bf99f75",
@@ -3308,6 +3310,31 @@
           "classification": "REVIEW_ACTUAL_TERMINAL_RED_WITHOUT_REPEATING_SUCCESSFUL_PHASES",
           "first_error": "RuntimeError('PHYS_CALLBACK:MVP_STOP_ODOM_DDS_LOSS')",
           "review_error": "Traceback (most recent call last):\n  File \"/tmp/smartdish-p00-event-k1gve24f/scripts/smartdish_mvp_p00_native_product_review.py\", line 54, in <module>\n    if __name__==\"__main__\":main()\n                            ^^^^^^\n  File \"/tmp/smartdish-p00-event-k1gve24f/scripts/smartdish_mvp_p00_native_product_review.py\", line 29, in main\n    need(term[\"source_sha\"]==a.source and term[\"run_id\"]==a.run and term[\"exit_code\"]==0 and e[\"first_error\"] is None,\"P00 exact successful terminal\")\n  File \"/tmp/smartdish-p00-event-k1gve24f/scripts/smartdish_mvp_i5_full_owner_review.py\", line 9, in need\n    if not ok:raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: P00 exact successful terminal\n",
+          "next_detail": "I5_P00_TERMINAL_RED_REVIEW",
+          "local_dispatch": false,
+          "product_acceptance": false,
+          "physical": "HOLD",
+          "ai_calls": 0
+        },
+        "dispatch_authorized": false,
+        "product_acceptance": false
+      },
+      "d7cedf940077a51b34f5713b19a21ae048a912cec4ef53beff02f1d2eb32c08b": {
+        "event_id": "d7cedf940077a51b34f5713b19a21ae048a912cec4ef53beff02f1d2eb32c08b",
+        "kind": "i5_full_owner_terminal",
+        "job": "job_6c598fd7bd9b",
+        "claim_id": "MVP_I5_P00_D05_20261205T140839Z-426",
+        "run_id": "20261205T140839Z-426",
+        "product_commit": "4b4a8c1265a783af6088e3ddacf76927785081b3",
+        "source_sha": "be9e2cb56dc955e7b4690f5582d57dc9021285fd",
+        "review_sha256": "028e518ab981d58d7b37d217f0c6b217e3cc8b130f4de09abd5c3b71636d1a71",
+        "evidence_sha256": "39771af5fccd22a90a2077442eae458a5cfde8ee2930e23380d1fc18a7b25604",
+        "review": "HOLD_TERMINAL_REVIEW_INCOMPLETE",
+        "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+        "next_preparation": {
+          "classification": "REVIEW_ACTUAL_TERMINAL_RED_WITHOUT_REPEATING_SUCCESSFUL_PHASES",
+          "first_error": null,
+          "review_error": "Traceback (most recent call last):\n  File \"/tmp/smartdish-p00-event-lt1tmypc/scripts/smartdish_mvp_p00_native_product_review.py\", line 62, in <module>\n    if __name__==\"__main__\":main()\n                            ^^^^^^\n  File \"/tmp/smartdish-p00-event-lt1tmypc/scripts/smartdish_mvp_p00_native_product_review.py\", line 55, in main\n    need(q[\"requested_history_depth\"]==depth and len(sub)==1 and sub[0][\"qos\"][\"depth\"]==depth,\"P00 effective reader depth\")\n  File \"/tmp/smartdish-p00-event-lt1tmypc/scripts/smartdish_mvp_i5_full_owner_review.py\", line 9, in need\n    if not ok:raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: P00 effective reader depth\n",
           "next_detail": "I5_P00_TERMINAL_RED_REVIEW",
           "local_dispatch": false,
           "product_acceptance": false,
