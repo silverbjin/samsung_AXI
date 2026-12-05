@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "claim": {
       "id": "MVP_I5_DDS_D03_20261205T105924Z-423",
       "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
@@ -67,8 +67,15 @@
       "owner_acceptance": "HOLD",
       "motion_authorization": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY"
     },
-    "job": null,
-    "dispatch_authorized": true
+    "job": {
+      "id": "job_f11b5e941ac4",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "release_sha": "a1a84c78386deb81bff1d3867cd38b7da7aca9c5",
+      "source_sha": "a1a84c78386deb81bff1d3867cd38b7da7aca9c5",
+      "status": "RUNNING",
+      "run_id": "20261205T105924Z-423"
+    },
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -3504,7 +3511,7 @@
         "cross_matched": 8428
       },
       "dds_d03": {
-        "status": "ADMISSION_CI_VERIFIED",
+        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
         "scope": "D03_STOP_ODOM_RELIABLE_REPEAT",
         "transport": "LOCALHOST_DEFAULT",
         "root_cause": "UNPROVEN",
@@ -3533,7 +3540,10 @@
           "terminal_zip_sha256": "cd1e4c419e27f61a1d60f295685ccce10cb3ff5bf68e68c4cd410d8157fee66d",
           "terminal_receipt_sha256": "66b99021275d66c77fc5a67fda79e0c7b245388e90b75567bfa99a5939e83936",
           "conclusion": "success"
-        }
+        },
+        "release_sha": "a1a84c78386deb81bff1d3867cd38b7da7aca9c5",
+        "job_id": "job_f11b5e941ac4",
+        "run_id": "20261205T105924Z-423"
       }
     }
   },
