@@ -1,0 +1,93 @@
+{
+  "review": {
+    "scope": "I5_LCP_ASSEMBLY_PHASE_EXACT_PARTITION_HEADLESS_PHYSICAL_HOLD",
+    "source_sha": "ac0af8e05f8ff89000d9287acceceb99b8d8b201",
+    "original_run": "20261205T004811Z-306026",
+    "original_archive": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+    "receipt_sha256": "09079230ed9c98a5ab592aa21d8a9be426923af49e005f70a0a986b09c93e01a",
+    "probe_sha256": "96b328d46fc6805c61437dcef12ff729b032a563fe6fe7304fdaed6a98f1b894",
+    "assembly_script_sha256": "019a60ceec8ff409f1d60c82e2008011e08c33cb58633dd8123fc2b336e5efb5",
+    "lcp_base_script_sha256": "b49b8d0fc15f5112dac04b5ce094c092bddee0e66d5897e93f1bd3b9f19b1089",
+    "normalized_scene_sha256": "46586f97a53639d159efb2962caf8c314ab455ec5a77c0e04aee4b50d2e0f5f3",
+    "arms": {
+      "A_empty": {
+        "means_us": {
+          "pre_cpu_ns": 41.607887999999996,
+          "dantzig_cpu_ns": 7.22229,
+          "post_cpu_ns": 1.888007,
+          "group_cpu_ns": 50.718185,
+          "pre_raw_ns": 41.491398000000004,
+          "lcp_raw_ns": 7.568697,
+          "post_raw_ns": 1.862638,
+          "group_raw_ns": 50.922733
+        },
+        "trace_sha256": "27035337de4bf1f6f1daec0de05109e2d4cda4ee6cf15eeab37499a659ab2e38",
+        "terminal_sha256": "dbfba609816d90f08790a470cc466c290b6d023c7bd45955aca230b1065bff92",
+        "scene_sha256": "2b185e4de4f7ca5720b389c080e6a42ed57fa19a919aaea2d2807ed7535471a8",
+        "launch_sha256": "c7fca64196e009254e5ecbb47fcaaa3f02b94baea7e4d9676522519a2aa5ad9b",
+        "ecm_raw_sha256": {
+          "ecm_pose_transport.tsv": "95067c55b7627e6f191128c564738c5751929cbbb7c2b6d507d1d5e7a2d6e257",
+          "ecm_pairs.tsv": "5a5cfba6c08d352fef086674654bfa242cd7cba78a4327524a6e3153a8058b96",
+          "ecm_ticks.tsv": "a1d32ce6dacb05612e7f8dcd5b23caad63c9953b4cdd762cf98454c6360357c3"
+        },
+        "cpu_gt_raw_rows": 0,
+        "raw_mono_step_ratio": 1.0247847964972916,
+        "physical": "PASS_DIAGNOSTIC_ONLY",
+        "first_fault": null,
+        "dim_mean": 20
+      },
+      "B_loaded": {
+        "means_us": {
+          "pre_cpu_ns": 286.165173,
+          "dantzig_cpu_ns": 140.54765400000002,
+          "post_cpu_ns": 7.651083,
+          "group_cpu_ns": 434.36391,
+          "pre_raw_ns": 286.011062,
+          "lcp_raw_ns": 140.963155,
+          "post_raw_ns": 7.608147,
+          "group_raw_ns": 434.582364
+        },
+        "trace_sha256": "5ca220ab01d3cb3dae79abe4aab8ae577c5635d22959a7f0a08377baa4ff5adc",
+        "terminal_sha256": "aa5d9b15470923c3690c1af4ffea63bce14adda4ff3174bc24245c9a3e3c474d",
+        "scene_sha256": "acef13d3c0ed11c964d771a14d49af0e82501845410ae99a8df7de9618fa3a94",
+        "launch_sha256": "515981150369cc8081eb5cf7a9c50be3355e69729ee0bd68d8b58f3da5ad9c00",
+        "ecm_raw_sha256": {
+          "ecm_pose_transport.tsv": "cb30a5f89cd2fe15a6b55955bce22e68ea1c5bf60bea51636ad009c685b08bc8",
+          "ecm_pairs.tsv": "b43e3cc86d5765c68a9dc9ebd1a52f3eb79eef50bd0809c438cbe677d4b0b836",
+          "ecm_ticks.tsv": "31f08dae46f48b74b6dfd163fbe00794be3b4fdad90f48830c2ae298a4e0f8e0"
+        },
+        "cpu_gt_raw_rows": 0,
+        "raw_mono_step_ratio": 1.034807012769954,
+        "physical": "HOLD_DIRECT_SUPPORT",
+        "first_fault": "('tray support', {'smartdish_product_dish_00': 1000, 'smartdish_product_dish_01': 0, 'smartdish_product_dish_02': 0}, 1000)",
+        "dim_mean": 93.716
+      }
+    },
+    "delta_us": {
+      "pre_cpu_ns": 244.55728499999998,
+      "dantzig_cpu_ns": 133.32536400000004,
+      "post_cpu_ns": 5.763076,
+      "group_cpu_ns": 383.64572499999997,
+      "pre_raw_ns": 244.51966399999998,
+      "lcp_raw_ns": 133.394458,
+      "post_raw_ns": 5.745509,
+      "group_raw_ns": 383.659631
+    },
+    "pre_share_of_group_cpu_delta": 0.6374560409867723,
+    "independent_review": "PASS_EXACT_CPU_RAW_PARTITION_AND_HASHES",
+    "formal_baab": "HOLD_INCOMPLETE",
+    "product_acceptance": false
+  },
+  "review_sha256": "788754d7a20be126ac61c91b2b3dc56b5fb862fc694797437fe21001984c076f",
+  "scope": "I5_LCP_ASSEMBLY_PHASE_EXACT_PARTITION_HEADLESS_PHYSICAL_HOLD",
+  "job": "job_6efa3761213e",
+  "review_job": "script_job_bd14b23520114633b4c5b91e22e86945",
+  "source_sha": "ac0af8e05f8ff89000d9287acceceb99b8d8b201",
+  "raw_dir": "i5-assembly-5f8Co2/result",
+  "physical": "HOLD",
+  "formal_baab": "HOLD_INCOMPLETE",
+  "goal_pass": false,
+  "owner_acceptance": "HOLD",
+  "product_acceptance": false,
+  "next_detail": "GUI_STATIONARY_FULL_SERVER_RESIDUAL_AND_SAFE_OPTIMIZATION_ADMISSION"
+}

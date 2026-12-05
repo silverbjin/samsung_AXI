@@ -1,0 +1,202 @@
+{
+  "review": {
+    "scope": "I5_MATCHED_CONTACT_SUBSCRIBER_HEADLESS_PHYSICAL_HOLD",
+    "source_sha": "5f8fdb5bf010f074e0e71c95a4fa6e00b6cb62dd",
+    "original_run": "20261205T004811Z-306026",
+    "original_archive": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+    "receipt_sha256": "8b79cdda96f3dd32605fc24af66eda8d4407eed166f9c60ea98c870e88368edf",
+    "probe_sha256": "16d161d6995b55993605d1bfc7a2717b9a6c5209863a18d35dad108e02d6a704",
+    "original_bridge_sha256": "baaff74fd9ebcb813328d57cbfe2864e449f782289486a1eabe2a22a5980b1c3",
+    "contact_bridge_sha256": "ce71bad455c3819f7a7a19f34735c72310c1651d0dfe1c514e6452141e3d0fad",
+    "normalized_scene_sha256": "9d9c6413ea3353b01e4e680d6de63b00054aadbfdefd2113dfd7bbf590c7f307",
+    "arms": {
+      "A_no_bridge": {
+        "bridge_enabled": false,
+        "means_us": {
+          "cpu_ns": 30.681138999999998,
+          "raw_ns": 31.489919,
+          "pub_cpu_ns": 4.230151,
+          "pub_raw_ns": 4.805060999999999,
+          "ser_cpu_ns": 0,
+          "ser_raw_ns": 0,
+          "sensor_cpu_ns": 11.862433999999999,
+          "sensor_raw_ns": 17.52504
+        },
+        "raw_sha256": {
+          "trace.physics.436.436.tsv": "7bb5f3d1cc91cc51897ac013efac868347fbc5921f38cb0b0bfcc247fe5a1fda",
+          "trace.contact_pre.436.436.tsv": "3b88e88a02fa5a4da0aff303540ddfe083f0587e0353d62bfdd835b65554735b",
+          "trace.contact_post.436.445.tsv": "1830a6c4eb1921b4313cb908146ab4e5e1b867205dce82a5e523eacc55292a62",
+          "trace.436.csv": "c4208fe589b5c1dd7d7b252711b55df493f624131af54a2d6233c78f4b5d26c9",
+          "ecm_pose_transport.tsv": "204c218099e193bb4641d6b208cb219ebbde27072098a79560c14bb4ab80fbd5",
+          "ecm_pairs.tsv": "b43e3cc86d5765c68a9dc9ebd1a52f3eb79eef50bd0809c438cbe677d4b0b836",
+          "ecm_ticks.tsv": "b358c34012428ddddff0f5daa3ee5f382482ceb51767a17e1e161522d6473f0c",
+          "scene.sdf": "db25fe52c754aaf2d781154d8985171010ac51a48a17c9b19914060f3cf4fee0",
+          "launch.log": "0bb85e94c8ad3e0574e7679343398cd02e0f89f72d08d2f42a09c43430f575ec"
+        },
+        "subscriber": {},
+        "cpu_gt_raw_rows": 0,
+        "physical": "HOLD_DIRECT_SUPPORT",
+        "first_fault": "('tray support', {'smartdish_product_dish_00': 2000, 'smartdish_product_dish_01': 0, 'smartdish_product_dish_02': 0}, 2000)",
+        "terminal_sha256": "49c600620598a9ba8b47c6837e10402179f2204b11acd4013044b527b3e259c5"
+      },
+      "B_bridge": {
+        "bridge_enabled": true,
+        "means_us": {
+          "cpu_ns": 71.49348450000001,
+          "raw_ns": 74.344465,
+          "pub_cpu_ns": 43.33099,
+          "pub_raw_ns": 46.078951,
+          "ser_cpu_ns": 4.812713,
+          "ser_raw_ns": 5.3048445,
+          "sensor_cpu_ns": 51.537138,
+          "sensor_raw_ns": 59.0872075
+        },
+        "raw_sha256": {
+          "trace.physics.495.495.tsv": "37d73d4dce036c2c5e1ec2670944072875272fabb46ace5149dc0cd113c8eb09",
+          "trace.contact_pre.495.495.tsv": "1e883f82d214cd70b7d6e7ad3fcf7ae4131a79747d36dafc4efa7dfb92e02b7a",
+          "trace.contact_post.495.504.tsv": "03a7fd6c7f563b848d396b7bdc590c4a93f50d4521ab1fc58e757a59285f0954",
+          "trace.495.csv": "d2919d1beb791d8f60a584700327339cb11d03b4cf055ce0d9a4e7d9a17d2cb0",
+          "ecm_pose_transport.tsv": "9b42f95fc2d57ea70f552eca3502ca315a67c594b542097d6e62bcb4eed39eba",
+          "ecm_pairs.tsv": "b43e3cc86d5765c68a9dc9ebd1a52f3eb79eef50bd0809c438cbe677d4b0b836",
+          "ecm_ticks.tsv": "9f8d35da46c2cf210c8922fc4f1504b732e6793d51c8da9bf7280496dd8b2cfb",
+          "scene.sdf": "0c27cbd8f4e005f519a433692d7710e08d9c5a6961f1b359c4d2e92f93a10099",
+          "launch.log": "12642b18be660a14988627d0a5df90a47eb1951e9b679ac32dfa29509f58c292",
+          "received.tsv": "c75590cbd9d652dc88397fa26e6baac8476e04a84d1a0f47df4ddcaa01fb77e9",
+          "bridge.log": "e7ff09f7790126bae216302c7a012bb6ef48a2339507b67f1ff5640992ad2a8c"
+        },
+        "subscriber": {
+          "/smartdish/a04/contact/c000": {
+            "received": 4000,
+            "cdr_bytes": 6931248
+          },
+          "/smartdish/a04/contact/c025": {
+            "received": 3989,
+            "cdr_bytes": 7242988
+          }
+        },
+        "cpu_gt_raw_rows": 0,
+        "physical": "HOLD_DIRECT_SUPPORT",
+        "first_fault": "('tray support', {'smartdish_product_dish_00': 2000, 'smartdish_product_dish_01': 0, 'smartdish_product_dish_02': 0}, 2000)",
+        "terminal_sha256": "9e1da4c3ced79ba91192b6aeb10018399531e50944ce6aae9384e17ecd003bd8"
+      },
+      "B2_bridge": {
+        "bridge_enabled": true,
+        "means_us": {
+          "cpu_ns": 67.5503435,
+          "raw_ns": 70.2914145,
+          "pub_cpu_ns": 41.1985835,
+          "pub_raw_ns": 43.9216385,
+          "ser_cpu_ns": 4.50893,
+          "ser_raw_ns": 5.0116025,
+          "sensor_cpu_ns": 49.0426135,
+          "sensor_raw_ns": 56.142345999999996
+        },
+        "raw_sha256": {
+          "trace.physics.550.550.tsv": "143e1f9d5e0da6b8de7707e3261cf8e0e1cb8974fb9b5c49d452f6c76af9e5ae",
+          "trace.contact_pre.550.550.tsv": "cdab3951ee8a3fe078b14aff423bae092a4a0ae765e3de80793d2808ad19b809",
+          "trace.contact_post.550.559.tsv": "66e97e2236326aae19a42772a71597ff609525dfe00c3f31eba5d29cfe8d8ef3",
+          "trace.550.csv": "8019950710b43faca7df92974f5eb06a33411cbac047095585823c7e88755950",
+          "ecm_pose_transport.tsv": "6fb495a7ce22944b896ea187887a4eecc1b317a1dd2baa195f14aaaba16b63ae",
+          "ecm_pairs.tsv": "b43e3cc86d5765c68a9dc9ebd1a52f3eb79eef50bd0809c438cbe677d4b0b836",
+          "ecm_ticks.tsv": "b358c34012428ddddff0f5daa3ee5f382482ceb51767a17e1e161522d6473f0c",
+          "scene.sdf": "48791a0fe96f5a21a96c7f3b08f3c462dac31b2827f8d70184d92d3f2f064d0a",
+          "launch.log": "3a90ce644e998a992c1f7b4db212f0e73ef9a2474b076562ccb6312176d3a117",
+          "received.tsv": "e0a5e6f8dc2f4ff56bf8e637df8e7578a27426978d3a0236cfc276f323af40c8",
+          "bridge.log": "4ecc1ab133235693abafc0b53e29bfbd468210ed734c01b2989fdb9929c95c32"
+        },
+        "subscriber": {
+          "/smartdish/a04/contact/c000": {
+            "received": 4000,
+            "cdr_bytes": 6931248
+          },
+          "/smartdish/a04/contact/c025": {
+            "received": 3989,
+            "cdr_bytes": 7240300
+          }
+        },
+        "cpu_gt_raw_rows": 0,
+        "physical": "HOLD_DIRECT_SUPPORT",
+        "first_fault": "('tray support', {'smartdish_product_dish_00': 2000, 'smartdish_product_dish_01': 0, 'smartdish_product_dish_02': 0}, 2000)",
+        "terminal_sha256": "7d228617e76dcf0c0817d4243b34d46b1b71c43908fc27111e5a1149dd05759b"
+      },
+      "A2_no_bridge": {
+        "bridge_enabled": false,
+        "means_us": {
+          "cpu_ns": 31.7979175,
+          "raw_ns": 32.750124,
+          "pub_cpu_ns": 4.439966999999999,
+          "pub_raw_ns": 5.097891499999999,
+          "ser_cpu_ns": 0,
+          "ser_raw_ns": 0,
+          "sensor_cpu_ns": 12.0480535,
+          "sensor_raw_ns": 17.982461500000003
+        },
+        "raw_sha256": {
+          "trace.physics.570.570.tsv": "3a8fcfc2f9e70f73ec779e32947aaa4a0e1721e31316eace76b8970d616cb4d3",
+          "trace.contact_pre.570.570.tsv": "1a0f86d7deb15b5f9f1cafb795bb856c036c21aec0bfc5253894b3af47bdb11e",
+          "trace.contact_post.570.579.tsv": "cd7c34a5bb34d5f66c3d7ef41dfd1cdb31fc4028c5d0387a817daba13b024c91",
+          "trace.570.csv": "cf5b1b419444e3a843b7cc34396940cee001f46a34fc81d5eeafe1eee174c6c7",
+          "ecm_pose_transport.tsv": "0f53bb3ab014d348abc6eb5c66f83b03c9bb8f9a1b43050faee87506c5ec96ef",
+          "ecm_pairs.tsv": "b43e3cc86d5765c68a9dc9ebd1a52f3eb79eef50bd0809c438cbe677d4b0b836",
+          "ecm_ticks.tsv": "9f8d35da46c2cf210c8922fc4f1504b732e6793d51c8da9bf7280496dd8b2cfb",
+          "scene.sdf": "1b65290338c4191f702bd2fca5901203be9947a221207bfee24bce4a5fc70e5a",
+          "launch.log": "9c48d912722089f0bf1d1d96f7080705f26a12a51bffd2458df91793c34f73a5"
+        },
+        "subscriber": {},
+        "cpu_gt_raw_rows": 0,
+        "physical": "HOLD_DIRECT_SUPPORT",
+        "first_fault": "('tray support', {'smartdish_product_dish_00': 2000, 'smartdish_product_dish_01': 0, 'smartdish_product_dish_02': 0}, 2000)",
+        "terminal_sha256": "df0aba5dda599b49653fd17d70db3fb06fbcdf899e0dd9e43d0b7c81024d1b35"
+      }
+    },
+    "means_us": {
+      "False": {
+        "cpu_ns": 31.23952825,
+        "raw_ns": 32.1200215,
+        "pub_cpu_ns": 4.335058999999999,
+        "pub_raw_ns": 4.951476249999999,
+        "ser_cpu_ns": 0,
+        "ser_raw_ns": 0,
+        "sensor_cpu_ns": 11.95524375,
+        "sensor_raw_ns": 17.753750750000002
+      },
+      "True": {
+        "cpu_ns": 69.52191400000001,
+        "raw_ns": 72.31793975,
+        "pub_cpu_ns": 42.26478675,
+        "pub_raw_ns": 45.00029475,
+        "ser_cpu_ns": 4.6608215,
+        "ser_raw_ns": 5.1582235,
+        "sensor_cpu_ns": 50.28987575,
+        "sensor_raw_ns": 57.61477675
+      }
+    },
+    "delta_us": {
+      "cpu_ns": 38.28238575000001,
+      "raw_ns": 40.197918249999994,
+      "pub_cpu_ns": 37.92972775,
+      "pub_raw_ns": 40.0488185,
+      "ser_cpu_ns": 4.6608215,
+      "ser_raw_ns": 5.1582235,
+      "sensor_cpu_ns": 38.334632,
+      "sensor_raw_ns": 39.861025999999995
+    },
+    "independent_review": "PASS_MATCHED_CONTACT_TRACE_AND_SUBSCRIBER_HASHES",
+    "formal_baab": "HOLD_INCOMPLETE",
+    "product_acceptance": false
+  },
+  "review_sha256": "40421a124a9ddf6709f3381cc2b54651fcab64dbcca01172125441f0da24b8db",
+  "scope": "I5_MATCHED_CONTACT_SUBSCRIBER_HEADLESS_PHYSICAL_HOLD",
+  "job": "job_8aaf78a80abe",
+  "review_job": "script_job_aa65fd11bd6a462db3bf9a98668fe350",
+  "failed_compile_job": "job_1e4e5de3d773",
+  "failed_compile_pin": "3c43b5f4ff0763b608d85e66aa8ce14c90a8e278",
+  "source_sha": "5f8fdb5bf010f074e0e71c95a4fa6e00b6cb62dd",
+  "raw_dir": "i5-contact-DBoI04/result",
+  "physical": "HOLD",
+  "formal_baab": "HOLD_INCOMPLETE",
+  "goal_pass": false,
+  "owner_acceptance": "HOLD",
+  "product_acceptance": false,
+  "next_detail": "GUI_STATIONARY_FULL_SERVER_RESIDUAL_AND_SAFE_OPTIMIZATION_ADMISSION"
+}

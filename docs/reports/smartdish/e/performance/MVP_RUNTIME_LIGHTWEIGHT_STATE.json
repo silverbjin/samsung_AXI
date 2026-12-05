@@ -2550,7 +2550,55 @@
         "next_detail": "MATCHED_SUBSCRIBER_CONTACT_SERIALIZATION_AND_LCP_ASSEMBLY_CPU_RAW_CLOCK",
         "automatic_terminal_join": false,
         "product_acceptance": false
-      }
+      },
+      "contact_subscriber_attribution": {
+        "status": "MATCHED_BRIDGE_TRACE_PASS_PHYSICAL_HOLD",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_contact_subscriber.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_CONTACT_AND_ASSEMBLY_KO.md",
+        "source_sha": "5f8fdb5bf010f074e0e71c95a4fa6e00b6cb62dd",
+        "review_sha256": "40421a124a9ddf6709f3381cc2b54651fcab64dbcca01172125441f0da24b8db",
+        "delta_us": {
+          "cpu_ns": 38.28238575000001,
+          "raw_ns": 40.197918249999994,
+          "pub_cpu_ns": 37.92972775,
+          "pub_raw_ns": 40.0488185,
+          "ser_cpu_ns": 4.6608215,
+          "ser_raw_ns": 5.1582235,
+          "sensor_cpu_ns": 38.334632,
+          "sensor_raw_ns": 39.861025999999995
+        },
+        "receive_counts": [
+          4000,
+          3989
+        ],
+        "formal_baab": "HOLD_INCOMPLETE",
+        "next_detail": "GUI_STATIONARY_FULL_SERVER_RESIDUAL_AND_SAFE_OPTIMIZATION_ADMISSION",
+        "automatic_terminal_join": false,
+        "product_acceptance": false
+      },
+      "lcp_assembly_attribution": {
+        "status": "EXACT_CPU_RAW_PARTITION_PASS_PHYSICAL_HOLD",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_lcp_assembly.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_CONTACT_AND_ASSEMBLY_KO.md",
+        "source_sha": "ac0af8e05f8ff89000d9287acceceb99b8d8b201",
+        "review_sha256": "788754d7a20be126ac61c91b2b3dc56b5fb862fc694797437fe21001984c076f",
+        "delta_us": {
+          "pre_cpu_ns": 244.55728499999998,
+          "dantzig_cpu_ns": 133.32536400000004,
+          "post_cpu_ns": 5.763076,
+          "group_cpu_ns": 383.64572499999997,
+          "pre_raw_ns": 244.51966399999998,
+          "lcp_raw_ns": 133.394458,
+          "post_raw_ns": 5.745509,
+          "group_raw_ns": 383.659631
+        },
+        "pre_share": 0.6374560409867723,
+        "formal_baab": "HOLD_INCOMPLETE",
+        "next_detail": "GUI_STATIONARY_FULL_SERVER_RESIDUAL_AND_SAFE_OPTIMIZATION_ADMISSION",
+        "automatic_terminal_join": false,
+        "product_acceptance": false
+      },
+      "next_detail": "GUI_STATIONARY_FULL_SERVER_RESIDUAL_AND_SAFE_OPTIMIZATION_ADMISSION"
     }
   },
   "ecm_route_reversal": {
