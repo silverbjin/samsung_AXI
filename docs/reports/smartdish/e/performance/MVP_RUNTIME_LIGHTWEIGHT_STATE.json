@@ -2598,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_BULLET_MATCHED_COMPARISON_REVIEW",
+      "next_detail": "I5_P00_NATIVE_RTF_PRODUCT_QA_BASELINE_IMPLEMENTATION",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -3587,6 +3587,30 @@
         "physical": "HOLD",
         "next_detail": "I5_BULLET_MATCHED_COMPARISON_REVIEW",
         "dds_scope_pass": true
+      },
+      "matched_collision_result": {
+        "status": "BULLET_MATCHED_EFFECT_OBSERVED",
+        "scope": "MATCHED_ODE_ONE_BULLET_TWO_ACTUAL_DIAGNOSTIC_NOT_FORMAL_BAAB",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_matched_collision_review_20261205.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_BULLET_MATCHED_COMPARISON_KO.md",
+        "receipt_sha256": "e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536",
+        "reviewer_source": "5274a3ba9b16e3de943c259b3c8a34251fdb9a67",
+        "review_job": "script_job_1591904d419f46e681dbb981307e498c",
+        "matched_ode_run": "20261205T133630Z-424",
+        "bullet_runs": [
+          "20261205T104208Z-422",
+          "20261205T105924Z-423"
+        ],
+        "ode_rtf": 0.4753954830890231,
+        "bullet_mean_rtf": 0.5376521502301616,
+        "delta_pp": 6.2256667141138475,
+        "repeat_drift_pp": 0.11228477442641882,
+        "candidate": "BULLET_SELECTED_FOR_P00_DIAGNOSTIC_NOT_PRODUCT_PROMOTION",
+        "dds_frozen": true,
+        "formal_physical": "HOLD",
+        "owner_acceptance": "HOLD",
+        "product_acceptance": false,
+        "next_detail": "I5_P00_NATIVE_RTF_PRODUCT_QA_BASELINE_IMPLEMENTATION"
       }
     }
   },
