@@ -34,10 +34,57 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_P04_LAUNCH_PARTITION_COMPONENT_CI_JOIN",
-    "claim": null,
+    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "claim": {
+      "id": "MVP_I5_P04_20261205T234553Z-431",
+      "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
+      "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+      "run_id": "20261205T234553Z-431",
+      "tested_source_sha": "2d760bd97994adbbe6579c5494ea7eb6d0a11474",
+      "probe_scope": {
+        "purpose": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+        "prior_archive_sha256": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+        "prior_review_sha256": "f78816af7891f7864cf993fac935a363dfec3f180a2348238bbcddd9d6ddf2ee",
+        "gui_review_sha256": "5c3d413bf4eac88b1b815d0b1fa602807124f3c68884f946cff5fc86965f1ecf",
+        "sched_stride": 100,
+        "server_only": true,
+        "physical_hold_preserved": true,
+        "localization_startup": "EXPLICIT_MANAGER_ONCE",
+        "startup_red_review_sha256": "2271e67ed1376f08d1a1404f9a2a45ea04a71e623893aac42e9cf5d15ac3ea5c",
+        "collision_detector": "bullet",
+        "collision_screen_sha256": "29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c",
+        "ode_full_owner_review_sha256": "35bd7cf06171bdd1dd2067e95ec2a0543c4c3b753fa118866240e0522ee521b5",
+        "contact_stride": 100,
+        "attribution_enabled": false,
+        "detector_witness_stride": 1000
+      },
+      "component_run": 47584041336,
+      "component_receipt_sha256": "856ab8d05a4e3e6aa211e36dffe5c7e2c83dd6ae1baee485abb97c82d257c642",
+      "diagnostic_scope": "P00_BULLET_NATIVE_PRODUCT_QA",
+      "transport": "LOCALHOST_DEFAULT",
+      "stop_odom_reliability": "RELIABLE",
+      "stop_odom_history_depth": 32,
+      "p01_contact_native": true,
+      "p01_screen_sha256": "04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb",
+      "prior_p00_archive_review_sha256": "38714b3af080b86805783138a02acfd2ee198194ae7615ec2af2ef3f370448b3",
+      "matched_collision_receipt_sha256": "e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536",
+      "product_acceptance": false,
+      "owner_acceptance": "HOLD",
+      "motion_authorization": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY",
+      "p01_odom_writer_depth": 64,
+      "prior_p01_red_review_sha256": "a9e029252eb24ecada112a1e72f7c883f36dd39865a1234bbb16dfc54c79a560",
+      "p02_solver_affinity": [
+        12,
+        13
+      ],
+      "p02_prior_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
+      "p02_comparison_sha256": "3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1",
+      "p04_launch_partition": true,
+      "p04_p03_red_sha256": "c54f1421a6ba3d30512fe596d73164918c265f2203e70719d0a1a8f684dda26e",
+      "p04_p02_review_sha256": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41"
+    },
     "job": null,
-    "dispatch_authorized": false
+    "dispatch_authorized": true
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2599,7 +2646,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_P04_LAUNCH_PARTITION_COMPONENT_CI_JOIN",
+      "next_detail": "I5_P04_LAUNCH_PARTITION_ADMISSION",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -4295,7 +4342,7 @@
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/p03_red_observation_20261206.json"
       },
       "p04_launch_partition": {
-        "status": "IMPLEMENTED_PENDING_CI",
+        "status": "ADMISSION_CI_VERIFIED",
         "component_screen_sha256": "04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb",
         "prior_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
         "comparison_sha256": "3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1",
@@ -4303,7 +4350,66 @@
         "p04_p03_red_sha256": "c54f1421a6ba3d30512fe596d73164918c265f2203e70719d0a1a8f684dda26e",
         "component_scope": "LAUNCH_CHILD_LEADERS_EXCLUDE_SOLVER_PAIR",
         "product_acceptance": false,
-        "report": "docs/reports/tasks/2026-12-06_MVP_P03_RED_P04_PARTITION_KO.md"
+        "report": "docs/reports/tasks/2026-12-06_MVP_P03_RED_P04_PARTITION_KO.md",
+        "admission_ci": {
+          "source_sha": "2d760bd97994adbbe6579c5494ea7eb6d0a11474",
+          "run_id": 47584041336,
+          "artifact_id": 15959102832,
+          "zip_sha256": "f46dace446f1100965db6e4911c2b6713955dc1851ec79a9c44567071de15986",
+          "receipt_sha256": "856ab8d05a4e3e6aa211e36dffe5c7e2c83dd6ae1baee485abb97c82d257c642",
+          "conclusion": "success"
+        },
+        "g01_ci": {
+          "run_id": 47584041351,
+          "artifact_id": 15959213320,
+          "zip_sha256": "58acf7a1fe198e56606c7acca6e86669cf0a50cd3f6f41e5a14c240373bb6653",
+          "receipt_sha256": "b5a4e8455f859976540c990a0fc1c60c269a26998caa270ec4fa6a11197252ea",
+          "terminal_artifact_id": 15959955973,
+          "terminal_zip_sha256": "a6c56668efdf18685f81160d96d68f9ed8edd7b12fc5af63080d3863ada5f5f6",
+          "terminal_receipt_sha256": "52beb845bbcd2b7ed68729b3525a901abe2750be8dcd0885d3ef327287fe89ad",
+          "conclusion": "success"
+        },
+        "local_component": {
+          "job": "script_job_e68b3a3d7bc348c5b064123311d12012",
+          "scope": "ACTUAL_INHERITED_LAUNCH_MASK_SERVER_RESTORE",
+          "child_mask": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            14,
+            15
+          ],
+          "server_mask": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "tests": 28,
+          "result": "PASS"
+        },
+        "run_id": "20261205T234553Z-431"
       }
     }
   },
