@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
+    "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -2906,7 +2906,7 @@
       "automatic_terminal_join": false,
       "product_acceptance": false
     },
-    "i5_next_detail": "I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION",
+    "i5_next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
     "i5_gui_rx_direct_job": {
       "job_id": "job_4c1d4a3e6e17",
       "claim_id": "I5_GUI_RX_B_52f3a6c_20261205",
@@ -2977,7 +2977,7 @@
     },
     "i5_full_owner_phase_preparation": {
       "classification": "REVIEW_BULLET_ACTUAL_RED",
-      "first_error": "RuntimeError('E_UI_EXIT:1')",
+      "first_error": "RuntimeError('PHYS_CALLBACK:MVP_STOP_ODOM_DDS_LOSS')",
       "review_error": null,
       "bullet_decision": "HOLD_TERMINAL",
       "next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
@@ -3032,11 +3032,14 @@
       "source_sha": "628aac843432a39ece7f5be5c1398bbe2296b75f",
       "tested_source_sha": "1974ff0f21baa05a2876e3f0a61ff877b72d3db7",
       "product_wait_commit": "93f74ef00f52c35e1cb23588d10d7bbc8b572ac0",
-      "status": "WAIT_TERMINAL_JOIN",
+      "status": "CLOSED_DIAGNOSTIC_TERMINAL",
       "collision_detector": "bullet",
       "repair_scope": "WORLD_MANIFEST_HASH_ONLY",
       "dispatch_authorized": false,
-      "product_acceptance": false
+      "product_acceptance": false,
+      "closed": true,
+      "review_sha256": "3790451099f8706fbd92560448c493bb2ec5e4f7595f8f61a1e0f46684bc5d61",
+      "product_commit": "69d9f8b0f35f9f4afc5de0a6401b3aa75fd8b4f9"
     },
     "i5_full_owner_startup_red": {
       "job_id": "job_81571bf99f75",
@@ -3134,6 +3137,32 @@
         "next_preparation": {
           "classification": "REVIEW_BULLET_ACTUAL_RED",
           "first_error": "RuntimeError('E_UI_EXIT:1')",
+          "review_error": null,
+          "bullet_decision": "HOLD_TERMINAL",
+          "next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
+          "local_dispatch": false,
+          "product_acceptance": false,
+          "physical": "HOLD",
+          "ai_calls": 0
+        },
+        "dispatch_authorized": false,
+        "product_acceptance": false
+      },
+      "4224ec3585d13ac99e7fff45dd89dc2d98e5c7e0a5fe42d28a46d547fe8883bf": {
+        "event_id": "4224ec3585d13ac99e7fff45dd89dc2d98e5c7e0a5fe42d28a46d547fe8883bf",
+        "kind": "i5_full_owner_terminal",
+        "job": "job_c7f676b67875",
+        "claim_id": "MVP_I5_BULLET_HASH_REPAIR_20261205T090524Z-306031",
+        "run_id": "20261205T090524Z-306031",
+        "product_commit": "69d9f8b0f35f9f4afc5de0a6401b3aa75fd8b4f9",
+        "source_sha": "628aac843432a39ece7f5be5c1398bbe2296b75f",
+        "review_sha256": "3790451099f8706fbd92560448c493bb2ec5e4f7595f8f61a1e0f46684bc5d61",
+        "evidence_sha256": "63938a1480a8482ac921d3cd49e82ce5ca5391d8a7a9ad8d64900f0fc888ed44",
+        "review": "HOLD_INCOMPLETE_PHASE_JOIN",
+        "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+        "next_preparation": {
+          "classification": "REVIEW_BULLET_ACTUAL_RED",
+          "first_error": "RuntimeError('PHYS_CALLBACK:MVP_STOP_ODOM_DDS_LOSS')",
           "review_error": null,
           "bullet_decision": "HOLD_TERMINAL",
           "next_detail": "I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW",
