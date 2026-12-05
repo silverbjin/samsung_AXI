@@ -130,12 +130,14 @@ class OdomBoundaryTrace:
             last=self.last,samples=list(self.samples),sample_overwritten=self.sample_overwritten,
             trace_cpu_ns=self.trace_cpu_ns)
 
-def stop_ingress_qos(reliable=False):
+def stop_ingress_qos(reliable=False,history_depth=None):
     from rclpy.qos import QoSProfile,ReliabilityPolicy,qos_profile_sensor_data
     q=qos_profile_sensor_data
+    depth=q.depth if history_depth is None else history_depth
+    if type(depth) is not int or depth not in (q.depth,32) or (depth!=q.depth and not reliable):raise ValueError("STOP_ODOM_HISTORY_DEPTH")
     if not reliable:return q
-    # The D02 release is a single reader change. Never enlarge history or FIFO.
-    return QoSProfile(history=q.history,depth=q.depth,reliability=ReliabilityPolicy.RELIABLE,
+    # P00 D05: bounded reader history only; original FIFO and all fail-closed checks unchanged.
+    return QoSProfile(history=q.history,depth=depth,reliability=ReliabilityPolicy.RELIABLE,
         durability=q.durability,lifespan=q.lifespan,deadline=q.deadline,
         liveliness=q.liveliness,liveliness_lease_duration=q.liveliness_lease_duration,
         avoid_ros_namespace_conventions=q.avoid_ros_namespace_conventions)
@@ -146,13 +148,15 @@ def check_stop_ingress_fault(physical):
         raise RuntimeError("E_STOP_INGRESS_LATCHED:"+str(physical.callback_error))
 
 class StopOdomIngress:
-    def __init__(self,diagnostics=False,reliable=False):
+    def __init__(self,diagnostics=False,reliable=False,history_depth=None):
         from rclpy import create_node
         from rclpy.executors import SingleThreadedExecutor
         from rclpy.event_handler import SubscriptionEventCallbacks
         from nav_msgs.msg import Odometry
         if reliable and not diagnostics:raise ValueError("D02_DIAGNOSTIC_REQUIRED")
         self.reliable=reliable
+        qos=stop_ingress_qos(reliable,history_depth)
+        self.history_depth=qos.depth
         self.inbox=OdomInbox()
         self.node=create_node("smartdish_mvp_stop_odom_ingress")
         self.boundary=OdomBoundaryTrace() if diagnostics else None
@@ -172,7 +176,7 @@ class StopOdomIngress:
         self.thread=None
         try:
             self.sub=self.node.create_subscription(Odometry,"/odom",self.diagnostic_callback if diagnostics else self.callback,
-                stop_ingress_qos(reliable),event_callbacks=SubscriptionEventCallbacks(
+                qos,event_callbacks=SubscriptionEventCallbacks(
                     message_lost=self.on_message_lost))
             if not self.executor.add_node(self.node):
                 raise RuntimeError("MVP_STOP_ODOM_EXECUTOR_ADD")
@@ -219,6 +223,6 @@ class StopOdomIngress:
         receipt=self.inbox.summary()|dict(thread_joined=joined,
             scope="MVP_CI_STOP_ODOM_INPUT_NOT_NEW_MOTION_AUTHORITY",
             receive_clock="ORIGINAL_CALLBACK_MONOTONIC",motion_authorization="NONE",
-            requested_reliability="RELIABLE" if self.reliable else "BEST_EFFORT")
+            requested_reliability="RELIABLE" if self.reliable else "BEST_EFFORT",requested_history_depth=self.history_depth)
         if self.boundary is not None:receipt["dds_boundary"]=self.boundary.summary() if joined else {"error":"THREAD_NOT_JOINED"}
         return receipt

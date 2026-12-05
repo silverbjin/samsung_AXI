@@ -34,9 +34,10 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "status": "READY_MVP_I5_P00_COMPONENT_CI_JOIN",
     "claim": null,
-    "job": null
+    "job": null,
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -2598,7 +2599,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_P00_TERMINAL_RED_REVIEW",
+      "next_detail": "I5_P00_D05_COMPONENT_CI_JOIN",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -2984,21 +2985,21 @@
               "samples": 431,
               "contact_count_mean": 9.730858468677495,
               "support_connected_samples": 0,
-              "max_penetration_m": 3.24957036355e-05,
+              "max_penetration_m": 0.0000324957036355,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             },
             "TO_RETURN": {
               "samples": 626,
               "contact_count_mean": 18.597444089456868,
               "support_connected_samples": 626,
-              "max_penetration_m": 4.47034835815e-05,
+              "max_penetration_m": 0.0000447034835815,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             },
             "TO_HOME": {
               "samples": 596,
               "contact_count_mean": 8.916107382550335,
               "support_connected_samples": 0,
-              "max_penetration_m": 5.96902100369e-05,
+              "max_penetration_m": 0.0000596902100369,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             }
           },
@@ -3064,7 +3065,7 @@
                   "max_gap_ns": 1000000,
                   "minimum_clearance_m": 0.3970985267292593,
                   "max_center_m": 0.0029514512280893407,
-                  "max_z_error_m": 1.703465087266043e-05,
+                  "max_z_error_m": 0.00001703465087266043,
                   "max_tilt_rad": 0.00019488767896043644,
                   "minimum_mast_clearance_m": 0.010034706358968665,
                   "positive_support_steps": 63435,
@@ -3613,7 +3614,7 @@
         "next_detail": "I5_P00_NATIVE_RTF_PRODUCT_QA_BASELINE_IMPLEMENTATION"
       },
       "p00_product_qa": {
-        "status": "HOLD_TERMINAL_REVIEW_INCOMPLETE",
+        "status": "D05_IMPLEMENTED_PENDING_CI",
         "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
         "attribution_enabled": false,
         "detector_witness_stride": 1000,
@@ -3660,6 +3661,31 @@
         "detector": null,
         "dds_scope_pass": false,
         "physical_review": false
+      },
+      "p00_dds_recurrence": {
+        "status": "CLOSED_PRE_GOAL_RELIABLE_DEPTH5_LOSS_ARCHIVE_VERIFIED",
+        "source_sha": "5a77f4e121097db14944fa4bdc1b3ebafd9a5e20",
+        "run_id": "20261205T140200Z-425",
+        "job_id": "job_15eb43b53a24",
+        "review_sha256": "3065773c481da0ddc55a2f3289258043c55d2f3c81a5d817bee4a8663f673527",
+        "archive_sha256": "8f6c50fd69e1d5c64319119b84ab783d83a2bd8ca15babac49f3535d0bbb5c4f",
+        "raw_hashes": {
+          "session/evidence.json": "34117755b50ce6af37cfb12504dee3320c13b8492da48a55f14e9f3a33b4829e",
+          "session/first-fault.json": "88679dc5ec655249efc9410ea4f5450f70eb81b1124fdc22173932df6359b36f",
+          "session/mvp_odom_consumption_receipt.json": "c04a9680333f7baf3a8e4b97ecf382837d7d005c83d02ec4c7f66f15ecca191c",
+          "session/mvp_stop_odom_ingress_receipt.json": "75501083afb379e16027f79a4d4cc97e7934dc06b8072834591d9441fd8933e5"
+        },
+        "goals": 0,
+        "reported_lost": 2,
+        "callbacks": 477,
+        "drained": 436,
+        "discarded_after_fault": 41,
+        "overflow_rejected": 0,
+        "max_fifo_depth": 2,
+        "fifo_capacity": 256,
+        "root_cause": "UNPROVEN",
+        "candidate": "RELIABLE_READER_HISTORY_32_ONLY",
+        "product_acceptance": false
       }
     }
   },

@@ -49,6 +49,14 @@ class ProbeTests(unittest.TestCase):
         i["p00_product_qa"]=dict(status="ADMISSION_CI_VERIFIED",product_acceptance=False,admission_ci=dict(conclusion="success",source_sha=H,run_id=row["component_run"],receipt_sha256=row["component_receipt_sha256"]))
         row["i5_server_probe"]=P00_SPEC.copy();c.update(probe_scope=P00_SPEC.copy(),diagnostic_scope="P00_BULLET_NATIVE_PRODUCT_QA",transport="LOCALHOST_DEFAULT",stop_odom_reliability="RELIABLE",matched_collision_receipt_sha256=h)
         self.assertTrue(check_release(row,l,prior,P,R,H)["dds_stop_reliable"])
+        c["stop_odom_history_depth"]=32
+        with self.assertRaises((KeyError,ValueError)):check_release(row,l,prior,P,R,H)
+        i["p00_dds_recurrence"]=dict(status="CLOSED_PRE_GOAL_RELIABLE_DEPTH5_LOSS_ARCHIVE_VERIFIED",review_sha256="3065773c481da0ddc55a2f3289258043c55d2f3c81a5d817bee4a8663f673527",archive_sha256="8f6c50fd69e1d5c64319119b84ab783d83a2bd8ca15babac49f3535d0bbb5c4f",reported_lost=2,goals=0,root_cause="UNPROVEN",run_id="old")
+        c.update(prior_p00_red_review_sha256=i["p00_dds_recurrence"]["review_sha256"],retry_index=1)
+        self.assertEqual(check_release(row,l,prior,P,R,H)["stop_odom_history_depth"],32)
+        c["stop_odom_history_depth"]=64
+        with self.assertRaisesRegex(ValueError,"P00_HISTORY"):check_release(row,l,prior,P,R,H)
+        c.pop("stop_odom_history_depth")
         c["matched_collision_receipt_sha256"]="bad"
         with self.assertRaisesRegex(ValueError,"P00_ADMISSION"):check_release(row,l,prior,P,R,H)
         s=detector_source();self.assertIn("count%1000",s);self.assertNotIn("World4step",s);self.assertNotIn("CLOCK_THREAD_CPUTIME_ID",s)

@@ -47,6 +47,7 @@ def check_release(row,ledger,prior,pin,run,parent):
         from smartdish_mvp_i5_full_owner_probe import P00_SPEC
         need(i5==P00_SPEC and c.get("stop_odom_reliability")=="RELIABLE","P00_SCOPE")
         result["dds_stop_reliable"]=True
+        if c.get("stop_odom_history_depth") is not None:result["stop_odom_history_depth"]=c["stop_odom_history_depth"]
     return result
 def admit(env,pin,run,root=None):
     if not requested(env):return None

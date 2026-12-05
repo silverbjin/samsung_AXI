@@ -46,6 +46,14 @@ def main():
     physical=strict_physics(root,e,work);need(physical["strict_result"]["pass"],"P00 physical")
     cross_view=dict(source_sha=a.source,run_id=a.run,archive_sha256=h,phases=phases,review="PASS_DIAGNOSTIC_PHASE_JOIN",raw_stop_review=full["stop"])
     dds=inspect(root,a.archive,a.sidecar,cross_view,a.source,a.run)
+    release=js(work/"docs/reports/smartdish/e/performance/MVP_RUNTIME_LIGHTWEIGHT_STATE.json")["next"]["claim"]
+    depth=release.get("stop_odom_history_depth",5)
+    q=js(s/"mvp_stop_odom_ingress_receipt.json");g=js(s/"i5_dds_boundary.json")
+    pre=[x for x in g["snapshots"] if x.get("stage")=="PRE_ARM_AFTER_STARTUP_READY"]
+    need(len(pre)==1,"P00 depth graph stage")
+    sub=[x for x in pre[0]["topics"]["/odom"]["subscribers"] if x["node"]=="smartdish_mvp_stop_odom_ingress"]
+    need(q["requested_history_depth"]==depth and len(sub)==1 and sub[0]["qos"]["depth"]==depth,"P00 effective reader depth")
+    dds["stop_odom_history_depth"]=depth
     need(all(v is True for v in dds["checks"].values()) and dds["consumption"]["max_guard_age_s"]<=.3,"P00 DDS")
     n=sum(x["hi"]-x["lo"] for x in phases.values());d=sum(x["native_real_ns"] for x in phases.values())
     result=dict(scope="P00_BULLET_NATIVE_PRODUCT_QA_DIAGNOSTIC",review="PASS_P00_NATIVE_PRODUCT_QA_JOIN",source_sha=a.source,run_id=a.run,archive_sha256=h,terminal_sha256=sha(a.terminal),terminal=term,first_error=None,raw_hashes=hashes,phases=phases,native_active_aggregate=n/d,metric=full["metric"],existing_review=full,detector=detector,dds_cross=dds,strict_physics=physical,raw_stop_review=full["stop"],physical="HOLD",owner_acceptance="HOLD",goal_pass=False,product_acceptance=False)

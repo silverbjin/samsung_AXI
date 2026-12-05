@@ -49,6 +49,11 @@ def check_probe_release(spec,ledger,row,parent,run):
     if spec==P00_SPEC:
         c=ledger["next"]["claim"];d=i["p00_product_qa"];q=d["admission_ci"];m=i["matched_collision_result"];z=i["dds_active_route_closure"]
         need(m["status"]=="BULLET_MATCHED_EFFECT_OBSERVED" and m["receipt_sha256"]=="e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536" and z["status"]=="MITIGATION_VALIDATED_ACTIVE_ROUTE_ONLY" and d["status"]=="ADMISSION_CI_VERIFIED" and d["product_acceptance"] is False and q["conclusion"]=="success" and q["source_sha"]==parent and q["run_id"]==row["component_run"] and q["receipt_sha256"]==row["component_receipt_sha256"] and c["diagnostic_scope"]=="P00_BULLET_NATIVE_PRODUCT_QA" and c["transport"]=="LOCALHOST_DEFAULT" and c["stop_odom_reliability"]=="RELIABLE" and c["matched_collision_receipt_sha256"]==m["receipt_sha256"],"P00_ADMISSION")
+        depth=c.get("stop_odom_history_depth",5)
+        need(type(depth) is int and depth in (5,32),"P00_HISTORY")
+        if depth==32:
+            z=i["p00_dds_recurrence"]
+            need(z["status"]=="CLOSED_PRE_GOAL_RELIABLE_DEPTH5_LOSS_ARCHIVE_VERIFIED" and z["review_sha256"]=="3065773c481da0ddc55a2f3289258043c55d2f3c81a5d817bee4a8663f673527" and z["archive_sha256"]=="8f6c50fd69e1d5c64319119b84ab783d83a2bd8ca15babac49f3535d0bbb5c4f" and z["reported_lost"]==2 and z["goals"]==0 and z["root_cause"]=="UNPROVEN" and c["prior_p00_red_review_sha256"]==z["review_sha256"] and c["run_id"]!=z["run_id"] and c["retry_index"]==1,"P00_D05_ADMISSION")
     red=i["full_owner_startup_red"]
     need(red["review_sha256"]==SPEC["startup_red_review_sha256"] and red["status"]=="CLOSED_STARTUP_RED_NO_GOAL_ARCHIVE_VERIFIED" and red["goals"]==0 and red["missing"]==["amcl","map","tf"] and red["product_acceptance"] is False,"STARTUP_RED")
     c=ledger["next"]["claim"]
