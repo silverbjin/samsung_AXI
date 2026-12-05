@@ -2511,6 +2511,25 @@
         "next_detail": "LCP_GROUP_DIMENSION_AND_PRIMARY_FALLBACK_ATTRIBUTION",
         "automatic_terminal_join": false,
         "product_acceptance": false
+      },
+      "lcp_group_attribution": {
+        "status": "LCP_DIMENSION_TRACE_PASS_PHYSICAL_HOLD",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_dart_lcp_group.json",
+        "report": "docs/reports/tasks/2026-12-05_MVP_I5_DART_LCP_GROUP_KO.md",
+        "source_sha": "54b308fb5698b8ede41e0f62f3880a46d627fc3f",
+        "review_sha256": "20bedbe66a9ca30ee1896e340386fb93ff5cf421d8a655cc42af3bda187031b7",
+        "empty_dim": 20,
+        "loaded_dim": 93.65,
+        "loaded_max_dim": 95,
+        "dantzig_fail": 0,
+        "pgs_calls": 0,
+        "group_cpu_delta_us": 386.630884,
+        "dantzig_cpu_delta_us": 132.702224,
+        "group_other_delta_us": 253.92866,
+        "formal_baab": "HOLD_INCOMPLETE",
+        "next_detail": "LCP_ASSEMBLY_IMPULSE_ATTRIBUTION_AND_FULL_SERVER_BUDGET",
+        "automatic_terminal_join": false,
+        "product_acceptance": false
       }
     }
   },
