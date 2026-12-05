@@ -19,14 +19,19 @@ def verify(raw,ledger,pin,job):
     ident=dict(kind="i5_full_owner_terminal",job=job,claim_id=c["id"],run_id=c["run_id"])
     p00=c.get("diagnostic_scope")=="P00_BULLET_NATIVE_PRODUCT_QA"
     p01=p00 and c.get("p01_contact_native") is True
+    p02=p01 and "p02_solver_affinity" in c
     if p01 and r["review"]=="PASS_P01_CONTACT_NATIVE_DIAGNOSTIC_JOIN":
         need(set(r["phases"])=={"TO_TABLE","TO_RETURN","TO_HOME"} and r["detector"]["detector"]=="bullet" and r["terminal"]["exit_code"]==0 and r["first_error"] is None,"P01_PHASE")
         need(r["metric"]["result"] in ("RTF80_METRIC_PASS","RTF80_TARGET_NOT_MET") and all(v is True for v in r["dds_cross"]["checks"].values()) and r["strict_physics"]["strict_result"]["pass"] is True,"P01_QA")
         q=r["contact_projection"]["receipt"]
         need(q["complete"] is True and q["projection_kind"]==2 and q["failed"]==0 and q["decoded"]==q["attempted"]>0 and r["contact_projection"]["rows"]>0 and type(r["effective_qos_verified"]) is bool,"P01_CONTACT")
         expected="I5_P01_RTF80_OFF_REVIEW" if r["metric"]["result"]=="RTF80_METRIC_PASS" else "I5_P01_CONTACT_NATIVE_COMPARISON_REVIEW"
+        if p02:
+            z=r["solver_affinity"];need(c["p02_solver_affinity"]==z["topology"]["pair"]==[12,13] and z["rows"]>0 and all(x in (12,13) for x in z["observed_cpus"]) and all(x>0 for x in z["active_window_samples"].values()),"P02_AFFINITY")
+            expected="I5_P02_RTF80_OFF_REVIEW" if r["metric"]["result"]=="RTF80_METRIC_PASS" else "I5_P02_SOLVER_AFFINITY_COMPARISON_REVIEW"
         need(e["next_detail"]==expected,"P01_NEXT")
         nxt=dict(classification="P01_CONTACT_NATIVE_DIAGNOSTIC_REVIEW",native_active_aggregate=r["native_active_aggregate"],metric=r["metric"],effective_qos_verified=r["effective_qos_verified"],contact_projection=r["contact_projection"])
+        if p02:nxt.update(classification="P02_SOLVER_AFFINITY_DIAGNOSTIC_REVIEW",solver_affinity=r["solver_affinity"])
     elif p00 and not p01 and r["review"]=="PASS_P00_NATIVE_PRODUCT_QA_JOIN":
         need(set(r["phases"])=={"TO_TABLE","TO_RETURN","TO_HOME"} and r["detector"]["detector"]=="bullet" and r["terminal"]["exit_code"]==0 and r["first_error"] is None,"P00_PHASE")
         need(r["metric"]["result"] in ("RTF80_METRIC_PASS","RTF80_TARGET_NOT_MET") and all(v is True for v in r["dds_cross"]["checks"].values()) and r["strict_physics"]["strict_result"]["pass"] is True,"P00_QA")
@@ -41,7 +46,7 @@ def verify(raw,ledger,pin,job):
         need(r["review"].startswith("HOLD"),"I5_FULL_RESULT")
         nxt=dict(classification="REVIEW_ACTUAL_TERMINAL_RED_WITHOUT_REPEATING_SUCCESSFUL_PHASES",first_error=r.get("first_error"),review_error=r.get("review_error"))
     if p00 and r["review"].startswith("HOLD"):
-        need(e["next_detail"]==("I5_P01_TERMINAL_RED_REVIEW" if p01 else "I5_P00_TERMINAL_RED_REVIEW"),"P00_RED_NEXT")
+        need(e["next_detail"]==("I5_P02_TERMINAL_RED_REVIEW" if p02 else ("I5_P01_TERMINAL_RED_REVIEW" if p01 else "I5_P00_TERMINAL_RED_REVIEW")),"P00_RED_NEXT")
     if not p00 and c["probe_scope"].get("collision_detector")=="bullet":
         comp=r.get("bullet_comparison",{})
         need(e["next_detail"] in ("I5_BULLET_FULL_OWNER_COMPARISON_REVIEW","I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"),"BULLET_NEXT")
