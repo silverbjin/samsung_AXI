@@ -17,14 +17,23 @@ def verify(raw,ledger,pin,job):
     i=ledger["integrated_profile"]["i5"]["full_owner_terminal"]
     need(ledger["next"]==dict(status=NEXT,claim=None,job=None) and ledger["owner_acceptance"]=="HOLD" and ledger["goal_pass"] is False and ledger["product_acceptance"] is False and i["review_sha256"]==e["review_sha256"] and i["job_id"]==job and i["next_detail"]==e["next_detail"],"I5_FULL_LEDGER")
     ident=dict(kind="i5_full_owner_terminal",job=job,claim_id=c["id"],run_id=c["run_id"])
-    if r["review"]=="PASS_DIAGNOSTIC_PHASE_JOIN":
+    p00=c.get("diagnostic_scope")=="P00_BULLET_NATIVE_PRODUCT_QA"
+    if p00 and r["review"]=="PASS_P00_NATIVE_PRODUCT_QA_JOIN":
+        need(set(r["phases"])=={"TO_TABLE","TO_RETURN","TO_HOME"} and r["detector"]["detector"]=="bullet" and r["terminal"]["exit_code"]==0 and r["first_error"] is None,"P00_PHASE")
+        need(r["metric"]["result"] in ("RTF80_METRIC_PASS","RTF80_TARGET_NOT_MET") and all(v is True for v in r["dds_cross"]["checks"].values()) and r["strict_physics"]["strict_result"]["pass"] is True,"P00_QA")
+        expected="I5_P00_RTF80_OFF_REVIEW" if r["metric"]["result"]=="RTF80_METRIC_PASS" else "I5_P00_NEXT_OPTIMIZATION_SELECTION"
+        need(e["next_detail"]==expected,"P00_NEXT")
+        nxt=dict(classification="P00_NATIVE_PRODUCT_QA_REVIEW",native_active_aggregate=r["native_active_aggregate"],metric=r["metric"],detector=r["detector"])
+    elif r["review"]=="PASS_DIAGNOSTIC_PHASE_JOIN" and not p00:
         need(set(r["phases"])=={"TO_TABLE","TO_RETURN","TO_HOME"} and all("main_cpu_us" in x for x in r["phases"].values()),"I5_FULL_PHASE")
         t=r["phases"]["TO_RETURN"]
         nxt=dict(classification="SELECT_SAFE_OPTIMIZATION_FROM_FULL_OWNER_PHASE_COST",return_main_cpu_us=t["main_cpu_us"],return_physics_cpu_us=t["physics_cpu_us"],return_outside_physics_cpu_us=t["main_outside_physics_cpu_us"],return_scheduler_wait_us=t["scheduler"]["wait_ns"],return_raw_rtf=t["raw_rtf"])
     else:
         need(r["review"].startswith("HOLD"),"I5_FULL_RESULT")
         nxt=dict(classification="REVIEW_ACTUAL_TERMINAL_RED_WITHOUT_REPEATING_SUCCESSFUL_PHASES",first_error=r.get("first_error"),review_error=r.get("review_error"))
-    if c["probe_scope"].get("collision_detector")=="bullet":
+    if p00 and r["review"].startswith("HOLD"):
+        need(e["next_detail"]=="I5_P00_TERMINAL_RED_REVIEW","P00_RED_NEXT")
+    if not p00 and c["probe_scope"].get("collision_detector")=="bullet":
         comp=r.get("bullet_comparison",{})
         need(e["next_detail"] in ("I5_BULLET_FULL_OWNER_COMPARISON_REVIEW","I5_BULLET_FULL_OWNER_TERMINAL_RED_SCOPE_REVIEW"),"BULLET_NEXT")
         nxt["classification"]="REVIEW_BULLET_COMPARISON_WITH_EXISTING_ODE_REFERENCE" if r["review"]=="PASS_DIAGNOSTIC_PHASE_JOIN" else "REVIEW_BULLET_ACTUAL_RED"
