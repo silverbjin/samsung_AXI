@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "MVP_I5_P04_ADMITTED_NOT_DISPATCHED",
+    "next": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -3024,14 +3024,14 @@
       "product_acceptance": false
     },
     "i5_full_owner_direct_job": {
-      "job_id": "job_ac0ed84206c9",
-      "claim_id": "MVP_I5_P03_20261205T232828Z-430",
-      "run_id": "20261205T232828Z-430",
+      "job_id": "job_0b8e963c2130",
+      "claim_id": "MVP_I5_P04_20261205T234553Z-431",
+      "run_id": "20261205T234553Z-431",
       "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-      "source_sha": "c42f2a2d2ba0bb70bfe123b56bad491f876a1641",
-      "tested_source_sha": "18fd6efdd444ef67acce576da322d16019a33c09",
-      "product_wait_commit": "c77ffe43e8fe1742bca64049dfaac41aaec83f21",
-      "status": "CLOSED_DIAGNOSTIC_TERMINAL",
+      "source_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893",
+      "tested_source_sha": "2d760bd97994adbbe6579c5494ea7eb6d0a11474",
+      "product_wait_commit": "c9e28a07388e4a2d4ef0d8957ca130baec091531",
+      "status": "WAIT_TERMINAL_JOIN",
       "collision_detector": "bullet",
       "diagnostic_scope": "P00_BULLET_NATIVE_PRODUCT_QA",
       "p01_contact_native": true,
@@ -3039,14 +3039,12 @@
         12,
         13
       ],
-      "p03_nav_composition": true,
+      "p04_launch_partition": true,
       "stop_odom_history_depth": 32,
       "p01_odom_writer_depth": 64,
       "dispatch_authorized": false,
       "product_acceptance": false,
-      "closed": true,
-      "review_sha256": "c284d2f6fd457ab77bd685c04f40ddc7c3bd81d9c36fd75feeae3cee82f894a4",
-      "product_commit": "1c21027b89605830745f184dc14155fad6e27362"
+      "closed": false
     },
     "i5_full_owner_startup_red": {
       "job_id": "job_81571bf99f75",
@@ -4195,12 +4193,13 @@
       "product_acceptance": false
     },
     "i5_p04_launch_partition": {
-      "status": "ADMISSION_CI_VERIFIED",
+      "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
       "source_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893",
       "product_acceptance": false,
       "tested_source_sha": "2d760bd97994adbbe6579c5494ea7eb6d0a11474",
       "run_id": "20261205T234553Z-431",
-      "component_run": 47584041336
+      "component_run": 47584041336,
+      "job_id": "job_0b8e963c2130"
     }
   }
 }
