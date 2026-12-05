@@ -2510,6 +2510,35 @@
       "solver_cpu_delta_us": 445.16290599999996,
       "dispatch_authorized": false,
       "product_acceptance": false
+    },
+    "i5_diagnostic_receiver_verification": {
+      "scope": "DIAGNOSTIC_ONLY",
+      "event_id": "5b63828d7d6330eac18211ba9250db33b5841c13f2a0735e423906953d9e7fde",
+      "product_commit": "478c83ba4aded64f50479ee8ecca2558f15ca214",
+      "controller_ack_commit": "c15219b3572fae22661f467b9a597dca75ed3368",
+      "first": {
+        "run_id": 47477019400,
+        "artifact_id": 15913689644,
+        "zip_sha256": "0dd176fdb61be631e229bf599c034ac0cdab6477bf885364094bfcc4fbdbca75",
+        "receipt_sha256": "d3e04e4f8593313af24f8a2624037193587c43ba2ce7297a5bb7041a376dd09d",
+        "state": "I5_DIRECT_REVIEW_MIRRORED"
+      },
+      "duplicate": {
+        "run_id": 47477265875,
+        "artifact_id": 15913839890,
+        "zip_sha256": "079b8182dfb349b99260fc0b6a1ef4aec7af97e57908b45b59dbd414e662d450",
+        "receipt_sha256": "038cbf99505d3adab08ebd7d2702c31f58112f7974ce3c8ee6e49e990555fa54",
+        "state": "DUPLICATE_NOOP",
+        "both_heads_unchanged": true
+      },
+      "restart_after_commit_before_ack": "UNIT_TEST_PASS",
+      "fresh_receiver_redelivery": "ACTUAL_PASS",
+      "crash_injection_live": "NOT_RUN",
+      "automatic_producer_dispatch": "NOT_VERIFIED",
+      "actual_successor_dispatch": "NOT_VERIFIED",
+      "physical": "HOLD",
+      "product_acceptance": false,
+      "dispatch_authorized": false
     }
   }
 }
