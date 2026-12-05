@@ -340,7 +340,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         fps=frame_rate(os.environ)
         if fps==10:evidence["qw02_rviz_fps"]=fps
         i5_probe=i3_route is not None and i3_route.get("i5_server_probe") is not None
-        launch_file,launch_manifest=prepare_launch_overlay(static/"launch_overlay",map_path if a.motion else None,explicit_nav_start=product_session is not None,passive_rviz=passive,rviz_fps=fps,explicit_localization_start=p3_route or i5_probe)
+        launch_file,launch_manifest=prepare_launch_overlay(static/"launch_overlay",map_path if a.motion else None,explicit_nav_start=product_session is not None,passive_rviz=passive,rviz_fps=fps,explicit_localization_start=p3_route or i5_probe,nav_composition=bool(i3_route and i3_route.get("p03_nav_composition") is True))
         evidence["launch_overlay"]=launch_manifest
         cmd=["ros2","launch",str(launch_file),"gui:=false" if owner is None else "gui:=true",
              "robot_sdf:="+str(robot),"world_file:="+str(static/"world.sdf"),"bridge_config:="+str(bridgefile),

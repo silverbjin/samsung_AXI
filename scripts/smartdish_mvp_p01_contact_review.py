@@ -91,6 +91,26 @@ def main():
     n=sum(x["hi"]-x["lo"] for x in phases.values());d=sum(x["native_real_ns"] for x in phases.values())
     result=dict(scope="P01_BULLET_CONTACT_NATIVE_DIAGNOSTIC",review="PASS_P01_CONTACT_NATIVE_DIAGNOSTIC_JOIN",contact_projection=contact,effective_qos_verified=known,source_sha=a.source,run_id=a.run,archive_sha256=h,terminal_sha256=sha(a.terminal),terminal=term,first_error=None,raw_hashes=hashes,phases=phases,native_active_aggregate=n/d,metric=full["metric"],existing_review=full,detector=detector,dds_cross=dds,strict_physics=physical,raw_stop_review=full["stop"],physical="HOLD",owner_acceptance="HOLD",goal_pass=False,product_acceptance=False)
     if affinity is not None:result.update(scope="P02_SOLVER_AFFINITY_DIAGNOSTIC",solver_affinity=affinity)
+    if release.get("p03_nav_composition") is True:
+        import ast,re
+        o=s/"static/launch_overlay";lm=js(o/"launch_overlay_manifest.json")
+        cfg=lm["nav_composition"]
+        need(lm==e["launch_overlay"] and cfg==dict(scope="OFFICIAL_NAV2_CONTAINER_ONLY",use_composition=True,intra_process_override=False,explicit_nav_start=True,explicit_localization_start=True,product_acceptance=False),"P03 launch manifest")
+        generated=(o/"restaurant.launch.py").read_text()
+        need(sha(o/"restaurant.launch.py")==lm["restaurant"]["generated_sha256"] and generated.count("'use_composition':'True'")==2 and "'use_composition':'False'" not in generated,"P03 generated launch")
+        text=(s/"launch.log").read_text(errors="replace")
+        starts=re.findall(r"\[INFO\] \[([^\]]+)\]: process started with pid \[(\d+)\]",text)
+        containers=[x for x in starts if x[0].startswith("component_container_isolated-") or x[0].startswith("nav2_container-")]
+        from smartdish_a04_launch_overlay import NAV_MANAGED_NODES
+        managed=NAV_MANAGED_NODES+["map_server","amcl","lifecycle_manager_navigation","lifecycle_manager_localization"]
+        separate=[x for x in starts if any(x[0].startswith(n+"-") for n in managed)]
+        # The dedicated clearance map and manager remain separate, as before.
+        need(len(containers)==1 and len(separate)<=2 and all(x[0].startswith(("map_server-","lifecycle_manager-")) for x in separate),"P03 actual process layout")
+        res=js(s/"architecture_shadow/resource_receipt.json");need(res["samples"]>0 and res["error"] is None,"P03 resources")
+        samples=[json.loads(x) for x in (s/"architecture_shadow/resource_samples.jsonl").read_text().splitlines() if x]
+        pid=int(containers[0][1]);counts={k:sum(v["steady_lo"]<=x["steady_ns"]<=v["steady_hi"] and any(y["pid"]==pid and y["comm"].startswith("component_conta") for y in x["processes"]) for x in samples) for k,v in phases.items()}
+        need(all(x>0 for x in counts.values()),"P03 live container coverage")
+        result.update(scope="P03_NAV_COMPOSITION_DIAGNOSTIC",nav_composition=dict(config=cfg,container_pid=pid,launch_name=containers[0][0],active_window_samples=counts,standalone_managed=separate,scope="ACTUAL_OFFICIAL_CONTAINER_NO_IPC_OVERRIDE"))
     need(not a.out.exists(),"P00 review exists");a.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     print(json.dumps(dict(review=result["review"],native_active_aggregate=result["native_active_aggregate"],metric=result["metric"],detector=detector,review_sha256=sha(a.out))))
 if __name__=="__main__":main()

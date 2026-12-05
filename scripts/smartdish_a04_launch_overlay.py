@@ -87,7 +87,24 @@ def patch_localization_autostart(source):
     result="".join(lines);ast.parse(result)
     return result
 
-def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False,passive_rviz=False,rviz_fps=30,explicit_localization_start=False):
+def patch_nav_composition(source):
+    """Change only the two exact restaurant Nav2 bringup arguments."""
+    tree=ast.parse(source);targets=[]
+    for n in ast.walk(tree):
+        if not isinstance(n,ast.Dict):continue
+        for k,v in zip(n.keys,n.values):
+            if isinstance(k,ast.Constant) and k.value=="use_composition":
+                if not isinstance(v,ast.Constant) or v.value!="False":raise RuntimeError("P03_COMPOSITION_PREIMAGE")
+                targets.append(v)
+    if len(targets)!=2:raise RuntimeError("P03_COMPOSITION_COUNT")
+    lines=source.splitlines(keepends=True)
+    for v in sorted(targets,key=lambda z:(z.lineno,z.col_offset),reverse=True):
+        if v.lineno!=v.end_lineno:raise RuntimeError("P03_COMPOSITION_MULTILINE")
+        i=v.lineno-1;lines[i]=lines[i][:v.col_offset]+repr("True")+lines[i][v.end_col_offset:]
+    result="".join(lines);ast.parse(result)
+    return result
+
+def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False,passive_rviz=False,rviz_fps=30,explicit_localization_start=False,nav_composition=False):
     if rviz_fps!=30 and not passive_rviz:raise ValueError("QW02_RVIZ_REQUIRES_PASSIVE")
     from ament_index_python.packages import get_package_share_directory
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
@@ -112,6 +129,9 @@ def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False,pas
     old="os.path.join(nav,'launch','bringup_launch.py')"
     if sources["restaurant"].count(old)!=2:raise RuntimeError("RESTAURANT_LAUNCH_SOURCE_DRIFT")
     patched["restaurant"]=sources["restaurant"].replace(old,repr(str(generated["nav_bringup"])))
+    if nav_composition:
+        if not explicit_nav_start or not explicit_localization_start:raise ValueError("P03_REQUIRES_EXPLICIT_LIFECYCLE")
+        patched["restaurant"]=patch_nav_composition(patched["restaurant"])
     if clearance_map is not None:
         # AMCL stays on /map. A dedicated lifecycle-managed static map supplies
         # global costmap only; never publish two maps to the same ROS topic.
@@ -140,6 +160,7 @@ def prepare_launch_overlay(out,clearance_map=None,*,explicit_nav_start=False,pas
         (out/(k+".diff")).write_text("".join(difflib.unified_diff(sources[k].splitlines(True),patched[k].splitlines(True),fromfile=str(originals[k]),tofile=str(generated[k]))))
         manifest[k]={"installed_path":str(originals[k]),"source_sha256":sha256(sources[k].encode()).hexdigest(),"generated_sha256":sha256(patched[k].encode()).hexdigest()}
         if originals[k].read_text()!=sources[k]:raise RuntimeError("INSTALLED_SOURCE_MUTATED")
+    if nav_composition:manifest["nav_composition"]=dict(scope="OFFICIAL_NAV2_CONTAINER_ONLY",use_composition=True,intra_process_override=False,explicit_nav_start=True,explicit_localization_start=True,product_acceptance=False)
     if rviz_receipt is not None:manifest["passive_rviz"]=rviz_receipt
     (out/"launch_overlay_manifest.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
     return generated["restaurant"],manifest

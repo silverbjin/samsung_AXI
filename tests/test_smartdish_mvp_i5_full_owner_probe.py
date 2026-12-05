@@ -67,6 +67,16 @@ class ProbeTests(unittest.TestCase):
         i["p02_solver_affinity"]=dict(i["p01_contact_native"],prior_review_sha256=c["p02_prior_review_sha256"],comparison_sha256=c["p02_comparison_sha256"],component_topology="OWNER_16CPU_8_SMT_PAIRS")
         i["next_detail"]="I5_P02_SOLVER_AFFINITY_ADMISSION"
         self.assertEqual(check_release(row,l,prior,P,R,H)["p02_solver_affinity"],[12,13])
+        c.update(p03_nav_composition=True,p03_prior_review_sha256="4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41",p03_comparison_sha256="b5adc2374467e9210c5ce6d14543d77144712aee52bc0d5ebe7a55bfc273b309")
+        i["p02_solver_affinity"].update(review_sha256=c["p03_prior_review_sha256"],run_id="p02-old")
+        i["p02_affinity_comparison"]=dict(receipt_sha256=c["p03_comparison_sha256"],decision="RETAIN_P02_DIAGNOSTIC_FOR_P03_NOT_DEFAULT_PROMOTION",dds_zero_loss=True,physical_derivative_pass=True)
+        i["p03_nav_composition"]=dict(i["p02_solver_affinity"],p03_prior_review_sha256=c["p03_prior_review_sha256"],p03_comparison_sha256=c["p03_comparison_sha256"],component_overlay_scope="OFFICIAL_NAV2_CONTAINER_ONLY")
+        i["next_detail"]="I5_P03_NAV_COMPOSITION_ADMISSION"
+        self.assertTrue(check_release(row,l,prior,P,R,H)["p03_nav_composition"])
+        c["p03_nav_composition"]=False
+        with self.assertRaisesRegex(ValueError,"P03_COMPOSITION_ADMISSION"):check_release(row,l,prior,P,R,H)
+        for k in ("p03_nav_composition","p03_prior_review_sha256","p03_comparison_sha256"):c.pop(k)
+        i["next_detail"]="I5_P02_SOLVER_AFFINITY_ADMISSION"
         c["p02_solver_affinity"]=[0,1]
         with self.assertRaisesRegex(ValueError,"P02_AFFINITY_ADMISSION"):check_release(row,l,prior,P,R,H)
         for k in ("p02_solver_affinity","p02_prior_review_sha256","p02_comparison_sha256"):c.pop(k)
