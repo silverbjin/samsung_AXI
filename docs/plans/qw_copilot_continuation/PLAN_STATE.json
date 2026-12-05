@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "WAIT_MVP_I5_DDS_ACTUAL_LOAD_TERMINAL_JOIN",
+    "next": "READY_MVP_I5_DDS_D01_ACTUAL_PRODUCT_INSTRUMENTATION",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -2906,7 +2906,7 @@
       "automatic_terminal_join": false,
       "product_acceptance": false
     },
-    "i5_next_detail": "I5_DDS_ACTUAL_LOAD_TRANSPORT_QUALIFICATION",
+    "i5_next_detail": "D01_ACTUAL_PRODUCT_STARTUP_DDS_MINIMAL_INSTRUMENTATION",
     "i5_gui_rx_direct_job": {
       "job_id": "job_4c1d4a3e6e17",
       "claim_id": "I5_GUI_RX_B_52f3a6c_20261205",
@@ -3308,11 +3308,28 @@
       "claim_id": "I5_DDS_ACTUAL_LOAD_f791178",
       "source_sha": "f79117807f8bc27dd4de783d5060fcb312a84cbc",
       "product_wait_commit": "b2e48bb5f89461b9354cc02dd2b23f678f25ac49",
-      "status": "WAIT_TERMINAL_JOIN",
+      "status": "CLOSED_BOTH_ARMS_EXACT_NO_MOTION_ROOT_CAUSE_UNPROVEN",
       "scope": "I5_ARCHIVED_LOADED_DDS_TRANSPORT_NO_MOTION",
       "motion_authorized": false,
       "dispatch_authorized": false,
-      "product_acceptance": false
+      "product_acceptance": false,
+      "closed": true,
+      "exit_code": 0,
+      "product_commit": "ae40cae7c5c6dc873a1121c43d25f808dc3c6d58",
+      "receipt_sha256": "44732cdcba1f87ec147e41cd8a664a61701d51a6ef01e7e59f385c824f8faf92",
+      "raw_hashes_verified": 128,
+      "root_cause": "UNPROVEN",
+      "next": "READY_MVP_I5_DDS_D01_ACTUAL_PRODUCT_INSTRUMENTATION",
+      "automatic_terminal_join": false
+    },
+    "i5_dds_d00": {
+      "status": "READ_ONLY_BOUNDARY_PARTIAL_CAUSALITY_UNPROVEN",
+      "product_commit": "ae40cae7c5c6dc873a1121c43d25f808dc3c6d58",
+      "report": "docs/reports/tasks/2026-12-05_MVP_I5_DDS_D00_BOUNDARY_KO.md",
+      "next": "READY_MVP_I5_DDS_D01_ACTUAL_PRODUCT_INSTRUMENTATION",
+      "dispatch_authorized": false,
+      "product_acceptance": false,
+      "ai_calls": 0
     }
   }
 }
