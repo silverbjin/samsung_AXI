@@ -55,6 +55,10 @@ def arm(node,root,binary,rows,candidate):
             time.sleep(.02)
         need(node.count_publishers("/cmd_vel")==0 and node.count_publishers("/cmd_vel_smoothed")==0,"no motion")
         ing.start()
+        # Reuse the actual product startup settle duration before replay.
+        end=time.monotonic()+.25
+        while time.monotonic()<end:
+            ing.drain();time.sleep(.001)
         def publish():
             origin=rows[0][2];start=time.monotonic_ns()
             try:
@@ -86,7 +90,7 @@ def arm(node,root,binary,rows,candidate):
     return result
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("binary",type=pathlib.Path);p.add_argument("out",type=pathlib.Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("binary",type=pathlib.Path);p.add_argument("out",type=pathlib.Path);p.add_argument("--candidate-only",action="store_true");a=p.parse_args()
     need(os.getuid()!=0 and os.environ.get("ROS_DOMAIN_ID")=="231" and os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST","isolated scope")
     import fcntl
     lock=pathlib.Path.home()/".local/state/smartdish-rtf-stage-evidence/delegated-d.lock"
@@ -97,7 +101,7 @@ def main():
     try:
         time.sleep(.5)
         need(node.get_node_names_and_namespaces()==[("d07_component_writer","/")],"foreign participant")
-        result={"scope":"P05_PRE_GOAL_CDR_REPLAY_ONLY","archive_sha256":ARCHIVE,"spool_sha256":SPOOL,"binary_sha256":sha(a.binary),"writer_clock_depth_assumption":10,"writer_clock_reliability":"RELIABLE","baseline":arm(node,a.out/"baseline",a.binary,rows,False),"candidate":arm(node,a.out/"candidate",a.binary,rows,True),"root_cause":"UNPROVEN","product_acceptance":False,"motion_authorized":False}
+        result={"scope":"P05_PRE_GOAL_CDR_REPLAY_ONLY","archive_sha256":ARCHIVE,"spool_sha256":SPOOL,"binary_sha256":sha(a.binary),"startup_settle_s":.25,"writer_clock_depth_assumption":10,"writer_clock_reliability":"RELIABLE","baseline":None if a.candidate_only else arm(node,a.out/"baseline",a.binary,rows,False),"candidate":arm(node,a.out/"candidate",a.binary,rows,True),"root_cause":"UNPROVEN","product_acceptance":False,"motion_authorized":False}
         (a.out/"receipt.json").write_text(json.dumps(result,indent=2)+"\n")
         print(json.dumps(result),flush=True)
         need(result["candidate"]["pass"],"D07 candidate HOLD")
