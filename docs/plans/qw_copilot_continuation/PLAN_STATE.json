@@ -1351,7 +1351,7 @@
   },
   "mvp_runtime_lightweight": {
     "rtf80_off_acceptance_a01": {
-      "status": "A01_RUNTIME_WIRING_CI_JOIN_PASS_A02_PENDING",
+      "status": "A01_A02_QUALIFIED_MANUAL_OWNER_RELEASE_READY",
       "scope": "READ_ONLY_NO_MOTION",
       "reference_release_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
       "component_tests": 14,
@@ -1363,7 +1363,7 @@
       "dispatch_authorized": false,
       "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_profile_contract_20261206.json",
       "report": "docs/reports/tasks/2026-12-06_MVP_OFF_ACCEPTANCE_A01_PROFILE_CONTRACT_KO.md",
-      "next_detail": "A02_STRICT_PHYSICAL_AND_INDEPENDENT_QA",
+      "next_detail": "A03_MANUAL_OWNER_RUN",
       "ci_join": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_profile_ci_47664889644.json",
       "ci_source_sha": "ba17df5580d22311a173350293edfe27b5315a94",
       "ci_run_id": 47664889644,
@@ -1390,7 +1390,25 @@
         47667156284
       ],
       "wiring_ci_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_wiring_ci_47667156429.json",
-      "product_wiring_join_sha": "5d4ab622d2da8a54ac7f56f47f6befedd61f6ed1"
+      "product_wiring_join_sha": "5d4ab622d2da8a54ac7f56f47f6befedd61f6ed1",
+      "a02": "PASS_INDEPENDENT_QUALIFICATION",
+      "a02_reference_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a02_run435_strict_b_20261207.json",
+      "a02_report": "docs/reports/tasks/2026-12-07_MVP_OFF_ACCEPTANCE_A02_STRICT_QA_KO.md",
+      "qualified_code_sha": "ebd470ea22c00d4ef9a13200d861d56df35a0f9b",
+      "a02_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a02_qualification_20261207.json",
+      "a02_receipt_sha256": "e9ef923b0c94b2df8c694287e29b4cf765de634ecf682eb9d057989b716d5683",
+      "a02_ci_runs": [
+        47668309760,
+        47667951408,
+        47667951462
+      ],
+      "a03_guide": "docs/reports/tasks/2026-12-07_MVP_OFF_ACCEPTANCE_A03_MANUAL_OWNER_GUIDE_KO.md",
+      "formal_archive_qa": "PENDING_A03",
+      "a03": "MANUAL_OWNER_RUN_REQUIRED",
+      "manual_release": "docs/reports/smartdish/e/performance/MVP_OFF_ACCEPTANCE_RELEASE.json",
+      "manual_owner_only": true,
+      "product_qualification_sha": "fdb967054bee48d780b9395f65491647a5131df1",
+      "manual_release_sha": "fc5922b05bed5306ab81979674c5f1ff1a33e6b4"
     },
     "scope": "MVP_LIGHT_RUNTIME",
     "product_branch": "feat/smartdish-mvp-runtime-lightweight",
@@ -1403,7 +1421,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "RTF80_ACHIEVED_OFF_ACCEPTANCE_PREPARATION",
-    "next": "READY_MVP_OFF_ACCEPTANCE_PROFILE_PREPARATION",
+    "next": "READY_MVP_OFF_MANUAL_OWNER_ACCEPTANCE",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
