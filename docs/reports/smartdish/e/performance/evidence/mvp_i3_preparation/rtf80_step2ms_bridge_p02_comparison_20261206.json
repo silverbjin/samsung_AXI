@@ -1,0 +1,59 @@
+{
+  "scope": "READ_ONLY_P02_VS_2MS_SPLIT_PRODUCT_OBSERVED_COMPARISON_NOT_SINGLE_FACTOR",
+  "static_match": {
+    "static/world.sdf": true,
+    "static/geometry.json": true,
+    "static/live_bridge.yaml": true,
+    "static/live_nav2.yaml": true,
+    "static/transfer_robot.sdf": true,
+    "static/localization.yaml": true,
+    "static/localization.pgm": true,
+    "static/candidate.pgm": true
+  },
+  "route_match": {
+    "TO_TABLE": {
+      "start_m": 0.0013434933971568637,
+      "end_m": 0.046810648443278265,
+      "max_resampled_m": 0.06552104511357017,
+      "length_relative": 0.012168778720137777,
+      "matched": true,
+      "p02_length_m": 5.379057180493073,
+      "candidate_length_m": 5.445320075552799,
+      "p02_samples": 43634,
+      "candidate_samples": 22355
+    },
+    "TO_RETURN": {
+      "start_m": 0.04679213336840431,
+      "end_m": 0.07815315879781441,
+      "max_resampled_m": 0.15130168958071086,
+      "length_relative": 0.017585508802758318,
+      "matched": true,
+      "p02_length_m": 6.949966615016624,
+      "candidate_length_m": 7.074373064822049,
+      "p02_samples": 63744,
+      "candidate_samples": 34933
+    },
+    "TO_HOME": {
+      "start_m": 0.07812401523153056,
+      "end_m": 0.12086362991249709,
+      "max_resampled_m": 0.20788033141774367,
+      "length_relative": 0.006594671767140312,
+      "matched": false,
+      "p02_length_m": 3.2139854852055785,
+      "candidate_length_m": 3.2353213676866877,
+      "p02_samples": 51767,
+      "candidate_samples": 26083
+    }
+  },
+  "delta_pp": {
+    "TO_TABLE": 24.82030145137719,
+    "TO_RETURN": 34.28363164280446,
+    "TO_HOME": 23.364456947205014,
+    "ALL_ACTIVE": 28.42211881854756
+  },
+  "p02_archive": "bfbaf8aadb58aeec17e7ef7f753d42218fd69ddbafe7064c1593e0250156d5b0",
+  "candidate_archive": "b5d58a340a4ce3b7047549669b4b117f1437378d66e65662958bcdb9c405b9d3",
+  "p02_review": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41",
+  "candidate_review": "eb67a8eb97d8aedf28666b81e4922728c931aa93b4198a8d26c70ea01b56d8b7",
+  "product_acceptance": false
+}
