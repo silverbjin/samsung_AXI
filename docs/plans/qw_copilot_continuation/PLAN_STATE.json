@@ -2906,7 +2906,7 @@
       "automatic_terminal_join": false,
       "product_acceptance": false
     },
-    "i5_next_detail": "I5_RTF80_R02_P05_PARKED_R03_PROFILE_AUDIT_PREPARATION",
+    "i5_next_detail": "I5_RTF80_R04_LOADED_SERVER_SINGLE_CHANGE_CANDIDATE_PREPARATION",
     "i5_gui_rx_direct_job": {
       "job_id": "job_4c1d4a3e6e17",
       "claim_id": "I5_GUI_RX_B_52f3a6c_20261205",
@@ -4758,6 +4758,24 @@
       "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_p05_d07_clock_reader_review_20261206.json",
       "report": "docs/reports/tasks/2026-12-06_MVP_I5_P05_D07_CLOCK_READER_KO.md",
       "product_commit": "7f4f6bdd294136013e639f9a1a5401a4eb1f67f8"
+    },
+    "rtf80_r03_profile_audit": {
+      "status": "OWNER_P02_READ_ONLY_PROFILE_AUDIT_AND_LOADED_BUDGET_PASS",
+      "reference_source_sha": "0e335e9fbf7b7ecb164ec4056cdcf6e567fdc783",
+      "reference_run_id": "20261205T231351Z-429",
+      "reference_archive_sha256": "bfbaf8aadb58aeec17e7ef7f753d42218fd69ddbafe7064c1593e0250156d5b0",
+      "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_r03_profile_audit_20261206.json",
+      "evidence_sha256": "59b5b2acc7bcaedb2b059db11b2108c4ba387cd4da262e90d84383685b593742",
+      "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_R03_PROFILE_AUDIT_KO.md",
+      "native_all_active_rtf": 0.6237883424973955,
+      "native_to_return_rtf": 0.5217917540430014,
+      "loaded_step_wall_savings_required_fraction": 0.3477603074462482,
+      "next_detail": "I5_RTF80_R04_LOADED_SERVER_SINGLE_CHANGE_CANDIDATE_PREPARATION",
+      "dispatch_authorized": false,
+      "new_full_route_authorized": false,
+      "product_acceptance": false,
+      "owner_acceptance": "HOLD",
+      "product_commit": "6c972fad8f0b8d679dcee80cb44c9b3d2c6372ce"
     },
     "rtf80_r00_r02": {
       "status": "R00_ARCHIVED_EFFECTIVE_PROFILE_VERIFIED_SCOPE_LIMITED",
