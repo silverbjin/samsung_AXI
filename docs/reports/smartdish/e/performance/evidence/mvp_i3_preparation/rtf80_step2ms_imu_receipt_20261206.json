@@ -1,0 +1,48 @@
+{
+  "scope": "2MS_IMU_CLOCK_ACTUAL_OWNER_NO_PRODUCT_MOTION",
+  "source_sha": "d5dbc291f553d5f722ae6d7ec40b399182027b52",
+  "step_ns": 2000000,
+  "motion_authorized": false,
+  "product_acceptance": false,
+  "scene_sha256": "59d6539dc7e711cd15476154b7dc1cd6aab9fbf03d4e7b50a7bfa25389aa9705",
+  "bridge_sha256": "b47002b531de379c1dde020c1110ba30ff2aaba3020a4a7ed24402e23e05c138",
+  "original_scene_sha256": "553058e6aadf148f488e2331e87ea8f5ed5ac005baa9a4fbc9a499e593092fea",
+  "original_bridge_sha256": "000a6be0596a26e8b9c8d1a118a5ffe45b1286313a55f10cf8666b3caca6d4ed",
+  "exit_code": 0,
+  "ecm_sha256": "37fca22b5c7e21d497cd923727fef10f2192e2a92cb8e692e110a939eaa400e7",
+  "cadence": {
+    "topics": {
+      "imu": {
+        "count": 1601,
+        "first_ns": 2000000000,
+        "last_ns": 10000000000,
+        "observed_hz": 200.0,
+        "interval_histogram_ns": {
+          "6000000": 800,
+          "4000000": 800
+        },
+        "min_interval_ns": 4000000,
+        "max_interval_ns": 6000000,
+        "monotonic": true,
+        "cadence_pass": true
+      },
+      "clock": {
+        "count": 4001,
+        "first_ns": 2000000000,
+        "last_ns": 10000000000,
+        "observed_hz": 500.0,
+        "interval_histogram_ns": {
+          "2000000": 4000
+        },
+        "min_interval_ns": 2000000,
+        "max_interval_ns": 2000000,
+        "monotonic": true,
+        "cadence_pass": true
+      }
+    },
+    "stamps_sha256": "4c45dd47d4820bf10e25b8e1cc229178e07c10a107eafd4e7e650e2f02f4be2e",
+    "scope": "SUBSCRIBER_TIMESTAMP_CADENCE_NOT_DDS_PUBLISHER_COMPLETENESS",
+    "pass_gate": true
+  },
+  "status": "PASS_IMU_CADENCE_SCOPE_ONLY"
+}

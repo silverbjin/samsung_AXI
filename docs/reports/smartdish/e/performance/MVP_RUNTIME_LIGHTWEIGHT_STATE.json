@@ -2598,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_STEP2MS_TERMINAL_RED_REVIEW",
+      "next_detail": "I5_STEP2MS_SHARED_BRIDGE_DELIVERY_GAP_TARGETED_REPAIR_PREPARATION",
       "rtf80_r03_profile_audit": {
         "status": "OWNER_P02_READ_ONLY_PROFILE_AUDIT_AND_LOADED_BUDGET_PASS",
         "reference_source_sha": "0e335e9fbf7b7ecb164ec4056cdcf6e567fdc783",
@@ -3001,21 +3001,21 @@
               "samples": 431,
               "contact_count_mean": 9.730858468677495,
               "support_connected_samples": 0,
-              "max_penetration_m": 3.24957036355e-05,
+              "max_penetration_m": 0.0000324957036355,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             },
             "TO_RETURN": {
               "samples": 626,
               "contact_count_mean": 18.597444089456868,
               "support_connected_samples": 626,
-              "max_penetration_m": 4.47034835815e-05,
+              "max_penetration_m": 0.0000447034835815,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             },
             "TO_HOME": {
               "samples": 596,
               "contact_count_mean": 8.916107382550335,
               "support_connected_samples": 0,
-              "max_penetration_m": 5.96902100369e-05,
+              "max_penetration_m": 0.0000596902100369,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             }
           },
@@ -3081,7 +3081,7 @@
                   "max_gap_ns": 1000000,
                   "minimum_clearance_m": 0.3970985267292593,
                   "max_center_m": 0.0029514512280893407,
-                  "max_z_error_m": 1.703465087266043e-05,
+                  "max_z_error_m": 0.00001703465087266043,
                   "max_tilt_rad": 0.00019488767896043644,
                   "minimum_mast_clearance_m": 0.010034706358968665,
                   "positive_support_steps": 63435,
@@ -4218,7 +4218,7 @@
             "start_m": 0.032710822703271365,
             "end_m": 0.018649326392288147,
             "max_resampled_m": 0.04778996883371636,
-            "length_relative": 8.971669004827365e-05,
+            "length_relative": 0.00008971669004827365,
             "matched": true
           },
           "TO_HOME": {
@@ -5460,7 +5460,8 @@
             "2000000": 4000
           },
           "actual_steps": 6000,
-          "scope": "ISOLATED_SUBSCRIBER_CADENCE_NOT_PRODUCT_DDS"
+          "scope": "ISOLATED_SUBSCRIBER_CADENCE_NOT_PRODUCT_DDS",
+          "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_step2ms_imu_receipt_20261206.json"
         },
         "relay_component": {
           "source_sha": "b1f5fd0aa6185fc8e206f5163477365d82ece2e9",
@@ -5490,6 +5491,216 @@
         "native_active_aggregate": null,
         "step2ms_evidence": null,
         "dds_scope_pass": false
+      },
+      "rtf80_step2ms_boundary": {
+        "status": "STEP2MS_RETAINED_DIAGNOSTIC_STARTUP_PASS_MOTION_FRESHNESS_RED",
+        "scope": "ONE_ACTUAL_OWNER_GUI_RUN_NO_COMPLETE_ROUTE_RTF",
+        "source_sha": "b67d5fe3726b37566d1a4faf6f637b686a412f0e",
+        "tested_source_sha": "d5dbc291f553d5f722ae6d7ec40b399182027b52",
+        "run_id": "20261206T132702Z-434",
+        "job_id": "job_ea38ba678a0e",
+        "duration_s": 123.23,
+        "exit_code": 1,
+        "terminal_proof": "78207f04fa79e4a69a8016cbc3aa488320c76471",
+        "review_sha256": "49f45a7684717aa5bfb84974b5b378177757c4b11a9083a0d62599a9329dcf28",
+        "archive_sha256": "19cf57d018fe0ff8436ab60cf1ea124512aa156451bb2014d2b9d80d6e0064e4",
+        "component_ci": {
+          "source_sha": "d5dbc291f553d5f722ae6d7ec40b399182027b52",
+          "run_id": 47654743713,
+          "artifact_id": 15989673051,
+          "zip_sha256": "123448ef3bdc41f58208e74307086f20f3878e10bb00ddecaf831cb4d72bf817",
+          "receipt_sha256": "6640b672460bbfaa56f7ed51c797a4aaaff1cfcdbd0359cb885f53c726be2479",
+          "conclusion": "success"
+        },
+        "imu_component": {
+          "status": "PASS_IMU_CADENCE_SCOPE_ONLY",
+          "source_sha": "d5dbc291f553d5f722ae6d7ec40b399182027b52",
+          "step_ns": 2000000,
+          "motion_authorized": false,
+          "product_acceptance": false,
+          "job": "job_f7caaca1b0db",
+          "independent_review_job": "script_job_ba9d1a277ded4b2ab08e98e6aa56dbfd",
+          "receipt_sha256": "28b83c43224cb3c62b8eeb2062817233a728cafb1a35a1a369356f18fe2b5ad4",
+          "raw_path": "step2ms-imu-0DQXb9/result",
+          "stamps_sha256": "4c45dd47d4820bf10e25b8e1cc229178e07c10a107eafd4e7e650e2f02f4be2e",
+          "imu_hz": 200,
+          "imu_intervals_ns": {
+            "4000000": 800,
+            "6000000": 800
+          },
+          "clock_hz": 500,
+          "clock_intervals_ns": {
+            "2000000": 4000
+          },
+          "actual_steps": 6000,
+          "scope": "ISOLATED_SUBSCRIBER_CADENCE_NOT_PRODUCT_DDS",
+          "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_step2ms_imu_receipt_20261206.json"
+        },
+        "relay": {
+          "job": "job_48135a387cfb",
+          "workflow_run": 47655533117,
+          "conclusion": "success",
+          "controller_close_commit": "cdec655ff34be1e649e9e51c2113b15d2e6eb456",
+          "terminal_mode": "INOTIFY_TERMINAL_CLOSE",
+          "manual_replay": false
+        },
+        "raw_independent_review_jobs": [
+          "script_job_fa85dd7464ba4e0dba26b2bba62880b2",
+          "script_job_516218a3816549dfab0f351d314b0047"
+        ],
+        "raw_member_sha256": {
+          "first_fault": "7403cddc1f9d107635a2b3c520aac655db921ba3714572d3953244c2cfba7f89",
+          "stop_odom": "c1b23b6a99077acbaac00e8e64a710a2e100883126230792952be0824bd5876a",
+          "consumption": "45cd70d0e80fc03e37e1ed4a22c8b0e0af08cb19bd398a60cdb819a9addaf638",
+          "native_ingress": "5bb10297e27004a6b0312971bed527d01b20317e559980b3fb7d809715a89ca2",
+          "recorder": "76e1984fab981e26e227ff23a9320765ee4e7015654cb5df4a9556b13f421a94",
+          "spool": "d8bdd6391bacbcc62aa27b41ad4d95d33d3b880a9e8c5aaa7fde4230ee7b8a6d",
+          "perf_native": "def82c9301f9a989623ff41b4105e64ed0df5ae67fe0d2c5b8e3a5522d63ee23"
+        },
+        "world": {
+          "step_ns": 2000000,
+          "world_sha256": "62bfa2323b8a8fa60372d8084906c1d106cb37e24074db5b395f9b461027c387",
+          "detector": "bullet",
+          "geometry_unchanged": true
+        },
+        "startup": {
+          "admitted": true,
+          "admitted_steady_s": 137.881755109,
+          "checks": "ALL_LISTED_PASS",
+          "first_goal_accepted_steady_ns": 140738175104,
+          "goal_leg": "TO_TABLE"
+        },
+        "native_ingress": {
+          "received": 6660,
+          "committed": 6660,
+          "accepted": 6660,
+          "qos_events": 0,
+          "fault": null,
+          "pump_high_water": 14,
+          "pump_capacity": 128
+        },
+        "stop_odom": {
+          "received": 1784,
+          "drained": 1629,
+          "pending": 155,
+          "capacity": 256,
+          "max_depth": 155,
+          "reported_lost": 0,
+          "overflow": 0,
+          "max_consume_delay_s": 1.32040552,
+          "last_runtime_odom_at_s": 140.684253263
+        },
+        "recorder": {
+          "received": 8812,
+          "written": 8812,
+          "dropped": 0,
+          "queue_high_water": 51
+        },
+        "first_fault": {
+          "reason": "E_MOVING_SENSOR_OR_GRAPH",
+          "steady_ns": 140985327866,
+          "graph_ok": true,
+          "scan_age_s": 0.291398377,
+          "scan_limit_s": 0.8,
+          "odom_age_s": 0.300474945,
+          "odom_limit_s": 0.3,
+          "clock_ns": 29608000000
+        },
+        "nav": {
+          "goals": 1,
+          "direct_velocity_commands": 0,
+          "terminal_status": "CANCELED",
+          "terminal_steady_ns": 141006677835,
+          "stop_verified_steady_ns": 142344789325,
+          "completed_legs": 0
+        },
+        "boundary": {
+          "clock": {
+            "before": [
+              140689331486,
+              29608000000
+            ],
+            "after": [
+              141028415802,
+              29610000000
+            ],
+            "gap_ms": 339.084316
+          },
+          "odom": {
+            "before": [
+              140681931590,
+              29600000000
+            ],
+            "after": [
+              141028566629,
+              29620000000
+            ],
+            "gap_ms": 346.635039
+          },
+          "scan": {
+            "before": [
+              140687201618,
+              29600000000
+            ],
+            "after": [
+              141061713796,
+              29700000000
+            ],
+            "gap_ms": 374.512178
+          },
+          "stop_odom_callback": {
+            "before": [
+              140684253263,
+              29600000000
+            ],
+            "after": [
+              141029576547,
+              29620000000
+            ],
+            "gap_ms": 345.323284
+          },
+          "native_stats_during_gap": [
+            {
+              "steady_ns": 140725447448,
+              "sim_ns": 29644000000,
+              "real_ns": 32915424614
+            },
+            {
+              "steady_ns": 140826748334,
+              "sim_ns": 29746000000,
+              "real_ns": 33017241054
+            },
+            {
+              "steady_ns": 140928775382,
+              "sim_ns": 29848000000,
+              "real_ns": 33119240440
+            },
+            {
+              "steady_ns": 141028765077,
+              "sim_ns": 29948000000,
+              "real_ns": 33219244248
+            }
+          ],
+          "bridge_thread_nearby_cpu_percent": [
+            36.96745250550214,
+            33.45687467404047
+          ],
+          "scope": "SHARED_ROS_DELIVERY_GAP_WITH_NATIVE_WORLD_PROGRESSION_NOT_CAUSAL_BRIDGE_PROOF",
+          "root_cause": "UNPROVEN_PUBLISHER_AND_RECEIVER_BOUNDARIES_NOT_INSTRUMENTED"
+        },
+        "decision": "RETAIN_2MS_CANDIDATE_TARGET_SHARED_BRIDGE_DELIVERY_GAP_BEFORE_RETRY",
+        "r01_scope": "ACTUAL_STARTUP_AND_FIRST_GOAL_ADMISSION_PASS_ONE_RUN_NOT_FULL_ROUTE_DDS_ACCEPTANCE",
+        "formal_physical": "HOLD",
+        "strict_d04": "HOLD",
+        "rtf80": "NOT_MEASURED",
+        "owner_acceptance": "HOLD",
+        "product_acceptance": false,
+        "dispatch_authorized": false,
+        "new_full_route_authorized": false,
+        "next_detail": "I5_STEP2MS_SHARED_BRIDGE_DELIVERY_GAP_TARGETED_REPAIR_PREPARATION",
+        "next_policy": "Keep 2ms and unchanged safety freshness .3/.8. Inspect exact P02 bridge endpoints and source/transport/ROS writer/receive scheduling boundaries. Reuse run434; no blind full retry, no global QoS or physical step expansion. If evidence supports one high-value bridge isolation or scheduling candidate, qualify exact endpoint graph and original message/command identity before bounded actual revalidation. No claim root cause or RTF80 yet.",
+        "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_STEP2MS_PRODUCT_BOUNDARY_KO.md",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_step2ms_first_product_boundary_20261206.json"
       }
     }
   },
