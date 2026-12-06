@@ -1351,7 +1351,7 @@
   },
   "mvp_runtime_lightweight": {
     "rtf80_off_acceptance_a01": {
-      "status": "HOLD_A03_POSE_PENDING_GAP",
+      "status": "A03_POSE_REJOIN_DELEGATED_RELEASE_READY",
       "scope": "READ_ONLY_NO_MOTION",
       "reference_release_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
       "component_tests": 14,
@@ -1363,7 +1363,7 @@
       "dispatch_authorized": false,
       "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_profile_contract_20261206.json",
       "report": "docs/reports/tasks/2026-12-06_MVP_OFF_ACCEPTANCE_A01_PROFILE_CONTRACT_KO.md",
-      "next_detail": "A03_POSE_BRACKET_RAW_REPLAY_AND_NARROW_REPAIR",
+      "next_detail": "A03_REJOIN_RETEST",
       "ci_join": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_profile_ci_47664889644.json",
       "ci_source_sha": "ba17df5580d22311a173350293edfe27b5315a94",
       "ci_run_id": 47664889644,
@@ -1394,9 +1394,9 @@
       "a02": "PASS_INDEPENDENT_QUALIFICATION",
       "a02_reference_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a02_run435_strict_b_20261207.json",
       "a02_report": "docs/reports/tasks/2026-12-07_MVP_OFF_ACCEPTANCE_A02_STRICT_QA_KO.md",
-      "qualified_code_sha": "2a6c6018e6ad2c59cc710a7b285c8ac05ad7ce85",
-      "a02_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a03_delegated_qualification_20261207.json",
-      "a02_receipt_sha256": "aa7754826ff54be5e7730864d186efa2afdc8c2590e36e34efbae0cec118fe2e",
+      "qualified_code_sha": "e7d47a60eec2aded4fdb7ce9e9c41439d52a52a7",
+      "a02_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a03_rejoin_qualification_20261207.json",
+      "a02_receipt_sha256": "4a84e85cc584d928d147d549004e455e990252d4165d538a2230a2df0d9c9914",
       "a02_ci_runs": [
         47668309760,
         47667951408,
@@ -1404,7 +1404,7 @@
       ],
       "a03_guide": "docs/reports/tasks/2026-12-07_MVP_OFF_ACCEPTANCE_A03_MANUAL_OWNER_GUIDE_KO.md",
       "formal_archive_qa": "NOT_RUN_NONZERO_EXIT",
-      "a03": "ACTUAL_DELEGATED_GUI_FAILED_SAFE_STOP",
+      "a03": "DELEGATED_OWNER_RETEST_REQUIRED",
       "manual_release": "docs/reports/smartdish/e/performance/MVP_OFF_ACCEPTANCE_RELEASE.json",
       "manual_owner_only": false,
       "product_qualification_sha": "fdb967054bee48d780b9395f65491647a5131df1",
@@ -1413,9 +1413,9 @@
         47669600422,
         47669600483
       ],
-      "delegated_run_id": "20261206T155452Z-501",
+      "delegated_run_id": "20261206T161716Z-502",
       "operator_scope": "SENTINELX_A03_OWNER_AUTHORIZED",
-      "delegated_release_sha": "73ae48905ab45d8ec746ad2f22e42abd0c588a2a",
+      "delegated_release_sha": "f1cfdd6a770443527984209d7b40d2c6db33bce5",
       "a03_terminal_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a03_run501_terminal_20261207.json",
       "a03_terminal_receipt_sha256": "d65fef9f0084c3884cd8b708ad98aa07ff5250d44b06ef31bf60cd55e0902ac3",
       "a03_report": "docs/reports/tasks/2026-12-07_MVP_OFF_ACCEPTANCE_A03_RUN501_TERMINAL_KO.md",
@@ -1424,7 +1424,13 @@
       "a03_job_id": "job_c3767e106ba0",
       "a03_job_terminal": true,
       "a03_archive_sha256": "263f87efc03f7185904fb9d63bf44e317301dbcd7a9388eea0b9b1b6491a3bab",
-      "product_terminal_join_sha": "21875adf6d633f65127c416348a02c5b8a8608ca"
+      "product_terminal_join_sha": "21875adf6d633f65127c416348a02c5b8a8608ca",
+      "a03_pose_rejoin_ci_runs": [
+        47671903045,
+        47671903060
+      ],
+      "a03_pose_rejoin_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a03_pose_rejoin_20261207.json",
+      "a03_pose_rejoin_receipt_sha256": "4132eebb6e44756269bec5723ddbd22ce9611061e0bd35ee8e7020d679e23dba"
     },
     "scope": "MVP_LIGHT_RUNTIME",
     "product_branch": "feat/smartdish-mvp-runtime-lightweight",
@@ -1437,7 +1443,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "RTF80_ACHIEVED_OFF_ACCEPTANCE_PREPARATION",
-    "next": "HOLD_MVP_OFF_A03_POSE_PENDING_GAP",
+    "next": "READY_MVP_OFF_MANUAL_OWNER_ACCEPTANCE",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
