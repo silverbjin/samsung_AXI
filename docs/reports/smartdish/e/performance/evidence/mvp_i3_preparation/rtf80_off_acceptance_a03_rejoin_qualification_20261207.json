@@ -1,0 +1,54 @@
+{
+  "status": "PASS_INDEPENDENT_QUALIFICATION",
+  "scope": "A03_POSE_REJOIN_COMPONENT_AND_ORIGINAL_SUFFIX_REPLAY_ONLY",
+  "source_sha": "e7d47a60eec2aded4fdb7ce9e9c41439d52a52a7",
+  "native_binary_sha256": "937b916422640fce389e71acfd969777e74d5b41a8d6d6ace104793075909182",
+  "prior_a02_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a03_delegated_qualification_20261207.json",
+  "prior_a02_receipt_sha256": "aa7754826ff54be5e7730864d186efa2afdc8c2590e36e34efbae0cec118fe2e",
+  "replay": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a03_pose_rejoin_20261207.json",
+  "replay_sha256": "4132eebb6e44756269bec5723ddbd22ce9611061e0bd35ee8e7020d679e23dba",
+  "ci": [
+    {
+      "run_id": 47671903045,
+      "source_sha": "e7d47a60eec2aded4fdb7ce9e9c41439d52a52a7",
+      "job_ids": [
+        146152724836
+      ],
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "artifact_id": 15997600647,
+          "sha256": "a31ae9903c413ad31bbe3461640bf0a51da6ba628bd78429935d5084937e2992",
+          "receipt_sha256": "a620cdbc8860bab7bcffb9649ebb2f0b46ac6e64f2bd451361c1dd1f5d73e940"
+        }
+      ]
+    },
+    {
+      "run_id": 47671903060,
+      "source_sha": "e7d47a60eec2aded4fdb7ce9e9c41439d52a52a7",
+      "job_ids": [
+        146152724750,
+        146152824174
+      ],
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "artifact_id": 15997525010,
+          "sha256": "e783e2bda3d7f8233a6860aec3615c85f81c6cd5dd58b6a054551085995054be"
+        },
+        {
+          "artifact_id": 15996682818,
+          "sha256": "c85cdc43fd0072d7c37182eef8f5770aaaadb5e09bac1a0bd6b99bbf64d0c56c",
+          "receipt_sha256": "fdc955110da57904aec0397c4c4a56615b810554a1f57faf95d0f2ccf63dc2c3",
+          "pose_rejoin_tests": 6
+        }
+      ]
+    }
+  ],
+  "delegated_run_id": "20261206T161716Z-502",
+  "authorization": "USER_EXPLICIT_A03_SENTINELX_UNTIL_RTF80",
+  "formal_archive_qa": "PENDING_NEW_ACTUAL_RUN",
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "dispatch_authorized": false
+}
