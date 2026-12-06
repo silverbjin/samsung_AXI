@@ -7,8 +7,9 @@ from smartdish_mvp_i5_dart_fixture import DART,PLUGIN
 PRIOR="29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c"
 PROBE="84ae96fac5391fa0fc079c075c3fea928db4c555cec9e91cfe0f654ae1e62216"
 NAMES=[f"smartdish_product_dish_{i:02}" for i in range(3)]
-def review(arm,dt):
-    steps=3000000000//dt
+def review(arm,dt,sim_ns=3000000000):
+    require(sim_ns%dt==0,"step duration")
+    steps=sim_ns//dt
     def read(p,sep):
         with p.open() as f:r=list(csv.DictReader(f,delimiter=sep))
         require(all(None not in x and all(v is not None for v in x.values()) for x in r),"truncated")
@@ -51,7 +52,7 @@ def review(arm,dt):
     ok=support==len(cs) and drift<.02 and all(v["present_all"] and v["xy_max_m"]<=.10 and v["height_error_max_m"]<=.015 and v["tilt_max_rad"]<=.10 for v in pose.values())
     out=dict(dt_ns=dt,steps=steps,settled_steps=len(ss),sampled_contacts=len(cs),support_connected_samples=support,physical_screen_pass=ok,pose=pose,robot_drift_m=drift,contact_count_mean=statistics.mean(int(x["contacts"]) for x in cs),max_penetration_m=max(float(x["max_penetration_m"]) for x in cs),raw_sha256={x.name:digest(x) for x in (w,c,e,pairs)})
     for k in ("world_cpu_ns","solver_cpu_ns","world_wall_ns","solver_wall_ns"):
-        out[k+"_per_sim_second"]=sum(int(x[k]) for x in ss)/1.5
+        out[k+"_per_sim_second"]=sum(int(x[k]) for x in ss)/(len(ss)*dt/1e9)
         out[k+"_per_step"]=statistics.mean(int(x[k]) for x in ss)
     return out
 def main():
