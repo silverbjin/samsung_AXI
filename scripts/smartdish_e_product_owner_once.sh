@@ -2,6 +2,12 @@
 # Exact-SHA WSL2 Owner product candidate. No CI spoofing, no automatic staff approval, no torch install.
 set -Eeuo pipefail
 MODE="${1:---run}"
+# A01 formal profile is not yet released: refuse every legacy execution mode
+# before model selection, build, lock acquisition or any simulation activity.
+if [[ ${SMARTDISH_E_MVP_OFF_ACCEPTANCE_PROFILE+x} ]]; then
+  echo MVP_OFF_ACCEPTANCE_RUNTIME_NOT_RELEASED
+  exit 2
+fi
 [[ $# -le 1 && "$MODE" =~ ^--(preflight|run|integration-test|off-test)$ ]] || { echo E_OWNER_BAD_MODE; exit 2; }
 P3="${SMARTDISH_QW_P3_PHASE:-}"
 MVP_DIAG="${SMARTDISH_E_MVP_OWNER_ECM_DIAG:-}"

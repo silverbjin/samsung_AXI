@@ -1,4 +1,6 @@
 import copy
+import os
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -62,3 +64,14 @@ class ProfileTests(unittest.TestCase):
     def test_ci_denied(self):
         with self.assertRaises(ValueError):
             self.manual({p.FLAG:p.PROFILE,"WSL_DISTRO_NAME":"Ubuntu-24.04","DISPLAY":":0","CI":"true"})
+
+    def test_owner_launcher_no_legacy_fallback(self):
+        launcher=Path(__file__).resolve().parents[1]/"scripts/smartdish_e_product_owner_once.sh"
+        for profile in (p.PROFILE,"","unknown"):
+            for mode in ("--off-test","--run","--preflight","--integration-test"):
+                with self.subTest(profile=profile,mode=mode):
+                    env=dict(os.environ);env[p.FLAG]=profile
+                    r=subprocess.run(["bash",str(launcher),mode],env=env,
+                                     capture_output=True,text=True,timeout=5)
+                    self.assertEqual(r.returncode,2)
+                    self.assertEqual(r.stdout.strip(),"MVP_OFF_ACCEPTANCE_RUNTIME_NOT_RELEASED")
