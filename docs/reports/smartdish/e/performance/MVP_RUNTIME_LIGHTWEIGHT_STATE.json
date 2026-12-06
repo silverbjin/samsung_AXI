@@ -2598,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_STEP2MS_SHARED_BRIDGE_DELIVERY_GAP_TARGETED_REPAIR_PREPARATION",
+      "next_detail": "I5_STEP2MS_BRIDGE_SPLIT_COMPONENT_ADMISSION",
       "rtf80_r03_profile_audit": {
         "status": "OWNER_P02_READ_ONLY_PROFILE_AUDIT_AND_LOADED_BUDGET_PASS",
         "reference_source_sha": "0e335e9fbf7b7ecb164ec4056cdcf6e567fdc783",
@@ -5701,6 +5701,100 @@
         "next_policy": "Keep 2ms and unchanged safety freshness .3/.8. Inspect exact P02 bridge endpoints and source/transport/ROS writer/receive scheduling boundaries. Reuse run434; no blind full retry, no global QoS or physical step expansion. If evidence supports one high-value bridge isolation or scheduling candidate, qualify exact endpoint graph and original message/command identity before bounded actual revalidation. No claim root cause or RTF80 yet.",
         "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_STEP2MS_PRODUCT_BOUNDARY_KO.md",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_step2ms_first_product_boundary_20261206.json"
+      },
+      "rtf80_step2ms_bridge_screen": {
+        "status": "SCREEN_PARITY_PASS_GAP_NOT_REPRODUCED",
+        "source_sha": "3b7137c3e1d900195656cec385a8c0a8ffbe99d6",
+        "job": "job_e73bfd867a93",
+        "independent_review_job": "script_job_ff3c0822cd0d4b84ba149c47e841eb86",
+        "receipt_sha256": "34f326ea73489bdcac4603c580b762919090cb3cac05cba9204b03404ff81435",
+        "raw_dir": "step2ms-bridge-eOliO6/result",
+        "scope": "ACTUAL_LOADED_2MS_GUI_RECEIVE_ONLY",
+        "original_bridge_sha256": "000a6be0596a26e8b9c8d1a118a5ffe45b1286313a55f10cf8666b3caca6d4ed",
+        "normalized_scene_sha256": "7c42e9fde13f6bcb9732bf048ed4bc5614ed89da6e92cd7e29e2dbb750054dfe",
+        "qos_parity": true,
+        "core_message_coverage": true,
+        "counts": {
+          "clock": [
+            5001,
+            5001
+          ],
+          "odom": [
+            501,
+            501
+          ],
+          "scan": [
+            101,
+            101
+          ],
+          "floor_contact": [
+            8000,
+            8000
+          ],
+          "tray_contact": [
+            8000,
+            8000
+          ]
+        },
+        "native_rtf": [
+          0.9996879062803007,
+          0.999999614736709
+        ],
+        "ros_gap_max_ms": {
+          "clock": [
+            4.375827,
+            3.783695
+          ],
+          "odom": [
+            22.849158,
+            22.648604
+          ],
+          "scan": [
+            105.981739,
+            104.475711
+          ]
+        },
+        "signed_observer_delay_p99_ms": {
+          "clock": [
+            0.730618,
+            0.673681
+          ],
+          "odom": [
+            1.07677,
+            1.049728
+          ],
+          "scan": [
+            1.636775,
+            1.007163
+          ]
+        },
+        "contact_bytes": {
+          "floor": [
+            10848000,
+            10848000
+          ],
+          "tray": [
+            7643392,
+            7643392
+          ]
+        },
+        "gazebo_exit": [
+          -11,
+          -11
+        ],
+        "all_other_exit_zero": true,
+        "root_cause": "UNPROVEN",
+        "product_acceptance": false,
+        "owner_acceptance": "HOLD",
+        "decision": "ONE_SCOPED_PRODUCT_DIAGNOSTIC_JUSTIFIED_BY_PARITY_AND_ACTUAL_SHARED_DELIVERY_RED_NOT_BY_STATIONARY_RTF_GAIN",
+        "limitations": [
+          "no Nav2/Owner/command channels",
+          "baseline 300ms gap not reproduced",
+          "independent receiver timestamp difference not exact bridge latency",
+          "single A/B, RTF cap near 1",
+          "no full-route RTF or physical acceptance"
+        ],
+        "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_STEP2MS_BRIDGE_SPLIT_KO.md"
       }
     }
   },

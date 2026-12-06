@@ -34,6 +34,16 @@ class StepTests(unittest.TestCase):
             receipt=apply_collision_candidate(p,v,scene)
             self.assertEqual(receipt["step_ns"],STEP);self.assertIn(b"<max_step_size>0.002</max_step_size>",p.read_bytes())
             self.assertEqual(receipt["normalized_xml_sha256"],hashlib.sha256(E.tostring(E.fromstring(raw))).hexdigest())
+    def test_bridge_admission_separate(self):
+        from smartdish_mvp_bridge_split import SCOPE as BS,SCREEN,PRIOR_IMU_SOURCE
+        row,l,prior=self.rows();i=l["integrated_profile"]["i5"];c=l["next"]["claim"]
+        i["rtf80_step2ms_product"]["owner_component"]["source_sha"]=PRIOR_IMU_SOURCE
+        d=copy.deepcopy(i["rtf80_step2ms_product"]);d.update(bridge_partition=BS,bridge_screen_sha256=SCREEN,imu_reuse_scope="UNCHANGED_PHYSICS_AND_IMU_PATH_BRIDGE_CONTACT_ONLY")
+        i["rtf80_step2ms_bridge_product"]=d
+        row.update(bridge_partition=BS,bridge_screen_sha256=SCREEN);c.update(bridge_partition=BS,bridge_screen_sha256=SCREEN)
+        self.assertEqual(check_release(row,l,prior,P,R,H)["bridge_partition"],BS)
+        c["bridge_screen_sha256"]="a"*64
+        with self.assertRaisesRegex(ValueError,"BRIDGE_SPLIT_BIND"):check_release(row,l,prior,P,R,H)
     def test_step_coverage(self):
         legs=[dict(leg=n,status="SUCCEEDED",start_sim_ns=a*STEP,end_sim_ns=(a+2)*STEP) for n,a in zip(("TO_TABLE","TO_RETURN","TO_HOME"),(1,5,9))]
         head="sim_ns\titeration\tdt_ns"+"\tx"*35+"\n"

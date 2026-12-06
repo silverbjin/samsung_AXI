@@ -18,12 +18,14 @@ def selected(row,claim):
 def admission(row,claim,i,parent,run):
     need(selected(row,claim),"MISSING_MARKER")
     need(i["next_detail"]==DETAIL and claim.get("diagnostic_scope")=="P00_BULLET_NATIVE_PRODUCT_QA" and claim.get("p01_contact_native") is True and claim.get("p01_odom_writer_depth")==64 and claim.get("stop_odom_history_depth")==32 and claim.get("p02_solver_affinity")==[12,13] and not any(k in claim for k in ("p03_nav_composition","p04_launch_partition","p05_solver_mask")),"P02_SCOPE")
-    f=i["rtf80_step2ms_feasibility"];d=i["rtf80_step2ms_product"]
+    from smartdish_mvp_bridge_split import selected as bridge_selected,candidate
+    split=bridge_selected(row,claim)
+    f=i["rtf80_step2ms_feasibility"];d=candidate(row,claim,i,parent) if split else i["rtf80_step2ms_product"]
     need(f["status"]=="STEP2MS_SELECTED_FOR_SCOPED_PRODUCT_CANDIDATE_PREPARATION_NOT_PROMOTED" and f["gui_rx"]["receipt_sha256"]==FEASIBILITY and f["headless"]["receipt_sha256"]==HEADLESS and f["product_acceptance"] is False,"FEASIBILITY")
     need(i["p02_solver_affinity"]["review_sha256"]==P02_REVIEW and i["p02_solver_affinity"]["run_id"]!=run and i["p02_affinity_comparison"]["receipt_sha256"]==P02_COMPARE and i["p02_affinity_comparison"]["dds_zero_loss"] is True and i["p02_affinity_comparison"]["physical_derivative_pass"] is True,"P02_REFERENCE")
     need(d["status"]=="ADMISSION_CI_VERIFIED" and d["product_acceptance"] is False and d["physics_step_ns"]==STEP and claim.get("step2ms_gui_receipt_sha256")==FEASIBILITY and row.get("step2ms_gui_receipt_sha256")==FEASIBILITY and d["gui_receipt_sha256"]==FEASIBILITY,"CANDIDATE")
     o=d["owner_component"]
-    need(o["status"]=="PASS_IMU_CADENCE_SCOPE_ONLY" and o["source_sha"]==parent and o["step_ns"]==STEP and o["motion_authorized"] is False and hex64(o["receipt_sha256"]) and row.get("step2ms_owner_component_sha256")==claim.get("step2ms_owner_component_sha256")==o["receipt_sha256"],"OWNER_COMPONENT")
+    need(o["status"]=="PASS_IMU_CADENCE_SCOPE_ONLY" and (split or o["source_sha"]==parent) and o["step_ns"]==STEP and o["motion_authorized"] is False and hex64(o["receipt_sha256"]) and row.get("step2ms_owner_component_sha256")==claim.get("step2ms_owner_component_sha256")==o["receipt_sha256"],"OWNER_COMPONENT")
     return True
 def route_step(route):
     if "physics_step_ns" not in route:return 1_000_000
@@ -63,5 +65,8 @@ def verify_product(root,e,claim,full):
     need(q is not None and q.findtext("max_step_size")=="0.002" and q.findtext("dart/collision_detector")=="bullet" and q.findtext("real_time_factor")=="1","WORLD")
     out=verify_ticks(s/"ecm_ticks.tsv",e["moving"]["legs"])
     m=full["metric"]["windows"];need(set(m)=={"TO_TABLE","TO_RETURN","TO_HOME","ALL_ACTIVE"} and all(v["samples"]>=80 and .95<=v["native_real_to_steady"]<=1.05 for v in m.values()),"NATIVE_COVERAGE")
+    if "bridge_partition" in claim:
+        from smartdish_mvp_bridge_split import verify_product as bridge_review
+        out["bridge_partition"]=bridge_review(s,e,claim)
     out.update(world_sha256=h,source_sha=e["source_sha"],run_id=claim["run_id"],native_samples={k:v["samples"] for k,v in m.items()},product_acceptance=False)
     return out

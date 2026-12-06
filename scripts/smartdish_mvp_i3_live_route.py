@@ -39,6 +39,8 @@ def check_release(row,ledger,prior,pin,run,parent):
     if selected(row,c):
         need(i5 is not None,"STEP2MS_NO_PROBE")
         result["physics_step_ns"]=STEP
+    from smartdish_mvp_bridge_split import selected as bridge_selected,SCOPE as BRIDGE_SCOPE
+    if bridge_selected(row,c):result["bridge_partition"]=BRIDGE_SCOPE
     if i5 is not None:result["i5_server_probe"]=i5
     if c.get("diagnostic_scope") in ("D02_STOP_ODOM_RELIABLE_ONLY","D03_STOP_ODOM_RELIABLE_REPEAT"):
         need(i5 is not None and i5.get("collision_detector")=="bullet" and c.get("stop_odom_reliability")=="RELIABLE","D02_SCOPE")

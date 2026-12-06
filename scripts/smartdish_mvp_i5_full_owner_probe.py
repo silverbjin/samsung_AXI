@@ -58,7 +58,7 @@ def check_probe_release(spec,ledger,row,parent,run):
         c=ledger["next"]["claim"];p01=c.get("p01_contact_native") is True
         p02="p02_solver_affinity" in c;p03="p03_nav_composition" in c;p04="p04_launch_partition" in c;p05="p05_solver_mask" in c
         if step2:admission(row,c,i,parent,run)
-        d=i["rtf80_step2ms_product"] if step2 else i["p05_solver_mask"] if p05 else i["p04_launch_partition"] if p04 else (i["p03_nav_composition"] if p03 else (i["p02_solver_affinity"] if p02 else (i["p01_contact_native"] if p01 else i["p00_product_qa"])));q=d["admission_ci"];m=i["matched_collision_result"];z=i["dds_active_route_closure"]
+        d=(i["rtf80_step2ms_bridge_product"] if "bridge_partition" in c else i["rtf80_step2ms_product"]) if step2 else i["p05_solver_mask"] if p05 else i["p04_launch_partition"] if p04 else (i["p03_nav_composition"] if p03 else (i["p02_solver_affinity"] if p02 else (i["p01_contact_native"] if p01 else i["p00_product_qa"])));q=d["admission_ci"];m=i["matched_collision_result"];z=i["dds_active_route_closure"]
         need(i["next_detail"]==(DETAIL if step2 else "I5_P05_SOLVER_MASK_ADMISSION" if p05 else "I5_P04_LAUNCH_PARTITION_ADMISSION" if p04 else "I5_P03_NAV_COMPOSITION_ADMISSION" if p03 else ("I5_P02_SOLVER_AFFINITY_ADMISSION" if p02 else ("I5_P01_D06_WRITER_ADMISSION" if p01 and c.get("p01_odom_writer_depth")==64 else ("I5_P01_CONTACT_NATIVE_ADMISSION" if p01 else "I5_P00_NATIVE_PRODUCT_QA_ADMISSION")))) and ("p01_contact_native" not in c or p01),"P01_FLAG_SCOPE")
         need(m["status"]=="BULLET_MATCHED_EFFECT_OBSERVED" and m["receipt_sha256"]=="e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536" and z["status"]=="MITIGATION_VALIDATED_ACTIVE_ROUTE_ONLY" and d["status"]=="ADMISSION_CI_VERIFIED" and d["product_acceptance"] is False and q["conclusion"]=="success" and q["source_sha"]==parent and q["run_id"]==row["component_run"] and q["receipt_sha256"]==row["component_receipt_sha256"] and c["diagnostic_scope"]=="P00_BULLET_NATIVE_PRODUCT_QA" and c["transport"]=="LOCALHOST_DEFAULT" and c["stop_odom_reliability"]=="RELIABLE" and c["matched_collision_receipt_sha256"]==m["receipt_sha256"],"P00_ADMISSION")
         depth=c.get("stop_odom_history_depth",5)
@@ -260,7 +260,8 @@ def prepare_launch(out,route,env):
     spec=route.get("i5_server_probe")
     need(spec in (SPEC,BULLET_SPEC,ODE_MATCHED_SPEC,P00_SPEC) and route["motion_authorization"]=="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY" and route["product_acceptance"] is False,"ROUTE")
     need(env.get("SMARTDISH_E_MODEL_MODE")=="off" and env.get("SMARTDISH_MVP_I3_LIVE_ROUTE")=="1" and env.get("SMARTDISH_E_SOURCE_SHA")==route["source_sha"] and env.get("SMARTDISH_E_OWNER_PRODUCT_RUN")==route["run_id"],"ENV")
-    need(not env.get("LD_PRELOAD") and not any(k in env for k in (*ENV,"SMARTDISH_I5_P04_LAUNCH_PARTITION")),"ENV_CONFLICT")
+    from smartdish_mvp_bridge_split import ENV as BRIDGE_ENV,prepare as prepare_bridge
+    need(not env.get("LD_PRELOAD") and not any(k in env for k in (*ENV,"SMARTDISH_I5_P04_LAUNCH_PARTITION",BRIDGE_ENV)),"ENV_CONFLICT")
     path=pathlib.Path(out).resolve()/"i5_server_probe"
     affinity=route.get("p02_solver_affinity")
     topology=None
@@ -272,6 +273,8 @@ def prepare_launch(out,route,env):
     lib=compile_probe(path,spec in (BULLET_SPEC,ODE_MATCHED_SPEC),identity_only=spec==P00_SPEC,affinity=topology is not None,mask=mask)
     e=dict(env);e.update(zip(ENV,(str(lib),str(path/"trace"),DART)))
     receipt=dict(scope=PURPOSE,source_sha=route["source_sha"],run_id=route["run_id"],claim_id=route["claim_id"],spec=spec,probe_sha256=sha(lib),cpp_sha256=sha(path/"probe.cpp"),dart_sha256=sha(DART),physics_plugin_sha256=sha(PLUGIN),motion_authorization="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY",product_acceptance=False)
+    if "bridge_partition" in route:
+        m,v=prepare_bridge(out,route);e[BRIDGE_ENV]=str(m);receipt["bridge_partition"]=v
     if topology is not None:receipt["p02_solver_affinity"]=topology
     if route.get("p04_launch_partition") is True:
         need(topology is not None and not route.get("p03_nav_composition") and pathlib.Path("/usr/bin/taskset").is_file(),"P04_LAUNCH_SCOPE")

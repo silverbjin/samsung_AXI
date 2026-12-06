@@ -76,12 +76,19 @@ def stop_launch(proc,launch_log,receipt,*,now=time.monotonic,sleep=time.sleep):
         receipt["remaining"]=list(owned_identities(token).values())
         return {"exit":proc.returncode,"forced":False}
     bridge=bridge_identity(rows,proc.pid,launch_log)
+    bridge_rows=[]
+    ids=re.findall(r"\[INFO\] \[parameter_bridge-\d+\]: process started with pid \[(\d+)\]",launch_log)
+    if len(ids)==2 and len(set(ids))==2:
+        bridge_rows=[rows[int(pid)] for pid in ids if int(pid) in rows and rows[int(pid)]["ppid"]==proc.pid]
     proc.send_signal(signal.SIGINT)
     # Hypothesis under test: avoid our additional nested server SIGINT racing
     # ros_gz_bridge teardown. Direct children remain launch-owned; if the bridge
     # is slow, retain the original overall 20s budget and fail on any crash.
     if bridge is not None:
         receipt["bridge_before_nested"]=wait_bridge_exit(bridge,token,deadline,now=now,sleep=sleep)
+    elif bridge_rows:
+        bridge_deadline=min(deadline,now()+2.)
+        receipt["bridge_before_nested"]=[wait_bridge_exit(x,token,bridge_deadline,now=now,sleep=sleep) for x in bridge_rows]
     else:receipt["bridge_before_nested"]=None
     for row in nested:
         # Reparenting during shutdown is expected; exact PID/start epoch/token must match.

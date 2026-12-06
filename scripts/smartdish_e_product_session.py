@@ -432,6 +432,9 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             # Additional bounded evidence prerequisite; A guard and stop remain independent.
             wait(lambda:runtime.preflight() and graph() and phys.stop.verified(time.monotonic()) and arch_shadow.startup_ready(),
                  15,"ARCH_OBSERVER_ACTUAL_DATA")
+        if "bridge_partition" in e.get("mvp_i3_route_admission",{}):
+            from smartdish_mvp_bridge_split import snapshot as bridge_snapshot
+            bridge_snapshot(node,out,e)
         if dds_boundary is not None:dds_boundary.capture("PRE_ARM_AFTER_STARTUP_READY")
         ready=runtime.arm_verified()
         stack=verify_ready(ready,runtime.root/"startup/ready.json",scene,e["source_sha"])
