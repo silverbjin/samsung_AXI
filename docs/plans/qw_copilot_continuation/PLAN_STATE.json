@@ -3269,7 +3269,7 @@
       "source_sha": "3eb3198d1eaa4fa69a9a6d96393ed7de5d2d3e0f",
       "tested_source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
       "product_wait_commit": "44e9f40aa19f3492467a94c1992f7d062c5ea7b7",
-      "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
+      "status": "WAIT_TERMINAL_JOIN",
       "collision_detector": "bullet",
       "diagnostic_scope": "P00_BULLET_NATIVE_PRODUCT_QA",
       "p01_contact_native": true,
@@ -3287,7 +3287,14 @@
       "p01_odom_writer_depth": 64,
       "dispatch_authorized": false,
       "product_acceptance": false,
-      "closed": false
+      "closed": false,
+      "status_recovery": {
+        "prior": "ACTUAL_DIAGNOSTIC_DISPATCHED",
+        "failed_relay_run": 47620331268,
+        "terminal_proof": "8ba7e6c31e722e423cdbcaf80eeade523826f4ad",
+        "scope": "EXACT_TERMINAL_REPLAY_ONLY",
+        "dispatch_authorized": false
+      }
     },
     "i5_full_owner_startup_red": {
       "job_id": "job_81571bf99f75",
