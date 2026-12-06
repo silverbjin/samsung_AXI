@@ -1,0 +1,120 @@
+{
+  "scope": "MVP_OFF_NOMINAL_SHADOW_HISTORY_DIAGNOSTIC_ONLY",
+  "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+  "run_id": "20261206T135352Z-435",
+  "history_sha256": "8cf6265417ca902af61b67e6849d731233d6118b574592e2100c0515c462e0b5",
+  "history_rows": 4252,
+  "identity_events": 9,
+  "heartbeat_count": 1822,
+  "cm_requests": 549,
+  "cm_responses": 548,
+  "legs": {
+    "3337872287484c36874268b3fa7ff16d": {
+      "leg": "TO_TABLE",
+      "goal_uuid": "3337872287484c36874268b3fa7ff16d",
+      "samples": 947,
+      "registration": {
+        "EXACT_CURRENT": 792,
+        "RECENT_ORIGINAL_TF_PENDING": 155
+      },
+      "faults": {},
+      "first_fault": null,
+      "max_scan_age_s": 0.1231082750000212,
+      "max_odom_age_s": 0.02979424500000505,
+      "max_pair_age_s": 0.20444246300002078,
+      "max_pair_lag_ns": 200000000,
+      "health": {
+        "count": 474,
+        "pass_": true,
+        "first_receive_delay_ns": 22005978,
+        "last_sample_to_stop_ns": 5989198,
+        "max_receive_age_ns": 42011378,
+        "max_receive_gap_ns": 136708310,
+        "max_source_gap_ns": 109170031
+      }
+    },
+    "263385f5a15945dc953fb3f20394c112": {
+      "leg": "TO_RETURN",
+      "goal_uuid": "263385f5a15945dc953fb3f20394c112",
+      "samples": 1600,
+      "registration": {
+        "EXACT_CURRENT": 1410,
+        "RECENT_ORIGINAL_TF_PENDING": 190
+      },
+      "faults": {},
+      "first_fault": null,
+      "max_scan_age_s": 0.1323577119999868,
+      "max_odom_age_s": 0.03574706099999503,
+      "max_pair_age_s": 0.12123757899999532,
+      "max_pair_lag_ns": 100000000,
+      "health": {
+        "count": 800,
+        "pass_": true,
+        "first_receive_delay_ns": 14564712,
+        "last_sample_to_stop_ns": 45153798,
+        "max_receive_age_ns": 40772418,
+        "max_receive_gap_ns": 139538671,
+        "max_source_gap_ns": 111541673
+      }
+    },
+    "54693170dd164fa9b50523de2a11e46e": {
+      "leg": "TO_HOME",
+      "goal_uuid": "54693170dd164fa9b50523de2a11e46e",
+      "samples": 1095,
+      "registration": {
+        "EXACT_CURRENT": 979,
+        "RECENT_ORIGINAL_TF_PENDING": 116
+      },
+      "faults": {},
+      "first_fault": null,
+      "max_scan_age_s": 0.11822878499998524,
+      "max_odom_age_s": 0.029023830000028283,
+      "max_pair_age_s": 0.2682309059999852,
+      "max_pair_lag_ns": 250000000,
+      "health": {
+        "count": 548,
+        "pass_": true,
+        "first_receive_delay_ns": 49090851,
+        "last_sample_to_stop_ns": -1220544,
+        "max_receive_age_ns": 39951743,
+        "max_receive_gap_ns": 142008076,
+        "max_source_gap_ns": 109088845
+      }
+    }
+  },
+  "b_independent_qa": "NOT_RUN",
+  "result": "MVP_OFF_SHADOW_HISTORY_PASS_SCOPE_ONLY",
+  "not_proven": [
+    "pre_accept_safety",
+    "actual_negative_physics",
+    "actual_cancel_stop_on_new_fault",
+    "live_authority_switch"
+  ],
+  "motion_authorization": "NONE",
+  "existing_live_guard": "UNCHANGED",
+  "safety_equivalence": "NOT_PROVEN",
+  "contact_projection": {
+    "scope": "NATIVE_CONTACT_PROJECTION_V1",
+    "abi": 1,
+    "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+    "run_id": "20261206T135352Z-435",
+    "library_sha256": "431c0f81cac6bad3be966696360a8b595ed2fee882c3a3d9a65bf0abe8bcd469",
+    "attempted": 140481,
+    "decoded": 140481,
+    "failed": 0,
+    "contact_counts": {
+      "/smartdish/a04/contact/c000": 99837,
+      "/smartdish/a04/contact/c025": 40644
+    },
+    "complete": true,
+    "motion_authorization": "NONE"
+  },
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "archive": {
+    "tar_sha256": "b5d58a340a4ce3b7047549669b4b117f1437378d66e65662958bcdb9c405b9d3",
+    "internal_files": 182
+  },
+  "reviewer_source_sha": "f0da38fb1a7cec014375e789fb05cb705e2a9b7a",
+  "legacy_gate": "HOLD_PRESERVED"
+}

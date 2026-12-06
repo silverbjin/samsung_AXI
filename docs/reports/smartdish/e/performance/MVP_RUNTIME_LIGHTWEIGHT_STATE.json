@@ -10,8 +10,8 @@
     "G03": "COMPACT_QA_ROUTE_PASS_RTF_NO_GAIN_PARK",
     "G04": "ECM_SCREEN_ACTUAL_ROUTE_PASS_POSITIVE_DIAGNOSTIC_NOT_ACCEPTANCE",
     "G05": "NOT_RUN",
-    "G06": "I1_FRESH_ORIGINAL_POSE_COMPONENT_PASS_EXACT_RUN_RELEASED",
-    "G07": "NOT_RUN"
+    "G06": "ACTUAL_OWNER_GUI_AI_OFF_RTF80_METRIC_PASS_DIAGNOSTIC_ONLY",
+    "G07": "OFF_ACCEPTANCE_PREPARATION_REVIEW_ONLY_AI_ON_HOLD"
   },
   "policy": {
     "front_rgb": "REMOVE_CANDIDATE",
@@ -34,9 +34,10 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "status": "READY_MVP_OFF_ACCEPTANCE_PROFILE_PREPARATION",
     "claim": null,
-    "job": null
+    "job": null,
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -570,14 +571,14 @@
     }
   },
   "product_first": {
-    "status": "RTF80_I2_RESUMED_AUTOMATION_DEVELOPMENT_PARKED",
+    "status": "RTF80_METRIC_ACHIEVED_ACCEPTANCE_PREPARATION",
     "policy": "docs/plans/SMARTDISH_MVP_RTF80_PRODUCT_FIRST_KO.md",
     "goal_rtf": 0.8,
-    "full_mvp_rtf": null,
+    "full_mvp_rtf": 0.908009530682871,
     "automation_new_development": "PARK",
     "existing_orchestrator": "USE_AVAILABLE_ONLY",
     "g01_ai_on": "HOLD_CAPTURE_STOP_COMMON_STALL",
-    "priority": "I2_MPPI_1500_CANDIDATE_ADMISSION",
+    "priority": "READY_MVP_OFF_ACCEPTANCE_PROFILE_PREPARATION",
     "gpu_ecm_investigation": {
       "status": "STATIONARY_GPU_RENDERER_CONTRAST_JOINED_NO_PRODUCT_CHANGE",
       "ecm_on_job": "job_bd09016b672f",
@@ -617,7 +618,8 @@
     },
     "prior_native_run": 47257370965,
     "controller_reference": "8d299cabe78b04becd0cef662c6479cebebbdf0b",
-    "no_new_runtime_changes": true
+    "no_new_runtime_changes": true,
+    "full_mvp_rtf_scope": "ACTUAL_OWNER_GUI_AI_OFF_DIAGNOSTIC_ONLY"
   },
   "parallel_development": {
     "status": "ACTIVE",
@@ -679,7 +681,7 @@
   },
   "integrated_profile": {
     "name": "MVP_LIGHT_INTEGRATED",
-    "status": "I0_ACTUAL_THREE_LEGS_PASS_SHUTDOWN_RED",
+    "status": "RTF80_METRIC_PASS_RUN435_ACCEPTANCE_PREPARATION",
     "flags": {
       "native_recorder": true,
       "native_contact": true,
@@ -699,34 +701,10 @@
     "tested_source_sha": "86a4eef9c5bb9f00cadcbc5d1d65324cb73b0a32",
     "local_dispatch_authorized": false,
     "rtf_native": {
-      "TO_TABLE": {
-        "native_rtf": 0.4837158004133722,
-        "steady_rtf": 0.48371519991128836,
-        "samples": 873,
-        "sim_ns": 42755000000,
-        "real_ns": 88388677739
-      },
-      "TO_RETURN": {
-        "native_rtf": 0.28882392900918935,
-        "steady_rtf": 0.2888240524373466,
-        "samples": 2233,
-        "sim_ns": 65699000000,
-        "real_ns": 227470764716
-      },
-      "TO_HOME": {
-        "native_rtf": 0.4525331511663349,
-        "steady_rtf": 0.45253357171738473,
-        "samples": 1283,
-        "sim_ns": 58816000000,
-        "real_ns": 129970588560
-      },
-      "ALL_ACTIVE": {
-        "native_rtf": 0.38030645427718385,
-        "steady_rtf": 0.38030643850726603,
-        "samples": 4690,
-        "sim_ns": 181558000000,
-        "real_ns": 477399207818
-      }
+      "TO_TABLE": 0.9496076073162957,
+      "TO_RETURN": 0.864628070471046,
+      "TO_HOME": 0.9526233333125693,
+      "ALL_ACTIVE": 0.908009530682871
     },
     "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i0_owner_20261204T053234Z-306002/join.json",
     "job_id": "job_ee1f106327b5",
@@ -2598,7 +2576,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_STEP2MS_RTF80_OFF_REVIEW",
+      "next_detail": "READY_MVP_OFF_ACCEPTANCE_PROFILE_PREPARATION",
       "rtf80_r03_profile_audit": {
         "status": "OWNER_P02_READ_ONLY_PROFILE_AUDIT_AND_LOADED_BUDGET_PASS",
         "reference_source_sha": "0e335e9fbf7b7ecb164ec4056cdcf6e567fdc783",
@@ -6550,6 +6528,310 @@
         "next_policy": "Reuse full run435 and exact archive as RTF80 diagnostic achievement. No performance tuning or rerun merely to reconfirm successful measurement. Review formal OFF acceptance contract, preserve original post-route ECM tail HOLD and DDS publisher denominator/effective QoS uncertainty; separate exact candidate product promotion from diagnostic permission and final user acceptance. Run only evidence-required minimal verification with explicit existing owner authority. AI ON not verified and separate; no paid resources.",
         "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_STEP2MS_BRIDGE_ACHIEVEMENT_KO.md",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_step2ms_bridge_achievement_20261206.json"
+      },
+      "rtf80_off_acceptance_transition": {
+        "status": "ACCEPTANCE_TRANSITION_REVIEW_ONLY_BLOCKERS_NARROWED",
+        "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+        "run_id": "20261206T135352Z-435",
+        "archive_sha256": "b5d58a340a4ce3b7047549669b4b117f1437378d66e65662958bcdb9c405b9d3",
+        "rtf80_metric_achieved": true,
+        "rtf_native": {
+          "TO_TABLE": {
+            "native_rtf": 0.9496076073162957,
+            "steady_rtf": 0.9496067270434169,
+            "native_real_to_steady": 0.9999990730140828,
+            "sim_ns": 44708000000,
+            "real_ns": 47080498993,
+            "wall_ns": 47080542636,
+            "samples": 467,
+            "start_ns": 137619356843,
+            "end_ns": 184826342488,
+            "covered_start_ns": 137708678211,
+            "covered_end_ns": 184789220847
+          },
+          "TO_RETURN": {
+            "native_rtf": 0.864628070471046,
+            "steady_rtf": 0.86462799078422,
+            "native_real_to_steady": 0.9999999078368739,
+            "sim_ns": 69864000000,
+            "real_ns": 80802373166,
+            "wall_ns": 80802380613,
+            "samples": 799,
+            "start_ns": 202292765561,
+            "end_ns": 283161362865,
+            "covered_start_ns": 202349355909,
+            "covered_end_ns": 283151736522
+          },
+          "TO_HOME": {
+            "native_rtf": 0.9526233333125693,
+            "steady_rtf": 0.9526222660321425,
+            "native_real_to_steady": 0.9999988796406832,
+            "sim_ns": 52164000000,
+            "real_ns": 54758264023,
+            "wall_ns": 54758325372,
+            "samples": 543,
+            "start_ns": 294478324306,
+            "end_ns": 349366249768,
+            "covered_start_ns": 294534215086,
+            "covered_end_ns": 349292540458
+          },
+          "ALL_ACTIVE": {
+            "native_rtf": 0.908009530682871,
+            "steady_rtf": 0.9080087581335566,
+            "native_real_to_steady": 0.9999991491836944,
+            "sim_ns": 192120000000,
+            "real_ns": 211583682228,
+            "wall_ns": 211583862247,
+            "samples": 2082,
+            "start_ns": 137619356843,
+            "end_ns": 349366249768,
+            "covered_start_ns": 137708678211,
+            "covered_end_ns": 349292540458
+          }
+        },
+        "performance_development": "FROZEN",
+        "runtime_candidate": {
+          "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+          "tested_source_sha": "b42b9edeebc6a6b5e83787eb4d377cbe6b2f29db",
+          "physics_step_ns": 2000000,
+          "bridge_partition": "CONTACT_ONLY_SEPARATE_BRIDGE_V1",
+          "mppi_batch": 1500,
+          "solver_affinity": [
+            12,
+            13
+          ],
+          "stop_odom_history_depth": 32,
+          "writer_depth": 64,
+          "native_depth": 16,
+          "rviz_fps": 10,
+          "ai_mode": "OFF",
+          "manual_owner_acceptance": false
+        },
+        "archive_audit": {
+          "job": "job_118882e38b47",
+          "receipt_sha256": "d6c50ccbbb70e47e157dc05c79ea601c7b1882604f59f7ebd4870cfa660112d1",
+          "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_audit_20261206.json",
+          "checks": {
+            "original_formal_B": {
+              "status": "HOLD",
+              "error": "ValueError:E_OFF_VERDICT_SCOPE"
+            },
+            "original_formal_RTF": {
+              "status": "HOLD",
+              "error": "ValueError:RTF_OFF_EVIDENCE"
+            },
+            "original_formal_shadow": {
+              "status": "HOLD",
+              "error": "ValueError:ARCH_CONTACT_PROJECTION_OWNER_NOT_ADMITTED"
+            },
+            "original_owner_manifest": {
+              "status": "PASS_SCOPE_ONLY"
+            },
+            "original_raw_observation": {
+              "status": "PASS_SCOPE_ONLY"
+            },
+            "original_startup": {
+              "status": "PASS_SCOPE_ONLY"
+            },
+            "original_final_stop": {
+              "status": "HOLD",
+              "error": "ValueError:E_FINAL_STOP_SAMPLE"
+            },
+            "original_nav_recovery": {
+              "status": "PASS_SCOPE_ONLY"
+            },
+            "original_wait_contract": {
+              "status": "PASS_SCOPE_ONLY"
+            },
+            "original_off_no_ai": {
+              "status": "PASS_SCOPE_ONLY"
+            },
+            "original_geometry_and_plan": {
+              "status": "HOLD",
+              "error": "KeyError:'rgb'"
+            }
+          },
+          "archive": {
+            "tar_sha256": "b5d58a340a4ce3b7047549669b4b117f1437378d66e65662958bcdb9c405b9d3",
+            "internal_files": 182
+          }
+        },
+        "final_stop": {
+          "job": "script_job_3538f31d5c1446abb2b1d7d778922ce6",
+          "receipt_sha256": "42f1d12b893dabb3966f8ed47e9811a7a849b0341b8bb38d0997179ff804aab3",
+          "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_stop_20261206.json",
+          "result": {
+            "policy": "E_FINAL_POST_PLAN_ACTUAL_STOP_V1",
+            "dwell_s": 1.0079907890000186,
+            "odom_callbacks": 52,
+            "last_stamp": 23720000000,
+            "queued_originals": true,
+            "pre_gate_callbacks_excluded": 1,
+            "post_gate_callbacks": 51,
+            "scope": "OFF_ACCEPTANCE_READ_ONLY_QUEUE_REPLAY_NOT_PRODUCT_ACCEPTANCE",
+            "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+            "run_id": "20261206T135352Z-435",
+            "reviewer_source_sha": "cfd44b37aa318af66d2c3ff52e6f9415eceeb1d3",
+            "original_archive_sha256": "b5d58a340a4ce3b7047549669b4b117f1437378d66e65662958bcdb9c405b9d3",
+            "raw_sha256": {
+              "final_post_plan_odom.json": "1a8cdb9dc5873f888883d8e95abf7c9cea1227ffcdfe33951f35ad2dd45edadd",
+              "evidence.json": "6904e3acc5ca165ee1d78282c54fef8228311532449864c3827ea6f3711262eb",
+              "mvp_odom_consumption_receipt.json": "2b2e020ef979ded402ddf270b628987da402b25a5542c70c1972eff556eaf561"
+            },
+            "motion_authorization": "NONE",
+            "product_acceptance": false
+          }
+        },
+        "camera_no_goal": {
+          "job": "script_job_1681f2aad35b4e9791ac1a9663076aa6",
+          "receipt_sha256": "15b1be29d066a5c12881974a11e2f52be97729ba924c9ee667828309cf531e1c",
+          "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_camera_20261206.json",
+          "camera": {
+            "frames": 0,
+            "triggers": 0,
+            "heartbeat_count": 259,
+            "mission_coverage_samples": 214,
+            "max_observer_gap_ns": 1097347252,
+            "scope": "DDS_RECEIVE_COVERAGE_NOT_NATIVE_PUBLICATION_COMPLETENESS",
+            "front_sensor": false,
+            "tray_resolution": [
+              640,
+              480
+            ],
+            "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+            "run_id": "20261206T135352Z-435",
+            "trace_sha256": "f462d5d5f507cd8b51b164aca9ff0fc12ad9b56c33c7772b3d73b977816967a6",
+            "product_acceptance": false,
+            "motion_authorization": "NONE"
+          },
+          "plans": [
+            {
+              "path": "path_HOME_T03.json",
+              "length_m": 5.325722179729655,
+              "clearance_lower_bound_m": 0.1875932323857978
+            },
+            {
+              "path": "path_T03_DISH_RETURN.json",
+              "length_m": 6.60510624067979,
+              "clearance_lower_bound_m": 0.2898778216646677
+            },
+            {
+              "path": "path_DISH_RETURN_HOME.json",
+              "length_m": 2.6343368004045544,
+              "clearance_lower_bound_m": 0.1794557016563346
+            }
+          ]
+        },
+        "shadow": {
+          "job": "script_job_d548728ce4e44879844ba243b8a1078f",
+          "receipt_sha256": "7b14ee1d0d853abbbd92741561a033286d34d50468320bc93044660329059c72",
+          "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_shadow_20261206.json",
+          "result": "MVP_OFF_SHADOW_HISTORY_PASS_SCOPE_ONLY",
+          "history_rows": 4252,
+          "heartbeat_count": 1822,
+          "identity_events": 9,
+          "legs": {
+            "3337872287484c36874268b3fa7ff16d": {
+              "leg": "TO_TABLE",
+              "goal_uuid": "3337872287484c36874268b3fa7ff16d",
+              "samples": 947,
+              "registration": {
+                "EXACT_CURRENT": 792,
+                "RECENT_ORIGINAL_TF_PENDING": 155
+              },
+              "faults": {},
+              "first_fault": null,
+              "max_scan_age_s": 0.1231082750000212,
+              "max_odom_age_s": 0.02979424500000505,
+              "max_pair_age_s": 0.20444246300002078,
+              "max_pair_lag_ns": 200000000,
+              "health": {
+                "count": 474,
+                "pass_": true,
+                "first_receive_delay_ns": 22005978,
+                "last_sample_to_stop_ns": 5989198,
+                "max_receive_age_ns": 42011378,
+                "max_receive_gap_ns": 136708310,
+                "max_source_gap_ns": 109170031
+              }
+            },
+            "263385f5a15945dc953fb3f20394c112": {
+              "leg": "TO_RETURN",
+              "goal_uuid": "263385f5a15945dc953fb3f20394c112",
+              "samples": 1600,
+              "registration": {
+                "EXACT_CURRENT": 1410,
+                "RECENT_ORIGINAL_TF_PENDING": 190
+              },
+              "faults": {},
+              "first_fault": null,
+              "max_scan_age_s": 0.1323577119999868,
+              "max_odom_age_s": 0.03574706099999503,
+              "max_pair_age_s": 0.12123757899999532,
+              "max_pair_lag_ns": 100000000,
+              "health": {
+                "count": 800,
+                "pass_": true,
+                "first_receive_delay_ns": 14564712,
+                "last_sample_to_stop_ns": 45153798,
+                "max_receive_age_ns": 40772418,
+                "max_receive_gap_ns": 139538671,
+                "max_source_gap_ns": 111541673
+              }
+            },
+            "54693170dd164fa9b50523de2a11e46e": {
+              "leg": "TO_HOME",
+              "goal_uuid": "54693170dd164fa9b50523de2a11e46e",
+              "samples": 1095,
+              "registration": {
+                "EXACT_CURRENT": 979,
+                "RECENT_ORIGINAL_TF_PENDING": 116
+              },
+              "faults": {},
+              "first_fault": null,
+              "max_scan_age_s": 0.11822878499998524,
+              "max_odom_age_s": 0.029023830000028283,
+              "max_pair_age_s": 0.2682309059999852,
+              "max_pair_lag_ns": 250000000,
+              "health": {
+                "count": 548,
+                "pass_": true,
+                "first_receive_delay_ns": 49090851,
+                "last_sample_to_stop_ns": -1220544,
+                "max_receive_age_ns": 39951743,
+                "max_receive_gap_ns": 142008076,
+                "max_source_gap_ns": 109088845
+              }
+            }
+          }
+        },
+        "regression": {
+          "source_sha": "f0da38fb1a7cec014375e789fb05cb705e2a9b7a",
+          "job": "script_job_3b628e5ff3184a3eb12a3376662d6bf3",
+          "tests": 75,
+          "result": "PASS",
+          "initial_collection_error": "ai directory absent in partial archive; restored exact PIN files; no product runtime change"
+        },
+        "remaining": {
+          "formal_b": "HOLD_SCOPE_AND_2MS_STRICT_REPLAY_ADMISSION",
+          "formal_physical": "HOLD_ORIGINAL_POST_ROUTE_TAIL",
+          "formal_shadow": "HOLD_B_JOIN_REQUIRED_DIAGNOSTIC_HISTORY_PASS",
+          "manual_owner_ui": "NOT_RUN",
+          "official_release_profile": "NOT_IMPLEMENTED",
+          "strict_dds": "HOLD_PUBLISHER_DENOMINATOR_EFFECTIVE_QOS_UNVERIFIED",
+          "ai_on": "HOLD_CAPTURE_STOP_COMMON_STALL_SEPARATE",
+          "main_merge": "NOT_AUTHORIZED"
+        },
+        "next_detail": "READY_MVP_OFF_ACCEPTANCE_PROFILE_PREPARATION",
+        "plan": "docs/plans/SMARTDISH_MVP_OFF_ACCEPTANCE_COMPLETION_KO.md",
+        "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_OFF_ACCEPTANCE_TRANSITION_KO.md",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_transition_20261206.json",
+        "owner_acceptance": "HOLD",
+        "product_acceptance": false,
+        "goal_pass": false,
+        "dispatch_authorized": false,
+        "repair_authorized": false,
+        "policy": "Do not rerun for performance. Preserve exact run435 and historical HOLD/RED. Prepare explicit manual OFF candidate path reusing qualified runtime, with separate official QA and TTY/user click. Do not fabricate scope or bypass strict original B/physics, no new motion until candidate admission and owner consent. Separate AI ON and main approval."
       }
     }
   },

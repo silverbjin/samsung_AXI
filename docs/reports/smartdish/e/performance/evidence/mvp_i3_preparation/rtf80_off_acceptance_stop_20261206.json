@@ -1,0 +1,21 @@
+{
+  "policy": "E_FINAL_POST_PLAN_ACTUAL_STOP_V1",
+  "dwell_s": 1.0079907890000186,
+  "odom_callbacks": 52,
+  "last_stamp": 23720000000,
+  "queued_originals": true,
+  "pre_gate_callbacks_excluded": 1,
+  "post_gate_callbacks": 51,
+  "scope": "OFF_ACCEPTANCE_READ_ONLY_QUEUE_REPLAY_NOT_PRODUCT_ACCEPTANCE",
+  "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+  "run_id": "20261206T135352Z-435",
+  "reviewer_source_sha": "cfd44b37aa318af66d2c3ff52e6f9415eceeb1d3",
+  "original_archive_sha256": "b5d58a340a4ce3b7047549669b4b117f1437378d66e65662958bcdb9c405b9d3",
+  "raw_sha256": {
+    "final_post_plan_odom.json": "1a8cdb9dc5873f888883d8e95abf7c9cea1227ffcdfe33951f35ad2dd45edadd",
+    "evidence.json": "6904e3acc5ca165ee1d78282c54fef8228311532449864c3827ea6f3711262eb",
+    "mvp_odom_consumption_receipt.json": "2b2e020ef979ded402ddf270b628987da402b25a5542c70c1972eff556eaf561"
+  },
+  "motion_authorization": "NONE",
+  "product_acceptance": false
+}

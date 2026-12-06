@@ -1,0 +1,225 @@
+{
+  "scope": "ARCHIVED_OFF_ACCEPTANCE_GAP_AUDIT_ONLY",
+  "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+  "run_id": "20261206T135352Z-435",
+  "checks": {
+    "original_formal_B": {
+      "status": "HOLD",
+      "error": "ValueError:E_OFF_VERDICT_SCOPE"
+    },
+    "original_formal_RTF": {
+      "status": "HOLD",
+      "error": "ValueError:RTF_OFF_EVIDENCE"
+    },
+    "original_formal_shadow": {
+      "status": "HOLD",
+      "error": "ValueError:ARCH_CONTACT_PROJECTION_OWNER_NOT_ADMITTED"
+    },
+    "original_owner_manifest": {
+      "status": "PASS_SCOPE_ONLY",
+      "value": {
+        "inputs": {
+          "bridge_source": "97d2f868e1d2128f3e866216706bc2191139924dbb4477d1dd574fb5299bb8f2",
+          "map_yaml": "a7065fdb34fe8360be03b62b2439ff431e6e65d4fa256272845b304edeff9c95",
+          "nav2_source": "299f9002d6dcfbf661e532c99f32dda1766eab3afa3ab71a52378d80e7ef956f",
+          "observer_binary": "ac06b4fb3cd46fb6f37cf5ad987a10070b8e510bce3de2d2e860e872b5640f1d",
+          "poses": "574687ed3ee0d6ceca6679b6984ba782b6d7316ea0766fe93906f7bd79a98e6f",
+          "robot_source": "08d476778d05a94666ac1f05345d9dde18a581466ce7d6f8c7f66ee7436d482e",
+          "world_source": "44923278beac3d721f2f9efe42f699103f7bb099eb40c38bf1f5f8299ef3fbdf"
+        },
+        "installed_common_modules": {
+          "smartdish_robot.contract": "013b7551ea79b27cb67de2152bb7cc4c3c021b414558642783e1ebc08246f109",
+          "smartdish_robot.navigation_adapter": "0c25b8f0d09c8ccf0920cc33950c732769e3c0be8dddc75ee1f7b5767f154c4d",
+          "smartdish_robot.product_capture": "54792428588cc96f627fcb05dee6f02543ed1227b7ff7d588e7b4b8b72973146",
+          "smartdish_robot.product_capture_node": "b1dde4bfb89cf8298ec2dd49d5d57d34d0d83edddc063a06c64a6d243b4e3b69",
+          "smartdish_robot.product_contract": "d9d1b3d326d92f74205d343d011176b4d0325a549df5ad0bc1ac1fdd84c2e697",
+          "smartdish_robot.product_gazebo_backend": "6728b4b781299f574b393a368bf438eb29eee60338e86d85822ca9dabd4d2139",
+          "smartdish_robot.product_goal_gate": "011d5af41f2794c2c546aeb184f5d5c043e98f39723f46d0ca0a1b1756c951fe",
+          "smartdish_robot.product_navigation": "4ed47b1a3779123d52a805c408571be2721c19a31429c6168c43a116561a9790",
+          "smartdish_robot.product_physics": "2aaa917984c446cfea29f534e005958e35f27f03e166f767f6e8f991928164bf",
+          "smartdish_robot.product_runtime": "cf365acefe5242511eeb7300e564e02e09b56d832ac0d6fb809f0c53d5fd5437",
+          "smartdish_robot.product_transfer": "b1e88e2afedd1007017e99e0142b7a6102714140cffd81036fd4564d6c93a154",
+          "smartdish_service.manager_node": "0904d861a0f52b117c0996216cf682db96f26eecd9f2860a7b160b7ad5d846ce",
+          "smartdish_service.mission_manager": "d79faee02121b737b79caa294d9e47705387e1f02e57fa1be2ed5d88fc2c7336",
+          "smartdish_service.product_admission": "84c09558b0db63b4e387bb7ace231859d46325880830dafa548cc7903d2d1efc",
+          "smartdish_service.product_recovery_fsm": "743f25a528135f1156a579caf1357fc42a99a0f9a2e6960cdf253c7952142446",
+          "smartdish_service.product_recovery_thresholds": "ea629cf0effc3141e9163400ecc8ca0541bb9f60c92173c4e4556468676f3ff3",
+          "smartdish_service.product_recovery_transport": "bb18c8beb230b31cda0f8aa87b38f6b2446c6a4078850a1b437840707f87716e",
+          "smartdish_service.product_recovery_ui": "da5e06455ca55c1e4704d5f1955c548b2c3e30a438406e76b3864a8ad1d3f667",
+          "smartdish_service.ui_app": "e93268d0ffc81972566340f54d605fb4572aa74ef38a8273ab3e16e8328a0357"
+        },
+        "mode": "off",
+        "packages_sha256": "94aae9ee478b4fc8e47634af1965e5207a03f69123918fa4f6a18eae7c7d6661",
+        "run_id": "20261206T135352Z-435",
+        "scope": "OWNER_WSL2_LOCAL_INPUTS_NOT_CI_PARITY",
+        "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+        "passive_rviz": {
+          "policy": "OWNER_OFF_PASSIVE_RVIZ_10FPS_V1",
+          "source_sha256": "4e14154dc7d140c39f27507f364993112b78fb24107d5d9c6881f527fd49611a",
+          "generated_sha256": "ed493d45e0fde3e6dcee2dbb28661b62578d9276d00fca5034332d0d82b22f2d",
+          "removed_panels": [
+            "nav2_rviz_plugins/Navigation 2",
+            "nav2_rviz_plugins/Selector",
+            "nav2_rviz_plugins/Docking"
+          ],
+          "motion_authorization": "NONE",
+          "frame_rate": 10
+        },
+        "resolved_runtime": {
+          "world_sha256": "c2193e186b9875bda866ddf0f3fb3e3dc387ed17731de2a6dc10f0431f8a5c27",
+          "robot_sha256": "7c0324c37070b3d31b511fd0c0d8822f03fac14c5d2cc9d4aa0747491dc29819",
+          "bridge_sha256": "000a6be0596a26e8b9c8d1a118a5ffe45b1286313a55f10cf8666b3caca6d4ed",
+          "map_sha256": "b73920d77e7e40577958b672dbf6a6fcc5e3bb1bcaeb4b018663bc5d101ef87a",
+          "localization_map_sha256": "67b40b1cbdb2eba004c8374676bb3f9cfb255d88b9be3809cd5c5f2cb8f7fc21",
+          "params_sha256": "667df4939b8daa50bc9e827a181b5fac7d6d617b8d64f23c80076ed4b40b4d46",
+          "observer_plugin_sha256": "ac06b4fb3cd46fb6f37cf5ad987a10070b8e510bce3de2d2e860e872b5640f1d"
+        }
+      }
+    },
+    "original_raw_observation": {
+      "status": "PASS_SCOPE_ONLY",
+      "value": {
+        "scope": "REAL_PRODUCT_SHADOW_OBSERVATION_ONLY",
+        "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+        "run_id": "20261206T135352Z-435",
+        "raw_topic_counts": {
+          "/clock": 100688,
+          "/smartdish/product/gz_pose/waffle_pi": 4036,
+          "/tf": 16074,
+          "/odom": 10088,
+          "/scan": 2018,
+          "/amcl_pose": 408,
+          "/smartdish/a04/contact/c000": 99626,
+          "/tf_static": 2,
+          "/collection/status": 1083,
+          "/collection/request": 1,
+          "/collection/nav_goal": 3,
+          "/collection/nav_result": 3,
+          "/collection/dish_transfer_request": 2,
+          "/smartdish/a04/contact/c025": 40644,
+          "/smartdish/product/gz_pose/smartdish_product_dish_00": 1593,
+          "/smartdish/product/gz_pose/smartdish_product_dish_01": 1600,
+          "/smartdish/product/gz_pose/smartdish_product_dish_02": 1608,
+          "/collection/dish_transfer_result": 2
+        },
+        "raw_sha256": "ae780728820a1aa8e71b3fe9d168c24969ae2db844a52caf974e5cb8fb9ed94f",
+        "samples": 2126,
+        "current_exact": 1833,
+        "missing_edges": {
+          "odom_to_base": 288,
+          "map_to_base": 288
+        },
+        "pose_counts": {
+          "waffle_pi": 2121,
+          "smartdish_product_dish_00": 1490,
+          "smartdish_product_dish_01": 1482,
+          "smartdish_product_dish_02": 1474
+        },
+        "motion_authorization": "NONE",
+        "existing_live_guard": "UNCHANGED",
+        "safety_equivalence": "NOT_PROVEN",
+        "result": "OBSERVATION_INTEGRITY_PASS"
+      }
+    },
+    "original_startup": {
+      "status": "PASS_SCOPE_ONLY",
+      "value": {
+        "startup_calls": 1,
+        "discovery_dwell_s": 1.001387213000001,
+        "postcheck_dwell_s": 1.0119115629999982,
+        "odom_callbacks": 54
+      }
+    },
+    "original_final_stop": {
+      "status": "HOLD",
+      "error": "ValueError:E_FINAL_STOP_SAMPLE"
+    },
+    "original_nav_recovery": {
+      "status": "PASS_SCOPE_ONLY",
+      "value": {
+        "policy": "E_BASELINE_MPPI_NO_BACKUP_PROGRESS_RADIUS",
+        "bt_sha256": "3b6d1593b610bb896e11d29b8ec03e42aaeb362ad08390e92e9840314f1c0942",
+        "controller": {
+          "FollowPath.GoalCritic.threshold_to_consider": 1.4,
+          "FollowPath.PathFollowCritic.threshold_to_consider": 1.4,
+          "FollowPath.GoalAngleCritic.threshold_to_consider": 0.5,
+          "FollowPath.PathAngleCritic.threshold_to_consider": 0.5,
+          "FollowPath.PreferForwardCritic.threshold_to_consider": 0.5,
+          "progress_checker.required_movement_radius": 0.2,
+          "progress_checker.movement_time_allowance": 10.0,
+          "general_goal_checker.xy_goal_tolerance": 0.25,
+          "general_goal_checker.yaw_goal_tolerance": 0.25
+        }
+      }
+    },
+    "original_wait_contract": {
+      "status": "PASS_SCOPE_ONLY",
+      "value": [
+        {
+          "operation": "LOAD",
+          "wait_s": 10.136911707,
+          "start_ns": 186470895936,
+          "steady_ns": 196607807643,
+          "request": {
+            "schema_version": 2,
+            "profile": "OWNER_PRODUCT_RECOVERY",
+            "request_id": "4e8cca2f8af049129bb11516d297db10",
+            "stack_id": "a04-20261206T135352Z-435-candidate:T03",
+            "transfer_id": "b51845b10c024c99b841a4526f94fcd7",
+            "operation": "LOAD",
+            "destination_id": "T03"
+          },
+          "samples": 496,
+          "status_heartbeats": 51
+        },
+        {
+          "operation": "UNLOAD",
+          "wait_s": 5.123523895,
+          "start_ns": 284864264494,
+          "steady_ns": 289987788389,
+          "request": {
+            "schema_version": 2,
+            "profile": "OWNER_PRODUCT_RECOVERY",
+            "request_id": "4e8cca2f8af049129bb11516d297db10",
+            "stack_id": "a04-20261206T135352Z-435-candidate:T03",
+            "transfer_id": "6619c503ee9a48d8a1fa1f93ded58866",
+            "operation": "UNLOAD",
+            "destination_id": "DISH_RETURN"
+          },
+          "samples": 237,
+          "status_heartbeats": 26
+        }
+      ]
+    },
+    "original_off_no_ai": {
+      "status": "PASS_SCOPE_ONLY",
+      "value": {
+        "scope": "NOT_LOADED_PRODUCT_AI_OFF",
+        "ai_enabled": false,
+        "requests": 1,
+        "ai_dds_events": 0,
+        "ai_artifacts": 0,
+        "owner_off": true,
+        "operator_scope": "SENTINELX_DEV_OFF",
+        "owner_acceptance": "REVIEW_REQUIRED"
+      }
+    },
+    "original_geometry_and_plan": {
+      "status": "HOLD",
+      "error": "KeyError:'rgb'"
+    }
+  },
+  "product_acceptance": false,
+  "motion_authorization": "NONE",
+  "owner_acceptance": "HOLD",
+  "archive": {
+    "tar_sha256": "b5d58a340a4ce3b7047549669b4b117f1437378d66e65662958bcdb9c405b9d3",
+    "internal_files": 182
+  },
+  "operator": {
+    "automatic_click": true,
+    "manual_owner_acceptance": false,
+    "strict_b": "NOT_RUN",
+    "runtime_profile": "DEV"
+  }
+}

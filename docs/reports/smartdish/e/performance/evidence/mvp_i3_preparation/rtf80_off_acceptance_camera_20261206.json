@@ -1,0 +1,128 @@
+{
+  "camera": {
+    "frames": 0,
+    "triggers": 0,
+    "heartbeat_count": 259,
+    "mission_coverage_samples": 214,
+    "max_observer_gap_ns": 1097347252,
+    "scope": "DDS_RECEIVE_COVERAGE_NOT_NATIVE_PUBLICATION_COMPLETENESS",
+    "front_sensor": false,
+    "tray_resolution": [
+      640,
+      480
+    ],
+    "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+    "run_id": "20261206T135352Z-435",
+    "trace_sha256": "f462d5d5f507cd8b51b164aca9ff0fc12ad9b56c33c7772b3d73b977816967a6",
+    "product_acceptance": false,
+    "motion_authorization": "NONE"
+  },
+  "geometry": {
+    "robot": {
+      "mass_kg": 2.0509074800000002,
+      "com_m": [
+        -0.05598897830339961,
+        0.0,
+        0.16795814311428617
+      ],
+      "inertia_kg_m2": [
+        [
+          0.17317528493902434,
+          2.096691922729224e-11,
+          0.006698316682567501
+        ],
+        [
+          2.096691922729224e-11,
+          0.17866364736127727,
+          -2.351497074515492e-06
+        ],
+        [
+          0.006698316682567501,
+          -2.351497074515492e-06,
+          0.10875035805630852
+        ]
+      ]
+    },
+    "robot_half_extent_m": 0.27,
+    "tray_bounds": [
+      [
+        -0.27,
+        -0.27,
+        0.415
+      ],
+      [
+        0.27,
+        0.27,
+        0.445
+      ]
+    ],
+    "lidar_model_z_m": 0.121,
+    "scan_blind_collision_count": 6,
+    "footprint_m": 0.56,
+    "padding_m": 0.01,
+    "nominal_loaded": {
+      "mass_kg": 2.71090748,
+      "com_m": [
+        -0.04235785073712659,
+        0.0,
+        0.2489190859586252
+      ],
+      "inertia_kg_m2": [
+        [
+          0.2389734465851581,
+          2.096691922729224e-11,
+          -0.0025982838203884055
+        ],
+        [
+          2.096691922729224e-11,
+          0.2460270470461047,
+          -2.351497074515492e-06
+        ],
+        [
+          -0.0025982838203884055,
+          -2.351497074515492e-06,
+          0.13012384609500224
+        ]
+      ]
+    },
+    "dish_mass_kg": [
+      0.22,
+      0.22,
+      0.22
+    ]
+  },
+  "map": {
+    "occupied_preserved": 1588,
+    "unknown_to_free": 5782,
+    "candidate_connected": true,
+    "classes": {
+      "-1": 1443,
+      "0": 28472,
+      "100": 6265
+    }
+  },
+  "plans": [
+    {
+      "path": "path_HOME_T03.json",
+      "length_m": 5.325722179729655,
+      "clearance_lower_bound_m": 0.1875932323857978
+    },
+    {
+      "path": "path_T03_DISH_RETURN.json",
+      "length_m": 6.60510624067979,
+      "clearance_lower_bound_m": 0.2898778216646677
+    },
+    {
+      "path": "path_DISH_RETURN_HOME.json",
+      "length_m": 2.6343368004045544,
+      "clearance_lower_bound_m": 0.1794557016563346
+    }
+  ],
+  "scope": "MVP_OFF_NO_GOAL_GEOMETRY_AND_CAMERA_REVIEW_ONLY",
+  "product_acceptance": false,
+  "archive": {
+    "tar_sha256": "b5d58a340a4ce3b7047549669b4b117f1437378d66e65662958bcdb9c405b9d3",
+    "internal_files": 182
+  },
+  "reviewer_source_sha": "c0bc923d857cb2f600069c50598bc06691239d20"
+}
