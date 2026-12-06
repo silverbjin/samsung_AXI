@@ -1368,7 +1368,17 @@
       "ci_source_sha": "ba17df5580d22311a173350293edfe27b5315a94",
       "ci_run_id": 47664889644,
       "ci_artifact_sha256": "718cf96af3796ec06a237949c33fec8618106599ae653a00d57d4c3e7da9b96e",
-      "product_commit": "eac0835439bee902a3ffa5fc48d3e0508eb80a12"
+      "product_commit": "eac0835439bee902a3ffa5fc48d3e0508eb80a12",
+      "runner_fail_closed_source_sha": "af7ba4f19299dcdcf5ec033c1bdddf2124ba4ca3",
+      "runner_fail_closed_ci_runs": [
+        47665643897,
+        47665643886
+      ],
+      "runner_fail_closed_ci_join_pass": true,
+      "runner_fail_closed_local_subcases": 12,
+      "runner_fail_closed_ci_profile_tests": 15,
+      "runner_fail_closed_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_runner_ci_47665643897.json",
+      "product_runner_join_sha": "a5c3b04102432306966ff4a65a6a4e359e1bfb68"
     },
     "scope": "MVP_LIGHT_RUNTIME",
     "product_branch": "feat/smartdish-mvp-runtime-lightweight",
