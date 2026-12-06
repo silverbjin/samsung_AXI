@@ -1,0 +1,106 @@
+{
+  "scope": "ISOLATED_STEP_FEASIBILITY_NOT_PRODUCT_OR_RTF_ACCEPTANCE",
+  "source_sha": "ddda0a7d8f0945046eecb3a37025015e1884173e",
+  "prior_review_sha256": "29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c",
+  "probe_sha256": "84ae96fac5391fa0fc079c075c3fea928db4c555cec9e91cfe0f654ae1e62216",
+  "scene_sha256": "553058e6aadf148f488e2331e87ea8f5ed5ac005baa9a4fbc9a499e593092fea",
+  "baseline_scene_sha256": "ae4b891785b2c3db03c9a49456383b6fda8fb0a8283c7eb215c924e0c216390b",
+  "dart_sha256": "cb4f008188d1ea13cba9b43470c9d46cf819e8df0e4fdc818fa1e4f81b396426",
+  "physics_sha256": "8bf62dfcfd3c5c2f8d62229a530f6b51bd52776dd5ef06f53b135ab22bc2950d",
+  "baseline": {
+    "dt_ns": 1000000,
+    "steps": 3000,
+    "settled_steps": 1500,
+    "sampled_contacts": 150,
+    "support_connected_samples": 150,
+    "physical_screen_pass": true,
+    "pose": {
+      "smartdish_product_dish_00": {
+        "present_all": true,
+        "xy_max_m": 0.0001097351391021719,
+        "height_error_max_m": 6.9188171749057226e-06,
+        "tilt_max_rad": 0.005700251760260445
+      },
+      "smartdish_product_dish_01": {
+        "present_all": true,
+        "xy_max_m": 0.0002937588574970039,
+        "height_error_max_m": 6.431917712657054e-06,
+        "tilt_max_rad": 0.005708696638948257
+      },
+      "smartdish_product_dish_02": {
+        "present_all": true,
+        "xy_max_m": 0.0005452908766757394,
+        "height_error_max_m": 5.5945874553042785e-06,
+        "tilt_max_rad": 0.005719661347564887
+      }
+    },
+    "robot_drift_m": 0.0,
+    "contact_count_mean": 16,
+    "max_penetration_m": 9.42910355661e-06,
+    "raw_sha256": {
+      "trace.455.csv": "fddd7fac31c64e843e4215a0f65724856ac7698c771104f08ddcb358c58141c5",
+      "trace.contacts.tsv": "7b60066dd7dcf7c0da2bf91302a0b21e833689ca9b3912baa77bdf01692a0a41",
+      "ecm_ticks.tsv": "e8d53e0af19d6b809edeb1d2c15a8295d4d9fac1702c9143fb4e64d3b41cc66c",
+      "ecm_pairs.tsv": "466de4e057027f4600fbe3118f64682f09711fee3952650fc5aa111a44f785d3"
+    },
+    "world_cpu_ns_per_sim_second": 208249890.66666666,
+    "world_cpu_ns_per_step": 208249.89066666667,
+    "solver_cpu_ns_per_sim_second": 177405192.0,
+    "solver_cpu_ns_per_step": 177405.192,
+    "world_wall_ns_per_sim_second": 209032957.33333334,
+    "world_wall_ns_per_step": 209032.95733333332,
+    "solver_wall_ns_per_sim_second": 177866188.66666666,
+    "solver_wall_ns_per_step": 177866.18866666665
+  },
+  "exit_code": 0,
+  "log_sha256": "b17aae48f747b2a4e16419713984b697efdccc07fb789b65c82be9647cc25e26",
+  "motion_authorized": false,
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "candidate": {
+    "dt_ns": 2000000,
+    "steps": 1500,
+    "settled_steps": 750,
+    "sampled_contacts": 75,
+    "support_connected_samples": 75,
+    "physical_screen_pass": true,
+    "pose": {
+      "smartdish_product_dish_00": {
+        "present_all": true,
+        "xy_max_m": 0.00010164163270908953,
+        "height_error_max_m": 7.043419761987302e-06,
+        "tilt_max_rad": 0.005691191205673366
+      },
+      "smartdish_product_dish_01": {
+        "present_all": true,
+        "xy_max_m": 0.00030713538451114156,
+        "height_error_max_m": 5.99504933873618e-06,
+        "tilt_max_rad": 0.005691366095344236
+      },
+      "smartdish_product_dish_02": {
+        "present_all": true,
+        "xy_max_m": 0.0004698096514882988,
+        "height_error_max_m": 6.310979058232746e-06,
+        "tilt_max_rad": 0.005718851906451216
+      }
+    },
+    "robot_drift_m": 0.0,
+    "contact_count_mean": 16,
+    "max_penetration_m": 2.33038372244e-05,
+    "raw_sha256": {
+      "trace.448.csv": "1c4b5cce774210471c7c3d2b2fe55b786070e3150bb7ad8325e777f844cc6347",
+      "trace.contacts.tsv": "a64461e69b82cac17eb529aa7457a16e6fae659372066fc9dba35c2502569a2b",
+      "ecm_ticks.tsv": "d3417e7b66c6ea2082994081adb249278f02dc585255f60f99d12f12b95d3423",
+      "ecm_pairs.tsv": "466de4e057027f4600fbe3118f64682f09711fee3952650fc5aa111a44f785d3"
+    },
+    "world_cpu_ns_per_sim_second": 141322100.66666666,
+    "world_cpu_ns_per_step": 282644.20133333333,
+    "solver_cpu_ns_per_sim_second": 120719594.0,
+    "solver_cpu_ns_per_step": 241439.188,
+    "world_wall_ns_per_sim_second": 143048134.0,
+    "world_wall_ns_per_step": 286096.268,
+    "solver_wall_ns_per_sim_second": 122150525.33333333,
+    "solver_wall_ns_per_step": 244301.05066666668
+  },
+  "status": "SCREEN_REVIEW_REQUIRED"
+}

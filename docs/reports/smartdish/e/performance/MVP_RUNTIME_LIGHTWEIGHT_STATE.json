@@ -2598,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_RTF80_R04_PGS_SCREEN_PARKED_R05_RUNTIME_BRIDGE_AUDIT_PREPARATION",
+      "next_detail": "I5_RTF80_STEP2MS_SCOPED_PRODUCT_ADMISSION_IMPLEMENTATION",
       "rtf80_r03_profile_audit": {
         "status": "OWNER_P02_READ_ONLY_PROFILE_AUDIT_AND_LOADED_BUDGET_PASS",
         "reference_source_sha": "0e335e9fbf7b7ecb164ec4056cdcf6e567fdc783",
@@ -5291,6 +5291,134 @@
         "next_policy": "Continue R05 history-first dependency and cost audit, preserve all P02 safety/physics and exact metric. Reassess physical timestep only as explicitly separated candidate with end-to-end safety and sensor timing requirements if unchanged 1ms path cannot reach target; do not change gate or silently relax physics.",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_r04_loaded_physics_selection_20261206.json",
         "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_R04_LOADED_PHYSICS_SELECTION_KO.md"
+      },
+      "rtf80_step2ms_feasibility": {
+        "status": "STEP2MS_SELECTED_FOR_SCOPED_PRODUCT_CANDIDATE_PREPARATION_NOT_PROMOTED",
+        "scope": "ACTUAL_OWNER_HEADLESS_AND_PAIRED_GUI_RX_STATIONARY_FEASIBILITY",
+        "p02_reference": {
+          "source_sha": "0e335e9fbf7b7ecb164ec4056cdcf6e567fdc783",
+          "run_id": "20261205T231351Z-429",
+          "native_all_active_rtf": 0.6237883424973955,
+          "native_to_return_rtf": 0.5217917540430014,
+          "scope": "DIAGNOSTIC_ONLY_TO_HOME_ROUTE_MISMATCH"
+        },
+        "headless": {
+          "source_sha": "ddda0a7d8f0945046eecb3a37025015e1884173e",
+          "job": "script_job_1f4d674298244a8fa93a377a0703dbef",
+          "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_step2ms_headless_receipt_20261206.json",
+          "receipt_sha256": "3dbc7719483e72ff90bec60a544ce274d013cc6cad93155af519742e0b790dbb",
+          "raw_dir": "rtf80-step-EqqlPn/result",
+          "baseline_reused": true,
+          "world_cpu_reduction": 0.32138211350673584,
+          "solver_cpu_reduction": 0.31952615005766005,
+          "physical_screen_pass": true,
+          "support_samples": [
+            150,
+            75
+          ],
+          "exit_code": 0
+        },
+        "gui_rx": {
+          "source_sha": "1e6a053ab9fd043ac3794bff745ab9a7651e83b5",
+          "job": "job_0150d32d3514",
+          "independent_review_job": "script_job_ebc8babea5f841e8a989c411ccb26a6a",
+          "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_step2ms_gui_rx_receipt_20261206.json",
+          "receipt_sha256": "069d6135a7acb4401734e4cf20e2cef8335095ecfc5e0adbfbac28cb81dab9cc",
+          "raw_dir": "rtf80-step-gui-vEdPZ4/result",
+          "world_cpu_reduction": 0.33623018024125517,
+          "solver_cpu_reduction": 0.354431842847472,
+          "native_rtf": [
+            0.9836986767735466,
+            1.000001419147498
+          ],
+          "native_samples": [
+            76,
+            74
+          ],
+          "native_real_to_steady": [
+            0.9999760924225568,
+            1.000046698704481
+          ],
+          "support_samples": [
+            800,
+            400
+          ],
+          "physical_screen_pass": [
+            true,
+            true
+          ],
+          "gazebo_exit_codes": [
+            -11,
+            -11
+          ],
+          "teardown_policy": "GAZEBO_EXIT_DIAGNOSTIC_ONLY_COMPLETE_ECM_AND_TRACE_RECHECKED",
+          "clock_hz": [
+            1000,
+            500
+          ],
+          "odom_hz": [
+            50,
+            50
+          ],
+          "scan_hz": [
+            10,
+            10
+          ],
+          "imu_counts": [
+            3201,
+            3201
+          ],
+          "imu_timestamp_jitter": "NOT_MEASURED",
+          "clock_counts": [
+            15999,
+            7999
+          ],
+          "floor_contact_counts": [
+            16000,
+            8000
+          ],
+          "tray_contact_counts": [
+            16000,
+            8000
+          ],
+          "source_profile": "P02_RX_ONLY_BRIDGE_44_ENTRIES_ARCHIVE_GEOMETRY_RESTORED_RENDER_SENSOR_NO_NAV2_OR_OWNER",
+          "no_command_topics": [
+            "/cmd_vel",
+            "/smartdish/tray/trigger"
+          ],
+          "limitations": [
+            "stationary GUI paired A then B single comparison; no repeat drift estimate",
+            "native stats 76/74 below formal 80 and no full route",
+            "real_time_factor cap 1; cannot infer full-product RTF improvement",
+            "sampled contact support; formal moving every-step physics untested",
+            "IMU raw count equal, no header timestamp jitter measured; no live native safety ingress or actual DDS loss verification",
+            "GUI teardown -11 both retained"
+          ]
+        },
+        "decision": "PRIORITIZE_2MS_OPT_IN_ADMISSION_OVER_SMALL_RUNTIME_TWEAKS",
+        "product_runtime_unchanged": true,
+        "default_step_ns": 1000000,
+        "candidate_step_ns": 2000000,
+        "product_acceptance": false,
+        "owner_acceptance": "HOLD",
+        "strict_d04": "HOLD",
+        "formal_physical": "HOLD",
+        "r01": "FAILED_PRE_GOAL_CLOCK_RED_RETAINED",
+        "r02": "P05_PARKED_NO_RTF",
+        "rtf80": "NOT_MET",
+        "dispatch_authorized": false,
+        "new_full_route_authorized": false,
+        "required_next": [
+          "Explicitly separate step2ms candidate release from 1ms default; no global relaxation of fixed timestep",
+          "Parameterize only candidate expected dt in world-generation receipt and all dependent raw/physical reviewers; bind to immutable release, strict continuity and reject wrong step, gap and wrong identity",
+          "Validate IMU header cadence 5ms nominal with 2ms quantization, Odom50Hz, LiDAR10Hz, TF, Controller20Hz, MPPI model_dt50ms; camera request semantics, STOP and CM unchanged",
+          "Component qualification and negative tests; reuse unchanged earlier success evidence",
+          "Actual Owner pre-goal R01 under new candidate with DDS zero reported loss/FIFO overflow, freshness and safe gate unchanged",
+          "One new exact candidate route; full independent QA, path/physical/STOP/DDs and all three legs plus ALL_ACTIVE native RTF>=0.8, no motion authorization before admission"
+        ],
+        "next_detail": "I5_RTF80_STEP2MS_SCOPED_PRODUCT_ADMISSION_IMPLEMENTATION",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_step2ms_feasibility_selection_20261206.json",
+        "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_STEP2MS_FEASIBILITY_KO.md"
       }
     }
   },
