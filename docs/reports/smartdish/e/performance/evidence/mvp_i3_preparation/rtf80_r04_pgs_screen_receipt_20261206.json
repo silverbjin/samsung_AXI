@@ -1,0 +1,79 @@
+{
+  "scope": "R04_ISOLATED_PGS_PRIMARY_DANTZIG_FALLBACK_NO_PRODUCT_AUTHORITY",
+  "source_sha": "2b52949d99b6ca253eda139ff3f58db616aa3fe5",
+  "original_archive": "aef4d6eac912e1fa5083b6b97a317ae5d633c7e0111224fe99f08de3b2fb0746",
+  "prior_review_sha256": "29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c",
+  "normalized_scene_sha256": "b1c3633cff58047e94f0c2057fc67742d606d336940fa3115cadb47310ba070f",
+  "indexed_inputs": {
+    "session/static/world.sdf": "1c70ea4b4ee6214257857bd589f8e5a064058abd4a873e848e43fad529900cbc",
+    "session/static/transfer_robot.sdf": "7c0324c37070b3d31b511fd0c0d8822f03fac14c5d2cc9d4aa0747491dc29819",
+    "session/product_receipts/transfers/4cf3d336299e1b6d8a4854d1973556cd78af4be825b683d1d173c43eac6add53.json": "4cf3d336299e1b6d8a4854d1973556cd78af4be825b683d1d173c43eac6add53",
+    "session/product_receipts/physical/dc5f03b0f4e3fbd2b7216d3f2dc622dcb23edb0aeed69dc72dcc6719a48e48e4/smartdish_product_dish_00.sdf": "76f5333c5cd1c3d292a25818a3d0f6aef4e4bb2e6b5f4f6ca9cba2a16cd113a4",
+    "session/product_receipts/physical/dc5f03b0f4e3fbd2b7216d3f2dc622dcb23edb0aeed69dc72dcc6719a48e48e4/smartdish_product_dish_01.sdf": "b0c28739b817f72148e4c1ae4c994b10ea672cb9f8e50d6084ebd24e81eabb64",
+    "session/product_receipts/physical/dc5f03b0f4e3fbd2b7216d3f2dc622dcb23edb0aeed69dc72dcc6719a48e48e4/smartdish_product_dish_02.sdf": "2f3da2a6b32e2e24e301296c46b8e9c9e1b19b343bb3443f06e27e8878aaef2d"
+  },
+  "probe_sha256": "ab770dfe32e53119337307d5d7338aaab55af904b80112da919e44d667ac6aa9",
+  "probe_cpp_sha256": "9313aa52c8b56fecba88276e135a0375b1767c5d5d18ff91987627339b00ebce",
+  "dart_sha256": "cb4f008188d1ea13cba9b43470c9d46cf819e8df0e4fdc818fa1e4f81b396426",
+  "physics_sha256": "8bf62dfcfd3c5c2f8d62229a530f6b51bd52776dd5ef06f53b135ab22bc2950d",
+  "exit_code": 0,
+  "log_sha256": "0ca50c0dd7a8b2ba9f79851cb8eb54c07102e9ed0365fff183ea2f9e9087b9ec",
+  "steps": 3000,
+  "motion_authorized": false,
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "solver_witness": [
+    "R04_ORIGINAL primary=DantzigBoxedLcpSolver secondary=PgsBoxedLcpSolver iterations=30 delta=1e-06 relative=0.001 random=0",
+    "R04_EFFECTIVE primary=PgsBoxedLcpSolver secondary=DantzigBoxedLcpSolver"
+  ],
+  "candidate": {
+    "detector": "bullet",
+    "max_contacts": 10000,
+    "steps": 3000,
+    "settled_steps": 1500,
+    "sampled_contacts": 150,
+    "support_connected_samples": 150,
+    "support_graph_sample_example": "floor/body|waffle_pi/caster_back_left_link=1;floor/body|waffle_pi/caster_back_right_link=1;floor/body|waffle_pi/wheel_left_link=1;floor/body|waffle_pi/wheel_right_link=1;smartdish_product_dish_00/body|smartdish_product_dish_01/body=4;smartdish_product_dish_00/body|waffle_pi/smartdish_product_tray=4;smartdish_product_dish_01/body|smartdish_product_dish_02/body=4",
+    "pose": {
+      "smartdish_product_dish_00": {
+        "max_xy_m": 4.669866255743213e-05,
+        "relative_z_min_m": 0.46350759906409555,
+        "relative_z_max_m": 0.46350759906409555,
+        "max_height_error_m": 7.59906409553146e-06,
+        "max_tilt_rad": 0.005687817741394657,
+        "present_all": true
+      },
+      "smartdish_product_dish_01": {
+        "max_xy_m": 0.00020083136382264993,
+        "relative_z_min_m": 0.5005070412619312,
+        "relative_z_max_m": 0.5005070412619312,
+        "max_height_error_m": 7.041261931295395e-06,
+        "max_tilt_rad": 0.005686899198328976,
+        "present_all": true
+      },
+      "smartdish_product_dish_02": {
+        "max_xy_m": 0.00036520229817705425,
+        "relative_z_min_m": 0.5374993827477996,
+        "relative_z_max_m": 0.53750695247971,
+        "max_height_error_m": 6.9524797100539715e-06,
+        "max_tilt_rad": 0.005718856786206032,
+        "present_all": true
+      }
+    },
+    "robot_drift_m": 0.0,
+    "pose_screen_pass": true,
+    "physical_screen_pass": true,
+    "solver_cpu_us": 211.60478533333333,
+    "world_cpu_us": 242.040984,
+    "contact_count_mean": 16,
+    "max_penetration_m": 1.12360949061e-05,
+    "raw_sha256": {
+      "trace.466.csv": "f76d5792232cccff899369fa6f3968b99c9743c0b8211156e0a5367860269ab2",
+      "trace.contacts.tsv": "8c9c351b3741a791787efa3d704f405a5692fd84451ba71c43015f5abf1c2b6b",
+      "ecm_ticks.tsv": "e12092e8277b847d7b805c7652b82b4d7b253488c4917bfe91f98ed7314acd7f",
+      "ecm_pairs.tsv": "466de4e057027f4600fbe3118f64682f09711fee3952650fc5aa111a44f785d3"
+    },
+    "scope": "STATIONARY_SAMPLED_SUPPORT_SCREEN_NOT_PRODUCT_PHYSICAL_GATE"
+  },
+  "status": "SCREEN_REVIEW_REQUIRED"
+}

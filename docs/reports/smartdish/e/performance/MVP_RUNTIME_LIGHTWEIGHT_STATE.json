@@ -2598,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_RTF80_R04_LOADED_SERVER_SINGLE_CHANGE_CANDIDATE_PREPARATION",
+      "next_detail": "I5_RTF80_R04_PGS_SCREEN_PARKED_R05_RUNTIME_BRIDGE_AUDIT_PREPARATION",
       "rtf80_r03_profile_audit": {
         "status": "OWNER_P02_READ_ONLY_PROFILE_AUDIT_AND_LOADED_BUDGET_PASS",
         "reference_source_sha": "0e335e9fbf7b7ecb164ec4056cdcf6e567fdc783",
@@ -5196,6 +5196,101 @@
         "next_detail": "I5_RTF80_R04_LOADED_SERVER_SINGLE_CHANGE_CANDIDATE_PREPARATION",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_r03_runtime_qa_cost_screen_20261206.json",
         "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_R03_RUNTIME_QA_COST_SCREEN_KO.md"
+      },
+      "rtf80_r04": {
+        "status": "R04_CLOSED_SELECTION_PGS_PRIMARY_NOT_ADMITTED_KEEP_BULLET_DANTZIG",
+        "scope": "ISOLATED_ACTUAL_OWNER_GAZEBO_STATIONARY_SCREEN_NO_PRODUCT_MOTION",
+        "source_sha": "2b52949d99b6ca253eda139ff3f58db616aa3fe5",
+        "reference_p02": {
+          "run_id": "20261205T231351Z-429",
+          "source_sha": "0e335e9fbf7b7ecb164ec4056cdcf6e567fdc783",
+          "rtf_all_active": 0.6237883424973955,
+          "rtf_to_return": 0.5217917540430014,
+          "scope": "DIAGNOSTIC_ONLY_TO_HOME_ROUTE_MISMATCH",
+          "loaded_native_step_ms": 1.916,
+          "loaded_main_cpu_ms": 1.324,
+          "target_step_wall_ms": 1.25
+        },
+        "prior_reused": {
+          "collision_review_sha256": "29cef35f1414491ebd6d16d2085568caaf9b3817869bf4c2f39af06efdc1a86c",
+          "matched_review_sha256": "e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536",
+          "assembly_review_sha256": "788754d7a20be126ac61c91b2b3dc56b5fb862fc694797437fe21001984c076f",
+          "baseline_solver_us": 177.405192,
+          "baseline_world_us": 208.2498906666667,
+          "baseline_median_solver_us": 172.5035,
+          "baseline_p95_solver_us": 202.87045,
+          "contact_count_mean": 16,
+          "support_connected": 150,
+          "baseline_repeated": false
+        },
+        "geometry": {
+          "current_p02_dish_sha256": [
+            "560d27461bda23fed5d738d2c10c3ad7a301639cd61775bdb7eece8a01445e78",
+            "c730392e45a76c8fa3ddf3e7f5d0f9eaf63737291128445d8bc3aa503efa966f",
+            "1d8a913a5c5ac8e0dba084c9d89f05a5c5587bc73bd5f720f5ea59b9fd667e16"
+          ],
+          "p02_collision_inertia_equal_to_fixture": true,
+          "dynamic_dishes": 3,
+          "each_mass_kg": 0.22,
+          "envelope_radius_m": 0.245,
+          "envelope_length_m": 0.037,
+          "mu": 0.65,
+          "mu2": 0.65,
+          "physics_step_ns": 1000000,
+          "settled_pairs": "4 ground/wheel/caster points + 4 points each across 3 support pairs",
+          "decision": "NO_EVIDENCE_OF_REDUNDANT_LOADED_COLLISION_SHAPES_OR_SAFE_GLOBAL_CAP_REDUCTION"
+        },
+        "screen": {
+          "job": "script_job_f630c6a6647a4982b9fb605fd1cd10cb",
+          "independent_review_job": "script_job_4b55f205f89f42219aa749ea576af280",
+          "geometry_review_job": "script_job_31536b22c17a442c98d99fbe2572dd08",
+          "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_r04_pgs_screen_receipt_20261206.json",
+          "receipt_sha256": "32161c96d304945f5adb6e54ef8d3b3546544d0bc3f0831aa07091e3f6934424",
+          "probe_sha256": "ab770dfe32e53119337307d5d7338aaab55af904b80112da919e44d667ac6aa9",
+          "raw_dir": "r04-pgs-jX7JKU/result",
+          "witness": [
+            "R04_ORIGINAL primary=DantzigBoxedLcpSolver secondary=PgsBoxedLcpSolver iterations=30 delta=1e-06 relative=0.001 random=0",
+            "R04_EFFECTIVE primary=PgsBoxedLcpSolver secondary=DantzigBoxedLcpSolver"
+          ],
+          "exit_code": 0,
+          "solver_us": 211.60478533333333,
+          "world_us": 242.040984,
+          "median_solver_us": 207.536,
+          "p95_solver_us": 233.52805,
+          "delta_solver_pct": 19.277673301316533,
+          "delta_world_pct": 16.22622380504426,
+          "contact_count_mean": 16,
+          "support_connected": 150,
+          "sampled_contacts": 150,
+          "physical_screen_pass": true,
+          "limitations": [
+            "historical matched normalized fixture reference, not contemporaneous paired A/B",
+            "candidate probe adds one-time solver order and pointer check; compile flag DNDEBUG",
+            "actual primary/fallback invocation and convergence counts not separately measured",
+            "headless stationary no GUI/Nav2/ROS workload, not P02 RTF prediction",
+            "support sampled every 10 steps; ECM 3000 steps complete, not formal product motion gate"
+          ]
+        },
+        "decisions": {
+          "pgs": "REJECT_NO_OBSERVED_CPU_GAIN",
+          "geometry": "PARK_NO_SAFE_SUBSTANTIATED_CHANGE",
+          "contact_cap": "KEEP_10000_NO_SAFE_REDUCTION",
+          "physics_step": "KEEP_1MS_CURRENT_CONTRACT_SEPARATE_FEASIBILITY_REVIEW_ONLY_IF_NEEDED",
+          "r04_new_product_runtime": false
+        },
+        "root_cause": "UNPROVEN",
+        "r01": "FAILED_PRE_GOAL_CLOCK_RED_RETAINED",
+        "r02": "P05_PARKED_NO_RTF",
+        "strict_d04": "HOLD",
+        "formal_physical": "HOLD",
+        "owner_acceptance": "HOLD",
+        "product_acceptance": false,
+        "dispatch_authorized": false,
+        "new_full_route_authorized": false,
+        "next_detail": "I5_RTF80_R04_PGS_SCREEN_PARKED_R05_RUNTIME_BRIDGE_AUDIT_PREPARATION",
+        "next_policy": "Continue R05 history-first dependency and cost audit, preserve all P02 safety/physics and exact metric. Reassess physical timestep only as explicitly separated candidate with end-to-end safety and sensor timing requirements if unchanged 1ms path cannot reach target; do not change gate or silently relax physics.",
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_r04_loaded_physics_selection_20261206.json",
+        "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_R04_LOADED_PHYSICS_SELECTION_KO.md"
       }
     }
   },
