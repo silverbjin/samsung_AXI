@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "claim": {
       "id": "MVP_I5_STEP2MS_20261206T132702Z-434",
       "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
@@ -83,8 +83,15 @@
       "step2ms_gui_receipt_sha256": "069d6135a7acb4401734e4cf20e2cef8335095ecfc5e0adbfbac28cb81dab9cc",
       "step2ms_owner_component_sha256": "28b83c43224cb3c62b8eeb2062817233a728cafb1a35a1a369356f18fe2b5ad4"
     },
-    "job": null,
-    "dispatch_authorized": true
+    "job": {
+      "id": "job_ea38ba678a0e",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "source_sha": "b67d5fe3726b37566d1a4faf6f637b686a412f0e",
+      "release_sha": "b67d5fe3726b37566d1a4faf6f637b686a412f0e",
+      "status": "RUNNING",
+      "run_id": "20261206T132702Z-434"
+    },
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -5469,7 +5476,7 @@
         "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_STEP2MS_FEASIBILITY_KO.md"
       },
       "rtf80_step2ms_product": {
-        "status": "ADMISSION_CI_VERIFIED",
+        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
         "physics_step_ns": 2000000,
         "gui_receipt_sha256": "069d6135a7acb4401734e4cf20e2cef8335095ecfc5e0adbfbac28cb81dab9cc",
         "product_acceptance": false,
@@ -5519,7 +5526,14 @@
         "run_id": "20261206T132702Z-434",
         "baseline_step_ns": 1000000,
         "scope": "P02_SCOPED_PHYSICS_STEP_ONLY",
-        "product_runtime_default_unchanged": true
+        "product_runtime_default_unchanged": true,
+        "job_id": "job_ea38ba678a0e",
+        "release_sha": "b67d5fe3726b37566d1a4faf6f637b686a412f0e",
+        "preflight": {
+          "job": "script_job_4b9ff1dcc4a0419c88cbb7497f2a2d24",
+          "result": "PASS"
+        },
+        "source_sha": "b67d5fe3726b37566d1a4faf6f637b686a412f0e"
       }
     }
   },
