@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "HOLD_MVP_OFF_A03_POSE_PENDING_GAP",
+    "status": "READY_MVP_OFF_MANUAL_OWNER_ACCEPTANCE",
     "claim": null,
     "job": null,
     "dispatch_authorized": false
@@ -572,7 +572,7 @@
   },
   "product_first": {
     "off_acceptance_a01": {
-      "status": "A03_POSE_REJOIN_QUALIFIED_RELEASE_PENDING",
+      "status": "A03_POSE_REJOIN_DELEGATED_RELEASE_READY",
       "scope": "READ_ONLY_NO_MOTION",
       "reference_release_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
       "component_tests": 14,
@@ -622,7 +622,7 @@
       ],
       "a03_guide": "docs/reports/tasks/2026-12-07_MVP_OFF_ACCEPTANCE_A03_MANUAL_OWNER_GUIDE_KO.md",
       "formal_archive_qa": "NOT_RUN_NONZERO_EXIT",
-      "a03": "ACTUAL_DELEGATED_GUI_FAILED_SAFE_STOP",
+      "a03": "DELEGATED_OWNER_RETEST_REQUIRED",
       "manual_release": "docs/reports/smartdish/e/performance/MVP_OFF_ACCEPTANCE_RELEASE.json",
       "manual_owner_only": false,
       "a03_delegated_ci_runs": [
