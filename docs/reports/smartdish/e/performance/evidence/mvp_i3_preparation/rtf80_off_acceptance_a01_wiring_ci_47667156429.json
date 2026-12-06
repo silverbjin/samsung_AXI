@@ -1,0 +1,59 @@
+{
+  "scope": "A01_RUNTIME_WIRING_CI_INDEPENDENT_JOIN_NO_MOTION",
+  "source_sha": "853cbdb305a6e40b0222300a93584beaf23d7284",
+  "ci": [
+    {
+      "run_id": 47667156429,
+      "job_ids": [
+        146137674026
+      ],
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "artifact_id": 15995331865,
+          "sha256": "18b1dc8f4a2826305eb80529900bac9c1b3991243b5e1b0303a2f2df622522a0",
+          "crc_verified": true,
+          "receipt_sha256": "742948fc5b7234f31269f53e248a8eb11f4f7d04327670f89549fa90d5ac134a",
+          "profile_tests": 18,
+          "test_log_sha256": "30ebdc8bed793d5729bd93938b51276cba235c66f486533982c687ac30c229b9"
+        }
+      ]
+    },
+    {
+      "run_id": 47667156284,
+      "job_ids": [
+        146137673602,
+        146137817563
+      ],
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "artifact_id": 15995302079,
+          "sha256": "171c2da095b73a8fa5908f3a07304544f074fbad088f11f6ffc8ee457f6fd930",
+          "crc_verified": true,
+          "terminal_route": {
+            "stage": "G01",
+            "source_sha": "853cbdb305a6e40b0222300a93584beaf23d7284",
+            "run_id": "47667156284",
+            "attempt": "1",
+            "receipt_sha256": "3b811ad04b86d381180b246494a803dcc82b6c0e920294dd6266624c07adbb53",
+            "next_work": "READY_MVP_G01_NATIVE_RUNTIME_CI",
+            "scope": "SAME_WORKFLOW_COMPONENT_TERMINAL_NOT_EXTERNAL_RESTART",
+            "dispatch_authorized": false,
+            "product_acceptance": false
+          },
+          "terminal_route_sha256": "5efd1d96199a34ad5d7e04535801af416e4273b3e40e7c8da7d8de1710af0364"
+        },
+        {
+          "artifact_id": 15994698577,
+          "sha256": "dc1d9a8f8333a6b7d191438e01f91edb00872aec60d3fb1b48ca88d85a5530ab",
+          "crc_verified": true,
+          "receipt_sha256": "3b811ad04b86d381180b246494a803dcc82b6c0e920294dd6266624c07adbb53"
+        }
+      ]
+    }
+  ],
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "launch_authorized": false
+}
