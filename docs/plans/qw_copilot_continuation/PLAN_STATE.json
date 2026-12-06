@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "next": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -3262,14 +3262,14 @@
       "product_acceptance": false
     },
     "i5_full_owner_direct_job": {
-      "job_id": "job_0b8e963c2130",
-      "claim_id": "MVP_I5_P04_20261205T234553Z-431",
-      "run_id": "20261205T234553Z-431",
+      "job_id": "job_1686bc2c8a1e",
+      "claim_id": "MVP_I5_P05_20261206T065100Z-432",
+      "run_id": "20261206T065100Z-432",
       "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-      "source_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893",
-      "tested_source_sha": "2d760bd97994adbbe6579c5494ea7eb6d0a11474",
-      "product_wait_commit": "c9e28a07388e4a2d4ef0d8957ca130baec091531",
-      "status": "CLOSED_DIAGNOSTIC_TERMINAL",
+      "source_sha": "3eb3198d1eaa4fa69a9a6d96393ed7de5d2d3e0f",
+      "tested_source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
+      "product_wait_commit": "44e9f40aa19f3492467a94c1992f7d062c5ea7b7",
+      "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
       "collision_detector": "bullet",
       "diagnostic_scope": "P00_BULLET_NATIVE_PRODUCT_QA",
       "p01_contact_native": true,
@@ -3277,14 +3277,17 @@
         12,
         13
       ],
-      "p04_launch_partition": true,
+      "p05_solver_mask": [
+        12,
+        13,
+        14,
+        15
+      ],
       "stop_odom_history_depth": 32,
       "p01_odom_writer_depth": 64,
       "dispatch_authorized": false,
       "product_acceptance": false,
-      "closed": true,
-      "review_sha256": "dfc3a035fc01790f5fdda09beb6bc48410cdf004fdbbbbbacc3ac981d119a0a2",
-      "product_commit": "635d2393d15159cc359df3e0502cdb9cf0b28829"
+      "closed": false
     },
     "i5_full_owner_startup_red": {
       "job_id": "job_81571bf99f75",
@@ -4721,7 +4724,7 @@
       "product_commit": "9655d72ac15ad9f78dbb4182fe4c0409477eb855"
     },
     "i5_p05_solver_mask": {
-      "status": "ADMISSION_CI_VERIFIED",
+      "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
       "component_screen_sha256": "04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb",
       "prior_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
       "comparison_sha256": "3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1",
@@ -4828,14 +4831,17 @@
         "only_allowed_diff": "release and product ledger",
         "force_push": false
       },
-      "product_commit": "3eb3198d1eaa4fa69a9a6d96393ed7de5d2d3e0f",
+      "product_commit": "44e9f40aa19f3492467a94c1992f7d062c5ea7b7",
       "release_sha": "3eb3198d1eaa4fa69a9a6d96393ed7de5d2d3e0f",
       "preflight": {
         "result": "PASS",
         "job": "script_job_58d3ddd54a3b49ecb6278d2ecd9257f5",
         "source_sha": "3eb3198d1eaa4fa69a9a6d96393ed7de5d2d3e0f"
       },
-      "dispatch_authorized": false
+      "dispatch_authorized": false,
+      "source_sha": "3eb3198d1eaa4fa69a9a6d96393ed7de5d2d3e0f",
+      "tested_source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
+      "job_id": "job_1686bc2c8a1e"
     }
   }
 }
