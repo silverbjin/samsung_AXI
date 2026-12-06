@@ -208,6 +208,17 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         i3_candidate=i3_admit(os.environ,owner["pin"],owner["run_id"],root)
         i3_ledger,_=i3_read(root,LEDGER)
     ecm_pair_arm=None;i2_candidate=None;i3_route=None
+    from smartdish_mvp_off_acceptance_profile import selected as formal_selected,admit as formal_admit,PROFILE as FORMAL_PROFILE
+    formal=formal_selected(os.environ)
+    if formal:
+        require(owner is not None and ai_off and product_session is not None and not owner_diag and not p3_no_goal and not p3_route and not ci_fixture and not ecm_screen and not compact_qa,"MVP_OFF_FORMAL_SCOPE")
+        from smartdish_qw_to_return_p3_runtime import verify_lock
+        verify_lock(Path.home()/".local/state/smartdish-rtf-stage-evidence/delegated-d.lock")
+        from smartdish_mvp_i3_live_admission import read as i3_read,LEDGER
+        root=Path(__file__).resolve().parents[1]
+        i3_route=formal_admit(os.environ,owner["pin"],owner["run_id"],root)
+        i3_ledger,_=i3_read(root,LEDGER)
+        mvp_light=True
     if owner_diag:
         from smartdish_mvp_owner_ecm_diag import release as owner_diag_release
         from smartdish_mvp_ecm_ab import arm_for_run
@@ -283,6 +294,11 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             if ecm_pair_arm is not None:evidence["mvp_ecm_comparison"]=ecm_pair_arm
             if i2_candidate is not None:evidence["mvp_i2_admission"]=i2_candidate
             if i3_candidate is not None:evidence["mvp_i3_stationary_admission"]=i3_candidate
+            if formal:
+                from smartdish_mvp_off_acceptance_profile import OPTIONS
+                evidence["mvp_off_acceptance_profile"]=FORMAL_PROFILE
+                evidence["mvp_owner_execution_profile"]=FORMAL_PROFILE
+                evidence["mvp_owner_optimization_flags"]={k:os.environ.get(k) for k in OPTIONS}
             if i3_route is not None:evidence["mvp_i3_route_admission"]=i3_route
             evidence["observer_plugin_sha256"]=sha(a.observer_plugin)
         from smartdish_mvp_i3_live_route import apply_p01_odom_writer
@@ -379,7 +395,7 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
         qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)
         latched=QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)
         state={"scan":0,"odom":0,"amcl":None,"footprints":{},"map":None,"odom_first":None,"odom_max":0.,"cmd_nonzero":0,"times":{}}
-        if owner_diag and evidence.get("mvp_owner_execution_profile")=="MVP_LIGHT_INTEGRATED":
+        if formal or (owner_diag and evidence.get("mvp_owner_execution_profile")=="MVP_LIGHT_INTEGRATED"):
             from smartdish_mvp_odom_consumption import OdomConsumption
             state["_odom_consumer"]=OdomConsumption(state)
             phys.odom_consumer=state["_odom_consumer"].apply
@@ -428,7 +444,8 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             from smartdish_e_rtf80_tf_ingress import IsolatedTFIngress
             tf_ingress=IsolatedTFIngress(buffer)
             state["_tf_check"]=lambda:check(tf_ingress)
-            evidence["mvp_tf_ingress_requested"]=True
+            if formal:evidence["tf_ingress_requested"]=True
+            else:evidence["mvp_tf_ingress_requested"]=True
         else:listener=TransformListener(buffer,node,spin_thread=False)
         action=ActionClient(node,ComputePathToPose,"/compute_path_to_pose")
         def spin():

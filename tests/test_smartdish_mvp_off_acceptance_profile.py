@@ -68,10 +68,33 @@ class ProfileTests(unittest.TestCase):
     def test_owner_launcher_no_legacy_fallback(self):
         launcher=Path(__file__).resolve().parents[1]/"scripts/smartdish_e_product_owner_once.sh"
         for profile in (p.PROFILE,"","unknown"):
-            for mode in ("--off-test","--run","--preflight","--integration-test"):
+            for mode in ("--run","--preflight","--integration-test"):
                 with self.subTest(profile=profile,mode=mode):
                     env=dict(os.environ);env[p.FLAG]=profile
                     r=subprocess.run(["bash",str(launcher),mode],env=env,
                                      capture_output=True,text=True,timeout=5)
                     self.assertEqual(r.returncode,2)
-                    self.assertEqual(r.stdout.strip(),"MVP_OFF_ACCEPTANCE_RUNTIME_NOT_RELEASED")
+                    self.assertEqual(r.stdout.strip(),"MVP_OFF_ACCEPTANCE_MODE_DENIED")
+    def test_release_absent(self):
+        with self.assertRaisesRegex(ValueError,"RUNTIME_NOT_RELEASED"):
+            root=Path(__file__).resolve().parents[1]
+            pin=subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip()
+            # The test checkout can be dirty during local development; mock only source identity.
+            from unittest.mock import patch
+            def git_output(args,**kwargs):
+                return pin+"\n" if "rev-parse" in args else ""
+            with patch("subprocess.check_output",side_effect=git_output):
+                p.release_row(root,pin)
+    def test_historical_run_never_manual(self):
+        with self.assertRaisesRegex(ValueError,"NEW_MANUAL_SESSION"):
+            p.route_from_release({},p.PIN,p.RUN)
+    def test_route_configuration(self):
+        r=p.route_from_release(dict(tested_source_sha=p.TESTED,native_binary_sha256="a"*64),
+                               p.PIN,"20261207T000000Z-1")
+        self.assertEqual(r["scope"],p.FORMAL_SCOPE)
+        self.assertEqual(r["physics_step_ns"],2000000)
+        self.assertEqual(r["depth"],16)
+        self.assertEqual(r["stop_odom_history_depth"],32)
+        self.assertEqual(r["p01_odom_writer_depth"],64)
+        self.assertEqual(r["p02_solver_affinity"],[12,13])
+        self.assertFalse(r["product_acceptance"])

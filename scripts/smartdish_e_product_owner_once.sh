@@ -2,11 +2,15 @@
 # Exact-SHA WSL2 Owner product candidate. No CI spoofing, no automatic staff approval, no torch install.
 set -Eeuo pipefail
 MODE="${1:---run}"
-# A01 formal profile is not yet released: refuse every legacy execution mode
-# before model selection, build, lock acquisition or any simulation activity.
+MVP_ACCEPT=""
 if [[ ${SMARTDISH_E_MVP_OFF_ACCEPTANCE_PROFILE+x} ]]; then
-  echo MVP_OFF_ACCEPTANCE_RUNTIME_NOT_RELEASED
-  exit 2
+  [[ "$MODE" == --off-test && "$SMARTDISH_E_MVP_OFF_ACCEPTANCE_PROFILE" == MVP_OFF_ACCEPTANCE_V1 && $# -eq 1 ]] || { echo MVP_OFF_ACCEPTANCE_MODE_DENIED;exit 2; }
+  MVP_ACCEPT=1
+  [[ -z "${SMARTDISH_E_SENTINELX_DEV_OFF+x}${SMARTDISH_E_MVP_OWNER_ECM_DIAG+x}${SMARTDISH_MVP_I3_LIVE_ROUTE+x}${SMARTDISH_QW_P3_PHASE+x}${SMARTDISH_C_V1_CHECKPOINT+x}" ]] || { echo MVP_OFF_ACCEPTANCE_CONFLICT;exit 2; }
+  LOCK="$HOME/.local/state/smartdish-rtf-stage-evidence/delegated-d.lock"
+  [[ -f "$LOCK" && ! -L "$LOCK" ]] || { echo MVP_OWNER_LOCK_MISSING;exit 2; }
+  exec 7<"$LOCK"
+  flock -n -x 7 || { echo MVP_OWNER_LOCK_BUSY;exit 2; }
 fi
 [[ $# -le 1 && "$MODE" =~ ^--(preflight|run|integration-test|off-test)$ ]] || { echo E_OWNER_BAD_MODE; exit 2; }
 P3="${SMARTDISH_QW_P3_PHASE:-}"
@@ -78,6 +82,11 @@ fi
 cmp -s "$RUNNER" scripts/smartdish_e_product_owner_once.sh || { echo E_OWNER_RUNNER_BYTES_MISMATCH;exit 2; }
 if [[ -n "$MVP_DIAG" ]]; then
   PYTHONPATH="$WORK/scripts" /usr/bin/python3 -c 'import os;from pathlib import Path;from smartdish_mvp_owner_ecm_diag import selected,release;assert selected(os.environ);release(Path.cwd(),os.environ["SMARTDISH_E_SOURCE_SHA"])' || exit 2
+fi
+if [[ -n "$MVP_ACCEPT" ]]; then
+  /usr/bin/python3 scripts/smartdish_mvp_off_acceptance_profile.py --repo "$WORK" --entry-pin "$PIN" || exit 2
+  export SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER=1 SMARTDISH_E_RTF80_OWNER_NATIVE_CONTACT=1 SMARTDISH_E_RTF05_OFFLINE_TF=1 SMARTDISH_E_RTF07_PASSIVE_RVIZ=1 SMARTDISH_E_QW02_RVIZ_FPS=10
+  export GALLIUM_DRIVER=d3d12 MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA SMARTDISH_E_EXPECT_GPU=NVIDIA
 fi
 source scripts/smartdish_e_owner_pin_history.sh
 smartdish_owner_history "$WORK" "$PIN" "$L2_PIN"
@@ -262,12 +271,12 @@ if [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" == 1 ]]; then
 elif [[ "${SMARTDISH_E_RTF80_OWNER_NATIVE_RECORDER:-0}" != 0 ]]; then
   echo RTF04_NATIVE_FLAG_INVALID;exit 2
 fi
-if [[ -n "$P3" || -n "$MVP_DIAG" ]]; then
+if [[ -n "$P3" || -n "$MVP_DIAG" || -n "$MVP_ACCEPT" ]]; then
   /usr/bin/python3 -c 'import sys;sys.path.insert(0,"scripts");from smartdish_qw02_auto_sensor_route import idle;sys.exit(0 if idle() else 2)' || { echo P3_OTHER_SIM_PRESENT;exit 2; }
 fi
-if [[ -n "${SMARTDISH_MVP_I3_LIVE_NO_GOAL:-}" || -n "${SMARTDISH_MVP_I3_LIVE_ROUTE:-}" ]]; then
+if [[ -n "${SMARTDISH_MVP_I3_LIVE_NO_GOAL:-}" || -n "${SMARTDISH_MVP_I3_LIVE_ROUTE:-}" || -n "$MVP_ACCEPT" ]]; then
   [[ "$MODE" == --off-test && -z "${SMARTDISH_P4_NATIVE_MODE:-}" ]] || { echo MVP_I3_SCOPE;exit 2; }
-  [[ ( "$P3" == NO_GOAL && -z "${SMARTDISH_MVP_I3_LIVE_ROUTE:-}" ) || ( -z "$P3" && "$MVP_DIAG" == 1 && "${SMARTDISH_MVP_I3_LIVE_ROUTE:-}" == 1 && -z "${SMARTDISH_MVP_I3_LIVE_NO_GOAL:-}" ) ]] || { echo MVP_I3_SCOPE;exit 2; }
+  [[ "$MVP_ACCEPT" == 1 || ( "$P3" == NO_GOAL && -z "${SMARTDISH_MVP_I3_LIVE_ROUTE:-}" ) || ( -z "$P3" && "$MVP_DIAG" == 1 && "${SMARTDISH_MVP_I3_LIVE_ROUTE:-}" == 1 && -z "${SMARTDISH_MVP_I3_LIVE_NO_GOAL:-}" ) ]] || { echo MVP_I3_SCOPE;exit 2; }
   PYTHONPATH="$WORK/scripts" /usr/bin/python3 -c 'import os;from smartdish_mvp_i3_live_route import admit_native as admit; print(admit(os.environ,os.environ["SMARTDISH_E_SOURCE_SHA"],os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"]))'
   mkdir "$ROOT/native_ingress"
   cmake -S scripts/p4_native_sensor_contact -B "$STATE/mvp_i3_native_ingress" -DCMAKE_BUILD_TYPE=Release > "$ROOT/native_ingress/build.log" 2>&1

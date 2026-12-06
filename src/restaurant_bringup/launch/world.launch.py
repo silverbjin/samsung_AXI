@@ -13,6 +13,15 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 
+def owner_route_scope():
+    if os.environ.get("SMARTDISH_E_MVP_OFF_ACCEPTANCE_PROFILE") is not None:
+        return (os.environ.get("SMARTDISH_E_MVP_OFF_ACCEPTANCE_PROFILE")=="MVP_OFF_ACCEPTANCE_V1"
+                and os.environ.get("SMARTDISH_E_OWNER_CONSENT")=="YES-E-OFF-TEST-GO"
+                and bool(os.environ.get("WSL_DISTRO_NAME")) and not os.environ.get("GITHUB_ACTIONS")
+                and os.environ.get("CI","").lower()!="true"
+                and not any(k in os.environ for k in ("SMARTDISH_MVP_I3_LIVE_ROUTE","SMARTDISH_E_MVP_OWNER_ECM_DIAG","SMARTDISH_E_SENTINELX_DEV_OFF","SMARTDISH_E_SENTINELX_OFF_PROFILE")))
+    return os.environ.get("SMARTDISH_MVP_I3_LIVE_ROUTE")=="1"
+
 def bridge_nodes(context):
     """Validate the exact diagnostic YAML partition before creating either bridge."""
     cfg=LaunchConfiguration("bridge_config").perform(context)
@@ -22,7 +31,7 @@ def bridge_nodes(context):
     import json,hashlib,yaml
     from pathlib import Path
     p=Path(raw)
-    if not (p.is_absolute() and p.name=="bridge_split_manifest.json" and not p.is_symlink() and os.environ.get("SMARTDISH_MVP_I3_LIVE_ROUTE")=="1" and os.environ.get("SMARTDISH_E_MODEL_MODE")=="off" and os.environ.get("SMARTDISH_I5_SERVER_PROBE_SO")):raise RuntimeError("BRIDGE_SPLIT_SCOPE")
+    if not (p.is_absolute() and p.name=="bridge_split_manifest.json" and not p.is_symlink() and owner_route_scope() and os.environ.get("SMARTDISH_E_MODEL_MODE")=="off" and os.environ.get("SMARTDISH_I5_SERVER_PROBE_SO")):raise RuntimeError("BRIDGE_SPLIT_SCOPE")
     m=json.loads(p.read_text());original=Path(cfg);core=p.parent/"bridge_core.yaml";contact=p.parent/"bridge_contact.yaml"
     if original.resolve()!= (p.parent/"live_bridge.yaml").resolve() or m["source_sha"]!=os.environ.get("SMARTDISH_E_SOURCE_SHA") or m["run_id"]!=os.environ.get("SMARTDISH_E_OWNER_PRODUCT_RUN") or m["scope"]!="CONTACT_ONLY_SEPARATE_BRIDGE_V1" or m["product_acceptance"] is not False:raise RuntimeError("BRIDGE_SPLIT_ID")
     for q,k in ((original,"original_sha256"),(core,"core_sha256"),(contact,"contact_sha256")):
@@ -51,7 +60,7 @@ def generate_launch_description():
     if probe is not None:
         trace=os.environ.get('SMARTDISH_I5_SERVER_PROBE_TRACE','')
         dart=os.environ.get('SMARTDISH_I5_SERVER_PROBE_DART','')
-        if os.environ.get('SMARTDISH_MVP_I3_LIVE_ROUTE')!='1' or os.environ.get('SMARTDISH_E_MODEL_MODE')!='off' or not os.path.isabs(trace) or not os.path.isfile(probe) or not os.path.isfile(dart) or os.environ.get('LD_PRELOAD'):
+        if not owner_route_scope() or os.environ.get('SMARTDISH_E_MODEL_MODE')!='off' or not os.path.isabs(trace) or not os.path.isfile(probe) or not os.path.isfile(dart) or os.environ.get('LD_PRELOAD'):
             raise RuntimeError('I5_SERVER_PROBE_SCOPE')
         server_actions=[SetEnvironmentVariable('LD_PRELOAD',probe),SetEnvironmentVariable('I5_TRACE',trace),SetEnvironmentVariable('I5_DART',dart)]
         partition=os.environ.get("SMARTDISH_I5_P04_LAUNCH_PARTITION")

@@ -371,8 +371,10 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
         from smartdish_e_product_pose_diagnostics import PoseDiagnostics
         compact_qa=e.get("mvp_ecm_screen",{}).get("compact_qa",False)
         pose_diag=PoseDiagnostics(out,dict(source_sha=e["source_sha"],run_id=e["run_id"],scope=m["scope"]),compact_waits=compact_qa)
-        fresh_bracket=(e.get("mvp_owner_execution_profile")=="MVP_LIGHT_INTEGRATED" and
-                       e.get("mvp_ecm_screen",{}).get("scope")=="OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY")
+        from smartdish_mvp_off_acceptance_profile import PROFILE as FORMAL_PROFILE
+        fresh_bracket=(e.get("mvp_off_acceptance_profile")==FORMAL_PROFILE or
+                       (e.get("mvp_owner_execution_profile")=="MVP_LIGHT_INTEGRATED" and
+                        e.get("mvp_ecm_screen",{}).get("scope")=="OWNER_WSL2_GUI_ECM_OFF_NATIVE_RTF_DIAGNOSTIC_ONLY"))
         e["mvp_fresh_bracket_policy"]=bool(fresh_bracket)
         contact_projection=None
         if e.get("mvp_i3_route_admission",{}).get("p01_contact_native") is True:

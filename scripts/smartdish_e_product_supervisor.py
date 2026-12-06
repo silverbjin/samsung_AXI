@@ -64,7 +64,8 @@ def child_pass_fds(owner,env):
     # Default product and CI paths retain their original fd isolation.
     from smartdish_qw_to_return_p3_runtime import requested,verify_lock
     from smartdish_mvp_owner_ecm_diag import selected
-    if requested(env) is None and not selected(env):return ()
+    from smartdish_mvp_off_acceptance_profile import selected as formal
+    if requested(env) is None and not selected(env) and not formal(env):return ()
     if not owner:raise RuntimeError("P3_SUPERVISOR_OWNER_REQUIRED")
     verify_lock(Path.home()/".local/state/smartdish-rtf-stage-evidence/delegated-d.lock")
     return (7,)

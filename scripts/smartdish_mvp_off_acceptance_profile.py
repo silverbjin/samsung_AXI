@@ -1,6 +1,9 @@
 """A01 formal OFF profile provenance and manual-request contract; no launch."""
 import argparse
+import hashlib
 import json
+import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -31,6 +34,13 @@ FORBIDDEN = (
     "SMARTDISH_E_ARCH_CONTACT_NATIVE", "SMARTDISH_E_RTF06_TF_INGRESS",
     "SMARTDISH_C_V1_CHECKPOINT", "SMARTDISH_E_C_SITE_PACKAGES",
     "SMARTDISH_E_FIXTURE_SHA", "LD_PRELOAD",
+    "SMARTDISH_E_MVP_PROFILE", "SMARTDISH_E_QW08_CAMERA_MODE",
+    "SMARTDISH_MVP_I3_DIAGNOSTIC_DEPTH", "SMARTDISH_QW_P3_ARM",
+    "SMARTDISH_QW_P3_RELEASE_JOIN", "SMARTDISH_QW_P4_FACTOR",
+    "SMARTDISH_P4_NATIVE_RELEASE", "SMARTDISH_I5_SERVER_PROBE_SO",
+    "SMARTDISH_I5_SERVER_PROBE_TRACE", "SMARTDISH_I5_SERVER_PROBE_DART",
+    "SMARTDISH_I5_BRIDGE_SPLIT_MANIFEST", "SMARTDISH_I5_P04_LAUNCH_PARTITION",
+
 )
 RELEASE_FIELDS = dict(
     status="COMPONENT_QUALIFIED_EXPLICIT_DIAGNOSTIC_ONLY",
@@ -92,7 +102,7 @@ def manual_request(env, *, kernel, tty, euid):
          bool(env.get("WSL_DISTRO_NAME")) and bool(env.get("DISPLAY")) and
          env.get("CI","").lower()!="true" and not env.get("GITHUB_ACTIONS"),
          "MANUAL_TTY_GUI")
-    need(not any(env.get(k) not in (None,"","0") for k in FORBIDDEN),"CONFLICTING_SCOPE")
+    need(not any(k in env for k in FORBIDDEN),"CONFLICTING_SCOPE")
     need(not any(k in env for k in OPTIONS),"EXTERNAL_OPTION_OVERRIDE")
     return True
 
@@ -111,7 +121,95 @@ def preflight(root):
                  product_acceptance=False,owner_acceptance="HOLD"))
     return m | dict(source_head=git("rev-parse","HEAD"),historical_evidence_sha=TRANSITION)
 
+FORMAL_RELEASE="docs/reports/smartdish/e/performance/MVP_OFF_ACCEPTANCE_RELEASE.json"
+FORMAL_SCOPE="MVP_OFF_ACCEPTANCE_MANUAL_CANDIDATE_V1"
+READY="READY_MVP_OFF_MANUAL_OWNER_ACCEPTANCE"
+HEX40=re.compile("[a-f0-9]{40}")
+HEX64=re.compile("[a-f0-9]{64}")
+RUN_ID=re.compile("[0-9]{8}T[0-9]{6}Z-[0-9]+")
+def selected(env):
+    if FLAG not in env:return False
+    need(env[FLAG]==PROFILE,"UNKNOWN_PROFILE")
+    return True
+
+def release_row(root,pin):
+    """Only a later exact A02 release commit can enable the manual path."""
+    root=Path(root)
+    def git(*args):
+        return subprocess.check_output(["git","-C",str(root),*args],text=True,timeout=15).strip()
+    need(HEX40.fullmatch(pin or "") and git("rev-parse","HEAD")==pin
+         and not git("status","--porcelain","--untracked-files=no"),"SOURCE_PIN")
+    f=root/FORMAL_RELEASE
+    need(f.is_file() and not f.is_symlink(),"RUNTIME_NOT_RELEASED")
+    r=json.loads(f.read_bytes());parent=git("rev-parse","HEAD^")
+    check(r,dict(profile=PROFILE,scope=FORMAL_SCOPE,status=READY,
+                 tested_source_sha=parent,manual_owner_only=True,
+                 dispatch_authorized=False,product_acceptance=False,owner_acceptance="HOLD"))
+    need(set(git("diff","--name-only","HEAD^","HEAD").splitlines())=={FORMAL_RELEASE,LEDGER},
+         "RELEASE_DIFF")
+    ledger=json.loads((root/LEDGER).read_bytes())
+    check(ledger["next"],dict(status=READY,claim=None,job=None,dispatch_authorized=False))
+    check(ledger,dict(product_acceptance=False,owner_acceptance="HOLD"))
+    q=ledger["product_first"]["off_acceptance_a01"]
+    check(q,dict(runtime_wiring=True,a02="PASS_INDEPENDENT_QUALIFICATION"))
+    need(HEX64.fullmatch(r["native_binary_sha256"]) and HEX40.fullmatch(r["qualified_code_sha"]),
+         "RELEASE_HASH")
+    need(r["qualified_code_sha"]==q["qualified_code_sha"]
+         and r["native_binary_sha256"]==q["native_binary_sha256"],"RELEASE_LEDGER_BIND")
+    rel=r["a02_receipt"]
+    need(isinstance(rel,str) and rel.startswith("docs/reports/smartdish/e/performance/evidence/")
+         and ".." not in Path(rel).parts and (root/rel).is_file() and not (root/rel).is_symlink(),
+         "A02_RECEIPT_PATH")
+    raw=(root/rel).read_bytes()
+    need(hashlib.sha256(raw).hexdigest()==r["a02_receipt_sha256"]==q["a02_receipt_sha256"],
+         "A02_RECEIPT_HASH")
+    check(json.loads(raw),dict(status="PASS_INDEPENDENT_QUALIFICATION",
+          source_sha=r["qualified_code_sha"],native_binary_sha256=r["native_binary_sha256"],
+          product_acceptance=False,owner_acceptance="HOLD"))
+    subprocess.run(["git","-C",str(root),"merge-base","--is-ancestor",r["qualified_code_sha"],parent],
+                   check=True,timeout=15)
+    need(all(x.startswith("docs/") for x in git("diff","--name-only",r["qualified_code_sha"],parent).splitlines()),
+         "POST_QUALIFICATION_CODE_DRIFT")
+    preflight(root)
+    return r
+
+def route_from_release(r,pin,run):
+    need(HEX40.fullmatch(pin or "") and RUN_ID.fullmatch(run or "") and run!=RUN,"NEW_MANUAL_SESSION")
+    from smartdish_mvp_i5_full_owner_probe import P00_SPEC
+    return dict(scope=FORMAL_SCOPE,mode="B_NATIVE",source_sha=pin,run_id=run,
+        tested_source_sha=r["tested_source_sha"],claim_id="MANUAL_OWNER_"+run,
+        depth=16,settle_s=.25,mppi_batch=1500,native_binary_sha256=r["native_binary_sha256"],
+        detailed_ecm=True,physics_step_ns=2000000,bridge_partition=RELEASE_FIELDS["bridge_partition"],
+        i5_server_probe=dict(P00_SPEC),dds_stop_reliable=True,stop_odom_history_depth=32,
+        p01_contact_native=True,p01_odom_writer_depth=64,p02_solver_affinity=[12,13],
+        product_acceptance=False,motion_authorization="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY")
+
+def admit(env,pin,run,root=None):
+    if not selected(env):return None
+    root=Path(root or Path(__file__).resolve().parents[1])
+    need(os.geteuid()!=0 and env.get("WSL_DISTRO_NAME") and env.get("DISPLAY")
+         and env.get("CI","").lower()!="true" and not env.get("GITHUB_ACTIONS")
+         and not any(k in env for k in FORBIDDEN),"RUNTIME_SCOPE")
+    need(all(env.get(k)==v for k,v in OPTIONS.items()),"RUNTIME_OPTIONS")
+    need(env.get("SMARTDISH_E_SOURCE_SHA")==pin==env.get("SMARTDISH_E_OWNER_RELEASE_SHA")
+         and env.get("SMARTDISH_E_OWNER_PRODUCT_RUN")==run
+         and env.get("GZ_PARTITION")=="smartdish_a04_owner_"+run
+         and env.get("SMARTDISH_E_MODEL_MODE")=="off"
+         and env.get("SMARTDISH_E_OWNER_CONSENT")=="YES-E-OFF-TEST-GO"
+         and env.get("SMARTDISH_E_PERF_PROFILE")=="ACCEPT"
+         and env.get("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST","RUNTIME_ID")
+    domain=env.get("ROS_DOMAIN_ID","")
+    need(domain.isdecimal() and 80<=int(domain)<=179,"RUNTIME_DOMAIN")
+    return route_from_release(release_row(root,pin),pin,run)
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo",required=True)
-    print(json.dumps(preflight(parser.parse_args().repo),indent=2,sort_keys=True))
+    parser.add_argument("--entry-pin")
+    a=parser.parse_args()
+    if a.entry_pin:
+        need(manual_request(os.environ,kernel=Path("/proc/sys/kernel/osrelease").read_text(),
+                            tty=os.isatty(0),euid=os.geteuid()),"ENTRY_FLAG")
+        release_row(a.repo,a.entry_pin)
+        print("MVP_OFF_ACCEPTANCE_MANUAL_RELEASE_VERIFIED")
+    else:print(json.dumps(preflight(a.repo),indent=2,sort_keys=True))

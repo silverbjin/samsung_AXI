@@ -259,7 +259,9 @@ def compile_probe(out,candidate=False,identity_only=False,affinity=False,mask=No
 def prepare_launch(out,route,env):
     spec=route.get("i5_server_probe")
     need(spec in (SPEC,BULLET_SPEC,ODE_MATCHED_SPEC,P00_SPEC) and route["motion_authorization"]=="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY" and route["product_acceptance"] is False,"ROUTE")
-    need(env.get("SMARTDISH_E_MODEL_MODE")=="off" and env.get("SMARTDISH_MVP_I3_LIVE_ROUTE")=="1" and env.get("SMARTDISH_E_SOURCE_SHA")==route["source_sha"] and env.get("SMARTDISH_E_OWNER_PRODUCT_RUN")==route["run_id"],"ENV")
+    from smartdish_mvp_off_acceptance_profile import selected as formal,admit as formal_admit
+    admitted=formal_admit(env,route["source_sha"],route["run_id"])==route if formal(env) else env.get("SMARTDISH_MVP_I3_LIVE_ROUTE")=="1"
+    need(env.get("SMARTDISH_E_MODEL_MODE")=="off" and admitted and env.get("SMARTDISH_E_SOURCE_SHA")==route["source_sha"] and env.get("SMARTDISH_E_OWNER_PRODUCT_RUN")==route["run_id"],"ENV")
     from smartdish_mvp_bridge_split import ENV as BRIDGE_ENV,prepare as prepare_bridge
     need(not env.get("LD_PRELOAD") and not any(k in env for k in (*ENV,"SMARTDISH_I5_P04_LAUNCH_PARTITION",BRIDGE_ENV)),"ENV_CONFLICT")
     path=pathlib.Path(out).resolve()/"i5_server_probe"

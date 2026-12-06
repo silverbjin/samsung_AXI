@@ -75,6 +75,8 @@ def admit(env,pin,run,root=None):
     path=root/RELEASE;need(path.is_file() and not path.is_symlink(),"FILE")
     return check_release(json.loads(path.read_bytes()),json.loads((root/LEDGER).read_bytes()),prepare(root),pin,run,parent)
 def admit_native(env,pin,run,root=None):
+    from smartdish_mvp_off_acceptance_profile import selected as formal,admit as formal_admit
+    if formal(env):return formal_admit(env,pin,run,root)
     if FLAG in env:return admit(env,pin,run,root)
     from smartdish_mvp_i3_live_no_goal import admit as stationary
     return stationary(env,pin,run,root)
