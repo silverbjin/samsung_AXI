@@ -4560,7 +4560,30 @@
         "p05_p04_comparison_sha256": "92fc147d4998a3c09e2110ceca0cfeb1fb45074e5005c770d2938609dadb7ff2",
         "p05_p02_review_sha256": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41",
         "product_acceptance": false,
-        "report": "docs/reports/tasks/2026-12-06_MVP_P04_P05_SOLVER_MASK_KO.md"
+        "report": "docs/reports/tasks/2026-12-06_MVP_P04_P05_SOLVER_MASK_KO.md",
+        "ci_observation": {
+          "status": "CI_SUCCESS_OBSERVED_INDEPENDENT_ARTIFACT_JOIN_PENDING",
+          "source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
+          "component": {
+            "run_id": 47585301665,
+            "job_id": 145878829977,
+            "conclusion": "success",
+            "artifact_id": 15959903818,
+            "github_digest": "sha256:cb87f98f0170f2c7b9e8e5961d57e99c7348a5bdbf71f0f1e1aadd22f846eea2"
+          },
+          "g01": {
+            "run_id": 47585301657,
+            "conclusion": "success",
+            "component_job": 145878829837,
+            "terminal_job": 145878922589,
+            "component_artifact": 15960281185,
+            "terminal_artifact": 15959649768
+          },
+          "independent_archive_verification": false,
+          "owner_component": "NOT_RUN_TOOL_REQUEST_BLOCKED",
+          "dispatch_authorized": false,
+          "product_acceptance": false
+        }
       }
     }
   },
