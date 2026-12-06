@@ -1,0 +1,117 @@
+{
+  "status": "PASS_INDEPENDENT_QUALIFICATION",
+  "scope": "A02_COMPONENT_AND_HISTORICAL_STRICT_B_QUALIFICATION_ONLY",
+  "source_sha": "ebd470ea22c00d4ef9a13200d861d56df35a0f9b",
+  "native_binary_sha256": "937b916422640fce389e71acfd969777e74d5b41a8d6d6ace104793075909182",
+  "native_binary_reproducible": true,
+  "ci": [
+    {
+      "run_id": 47668309760,
+      "source_sha": "ebd470ea22c00d4ef9a13200d861d56df35a0f9b",
+      "job_ids": [
+        146141289584
+      ],
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "artifact_id": 15995358998,
+          "sha256": "0c9ba917768993753a46d7e95d01bbe5e0d7f0c704e56d3c6e459d5ee01adc69",
+          "crc_verified": true,
+          "receipt_sha256": "4a881775661f60684f4a059a64d8e9f055bf18ee18e9e6c6a22a085ee96887bf",
+          "profile_tests": 18,
+          "profile_log_sha256": "9b3b310ab4b9a9a33eee7e6b796adda5a9b4492f5beb1926c0894649d5ff1b76",
+          "qa_tests": 8,
+          "qa_log_sha256": "a5666a3d339048378572c7a230c4dc2c4ee1afd4a4d243547729fb674a8efbd9",
+          "adapter_regression": "..                                                                       [100%]\n2 passed in 0.52s",
+          "adapter_log_sha256": "f3d3ca3f5fee50214b720d6239f9a86346aa8478c9e3aec0083841749994b598"
+        }
+      ]
+    },
+    {
+      "run_id": 47667951408,
+      "source_sha": "1d7f1e23ca200da0b25c7a25b8fc317eaf5c59f3",
+      "job_ids": [
+        146140145810,
+        146140270933
+      ],
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "artifact_id": 15994828125,
+          "sha256": "079722b04f7822dd66f63c92afd1b6c6fec696fbbe552bf6a7867ddac1626b06",
+          "crc_verified": true,
+          "receipt_sha256": "e37242b8b5f5b1ff60da7262587147f276a3be812b9feb988dbbc40417a15903"
+        },
+        {
+          "artifact_id": 15994608743,
+          "sha256": "bb2143d7d4ae8c1e644069ee07bf7db57bd3f846c8c05e072624aca8128a3030",
+          "crc_verified": true,
+          "terminal_route": {
+            "stage": "G01",
+            "source_sha": "1d7f1e23ca200da0b25c7a25b8fc317eaf5c59f3",
+            "run_id": "47667951408",
+            "attempt": "1",
+            "receipt_sha256": "e37242b8b5f5b1ff60da7262587147f276a3be812b9feb988dbbc40417a15903",
+            "next_work": "READY_MVP_G01_NATIVE_RUNTIME_CI",
+            "scope": "SAME_WORKFLOW_COMPONENT_TERMINAL_NOT_EXTERNAL_RESTART",
+            "dispatch_authorized": false,
+            "product_acceptance": false
+          },
+          "terminal_route_sha256": "d73e9be79ab9f0353ed3268aaed8c5c37acbf334d0488f29e77ef006330e469f"
+        }
+      ]
+    },
+    {
+      "run_id": 47667951462,
+      "source_sha": "1d7f1e23ca200da0b25c7a25b8fc317eaf5c59f3",
+      "job_ids": [
+        146140145757
+      ],
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "artifact_id": 15995149274,
+          "sha256": "af3db32b6bea52863f78c9a5953b7048f6c7972474bcce2b40815893a3b5da2c",
+          "crc_verified": true,
+          "receipt_sha256": "36e65b6d63c11596cbc9836e7fd3571253a4391c9585c6ad118fd96962c54951",
+          "profile_tests": 18,
+          "profile_log_sha256": "40176f89993f5d02f4dc19838127103a7d6f4a944d4310a7fe88d20214c0dc13",
+          "qa_tests": 7,
+          "qa_log_sha256": "ad5a37f0aab89dfb9d5ffa23887694496993118bf8a06a1f900bce70a4e73602",
+          "adapter_regression": "..                                                                       [100%]\n2 passed in 0.50s",
+          "adapter_log_sha256": "6882715691d0fed69425bf6c539a6b17e3ada7d5aef454b0308d068b93029776"
+        }
+      ]
+    }
+  ],
+  "reference_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a02_run435_strict_b_20261207.json",
+  "reference_receipt_sha256": "ea564af0a54f06082c502fee719fedf95fd5e13e174d9e72f15fa97f93b9a94c",
+  "reference_archive_sha256": "b5d58a340a4ce3b7047549669b4b117f1437378d66e65662958bcdb9c405b9d3",
+  "reference_active_physics_steps": 85913,
+  "reference_loaded_support_steps": 35733,
+  "reference_manual_acceptance": false,
+  "owner_topology": {
+    "scope": "SOLVER_THREAD_ONLY_NO_CPU_RESERVATION",
+    "pair": [
+      12,
+      13
+    ],
+    "host_pairs": [
+      "0-1",
+      "10-11",
+      "12-13",
+      "14-15",
+      "2-3",
+      "4-5",
+      "6-7",
+      "8-9"
+    ],
+    "policy": "SCHED_OTHER_UNCHANGED",
+    "other_processes": "UNCHANGED"
+  },
+  "actual_new_owner_run": "NOT_RUN",
+  "formal_archive_qa": "PENDING_A03_NEW_MANUAL_RUN",
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "dispatch_authorized": false
+}
