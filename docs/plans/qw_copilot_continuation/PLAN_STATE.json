@@ -4722,14 +4722,37 @@
     },
     "i5_p05_solver_mask": {
       "status": "COMPONENT_PREPARATION",
-      "product_commit": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
+      "product_commit": "2e0bdc8c6b84658a865b36d5376be83be8e6c7d5",
       "mask": [
         12,
         13,
         14,
         15
       ],
-      "product_acceptance": false
+      "product_acceptance": false,
+      "ci_observation": {
+        "status": "CI_SUCCESS_OBSERVED_INDEPENDENT_ARTIFACT_JOIN_PENDING",
+        "source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
+        "component": {
+          "run_id": 47585301665,
+          "job_id": 145878829977,
+          "conclusion": "success",
+          "artifact_id": 15959903818,
+          "github_digest": "sha256:cb87f98f0170f2c7b9e8e5961d57e99c7348a5bdbf71f0f1e1aadd22f846eea2"
+        },
+        "g01": {
+          "run_id": 47585301657,
+          "conclusion": "success",
+          "component_job": 145878829837,
+          "terminal_job": 145878922589,
+          "component_artifact": 15960281185,
+          "terminal_artifact": 15959649768
+        },
+        "independent_archive_verification": false,
+        "owner_component": "NOT_RUN_TOOL_REQUEST_BLOCKED",
+        "dispatch_authorized": false,
+        "product_acceptance": false
+      }
     }
   }
 }
