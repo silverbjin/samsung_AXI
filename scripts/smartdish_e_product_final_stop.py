@@ -45,7 +45,7 @@ def capture_final_stop(phys,guard,receipt,raw,*,now=time.monotonic):
         if "final" in receipt:receipt["final_reasons"]=reasons(receipt["final"])
         receipt["callback_error"]=getattr(phys,"callback_error",None)
 
-def review_final_stop_record(record,expected,source,run):
+def review_final_stop_record(record,expected,source,run,*,queued_originals=False):
     """Independent raw arithmetic, deliberately never calls StopMonitor or wait helper."""
     def need(ok,code):
         if not ok:raise ValueError(code)
@@ -56,11 +56,30 @@ def review_final_stop_record(record,expected,source,run):
     gate=r["gate_started_s"];deadline=r["deadline_s"];checked=r["last"]["steady_s"]
     need(all(math.isfinite(v) for v in (gate,deadline,checked)) and abs(deadline-gate-3.)<=1e-9
          and gate<=checked<=deadline,"E_FINAL_STOP_BUDGET")
+    # Only the admitted original-callback queue can contain a pre-gate
+    # receive timestamp consumed after witness installation. Keep all rows
+    # and validate their order; never count the prefix toward post-gate dwell.
+    need(type(queued_originals) is bool,"E_FINAL_STOP_QUEUE_SCOPE")
     first=last=last_stamp=None
+    prior_t=prior_stamp=None
+    prefix=0
+    if queued_originals:
+        init=r["initial"]
+        need(init["steady_s"]==gate and init["invalid"] is False,"E_FINAL_STOP_QUEUE_INITIAL")
     for row in rows:
         t=row["received_at"];stamp=row["sim_ns"];v=row["twist"]
-        need(type(stamp) is int and stamp>=0 and math.isfinite(t) and gate<=t<=checked
+        need(type(stamp) is int and stamp>=0 and math.isfinite(t) and t<=checked
              and len(v)==6 and all(isinstance(x,(int,float)) and math.isfinite(x) for x in v),"E_FINAL_STOP_SAMPLE")
+        if queued_originals:
+            need(prior_t is None or (t>=prior_t and (stamp==prior_stamp if row["duplicate"] else t>prior_t and stamp>prior_stamp)),"E_FINAL_STOP_QUEUE_ORDER")
+            prior_t,prior_stamp=t,stamp
+            if t<gate:
+                need(last is None and gate-t<=.3 and
+                     (init["last_at"] is None or t>=init["last_at"]) and
+                     (init["last_stamp"] is None or (stamp==init["last_stamp"] if row["duplicate"] else stamp>init["last_stamp"])),"E_FINAL_STOP_QUEUE_PREFIX")
+                prefix+=1
+                continue
+        else:need(gate<=t,"E_FINAL_STOP_SAMPLE")
         if row["duplicate"]:
             need(last_stamp is None or stamp==last_stamp,"E_FINAL_STOP_DUPLICATE")
             continue
@@ -77,4 +96,6 @@ def review_final_stop_record(record,expected,source,run):
          and r["last"]["last_stamp"]==last_stamp and r["last"]["verified"] is True
          and r["last"]["invalid"] is False and r["last"]["max_gap_s"]==.3
          and r["last"]["required_dwell_s"]==1.,"E_FINAL_STOP_RAW_UNPROVEN")
-    return dict(policy=POLICY,dwell_s=dwell,odom_callbacks=len(rows),last_stamp=last_stamp)
+    result=dict(policy=POLICY,dwell_s=dwell,odom_callbacks=len(rows),last_stamp=last_stamp)
+    if queued_originals:result.update(queued_originals=True,pre_gate_callbacks_excluded=prefix,post_gate_callbacks=len(rows)-prefix)
+    return result

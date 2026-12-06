@@ -95,3 +95,26 @@ def test_independent_rejects_tampered_raw(change):
     if change=="identity":record["source_sha"]="wrong"
     if change=="duplicate":record["callbacks"][5]["duplicate"]=True
     with pytest.raises(ValueError):review_final_stop_record(record,record["receipt"],"pin","run")
+
+def queued_fixture():
+    rig=Rig();receipt={};raw=[]
+    assert capture_final_stop(rig.phys,rig.sample,receipt,raw,now=rig.now)
+    p=dict(sim_ns=12,received_at=9.95,duplicate=True,twist=[0.]*6)
+    raw.insert(0,p);receipt["odom_trace_count"]=len(raw)
+    return dict(source_sha="pin",run_id="run",receipt=receipt,callbacks=raw)
+def test_queue_prefix_excluded_from_dwell():
+    rec=queued_fixture()
+    with pytest.raises(ValueError,match="E_FINAL_STOP_SAMPLE"):
+        review_final_stop_record(rec,rec["receipt"],"pin","run")
+    v=review_final_stop_record(rec,rec["receipt"],"pin","run",queued_originals=True)
+    assert v["pre_gate_callbacks_excluded"]==1 and v["post_gate_callbacks"]==len(rec["callbacks"])-1
+    assert v["dwell_s"]>=1.-1e-9
+@pytest.mark.parametrize("change",["stale","reverse","nonfinite","post_gate_motion","short"])
+def test_queue_prefix_does_not_weaken_stop(change):
+    rec=queued_fixture();rows=rec["callbacks"];r=rec["receipt"]
+    if change=="stale":rows[0]["received_at"]=9.
+    if change=="reverse":rows[0]["sim_ns"]=13
+    if change=="nonfinite":rows[0]["twist"][0]=float("nan")
+    if change=="post_gate_motion":rows[2]["twist"][0]=.03
+    if change=="short":rows.pop(1);r["odom_trace_count"]=len(rows)
+    with pytest.raises(ValueError):review_final_stop_record(rec,r,"pin","run",queued_originals=True)
