@@ -35,6 +35,10 @@ def check_release(row,ledger,prior,pin,run,parent):
     c=ledger["next"]["claim"]
     need(ledger["next"]["status"]=="MVP_I3_C_I4_ROUTE_CLAIMED" and ledger["next"]["job"] is None and c["id"]==s["claim_id"] and c["scope"]==SCOPE and c["run_id"]==run and c["tested_source_sha"]==parent and c["product_acceptance"] is False,"CLAIM")
     result=dict(scope=SCOPE,mode="B_NATIVE",source_sha=pin,run_id=run,tested_source_sha=parent,claim_id=s["claim_id"],depth=16,settle_s=.25,mppi_batch=1500,native_binary_sha256=s["native_binary_sha256"],detailed_ecm=True,product_acceptance=False,motion_authorization="EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY")
+    from smartdish_mvp_step2ms_contract import selected,STEP
+    if selected(row,c):
+        need(i5 is not None,"STEP2MS_NO_PROBE")
+        result["physics_step_ns"]=STEP
     if i5 is not None:result["i5_server_probe"]=i5
     if c.get("diagnostic_scope") in ("D02_STOP_ODOM_RELIABLE_ONLY","D03_STOP_ODOM_RELIABLE_REPEAT"):
         need(i5 is not None and i5.get("collision_detector")=="bullet" and c.get("stop_odom_reliability")=="RELIABLE","D02_SCOPE")

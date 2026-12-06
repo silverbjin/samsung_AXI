@@ -47,6 +47,9 @@ def main():
     cross_view=dict(source_sha=a.source,run_id=a.run,archive_sha256=h,phases=phases,review="PASS_DIAGNOSTIC_PHASE_JOIN",raw_stop_review=full["stop"])
     dds=inspect(root,a.archive,a.sidecar,cross_view,a.source,a.run)
     release=js(work/"docs/reports/smartdish/e/performance/MVP_RUNTIME_LIGHTWEIGHT_STATE.json")["next"]["claim"]
+    from smartdish_mvp_step2ms_contract import verify_product,STEP
+    step2=release.get("physics_step_ns")==STEP
+    step_evidence=verify_product(root,e,release,full) if step2 else None
     depth=release.get("stop_odom_history_depth",5)
     q=js(s/"mvp_stop_odom_ingress_receipt.json");g=js(s/"i5_dds_boundary.json")
     pre=[x for x in g["snapshots"] if x.get("stage")=="PRE_ARM_AFTER_STARTUP_READY"]
@@ -92,6 +95,7 @@ def main():
     n=sum(x["hi"]-x["lo"] for x in phases.values());d=sum(x["native_real_ns"] for x in phases.values())
     result=dict(scope="P01_BULLET_CONTACT_NATIVE_DIAGNOSTIC",review="PASS_P01_CONTACT_NATIVE_DIAGNOSTIC_JOIN",contact_projection=contact,effective_qos_verified=known,source_sha=a.source,run_id=a.run,archive_sha256=h,terminal_sha256=sha(a.terminal),terminal=term,first_error=None,raw_hashes=hashes,phases=phases,native_active_aggregate=n/d,metric=full["metric"],existing_review=full,detector=detector,dds_cross=dds,strict_physics=physical,raw_stop_review=full["stop"],physical="HOLD",owner_acceptance="HOLD",goal_pass=False,product_acceptance=False)
     if affinity is not None:result.update(scope="P05_SOLVER_MASK_DIAGNOSTIC" if "p05_solver_mask" in release else "P02_SOLVER_AFFINITY_DIAGNOSTIC",solver_affinity=affinity)
+    if step2:result.update(scope="STEP2MS_P02_PHYSICS_DIAGNOSTIC",step2ms_evidence=step_evidence)
     if release.get("p03_nav_composition") is True:
         import ast,re
         o=s/"static/launch_overlay";lm=js(o/"launch_overlay_manifest.json")

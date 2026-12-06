@@ -24,10 +24,13 @@ def need(ok,code):
 def sha(p):
     with pathlib.Path(p).open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def check_probe_release(spec,ledger,row,parent,run):
+    from smartdish_mvp_step2ms_contract import selected,admission,DETAIL
+    step2=selected(row,ledger["next"]["claim"])
+    need(not step2 or spec==P00_SPEC,"STEP2MS_SPEC")
     need(spec in (SPEC,BULLET_SPEC,ODE_MATCHED_SPEC,P00_SPEC),"SPEC")
     p=ledger["integrated_profile"];i=p["i5"];prior=p["i3_preparation"]["integrated_route_wiring"]["terminal_join"]
     need(p["native_ingress"]=="LIVE_ROUTE_DIAGNOSTIC_PASS" and prior["source_sha"]==PRIOR_SOURCE and prior["proof"]["archive_sha256"]==PRIOR_ARCHIVE and prior["proof"]["independent_review_sha256"]==PRIOR_REVIEW and prior["proof"]["result"]=="PASS","PRIOR_ROUTE")
-    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"] in (("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION","I5_BULLET_FULL_OWNER_RETRY_ADMISSION","I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION","I5_DDS_D01_ACTUAL_PRODUCT_ADMISSION","I5_DDS_D02_RELIABLE_STOP_ADMISSION","I5_DDS_D03_RELIABLE_STOP_REPEAT_ADMISSION") if spec==BULLET_SPEC else (("I5_ODE_RELIABLE_MATCHED_ADMISSION",) if spec==ODE_MATCHED_SPEC else (("I5_P00_NATIVE_PRODUCT_QA_ADMISSION","I5_P01_CONTACT_NATIVE_ADMISSION","I5_P01_D06_WRITER_ADMISSION","I5_P02_SOLVER_AFFINITY_ADMISSION","I5_P03_NAV_COMPOSITION_ADMISSION","I5_P04_LAUNCH_PARTITION_ADMISSION","I5_P05_SOLVER_MASK_ADMISSION") if spec==P00_SPEC else ("FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION",)))),"GUI_REVIEW")
+    need(i["gui_rx_stationary"]["review_sha256"]==GUI_REVIEW and i["gui_rx_stationary"]["full_owner_runtime"] is False and i["next_detail"] in (("I5_BULLET_FULL_OWNER_DIAGNOSTIC_ADMISSION","I5_BULLET_FULL_OWNER_RETRY_ADMISSION","I5_BULLET_FIXTURE_HASH_REPAIR_ADMISSION","I5_DDS_D01_ACTUAL_PRODUCT_ADMISSION","I5_DDS_D02_RELIABLE_STOP_ADMISSION","I5_DDS_D03_RELIABLE_STOP_REPEAT_ADMISSION") if spec==BULLET_SPEC else (("I5_ODE_RELIABLE_MATCHED_ADMISSION",) if spec==ODE_MATCHED_SPEC else (("I5_P00_NATIVE_PRODUCT_QA_ADMISSION","I5_P01_CONTACT_NATIVE_ADMISSION","I5_P01_D06_WRITER_ADMISSION","I5_P02_SOLVER_AFFINITY_ADMISSION","I5_P03_NAV_COMPOSITION_ADMISSION","I5_P04_LAUNCH_PARTITION_ADMISSION","I5_P05_SOLVER_MASK_ADMISSION",DETAIL) if spec==P00_SPEC else ("FULL_OWNER_ACTUAL_PHASE_SERVER_PROBE_AND_SCHEDULER_ADMISSION",)))),"GUI_REVIEW")
     if spec==BULLET_SPEC:
         s=i["collision_screen"];o=i.get("ode_full_owner_reference",i["full_owner_terminal"])
         if i["next_detail"]=="I5_BULLET_FULL_OWNER_RETRY_ADMISSION":
@@ -54,8 +57,9 @@ def check_probe_release(spec,ledger,row,parent,run):
     if spec==P00_SPEC:
         c=ledger["next"]["claim"];p01=c.get("p01_contact_native") is True
         p02="p02_solver_affinity" in c;p03="p03_nav_composition" in c;p04="p04_launch_partition" in c;p05="p05_solver_mask" in c
-        d=i["p05_solver_mask"] if p05 else i["p04_launch_partition"] if p04 else (i["p03_nav_composition"] if p03 else (i["p02_solver_affinity"] if p02 else (i["p01_contact_native"] if p01 else i["p00_product_qa"])));q=d["admission_ci"];m=i["matched_collision_result"];z=i["dds_active_route_closure"]
-        need(i["next_detail"]==("I5_P05_SOLVER_MASK_ADMISSION" if p05 else "I5_P04_LAUNCH_PARTITION_ADMISSION" if p04 else "I5_P03_NAV_COMPOSITION_ADMISSION" if p03 else ("I5_P02_SOLVER_AFFINITY_ADMISSION" if p02 else ("I5_P01_D06_WRITER_ADMISSION" if p01 and c.get("p01_odom_writer_depth")==64 else ("I5_P01_CONTACT_NATIVE_ADMISSION" if p01 else "I5_P00_NATIVE_PRODUCT_QA_ADMISSION")))) and ("p01_contact_native" not in c or p01),"P01_FLAG_SCOPE")
+        if step2:admission(row,c,i,parent,run)
+        d=i["rtf80_step2ms_product"] if step2 else i["p05_solver_mask"] if p05 else i["p04_launch_partition"] if p04 else (i["p03_nav_composition"] if p03 else (i["p02_solver_affinity"] if p02 else (i["p01_contact_native"] if p01 else i["p00_product_qa"])));q=d["admission_ci"];m=i["matched_collision_result"];z=i["dds_active_route_closure"]
+        need(i["next_detail"]==(DETAIL if step2 else "I5_P05_SOLVER_MASK_ADMISSION" if p05 else "I5_P04_LAUNCH_PARTITION_ADMISSION" if p04 else "I5_P03_NAV_COMPOSITION_ADMISSION" if p03 else ("I5_P02_SOLVER_AFFINITY_ADMISSION" if p02 else ("I5_P01_D06_WRITER_ADMISSION" if p01 and c.get("p01_odom_writer_depth")==64 else ("I5_P01_CONTACT_NATIVE_ADMISSION" if p01 else "I5_P00_NATIVE_PRODUCT_QA_ADMISSION")))) and ("p01_contact_native" not in c or p01),"P01_FLAG_SCOPE")
         need(m["status"]=="BULLET_MATCHED_EFFECT_OBSERVED" and m["receipt_sha256"]=="e379cc8cbcebe7d00b013df4cf83fc44a0e9fdaf234408ddea8770f7dabb5536" and z["status"]=="MITIGATION_VALIDATED_ACTIVE_ROUTE_ONLY" and d["status"]=="ADMISSION_CI_VERIFIED" and d["product_acceptance"] is False and q["conclusion"]=="success" and q["source_sha"]==parent and q["run_id"]==row["component_run"] and q["receipt_sha256"]==row["component_receipt_sha256"] and c["diagnostic_scope"]=="P00_BULLET_NATIVE_PRODUCT_QA" and c["transport"]=="LOCALHOST_DEFAULT" and c["stop_odom_reliability"]=="RELIABLE" and c["matched_collision_receipt_sha256"]==m["receipt_sha256"],"P00_ADMISSION")
         depth=c.get("stop_odom_history_depth",5)
         need(type(depth) is int and depth in (5,32),"P00_HISTORY")
@@ -141,7 +145,10 @@ def apply_collision_candidate(world,route,scene):
     need(w is not None and w.find("physics") is None,"COLLISION_ORIGINAL_PHYSICS")
     original=E.tostring(root)
     p=E.Element("physics",name="i5_candidate",type="dart")
-    E.SubElement(p,"max_step_size").text="0.001"
+    from smartdish_mvp_step2ms_contract import route_step,STEP
+    step=route_step(route)
+    need(step!=STEP or spec==P00_SPEC,"STEP2MS_COLLISION_SCOPE")
+    E.SubElement(p,"max_step_size").text="0.002" if step==STEP else "0.001"
     E.SubElement(p,"real_time_factor").text="1"
     E.SubElement(E.SubElement(p,"dart"),"collision_detector").text=spec["collision_detector"]
     w.insert(0,p);data=E.tostring(root,encoding="utf-8")
@@ -156,7 +163,7 @@ def apply_collision_candidate(world,route,scene):
     os.replace(tmp,manifest)
     scene.update(updated)
     need(json.loads(manifest.read_text())==scene and scene["world_sha256"]==sha(world),"COLLISION_WORLD_MANIFEST_JOIN")
-    return dict(scope="P00_BULLET_PRODUCT_QA_DIAGNOSTIC_ONLY" if spec==P00_SPEC else ("I5_BULLET_DIAGNOSTIC_ONLY" if spec==BULLET_SPEC else "I5_ODE_MATCHED_DIAGNOSTIC_ONLY"),before_sha256=before,after_sha256=sha(world),normalized_xml_sha256=hashlib.sha256(original).hexdigest(),detector=spec["collision_detector"],engine="dart",step_ns=1000000,real_time_factor=1,geometry_unchanged=True,manifest_world_sha256=scene["world_sha256"],manifest_sha256=sha(manifest),product_acceptance=False)
+    return dict(scope="P00_BULLET_PRODUCT_QA_DIAGNOSTIC_ONLY" if spec==P00_SPEC else ("I5_BULLET_DIAGNOSTIC_ONLY" if spec==BULLET_SPEC else "I5_ODE_MATCHED_DIAGNOSTIC_ONLY"),before_sha256=before,after_sha256=sha(world),normalized_xml_sha256=hashlib.sha256(original).hexdigest(),detector=spec["collision_detector"],engine="dart",step_ns=step,real_time_factor=1,geometry_unchanged=True,manifest_world_sha256=scene["world_sha256"],manifest_sha256=sha(manifest),product_acceptance=False)
 
 def detector_source(affinity=False,mask=None):
     # Only sparse detector identity; no World/Physics/scheduler/contact trace.
