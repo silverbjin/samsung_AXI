@@ -1,0 +1,68 @@
+{
+  "status": "R00_ARCHIVED_EFFECTIVE_PROFILE_VERIFIED_SCOPE_LIMITED",
+  "prior_p02_run": "20261205T231351Z-429",
+  "prior_p05_run": "20261206T065100Z-432",
+  "read_only_jobs": [
+    "script_job_bd89ce111c214820a18a65e90193fe4a",
+    "script_job_10e10475213247e086ef6349af94757b",
+    "script_job_3463223c6f244c2c809fc859f08a2173"
+  ],
+  "source_identity": {
+    "tested_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
+    "audited_head": "7f4f6bdd294136013e639f9a1a5401a4eb1f67f8",
+    "runtime_diff_paths": 0,
+    "only_docs_reports_changed": true
+  },
+  "observed": {
+    "mppi_batch": 1500,
+    "local_costmap_observation_sources": "scan",
+    "stop_odom_writer_depth": 64,
+    "stop_odom_reader_depth": 32,
+    "tray_camera": {
+      "width": 640,
+      "height": 480,
+      "triggered": true,
+      "trigger_topic": "/smartdish/tray/trigger"
+    },
+    "front_rgb_sensor_in_robot_sdf": false,
+    "physics_step_s": 0.001,
+    "collision_detector": "bullet",
+    "rviz_fps": 10,
+    "native_ingress_depth": 16,
+    "p02_pair": [
+      12,
+      13
+    ],
+    "p05_mask": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "bridge_front_rgbd_entries_retained": true,
+    "qa_ecm_detailed": true
+  },
+  "limitations": [
+    "P05 pre-goal RED, no full mission UI or camera runtime verification in that run",
+    "bridge entries retained do not prove active front camera sensor",
+    "generated configuration and release manifest are distinct from live effective parameters"
+  ],
+  "r01": {
+    "method": "REUSE_EXACT_P05_INTEGRATED_PRE_ARM_GATE_INLINE",
+    "reason": "Historical standalone stationary profile differs from current P05/D06/physics/Nav2; separate boot duplicates work and does not prove new run startup. Existing bounded startup_ready, graph, stop, runtime preflight, arm_verified, pre-goal freshness and CM checks unchanged. Goal remains prohibited on failure.",
+    "standalone_no_goal_run": false,
+    "status": "PENDING_ACTUAL_GATE"
+  },
+  "r02": {
+    "status": "PENDING_ONE_BOUNDED_EXACT_RUNTIME_CONFIRMATION",
+    "prior_failure": "20261206T065100Z-432",
+    "root_cause": "UNPROVEN",
+    "no_d07_retry": true,
+    "max_new_actual_attempts": 1,
+    "comparison_reference": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41"
+  },
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "release_sha": "3cf3f1973b8e024fc33b1431d1b5111b916e1e4a",
+  "run_id": "20261206T082000Z-433"
+}

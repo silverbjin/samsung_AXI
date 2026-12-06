@@ -4971,7 +4971,9 @@
           "comparison_reference": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41"
         },
         "product_acceptance": false,
-        "owner_acceptance": "HOLD"
+        "owner_acceptance": "HOLD",
+        "release_sha": "3cf3f1973b8e024fc33b1431d1b5111b916e1e4a",
+        "run_id": "20261206T082000Z-433"
       }
     }
   },

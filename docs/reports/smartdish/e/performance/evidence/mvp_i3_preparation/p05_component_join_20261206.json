@@ -1,0 +1,111 @@
+{
+  "scope": "P05_INDEPENDENT_CI_ARTIFACT_AND_ACTUAL_OWNER_COMPONENT_JOIN_NOT_PRODUCT_ACCEPTANCE",
+  "source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
+  "release_sha": "3eb3198d1eaa4fa69a9a6d96393ed7de5d2d3e0f",
+  "run_id": "20261206T065100Z-432",
+  "job_id": "job_1686bc2c8a1e",
+  "ci": {
+    "source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
+    "run_id": 47585301665,
+    "artifact_id": 15959903818,
+    "zip_sha256": "cb87f98f0170f2c7b9e8e5961d57e99c7348a5bdbf71f0f1e1aadd22f846eea2",
+    "receipt_sha256": "b6af8765ebcdc1f1dfb6a38bcf3946cf6f294a1991c1b3097658ce55da8c5e9c",
+    "conclusion": "success"
+  },
+  "g01": {
+    "run_id": 47585301657,
+    "artifact_id": 15960281185,
+    "zip_sha256": "7944bd770c56099e513918d65647322a1fe727ab1c22b79a80976453f51e89f8",
+    "receipt_sha256": "36127dafb5c1e95f5dee7628e4f0b9c4900bae7c0d320feb963c24b328f6abfb",
+    "terminal_artifact_id": 15959649768,
+    "terminal_zip_sha256": "225142e9e7125617dc12b7547d17e5adc8d917f670d40a6e63c4fdca42dbb99c",
+    "terminal_receipt_sha256": "ba4b17031dab731be01ba39c63b1e7d13b5d672b2f99b1b0643d0a65b996fce1",
+    "conclusion": "success"
+  },
+  "verification": {
+    "status": "INDEPENDENT_ARTIFACT_JOIN_AND_OWNER_COMPONENT_PASS",
+    "source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
+    "component": {
+      "run_id": 47585301665,
+      "job_id": 145878829977,
+      "conclusion": "success",
+      "artifact_id": 15959903818,
+      "github_digest": "sha256:cb87f98f0170f2c7b9e8e5961d57e99c7348a5bdbf71f0f1e1aadd22f846eea2"
+    },
+    "g01": {
+      "run_id": 47585301657,
+      "conclusion": "success",
+      "component_job": 145878829837,
+      "terminal_job": 145878922589,
+      "component_artifact": 15960281185,
+      "terminal_artifact": 15959649768
+    },
+    "independent_archive_verification": true,
+    "owner_component": "PASS_SCOPE_LIMITED",
+    "dispatch_authorized": false,
+    "product_acceptance": false,
+    "crc_verified": true,
+    "safe_member_paths": true,
+    "artifact_members": [
+      9,
+      35,
+      1
+    ],
+    "component_source_script_sha256": "6d1d6a0ae45505a8be773f89fdcd6b5f24b01a8c2347746a84fa43be53bdc5de",
+    "g01_terminal_receipt_binding": true,
+    "component_test_log_count": 55,
+    "g01_test_log_count": 200,
+    "limitations": "Component CI logs do not name a dedicated P05 test; Owner harness tests compiled exact affinity helpers and thread inheritance, not actual Gazebo solve or RTF."
+  },
+  "owner_component": {
+    "job": "script_job_91c3784516164960a804943ad4775a3a",
+    "scope": "ACTUAL_OWNER_COMPILED_PROBE_THREAD_AFFINITY_ONLY_NO_GAZEBO_MOTION",
+    "source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
+    "mask": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "host_pairs": [
+      "0-1",
+      "10-11",
+      "12-13",
+      "14-15",
+      "2-3",
+      "4-5",
+      "6-7",
+      "8-9"
+    ],
+    "probe_sha256": "4db113bc10910ee5931a2db695b1036e1bb463e8359fd8f102614fdc7ba17024",
+    "cpp_sha256": "7feb08339f7a66f87e19b34cdc12490ddd08312ac3165561e2adcfbf355b885b",
+    "harness_sha256": "a177954c1a4bf3c4fcca23336fbe5143af6ed1ba5bb163acfb7e8af3dd8b78d8",
+    "receipt_sha256": "3b845acb3d233d253f670f3f2a369ead323c413bffb65edb267270aad2d87f6b",
+    "evidence_dir": "/home/jinho/.local/state/smartdish-rtf-stage-evidence/i5-p05-component-bMTgYY",
+    "harness_output": "HELPER_CPU 14\nSOLVER_CPU 15\nNON_TARGET_MASK_UNCHANGED\n",
+    "result": "PASS",
+    "motion_authorized": false,
+    "product_acceptance": false
+  },
+  "release_parent_policy": {
+    "first_parent": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
+    "additional_parent": "2e0bdc8c6b84658a865b36d5376be83be8e6c7d5",
+    "scope": "PRESERVE_METADATA_ONLY_HEAD_WITH_EXACT_TESTED_FIRST_PARENT",
+    "only_allowed_diff": "release and product ledger",
+    "force_push": false
+  },
+  "preflight": {
+    "job": "script_job_58d3ddd54a3b49ecb6278d2ecd9257f5",
+    "result": "PASS",
+    "diff_paths": [
+      "docs/reports/smartdish/e/performance/MVP_RUNTIME_LIGHTWEIGHT_STATE.json",
+      "docs/reports/smartdish/e/performance/MVP_G06_OWNER_DIAGNOSTIC_RELEASE.json"
+    ]
+  },
+  "dds_root_cause": "UNPROVEN",
+  "strict_d04": "HOLD",
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "motion_scope": "EXISTING_OWNER_OFF_PRODUCT_PATH_ONLY",
+  "runtime_result": "NOT_YET_JOINED"
+}
