@@ -47,7 +47,7 @@ def no_ai_session(p, evidence, dds, d_events, ui, ui_result, request_id, *, owne
                     and body.get("execution_profile")==PROFILE and body.get("transport",{}).get("ready") is True,
                     "E_A03_DELEGATED_IDENTITY")
             publish=[x for x in ui if x["event"]=="request_transport_at_publish"]
-            request=sent[0]
+            request=next(x for x in ui if x["event"]=="request")
             require(len(publish)==1 and publish[0]["body"].get("ready") is True and mark["steady_s"]<=publish[0]["steady_s"]<=request["steady_s"],"E_A03_DELEGATED_TRANSPORT")
         elif ui_result.get("automatic_click") is True:
             require(not formal_marks,"E_A03_DELEGATION_CONFLICT")

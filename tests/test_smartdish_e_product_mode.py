@@ -31,6 +31,25 @@ class ModeContract(unittest.TestCase):
                 with self.subTest(kw=kw),self.assertRaises(ValueError):review(**kw)
             (Path(d)/"c_predictor_receipt.json").write_text("{}")
             with self.assertRaises(ValueError):review()
+    def test_a03_delegated_event_timestamp_envelope(self):
+        from smartdish_mvp_off_acceptance_profile import PROFILE,DELEGATED_SCOPE
+        e=self.e|dict(mvp_off_acceptance_profile=PROFILE,source_sha="a"*40,run_id="20261206T161716Z-502")
+        result=self.result|dict(operator_scope=DELEGATED_SCOPE,automatic_click=True,
+                                staff_operator_click=False,threshold_set_get=False,owner_acceptance="REVIEW_REQUIRED")
+        mark=dict(event="sentinelx_a03_off_start",steady_s=1.0,body=dict(scope=DELEGATED_SCOPE,
+                    source_sha=e["source_sha"],run_id=e["run_id"],table_id="T03",
+                    ai_enabled=False,owner_acceptance="HOLD",execution_profile=PROFILE,transport={"ready":True}))
+        publish=dict(event="request_transport_at_publish",steady_s=2.0,body={"ready":True})
+        request=dict(event="request",steady_s=3.0,body=self.req)
+        with tempfile.TemporaryDirectory() as d:
+            def review(ui):
+                return no_ai_session(d,e,self.dds,self.events,ui,result,"r",owner_off=True)
+            self.assertEqual(review([mark,publish,request])["operator_scope"],DELEGATED_SCOPE)
+            for bad in ([mark,publish,request|{"steady_s":1.5}],
+                        [mark,publish|{"body":{"ready":False}},request],
+                        [mark,publish,publish,request]):
+                with self.subTest(bad=bad),self.assertRaisesRegex(ValueError,"E_A03_DELEGATED_TRANSPORT"):
+                    review(bad)
     def test_scope_not_interchangeable(self):
         audit_mode(self.e,True)
         audit_mode(dict(scope="historical_on"),False)
