@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "claim": {
       "id": "MVP_I5_P05_20261206T082000Z-433",
       "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
@@ -88,8 +88,15 @@
       "p05_p04_comparison_sha256": "92fc147d4998a3c09e2110ceca0cfeb1fb45074e5005c770d2938609dadb7ff2",
       "p05_p02_review_sha256": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41"
     },
-    "job": null,
-    "dispatch_authorized": true
+    "job": {
+      "id": "job_46e00d2cfa3b",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "source_sha": "3cf3f1973b8e024fc33b1431d1b5111b916e1e4a",
+      "release_sha": "3cf3f1973b8e024fc33b1431d1b5111b916e1e4a",
+      "status": "RUNNING",
+      "run_id": "20261206T082000Z-433"
+    },
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -4598,7 +4605,7 @@
         "product_acceptance": false
       },
       "p05_solver_mask": {
-        "status": "ADMISSION_CI_VERIFIED",
+        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
         "component_screen_sha256": "04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb",
         "prior_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
         "comparison_sha256": "3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1",
@@ -4705,8 +4712,8 @@
           "only_allowed_diff": "release and product ledger",
           "force_push": false
         },
-        "job_id": "job_1686bc2c8a1e",
-        "release_sha": "3eb3198d1eaa4fa69a9a6d96393ed7de5d2d3e0f",
+        "job_id": "job_46e00d2cfa3b",
+        "release_sha": "3cf3f1973b8e024fc33b1431d1b5111b916e1e4a",
         "component_join_evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/p05_component_join_20261206.json",
         "component_join_report": "docs/reports/tasks/2026-12-06_MVP_I5_P05_CI_OWNER_COMPONENT_JOIN_KO.md",
         "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
@@ -4960,10 +4967,10 @@
           "method": "REUSE_EXACT_P05_INTEGRATED_PRE_ARM_GATE_INLINE",
           "reason": "Historical standalone stationary profile differs from current P05/D06/physics/Nav2; separate boot duplicates work and does not prove new run startup. Existing bounded startup_ready, graph, stop, runtime preflight, arm_verified, pre-goal freshness and CM checks unchanged. Goal remains prohibited on failure.",
           "standalone_no_goal_run": false,
-          "status": "PENDING_ACTUAL_GATE"
+          "status": "WAIT_ACTUAL_PRE_GOAL_GATE_EVIDENCE"
         },
         "r02": {
-          "status": "PENDING_ONE_BOUNDED_EXACT_RUNTIME_CONFIRMATION",
+          "status": "ACTUAL_JOB_RUNNING",
           "prior_failure": "20261206T065100Z-432",
           "root_cause": "UNPROVEN",
           "no_d07_retry": true,
@@ -4973,7 +4980,13 @@
         "product_acceptance": false,
         "owner_acceptance": "HOLD",
         "release_sha": "3cf3f1973b8e024fc33b1431d1b5111b916e1e4a",
-        "run_id": "20261206T082000Z-433"
+        "run_id": "20261206T082000Z-433",
+        "preflight": {
+          "result": "PASS",
+          "job": "script_job_54d5bd52ed924219b63856515b6c9a19",
+          "source_sha": "3cf3f1973b8e024fc33b1431d1b5111b916e1e4a"
+        },
+        "job_id": "job_46e00d2cfa3b"
       }
     }
   },
