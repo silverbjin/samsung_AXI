@@ -2906,7 +2906,7 @@
       "automatic_terminal_join": false,
       "product_acceptance": false
     },
-    "i5_next_detail": "I5_P05_TERMINAL_RED_REVIEW",
+    "i5_next_detail": "I5_P05_D07_CLOCK_READER_COMPONENT_PREPARATION",
     "i5_gui_rx_direct_job": {
       "job_id": "job_4c1d4a3e6e17",
       "claim_id": "I5_GUI_RX_B_52f3a6c_20261205",
@@ -4457,7 +4457,7 @@
           "start_m": 0.032710822703271365,
           "end_m": 0.018649326392288147,
           "max_resampled_m": 0.04778996883371636,
-          "length_relative": 8.971669004827365e-05,
+          "length_relative": 0.00008971669004827365,
           "matched": true
         },
         "TO_HOME": {
@@ -4520,7 +4520,7 @@
       "product_commit": "9655d72ac15ad9f78dbb4182fe4c0409477eb855"
     },
     "i5_p05_solver_mask": {
-      "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
+      "status": "CLOSED_PRE_GOAL_DDS_RED_NO_RTF_COMPARISON",
       "component_screen_sha256": "04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb",
       "prior_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
       "comparison_sha256": "3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1",
@@ -4638,6 +4638,26 @@
       "source_sha": "3eb3198d1eaa4fa69a9a6d96393ed7de5d2d3e0f",
       "tested_source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
       "job_id": "job_1686bc2c8a1e"
+    },
+    "i5_p05_clock_startup_red": {
+      "status": "CLOSED_READ_ONLY_BOUNDARY_REVIEW_D07_PREPARATION",
+      "product_commit": "55f7ee20c0764e03113e4b3b6d1edc12113e5a8b",
+      "terminal_proof": "8ba7e6c31e722e423cdbcaf80eeade523826f4ad",
+      "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_p05_clock_startup_red_20261206.json",
+      "report": "docs/reports/tasks/2026-12-06_MVP_I5_P05_CLOCK_STARTUP_RED_D07_KO.md",
+      "run_id": "20261206T065100Z-432",
+      "job_id": "job_1686bc2c8a1e",
+      "clock_reported_lost": 37,
+      "independent_clock_continues": true,
+      "stop_odom_loss": 0,
+      "goals": 0,
+      "root_cause": "UNPROVEN",
+      "strict_d04": "HOLD",
+      "relay_replay_run": 47620611854,
+      "relay_replay_conclusion": "success",
+      "next_detail": "I5_P05_D07_CLOCK_READER_COMPONENT_PREPARATION",
+      "dispatch_authorized": false,
+      "product_acceptance": false
     }
   }
 }
