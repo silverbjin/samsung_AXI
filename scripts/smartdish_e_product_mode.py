@@ -34,7 +34,23 @@ def no_ai_session(p, evidence, dds, d_events, ui, ui_result, request_id, *, owne
         from smartdish_e_product_owner_scope import owner_request
         require(owner_request(req[0],ai_enabled=False) and ui_result.get("staff_operator_click") is False and ui_result.get("threshold_set_get") is False,"E_OWNER_OFF_UI_SCOPE")
         delegation=[x for x in ui if x["event"]=="sentinelx_dev_off_start"]
-        if ui_result.get("automatic_click") is True:
+        formal_marks=[x for x in ui if x["event"]=="sentinelx_a03_off_start"]
+        if ui_result.get("operator_scope")=="SENTINELX_A03_OWNER_AUTHORIZED":
+            from smartdish_mvp_off_acceptance_profile import PROFILE,DELEGATED_SCOPE
+            require(ui_result.get("automatic_click") is True and ui_result.get("owner_acceptance")=="REVIEW_REQUIRED"
+                    and evidence.get("mvp_off_acceptance_profile")==PROFILE and len(formal_marks)==1 and not delegation,
+                    "E_A03_DELEGATED_UI_SCOPE")
+            mark=formal_marks[0];body=mark["body"]
+            require(body.get("scope")==DELEGATED_SCOPE and body.get("source_sha")==evidence["source_sha"]
+                    and body.get("run_id")==evidence["run_id"] and body.get("table_id")=="T03"
+                    and body.get("ai_enabled") is False and body.get("owner_acceptance")=="HOLD"
+                    and body.get("execution_profile")==PROFILE and body.get("transport",{}).get("ready") is True,
+                    "E_A03_DELEGATED_IDENTITY")
+            publish=[x for x in ui if x["event"]=="request_transport_at_publish"]
+            request=sent[0]
+            require(len(publish)==1 and publish[0]["body"].get("ready") is True and mark["steady_s"]<=publish[0]["steady_s"]<=request["steady_s"],"E_A03_DELEGATED_TRANSPORT")
+        elif ui_result.get("automatic_click") is True:
+            require(not formal_marks,"E_A03_DELEGATION_CONFLICT")
             require(ui_result.get("operator_scope")=="SENTINELX_DEV_OFF" and ui_result.get("owner_acceptance")=="REVIEW_REQUIRED" and len(delegation)==1,"E_SENTINELX_DEV_OFF_RECEIPT")
             mark=delegation[0];body=mark["body"]
             require(body.get("scope")=="SENTINELX_DEV_OFF" and body.get("source_sha")==evidence.get("source_sha") and body.get("run_id")==evidence.get("run_id") and body.get("table_id")=="T03" and body.get("ai_enabled") is False and body.get("owner_acceptance")=="HOLD" and body.get("transport",{}).get("ready") is True,"E_SENTINELX_DEV_OFF_IDENTITY")
@@ -46,12 +62,12 @@ def no_ai_session(p, evidence, dds, d_events, ui, ui_result, request_id, *, owne
             request=[x for x in ui if x["event"]=="request"][0]
             require(len(publish)==1 and publish[0]["body"].get("ready") is True and mark["steady_s"]<=publish[0]["steady_s"]<=request["steady_s"],"E_SENTINELX_DEV_OFF_TRANSPORT")
         else:
-            require(ui_result.get("automatic_click") is False and not delegation and ui_result.get("operator_scope","MANUAL_OWNER")=="MANUAL_OWNER","E_OWNER_OFF_UI_SCOPE")
+            require(ui_result.get("automatic_click") is False and not delegation and not formal_marks and ui_result.get("operator_scope","MANUAL_OWNER")=="MANUAL_OWNER","E_OWNER_OFF_UI_SCOPE")
     result=dict(scope=OFF_MODEL,ai_enabled=False,requests=1,ai_dds_events=0,ai_artifacts=0)
     if owner_off:
         result["owner_off"]=True
         if ui_result.get("automatic_click") is True:
-            result["operator_scope"]="SENTINELX_DEV_OFF"
+            result["operator_scope"]=ui_result["operator_scope"]
             result["owner_acceptance"]="REVIEW_REQUIRED"
     return result
 

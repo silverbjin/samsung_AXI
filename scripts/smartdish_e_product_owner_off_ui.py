@@ -29,9 +29,12 @@ def run(out):
     from smartdish_e_product_owner_scope import require_owner,off_mode
     require_owner(os.environ["SMARTDISH_E_SOURCE_SHA"],os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"])
     if not off_mode():raise RuntimeError("E_OWNER_OFF_UI_SCOPE")
+    from smartdish_mvp_off_acceptance_profile import delegated as formal_delegated,DELEGATED_SCOPE,admit as formal_admit,PROFILE as FORMAL_PROFILE
+    formal=formal_delegated(os.environ)
+    if formal:formal_admit(os.environ,os.environ["SMARTDISH_E_SOURCE_SHA"],os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"])
     delegated_profile=None
     flag=os.environ.get("SMARTDISH_E_SENTINELX_DEV_OFF","0")
-    delegated=flag=="1"
+    delegated=flag=="1" or formal
     if flag not in ("0","1"):raise RuntimeError("E_SENTINELX_DEV_OFF_SCOPE")
     if delegated:
         import socket
@@ -39,8 +42,9 @@ def run(out):
         if os.geteuid()==0 or socket.gethostname().lower()!="desktop-edhhfag" or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST":
             raise RuntimeError("E_SENTINELX_DEV_OFF_SCOPE")
         from smartdish_e_sentinelx_off_profile import profile
-        delegated_profile=profile(os.environ)
-        if delegated_profile in ("MVP_ECM_DIAG","MVP_LIGHT_INTEGRATED"):
+        delegated_profile=FORMAL_PROFILE if formal else profile(os.environ)
+        if formal:pass
+        elif delegated_profile in ("MVP_ECM_DIAG","MVP_LIGHT_INTEGRATED"):
             from smartdish_mvp_owner_ecm_diag import release
             release(Path(__file__).resolve().parents[1],os.environ["SMARTDISH_E_SOURCE_SHA"])
         elif any(os.environ.get(k)!="1" for k in required):raise RuntimeError("E_SENTINELX_DEV_OFF_SCOPE")
@@ -74,7 +78,7 @@ def run(out):
     def no_threshold(*args):raise RuntimeError("E_OWNER_OFF_NO_THRESHOLD")
     view=view_type()(root,read_layout(Path(get_package_share_directory("smartdish_service"))/"config/ui_layout.yaml"),send,no_threshold,False)
     root.title("SmartDish — Owner AI OFF 통합 검수")
-    view.settings.set("AI OFF · 모델 미로드 · SentinelX 개발 검수" if delegated else "AI OFF · 모델 미로드 · 수동 시작")
+    view.settings.set("AI OFF · 모델 미로드 · A03 사용자 승인 위임" if formal else "AI OFF · 모델 미로드 · SentinelX 개발 검수" if delegated else "AI OFF · 모델 미로드 · 수동 시작")
     mailbox=EventMailbox()
     def status(m):
         mailbox.post(json.loads(m.data))
@@ -84,7 +88,11 @@ def run(out):
     finished=False
     fatal=None
     rendered=0;duplicates=0;last_key=None
-    result=result_for(events,view.state,delegated)
+    def ui_result():
+        r=result_for(events,view.state,delegated)
+        if formal:r["operator_scope"]=DELEGATED_SCOPE
+        return r
+    result=ui_result()
     start=time.monotonic();cpu=time.process_time()
     executor=SingleThreadedExecutor(context=node.context)
     worker=None;deadline_id=None;handler_installed=False;added=False
@@ -94,7 +102,7 @@ def run(out):
         if finished:return
         finished=True
         if error is not None:fatal=str(error)
-        result=result_for(events,view.state,delegated)|dict(state=view.state,window_closed=closed)
+        result=ui_result()|dict(state=view.state,window_closed=closed)
         if fatal:result=result|dict(completed=False,event_error=fatal)
         root.quit()
     def close():
@@ -119,7 +127,7 @@ def run(out):
             if str(view.start_button.cget("state"))=="normal":
                 gate=snapshot(node,pubs["request"],require_shadow=True)
                 if gate["ready"]:
-                    record("sentinelx_dev_off_start",dict(scope="SENTINELX_DEV_OFF",source_sha=os.environ["SMARTDISH_E_SOURCE_SHA"],run_id=os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"],table_id="T03",ai_enabled=False,owner_acceptance="HOLD",transport=gate,execution_profile=delegated_profile))
+                    record("sentinelx_a03_off_start" if formal else "sentinelx_dev_off_start",dict(scope=DELEGATED_SCOPE if formal else "SENTINELX_DEV_OFF",source_sha=os.environ["SMARTDISH_E_SOURCE_SHA"],run_id=os.environ["SMARTDISH_E_OWNER_PRODUCT_RUN"],table_id="T03",ai_enabled=False,owner_acceptance="HOLD",transport=gate,execution_profile=delegated_profile))
                     invoked=True
                     view.start_button.invoke()
                     if not view.request_id:raise RuntimeError("E_SENTINELX_DEV_OFF_START_MISSING")

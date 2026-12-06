@@ -123,6 +123,26 @@ def preflight(root):
 
 FORMAL_RELEASE="docs/reports/smartdish/e/performance/MVP_OFF_ACCEPTANCE_RELEASE.json"
 FORMAL_SCOPE="MVP_OFF_ACCEPTANCE_MANUAL_CANDIDATE_V1"
+DELEGATE_FLAG="SMARTDISH_E_MVP_OFF_SENTINELX_DELEGATED"
+DELEGATED_SCOPE="SENTINELX_A03_OWNER_AUTHORIZED"
+def delegated(env):
+    if DELEGATE_FLAG not in env:return False
+    need(env[DELEGATE_FLAG]=="1" and selected(env) and os.geteuid()!=0
+         and os.uname().nodename.lower()=="desktop-edhhfag","DELEGATION_SCOPE")
+    return True
+def operator_scope(row):
+    if row.get("manual_owner_only") is True:
+        need("delegated_run_id" not in row and "operator_scope" not in row,"MANUAL_SCOPE")
+        return "MANUAL_OWNER"
+    check(row,dict(manual_owner_only=False,operator_scope=DELEGATED_SCOPE,
+                   authorization="USER_EXPLICIT_A03_SENTINELX_ONE_RUN"))
+    need(RUN_ID.fullmatch(row.get("delegated_run_id","")) and row["delegated_run_id"]!=RUN,"DELEGATED_RUN")
+    return DELEGATED_SCOPE
+def require_operator(row,env,run=None):
+    actual=DELEGATED_SCOPE if delegated(env) else "MANUAL_OWNER"
+    need(actual==operator_scope(row),"OPERATOR_SCOPE")
+    if actual==DELEGATED_SCOPE and run is not None:need(row["delegated_run_id"]==run,"DELEGATED_RUN")
+    return actual
 READY="READY_MVP_OFF_MANUAL_OWNER_ACCEPTANCE"
 HEX40=re.compile("[a-f0-9]{40}")
 HEX64=re.compile("[a-f0-9]{64}")
@@ -143,8 +163,9 @@ def release_row(root,pin):
     need(f.is_file() and not f.is_symlink(),"RUNTIME_NOT_RELEASED")
     r=json.loads(f.read_bytes());parent=git("rev-parse","HEAD^")
     check(r,dict(profile=PROFILE,scope=FORMAL_SCOPE,status=READY,
-                 tested_source_sha=parent,manual_owner_only=True,
+                 tested_source_sha=parent,
                  dispatch_authorized=False,product_acceptance=False,owner_acceptance="HOLD"))
+    operator_scope(r)
     need(set(git("diff","--name-only","HEAD^","HEAD").splitlines())=={FORMAL_RELEASE,LEDGER},
          "RELEASE_DIFF")
     ledger=json.loads((root/LEDGER).read_bytes())
@@ -200,7 +221,8 @@ def admit(env,pin,run,root=None):
          and env.get("ROS_AUTOMATIC_DISCOVERY_RANGE")=="LOCALHOST","RUNTIME_ID")
     domain=env.get("ROS_DOMAIN_ID","")
     need(domain.isdecimal() and 80<=int(domain)<=179,"RUNTIME_DOMAIN")
-    return route_from_release(release_row(root,pin),pin,run)
+    row=release_row(root,pin);require_operator(row,env,run)
+    return route_from_release(row,pin,run)
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
@@ -210,6 +232,8 @@ if __name__=="__main__":
     if a.entry_pin:
         need(manual_request(os.environ,kernel=Path("/proc/sys/kernel/osrelease").read_text(),
                             tty=os.isatty(0),euid=os.geteuid()),"ENTRY_FLAG")
-        release_row(a.repo,a.entry_pin)
-        print("MVP_OFF_ACCEPTANCE_MANUAL_RELEASE_VERIFIED")
+        row=release_row(a.repo,a.entry_pin)
+        scope=require_operator(row,os.environ)
+        if scope==DELEGATED_SCOPE:print("MVP_OFF_ACCEPTANCE_DELEGATED_RELEASE_VERIFIED")
+        else:print("MVP_OFF_ACCEPTANCE_MANUAL_RELEASE_VERIFIED")
     else:print(json.dumps(preflight(a.repo),indent=2,sort_keys=True))

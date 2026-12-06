@@ -97,3 +97,16 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(r["p01_odom_writer_depth"],64)
         self.assertEqual(r["p02_solver_affinity"],[12,13])
         self.assertFalse(r["product_acceptance"])
+
+    def test_one_run_delegated_release(self):
+        from unittest.mock import patch
+        row=dict(manual_owner_only=False,operator_scope=p.DELEGATED_SCOPE,authorization="USER_EXPLICIT_A03_SENTINELX_ONE_RUN",delegated_run_id="20261207T120000Z-501")
+        env={p.FLAG:p.PROFILE,p.DELEGATE_FLAG:"1"}
+        with patch("os.uname") as u,patch("os.geteuid",return_value=1000):
+            u.return_value.nodename="desktop-edhhfag"
+            self.assertEqual(p.require_operator(row,env,row["delegated_run_id"]),p.DELEGATED_SCOPE)
+            with self.assertRaises(ValueError):p.require_operator(row,env,p.RUN)
+            with self.assertRaises(ValueError):p.require_operator(row,{})
+            with self.assertRaises(ValueError):p.require_operator({"manual_owner_only":True},env)
+            u.return_value.nodename="other"
+            with self.assertRaises(ValueError):p.require_operator(row,env)

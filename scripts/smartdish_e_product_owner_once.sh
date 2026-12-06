@@ -93,6 +93,9 @@ smartdish_owner_history "$WORK" "$PIN" "$L2_PIN"
 echo "E_OWNER_SOURCE_SHA=$PIN"
 echo "E_OWNER_CI_L2_BASELINE=$L2_PIN"
 RUN="$(date -u +%Y%m%dT%H%M%SZ)-$$"
+if [[ -n "$MVP_ACCEPT" && "${SMARTDISH_E_MVP_OFF_SENTINELX_DELEGATED:-}" == 1 ]]; then
+  RUN="$(PYTHONPATH="$WORK/scripts" /usr/bin/python3 -c 'import os;from smartdish_mvp_off_acceptance_profile import release_row,require_operator; r=release_row(".",os.environ["SMARTDISH_E_SOURCE_SHA"]);require_operator(r,os.environ);print(r["delegated_run_id"])')"
+fi
 if [[ -n "${SMARTDISH_E_DIAGNOSTIC_RUN_ID:-}" ]]; then
   [[ "$SMARTDISH_E_DIAGNOSTIC_RUN_ID" =~ ^[0-9]{8}T[0-9]{6}Z-[0-9]+$ ]] || { echo E_OWNER_BAD_DIAGNOSTIC_RUN_ID;exit 2; }
   RUN="$SMARTDISH_E_DIAGNOSTIC_RUN_ID"
@@ -240,6 +243,9 @@ if [[ "${SMARTDISH_E_SENTINELX_DEV_OFF:-0}" != 0 ]]; then
      "${SMARTDISH_E_RTF07_PASSIVE_RVIZ:-0}" == 1 ) ) ]] || { echo E_SENTINELX_DEV_OFF_SCOPE; exit 2; }
   PYTHONPATH="$WORK/scripts" /usr/bin/python3 -c 'from smartdish_e_sentinelx_off_profile import profile; import os; print("E_SENTINELX_OFF_PROFILE="+profile(os.environ))' || { echo E_SENTINELX_DEV_OFF_SCOPE; exit 2; }
   echo 'E_SENTINELX_DEV_OFF_DELEGATED_TTY; final_owner_acceptance=HOLD'
+fi
+if [[ -n "$MVP_ACCEPT" && "${SMARTDISH_E_MVP_OFF_SENTINELX_DELEGATED:-}" == 1 ]]; then
+  echo E_SENTINELX_A03_DELEGATED_TTY
 fi
 printf '\n실행 승인 대기: %s 를 입력하고 Enter를 누르십시오.\n' "$CONSENT"
 read -r consent </dev/tty

@@ -24,12 +24,16 @@ def review_identity(root,repo,e,source,run):
          and e["source_sha"]==source and e["run_id"]==run and e["first_error"] is None
          and e["ai_enabled"] is False and e["owner_acceptance"]=="OFF_REVIEW_REQUIRED"
          and "mvp_ecm_screen" not in e,"IDENTITY")
-    r=route_from_release(release_row(repo,source),source,run)
+    row=release_row(repo,source)
+    r=route_from_release(row,source,run)
     need(e["mvp_i3_route_admission"]==r
          and e["mvp_owner_execution_profile"]==PROFILE
          and e["mvp_owner_optimization_flags"]==OPTIONS,"RUNTIME_ROUTE")
     ui=js(Path(root)/"session/ui_result.json")
-    need(ui["automatic_click"] is False and ui["operator_scope"]=="MANUAL_OWNER","MANUAL_UI")
+    from smartdish_mvp_off_acceptance_profile import operator_scope,DELEGATED_SCOPE
+    scope=operator_scope(row)
+    need(ui["operator_scope"]==scope and ui["automatic_click"] is (scope==DELEGATED_SCOPE),"OPERATOR_UI")
+    if scope==DELEGATED_SCOPE:need(row["delegated_run_id"]==run,"DELEGATED_RUN")
     return r
 
 def world_contract(session,e):
