@@ -1,0 +1,146 @@
+{
+  "status": "R03_CLOSED_SELECTION_NO_ADMISSIBLE_HIGH_VALUE_RUNTIME_QA_CANDIDATE",
+  "scope": "P02_ARCHIVED_PROFILE_DEPENDENCY_AND_ACTUAL_OWNER_OFFLINE_COST_SCREEN_NO_NEW_ROUTE",
+  "audit_source_sha": "53e4b66acc00966512af2b94a9e027045970f638",
+  "concurrent_profile_audit_commit": "6c972fad8f0b8d679dcee80cb44c9b3d2c6372ce",
+  "p02": {
+    "source_sha": "0e335e9fbf7b7ecb164ec4056cdcf6e567fdc783",
+    "run_id": "20261205T231351Z-429",
+    "archive_sha256": "bfbaf8aadb58aeec17e7ef7f753d42218fd69ddbafe7064c1593e0250156d5b0",
+    "review_sha256": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41",
+    "all_active_rtf": 0.6237883424973955,
+    "scope": "DIAGNOSTIC_ONLY_TO_HOME_ROUTE_MISMATCH"
+  },
+  "read_only_jobs": [
+    "script_job_8ac01bebd7774a968bad94a8af594f4d",
+    "script_job_326de954139b4a558cd24e6985c69267",
+    "script_job_714753b252e34bc089122d63ac7c4f90",
+    "script_job_37d9c9571a6d41988105f3382ad6ec43",
+    "script_job_08b7b5469cc4487486ea560d3ca98a5e",
+    "script_job_5ed40fbf102c4c899a7cd7c1fd72253b"
+  ],
+  "original_index_verified": {
+    "raw_dds": "6910535965f3b8321d42ad88ded12b1767b11e8e3313f4f6150331378a6c3702",
+    "native_receipt": "17c2a130cc2c3cd06093349e1acb11ad57e7b74496a76e9665d8ddda1ce45928",
+    "safety_history": "d88e16a103da04f7ffd9ed7e43b5c5b8db4b15345607268caa788de3be6d6e55",
+    "safety_writer_receipt": "38bf7c3c53d7ecc4fc1abfdf598e900a1f55168a83d9b1dcb8f359c8d1f64e5b",
+    "perf_native": "b7ac1f66e9fd9bba88023e568143170c4b65539f8742712984ca7bbdfb95e38a",
+    "resource_samples": "af4a5dbdf2c88285fb938bb795452fc3ba484133f3f024d1e13191fe309ca0ba",
+    "processes": "4fa0f1c2e4a8221c07f2393f8c71c1ab1d860b5196da5d1529dd6de27b5e492d",
+    "resource_receipt": "39a088fc7a9842836ff1e43147786810a0d11b0ec91664dd74f00b051b79fe4d",
+    "ui_loop": "967891fe8a1fa3e7862c0489662311459710fcff4a2b63afaeb589d5cc3eecbc",
+    "contact_sources": "3407edf4d8023702d99dc2c7060a109d2b6c1951c3e20b7454001fbf53950aa9"
+  },
+  "raw": {
+    "received": 478132,
+    "written": 478132,
+    "dropped": 0,
+    "queue_high_water": 20,
+    "spool_approx_mib": 524,
+    "topic_counts": {
+      "/clock": 185492,
+      "/smartdish/a04/contact/c000": 185491,
+      "/smartdish/a04/contact/c025": 71380,
+      "/tf": 14829,
+      "/odom": 9274,
+      "other": 11666
+    },
+    "c000_logical_jsonl_bytes": 594231685,
+    "c025_logical_jsonl_bytes": 107968500,
+    "ecm_ticks_bytes": 83314121,
+    "raw_conversion": "ALREADY_OFFLINE"
+  },
+  "cpu": {
+    "resource_window_wall_s": 295.766660725,
+    "owner_python_cpu_s": 374.95,
+    "safety_python_cpu_s": 194.31,
+    "native_recorder_cpu_s": 137.58,
+    "native_ingress_cpu_s": 101.63,
+    "optional_perf_python_candidate_pid2539_cpu_s": 13.43,
+    "thread_sample_window_s": 294.391847043,
+    "recorder_main_cpu_s": 91.3,
+    "recorder_shm_cpu_s": 33.39,
+    "recorder_other_working_thread_cpu_s": 11.61,
+    "safety_main_cpu_s": 168.67,
+    "native_ingress_main_cpu_s": 70.02,
+    "native_ingress_shm_cpu_s": 30.77,
+    "scope": "PROCFS_COUNTERS_NOT_CAUSAL_WALL_COST_THREAD_ROLE_NOT_ALL_INDEPENDENTLY_LABELED"
+  },
+  "screen": {
+    "safety_gzip": {
+      "job": "script_job_08b7b5469cc4487486ea560d3ca98a5e",
+      "rows": 5684,
+      "logical_bytes": 66456724,
+      "logical_sha256": "14b16022d8f60532481963e6b137e11449e6f595b2c2f3fead4e9a02756ca9f5",
+      "level": 1,
+      "cpu_s": 0.227546486,
+      "scope": "EXACT_LOGICAL_BYTES_COMPRESSION_ONLY_IDLE_HOST_NOT_WRITER_OR_ROUTE_TEST",
+      "decision": "PARK_SUBTHRESHOLD_NO_RUNTIME_CHANGE"
+    },
+    "recorder_bookkeeping": {
+      "job": "script_job_8c65a09798c541e08bf47fc77b7d3c92",
+      "source": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_r03_recorder_bookkeeping_screen.cpp",
+      "source_sha256": "7f35b5e5520fe402988713f2d2b3c5527b7a5ce51061ffaa039c3503ab573232",
+      "raw_receipt_sha256": "2241667961f8d1aac3eeb78053fc48d517376983c65cfb2fbc4b4063120674c2",
+      "threads_receipt_sha256": "483dd542af454dda00d411fbefde50a089cd0c3d3c1c6679cdb793cfc1005d7a",
+      "records": 478132,
+      "baseline_cpu_s": 0.348432,
+      "candidate_cpu_s": 0.000358,
+      "baseline_wall_s": 0.355927,
+      "candidate_wall_s": 0.000367132,
+      "scope": "SYNTHETIC_POST_ADMISSION_LOOP_WITH_EXISTING_MARKER_NOT_PRODUCT_IMPLEMENTATION_OR_DDS_REPLAY",
+      "decision": "PARK_SUBTHRESHOLD_NO_RUNTIME_CHANGE"
+    },
+    "resource_probe": {
+      "samples": 164,
+      "wall_median_ms": 793.5307359999999,
+      "wall_max_ms": 1404.826757,
+      "sum_wall_s": 123.305225733,
+      "perf_probe_samples": 148,
+      "perf_probe_sum_wall_s": 26.352630958,
+      "scope": "OVERLAPPING_WALL_NOT_REMOVABLE_CPU_OR_RTF_SAVING",
+      "decision": "HOLD_NO_CAUSAL_COST_AND_REVIEW_DEPENDENCIES"
+    }
+  },
+  "dependencies": {
+    "startup_gate": "RAW_AND_SAFETY_CHILD_AND_HEARTBEAT_REQUIRED",
+    "native_recorder": "ORIGINAL_CDR_INDEPENDENT_EVIDENCE_AND_STARTUP",
+    "contact": "LIVE_WITNESS_AND_NATIVE_SAFETY_AND_QA",
+    "ecm": "CURRENT_I3_ROUTE_ADMISSION_DETAILED_TRUE_AND_STRICT_PHYSICS",
+    "native_stats": "RTF_METRIC_REQUIRED",
+    "perf_threads": "ARCHIVE_AND_ECM_ATTRIBUTION_REVIEW_CONSUMER",
+    "resource": "CPU_DIAGNOSTIC_RECEIPT_AND_REVIEW_CONSUMER",
+    "prior_reuse": [
+      "G03_COMPACT_QA_NO_OBSERVED_RTF_GAIN",
+      "ECM_OFF_OWNER_REVERSAL",
+      "P01_NATIVE_CONTACT_NO_END_TO_END_GAIN",
+      "OFFLINE_RAW_CONVERSION_ALREADY_IMPLEMENTED",
+      "OFFLINE_TF_ALREADY_IMPLEMENTED",
+      "EVENT_UI_ALREADY_IMPLEMENTED"
+    ]
+  },
+  "stages": {
+    "R03-00": "COMPLETE_DEPENDENCY_AUDIT",
+    "R03-01": "COMPLETE_COST_SCREEN_NO_ADMISSIBLE_HIGH_VALUE_CANDIDATE",
+    "R03-02": "NOT_APPLICABLE_NO_RUNTIME_CANDIDATE",
+    "R03-03": "OFFLINE_COST_SCREEN_ONLY_NOT_PRODUCT_COMPONENT_PASS",
+    "R03-04": "NOT_RUN_NO_NEW_RUNTIME_CANDIDATE_R01_RED_RETAINED",
+    "R03-05": "NOT_RUN_NO_NEW_RUNTIME_CANDIDATE",
+    "R03-06": "CLOSED_SELECTION_PARK_R03_RUNTIME_QA_EXPANSION"
+  },
+  "decision": "RETAIN_P02_DIAGNOSTIC_REFERENCE_PARK_R03_EXPANSION_PRIORITIZE_R04_LOADED_PHYSICS_HISTORY_FIRST",
+  "r01": "FAILED_PRE_GOAL_CLOCK_RED_RETAINED",
+  "r02": "P05_PARKED_NO_RTF",
+  "root_cause": "UNPROVEN",
+  "strict_d04": "HOLD",
+  "native_rtf80": "NOT_MET",
+  "new_source_change": false,
+  "new_ci_runs": 0,
+  "new_full_route_runs": 0,
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "dispatch_authorized": false,
+  "next_detail": "I5_RTF80_R04_LOADED_SERVER_SINGLE_CHANGE_CANDIDATE_PREPARATION",
+  "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_r03_runtime_qa_cost_screen_20261206.json",
+  "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_R03_RUNTIME_QA_COST_SCREEN_KO.md"
+}
