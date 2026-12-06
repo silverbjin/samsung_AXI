@@ -1,0 +1,175 @@
+{
+  "status": "PASS_INDEPENDENT_QUALIFICATION",
+  "scope": "UI_TIMESTAMP_FIX_AND_ORIGINAL_RUN502_REVIEW_ONLY",
+  "source_sha": "9c4a975ba8cbb750d7f29f94e2f88527f40de0e6",
+  "native_binary_sha256": "937b916422640fce389e71acfd969777e74d5b41a8d6d6ace104793075909182",
+  "prior_a02_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a03_rejoin_qualification_20261207.json",
+  "prior_a02_receipt_sha256": "4a84e85cc584d928d147d549004e455e990252d4165d538a2230a2df0d9c9914",
+  "ci": {
+    "run_id": 47674140861,
+    "artifacts": [
+      {
+        "artifact_id": 15997608530,
+        "sha256": "b1abe0d4a52ae5fca147957f34cc22f42d10ba661af50e9ac020c843922aafa7",
+        "receipt_sha256": "336ba41b721865039aeb9cc70dfcbb35a821ec6ea98208505d7fa0e51e269b3f",
+        "mode_tests": 6,
+        "log_sha256": "3c2fd8f60da3c9dc441cbd81532a9ae3bdee6f5f7f649b7a874c575ce3f28e20"
+      }
+    ]
+  },
+  "reference_run_id": "20261206T161716Z-502",
+  "reference_source_sha": "f1cfdd6a770443527984209d7b40d2c6db33bce5",
+  "archive": {
+    "tar_sha256": "57bb3dcd62272eb42abdd4b25f3c549ebaca4549357013fa3b996de49b92df92",
+    "internal_files": 173
+  },
+  "local_receipt_sha256": {
+    "bounded_offline_review.json": "8e186e0f50d9fc70e0ab3c8c7da63a2e662dc7a1aecc4a0b0e9988986bae15e3",
+    "ui_timestamp_replay.json": "7654f21cbba280230e71ef83370d664b799b85a9884612acf22b2375d2a8ab8e",
+    "additional_original_reviews.json": "20cef047bc672eb83cc33137512cb6026640b64454dadff9c64efcd73619aab1"
+  },
+  "metric": {
+    "result": "RTF80_METRIC_PASS",
+    "target": 0.8,
+    "source_sha": "f1cfdd6a770443527984209d7b40d2c6db33bce5",
+    "run_id": "20261206T161716Z-502",
+    "windows": {
+      "TO_TABLE": {
+        "native_rtf": 0.9472650594450797,
+        "steady_rtf": 0.9472637439145761,
+        "native_real_to_steady": 0.9999986112329486,
+        "sim_ns": 45670000000,
+        "real_ns": 48212482393,
+        "wall_ns": 48212549349,
+        "samples": 478,
+        "start_ns": 303255470054,
+        "end_ns": 351555268521,
+        "covered_start_ns": 303316744765,
+        "covered_end_ns": 351529294114
+      },
+      "TO_RETURN": {
+        "native_rtf": 0.8489148146808952,
+        "steady_rtf": 0.8489181782941421,
+        "native_real_to_steady": 1.0000039622506154,
+        "sim_ns": 69798000000,
+        "real_ns": 82220263792,
+        "wall_ns": 82219938016,
+        "samples": 813,
+        "start_ns": 368669524791,
+        "end_ns": 450987555687,
+        "covered_start_ns": 368734044626,
+        "covered_end_ns": 450953982642
+      },
+      "TO_HOME": {
+        "native_rtf": 0.9471482695677377,
+        "steady_rtf": 0.9471440693940428,
+        "native_real_to_steady": 0.9999955654528127,
+        "sim_ns": 55038000000,
+        "real_ns": 58109170199,
+        "wall_ns": 58109427888,
+        "samples": 576,
+        "start_ns": 462394033648,
+        "end_ns": 520647258300,
+        "covered_start_ns": 462474777262,
+        "covered_end_ns": 520584205150
+      },
+      "ALL_ACTIVE": {
+        "native_rtf": 0.9007149478998188,
+        "steady_rtf": 0.9007147211700492,
+        "native_real_to_steady": 0.9999997482779984,
+        "sim_ns": 195696000000,
+        "real_ns": 217267405694,
+        "wall_ns": 217267460385,
+        "samples": 2139,
+        "start_ns": 303255470054,
+        "end_ns": 520647258300,
+        "covered_start_ns": 303316744765,
+        "covered_end_ns": 520584205150
+      }
+    },
+    "scope": "OWNER_NATIVE_RTF_METRIC_ONLY",
+    "motion_authorization": "NONE",
+    "owner_acceptance": "REVIEW_REQUIRED"
+  },
+  "physical_status": "PASS",
+  "stop_status": "PASS",
+  "rejoin": {
+    "scope": "RAW_ORIGINAL_BRACKET_REJOIN",
+    "counts": {
+      "e-product_TO_RETURN": 1,
+      "e-product_TO_HOME": 0,
+      "e-product_TO_TABLE": 0
+    },
+    "skew_limit_ns": 50000000,
+    "gap_limit_ns": 250000000
+  },
+  "ui_mode_review": {
+    "scope": "NOT_LOADED_PRODUCT_AI_OFF",
+    "ai_enabled": false,
+    "requests": 1,
+    "ai_dds_events": 0,
+    "ai_artifacts": 0,
+    "owner_off": true,
+    "operator_scope": "SENTINELX_A03_OWNER_AUTHORIZED",
+    "owner_acceptance": "REVIEW_REQUIRED"
+  },
+  "original_first_error": "KeyError('steady_s')",
+  "original_exit_code": 1,
+  "formal_review": {
+    "archive": {
+      "internal_files": 173,
+      "tar_sha256": "57bb3dcd62272eb42abdd4b25f3c549ebaca4549357013fa3b996de49b92df92"
+    },
+    "first_error": "ValueError:OWNER_MANIFEST_RUNNER",
+    "mode": "off",
+    "motion_authorization": "NONE",
+    "owner_acceptance": "REVIEW_REQUIRED",
+    "result": "HOLD",
+    "run_id": "20261206T161716Z-502",
+    "safety_equivalence": "NOT_PROVEN",
+    "scope": "OWNER_NOMINAL_ARCHIVE_REVIEW_ONLY",
+    "source_sha": "f1cfdd6a770443527984209d7b40d2c6db33bce5",
+    "stages": {
+      "INTAKE": "PASS",
+      "MANIFEST": "FAIL"
+    }
+  },
+  "additional_stages": {
+    "MANIFEST": {
+      "status": "HOLD",
+      "error": "ValueError:OWNER_MANIFEST_RUNNER"
+    },
+    "RAW": {
+      "status": "HOLD",
+      "error": "FileNotFoundError:[Errno 2] No such file or directory: '/tmp/a03-502-additional-x_exjm0t/a04_live/session/architecture_shadow/raw/receipt.json'"
+    },
+    "NATIVE_RAW": {
+      "status": "HOLD",
+      "error": "ValueError:RTF04_SUPERVISOR_CLEAN"
+    },
+    "RTF05_TF_EVIDENCE": {
+      "status": "HOLD",
+      "error": "ValueError:RTF04_SUPERVISOR_CLEAN"
+    },
+    "RTF06_TF_INGRESS": {
+      "status": "HOLD",
+      "error": "ValueError:RTF06_RECEIPT"
+    },
+    "SHADOW": {
+      "status": "HOLD",
+      "error": "ValueError:MVP_OFF_FORMAL_SHADOW"
+    },
+    "PERF_OWNER": {
+      "status": "HOLD",
+      "error": "FileNotFoundError:[Errno 2] No such file or directory: '/tmp/a03-502-additional-x_exjm0t/a04_live/session/architecture_shadow/raw/receipt.json'"
+    },
+    "RTF80_ARCHIVE_GATE": {
+      "status": "HOLD",
+      "error": "ValueError:RTF_OFF_EVIDENCE"
+    }
+  },
+  "formal_archive_qa": "HOLD_ORIGINAL_RUNNER_EXIT1_MISSING_POST_SESSION",
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "dispatch_authorized": false
+}
