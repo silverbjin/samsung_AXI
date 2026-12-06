@@ -572,7 +572,7 @@
   },
   "product_first": {
     "off_acceptance_a01": {
-      "status": "A03_UI_TIMESTAMP_FIXED_CI_PASS_ORIGINAL_REUSE_HOLD_NEW_TERMINAL_EVIDENCE_REQUIRED",
+      "status": "A03_UI_FIXED_FORMAL_RETEST_RELEASE_READY",
       "scope": "READ_ONLY_NO_MOTION",
       "reference_release_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
       "component_tests": 14,
