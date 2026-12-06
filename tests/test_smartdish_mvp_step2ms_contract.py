@@ -1,12 +1,13 @@
-import copy,hashlib,json,pathlib,tempfile,unittest,sys
+import copy,hashlib,json,pathlib,tempfile,unittest,sys,xml.etree.ElementTree as E
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/"scripts"));sys.path.insert(0,str(ROOT/"tests"))
 from smartdish_mvp_step2ms_contract import *
 from smartdish_mvp_i5_full_owner_probe import P00_SPEC,PURPOSE,apply_collision_candidate
-from test_smartdish_mvp_i5_full_owner_probe import ProbeTests,P,H,R
+import test_smartdish_mvp_i5_full_owner_probe as legacy
+from test_smartdish_mvp_i5_full_owner_probe import P,H,R
 from smartdish_mvp_i3_live_route import check_release
 class StepTests(unittest.TestCase):
     def rows(self):
-        row,l,prior=ProbeTests().rows();i=l["integrated_profile"]["i5"];c=l["next"]["claim"]
+        row,l,prior=legacy.ProbeTests().rows();i=l["integrated_profile"]["i5"];c=l["next"]["claim"]
         i["next_detail"]=DETAIL
         d=dict(i["p02_solver_affinity"],status="ADMISSION_CI_VERIFIED",product_acceptance=False,physics_step_ns=STEP,gui_receipt_sha256=FEASIBILITY,admission_ci=dict(conclusion="success",source_sha=H,run_id=row["component_run"],receipt_sha256=row["component_receipt_sha256"]),owner_component=dict(status="PASS_IMU_CADENCE_SCOPE_ONLY",source_sha=H,step_ns=STEP,motion_authorized=False,receipt_sha256="e"*64))
         i["rtf80_step2ms_product"]=d
@@ -32,7 +33,7 @@ class StepTests(unittest.TestCase):
             p.with_suffix(".manifest.json").write_text(json.dumps(scene))
             receipt=apply_collision_candidate(p,v,scene)
             self.assertEqual(receipt["step_ns"],STEP);self.assertIn(b"<max_step_size>0.002</max_step_size>",p.read_bytes())
-            self.assertEqual(receipt["normalized_xml_sha256"],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(receipt["normalized_xml_sha256"],hashlib.sha256(E.tostring(E.fromstring(raw))).hexdigest())
     def test_step_coverage(self):
         legs=[dict(leg=n,status="SUCCEEDED",start_sim_ns=a*STEP,end_sim_ns=(a+2)*STEP) for n,a in zip(("TO_TABLE","TO_RETURN","TO_HOME"),(1,5,9))]
         head="sim_ns\titeration\tdt_ns"+"\tx"*35+"\n"
