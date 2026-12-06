@@ -1,0 +1,16 @@
+{
+  "source_sha": "6e1268b6ea5b2cc0b069be4f55e0549757516c76",
+  "run_id": 47243430863,
+  "job_id": 144739785174,
+  "attempt": 1,
+  "artifact_id": 15792380853,
+  "artifact_sha256": "77837cc8368c70403ef77e982ca2bdb1b9b61d8007599fcc410b1d0c9b824f08",
+  "receipt_sha256": "267bcba0e694a96bbeb5fc41c4a8cdaef15cb3e0cbc75b7f5b8d3d421580c74b",
+  "crc_verified": true,
+  "tests_pass": 35,
+  "conclusion": "success",
+  "scope": "DIRECT_INACTIVE_ADAPTER_JOIN_NO_PREISSUED_CLAIM",
+  "claim_id": null,
+  "ack": false,
+  "product_acceptance": false
+}

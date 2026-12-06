@@ -1,0 +1,2 @@
+# I2 parallel component join
+- I1 active pin67655ae/run20261204T055037Z-306003/job_164231f34e1e unchanged. I2 prep8aa5fcb component47277367611 job144854282995 PASS10, artifact15813811910 SHA256 4df687d07931b7c39e130c49f242e051aa97f3751b92bf46c0f54994f219c457 CRC verified. Actual current config offline batch-only proof already in I0 report. No MPPI motion, no B QA, no product promotion. I3 actual source boundaries audited in prep report. Wait terminal before product port, no duplicate or new orchestration code.

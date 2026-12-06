@@ -1,0 +1,32 @@
+name: SmartDish MVP Level5 next result seal
+on:
+  push:
+    branches: [feat/smartdish-qw-copilot-continuation]
+    paths: ['.github/smartdish/mvp_g01/level5_seal_request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  seal:
+    if: github.repository == 'silverbjin/samsung_AXI' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency:
+      group: smartdish-mvp-level5-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_mvp_level5.py seal --next-run "$NEXT_RUN"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT_RUN: '47259171521'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-next-seal-${{ github.run_id }}
+          path: mvp-next-seal.json
+          if-no-files-found: error

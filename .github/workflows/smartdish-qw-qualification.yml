@@ -4,6 +4,11 @@ on:
     branches: [feat/smartdish-rtf-qw-recovery, integration/smartdish-qw-main-sync]
     paths:
       - '.github/smartdish/qw_qualification/request.json'
+  workflow_dispatch:
+    inputs:
+      continuation_probe:
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -11,6 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   contract:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && inputs.continuation_probe == true && github.run_attempt == 1)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -22,6 +28,8 @@ jobs:
           "$RUNNER_TEMP/qw-contract-venv/bin/python" -m pip install PyYAML numpy==2.2.6 scipy==1.15.3 Pillow==11.2.1
           PYTHONNOUSERSITE=1 "$RUNNER_TEMP/qw-contract-venv/bin/python" -c 'import sys,numpy,scipy,PIL,yaml; print(sys.executable, numpy.__version__, scipy.__version__, PIL.__version__)'
       - run: PYTHONNOUSERSITE=1 "$RUNNER_TEMP/qw-contract-venv/bin/python" scripts/smartdish_qw_qualification.py
+        env:
+          QW_CONTINUATION_PROBE: ${{ inputs.continuation_probe || false }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -59,7 +67,7 @@ jobs:
           if-no-files-found: error
   terminal:
     needs: [contract,dds-tk]
-    if: ${{ always() }}
+    if: ${{ always() && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && inputs.continuation_probe == true && github.run_attempt == 1)) }}
     runs-on: ubuntu-24.04
     steps:
       - env:
@@ -78,4 +86,25 @@ jobs:
         with:
           name: qw-common-terminal-${{ github.run_id }}
           path: terminal/
+          if-no-files-found: error
+  continuation-finalizer:
+    needs: [terminal]
+    if: ${{ always() && needs.terminal.result == 'success' && github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && inputs.continuation_probe == true && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_qw_relay_probe.py qualification-dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QW_CONTINUATION_PROBE: ${{ inputs.continuation_probe }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-qualification-finalizer-${{ github.run_id }}
+          path: relay-result.json
           if-no-files-found: error

@@ -1,0 +1,28 @@
+name: SmartDish QW approved repair event relay
+on:
+  push:
+    branches: [feat/smartdish-qw-copilot-continuation]
+    paths: ['.github/smartdish/qw_copilot/repair_contracts.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  approval-dispatch:
+    if: github.event_name == 'push' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_qw_repair_execute.py dispatch-approved
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-approved-repair-dispatch-${{ github.run_id }}
+          path: approval-dispatch.json
+          if-no-files-found: error

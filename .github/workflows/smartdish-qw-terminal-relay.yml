@@ -1,0 +1,459 @@
+name: SmartDish QW inert terminal relay probe
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_i5_full_owner' && format('MVP I5 full Owner {0}', inputs.receipt_event_id) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_i5_gui_rx' && format('MVP I5 GUI RX {0}', inputs.receipt_event_id) || github.event_name == 'workflow_dispatch' && (inputs.producer_kind == 'mvp_i5_contact_assembly' || inputs.producer_kind == 'mvp_i5_contact_assembly_recovery_test') && format('MVP I5 contact assembly {0}', inputs.receipt_event_id) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_i5_lcp' && format('MVP I5 LCP {0}', inputs.receipt_event_id) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_i5_diagnostic' && format('MVP I5 diagnostic {0}', inputs.receipt_event_id) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_i3_terminal' && format('MVP I3 terminal {0}', inputs.producer_run || inputs.receipt_event_id) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_next' && format('MVP next {0}', inputs.producer_run) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'mvp_native' && format('MVP native terminal {0}', inputs.producer_run) || github.event_name == 'workflow_dispatch' && inputs.producer_kind == 'local_ack' && format('QW local ACK {0}', inputs.receipt_event_id) || 'SmartDish QW inert terminal relay probe' }}
+on:
+  push:
+    branches: [feat/smartdish-qw-copilot-continuation]
+    paths: ['.github/smartdish/qw_copilot/relay_probe_request.json']
+  workflow_dispatch:
+    inputs:
+      producer_run:
+        required: false
+        type: string
+      producer_sha:
+        required: false
+        type: string
+      producer_kind:
+        type: choice
+        options: [inert, qualification, local_ack, contract_check, candidate_check, product_admission_check, repair_adapter_check, repair_run, mvp_native, mvp_next, mvp_i3_terminal, mvp_i5_diagnostic, mvp_i5_lcp, mvp_i5_contact_assembly, mvp_i5_contact_assembly_recovery_test, mvp_i5_gui_rx, mvp_i5_full_owner]
+        default: inert
+      receipt_event_id:
+        type: string
+        required: false
+      receipt_commit:
+        type: string
+        required: false
+      repair_event_id:
+        type: string
+        required: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-probe:
+    if: github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_qw_relay_probe.py -v
+      - run: python3 scripts/smartdish_qw_relay_probe.py verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-inert-relay-verify-${{ github.run_id }}
+          path: relay-result.json
+          if-no-files-found: error
+  dispatch-probe:
+    needs: verify-probe
+    if: github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_qw_relay_probe.py dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-inert-relay-dispatch-${{ github.run_id }}
+          path: relay-result.json
+          if-no-files-found: error
+  receive-probe:
+    if: github.event_name == 'workflow_dispatch' && github.run_attempt == 1 && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && (inputs.producer_kind == 'inert' || inputs.producer_kind == 'qualification')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_qw_relay_probe.py receive --producer-run "$PRODUCER_RUN" --producer-sha "$PRODUCER_SHA" --producer-kind "$PRODUCER_KIND"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCER_RUN: ${{ inputs.producer_run }}
+          PRODUCER_SHA: ${{ inputs.producer_sha }}
+          PRODUCER_KIND: ${{ inputs.producer_kind }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qw-inert-relay-receive-${{ github.run_id }}
+          path: relay-result.json
+          if-no-files-found: error
+  local-ack:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && (inputs.producer_kind == 'local_ack' || inputs.producer_kind == 'contract_check' || inputs.producer_kind == 'candidate_check' || inputs.producer_kind == 'product_admission_check' || inputs.producer_kind == 'repair_adapter_check')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_qw_local_relay.py receive --event-id "$EVENT_ID" --receipt-commit "$RECEIPT_COMMIT"
+        if: inputs.producer_kind == 'local_ack'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_ID: ${{ inputs.receipt_event_id }}
+          RECEIPT_COMMIT: ${{ inputs.receipt_commit }}
+      - uses: actions/upload-artifact@v4
+        if: inputs.producer_kind == 'local_ack'
+        with:
+          name: qw-local-transport-ack-${{ github.run_id }}
+          path: ack.json
+          if-no-files-found: error
+      - name: New automation contract and existing PERF validator regression
+        if: inputs.producer_kind == 'contract_check'
+        run: |
+          set -euo pipefail
+          mkdir -p contract-check
+          for module in test_smartdish_qw_copilot_scope.py test_smartdish_qw_terminal.py test_smartdish_qw_ci_collect.py test_smartdish_qw_local_spool.py test_smartdish_qw_local_receipt.py test_smartdish_qw_relay_probe.py test_smartdish_qw_local_relay.py test_smartdish_qw_copilot_publish.py test_smartdish_qw_copilot_reconcile.py test_smartdish_qw_copilot_worker.py test_smartdish_ci_agent_patch.py; do
+            PYTHONPATH=scripts python3 -m unittest discover -s tests -p "$module" -v 2>&1 | tee "contract-check/$module.log"
+          done
+          python3 scripts/smartdish_qw_copilot_worker.py --expected-pin "$GITHUB_SHA"
+          cp worker-admission.json contract-check/
+      - uses: actions/upload-artifact@v4
+        if: inputs.producer_kind == 'contract_check'
+        with:
+          name: qw-inactive-contract-check-${{ github.run_id }}
+          path: contract-check/
+          if-no-files-found: error
+      - name: Independent candidate and live gate targeted regression
+        if: inputs.producer_kind == 'candidate_check'
+        run: |
+          set -euo pipefail
+          mkdir -p candidate-check
+          for module in test_smartdish_qw_candidate_test.py test_smartdish_qw_live_gate.py; do
+            PYTHONPATH=scripts python3 -m unittest discover -s tests -p "$module" -v 2>&1 | tee "candidate-check/$module.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: inputs.producer_kind == 'candidate_check'
+        with:
+          name: qw-independent-candidate-check-${{ github.run_id }}
+          path: candidate-check/
+          if-no-files-found: error
+      - name: Product admission request targeted regression
+        if: inputs.producer_kind == 'product_admission_check'
+        run: |
+          set -euo pipefail
+          mkdir -p product-admission-check
+          for module in test_smartdish_qw_product_admission.py test_smartdish_qw_live_gate.py test_smartdish_qw_repair_execute.py test_smartdish_qw_copilot_reconcile.py; do
+            PYTHONPATH=scripts python3 -m unittest discover -s tests -p "$module" -v 2>&1 | tee "product-admission-check/$module.log"
+          done
+          python3 scripts/smartdish_qw_product_admission.py > product-admission-check/live-snapshot.json
+          python3 scripts/smartdish_qw_live_gate.py > product-admission-check/live-gate.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        if: inputs.producer_kind == 'product_admission_check'
+        with:
+          name: qw-product-admission-check-${{ github.run_id }}
+          path: product-admission-check/
+          if-no-files-found: error
+      - name: Bounded repair adapter targeted regression
+        if: inputs.producer_kind == 'repair_adapter_check'
+        run: |
+          set -euo pipefail
+          mkdir -p repair-adapter-check
+          PYTHONPATH=scripts python3 -m unittest discover -s tests -p test_smartdish_qw_repair_execute.py -v 2>&1 | tee repair-adapter-check/tests.log
+          python3 scripts/smartdish_qw_repair_execute.py dispatch-approved
+          cp approval-dispatch.json repair-adapter-check/
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        if: inputs.producer_kind == 'repair_adapter_check'
+        with:
+          name: qw-repair-adapter-check-${{ github.run_id }}
+          path: repair-adapter-check/
+          if-no-files-found: error
+  bounded-repair:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'repair_run'
+    permissions:
+      contents: write
+      actions: read
+      copilot-requests: write
+    uses: ./.github/workflows/smartdish-qw-copilot-worker.yml
+    with:
+      source_sha: ${{ github.sha }}
+      event_id: ${{ inputs.repair_event_id }}
+  mvp-i3-terminal:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'mvp_i3_terminal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency:
+      group: smartdish-mvp-level5-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_i3_terminal.py -v
+      - name: Reconcile the exact I3 terminal evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMPONENT_RUN: ${{ inputs.producer_run }}
+          REVIEW_COMMIT: ${{ inputs.receipt_commit }}
+          JOB_ID: ${{ inputs.receipt_event_id }}
+          ROUTE_SOURCE: ${{ inputs.producer_sha }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "$COMPONENT_RUN" ]]; then args+=(--component-run "$COMPONENT_RUN"); fi
+          if [[ -n "$REVIEW_COMMIT" ]]; then args+=(--review-commit "$REVIEW_COMMIT"); fi
+          if [[ -n "$JOB_ID" ]]; then args+=(--job-id "$JOB_ID"); fi
+          if [[ -n "$ROUTE_SOURCE" ]]; then args+=(--route-source "$ROUTE_SOURCE"); fi
+          python3 scripts/smartdish_mvp_i3_terminal.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-i3-terminal-${{ github.run_id }}
+          path: mvp-i3-terminal.json
+          if-no-files-found: error
+  mvp-i5-diagnostic:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'mvp_i5_diagnostic'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: smartdish-mvp-level5-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_i5_terminal.py -v
+      - name: Reconcile already independently reviewed I5 diagnostic
+        run: python3 scripts/smartdish_mvp_i5_terminal.py --proof "$PROOF" --review-job "$REVIEW_JOB"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROOF: ${{ inputs.receipt_commit }}
+          REVIEW_JOB: ${{ inputs.receipt_event_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-i5-diagnostic-${{ github.run_id }}
+          path: mvp-i5-diagnostic.json
+          if-no-files-found: error
+  mvp-i5-lcp:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'mvp_i5_lcp'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    concurrency:
+      group: smartdish-mvp-level5-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_i5_lcp_continuation.py -v
+      - name: Receive independently reviewed LCP terminal
+        run: python3 scripts/smartdish_mvp_i5_lcp_continuation.py receive --proof "$PROOF" --review-job "$REVIEW_JOB"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROOF: ${{ inputs.receipt_commit }}
+          REVIEW_JOB: ${{ inputs.receipt_event_id }}
+      - name: Automatically execute bounded server cost budget from sealed evidence
+        run: python3 scripts/smartdish_mvp_i5_lcp_continuation.py next
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-i5-lcp-${{ github.run_id }}
+          path: |
+            mvp-i5-lcp-ack.json
+            mvp-i5-lcp-next.json
+          if-no-files-found: error
+  mvp-i5-contact-assembly:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && (inputs.producer_kind == 'mvp_i5_contact_assembly' || inputs.producer_kind == 'mvp_i5_contact_assembly_recovery_test')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    concurrency:
+      group: smartdish-mvp-level5-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_i5_contact_continuation.py -v
+      - name: Join contact and assembly diagnostic (recovery test may exit after commit)
+        run: python3 scripts/smartdish_mvp_i5_contact_continuation.py receive --proof "$PROOF" --review-job "$REVIEW_JOB" --kind "$KIND"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROOF: ${{ inputs.receipt_commit }}
+          REVIEW_JOB: ${{ inputs.receipt_event_id }}
+          KIND: ${{ inputs.producer_kind }}
+      - name: Automatically evaluate full server admission preparation
+        run: python3 scripts/smartdish_mvp_i5_contact_continuation.py next
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-i5-contact-assembly-${{ github.run_id }}
+          path: |
+            mvp-i5-contact-ack.json
+            mvp-i5-contact-next.json
+          if-no-files-found: error
+  mvp-i5-gui-rx:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'mvp_i5_gui_rx'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    concurrency:
+      group: smartdish-mvp-level5-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_i5_gui_rx_terminal.py -v
+      - name: Close actual GUI diagnostic job and prepare next full Owner phase
+        run: python3 scripts/smartdish_mvp_i5_gui_rx_terminal.py --proof "$PROOF" --job "$JOB"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROOF: ${{ inputs.receipt_commit }}
+          JOB: ${{ inputs.receipt_event_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-i5-gui-rx-${{ github.run_id }}
+          path: mvp-i5-gui-rx-ack.json
+          if-no-files-found: error
+  mvp-i5-full-owner:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'mvp_i5_full_owner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    concurrency:
+      group: smartdish-mvp-level5-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_i5_full_owner_terminal.py -v
+      - name: Join actual full Owner terminal and select next diagnostic step
+        run: python3 scripts/smartdish_mvp_i5_full_owner_terminal.py --proof "$PROOF" --job "$JOB"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROOF: ${{ inputs.receipt_commit }}
+          JOB: ${{ inputs.receipt_event_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-i5-full-owner-${{ github.run_id }}
+          path: mvp-i5-full-owner-ack.json
+          if-no-files-found: error
+  mvp-native-receiver:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'mvp_native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_ci_relay.py -v
+      - run: python3 scripts/smartdish_mvp_ci_relay.py receive --producer-run "$PRODUCER_RUN" --producer-sha "$PRODUCER_SHA" --relay-run "$RELAY_RUN" --controller-pin "$CONTROLLER_PIN"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCER_RUN: ${{ inputs.producer_run }}
+          PRODUCER_SHA: ${{ inputs.producer_sha }}
+          RELAY_RUN: ${{ inputs.receipt_event_id }}
+          CONTROLLER_PIN: ${{ inputs.receipt_commit }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-native-receiver-${{ github.run_id }}
+          path: mvp-relay-result.json
+          if-no-files-found: error
+  mvp-reconcile:
+    needs: mvp-native-receiver
+    if: inputs.producer_kind == 'mvp_native' && needs.mvp-native-receiver.result == 'success' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency:
+      group: smartdish-mvp-level5-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_level5.py -v
+      - run: python3 scripts/smartdish_mvp_level5.py reconcile --receiver "$RECEIVER" --origin "$ORIGIN" --source "$SOURCE"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECEIVER: ${{ github.run_id }}
+          ORIGIN: ${{ inputs.producer_run }}
+          SOURCE: ${{ inputs.producer_sha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-reconcile-${{ github.run_id }}
+          path: mvp-reconcile.json
+          if-no-files-found: error
+      - run: python3 scripts/smartdish_mvp_level5.py dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-next-dispatch-${{ github.run_id }}
+          path: mvp-next-dispatch.json
+          if-no-files-found: error
+  mvp-next:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1 && inputs.producer_kind == 'mvp_next'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_mvp_level5.py next --origin "$ORIGIN" --source "$SOURCE" --parent-run "$PARENT" --receiver "$RECEIVER"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ORIGIN: ${{ inputs.producer_run }}
+          SOURCE: ${{ inputs.producer_sha }}
+          PARENT: ${{ inputs.receipt_event_id }}
+          RECEIVER: ${{ inputs.repair_event_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-next-result-${{ github.run_id }}
+          path: mvp-next-result.json
+          if-no-files-found: error
+  mvp-next-seal:
+    needs: mvp-next
+    if: inputs.producer_kind == 'mvp_next' && needs.mvp-next.result == 'success' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency:
+      group: smartdish-mvp-level5-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smartdish_mvp_level5.py seal --next-run "$NEXT_RUN"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT_RUN: ${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-next-seal-${{ github.run_id }}
+          path: mvp-next-seal.json
+          if-no-files-found: error

@@ -1,0 +1,9 @@
+# U02 — Qualification opt-in finalizer Native CI JOIN
+- WHY: 실제 Qualification 종료 증거 → isolated claim → explicit receiver의 정확한 연결 검증.
+- PIN ba2ca4f980a5c8c0e00c922a4d841621a5ac50c0; producer [47019074868](https://github.com/silverbjin/samsung_AXI/actions/runs/47019074868) 4/4 jobs success (143955914026,143956019440,143956296835,143956352035), receiver [47019252246](https://github.com/silverbjin/samsung_AXI/actions/runs/47019252246) receive job 143956517302 success, 나머지 skipped. 이전 product CI 재실행 아님.
+- 27/27 contract modules, 신규 6 suites 포함, DDS/Tk actual event PASS. producer/receiver 양쪽 qualification_evidence 동일 source/run/attempt/job/hash. WSL2 독립 gh GET ZIP SHA256/CRC, payload 및 claim ref exact PIN 검증 8.64s.
+- Artifact: 15678651022 89e935f9f2961ee49a770f3494cc1b72e8106b7ed59c1f2c63adbae9f66b62d2; 15677238249 084059584eb62e161747e421085b784675605e5b0a274fb26d9b927c477e6410; 15676968284 35c5535751f1f7e598e931c5dd90cee9c50380e449bbf0012acaa0c9fe4251c1; 15676749420 2bf9ff97cbe823ea670fb4337b3b48afcd3823ec50c341cdeec26f1010e817f5; 15678551492 017c5d28728db8f443b034425df9c2a6909bc8518027f2da4476c3d746ebd442. Claim ci/qw-copilot-relay-47019074868-1 immutable marker.
+- UTC: producer created 02:21:45, receiver created 02:23:06, producer complete 02:23:11, receiver complete 02:23:32. 종료 후 receiver 완료 21초. 시작 시각은 종료 전이며 제품 eligible worker 시작 ≤60초 실증은 아님.
+- Local dispatch 요청 첫 GET repo endpoint trailing slash 404, POST 미수행; 수정 후 exact PIN/ref/public 및 duplicate run 조회, 단일 POST exit0. 이전 구문 오류와 tool call ceiling은 HEAD 변경 없이 복구. 추가 인증/비용 설정 변경 없음.
+- 판정 QUALIFICATION_FINALIZER_NATIVE_JOIN_PASS_INACTIVE. 신규 AI 0, Local simulation 0, product_acceptance=false. Native CI 한정 opt-in proof, active scope/중복 downstream 소비/실제 raw JOIN 미완료. PR94 HEAD 0a0687e2, B1 JOIN pending 유지.
+- NEXT: U04 inactive Local mailbox/ACK, U03 live 원본 결합은 제품 claim 충돌 해소 후. activation=false.

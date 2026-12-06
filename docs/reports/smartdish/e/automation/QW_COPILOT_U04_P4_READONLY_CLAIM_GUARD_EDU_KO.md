@@ -1,0 +1,3 @@
+# U04 — P4 read-only existing claim guard
+- Parent 236a652697a83c24ff5140f56cb0e717cdb13374; P3 formal HOLD and P4 distinct owner authorization preserved. Existing product claim and dispatch identity (source, factor, run, job, scope, baseline) are compared, no launch authorization, no new service. Stale/missing claim requires refreshed product handoff. Late unrelated ACK cannot overwrite current P4 wait. Old P3 guard remains active for AI repair.
+- Native targeted regression pending; tests retain retired P3 fixture and use actual P4 ledger as read-only claim fixture. Actual owner retry not executed by automation. No product branch write or merge.

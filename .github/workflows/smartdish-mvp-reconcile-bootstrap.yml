@@ -1,0 +1,43 @@
+name: SmartDish MVP Level5 reconcile existing actual terminal
+on:
+  push:
+    branches: [feat/smartdish-qw-copilot-continuation]
+    paths: ['.github/smartdish/mvp_g01/reconcile_bootstrap.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    if: github.repository == 'silverbjin/samsung_AXI' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency:
+      group: smartdish-mvp-level5-reconcile
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_smartdish_mvp_level5.py -v
+      - run: python3 scripts/smartdish_mvp_level5.py reconcile --receiver "$RECEIVER" --origin "$ORIGIN" --source "$SOURCE"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECEIVER: '47258203732'
+          ORIGIN: '47257370965'
+          SOURCE: 5d0490ca8db91e5889e12ef73f2fdaabf1a27609
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-reconcile-${{ github.run_id }}
+          path: mvp-reconcile.json
+          if-no-files-found: error
+      - run: python3 scripts/smartdish_mvp_level5.py dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-next-dispatch-${{ github.run_id }}
+          path: mvp-next-dispatch.json
+          if-no-files-found: error

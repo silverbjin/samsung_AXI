@@ -1,0 +1,98 @@
+name: SmartDish MVP bounded Pose repair admission
+on:
+  push:
+    branches: [feat/smartdish-qw-copilot-continuation]
+    paths: ['.github/smartdish/mvp_g01/pose_repair_request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: smartdish-mvp-pose-repair-one-shot
+  cancel-in-progress: false
+jobs:
+  mvp-pose-gate:
+    if: github.repository == 'silverbjin/samsung_AXI' && github.ref_name == 'feat/smartdish-qw-copilot-continuation' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      source: ${{ steps.gate.outputs.source }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: gate
+        run: python3 scripts/smartdish_mvp_pose_repair.py gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-pose-gate-${{ github.run_id }}
+          path: mvp-pose-gate.json
+          if-no-files-found: error
+  mvp-pose-model:
+    needs: mvp-pose-gate
+    if: needs.mvp-pose-gate.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      copilot-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.mvp-pose-gate.outputs.source }}
+          path: candidate-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          npm install -g @github/copilot@1.0.117
+          copilot --version
+          copilot --help > "$RUNNER_TEMP/copilot-help"
+          for f in --max-ai-credits --available-tools --allow-tool --no-ask-user --no-custom-instructions --disable-builtin-mcps; do
+            grep -Fq -- "$f" "$RUNNER_TEMP/copilot-help"
+          done
+      - run: python3 scripts/smartdish_mvp_pose_repair.py model
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-pose-model-${{ github.run_id }}
+          path: mvp-pose-model.json
+          if-no-files-found: error
+  mvp-pose-validate:
+    needs: [mvp-pose-gate, mvp-pose-model]
+    if: needs.mvp-pose-model.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.mvp-pose-gate.outputs.source }}
+          path: candidate-source
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: mvp-pose-model-${{ github.run_id }}
+          path: received-model
+      - run: python3 scripts/smartdish_mvp_pose_repair.py validate
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mvp-pose-candidate-${{ github.run_id }}
+          path: mvp-pose-candidate.json
+          if-no-files-found: error
