@@ -1351,19 +1351,19 @@
   },
   "mvp_runtime_lightweight": {
     "rtf80_off_acceptance_a01": {
-      "status": "A01_PROFILE_CONTRACT_CI_JOIN_PASS_RUNTIME_WIRING_PENDING",
+      "status": "A01_RUNTIME_WIRING_CI_JOIN_PASS_A02_PENDING",
       "scope": "READ_ONLY_NO_MOTION",
       "reference_release_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
       "component_tests": 14,
       "component_result": "PASS",
       "ci": "PASS_INDEPENDENT_JOIN",
-      "runtime_wiring": false,
+      "runtime_wiring": true,
       "product_acceptance": false,
       "owner_acceptance": "HOLD",
       "dispatch_authorized": false,
       "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_profile_contract_20261206.json",
       "report": "docs/reports/tasks/2026-12-06_MVP_OFF_ACCEPTANCE_A01_PROFILE_CONTRACT_KO.md",
-      "next_detail": "A01_MANUAL_RUNTIME_WIRING",
+      "next_detail": "A02_STRICT_PHYSICAL_AND_INDEPENDENT_QA",
       "ci_join": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_profile_ci_47664889644.json",
       "ci_source_sha": "ba17df5580d22311a173350293edfe27b5315a94",
       "ci_run_id": 47664889644,
@@ -1378,7 +1378,19 @@
       "runner_fail_closed_local_subcases": 12,
       "runner_fail_closed_ci_profile_tests": 15,
       "runner_fail_closed_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_runner_ci_47665643897.json",
-      "product_runner_join_sha": "a5c3b04102432306966ff4a65a6a4e359e1bfb68"
+      "product_runner_join_sha": "a5c3b04102432306966ff4a65a6a4e359e1bfb68",
+      "wiring_local_component": "PASS",
+      "native_binary_sha256": "937b916422640fce389e71acfd969777e74d5b41a8d6d6ace104793075909182",
+      "wiring_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_wiring_local_20261207.json",
+      "wiring_report": "docs/reports/tasks/2026-12-07_MVP_OFF_ACCEPTANCE_A01_RUNTIME_WIRING_KO.md",
+      "wiring_ci": "PASS_INDEPENDENT_JOIN",
+      "wiring_ci_source_sha": "853cbdb305a6e40b0222300a93584beaf23d7284",
+      "wiring_ci_runs": [
+        47667156429,
+        47667156284
+      ],
+      "wiring_ci_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_wiring_ci_47667156429.json",
+      "product_wiring_join_sha": "5d4ab622d2da8a54ac7f56f47f6befedd61f6ed1"
     },
     "scope": "MVP_LIGHT_RUNTIME",
     "product_branch": "feat/smartdish-mvp-runtime-lightweight",
