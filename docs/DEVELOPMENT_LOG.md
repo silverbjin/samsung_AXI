@@ -164,3 +164,5 @@
 - 2026-12-05 · MVP I5 · [I2/I3 동일 경로 기존 원본 병목 검수](reports/tasks/2026-12-05_MVP_I5_ARCHIVE_BOTTLENECK_KO.md) · PASS
 
 - 2026-12-05 · MVP I5 · [적재 전환 대조](reports/tasks/2026-12-05_MVP_I5_PAYLOAD_TRANSITION_KO.md) · 정지 중 트레이 지지 시작 전후 스텝 지연과 DDS 수신 재검증
+
+- 2026-12-06 · MVP RTF80 R03 · [P02 원본 프로파일과 적재 구간 예산](reports/tasks/2026-12-06_MVP_RTF80_R03_PROFILE_AUDIT_KO.md) · 읽기 전용 감사 PASS, R04 후보 준비
