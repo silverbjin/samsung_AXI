@@ -31,3 +31,13 @@ class FormalQATests(unittest.TestCase):
         self.assertFalse(formal({"mvp_i3_route_admission":{"physics_step_ns":2000000}}))
         self.assertTrue(formal({"mvp_off_acceptance_profile":PROFILE}))
         with self.assertRaisesRegex(ValueError,"PROFILE"):formal({"mvp_off_acceptance_profile":"wrong"})
+
+    def test_detector_scope(self):
+        from smartdish_mvp_p00_native_product_review import detector_rows
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"detector.tsv"
+            p.write_text("calls\tsteady_ns\tdetector\tmax_contacts\n1\t10\tbullet\t10000\n1000\t20\tbullet\t10000\n2000\t30\tbullet\t10000\n")
+            phases={k:dict(steady_lo=t,steady_hi=t) for k,t in zip(("TO_TABLE","TO_RETURN","TO_HOME"),(10,20,30))}
+            self.assertEqual(detector_rows([p],phases)["detector"],"bullet")
+            p.write_text(p.read_text().replace("bullet","ode",1))
+            with self.assertRaises(ValueError):detector_rows([p],phases)

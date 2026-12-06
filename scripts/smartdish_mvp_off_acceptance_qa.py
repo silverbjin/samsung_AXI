@@ -117,7 +117,7 @@ def strict_physics(session,e,out,repo):
     need(len(phases)==3 and [p["phase"] for p in phases]==["e-product_TO_TABLE","e-product_TO_RETURN","e-product_TO_HOME"],"PHASES")
     return dict(geometry=geom,map=map_review,plans=plans,phases=phases,camera=camera,ticks=tick_review)
 
-def optimization_review(root,repo,e,r,metric):
+def optimization_review(root,repo,e,r,metric,*,archive,sidecar,bqa):
     """Additional formal checks without changing original safety authority."""
     import yaml
     from smartdish_mvp_promoted_mppi import review_promoted
@@ -153,7 +153,39 @@ def optimization_review(root,repo,e,r,metric):
     need(len(pre)==1 and graph["source_sha"]==r["source_sha"] and graph["run_id"]==r["run_id"],"DDS_GRAPH_ID")
     g=pre[0]["topics"]["/odom"];pub=g["publishers"];sub=[x for x in g["subscribers"] if x["node"]=="smartdish_mvp_stop_odom_ingress"]
     need(len(pub)==len(sub)==1 and pub[0]["qos"]["reliability"]==sub[0]["qos"]["reliability"]=="RELIABLE"
-         and pre[0]["stop_odom_matched_count"]==1,"DDS_GRAPH")
+         and pre[0]["stop_odom_matched_count"]==1
+         and stop["requested_history_depth"]==sub[0]["qos"]["depth"]==32,"DDS_GRAPH")
     contract=verify_product(root,e,r|{"id":r["claim_id"]},{"metric":metric})
+    from smartdish_mvp_i5_full_owner_review import phase_windows
+    from smartdish_mvp_i5_dds_cross_review import inspect
+    from smartdish_mvp_p00_native_product_review import detector_rows
+    from smartdish_mvp_i5_full_owner_probe import P00_SPEC,detector_source
+    import csv
+    nav=[json.loads(x) for x in (p/"raw_stop/nav_events.jsonl").read_text().splitlines()]
+    phases=phase_windows(e,js(a/"perf_native.json")["native_stats"],nav)
+    for k,x in phases.items():
+        y=metric["windows"][k]
+        need(x["hi"]-x["lo"]==y["sim_ns"] and x["native_real_ns"]==y["real_ns"],"METRIC_WINDOW_JOIN")
+    probe=p/"i5_server_probe";manifest=js(probe/"probe_manifest.json")
+    need(manifest==e["i5_server_probe"] and manifest["spec"]==P00_SPEC
+         and manifest["probe_sha256"]==sha(probe/"probe.so")
+         and manifest["cpp_sha256"]==sha(probe/"probe.cpp")
+         and (probe/"probe.cpp").read_text()==detector_source(True),"PROBE_ID")
+    need(manifest["p02_solver_affinity"]==dict(scope="SOLVER_THREAD_ONLY_NO_CPU_RESERVATION",
+         pair=[12,13],host_pairs=sorted(str(i)+"-"+str(i+1) for i in range(0,16,2)),
+         policy="SCHED_OTHER_UNCHANGED",other_processes="UNCHANGED"),"AFFINITY_POLICY")
+    need(not list(probe.glob("trace.physics.*")) and not list(probe.glob("trace.*.csv"))
+         and not list(probe.glob("trace.sched.*")) and not (probe/"trace.contacts.tsv").exists(),"ATTRIBUTION_DISABLED")
+    detector_files=list(probe.glob("trace.detector.*.tsv"))
+    detector=detector_rows(detector_files,phases)
+    for f in detector_files:
+        with f.open() as raw:
+            rows=list(csv.DictReader(raw,delimiter="\t"))
+        need(rows and all(x["affinity"]=="12,13" and int(x["cpu"]) in (12,13) for x in rows),"EFFECTIVE_AFFINITY")
+    dds=inspect(root,archive,sidecar,dict(source_sha=r["source_sha"],run_id=r["run_id"],
+                archive_sha256=bqa["archive"]["tar_sha256"],phases=phases,raw_stop_review=bqa["raw_stop"]),
+                r["source_sha"],r["run_id"],formal_bqa=bqa)
+    need(dds["decision"]=="FORMAL_OFF_DDS_SCOPE_PASS" and all(v is True for v in dds["checks"].values()),"DDS_CROSS")
     return dict(scope="FORMAL_OFF_OPTIMIZATION_RAW_QA",native_received=n["received"],dds_events=n["qos_events"],
-                mppi_batch=1500,odom=od,stop_dds_zero_loss=True,step2ms=contract,product_acceptance=False)
+                mppi_batch=1500,odom=od,stop_dds_zero_loss=True,step2ms=contract,
+                detector=detector,dds_cross=dds,product_acceptance=False)

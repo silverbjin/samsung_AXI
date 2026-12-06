@@ -58,7 +58,7 @@ def run(a):
                 e=json.loads((root/"session/evidence.json").read_text())
                 if formal(e):
                     r=review_identity(root,a.repo,e,a.source_sha,a.run_id)
-                    o=optimization_review(root,a.repo,e,r,metric)
+                    o=optimization_review(root,a.repo,e,r,metric,archive=a.tar,sidecar=a.sidecar,bqa=b)
                     save(a.out/"mvp_off_formal_review.json",o)
                     # No skipped native/TF/raw or shadow stage in the formal profile.
                     if not all(result["stages"].get(k)=="PASS" for k in ("B","RAW","NATIVE_RAW","RTF05_TF_EVIDENCE","RTF06_TF_INGRESS","SHADOW","PERF_OWNER","RTF80")):

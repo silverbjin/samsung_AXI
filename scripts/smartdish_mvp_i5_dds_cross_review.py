@@ -48,11 +48,24 @@ class SpoolParts:
             chunks.append(b);left-=len(b)
         out=b"".join(chunks);self.digest.update(out);self.total+=len(out)
         return out
-def inspect(root,archive,sidecar,review,source,run):
+def inspect(root,archive,sidecar,review,source,run,*,formal_bqa=None):
     from rclpy.serialization import deserialize_message
     from nav_msgs.msg import Odometry
     root=pathlib.Path(root);s=root/"session";raw=s/"architecture_shadow/raw";stop=s/"raw_stop";safe=s/"architecture_shadow/safety";n=safe/"native_ingress"
     e=js(s/"evidence.json");m=e["moving"];q=js(s/"mvp_stop_odom_ingress_receipt.json")
+    if formal_bqa is None:
+        route_ok=review["review"]=="PASS_DIAGNOSTIC_PHASE_JOIN"
+    else:
+        from smartdish_e_product_mode import OWNER_OFF_QA,OWNER_OFF_SCOPE,OWNER_OFF_VERDICT
+        from smartdish_mvp_off_acceptance_qa import formal
+        need(formal(e) and e["scope"]==OWNER_OFF_SCOPE and e["verdict"]==OWNER_OFF_VERDICT
+             and e["first_error"] is None and e["ai_enabled"] is False
+             and formal_bqa["verdict"]==OWNER_OFF_QA
+             and formal_bqa["source_sha"]==source and formal_bqa["run_id"]==run
+             and formal_bqa["formal_2ms"]["expected_step_ns"]==2000000
+             and formal_bqa["archive"]["tar_sha256"]==review["archive_sha256"]
+             and formal_bqa["raw_stop"]==review["raw_stop_review"],"FORMAL_B_ID")
+        route_ok=True
     rec=js(raw/"native_receipt.json");native=js(n/"native.json");term=js(safe/"native_terminal.json");pump=js(n/"pump_receipt.json");g=js(s/"i5_dds_boundary.json");cons=js(s/"mvp_odom_consumption_receipt.json");manifest=js(stop/"odom_manifest.json")
     need(all(x["source_sha"]==source and str(x["run_id"])==run for x in (e,rec,term,g,manifest,review)),"ACTUAL_ID")
     paths=[s/"evidence.json",s/"mvp_stop_odom_ingress_receipt.json",s/"mvp_odom_consumption_receipt.json",s/"i5_dds_boundary.json",raw/"native_receipt.json",stop/"odom_manifest.json",stop/"odom_full.jsonl",stop/"nav_events.jsonl",n/"native.json",n/"pump_receipt.json",safe/"native_terminal.json"]
@@ -97,8 +110,8 @@ def inspect(root,archive,sidecar,review,source,run):
         t=z["topics"]["/odom"];p=t["publishers"];sub=[x for x in t["subscribers"] if x["node"]=="smartdish_mvp_stop_odom_ingress"]
         graph_ok=len(p)==1 and p[0]["qos"]["reliability"]=="RELIABLE" and len(sub)==1 and sub[0]["qos"]["reliability"]=="RELIABLE" and z["stop_odom_matched_count"]==1
     trace=q.get("dds_boundary",{})
-    checks=dict(reliable_graph=graph_ok,stop_zero_loss=q["reported_lost"]==0 and q["error"] is None and q["overflow_rejected"]==0 and q["discarded_after_fault"]==0 and q["callback_accounting_exact"] and q["thread_joined"],stop_take_callback=trace.get("takes")==trace.get("callbacks")==q["received"] and trace.get("unmatched")==0,native_zero_events=native["status"]=="COMPLETE" and native["qos_events"]==0 and native["received"]==native["committed"]==term["accepted"] and term["error"] is None and term["fault"] is None and pump["error"] is None,raw_spool_lossless=rec["complete"] and rec["writer_stopped"] and rec["received"]==rec["written"] and rec["dropped"]==0,critical_topics_present=all(topic_count[t]>0 for t in ("/clock","/odom","/scan")),route_complete=review["review"]=="PASS_DIAGNOSTIC_PHASE_JOIN" and len(events)==9 and e["navigate_to_pose_goals_sent"]==3 and e["velocity_commands_published"]==0 and m["nav_quiescent"] is True and len(m["legs"])==3 and all(x["status"]=="SUCCEEDED" for x in m["legs"]),stop_audit=bool(review.get("raw_stop_review")) and review["raw_stop_review"].get("verdict")=="RAW_STOP_DWELL_REPLAY_PASS",cross_receiver_exact=set(cross)==set(LEGS) and all(x["exact"] for x in cross.values()))
-    return dict(scope="D03_ACTUAL_DDS_CROSS_RECEIVER_REVIEW",source_sha=source,run_id=run,archive_sha256=h,raw_hashes=hashes,checks=checks,cross=cross,topic_counts=dict(topic_count),stop_odom={k:q.get(k) for k in ("requested_reliability","received","drained","pending","reported_lost","max_depth","overflow_rejected","discarded_after_fault","error")},native=native,consumption=cons,first_error=e.get("first_error"),publisher_denominator="NOT_MEASURED",root_cause="UNPROVEN",decision="ONE_RUN_DDS_SCOPE_PASS_PENDING_REPEAT" if all(checks.values()) else "HOLD_DDS_CROSS_REVIEW",product_acceptance=False)
+    checks=dict(reliable_graph=graph_ok,stop_zero_loss=q["reported_lost"]==0 and q["error"] is None and q["overflow_rejected"]==0 and q["discarded_after_fault"]==0 and q["callback_accounting_exact"] and q["thread_joined"],stop_take_callback=trace.get("takes")==trace.get("callbacks")==q["received"] and trace.get("unmatched")==0,native_zero_events=native["status"]=="COMPLETE" and native["qos_events"]==0 and native["received"]==native["committed"]==term["accepted"] and term["error"] is None and term["fault"] is None and pump["error"] is None,raw_spool_lossless=rec["complete"] and rec["writer_stopped"] and rec["received"]==rec["written"] and rec["dropped"]==0,critical_topics_present=all(topic_count[t]>0 for t in ("/clock","/odom","/scan")),route_complete=route_ok and len(events)==9 and e["navigate_to_pose_goals_sent"]==3 and e["velocity_commands_published"]==0 and m["nav_quiescent"] is True and len(m["legs"])==3 and all(x["status"]=="SUCCEEDED" for x in m["legs"]),stop_audit=bool(review.get("raw_stop_review")) and review["raw_stop_review"].get("verdict")=="RAW_STOP_DWELL_REPLAY_PASS",cross_receiver_exact=set(cross)==set(LEGS) and all(x["exact"] for x in cross.values()))
+    return dict(scope="D03_ACTUAL_DDS_CROSS_RECEIVER_REVIEW" if formal_bqa is None else "FORMAL_OFF_ACTUAL_DDS_CROSS_RECEIVER_REVIEW",source_sha=source,run_id=run,archive_sha256=h,raw_hashes=hashes,checks=checks,cross=cross,topic_counts=dict(topic_count),stop_odom={k:q.get(k) for k in ("requested_reliability","received","drained","pending","reported_lost","max_depth","overflow_rejected","discarded_after_fault","error")},native=native,consumption=cons,first_error=e.get("first_error"),publisher_denominator="NOT_MEASURED",root_cause="UNPROVEN",decision=("ONE_RUN_DDS_SCOPE_PASS_PENDING_REPEAT" if formal_bqa is None else "FORMAL_OFF_DDS_SCOPE_PASS") if all(checks.values()) else "HOLD_DDS_CROSS_REVIEW",product_acceptance=False)
 CHECKS={"reliable_graph","stop_zero_loss","stop_take_callback","native_zero_events","raw_spool_lossless","critical_topics_present","route_complete","stop_audit","cross_receiver_exact"}
 def repeat_decision(first,first_terminal,second,second_terminal):
     """Bounded mitigation only: two independently sealed full actual runs."""

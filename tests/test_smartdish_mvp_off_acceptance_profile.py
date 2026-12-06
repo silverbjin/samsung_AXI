@@ -1,6 +1,7 @@
 import copy
 import os
 import subprocess
+import tempfile
 import sys
 import unittest
 from pathlib import Path
@@ -77,13 +78,11 @@ class ProfileTests(unittest.TestCase):
                     self.assertEqual(r.stdout.strip(),"MVP_OFF_ACCEPTANCE_MODE_DENIED")
     def test_release_absent(self):
         with self.assertRaisesRegex(ValueError,"RUNTIME_NOT_RELEASED"):
-            root=Path(__file__).resolve().parents[1]
-            pin=subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip()
-            # The test checkout can be dirty during local development; mock only source identity.
+            pin=p.PIN
             from unittest.mock import patch
             def git_output(args,**kwargs):
                 return pin+"\n" if "rev-parse" in args else ""
-            with patch("subprocess.check_output",side_effect=git_output):
+            with tempfile.TemporaryDirectory() as root,patch("subprocess.check_output",side_effect=git_output):
                 p.release_row(root,pin)
     def test_historical_run_never_manual(self):
         with self.assertRaisesRegex(ValueError,"NEW_MANUAL_SESSION"):
