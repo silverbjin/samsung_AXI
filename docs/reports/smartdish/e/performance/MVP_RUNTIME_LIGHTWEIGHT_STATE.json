@@ -34,7 +34,7 @@
     "r08_trigger_rtf": 0.457368
   },
   "next": {
-    "status": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "status": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "claim": {
       "id": "MVP_I5_STEP2MS_BRIDGE_20261206T135352Z-435",
       "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
@@ -85,8 +85,15 @@
       "bridge_partition": "CONTACT_ONLY_SEPARATE_BRIDGE_V1",
       "bridge_screen_sha256": "34f326ea73489bdcac4603c580b762919090cb3cac05cba9204b03404ff81435"
     },
-    "job": null,
-    "dispatch_authorized": true
+    "job": {
+      "id": "job_d1cc2463cf8c",
+      "kind": "SENTINELX_SCRIPT_RUN",
+      "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+      "release_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+      "status": "RUNNING",
+      "run_id": "20261206T135352Z-435"
+    },
+    "dispatch_authorized": false
   },
   "goal_pass": false,
   "owner_acceptance": "HOLD",
@@ -5847,7 +5854,7 @@
         "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_STEP2MS_BRIDGE_SPLIT_KO.md"
       },
       "rtf80_step2ms_bridge_product": {
-        "status": "ADMISSION_CI_VERIFIED",
+        "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
         "physics_step_ns": 2000000,
         "bridge_partition": "CONTACT_ONLY_SEPARATE_BRIDGE_V1",
         "bridge_screen_sha256": "34f326ea73489bdcac4603c580b762919090cb3cac05cba9204b03404ff81435",
@@ -5916,7 +5923,14 @@
         "product_acceptance": false,
         "owner_acceptance": "HOLD",
         "scope": "CONTACT_ONLY_BRIDGE_DIAGNOSTIC",
-        "prior_run": "20261206T132702Z-434"
+        "prior_run": "20261206T132702Z-434",
+        "job_id": "job_d1cc2463cf8c",
+        "release_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+        "preflight": {
+          "job": "script_job_c89a946c93304b85b25dd8084d26a7ec",
+          "result": "PASS"
+        },
+        "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55"
       }
     }
   },
