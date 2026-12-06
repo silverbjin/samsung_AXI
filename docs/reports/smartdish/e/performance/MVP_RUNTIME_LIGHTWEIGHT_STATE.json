@@ -2598,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_P05_D07_CLOCK_READER_COMPONENT_PREPARATION",
+      "next_detail": "I5_P05_D07_CLOCK_READER_REJECTED_NEXT_SELECTION",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -4780,6 +4780,70 @@
         },
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_p05_clock_startup_red_20261206.json",
         "report": "docs/reports/tasks/2026-12-06_MVP_I5_P05_CLOCK_STARTUP_RED_D07_KO.md"
+      },
+      "p05_d07_clock_reader": {
+        "status": "CLOSED_CANDIDATE_REJECTED_RESTORE_BASELINE",
+        "scope": "ISOLATED_ACTUAL_OWNER_NATIVE_COMPONENT_ONLY_NOT_GAZEBO_STARTUP",
+        "source_sha": "ee5d90db1704b8c920419c7e4c403adb2abe876d",
+        "fixture_sha": "21cee831c9c1b1f0747b16a95cb731512c9040df",
+        "original_runtime_sha": "55f7ee20c0764e03113e4b3b6d1edc12113e5a8b",
+        "original_native_blob": "77738c04a70dea562c35a099ca132d8de21d8f06",
+        "raw_archive_sha256": "bd246d2621b6f95491ef292fb20e5a9663213dd7a83b0d56a0857f86916228a7",
+        "spool_sha256": "a0e56417d63e49ce9a2863c30b37aa1ff467470fe758b0f391d097cc420523b1",
+        "binary_sha256": "30683941a256eefd7821f5bc5dfe2cea698750ed4ce5b5f5afd4a10f58fceb54",
+        "initial": {
+          "job": "script_job_e496afbf08d54e34b1fa7b4d07761ccd",
+          "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_p05_d07_clock_replay_initial.json",
+          "receipt_sha256": "f9a35e93ec38edbc18f77ceb2064415b5195afd09dad1f152eede2f58a28dd6e",
+          "baseline_sent": 6804,
+          "baseline_accepted": 6697,
+          "baseline_missing": 107,
+          "candidate_dds_loss": 9,
+          "candidate_received": 88,
+          "first_fixture_missing_startup_settle": true
+        },
+        "settle": {
+          "job": "script_job_becf80a8a1cc473c914f0ce14a3342c8",
+          "receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_p05_d07_clock_replay_settle.json",
+          "receipt_sha256": "7e921bb91326b31176436ce2419c2a27e0a03396a0ea7d9f0729c0f0484f1876",
+          "settle_s": 0.25,
+          "candidate_sent": 6804,
+          "candidate_accepted": 6646,
+          "missing_by_topic": {
+            "clock": 33,
+            "contact": 125,
+            "odom": 0,
+            "scan": 0
+          },
+          "qos_events": 0,
+          "effective_clock_qos_verified": true,
+          "clock_max_receive_gap_ns": 338514601
+        },
+        "limits": [
+          "isolated original recorder CDR replay not actual bridge publication denominator",
+          "fixture writer depth 10 assumption",
+          "no publisher scheduling/take timestamps to attribute loss",
+          "settle corrected candidate-only is not a controlled A/B",
+          "CONTROL_EOF after timeout is teardown consequence, not first cause"
+        ],
+        "prior_reuse": [
+          "P4 batch and Python clock hybrid rejected",
+          "D00 transport replay 32 participants reuse",
+          "D01 graph reuse",
+          "D06 STOP Odom RELIABLE writer64 reader32 unchanged",
+          "P05 CI and affinity component no rerun"
+        ],
+        "decision": "REJECT_RELIABLE_ONLY_CANDIDATE_RESTORE_RUNTIME_BYTES_AND_FREEZE_DUPLICATE_TESTS",
+        "next_detail": "I5_P05_D07_CLOCK_READER_REJECTED_NEXT_SELECTION",
+        "next_policy": "No more isolated replay or global transport work without new evidence. Review existing actual startup no-goal admission/reuse and P02 product optimization path; determine whether a single bounded actual startup check on unchanged runtime or a separately justified targeted receiver scheduling fix is necessary. Do not infer P05 RTF or admit a full route from this result.",
+        "root_cause": "UNPROVEN",
+        "strict_d04": "HOLD",
+        "product_acceptance": false,
+        "owner_acceptance": "HOLD",
+        "dispatch_authorized": false,
+        "motion_authorized": false,
+        "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_p05_d07_clock_reader_review_20261206.json",
+        "report": "docs/reports/tasks/2026-12-06_MVP_I5_P05_D07_CLOCK_READER_KO.md"
       }
     }
   },
