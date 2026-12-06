@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
+    "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -2906,7 +2906,7 @@
       "automatic_terminal_join": false,
       "product_acceptance": false
     },
-    "i5_next_detail": "I5_P05_SOLVER_MASK_ADMISSION",
+    "i5_next_detail": "I5_P05_TERMINAL_RED_REVIEW",
     "i5_gui_rx_direct_job": {
       "job_id": "job_4c1d4a3e6e17",
       "claim_id": "I5_GUI_RX_B_52f3a6c_20261205",
@@ -2976,248 +2976,10 @@
       }
     },
     "i5_full_owner_phase_preparation": {
-      "classification": "P04_LAUNCH_PARTITION_DIAGNOSTIC_REVIEW",
-      "native_active_aggregate": 0.6193380990652734,
-      "metric": {
-        "result": "RTF80_TARGET_NOT_MET",
-        "target": 0.8,
-        "source_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893",
-        "run_id": "20261205T234553Z-431",
-        "windows": {
-          "TO_TABLE": {
-            "native_rtf": 0.6935024401723364,
-            "steady_rtf": 0.6935025157634225,
-            "native_real_to_steady": 1.0000001089990196,
-            "sim_ns": 43971000000,
-            "real_ns": 63404246983,
-            "wall_ns": 63404240072,
-            "samples": 630,
-            "start_ns": 404878575106,
-            "end_ns": 468453292419,
-            "covered_start_ns": 404954689976,
-            "covered_end_ns": 468358930048
-          },
-          "TO_RETURN": {
-            "native_rtf": 0.5208817152714659,
-            "steady_rtf": 0.520874559125627,
-            "native_real_to_steady": 0.9999862614762063,
-            "sim_ns": 62789000000,
-            "real_ns": 120543682297,
-            "wall_ns": 120545338412,
-            "samples": 1194,
-            "start_ns": 486380726145,
-            "end_ns": 607062352373,
-            "covered_start_ns": 486461886568,
-            "covered_end_ns": 607007224980
-          },
-          "TO_HOME": {
-            "native_rtf": 0.7080780085830711,
-            "steady_rtf": 0.7080863298800883,
-            "native_real_to_steady": 1.0000117519495257,
-            "sim_ns": 57179000000,
-            "real_ns": 80752402005,
-            "wall_ns": 80751453018,
-            "samples": 802,
-            "start_ns": 618190894412,
-            "end_ns": 699046340526,
-            "covered_start_ns": 618245767632,
-            "covered_end_ns": 698997220650
-          },
-          "ALL_ACTIVE": {
-            "native_rtf": 0.6213385369237018,
-            "steady_rtf": 0.6213386872341825,
-            "native_real_to_steady": 1.0000002419139837,
-            "sim_ns": 182700000000,
-            "real_ns": 294042601807,
-            "wall_ns": 294042530674,
-            "samples": 2907,
-            "start_ns": 404878575106,
-            "end_ns": 699046340526,
-            "covered_start_ns": 404954689976,
-            "covered_end_ns": 698997220650
-          }
-        },
-        "scope": "OWNER_NATIVE_RTF_METRIC_ONLY",
-        "motion_authorization": "NONE",
-        "owner_acceptance": "REVIEW_REQUIRED"
-      },
-      "effective_qos_verified": false,
-      "contact_projection": {
-        "receipt": {
-          "abi": 1,
-          "attempted": 14918,
-          "complete": true,
-          "contact_counts": {
-            "/smartdish/a04/contact/c000": 10681,
-            "/smartdish/a04/contact/c001": 0,
-            "/smartdish/a04/contact/c002": 0,
-            "/smartdish/a04/contact/c003": 0,
-            "/smartdish/a04/contact/c004": 0,
-            "/smartdish/a04/contact/c005": 0,
-            "/smartdish/a04/contact/c006": 0,
-            "/smartdish/a04/contact/c007": 0,
-            "/smartdish/a04/contact/c008": 0,
-            "/smartdish/a04/contact/c009": 0,
-            "/smartdish/a04/contact/c010": 0,
-            "/smartdish/a04/contact/c011": 0,
-            "/smartdish/a04/contact/c012": 0,
-            "/smartdish/a04/contact/c013": 0,
-            "/smartdish/a04/contact/c014": 0,
-            "/smartdish/a04/contact/c015": 0,
-            "/smartdish/a04/contact/c016": 0,
-            "/smartdish/a04/contact/c017": 0,
-            "/smartdish/a04/contact/c018": 0,
-            "/smartdish/a04/contact/c019": 0,
-            "/smartdish/a04/contact/c020": 0,
-            "/smartdish/a04/contact/c021": 0,
-            "/smartdish/a04/contact/c022": 0,
-            "/smartdish/a04/contact/c023": 0,
-            "/smartdish/a04/contact/c024": 0,
-            "/smartdish/a04/contact/c025": 4237,
-            "/smartdish/a04/contact/c026": 0,
-            "/smartdish/a04/contact/c027": 0
-          },
-          "decoded": 14918,
-          "failed": 0,
-          "library_sha256": "431c0f81cac6bad3be966696360a8b595ed2fee882c3a3d9a65bf0abe8bcd469",
-          "motion_authorization": "NONE",
-          "projection_kind": 2,
-          "run_id": "20261205T234553Z-431",
-          "scope": "P01_WITNESS_NATIVE_CONTACT_V1",
-          "source_sha": "735340a7db0c6eb92bdf9ef0a620ed7ff1218893"
-        },
-        "rows": 46953,
-        "categories": {
-          "GROUND_SUPPORT": 42716,
-          "TRAY_DISH": 4237
-        },
-        "log_sha256": "67481acf54dd4cb71cdd8bd89bac727cadcbf45d204d7e2d5f97fb83cab12811",
-        "scope": "ORIGINAL_WITNESS_FIELDS_AND_FULL_HIT_ROWS"
-      },
-      "solver_affinity": {
-        "topology": {
-          "scope": "SOLVER_THREAD_ONLY_NO_CPU_RESERVATION",
-          "pair": [
-            12,
-            13
-          ],
-          "host_pairs": [
-            "0-1",
-            "10-11",
-            "12-13",
-            "14-15",
-            "2-3",
-            "4-5",
-            "6-7",
-            "8-9"
-          ],
-          "policy": "SCHED_OTHER_UNCHANGED",
-          "other_processes": "UNCHANGED"
-        },
-        "rows": 218,
-        "observed_cpus": [
-          12,
-          13
-        ],
-        "active_window_samples": {
-          "TO_TABLE": 44,
-          "TO_RETURN": 63,
-          "TO_HOME": 58
-        },
-        "scope": "ACTUAL_SOLVER_THREAD_MASK_NOT_CPU_EXCLUSIVITY"
-      },
-      "launch_partition": {
-        "config": {
-          "scope": "LAUNCH_CHILD_LEADERS_EXCLUDE_SOLVER_PAIR",
-          "prefix": "/usr/bin/taskset -c 0-11,14-15",
-          "server_prefix": "/usr/bin/taskset -c 0-15",
-          "excluded": [
-            12,
-            13
-          ],
-          "host_wide_reservation": false,
-          "owner_process_mask": "UNCHANGED"
-        },
-        "expected_child_mask": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          14,
-          15
-        ],
-        "child_pids": {
-          "parameter_bridge": [
-            1981
-          ],
-          "rviz2": [
-            1987
-          ],
-          "controller_server": [
-            2219
-          ],
-          "planner_server": [
-            2221
-          ],
-          "collision_monitor": [
-            2227
-          ]
-        },
-        "gui_pids": {
-          "1979": [
-            0,
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            14,
-            15
-          ]
-        },
-        "active_window_samples": {
-          "TO_TABLE": {
-            "parameter_bridge": 33,
-            "rviz2": 33,
-            "controller_server": 33,
-            "planner_server": 33,
-            "collision_monitor": 33,
-            "gazebo_gui": 33
-          },
-          "TO_RETURN": {
-            "parameter_bridge": 68,
-            "rviz2": 68,
-            "controller_server": 68,
-            "planner_server": 68,
-            "collision_monitor": 68,
-            "gazebo_gui": 68
-          },
-          "TO_HOME": {
-            "parameter_bridge": 43,
-            "rviz2": 43,
-            "controller_server": 43,
-            "planner_server": 43,
-            "collision_monitor": 43,
-            "gazebo_gui": 43
-          }
-        },
-        "scope": "ACTUAL_PROCESS_LEADER_MASK_NOT_HOST_RESERVATION"
-      },
-      "next_detail": "I5_P04_LAUNCH_PARTITION_COMPARISON_REVIEW",
+      "classification": "REVIEW_ACTUAL_TERMINAL_RED_WITHOUT_REPEATING_SUCCESSFUL_PHASES",
+      "first_error": "RuntimeError('ARCH_STARTUP_DATA_CHILD')",
+      "review_error": "Traceback (most recent call last):\n  File \"/home/jinho/.local/state/smartdish-rtf-stage-evidence/i5-p05-release-preflight-WZyZ4g/repo/scripts/smartdish_mvp_p01_contact_review.py\", line 142, in <module>\n    if __name__==\"__main__\":main()\n                            ^^^^^^\n  File \"/home/jinho/.local/state/smartdish-rtf-stage-evidence/i5-p05-release-preflight-WZyZ4g/repo/scripts/smartdish_mvp_p01_contact_review.py\", line 29, in main\n    need(term[\"source_sha\"]==a.source and term[\"run_id\"]==a.run and term[\"exit_code\"]==0 and e[\"first_error\"] is None,\"P00 exact successful terminal\")\n  File \"/home/jinho/.local/state/smartdish-rtf-stage-evidence/i5-p05-release-preflight-WZyZ4g/repo/scripts/smartdish_mvp_i5_full_owner_review.py\", line 9, in need\n    if not ok:raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: P00 exact successful terminal\n",
+      "next_detail": "I5_P05_TERMINAL_RED_REVIEW",
       "local_dispatch": false,
       "product_acceptance": false,
       "physical": "HOLD",
@@ -3269,7 +3031,7 @@
       "source_sha": "3eb3198d1eaa4fa69a9a6d96393ed7de5d2d3e0f",
       "tested_source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
       "product_wait_commit": "44e9f40aa19f3492467a94c1992f7d062c5ea7b7",
-      "status": "WAIT_TERMINAL_JOIN",
+      "status": "CLOSED_DIAGNOSTIC_TERMINAL",
       "collision_detector": "bullet",
       "diagnostic_scope": "P00_BULLET_NATIVE_PRODUCT_QA",
       "p01_contact_native": true,
@@ -3287,14 +3049,16 @@
       "p01_odom_writer_depth": 64,
       "dispatch_authorized": false,
       "product_acceptance": false,
-      "closed": false,
+      "closed": true,
       "status_recovery": {
         "prior": "ACTUAL_DIAGNOSTIC_DISPATCHED",
         "failed_relay_run": 47620331268,
         "terminal_proof": "8ba7e6c31e722e423cdbcaf80eeade523826f4ad",
         "scope": "EXACT_TERMINAL_REPLAY_ONLY",
         "dispatch_authorized": false
-      }
+      },
+      "review_sha256": "6feefb4ad05109f321b21ebc982143114b2c11cf75f81b899f2cad1ee2755071",
+      "product_commit": "8ba7e6c31e722e423cdbcaf80eeade523826f4ad"
     },
     "i5_full_owner_startup_red": {
       "job_id": "job_81571bf99f75",
@@ -4223,6 +3987,31 @@
         },
         "dispatch_authorized": false,
         "product_acceptance": false
+      },
+      "98bf4a82a6a4aec72b3ca85e6f24da809875d3f71674b9f80259dc776ba0ba37": {
+        "event_id": "98bf4a82a6a4aec72b3ca85e6f24da809875d3f71674b9f80259dc776ba0ba37",
+        "kind": "i5_full_owner_terminal",
+        "job": "job_1686bc2c8a1e",
+        "claim_id": "MVP_I5_P05_20261206T065100Z-432",
+        "run_id": "20261206T065100Z-432",
+        "product_commit": "8ba7e6c31e722e423cdbcaf80eeade523826f4ad",
+        "source_sha": "3eb3198d1eaa4fa69a9a6d96393ed7de5d2d3e0f",
+        "review_sha256": "6feefb4ad05109f321b21ebc982143114b2c11cf75f81b899f2cad1ee2755071",
+        "evidence_sha256": "c323cd4337986ef7982e85fd7f4a7bec7960d0cf6f343684551881c29d6d38d3",
+        "review": "HOLD_TERMINAL_REVIEW_INCOMPLETE",
+        "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+        "next_preparation": {
+          "classification": "REVIEW_ACTUAL_TERMINAL_RED_WITHOUT_REPEATING_SUCCESSFUL_PHASES",
+          "first_error": "RuntimeError('ARCH_STARTUP_DATA_CHILD')",
+          "review_error": "Traceback (most recent call last):\n  File \"/home/jinho/.local/state/smartdish-rtf-stage-evidence/i5-p05-release-preflight-WZyZ4g/repo/scripts/smartdish_mvp_p01_contact_review.py\", line 142, in <module>\n    if __name__==\"__main__\":main()\n                            ^^^^^^\n  File \"/home/jinho/.local/state/smartdish-rtf-stage-evidence/i5-p05-release-preflight-WZyZ4g/repo/scripts/smartdish_mvp_p01_contact_review.py\", line 29, in main\n    need(term[\"source_sha\"]==a.source and term[\"run_id\"]==a.run and term[\"exit_code\"]==0 and e[\"first_error\"] is None,\"P00 exact successful terminal\")\n  File \"/home/jinho/.local/state/smartdish-rtf-stage-evidence/i5-p05-release-preflight-WZyZ4g/repo/scripts/smartdish_mvp_i5_full_owner_review.py\", line 9, in need\n    if not ok:raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: P00 exact successful terminal\n",
+          "next_detail": "I5_P05_TERMINAL_RED_REVIEW",
+          "local_dispatch": false,
+          "product_acceptance": false,
+          "physical": "HOLD",
+          "ai_calls": 0
+        },
+        "dispatch_authorized": false,
+        "product_acceptance": false
       }
     },
     "i5_full_owner_event_verification": {
@@ -4668,7 +4457,7 @@
           "start_m": 0.032710822703271365,
           "end_m": 0.018649326392288147,
           "max_resampled_m": 0.04778996883371636,
-          "length_relative": 0.00008971669004827365,
+          "length_relative": 8.971669004827365e-05,
           "matched": true
         },
         "TO_HOME": {
