@@ -1,0 +1,59 @@
+{
+  "status": "PASS_INDEPENDENT_QUALIFICATION",
+  "scope": "A03_DELEGATED_OPERATOR_SCOPE_COMPONENT_ONLY",
+  "source_sha": "2a6c6018e6ad2c59cc710a7b285c8ac05ad7ce85",
+  "native_binary_sha256": "937b916422640fce389e71acfd969777e74d5b41a8d6d6ace104793075909182",
+  "prior_a02_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a02_qualification_20261207.json",
+  "prior_a02_receipt_sha256": "e9ef923b0c94b2df8c694287e29b4cf765de634ecf682eb9d057989b716d5683",
+  "ci": [
+    {
+      "run_id": 47669600422,
+      "source_sha": "2a6c6018e6ad2c59cc710a7b285c8ac05ad7ce85",
+      "job_ids": [
+        146145385813
+      ],
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "artifact_id": 15995753364,
+          "sha256": "4606f01e7db83de09d9c393b263673bc04907cc2c26b349932e037937daec034",
+          "crc_verified": true,
+          "receipt_sha256": "59cd85eeecbdfefd4bd7785d992ba31488447fad587234081cb8485722004cd8",
+          "profile_tests": 19,
+          "profile_log_sha256": "42c3d1f5e9041785d541cdf6dfdffa92bdfe442f06830ab96cec5c6bb0a382be",
+          "qa_tests": 8,
+          "qa_log_sha256": "97104be5697a970cc84c0d62e5176b1bf535dc66c382aea1a323c096326e285b"
+        }
+      ]
+    },
+    {
+      "run_id": 47669600483,
+      "source_sha": "2a6c6018e6ad2c59cc710a7b285c8ac05ad7ce85",
+      "job_ids": [
+        146145386424,
+        146145481048
+      ],
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "artifact_id": 15996501218,
+          "sha256": "d6a323ac56d85f19800650a6f8bc11398f550e7d14ba724cce69fb693d321afd",
+          "crc_verified": true,
+          "receipt_sha256": "6cb337c0fe3d87d2a0a422383546b10bf7e821fd7514bf063a5ecf622a4efb6f"
+        },
+        {
+          "artifact_id": 15995608862,
+          "sha256": "c0ff834040a88e2844cd39613989b300d0873e94c2b8ffbc86deb2a5f41cc195",
+          "crc_verified": true,
+          "route_sha256": "6a93bee4430e166a1dfe531855fbdb39215391819bffd0ec0ec8e1b520fef2ec"
+        }
+      ]
+    }
+  ],
+  "delegated_run_id": "20261206T155452Z-501",
+  "authorization": "USER_EXPLICIT_A03_SENTINELX_ONE_RUN",
+  "formal_archive_qa": "PENDING_NEW_ACTUAL_RUN",
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "dispatch_authorized": false
+}
