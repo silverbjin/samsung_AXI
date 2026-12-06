@@ -1,0 +1,20 @@
+{
+  "scope": "A01_PROFILE_CONTRACT_CI_INDEPENDENT_JOIN_NO_MOTION",
+  "source_sha": "ba17df5580d22311a173350293edfe27b5315a94",
+  "run_id": 47664889644,
+  "job_id": 146130496833,
+  "attempt": 1,
+  "artifact_id": 15994421202,
+  "artifact_zip_sha256": "718cf96af3796ec06a237949c33fec8618106599ae653a00d57d4c3e7da9b96e",
+  "artifact_service_digest": "sha256:718cf96af3796ec06a237949c33fec8618106599ae653a00d57d4c3e7da9b96e",
+  "receipt_sha256": "402b69939dc0fd34bbabc617fecabb42f81f5775896b189cf9ed93d56622fbb3",
+  "zip_crc_verified": true,
+  "conclusion": "success",
+  "new_tests": 14,
+  "new_test_log_sha256": "6ab3714f7066569c5c0d81fe13c0a9f3249515bcfb4f0fd9490f4ae6b58e8c94",
+  "runtime_wiring": false,
+  "dispatch_authorized": false,
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "next_detail": "A01_MANUAL_RUNTIME_WIRING"
+}

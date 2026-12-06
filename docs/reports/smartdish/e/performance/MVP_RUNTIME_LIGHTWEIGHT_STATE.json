@@ -572,19 +572,23 @@
   },
   "product_first": {
     "off_acceptance_a01": {
-      "status": "A01_PROFILE_CONTRACT_LOCAL_PASS_RUNTIME_WIRING_PENDING",
+      "status": "A01_PROFILE_CONTRACT_CI_JOIN_PASS_RUNTIME_WIRING_PENDING",
       "scope": "READ_ONLY_NO_MOTION",
       "reference_release_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
       "component_tests": 14,
       "component_result": "PASS",
-      "ci": "PENDING",
+      "ci": "PASS_INDEPENDENT_JOIN",
       "runtime_wiring": false,
       "product_acceptance": false,
       "owner_acceptance": "HOLD",
       "dispatch_authorized": false,
       "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_profile_contract_20261206.json",
       "report": "docs/reports/tasks/2026-12-06_MVP_OFF_ACCEPTANCE_A01_PROFILE_CONTRACT_KO.md",
-      "next_detail": "A01_MANUAL_RUNTIME_WIRING"
+      "next_detail": "A01_MANUAL_RUNTIME_WIRING",
+      "ci_join": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_profile_ci_47664889644.json",
+      "ci_source_sha": "ba17df5580d22311a173350293edfe27b5315a94",
+      "ci_run_id": 47664889644,
+      "ci_artifact_sha256": "718cf96af3796ec06a237949c33fec8618106599ae653a00d57d4c3e7da9b96e"
     },
     "status": "RTF80_METRIC_ACHIEVED_ACCEPTANCE_PREPARATION",
     "policy": "docs/plans/SMARTDISH_MVP_RTF80_PRODUCT_FIRST_KO.md",
