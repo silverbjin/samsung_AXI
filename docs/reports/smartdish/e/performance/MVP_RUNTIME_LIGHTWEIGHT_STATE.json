@@ -2598,7 +2598,7 @@
         "automatic_terminal_join": "CONTROLLER_MIRROR_RECOVERY_AND_READ_ONLY_PREPARATION_PASS",
         "product_acceptance": false
       },
-      "next_detail": "I5_P05_TERMINAL_RED_REVIEW",
+      "next_detail": "I5_RTF80_R02_P05_PARKED_R03_PROFILE_AUDIT_PREPARATION",
       "original_support_pattern": {
         "status": "ORIGINAL_DIRECT_PAIR_PATTERN_REVIEW_PASS_NOT_PRODUCT",
         "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_original_direct_tray_pattern.json",
@@ -2984,21 +2984,21 @@
               "samples": 431,
               "contact_count_mean": 9.730858468677495,
               "support_connected_samples": 0,
-              "max_penetration_m": 3.24957036355e-05,
+              "max_penetration_m": 0.0000324957036355,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             },
             "TO_RETURN": {
               "samples": 626,
               "contact_count_mean": 18.597444089456868,
               "support_connected_samples": 626,
-              "max_penetration_m": 4.47034835815e-05,
+              "max_penetration_m": 0.0000447034835815,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             },
             "TO_HOME": {
               "samples": 596,
               "contact_count_mean": 8.916107382550335,
               "support_connected_samples": 0,
-              "max_penetration_m": 5.96902100369e-05,
+              "max_penetration_m": 0.0000596902100369,
               "scope": "SAMPLED_DART_CONTACT_RESULT_NOT_EVERY_STEP_PROOF"
             }
           },
@@ -3064,7 +3064,7 @@
                   "max_gap_ns": 1000000,
                   "minimum_clearance_m": 0.3970985267292593,
                   "max_center_m": 0.0029514512280893407,
-                  "max_z_error_m": 1.703465087266043e-05,
+                  "max_z_error_m": 0.00001703465087266043,
                   "max_tilt_rad": 0.00019488767896043644,
                   "minimum_mast_clearance_m": 0.010034706358968665,
                   "positive_support_steps": 63435,
@@ -4201,7 +4201,7 @@
             "start_m": 0.032710822703271365,
             "end_m": 0.018649326392288147,
             "max_resampled_m": 0.04778996883371636,
-            "length_relative": 8.971669004827365e-05,
+            "length_relative": 0.00008971669004827365,
             "matched": true
           },
           "TO_HOME": {
@@ -4676,7 +4676,8 @@
           "decision": "PRE_GOAL_DDS_RED_PRESERVED"
         },
         "retry_scope": "ONE_BOUNDED_UNCHANGED_RUNTIME_R01_INLINE_R02",
-        "retry_index": 1
+        "retry_index": 1,
+        "selection": "PARK_P05_NO_ADMISSIBLE_RTF_RETAIN_P02_DIAGNOSTIC_REFERENCE"
       },
       "p05_clock_startup_red": {
         "scope": "P05_ACTUAL_OWNER_PRE_GOAL_CLOCK_READER_BOUNDARY_READ_ONLY",
@@ -4907,15 +4908,20 @@
           "method": "REUSE_EXACT_P05_INTEGRATED_PRE_ARM_GATE_INLINE",
           "reason": "Historical standalone stationary profile differs from current P05/D06/physics/Nav2; separate boot duplicates work and does not prove new run startup. Existing bounded startup_ready, graph, stop, runtime preflight, arm_verified, pre-goal freshness and CM checks unchanged. Goal remains prohibited on failure.",
           "standalone_no_goal_run": false,
-          "status": "WAIT_ACTUAL_PRE_GOAL_GATE_EVIDENCE"
+          "status": "FAILED_ACTUAL_PRE_GOAL_DDS_RED",
+          "goals": 0,
+          "reported_clock_loss": 23
         },
         "r02": {
-          "status": "ACTUAL_JOB_RUNNING",
+          "status": "CLOSED_SELECTION_PARK_P05_PERFORMANCE_UNMEASURED",
           "prior_failure": "20261206T065100Z-432",
           "root_cause": "UNPROVEN",
           "no_d07_retry": true,
           "max_new_actual_attempts": 1,
-          "comparison_reference": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41"
+          "comparison_reference": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41",
+          "comparison": "NOT_MEASURABLE",
+          "selected_reference": "P02_DIAGNOSTIC_ONLY",
+          "automatic_retry": false
         },
         "product_acceptance": false,
         "owner_acceptance": "HOLD",
@@ -4926,7 +4932,107 @@
           "job": "script_job_54d5bd52ed924219b63856515b6c9a19",
           "source_sha": "3cf3f1973b8e024fc33b1431d1b5111b916e1e4a"
         },
-        "job_id": "job_46e00d2cfa3b"
+        "job_id": "job_46e00d2cfa3b",
+        "terminal_review": {
+          "scope": "R01_R02_ACTUAL_OWNER_BOUNDED_P05_RETRY_NO_ROUTE",
+          "source_sha": "3cf3f1973b8e024fc33b1431d1b5111b916e1e4a",
+          "tested_source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
+          "run_id": "20261206T082000Z-433",
+          "job_id": "job_46e00d2cfa3b",
+          "duration_s": 117.82,
+          "exit_code": 1,
+          "terminal_proof": "1c740c77c061e31d244b7fc49478b4e8a151259c",
+          "review_sha256": "b68d89e3aa21974f9190ec481f0c038bdec770474f1ab10024197d4f6fd1007d",
+          "archive_sha256": "023c203589565d2eddec4568f911a973bf00547c76597c435c8d0b077ffb168d",
+          "independent_review_jobs": [
+            "script_job_c90800f4258b48eca1521844881059c6",
+            "script_job_a94caecfa3fa4625952212de7cd12953"
+          ],
+          "raw_member_sha256": {
+            "first_fault": "e3f861dc8db8703c6def492cbebd0b4826485b1f823b2706b57d2500528ec2e9",
+            "native_receipt": "f76c80567ca4623d2d99cb3f819c7195ff60a48e751d37628daacbdd70dd5645",
+            "native_log": "b614b3d5a8b51ea25024becebd0ceadd9e259266438af68fe7ad5e913e5e1f47",
+            "startup_data": "296e3991a538c12ab7c09929e8ce072cb49615d0a2a8ffaf2bb7bb9be711eefe",
+            "raw_receipt": "1014d7aab3c0b8a91ba58d9ad6a6e1121cee58526ee4d2aa946c58b9b5ec3172",
+            "raw_spool": "0310243cc4500c9a95ae7dc402544a1d94557e3479e19f2c60be8527bd23843e",
+            "stop_odom": "6ac60d78a1e19117d32f490d02fb6e0b41cf3ed0f38f2932bf75f1885bfa0017",
+            "dds_boundary": "304be69df69148953b04bf16dfe2865feadbe4ca8a11e76e26c49d3e37d8bc4f",
+            "evidence": "709048b8fbf7b4ce766588cb56e8f7c0764f1c79ee4b5f4aa0e3718085bf21dc"
+          },
+          "first_error": "ARCH_STARTUP_DATA_CHILD",
+          "native_fault": "DDS_MESSAGE_LOST",
+          "native_topic": "/clock",
+          "reported_loss": 23,
+          "native_received": 78,
+          "native_committed": 78,
+          "clock_callbacks": 74,
+          "init_complete_steady_ns": 127534947626,
+          "dds_event_steady_ns": 128618448871,
+          "first_fault_steady_ns": 129268594663,
+          "goals": 0,
+          "direct_velocity_commands": 0,
+          "startup_admitted": false,
+          "localization_startup_ack": true,
+          "navigation_startup_ack": true,
+          "stop_odom": {
+            "received": 1446,
+            "drained": 1302,
+            "pending": 144,
+            "capacity": 256,
+            "max_depth": 144,
+            "reported_loss": 0,
+            "overflow": 0,
+            "max_consume_delay_s": 1.527367657
+          },
+          "independent_recorder": {
+            "received": 2280,
+            "written": 2280,
+            "dropped": 0,
+            "clock_count": 1061,
+            "before": {
+              "steady_ns": 128617544997,
+              "sim_ns": 24930000000
+            },
+            "after": {
+              "steady_ns": 128618793704,
+              "sim_ns": 24931000000
+            },
+            "wall_gap_ns": 1248707,
+            "sim_delta_ns": 1000000,
+            "safety_clock_lag_ns": 192000000,
+            "scope": "INDEPENDENT_RECEIVER_NOT_PUBLISHER_DENOMINATOR"
+          },
+          "previous_red": {
+            "run_id": "20261206T065100Z-432",
+            "clock_reported_loss": 37,
+            "review_sha256": "6feefb4ad05109f321b21ebc982143114b2c11cf75f81b899f2cad1ee2755071"
+          },
+          "relay": {
+            "event": "INOTIFY_TERMINAL_CLOSE",
+            "event_job": "job_bed3a3082367",
+            "relay_run": 47627789493,
+            "conclusion": "success",
+            "controller_close_commit": "4a50551c0c8146c9ed36268ec9894d9b7cc121f8",
+            "manual_replay": false
+          },
+          "decision": "PARK_P05_NO_ADMISSIBLE_RTF_RETAIN_P02_DIAGNOSTIC_REFERENCE",
+          "root_cause": "UNPROVEN",
+          "strict_d04": "HOLD",
+          "p05_performance_comparison": "NOT_MEASURABLE",
+          "p02_reference": {
+            "source_sha": "0e335e9fbf7b7ecb164ec4056cdcf6e567fdc783",
+            "run_id": "20261205T231351Z-429",
+            "native_all_active_rtf": 0.6237883424973955,
+            "scope": "DIAGNOSTIC_ONLY_TO_HOME_ROUTE_MISMATCH"
+          },
+          "new_full_route_authorized": false,
+          "product_acceptance": false,
+          "owner_acceptance": "HOLD",
+          "dispatch_authorized": false,
+          "next_detail": "I5_RTF80_R02_P05_PARKED_R03_PROFILE_AUDIT_PREPARATION",
+          "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_r01_r02_terminal_review_20261206.json",
+          "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_R01_R02_TERMINAL_REVIEW_KO.md"
+        }
       }
     }
   },
