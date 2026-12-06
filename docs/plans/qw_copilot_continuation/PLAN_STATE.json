@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "next": "MVP_I3_C_I4_ROUTE_CLAIMED",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -2906,7 +2906,7 @@
       "automatic_terminal_join": false,
       "product_acceptance": false
     },
-    "i5_next_detail": "I5_P05_D07_CLOCK_READER_REJECTED_NEXT_SELECTION",
+    "i5_next_detail": "I5_P05_SOLVER_MASK_ADMISSION",
     "i5_gui_rx_direct_job": {
       "job_id": "job_4c1d4a3e6e17",
       "claim_id": "I5_GUI_RX_B_52f3a6c_20261205",
@@ -4520,7 +4520,7 @@
       "product_commit": "9655d72ac15ad9f78dbb4182fe4c0409477eb855"
     },
     "i5_p05_solver_mask": {
-      "status": "CLOSED_PRE_GOAL_DDS_RED_NO_RTF_COMPARISON",
+      "status": "ADMISSION_CI_VERIFIED",
       "component_screen_sha256": "04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb",
       "prior_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
       "comparison_sha256": "3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1",
@@ -4535,7 +4535,7 @@
       "p05_p04_comparison_sha256": "92fc147d4998a3c09e2110ceca0cfeb1fb45074e5005c770d2938609dadb7ff2",
       "p05_p02_review_sha256": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41",
       "product_acceptance": false,
-      "report": "docs/reports/tasks/2026-12-06_MVP_P04_P05_SOLVER_MASK_KO.md",
+      "report": "docs/reports/tasks/2026-12-05_MVP_I5_FULL_OWNER_20261206T065100Z-432_KO.md",
       "ci_observation": {
         "status": "INDEPENDENT_ARTIFACT_JOIN_AND_OWNER_COMPONENT_PASS",
         "source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
@@ -4619,7 +4619,7 @@
         "motion_authorized": false,
         "product_acceptance": false
       },
-      "run_id": "20261206T065100Z-432",
+      "run_id": "20261206T082000Z-433",
       "release_parent_policy": {
         "first_parent": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
         "additional_parent": "2e0bdc8c6b84658a865b36d5376be83be8e6c7d5",
@@ -4627,17 +4627,33 @@
         "only_allowed_diff": "release and product ledger",
         "force_push": false
       },
-      "product_commit": "44e9f40aa19f3492467a94c1992f7d062c5ea7b7",
-      "release_sha": "3eb3198d1eaa4fa69a9a6d96393ed7de5d2d3e0f",
-      "preflight": {
-        "result": "PASS",
-        "job": "script_job_58d3ddd54a3b49ecb6278d2ecd9257f5",
-        "source_sha": "3eb3198d1eaa4fa69a9a6d96393ed7de5d2d3e0f"
-      },
-      "dispatch_authorized": false,
+      "job_id": "job_1686bc2c8a1e",
+      "release_sha": "3cf3f1973b8e024fc33b1431d1b5111b916e1e4a",
+      "component_join_evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/p05_component_join_20261206.json",
+      "component_join_report": "docs/reports/tasks/2026-12-06_MVP_I5_P05_CI_OWNER_COMPONENT_JOIN_KO.md",
+      "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
+      "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_full_owner_20261206T065100Z-432.json",
       "source_sha": "3eb3198d1eaa4fa69a9a6d96393ed7de5d2d3e0f",
-      "tested_source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
-      "job_id": "job_1686bc2c8a1e"
+      "review_sha256": "6feefb4ad05109f321b21ebc982143114b2c11cf75f81b899f2cad1ee2755071",
+      "archive_sha256": "bd246d2621b6f95491ef292fb20e5a9663213dd7a83b0d56a0857f86916228a7",
+      "terminal_event_mode": "INOTIFY_TERMINAL_CLOSE",
+      "physical": "HOLD",
+      "next_detail": "I5_P05_TERMINAL_RED_REVIEW",
+      "metric": null,
+      "native_active_aggregate": null,
+      "solver_affinity": null,
+      "dds_scope_pass": false,
+      "previous_terminal": {
+        "run_id": "20261206T065100Z-432",
+        "job_id": "job_1686bc2c8a1e",
+        "review_sha256": "6feefb4ad05109f321b21ebc982143114b2c11cf75f81b899f2cad1ee2755071",
+        "archive_sha256": "bd246d2621b6f95491ef292fb20e5a9663213dd7a83b0d56a0857f86916228a7",
+        "decision": "PRE_GOAL_DDS_RED_PRESERVED"
+      },
+      "retry_scope": "ONE_BOUNDED_UNCHANGED_RUNTIME_R01_INLINE_R02",
+      "retry_index": 1,
+      "product_commit": "78c0f5deb8893e6632af0b3126eb126d1e428f15",
+      "dispatch_authorized": false
     },
     "i5_p05_clock_startup_red": {
       "status": "CLOSED_READ_ONLY_BOUNDARY_REVIEW_D07_PREPARATION",
@@ -4723,6 +4739,75 @@
       "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/i5_p05_d07_clock_reader_review_20261206.json",
       "report": "docs/reports/tasks/2026-12-06_MVP_I5_P05_D07_CLOCK_READER_KO.md",
       "product_commit": "7f4f6bdd294136013e639f9a1a5401a4eb1f67f8"
+    },
+    "rtf80_r00_r02": {
+      "status": "R00_ARCHIVED_EFFECTIVE_PROFILE_VERIFIED_SCOPE_LIMITED",
+      "prior_p02_run": "20261205T231351Z-429",
+      "prior_p05_run": "20261206T065100Z-432",
+      "read_only_jobs": [
+        "script_job_bd89ce111c214820a18a65e90193fe4a",
+        "script_job_10e10475213247e086ef6349af94757b",
+        "script_job_3463223c6f244c2c809fc859f08a2173"
+      ],
+      "source_identity": {
+        "tested_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
+        "audited_head": "7f4f6bdd294136013e639f9a1a5401a4eb1f67f8",
+        "runtime_diff_paths": 0,
+        "only_docs_reports_changed": true
+      },
+      "observed": {
+        "mppi_batch": 1500,
+        "local_costmap_observation_sources": "scan",
+        "stop_odom_writer_depth": 64,
+        "stop_odom_reader_depth": 32,
+        "tray_camera": {
+          "width": 640,
+          "height": 480,
+          "triggered": true,
+          "trigger_topic": "/smartdish/tray/trigger"
+        },
+        "front_rgb_sensor_in_robot_sdf": false,
+        "physics_step_s": 0.001,
+        "collision_detector": "bullet",
+        "rviz_fps": 10,
+        "native_ingress_depth": 16,
+        "p02_pair": [
+          12,
+          13
+        ],
+        "p05_mask": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "bridge_front_rgbd_entries_retained": true,
+        "qa_ecm_detailed": true
+      },
+      "limitations": [
+        "P05 pre-goal RED, no full mission UI or camera runtime verification in that run",
+        "bridge entries retained do not prove active front camera sensor",
+        "generated configuration and release manifest are distinct from live effective parameters"
+      ],
+      "r01": {
+        "method": "REUSE_EXACT_P05_INTEGRATED_PRE_ARM_GATE_INLINE",
+        "reason": "Historical standalone stationary profile differs from current P05/D06/physics/Nav2; separate boot duplicates work and does not prove new run startup. Existing bounded startup_ready, graph, stop, runtime preflight, arm_verified, pre-goal freshness and CM checks unchanged. Goal remains prohibited on failure.",
+        "standalone_no_goal_run": false,
+        "status": "PENDING_ACTUAL_GATE"
+      },
+      "r02": {
+        "status": "PENDING_ONE_BOUNDED_EXACT_RUNTIME_CONFIRMATION",
+        "prior_failure": "20261206T065100Z-432",
+        "root_cause": "UNPROVEN",
+        "no_d07_retry": true,
+        "max_new_actual_attempts": 1,
+        "comparison_reference": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41"
+      },
+      "product_acceptance": false,
+      "owner_acceptance": "HOLD",
+      "release_sha": "3cf3f1973b8e024fc33b1431d1b5111b916e1e4a",
+      "run_id": "20261206T082000Z-433",
+      "product_commit": "78c0f5deb8893e6632af0b3126eb126d1e428f15"
     }
   }
 }
