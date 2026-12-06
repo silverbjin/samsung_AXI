@@ -203,7 +203,12 @@ def graph(e):
     for g in e["graph_history"]:
         p=g["publishers"];need([x["name"] for x in p["/cmd_vel"]]==["collision_monitor"] and len(p["/clock"])==1,"GRAPH")
 def no_goal(p,e,floor,obs):
-    graph(e);rgb(p,e["rgb"],"tray");need(e["stationary"]["stop_verified"] and e["stationary"]["cmd_nonzero_count"]==0,"NO_GOAL_STOP")
+    rgb(p,e["rgb"],"tray")
+    return no_goal_geometry(p,e,floor,obs)
+
+def no_goal_geometry(p,e,floor,obs):
+    """Shared plan/graph/STOP arithmetic; callers must verify their camera contract separately."""
+    graph(e);need(e["stationary"]["stop_verified"] and e["stationary"]["cmd_nonzero_count"]==0,"NO_GOAL_STOP")
     for f in e["footprints"].values():need(np.allclose(f["edge_m"],.58,atol=1e-6) and f["padding"]==.01,"LIVE_FOOTPRINT")
     out=[]
     for row in e["paths"]:
