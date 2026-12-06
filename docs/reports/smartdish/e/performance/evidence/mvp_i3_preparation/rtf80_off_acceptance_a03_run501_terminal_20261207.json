@@ -1,0 +1,543 @@
+{
+  "status": "HOLD_A03_POSE_PENDING_GAP",
+  "scope": "ACTUAL_OWNER_WSL2_GUI_A03_DELEGATED_FORMAL_RUN_RED",
+  "source_sha": "73ae48905ab45d8ec746ad2f22e42abd0c588a2a",
+  "run_id": "20261206T155452Z-501",
+  "job_id": "job_c3767e106ba0",
+  "sentinelx_terminal": {
+    "status": "failed",
+    "exit_code": 1,
+    "duration_s": 192.62
+  },
+  "terminal_receipt": {
+    "source_sha": "73ae48905ab45d8ec746ad2f22e42abd0c588a2a",
+    "run_id": "20261206T155452Z-501",
+    "exit_code": 1,
+    "consent_entered": true,
+    "owner_acceptance": "HOLD"
+  },
+  "terminal_sha256": "989bb59f185cd309dd49cca6c0fff40a7eb54469a119745f01613dfe60d2bc14",
+  "consent": {
+    "scope": "SENTINELX_A03_OWNER_AUTHORIZED",
+    "execution_profile": "MVP_OFF_ACCEPTANCE_V1",
+    "source_sha": "73ae48905ab45d8ec746ad2f22e42abd0c588a2a",
+    "run_id": "20261206T155452Z-501",
+    "entered": true,
+    "owner_acceptance": "HOLD"
+  },
+  "consent_sha256": "a182840e5956f4a3cde31340147511fbcc7d6aa3057864c2285815abd34e15b1",
+  "archive_sha256": "263f87efc03f7185904fb9d63bf44e317301dbcd7a9388eea0b9b1b6491a3bab",
+  "archive_internal_files_verified": 171,
+  "raw_hashes": {
+    "evidence.json": "717604c8f88f975d161baabd63ac70d9219f56b1459fd57acd0363ff1edc0df5",
+    "raw_stop/nav_events.jsonl": "3ba9443d38fc6f1388457748ab85589241e79d0b3c88f4838d2618faf7ba1f27",
+    "pose_dds_received.jsonl": "089a4274ba485401cfa6888c5f0dd24ac35cf3f0bbd74f0f6d27e2ac4720336b",
+    "pose_sample_decisions.jsonl": "a3f81b18cda281fc9e09a217f9e45d15cfd338daee5748fd4bc18d34b5709c89",
+    "collection_dds.jsonl": "8edddb68f42b6891e8bc57440f08211298506cd8547ab76cd65f3bbcbedd14b4",
+    "ui_result.json": "aafa608cc08f5f6218a5a72560381f3a4376f9be8af9047519f3a9237723f39d",
+    "mvp_stop_odom_ingress_receipt.json": "27be9b07b22feaa296f7043c61bb4f4f8e2def67b29828f95bad87d30acb2914",
+    "architecture_shadow/safety/native_ingress/native.json": "c1a6b1b31c8617b352c24bfa8857495712b9cda8205a10a6f61365c932394ebd",
+    "architecture_shadow/perf_native.json": "4de37458d74ee87bf73aee243e69e9bea8032911ef1c93a6a00b24cadcb2afe3",
+    "launch_child_review.json": "d064d847062fbf07f79305f9415cae79c32773fd7b59b1682778ac0645591790",
+    "launch_writer_shutdown.json": "25408fc7f2aedaabe8b0d62771e8b86e4dc449d3484742a0af8276b632deee04"
+  },
+  "first_error": "RuntimeError('E_POSE_PENDING_GAP')",
+  "nav_events": [
+    {
+      "source_sha": "73ae48905ab45d8ec746ad2f22e42abd0c588a2a",
+      "run_id": "20261206T155452Z-501",
+      "profile": "OWNER_PRODUCT_RECOVERY",
+      "seq": 1,
+      "kind": "accepted",
+      "steady_ns": 252490295485,
+      "request_id": "3a545b77fd2447c6843f05dd104ebce4",
+      "leg": "TO_TABLE",
+      "goal_uuid": "dd87a37c2ed244698aba94608342b9f7"
+    },
+    {
+      "source_sha": "73ae48905ab45d8ec746ad2f22e42abd0c588a2a",
+      "run_id": "20261206T155452Z-501",
+      "profile": "OWNER_PRODUCT_RECOVERY",
+      "seq": 2,
+      "kind": "terminal",
+      "steady_ns": 302923548241,
+      "request_id": "3a545b77fd2447c6843f05dd104ebce4",
+      "leg": "TO_TABLE",
+      "goal_uuid": "dd87a37c2ed244698aba94608342b9f7",
+      "terminal_status": "SUCCEEDED"
+    },
+    {
+      "source_sha": "73ae48905ab45d8ec746ad2f22e42abd0c588a2a",
+      "run_id": "20261206T155452Z-501",
+      "profile": "OWNER_PRODUCT_RECOVERY",
+      "seq": 3,
+      "kind": "stop_verified",
+      "steady_ns": 304603005048,
+      "request_id": "3a545b77fd2447c6843f05dd104ebce4",
+      "leg": "TO_TABLE",
+      "goal_uuid": "dd87a37c2ed244698aba94608342b9f7",
+      "terminal_status": "SUCCEEDED"
+    },
+    {
+      "source_sha": "73ae48905ab45d8ec746ad2f22e42abd0c588a2a",
+      "run_id": "20261206T155452Z-501",
+      "profile": "OWNER_PRODUCT_RECOVERY",
+      "seq": 4,
+      "kind": "accepted",
+      "steady_ns": 320202305283,
+      "request_id": "3a545b77fd2447c6843f05dd104ebce4",
+      "leg": "TO_RETURN",
+      "goal_uuid": "8ea269e75cf04f02a42d3d1df519ca26"
+    },
+    {
+      "source_sha": "73ae48905ab45d8ec746ad2f22e42abd0c588a2a",
+      "run_id": "20261206T155452Z-501",
+      "profile": "OWNER_PRODUCT_RECOVERY",
+      "seq": 5,
+      "kind": "terminal",
+      "steady_ns": 327985770318,
+      "request_id": "3a545b77fd2447c6843f05dd104ebce4",
+      "leg": "TO_RETURN",
+      "goal_uuid": "8ea269e75cf04f02a42d3d1df519ca26",
+      "terminal_status": "CANCELED"
+    },
+    {
+      "source_sha": "73ae48905ab45d8ec746ad2f22e42abd0c588a2a",
+      "run_id": "20261206T155452Z-501",
+      "profile": "OWNER_PRODUCT_RECOVERY",
+      "seq": 6,
+      "kind": "stop_verified",
+      "steady_ns": 329455927453,
+      "request_id": "3a545b77fd2447c6843f05dd104ebce4",
+      "leg": "TO_RETURN",
+      "goal_uuid": "8ea269e75cf04f02a42d3d1df519ca26",
+      "terminal_status": "CANCELED"
+    }
+  ],
+  "loaded_entity_ids": [
+    "158",
+    "163",
+    "168"
+  ],
+  "load": {
+    "entity_ids": [
+      "158",
+      "163",
+      "168"
+    ],
+    "event_sim_ns": 93692000000,
+    "location": "ON_ROBOT",
+    "operation": "LOAD",
+    "profile": "OWNER_PRODUCT_RECOVERY",
+    "reason": "",
+    "receipt_sha256": "3d39b2d91e638ca2ecad51b9014ce497ffe5954b6f6ff8e579691338dee175be",
+    "request_id": "3a545b77fd2447c6843f05dd104ebce4",
+    "schema_version": 2,
+    "stack_id": "a04-20261206T155452Z-501-candidate:T03",
+    "status": "ACK",
+    "table_count": 0,
+    "transfer_id": "7f994b6a175442a4a1f95765c53930a6",
+    "tray_count": 3
+  },
+  "unload": "NOT_RUN",
+  "direct_velocity_commands": 0,
+  "cleanup": {
+    "before": [],
+    "forced_pids": [],
+    "remaining": [],
+    "clean": true
+  },
+  "raw_launch_child_review": {
+    "children": {
+      "amcl-12": {
+        "exit": 0,
+        "pid": 2516,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "behavior_server-18": {
+        "exit": 0,
+        "pid": 2522,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "bt_navigator-19": {
+        "exit": 0,
+        "pid": 2523,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "collision_monitor-22": {
+        "exit": 0,
+        "pid": 2526,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "controller_server-14": {
+        "exit": 0,
+        "pid": 2518,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "create-6": {
+        "exit": 0,
+        "pid": 2248,
+        "signals": []
+      },
+      "gazebo-3": {
+        "exit": -2,
+        "pid": 2244,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "gazebo-4": {
+        "exit": -2,
+        "pid": 2245,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "lifecycle_manager-13": {
+        "exit": 0,
+        "pid": 2517,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "lifecycle_manager-2": {
+        "exit": 0,
+        "pid": 2243,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "lifecycle_manager-24": {
+        "exit": 0,
+        "pid": 2528,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "map_server-1": {
+        "exit": 0,
+        "pid": 2242,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "map_server-11": {
+        "exit": 0,
+        "pid": 2515,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "opennav_docking-23": {
+        "exit": 0,
+        "pid": 2527,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "parameter_bridge-7": {
+        "exit": 0,
+        "pid": 2249,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "parameter_bridge-8": {
+        "exit": 0,
+        "pid": 2250,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "planner_server-16": {
+        "exit": 0,
+        "pid": 2520,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "robot_state_publisher-5": {
+        "exit": 0,
+        "pid": 2246,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "route_server-17": {
+        "exit": 0,
+        "pid": 2521,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "rviz2-10": {
+        "exit": 0,
+        "pid": 2259,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "smoother_server-15": {
+        "exit": 0,
+        "pid": 2519,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "static_transform_publisher-9": {
+        "exit": 0,
+        "pid": 2258,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "velocity_smoother-21": {
+        "exit": 0,
+        "pid": 2525,
+        "signals": [
+          "SIGINT"
+        ]
+      },
+      "waypoint_follower-20": {
+        "exit": 0,
+        "pid": 2524,
+        "signals": [
+          "SIGINT"
+        ]
+      }
+    },
+    "faults": [
+      "CRASH_OR_KILL:[gazebo-3] Segmentation fault (core dumped)"
+    ],
+    "pass": false,
+    "policy": "E_NONINTERACTIVE_LAUNCH_OWNS_CHILD_SIGINT_V1",
+    "started_count": 24
+  },
+  "camera": {
+    "error": null,
+    "frames": 0,
+    "joined": true,
+    "profile": "MVP_LIGHT",
+    "reported_lost": 0,
+    "rows": 122,
+    "scope": "INDEPENDENT_DDS_RECEIVE_ONLY",
+    "trace_sha256": "95bfd08e2a8ed53a2553e0bc39624a91d7b8a8ca05cab715a925a063f8945b03",
+    "trigger_count": 0
+  },
+  "fault": {
+    "seq": 3652,
+    "steady_ns": 327881620583,
+    "decision": "FAULT",
+    "context": {
+      "phase": "e-product_TO_RETURN",
+      "robot": {
+        "xyz": [
+          2.760789776937194,
+          -1.5644849699903252,
+          0.01000617309274636
+        ],
+        "q": [
+          -0.002181651871269169,
+          -0.0018242886583779998,
+          -0.7675896288019242,
+          0.6409353119634834
+        ],
+        "sim_ns": 100200000000,
+        "steady_s": 327.570447572,
+        "name": "waffle_pi"
+      },
+      "previous": {
+        "xyz": [
+          2.760499904413793,
+          -1.5661156387260855,
+          0.010005760976461536
+        ],
+        "q": [
+          -0.0021765223788129035,
+          -0.0018311583550409182,
+          -0.7658693344813472,
+          0.6429899471302112
+        ],
+        "sim_ns": 100150000000,
+        "steady_s": 327.483517322,
+        "name": "waffle_pi"
+      },
+      "clock_ns": 100646000000,
+      "sim_gap_ns": 50000000,
+      "receive_gap_s": 0.08693024999996624,
+      "odom_stamp_ns": 100640000000,
+      "scan_stamp_ns": 100600000000,
+      "sensor_receive_times": {
+        "scan": 327.804729007,
+        "odom": 327.851840623,
+        "amcl": 327.317040049,
+        "local_costmap": 327.797020904,
+        "global_costmap": 327.398030507
+      },
+      "dishes": [
+        {
+          "xyz": [
+            2.7619964031829203,
+            -1.558193595533828,
+            0.47347708837961905
+          ],
+          "q": [
+            -0.002204512758441065,
+            -0.0018002000547142952,
+            -0.7742223707449631,
+            0.6329072760217801
+          ],
+          "sim_ns": 100392000000,
+          "steady_s": 327.808813222,
+          "name": "smartdish_product_dish_00"
+        },
+        {
+          "xyz": [
+            2.7620764376748324,
+            -1.5578553582066699,
+            0.5104799164292324
+          ],
+          "q": [
+            -0.002207587753932198,
+            -0.0017989386183054575,
+            -0.77450556370124,
+            0.6325606865526664
+          ],
+          "sim_ns": 100402000000,
+          "steady_s": 327.810314952,
+          "name": "smartdish_product_dish_01"
+        },
+        {
+          "xyz": [
+            2.7621695169098692,
+            -1.5573540841092401,
+            0.54748421318632
+          ],
+          "q": [
+            -0.0022294696003086036,
+            -0.001812063315136943,
+            -0.7721261103501906,
+            0.635462835740477
+          ],
+          "sim_ns": 100418000000,
+          "steady_s": 327.811861438,
+          "name": "smartdish_product_dish_02"
+        }
+      ],
+      "latest_raw": {
+        "xyz": [
+          2.7623538507786716,
+          -1.556444365532523,
+          0.009982734720697866
+        ],
+        "q": [
+          -0.0022185313804445115,
+          -0.001793557282168618,
+          -0.7762393438334101,
+          0.6304318697177885
+        ],
+        "sim_ns": 100450000000,
+        "steady_s": 327.867774054,
+        "name": "waffle_pi"
+      },
+      "queue": {
+        "capacity": 32,
+        "max_depth": 5,
+        "consumed_robot": 128,
+        "skipped_older_dish": 2,
+        "pending": {
+          "waffle_pi": 5,
+          "smartdish_product_dish_00": 4,
+          "smartdish_product_dish_01": 4,
+          "smartdish_product_dish_02": 4
+        },
+        "unresolved_gap_ns": 300000000,
+        "bracket": true,
+        "seeded_history": 5
+      },
+      "reason": "E_POSE_PENDING_GAP"
+    }
+  },
+  "pose_max_source_delta_ns": {
+    "smartdish_product_dish_00": 100000000,
+    "smartdish_product_dish_01": 100000000,
+    "smartdish_product_dish_02": 100000000,
+    "waffle_pi": 100000000
+  },
+  "stop_odom": {
+    "callback_accounting_exact": true,
+    "capacity": 256,
+    "discarded_after_fault": 0,
+    "drained": 5176,
+    "error": null,
+    "first_loss_event": null,
+    "loss_event_count": 0,
+    "max_depth": 156,
+    "motion_authorization": "NONE",
+    "overflow_rejected": 0,
+    "pending": 156,
+    "receive_clock": "ORIGINAL_CALLBACK_MONOTONIC",
+    "received": 5332,
+    "reported_lost": 0,
+    "requested_history_depth": 32,
+    "requested_reliability": "RELIABLE",
+    "scope": "MVP_CI_STOP_ODOM_INPUT_NOT_NEW_MOTION_AUTHORITY",
+    "thread_joined": true
+  },
+  "native_ingress": {
+    "status": "COMPLETE",
+    "received": 85600,
+    "committed": 85600,
+    "qos_events": 0,
+    "process_cpu_ns": 23754517526
+  },
+  "partial_native_rtf": {
+    "TO_TABLE": {
+      "native_rtf": 0.9438009340865603,
+      "steady_rtf": 0.9437996431817912,
+      "native_real_to_steady": 0.9999986322277056,
+      "sim_ns": 47498000000,
+      "real_ns": 50326290518,
+      "wall_ns": 50326359353,
+      "samples": 499,
+      "start_ns": 252490295485,
+      "end_ns": 302923548241,
+      "covered_start_ns": 252568377383,
+      "covered_end_ns": 302894736736,
+      "terminal_status": "SUCCEEDED"
+    },
+    "TO_RETURN": {
+      "native_rtf": 0.8759120715152379,
+      "steady_rtf": 0.8758946777778036,
+      "native_real_to_steady": 0.9999801421421168,
+      "sim_ns": 6740000000,
+      "real_ns": 7694836296,
+      "wall_ns": 7694989102,
+      "samples": 77,
+      "start_ns": 320202305283,
+      "end_ns": 327985770318,
+      "covered_start_ns": 320212270047,
+      "covered_end_ns": 327907259149,
+      "terminal_status": "CANCELED"
+    }
+  },
+  "formal_rtf80": "NOT_RUN_INCOMPLETE_MISSION",
+  "formal_archive_qa": "NOT_RUN_NONZERO_EXIT",
+  "dds_publisher_denominator": "NOT_MEASURED",
+  "dds_root_cause": "UNPROVEN",
+  "next_detail": "A03_POSE_BRACKET_RAW_REPLAY_AND_NARROW_REPAIR",
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "goal_pass": false,
+  "dispatch_authorized": false
+}
