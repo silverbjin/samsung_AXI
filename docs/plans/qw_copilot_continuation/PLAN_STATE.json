@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "MVP_I3_C_I4_ROUTE_CLAIMED",
+    "next": "WAIT_MVP_I5_FULL_OWNER_TERMINAL_JOIN",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -3024,14 +3024,14 @@
       "product_acceptance": false
     },
     "i5_full_owner_direct_job": {
-      "job_id": "job_ea38ba678a0e",
-      "claim_id": "MVP_I5_STEP2MS_20261206T132702Z-434",
-      "run_id": "20261206T132702Z-434",
+      "job_id": "job_d1cc2463cf8c",
+      "claim_id": "MVP_I5_STEP2MS_BRIDGE_20261206T135352Z-435",
+      "run_id": "20261206T135352Z-435",
       "scope": "I5_FULL_OWNER_ACTUAL_SERVER_PHASE_ATTRIBUTION",
-      "source_sha": "b67d5fe3726b37566d1a4faf6f637b686a412f0e",
-      "tested_source_sha": "d5dbc291f553d5f722ae6d7ec40b399182027b52",
-      "product_wait_commit": "4bc908ad5ab81b76d48ba717eb2824bd3de30710",
-      "status": "CLOSED_DIAGNOSTIC_TERMINAL",
+      "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+      "tested_source_sha": "b42b9edeebc6a6b5e83787eb4d377cbe6b2f29db",
+      "product_wait_commit": "55cd22f209d3adcf3169919ba0e0bc9705952af4",
+      "status": "WAIT_TERMINAL_JOIN",
       "collision_detector": "bullet",
       "diagnostic_scope": "P00_BULLET_NATIVE_PRODUCT_QA",
       "p01_contact_native": true,
@@ -3040,13 +3040,12 @@
         13
       ],
       "physics_step_ns": 2000000,
+      "bridge_partition": "CONTACT_ONLY_SEPARATE_BRIDGE_V1",
       "stop_odom_history_depth": 32,
       "p01_odom_writer_depth": 64,
       "dispatch_authorized": false,
       "product_acceptance": false,
-      "closed": true,
-      "review_sha256": "49f45a7684717aa5bfb84974b5b378177757c4b11a9083a0d62599a9329dcf28",
-      "product_commit": "78207f04fa79e4a69a8016cbc3aa488320c76471"
+      "closed": false
     },
     "i5_full_owner_startup_red": {
       "job_id": "job_81571bf99f75",
@@ -5730,7 +5729,7 @@
       "product_commit": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55"
     },
     "rtf80_step2ms_bridge_product": {
-      "status": "ADMISSION_CI_VERIFIED",
+      "status": "ACTUAL_DIAGNOSTIC_DISPATCHED",
       "physics_step_ns": 2000000,
       "bridge_partition": "CONTACT_ONLY_SEPARATE_BRIDGE_V1",
       "bridge_screen_sha256": "34f326ea73489bdcac4603c580b762919090cb3cac05cba9204b03404ff81435",
@@ -5800,8 +5799,14 @@
       "owner_acceptance": "HOLD",
       "scope": "CONTACT_ONLY_BRIDGE_DIAGNOSTIC",
       "prior_run": "20261206T132702Z-434",
+      "job_id": "job_d1cc2463cf8c",
       "release_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
-      "product_commit": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+      "preflight": {
+        "job": "script_job_c89a946c93304b85b25dd8084d26a7ec",
+        "result": "PASS"
+      },
+      "source_sha": "0b4ebe7e5f004380cf58ca834a1fa893ca0fcf55",
+      "product_commit": "55cd22f209d3adcf3169919ba0e0bc9705952af4",
       "dispatch_authorized": false
     }
   }
