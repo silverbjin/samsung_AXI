@@ -286,6 +286,9 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False,ci_fixture=False
         windows=e["moving"]["witness"]["pose_windows"]
         need(len(windows)==3 and all(v["unresolved_gap_ns"]<=250_000_000 and v["max_depth"]<=v["capacity"] for v in windows.values()),"E_POSE_WINDOW_RECEIPT")
         need(all(v["consumed_robot"]==pose_path["phases"][k]["waffle_pi"]["adopted"] for k,v in windows.items()),"E_POSE_QUEUE_ADOPTION_COUNT")
+        if formal:
+            from smartdish_e_product_pose_diagnostics import review_rejoins
+            pose_path["rejoin_review"]=review_rejoins(p,windows)
     # Original B actual geometric and exact ECM implementation, not runtime summary.
     if formal:
         physical=strict_physics(p,e,out,repo)

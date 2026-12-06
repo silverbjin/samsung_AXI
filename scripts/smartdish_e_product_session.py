@@ -384,7 +384,7 @@ def session(node,out,phys,g,sources,buffer,state,clock,e,scene,static,target,spi
             repo=Path(__file__).resolve().parents[1]
             pinned=verify(out.parent,e["source_sha"],e["run_id"],repo,owner=True)
             contact_projection=WitnessProjection(out.parent/"contact_projection"/LIBRARY,pinned["library_sha256"])
-        witness=Witness(node,out,phys,g,sources,buffer,state,clock,diagnostics=pose_diag,owner=owner,compact_contact=compact_qa,fresh_bracket=fresh_bracket,contact_projection=contact_projection)
+        witness=Witness(node,out,phys,g,sources,buffer,state,clock,diagnostics=pose_diag,owner=owner,compact_contact=compact_qa,fresh_bracket=fresh_bracket,contact_projection=contact_projection,pose_rejoin=e.get("mvp_off_acceptance_profile")==FORMAL_PROFILE)
         phase("DDS_OBSERVER_BEGIN")
         qos=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE)
         def recv(key,msg):

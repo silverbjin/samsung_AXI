@@ -186,7 +186,7 @@ def gate_paths(e):
             any(p["name"]=="ros_gz_bridge" for p in e["subscribers"]["/cmd_vel"]),"CHAIN_SUBSCRIBERS")
 
 class Witness:
-    def __init__(self,node,out,phys,geom,sources,buffer,state,clock,*,diagnostics=None,owner=None,compact_contact=False,fresh_bracket=False,contact_projection=None):
+    def __init__(self,node,out,phys,geom,sources,buffer,state,clock,*,diagnostics=None,owner=None,compact_contact=False,fresh_bracket=False,pose_rejoin=False,contact_projection=None):
         from rclpy.qos import qos_profile_sensor_data
         from ros_gz_interfaces.msg import Contacts
         from tf2_msgs.msg import TFMessage
@@ -214,6 +214,8 @@ class Witness:
         if fresh_bracket and not (owner is not None and diagnostics is not None and self.bracket_pose and "_odom_consumer" in state):
             raise ValueError("MVP_FRESH_BRACKET_SCOPE")
         self.fresh_bracket=fresh_bracket
+        if type(pose_rejoin) is not bool or (pose_rejoin and not fresh_bracket):raise ValueError("MVP_POSE_REJOIN_SCOPE")
+        self.pose_rejoin=pose_rejoin
         self.pose_history={n:deque(maxlen=8) for n in (ROBOT,*DISH_NAMES)}
         def pose(m,name):
             for t in m.transforms:
@@ -293,6 +295,12 @@ class Witness:
                     if fresh is not None and any(a is not b for a,b in zip(selection[1],fresh[1])):
                         self.diagnostics.decision("MVP_FRESH_ORIGINAL_RESELECT",context(fresh[0],fresh[1]))
                         selection=fresh
+                if selection is None and self.pose_rejoin and self.loaded_ids:
+                    proof=self.pending_poses.rejoin(time.monotonic())
+                    if proof is not None:
+                        self.diagnostics.decision("ORIGINAL_BRACKET_REJOIN",context(oldest,[])|{"rejoin":proof})
+                        oldest=self.pending_poses.oldest()
+                        selection=self.pending_poses.choose(fresh_at=time.monotonic())
                 if selection is None:
                     ctx=context(oldest,[self.raw.get(n) for n in DISH_NAMES] if self.loaded_ids else [])
                     self.diagnostics.decision("DISH_QUEUE_WAIT",ctx)

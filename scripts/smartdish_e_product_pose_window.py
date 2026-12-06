@@ -47,7 +47,8 @@ class PoseWindow:
         q=self.queues[self.robot]
         return q[0] if q else None
     def choose(self,*,fresh_at=None):
-        robot=self.oldest()
+        return self._choose(self.oldest(),fresh_at=fresh_at)
+    def _choose(self,robot,*,fresh_at=None):
         if robot is None:return None
         dishes=[]
         for name in self.names[1:]:
@@ -78,6 +79,41 @@ class PoseWindow:
                     nearest=min(fresh,key=lambda p:(abs(p["sim_ns"]-target),p["sim_ns"]))
             dishes.append(nearest)
         return robot,dishes
+    def rejoin(self,now):
+        """Only after a complete original bracket is demonstrably impossible.
+        No extrapolation, sample reuse, stale bypass, or wider time bounds.
+        Never discard the initial anchor, a matchable row, or a TF-wait row.
+        Return a proof; caller records it before accepting the next original.
+        """
+        if not self.bracket or len(self.names)<2 or self.robot not in self.last_accepted:return None
+        q=self.queues[self.robot]
+        if len(q)<2 or self.choose() is not None:return None
+        self.guard_age(now);self.guard_wait()
+        blocked=[];anchor=self.last_accepted[self.robot]
+        for robot in q:
+            t=robot["sim_ns"]
+            if not 0<t-anchor<=MAX_GAP_NS or not 0<=now-robot["steady_s"]<=MAX_AGE_S:return None
+            selected=self._choose(robot,fresh_at=now)
+            if selected is not None:
+                if not blocked:return None
+                if any(not 0<=now-p["steady_s"]<=MAX_AGE_S or
+                       (p["name"] in self.last_accepted and not 0<p["sim_ns"]-self.last_accepted[p["name"]]<=MAX_GAP_NS)
+                       for p in selected[1]):return None
+                proof=dict(anchor_ns=anchor,discarded=blocked,next_robot=robot,next_dishes=selected[1],
+                           decision_steady_s=now,skew_limit_ns=50_000_000,gap_limit_ns=MAX_GAP_NS)
+                for _ in blocked:q.popleft()
+                self.rejoined_robot=getattr(self,"rejoined_robot",0)+len(blocked)
+                return proof
+            # A successor strictly beyond the closed bracket proves that no
+            # further ordered callback can provide this missing original.
+            missing=[]
+            for name in self.names[1:]:
+                dq=self.queues[name]
+                if dq and dq[-1]["sim_ns"]>t+50_000_000 and not any(abs(p["sim_ns"]-t)<=50_000_000 for p in dq):
+                    missing.append(dq[-1])
+            if not missing:return None
+            blocked.append(dict(robot=robot,missing_frontiers=missing))
+        return None
     def unresolved_gap(self):
         first=self.oldest()
         anchor=self.last_accepted.get(self.robot,first["sim_ns"] if first else None)
@@ -107,4 +143,4 @@ class PoseWindow:
     def receipt(self):
         return dict(capacity=self.capacity,max_depth=self.max_depth,consumed_robot=self.consumed,
                     skipped_older_dish=self.dish_skips,pending={n:len(q) for n,q in self.queues.items()},
-                    unresolved_gap_ns=self.unresolved_gap(),bracket=self.bracket,seeded_history=self.seeded_history)
+                    unresolved_gap_ns=self.unresolved_gap(),bracket=self.bracket,seeded_history=self.seeded_history)|({"rejoined_robot":self.rejoined_robot} if getattr(self,"rejoined_robot",0) else {})

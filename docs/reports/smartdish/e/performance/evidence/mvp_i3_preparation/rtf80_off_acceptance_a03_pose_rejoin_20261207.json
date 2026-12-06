@@ -1,0 +1,203 @@
+{
+  "scope": "RUN501_ORIGINAL_CALLBACK_SUFFIX_REPLAY_ONLY",
+  "archive_sha256": "263f87efc03f7185904fb9d63bf44e317301dbcd7a9388eea0b9b1b6491a3bab",
+  "raw_sha256": "089a4274ba485401cfa6888c5f0dd24ac35cf3f0bbd74f0f6d27e2ac4720336b",
+  "decisions_sha256": "a3f81b18cda281fc9e09a217f9e45d15cfd338daee5748fd4bc18d34b5709c89",
+  "transport_sha256": "9484c66668f412b519c3027441e2a8fb7a64edc0cae17153c1b3969005f28884",
+  "anchor": 100150000000,
+  "legacy": {
+    "error": "E_POSE_PENDING_GAP",
+    "adopted": [],
+    "proofs": [],
+    "queue": {
+      "capacity": 32,
+      "max_depth": 5,
+      "consumed_robot": 0,
+      "skipped_older_dish": 0,
+      "pending": {
+        "waffle_pi": 5,
+        "smartdish_product_dish_00": 4,
+        "smartdish_product_dish_01": 4,
+        "smartdish_product_dish_02": 4
+      },
+      "unresolved_gap_ns": 300000000,
+      "bracket": true,
+      "seeded_history": 0
+    }
+  },
+  "candidate": {
+    "error": null,
+    "adopted": [
+      [
+        100250000000,
+        100242000000,
+        100252000000,
+        100268000000
+      ],
+      [
+        100350000000,
+        100342000000,
+        100352000000,
+        100368000000
+      ]
+    ],
+    "proofs": [
+      {
+        "anchor_ns": 100150000000,
+        "discarded": [
+          {
+            "robot": {
+              "xyz": [
+                2.760789776937194,
+                -1.5644849699903252,
+                0.01000617309274636
+              ],
+              "q": [
+                -0.002181651871269169,
+                -0.0018242886583779998,
+                -0.7675896288019242,
+                0.6409353119634834
+              ],
+              "sim_ns": 100200000000,
+              "steady_s": 327.570447572,
+              "name": "waffle_pi"
+            },
+            "missing_frontiers": [
+              {
+                "xyz": [
+                  2.7614357389531006,
+                  -1.5610865428290202,
+                  0.510513465995371
+                ],
+                "q": [
+                  -0.0021907194952274045,
+                  -0.001810915707571109,
+                  -0.7710304828095093,
+                  0.6367918937226889
+                ],
+                "sim_ns": 100302000000,
+                "steady_s": 327.662795512,
+                "name": "smartdish_product_dish_01"
+              }
+            ]
+          }
+        ],
+        "next_robot": {
+          "xyz": [
+            2.76108700886105,
+            -1.5628636230693678,
+            0.010006615844986397
+          ],
+          "q": [
+            -0.002187583873370598,
+            -0.0018172129680472497,
+            -0.7693111409949454,
+            0.6388679680144255
+          ],
+          "sim_ns": 100250000000,
+          "steady_s": 327.649517083,
+          "name": "waffle_pi"
+        },
+        "next_dishes": [
+          {
+            "xyz": [
+              2.761057255726973,
+              -1.563022176827781,
+              0.4735129075382339
+            ],
+            "q": [
+              -0.0021854326515966965,
+              -0.0018179822003469288,
+              -0.7690371321698612,
+              0.6391977848591155
+            ],
+            "sim_ns": 100242000000,
+            "steady_s": 327.586572726,
+            "name": "smartdish_product_dish_00"
+          },
+          {
+            "xyz": [
+              2.7611334979811843,
+              -1.5626832881903612,
+              0.5105134908384447
+            ],
+            "q": [
+              -0.002191634932796981,
+              -0.0018104024858850215,
+              -0.7693185680851404,
+              0.638859029816899
+            ],
+            "sim_ns": 100252000000,
+            "steady_s": 327.596290727,
+            "name": "smartdish_product_dish_01"
+          },
+          {
+            "xyz": [
+              2.7612129602959823,
+              -1.562184777244351,
+              0.5475140289488416
+            ],
+            "q": [
+              -0.002210816115182497,
+              -0.0018233661839387068,
+              -0.7669459624255446,
+              0.6417052893244837
+            ],
+            "sim_ns": 100268000000,
+            "steady_s": 327.677075359,
+            "name": "smartdish_product_dish_02"
+          }
+        ],
+        "decision_steady_s": 327.67711577,
+        "skew_limit_ns": 50000000,
+        "gap_limit_ns": 250000000
+      }
+    ],
+    "queue": {
+      "capacity": 32,
+      "max_depth": 3,
+      "consumed_robot": 2,
+      "skipped_older_dish": 3,
+      "pending": {
+        "waffle_pi": 2,
+        "smartdish_product_dish_00": 1,
+        "smartdish_product_dish_01": 1,
+        "smartdish_product_dish_02": 1
+      },
+      "unresolved_gap_ns": 100000000,
+      "bracket": true,
+      "seeded_history": 0,
+      "rejoined_robot": 1
+    }
+  },
+  "missing": [
+    {
+      "name": "waffle_pi",
+      "stamp_ns": 100300000000,
+      "transport_tap": true,
+      "dds_callback": false
+    },
+    {
+      "name": "smartdish_product_dish_00",
+      "stamp_ns": 100192000000,
+      "transport_tap": true,
+      "dds_callback": false
+    },
+    {
+      "name": "smartdish_product_dish_01",
+      "stamp_ns": 100202000000,
+      "transport_tap": true,
+      "dds_callback": false
+    },
+    {
+      "name": "smartdish_product_dish_02",
+      "stamp_ns": 100318000000,
+      "transport_tap": true,
+      "dds_callback": false
+    }
+  ],
+  "publisher_denominator": "NOT_MEASURED",
+  "physical_or_full_mission_acceptance": false,
+  "owner_acceptance": "HOLD",
+  "product_acceptance": false
+}

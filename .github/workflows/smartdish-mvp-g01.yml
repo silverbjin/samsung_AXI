@@ -54,6 +54,7 @@ on:
       - 'scripts/smartdish_e_product_pose_window.py'
       - 'scripts/smartdish_a04_motion.py'
       - 'tests/test_smartdish_mvp_fresh_original_pose.py'
+      - 'tests/test_smartdish_mvp_pose_rejoin.py'
       - 'scripts/smartdish_mvp_odom_consumption.py'
       - 'tests/test_smartdish_mvp_odom_consumption.py'
       - 'src/smartdish_robot/smartdish_robot/product_physics.py'
@@ -104,6 +105,7 @@ jobs:
           python3 -m unittest discover -s tests -p test_smartdish_mvp_ecm_ab.py -v 2>&1 | tee proof/ecm_ab.log
           python3 -m unittest discover -s tests -p test_smartdish_mvp_ecm_ab_raw.py -v 2>&1 | tee proof/ecm_ab_raw.log
           python3 -m unittest discover -s tests -p test_smartdish_mvp_fresh_original_pose.py -v 2>&1 | tee proof/fresh_original_pose.log
+          python3 -m unittest discover -s tests -p test_smartdish_mvp_pose_rejoin.py -v 2>&1 | tee proof/pose_rejoin.log
           python3 -m unittest discover -s tests -p test_smartdish_mvp_odom_consumption.py -v 2>&1 | tee proof/odom_consumption.log
           python3 -m unittest discover -s tests -p test_smartdish_mvp_stop_odom_ingress.py -v 2>&1 | tee proof/stop_odom.log
           python3 -m unittest discover -s tests -p test_smartdish_qw06_profile_candidate.py -v 2>&1 | tee proof/mppi.log

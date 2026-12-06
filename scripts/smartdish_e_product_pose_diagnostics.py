@@ -133,3 +133,44 @@ def review_pose_path(session):
             max_dds_gap_ns=gap(sorted(interval_dds)),tap_only=len(visible-interval_dds),dds_only=len(interval_dds-visible),
             dds_not_adopted=len(interval_dds-set(stamps)),exact_adopted_join=len(stamps))
     return dict(scope="EXACT_HEADER_COORDINATE_JOIN_PASSIVE_TAP_DDS_ADOPTED",unique_tap=len(tap),unique_dds=len(dds),phases=phases)
+
+def review_rejoins(session,windows):
+    """Prove each omitted unmatched robot is bracket-impossible at decision time.
+    Check actual raw origins, ordered receipts, and subsequent real adoption.
+    """
+    from collections import defaultdict
+    root=Path(session)
+    def rows(n):return [json.loads(x) for x in (root/n).open()]
+    raw=rows("pose_dds_received.jsonl");decisions=rows("pose_sample_decisions.jsonl");motion=rows("motion_pose.jsonl")
+    def need(ok):
+        if not ok:raise ValueError("E_POSE_REJOIN_RAW")
+    by_phase=defaultdict(list)
+    for x in motion:by_phase[x["phase"]].append(x)
+    counts=defaultdict(int);seen=set()
+    for x in decisions:
+        if x["decision"]!="ORIGINAL_BRACKET_REJOIN":continue
+        c=x["context"];phase=c["phase"];p=c["rejoin"];t=p["decision_steady_s"]
+        need(phase=="e-product_TO_RETURN" and p["skew_limit_ns"]==50_000_000 and p["gap_limit_ns"]==250_000_000)
+        available=defaultdict(list)
+        for a in raw:
+            if a["seq"]<x["seq"]:available[a["pose"]["name"]].append(a["pose"])
+        rr=by_phase[phase];anchor=next((a for a in rr if a["robot_world"]["sim_ns"]==p["anchor_ns"]),None)
+        nxt=p["next_robot"];following=next((a for a in rr if a["robot_world"]["sim_ns"]>p["anchor_ns"]),None)
+        need(anchor is not None and following is not None and following["robot_world"]==nxt)
+        need(0<nxt["sim_ns"]-p["anchor_ns"]<=250_000_000 and 0<=t-nxt["steady_s"]<=.5)
+        previous={a["name"]:a["sim_ns"] for a in anchor["dish_world"]}
+        need(len(following["dish_world"])==3 and all(abs(a["sim_ns"]-nxt["sim_ns"])<=50_000_000 and 0<a["sim_ns"]-previous[a["name"]]<=250_000_000 for a in following["dish_world"]))
+        for a in p["next_dishes"]:
+            need(a in available[a["name"]] and 0<=t-a["steady_s"]<=.5 and abs(a["sim_ns"]-nxt["sim_ns"])<=50_000_000 and 0<a["sim_ns"]-previous[a["name"]]<=250_000_000)
+        need(nxt in available[nxt["name"]] and len(p["next_dishes"])==3 and p["discarded"])
+        discarded=[a["robot"]["sim_ns"] for a in p["discarded"]]
+        need(discarded==sorted(set(discarded)) and all(p["anchor_ns"]<v<nxt["sim_ns"] for v in discarded))
+        for a in p["discarded"]:
+            r=a["robot"];key=(phase,r["sim_ns"])
+            need(key not in seen and r in available[r["name"]] and 0<=t-r["steady_s"]<=.5 and a["missing_frontiers"])
+            for frontier in a["missing_frontiers"]:
+                n=frontier["name"];need(n in previous and frontier in available[n] and frontier["sim_ns"]>r["sim_ns"]+50_000_000)
+                need(not any(y["sim_ns"]>previous[n] and abs(y["sim_ns"]-r["sim_ns"])<=50_000_000 for y in available[n]))
+            seen.add(key);counts[phase]+=1
+    need(all(v.get("rejoined_robot",0)==counts[k] for k,v in windows.items()))
+    return dict(scope="RAW_ORIGINAL_BRACKET_REJOIN",counts=dict(counts),skew_limit_ns=50000000,gap_limit_ns=250000000)
