@@ -1,13 +1,13 @@
 {
   "status": "COMPONENT_QUALIFIED_EXPLICIT_DIAGNOSTIC_ONLY",
-  "tested_source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
-  "component_source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
-  "component_run": 47585301665,
+  "tested_source_sha": "d5dbc291f553d5f722ae6d7ec40b399182027b52",
+  "component_source_sha": "d5dbc291f553d5f722ae6d7ec40b399182027b52",
+  "component_run": 47654743713,
   "component_conclusion": "success",
   "component_artifact_verified": true,
-  "component_artifact_id": 15959903818,
-  "component_zip_sha256": "cb87f98f0170f2c7b9e8e5961d57e99c7348a5bdbf71f0f1e1aadd22f846eea2",
-  "component_receipt_sha256": "b6af8765ebcdc1f1dfb6a38bcf3946cf6f294a1991c1b3097658ce55da8c5e9c",
+  "component_artifact_id": 15989673051,
+  "component_zip_sha256": "123448ef3bdc41f58208e74307086f20f3878e10bb00ddecaf831cb4d72bf817",
+  "component_receipt_sha256": "6640b672460bbfaa56f7ed51c797a4aaaff1cfcdbd0359cb885f53c726be2479",
   "ecm_reference_run": 47263276014,
   "scope": "MVP_I3_C_I4_INTEGRATED_GUI_OFF_ROUTE_DIAGNOSTIC_ONLY",
   "strict_b": "NOT_RUN",
@@ -24,14 +24,14 @@
   "mppi_batch": 1500,
   "native_ingress": "B_NATIVE_DEPTH16",
   "odom_boundary": "I1_SHARED_ORIGINAL_ODOM",
-  "run_id": "20261206T082000Z-433",
+  "run_id": "20261206T132702Z-434",
   "host": "DESKTOP-EDHHFAG",
   "wall_limit_s": 1200,
   "owner_acceptance": "HOLD",
-  "local_runtime": "P05_BULLET_D06_P02_TWO_SMT_PAIRS",
+  "local_runtime": "STEP2MS_P02_BULLET_D06_SOLVER_AFFINITY",
   "crc_verified": true,
   "i3_route": {
-    "claim_id": "MVP_I5_P05_20261206T082000Z-433",
+    "claim_id": "MVP_I5_STEP2MS_20261206T132702Z-434",
     "stationary_review_sha256": "c1c2a01e0b7cfe83cb8686aed8d87824ff7e29bf94cc38b99be9cd375e9737e5",
     "isolated_review_sha256": "a9447f2796cf59bad8f721b2b02b43afdaff304cf03d1e5320eca5a4a729d22a",
     "offline_parity_sha256": "9dfe8114db3b60266c107c1862d6492d98f93d8f89781f3b6415fa83b5087cb2",
@@ -59,42 +59,35 @@
     "detector_witness_stride": 1000
   },
   "i5_component_ci": {
-    "source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
-    "run_id": 47585301665,
-    "artifact_id": 15959903818,
-    "zip_sha256": "cb87f98f0170f2c7b9e8e5961d57e99c7348a5bdbf71f0f1e1aadd22f846eea2",
-    "receipt_sha256": "b6af8765ebcdc1f1dfb6a38bcf3946cf6f294a1991c1b3097658ce55da8c5e9c",
+    "source_sha": "d5dbc291f553d5f722ae6d7ec40b399182027b52",
+    "run_id": 47654743713,
+    "artifact_id": 15989673051,
+    "zip_sha256": "123448ef3bdc41f58208e74307086f20f3878e10bb00ddecaf831cb4d72bf817",
+    "receipt_sha256": "6640b672460bbfaa56f7ed51c797a4aaaff1cfcdbd0359cb885f53c726be2479",
     "conclusion": "success"
   },
   "i5_local_component": {
-    "job": "script_job_91c3784516164960a804943ad4775a3a",
-    "scope": "ACTUAL_OWNER_COMPILED_PROBE_THREAD_AFFINITY_ONLY_NO_GAZEBO_MOTION",
-    "source_sha": "9655d72ac15ad9f78dbb4182fe4c0409477eb855",
-    "mask": [
-      12,
-      13,
-      14,
-      15
-    ],
-    "host_pairs": [
-      "0-1",
-      "10-11",
-      "12-13",
-      "14-15",
-      "2-3",
-      "4-5",
-      "6-7",
-      "8-9"
-    ],
-    "probe_sha256": "4db113bc10910ee5931a2db695b1036e1bb463e8359fd8f102614fdc7ba17024",
-    "cpp_sha256": "7feb08339f7a66f87e19b34cdc12490ddd08312ac3165561e2adcfbf355b885b",
-    "harness_sha256": "a177954c1a4bf3c4fcca23336fbe5143af6ed1ba5bb163acfb7e8af3dd8b78d8",
-    "receipt_sha256": "3b845acb3d233d253f670f3f2a369ead323c413bffb65edb267270aad2d87f6b",
-    "evidence_dir": "/home/jinho/.local/state/smartdish-rtf-stage-evidence/i5-p05-component-bMTgYY",
-    "harness_output": "HELPER_CPU 14\nSOLVER_CPU 15\nNON_TARGET_MASK_UNCHANGED\n",
-    "result": "PASS",
+    "status": "PASS_IMU_CADENCE_SCOPE_ONLY",
+    "source_sha": "d5dbc291f553d5f722ae6d7ec40b399182027b52",
+    "step_ns": 2000000,
     "motion_authorized": false,
-    "product_acceptance": false
+    "product_acceptance": false,
+    "job": "job_f7caaca1b0db",
+    "independent_review_job": "script_job_ba9d1a277ded4b2ab08e98e6aa56dbfd",
+    "receipt_sha256": "28b83c43224cb3c62b8eeb2062817233a728cafb1a35a1a369356f18fe2b5ad4",
+    "raw_path": "step2ms-imu-0DQXb9/result",
+    "stamps_sha256": "4c45dd47d4820bf10e25b8e1cc229178e07c10a107eafd4e7e650e2f02f4be2e",
+    "imu_hz": 200,
+    "imu_intervals_ns": {
+      "4000000": 800,
+      "6000000": 800
+    },
+    "clock_hz": 500,
+    "clock_intervals_ns": {
+      "2000000": 4000
+    },
+    "actual_steps": 6000,
+    "scope": "ISOLATED_SUBSCRIBER_CADENCE_NOT_PRODUCT_DDS"
   },
   "i5_prior_component": {
     "component_run": 47446884176,
@@ -104,5 +97,8 @@
     "terminal_artifact_id": 15901460493,
     "terminal_zip_sha256": "9d927994123493d87a835588e82a582ae5a659b4b705cf2f869695d7e5755792",
     "terminal_receipt_sha256": "945d2c06932eacc7f6fdc3b9c6def760abc1c8a70dba99d6941c75f4cc6b207a"
-  }
+  },
+  "physics_step_ns": 2000000,
+  "step2ms_gui_receipt_sha256": "069d6135a7acb4401734e4cf20e2cef8335095ecfc5e0adbfbac28cb81dab9cc",
+  "step2ms_owner_component_sha256": "28b83c43224cb3c62b8eeb2062817233a728cafb1a35a1a369356f18fe2b5ad4"
 }
