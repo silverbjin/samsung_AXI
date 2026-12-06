@@ -24,6 +24,8 @@ def verify(raw,ledger,pin,job):
     p04=p02 and c.get("p04_launch_partition") is True
     p05=p02 and "p05_solver_mask" in c
     step2="physics_step_ns" in c
+    split="bridge_partition" in c
+    if split:need(step2 and c["bridge_partition"]=="CONTACT_ONLY_SEPARATE_BRIDGE_V1","BRIDGE_SPLIT_SCOPE")
     if step2:need(p02 and not p03 and not p04 and not p05 and type(c["physics_step_ns"]) is int and c["physics_step_ns"]==2000000,"STEP2MS_SCOPE")
     if p01 and r["review"]=="PASS_P01_CONTACT_NATIVE_DIAGNOSTIC_JOIN":
         need(set(r["phases"])=={"TO_TABLE","TO_RETURN","TO_HOME"} and r["detector"]["detector"]=="bullet" and r["terminal"]["exit_code"]==0 and r["first_error"] is None,"P01_PHASE")
@@ -45,6 +47,8 @@ def verify(raw,ledger,pin,job):
             expected="I5_P05_RTF80_OFF_REVIEW" if r["metric"]["result"]=="RTF80_METRIC_PASS" else "I5_P05_SOLVER_MASK_COMPARISON_REVIEW"
         if step2:
             z=r["step2ms_evidence"];need(r["scope"]=="STEP2MS_P02_PHYSICS_DIAGNOSTIC" and z["expected_step_ns"]==2000000 and z["source_sha"]==r["source_sha"] and z["run_id"]==r["run_id"] and z["product_acceptance"] is False and set(z["native_samples"])=={"TO_TABLE","TO_RETURN","TO_HOME","ALL_ACTIVE"} and all(type(n) is int and n>=80 for n in z["native_samples"].values()),"STEP2MS_EVIDENCE")
+            if split:
+                b=z["bridge_partition"];need(b["scope"]==c["bridge_partition"] and b["source_sha"]==r["source_sha"] and b["run_id"]==r["run_id"] and b["checked_topics"]==46 and b["core_topics"]==18 and b["contact_topics"]==28 and b["product_acceptance"] is False and len(set(b["process_ids"]))==2 and HASH.fullmatch(b["manifest_sha256"]) and HASH.fullmatch(b["graph_sha256"]),"BRIDGE_SPLIT_EVIDENCE")
             expected="I5_STEP2MS_RTF80_OFF_REVIEW" if r["metric"]["result"]=="RTF80_METRIC_PASS" else "I5_STEP2MS_COMPARISON_REVIEW"
         need(e["next_detail"]==expected,"P01_NEXT")
         nxt=dict(classification="P01_CONTACT_NATIVE_DIAGNOSTIC_REVIEW",native_active_aggregate=r["native_active_aggregate"],metric=r["metric"],effective_qos_verified=r["effective_qos_verified"],contact_projection=r["contact_projection"])
@@ -75,6 +79,7 @@ def verify(raw,ledger,pin,job):
         nxt["bullet_decision"]=comp.get("decision","HOLD_TERMINAL")
         if "delta_all_active_pp" in comp:
             nxt.update(ode_all_active_native_rtf=comp["ode_all_active_native_rtf"],bullet_all_active_native_rtf=comp["bullet_all_active_native_rtf"],delta_all_active_pp=comp["delta_all_active_pp"],all_routes_matched=comp["all_routes_matched"])
+    if split:nxt["bridge_partition"]=c["bridge_partition"]
     nxt.update(next_detail=e["next_detail"],local_dispatch=False,product_acceptance=False,physical="HOLD",ai_calls=0)
     return dict(event_id=sha(canonical(ident)),**ident,product_commit=pin,source_sha=e["source_sha"],review_sha256=e["review_sha256"],evidence_sha256=sha(raw),review=r["review"],next=NEXT,next_preparation=nxt,dispatch_authorized=False,product_acceptance=False)
 def transition(plan,event):
