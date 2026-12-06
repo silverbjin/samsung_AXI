@@ -1361,7 +1361,7 @@
     "actual_ai_repairs": 0,
     "actual_local_terminal": 0,
     "stage_status": "LIVE_NATIVE_TERMINAL_RELAY_PASS_HISTORY_FIRST_RECOVERY",
-    "next": "READY_MVP_I5_LOADED_SERVER_PHASE_ATTRIBUTION",
+    "next": "MVP_I3_C_I4_ROUTE_CLAIMED",
     "g01_component_ci": {
       "run_id": 47243055360,
       "job_id": 144738338442,
@@ -2906,7 +2906,7 @@
       "automatic_terminal_join": false,
       "product_acceptance": false
     },
-    "i5_next_detail": "I5_RTF80_STEP2MS_SCOPED_PRODUCT_ADMISSION_IMPLEMENTATION",
+    "i5_next_detail": "I5_RTF80_STEP2MS_PRODUCT_ADMISSION",
     "i5_gui_rx_direct_job": {
       "job_id": "job_4c1d4a3e6e17",
       "claim_id": "I5_GUI_RX_B_52f3a6c_20261205",
@@ -5328,6 +5328,62 @@
       "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_step2ms_feasibility_selection_20261206.json",
       "report": "docs/reports/tasks/2026-12-06_MVP_RTF80_STEP2MS_FEASIBILITY_KO.md",
       "product_commit": "3d0d9fa990b07b8de22f6a91bccbe7df25e7bd42"
+    },
+    "rtf80_step2ms_product": {
+      "status": "ADMISSION_CI_VERIFIED",
+      "physics_step_ns": 2000000,
+      "gui_receipt_sha256": "069d6135a7acb4401734e4cf20e2cef8335095ecfc5e0adbfbac28cb81dab9cc",
+      "product_acceptance": false,
+      "owner_acceptance": "HOLD",
+      "prior_review_sha256": "667f323514ec89c8aedc51ff7bc50b8b545ca2affe67c64aeba8f70da0c1a9c0",
+      "comparison_sha256": "3b8cf27a8b2b575dd65043b7bfe4052752e8f1138069b341488cff40a78eb5f1",
+      "component_screen_sha256": "04204f59fd6b2f26006bad8fc9c69bff11779f4eca03c0a3e124a2d6591573cb",
+      "component_topology": "OWNER_16CPU_8_SMT_PAIRS",
+      "p02_review_sha256": "4a271cf0f70ef5dad9fae1b42265440c8b05d13c203d073ead067a4b12381b41",
+      "admission_ci": {
+        "source_sha": "d5dbc291f553d5f722ae6d7ec40b399182027b52",
+        "run_id": 47654743713,
+        "artifact_id": 15989673051,
+        "zip_sha256": "123448ef3bdc41f58208e74307086f20f3878e10bb00ddecaf831cb4d72bf817",
+        "receipt_sha256": "6640b672460bbfaa56f7ed51c797a4aaaff1cfcdbd0359cb885f53c726be2479",
+        "conclusion": "success"
+      },
+      "owner_component": {
+        "status": "PASS_IMU_CADENCE_SCOPE_ONLY",
+        "source_sha": "d5dbc291f553d5f722ae6d7ec40b399182027b52",
+        "step_ns": 2000000,
+        "motion_authorized": false,
+        "product_acceptance": false,
+        "job": "job_f7caaca1b0db",
+        "independent_review_job": "script_job_ba9d1a277ded4b2ab08e98e6aa56dbfd",
+        "receipt_sha256": "28b83c43224cb3c62b8eeb2062817233a728cafb1a35a1a369356f18fe2b5ad4",
+        "raw_path": "step2ms-imu-0DQXb9/result",
+        "stamps_sha256": "4c45dd47d4820bf10e25b8e1cc229178e07c10a107eafd4e7e650e2f02f4be2e",
+        "imu_hz": 200,
+        "imu_intervals_ns": {
+          "4000000": 800,
+          "6000000": 800
+        },
+        "clock_hz": 500,
+        "clock_intervals_ns": {
+          "2000000": 4000
+        },
+        "actual_steps": 6000,
+        "scope": "ISOLATED_SUBSCRIBER_CADENCE_NOT_PRODUCT_DDS"
+      },
+      "relay_component": {
+        "source_sha": "b1f5fd0aa6185fc8e206f5163477365d82ece2e9",
+        "job": "script_job_074459a9bcd1469d9e984582a025f4cf",
+        "tests": 6,
+        "result": "PASS"
+      },
+      "run_id": "20261206T132702Z-434",
+      "baseline_step_ns": 1000000,
+      "scope": "P02_SCOPED_PHYSICS_STEP_ONLY",
+      "product_runtime_default_unchanged": true,
+      "release_sha": "b67d5fe3726b37566d1a4faf6f637b686a412f0e",
+      "product_commit": "b67d5fe3726b37566d1a4faf6f637b686a412f0e",
+      "dispatch_authorized": false
     }
   }
 }
