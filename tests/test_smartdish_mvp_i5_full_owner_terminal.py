@@ -46,4 +46,12 @@ class Tests(unittest.TestCase):
     def test_step2ms_reject_legacy_label(self):
         e,l,j=self.step2ms_rows(False);e["next_detail"]="I5_P02_TERMINAL_RED_REVIEW";l["integrated_profile"]["i5"]["full_owner_terminal"]["next_detail"]=e["next_detail"]
         with self.assertRaisesRegex(ValueError,"P00_RED_NEXT"):verify(json.dumps(e).encode(),l,"e"*40,j)
+    def test_bridge_split_terminal_proof(self):
+        e,l,j=self.step2ms_rows(True)
+        c=e["closed_claim"];r=e["review"];c["bridge_partition"]="CONTACT_ONLY_SEPARATE_BRIDGE_V1"
+        r["step2ms_evidence"]["bridge_partition"]=dict(scope=c["bridge_partition"],source_sha=r["source_sha"],run_id=r["run_id"],checked_topics=46,core_topics=18,contact_topics=28,product_acceptance=False,process_ids=[100,101],manifest_sha256="a"*64,graph_sha256="b"*64)
+        v=verify(json.dumps(e).encode(),l,"e"*40,j)
+        self.assertEqual(v["next_preparation"]["bridge_partition"],c["bridge_partition"])
+        r["step2ms_evidence"]["bridge_partition"]["checked_topics"]=45
+        with self.assertRaisesRegex(ValueError,"BRIDGE_SPLIT_EVIDENCE"):verify(json.dumps(e).encode(),l,"e"*40,j)
 if __name__=="__main__":unittest.main()
