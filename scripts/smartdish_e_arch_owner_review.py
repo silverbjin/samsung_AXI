@@ -53,6 +53,18 @@ def run(a):
                 save(a.out/"rtf80_review.json",metric)
                 if metric["result"]!="RTF80_METRIC_PASS":raise ValueError("OWNER_RTF80_HOLD")
                 result["stages"][stage]="PASS"
+                stage="MVP_OFF_FORMAL"
+                from smartdish_mvp_off_acceptance_qa import formal,review_identity,optimization_review
+                e=json.loads((root/"session/evidence.json").read_text())
+                if formal(e):
+                    r=review_identity(root,a.repo,e,a.source_sha,a.run_id)
+                    o=optimization_review(root,a.repo,e,r,metric)
+                    save(a.out/"mvp_off_formal_review.json",o)
+                    # No skipped native/TF/raw or shadow stage in the formal profile.
+                    if not all(result["stages"].get(k)=="PASS" for k in ("B","RAW","NATIVE_RAW","RTF05_TF_EVIDENCE","RTF06_TF_INGRESS","SHADOW","PERF_OWNER","RTF80")):
+                        raise ValueError("MVP_OFF_FORMAL_REQUIRED_STAGE")
+                    result["stages"][stage]="PASS"
+                else:result["stages"][stage]="NOT_REQUESTED"
         result["result"]="OWNER_NOMINAL_ARCHIVE_QA_PASS_REVIEW_REQUIRED"
     except Exception as exc:
         result["stages"][stage]="FAIL";result["first_error"]=type(exc).__name__+":"+str(exc)

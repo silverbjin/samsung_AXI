@@ -142,8 +142,9 @@ def relative(rp,rq,dp,dq):
     up=rel.apply(np.broadcast_to([0,0,1],xyz.shape))
     tilt=np.arctan2(np.linalg.norm(up[:,:2],axis=1),up[:,2])
     return xyz,np.c_[e[:,:2],tilt]
-def check_clock(t,it,dt):
-    need(len(t)>1 and np.all(dt==1_000_000) and np.all(np.diff(t)==1_000_000) and np.all(np.diff(it)==1),"ECM_STEP_GAP")
+def check_clock(t,it,dt,*,step_ns=1_000_000):
+    need(type(step_ns) is int and step_ns in (1_000_000,2_000_000),"ECM_STEP_CONTRACT")
+    need(len(t)>1 and np.all(dt==step_ns) and np.all(np.diff(t)==step_ns) and np.all(np.diff(it)==1),"ECM_STEP_GAP")
 def pair_kind(a,b):
     a,b=sorted((a,b))
     if a=="floor::body::floor_collision" and (b.startswith("waffle_pi::wheel_") or b.startswith("waffle_pi::caster_")):return "ground"
@@ -220,8 +221,9 @@ def no_goal_geometry(p,e,floor,obs):
         need(row["status"]==4 and clearance>.05,"PLAN_CLEARANCE")
         out.append(dict(path=row["path_file"],length_m=float(step.sum()),clearance_lower_bound_m=clearance))
     need(len(out)==3,"PLAN_COUNT");return out
-def replay(p,e,rc,floor,obs,out,aid):
-    a=pd.read_csv(p/"ecm_ticks.tsv",sep="\t",low_memory=False)
+def replay(p,e,rc,floor,obs,out,aid,*,step_ns=1_000_000,tick_path=None):
+    need(type(step_ns) is int and step_ns in (1_000_000,2_000_000) and (step_ns==2_000_000)==(tick_path is not None),"ECM_STEP_CONTRACT")
+    a=pd.read_csv(p/"ecm_ticks.tsv" if tick_path is None else tick_path,sep="\t",low_memory=False)
     t=a.sim_ns.to_numpy();need(np.all(np.diff(t)>0) and np.all(np.diff(a.iteration)>0),"ECM_ORDER")
     pair={}
     for x in csv.DictReader((p/"ecm_pairs.tsv").open(),delimiter="\t"):
@@ -231,7 +233,7 @@ def replay(p,e,rc,floor,obs,out,aid):
     for leg in legs:
         need(leg["goal_uuid"] in accepted and leg["terminal_status"]=="SUCCEEDED" and leg["post_terminal_stop_dwell_s"]>=1 and leg["stop_verified"],"TERMINAL")
         phase=leg["mission"]+"_"+leg["leg"];f=a[(a.sim_ns>=leg["start_sim_ns"])&(a.sim_ns<=leg["end_sim_ns"])]
-        tt=f.sim_ns.to_numpy();check_clock(tt,f.iteration.to_numpy(),f.dt_ns.to_numpy())
+        tt=f.sim_ns.to_numpy();check_clock(tt,f.iteration.to_numpy(),f.dt_ns.to_numpy(),step_ns=step_ns)
         need(tt[0]==leg["start_sim_ns"] and tt[-1]==leg["end_sim_ns"],"WINDOW")
         rp=f[["waffle_pi_"+x for x in "x y z".split()]].to_numpy()
         rq=f[["waffle_pi_"+x for x in "qx qy qz qw".split()]].to_numpy()
@@ -256,7 +258,7 @@ def replay(p,e,rc,floor,obs,out,aid):
                 d=np.hypot(np.maximum.reduce([lo[0]-xyz[:,0],xyz[:,0]-hi[0],np.zeros(len(f))]),np.maximum.reduce([lo[1]-xyz[:,1],xyz[:,1]-hi[1],np.zeros(len(f))]))-.245-.0185*np.sin(tilt)
                 mast[mask]=np.minimum(mast[mask],d[mask])
             check_dish(center,tilt,zerr,edge,mast)
-            relspeed=np.linalg.norm(np.diff(xyz,axis=0),axis=1)*1000
+            relspeed=np.linalg.norm(np.diff(xyz,axis=0),axis=1)*(1_000_000_000/step_ns)
             rr["dishes"].append(dict(id=wanted[i],center_m=stats(center,tt),tilt_rad=stats(tilt,tt),z_error_m=stats(zerr,tt),roll_abs_rad=stats(np.abs(angle[:,0]),tt),pitch_abs_rad=stats(np.abs(angle[:,1]),tt),relative_speed_mps=stats(relspeed,tt[1:]),min_edge_m=float(edge.min()),min_mast_m=float(mast.min()),x_m=stats(xyz[:,0],tt),y_m=stats(xyz[:,1],tt),z_m=stats(xyz[:,2],tt)))
             series.append(pd.DataFrame(dict(sim_ns=tt[::20],phase=phase,dish=wanted[i],center_m=center[::20],tilt_rad=tilt[::20],clearance_m=clear[::20],x=rp[::20,0],y=rp[::20,1])))
         combos={}

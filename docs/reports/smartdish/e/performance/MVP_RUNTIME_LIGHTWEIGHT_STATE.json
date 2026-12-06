@@ -584,7 +584,7 @@
       "dispatch_authorized": false,
       "evidence": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_profile_contract_20261206.json",
       "report": "docs/reports/tasks/2026-12-06_MVP_OFF_ACCEPTANCE_A01_PROFILE_CONTRACT_KO.md",
-      "next_detail": "A02_STRICT_PHYSICAL_AND_INDEPENDENT_QA",
+      "next_detail": "A02_EXACT_CI_JOIN_AND_MANUAL_RELEASE",
       "ci_join": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_profile_ci_47664889644.json",
       "ci_source_sha": "ba17df5580d22311a173350293edfe27b5315a94",
       "ci_run_id": 47664889644,
@@ -608,7 +608,10 @@
         47667156429,
         47667156284
       ],
-      "wiring_ci_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_wiring_ci_47667156429.json"
+      "wiring_ci_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_wiring_ci_47667156429.json",
+      "a02": "LOCAL_HISTORICAL_STRICT_B_PASS_CI_PENDING",
+      "a02_reference_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a02_run435_strict_b_20261207.json",
+      "a02_report": "docs/reports/tasks/2026-12-07_MVP_OFF_ACCEPTANCE_A02_STRICT_QA_KO.md"
     },
     "status": "RTF80_METRIC_ACHIEVED_ACCEPTANCE_PREPARATION",
     "policy": "docs/plans/SMARTDISH_MVP_RTF80_PRODUCT_FIRST_KO.md",

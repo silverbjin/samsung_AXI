@@ -48,7 +48,14 @@ def audit(root,source,run,bqa,*,owner_mode=None,mvp_diagnostic=False):
     else:need("owner_observation" not in cfg and not (s/"owner_admission.json").exists(),"ARCH_CI_OWNER_SCOPE")
     from smartdish_e_arch_contact_admission import verify_receipt
     projection=verify_receipt(root,source,run,Path(__file__).resolve().parents[1],cfg)
-    if mvp_diagnostic:
+    from smartdish_mvp_off_acceptance_qa import formal as formal_profile
+    formal=formal_profile(e)
+    if formal:
+        from smartdish_e_product_mode import OWNER_OFF_QA
+        need(not mvp_diagnostic and owner_mode=="off" and bqa is not None
+             and bqa["verdict"]==OWNER_OFF_QA and bqa["source_sha"]==source and bqa["run_id"]==run
+             and bqa["formal_2ms"]["expected_step_ns"]==2000000,"MVP_OFF_FORMAL_SHADOW")
+    if mvp_diagnostic or formal:
         need(projection is not None and cfg["contact_projection"]["admission_scope"]=="OWNER_RTF80_OFF_ONLY" and cfg["contact_projection"]["registration_retry"]=="DISABLED","MVP_OFF_SHADOW_PROJECTION")
     else:need(owner_mode is None or projection is None,"ARCH_CONTACT_PROJECTION_OWNER_NOT_ADMITTED")
     need(cfg["geometry_sha256"]==sha(p/"static/geometry.json") and cfg["contact_sources_sha256"]==sha(p/"static/contact_sources.json"),"ARCH_SAFETY_STATIC_HASH")

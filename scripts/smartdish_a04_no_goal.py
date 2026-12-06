@@ -943,7 +943,12 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
             from smartdish_a04_ecm import verify_ticks,dynamics
             from smartdish_a04_motion import contact_category
             try:
-                ecm=verify_ticks(out/"ecm_ticks.tsv",out/"ecm_pairs.tsv",evidence["moving"]["legs"],g,contact_category,a.mission)
+                if formal:
+                    from smartdish_mvp_off_acceptance_qa import physical_ticks
+                    with physical_ticks(out,evidence) as (ticks,tick_review):
+                        ecm=verify_ticks(ticks,out/"ecm_pairs.tsv",evidence["moving"]["legs"],g,contact_category,a.mission)
+                    evidence["mvp_formal_tick_review"]=tick_review
+                else:ecm=verify_ticks(out/"ecm_ticks.tsv",out/"ecm_pairs.tsv",evidence["moving"]["legs"],g,contact_category,a.mission)
                 save(out/"ecm_review.json",ecm)
                 evidence["moving"]["ecm_review"]=ecm
                 save(out/"motion_dynamics.json",dynamics(out/"motion_pose.jsonl"))
@@ -954,7 +959,8 @@ def run(a, *, product_session=None,owner=None,ci_fixture=False,ai_off=False,p3_n
                     launchlog=(out/"launch.log").read_text()
                     require("SIGKILL" not in launchlog and "exit code -9" not in launchlog,"FORCED_CHILD_CLEANUP")
                     if product_session is not None:
-                        require(evidence["launch_child_review"]["pass"],"E_LAUNCH_CHILD_EXIT_UNPROVEN")
+                        from smartdish_mvp_gazebo_teardown import gate as mvp_teardown_gate
+                        require(mvp_teardown_gate(evidence,formal),"E_LAUNCH_CHILD_EXIT_UNPROVEN")
                     require(evidence.get("quiescence",{}).get("paused") and evidence["quiescence"].get("clock_quiescent"),"WORLD_NOT_QUIESCENT")
                     if product_session is not None:
                         from smartdish_e_product_pose_diagnostics import transport_summary

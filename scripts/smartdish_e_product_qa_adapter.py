@@ -192,6 +192,11 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False,ci_fixture=False
     e=js(p/"evidence.json");b.require_session(e,source,run);audit_mode(e,ai_off,owner_off=owner_off)
     from smartdish_e_perf_runtime_binding import verify_archive
     verify_archive(e,repo,source,run,ai_off)
+    from smartdish_mvp_off_acceptance_qa import formal as formal_profile,review_identity,strict_physics
+    formal=formal_profile(e)
+    if formal:
+        need(owner_off and ai_off and not owner and not fixture and not ci_fixture,"E_FORMAL_OFF_SCOPE")
+        review_identity(root,repo,e,source,run)
     cold_slot=None
     if (root/"cold_slot.txt").exists():
         cold_slot=(root/"cold_slot.txt").read_text().strip()
@@ -282,10 +287,15 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False,ci_fixture=False
         need(len(windows)==3 and all(v["unresolved_gap_ns"]<=250_000_000 and v["max_depth"]<=v["capacity"] for v in windows.values()),"E_POSE_WINDOW_RECEIPT")
         need(all(v["consumed_robot"]==pose_path["phases"][k]["waffle_pi"]["adopted"] for k,v in windows.items()),"E_POSE_QUEUE_ADOPTION_COUNT")
     # Original B actual geometric and exact ECM implementation, not runtime summary.
-    geom,rc,floor,obs=b.geometry(p/"static",p)
-    map_review=b.map_check(p/"static",Path(repo),floor,obs)
-    paths=b.no_goal(p,e,floor,obs)
-    phases=b.replay(p,e,rc,floor,obs,out,"E-"+str(run))
+    if formal:
+        physical=strict_physics(p,e,out,repo)
+        geom,map_review,paths,phases=[physical[k] for k in ("geometry","map","plans","phases")]
+        need(physical["ticks"]==e["mvp_formal_tick_review"],"E_FORMAL_RUNTIME_TICK_JOIN")
+    else:
+        geom,rc,floor,obs=b.geometry(p/"static",p)
+        map_review=b.map_check(p/"static",Path(repo),floor,obs)
+        paths=b.no_goal(p,e,floor,obs)
+        phases=b.replay(p,e,rc,floor,obs,out,"E-"+str(run))
     need(len(phases)==3,"E_PHASE_COUNT")
     stop=audit(p/"raw_stop",source,str(run))
     need([x["goal_uuid"] for x in stop["legs"]]==[x["goal_uuid"] for x in e["moving"]["legs"]],"E_STOP_UUID")
@@ -357,11 +367,16 @@ def review(root,repo,out,source,run,*,owner=False,fixture=False,ci_fixture=False
          and writer["all_writers_exited"] is True and writer["remaining"]==[]
          and 0<=writer["elapsed_s"]<=20.1,"E_LAUNCH_WRITER_EXIT")
     need(e["launch_shutdown_policy"]==shutdown_policy and "--noninteractive" in e["launch_argv"]
-         and child_review["pass"] and child_review==e["launch_child_review"]==js(p/"launch_child_review.json"),
+         and child_review==e["launch_child_review"]==js(p/"launch_child_review.json"),
          "E_INDEPENDENT_CHILD_EXIT")
+    if formal:
+        from smartdish_mvp_gazebo_teardown import evaluate
+        teardown=evaluate(e)
+        need(teardown["pass_gate"] and teardown==e["mvp_gazebo_teardown_gate"],"E_FORMAL_TEARDOWN")
+    else:need(child_review["pass"],"E_INDEPENDENT_CHILD_EXIT")
     return dict(verdict=OWNER_OFF_QA if owner_off else OFF_QA if ai_off else "E_INDEPENDENT_CI_SYNTHETIC_PHYSICAL_QA_PASS" if ci_fixture else "E_INDEPENDENT_WSL2_SYNTHETIC_PHYSICAL_QA_PASS" if fixture else "E_INDEPENDENT_OWNER_PRODUCT_PHYSICAL_QA_PASS" if owner else "E_INDEPENDENT_CI_DOUBLE_PHYSICAL_QA_PASS",source_sha=source,run_id=run,cold_slot=cold_slot,pose_path=pose_path,
         geometry=geom,map=map_review,plans=paths,phases=phases,raw_stop=stop,waits=waits,transfers=actual,startup=startup,final_post_plan_stop=final_stop,recovery=recovery,amcl_sensor_model=sensor_expected,ci_runtime=ci_runtime,
-        model=model,shutdown=shutdown,child_exit=child_review,writer_exit=writer,owner_l3="OFF_REVIEW_REQUIRED" if owner_off else "REVIEW_REQUIRED" if owner else "NOT_RUN",actual_private_model_loaded=owner,synthetic_model_loaded=fixture or ci_fixture)
+        model=model,shutdown=shutdown,child_exit=child_review,writer_exit=writer,owner_l3="OFF_REVIEW_REQUIRED" if owner_off else "REVIEW_REQUIRED" if owner else "NOT_RUN",actual_private_model_loaded=owner,synthetic_model_loaded=fixture or ci_fixture)|({"formal_2ms":physical["ticks"],"formal_camera":physical["camera"],"formal_teardown":teardown} if formal else {})
 
 def main():
     p=argparse.ArgumentParser()
