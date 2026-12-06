@@ -1,0 +1,61 @@
+{
+  "scope": "A01_FAIL_CLOSED_RUNNER_CI_JOIN_NO_MOTION",
+  "source_sha": "af7ba4f19299dcdcf5ec033c1bdddf2124ba4ca3",
+  "ci": [
+    {
+      "run_id": 47665643897,
+      "job_ids": [
+        146132861811
+      ],
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "artifact_id": 15994497043,
+          "sha256": "c8d69ac3d2a43578e4450ea58f1c6dc389b15cee66bdcb1fab7c4ddc9c9aabc1",
+          "crc_verified": true,
+          "receipt_sha256": "abef956dbe68353acd3baf4653c3f450aedc195b3a5d1661c6c0cc796689aaaa",
+          "profile_tests": 15,
+          "test_log_sha256": "0f6838ccb0883b6d396934396d530cfa17cf4da345308b20da07ec8731ff731f"
+        }
+      ]
+    },
+    {
+      "run_id": 47665643886,
+      "job_ids": [
+        146132861428,
+        146132985962
+      ],
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "artifact_id": 15995035269,
+          "sha256": "1d7cf9aa7fd8918afeb0d8c5322cdb8d8a07df5b31461c4497683625fed67b48",
+          "crc_verified": true,
+          "receipt_sha256": "aa36aa042ef19146f6d20c8b6f6f1458dd9eabb217bff2d3e97099291a0d3c9a"
+        },
+        {
+          "artifact_id": 15994368494,
+          "sha256": "f6cefcf467deaf3f6370bae3351f9e512fa2aeec22d27bc553019d9a0c3baad8",
+          "crc_verified": true,
+          "terminal_route": {
+            "stage": "G01",
+            "source_sha": "af7ba4f19299dcdcf5ec033c1bdddf2124ba4ca3",
+            "run_id": "47665643886",
+            "attempt": "1",
+            "receipt_sha256": "aa36aa042ef19146f6d20c8b6f6f1458dd9eabb217bff2d3e97099291a0d3c9a",
+            "next_work": "READY_MVP_G01_NATIVE_RUNTIME_CI",
+            "scope": "SAME_WORKFLOW_COMPONENT_TERMINAL_NOT_EXTERNAL_RESTART",
+            "dispatch_authorized": false,
+            "product_acceptance": false
+          },
+          "terminal_route_sha256": "4d2abb4755ff47f2e573bfdd11448b44c1b0f906b0376481f74cdcee37982509"
+        }
+      ]
+    }
+  ],
+  "owner_wsl2_new_test_subcases": 12,
+  "motion_authorized": false,
+  "runtime_wiring": false,
+  "product_acceptance": false,
+  "owner_acceptance": "HOLD"
+}

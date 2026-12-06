@@ -588,7 +588,16 @@
       "ci_join": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_profile_ci_47664889644.json",
       "ci_source_sha": "ba17df5580d22311a173350293edfe27b5315a94",
       "ci_run_id": 47664889644,
-      "ci_artifact_sha256": "718cf96af3796ec06a237949c33fec8618106599ae653a00d57d4c3e7da9b96e"
+      "ci_artifact_sha256": "718cf96af3796ec06a237949c33fec8618106599ae653a00d57d4c3e7da9b96e",
+      "runner_fail_closed_source_sha": "af7ba4f19299dcdcf5ec033c1bdddf2124ba4ca3",
+      "runner_fail_closed_ci_runs": [
+        47665643897,
+        47665643886
+      ],
+      "runner_fail_closed_ci_join_pass": true,
+      "runner_fail_closed_local_subcases": 12,
+      "runner_fail_closed_ci_profile_tests": 15,
+      "runner_fail_closed_receipt": "docs/reports/smartdish/e/performance/evidence/mvp_i3_preparation/rtf80_off_acceptance_a01_runner_ci_47665643897.json"
     },
     "status": "RTF80_METRIC_ACHIEVED_ACCEPTANCE_PREPARATION",
     "policy": "docs/plans/SMARTDISH_MVP_RTF80_PRODUCT_FIRST_KO.md",
